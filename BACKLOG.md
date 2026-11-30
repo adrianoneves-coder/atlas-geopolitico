@@ -8,26 +8,7 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-### A-01 · Verificador dos dados
-- **Branch:** `loop/a-01-verificador-dados`
-- **O que faz:** `atlas/tools/check-data.mjs` confere identificadores, intervalos, referências entre países, conflitos, gargalos, fontes e a cobertura por campo; sai com código 1 se houver erro.
-- **Como testar:** `git checkout loop/a-01-verificador-dados` e `node atlas/tools/check-data.mjs`. Deve terminar em "OK: nenhum erro".
-- **Conferido:** passa nos dados atuais (173 países, nenhum problema real encontrado). Em cópias com defeito plantado, acusou código repetido, valor fora do intervalo, parceiro inexistente, queda de cobertura e arquivo quebrado.
-- **Não muda a interface**, então não há captura de tela.
-
-### A-02 · Link compartilhável
-- **Branch:** `loop/a-02-link-compartilhavel`
-- **O que faz:** a URL passa a guardar camada, país, aba, país comparado e marcadores desligados, no formato `#pais=BR&camada=og&aba=comparar&vs=AR&sem=flux`. Só entra o que foge do padrão.
-- **Como testar:** `git checkout loop/a-02-link-compartilhavel`, abrir o Atlas, clicar num país e trocar de camada: o endereço muda. Copiar o endereço numa aba nova: abre igual. Voltar e avançar do navegador desfazem e refazem.
-- **Conferido no preview:** cada um dos 5 tipos de mudança atualiza o endereço; 5 voltas e 2 avanços restauraram o estado certo; link completo abriu no Japão × Alemanha com a camada e os marcadores do link; link com valores inválidos caiu na visão geral e limpou o endereço; funciona em 1280 px e em 375 px; nenhum erro novo no console.
-
-### A-03 · Layout de celular
-- **Branch:** `loop/a-03-layout-celular`
-- **O que faz:** abaixo de 900 px o topo vira uma linha (marca, busca, botão "Camadas" que abre e fecha a lista), o painel do país vira uma folha inferior com alça que recolhe e expande, a legenda fica compacta (tocar mostra a dos marcadores) e "Girar", "Visão geral" e "Fontes" voltam a aparecer. A câmera fica mais longe em tela em pé e o globo é centralizado na faixa livre.
-- **Como testar:** `git checkout loop/a-03-layout-celular`, abrir o Atlas no celular (ou estreitar a janela do navegador para menos de 900 px), tocar num país, recolher a folha pela alça, abrir "Camadas" e trocar de camada.
-- **Conferido no preview em 375 × 812:** globo inteiro visível na visão geral; com país aberto sobra uma faixa de 250 px de globo com o país no centro; lista de camadas abre, fecha e fecha sozinha ao escolher camada; folha recolhe, expande e recolhe ao fechar o país; legenda expande; "Fontes" abre dentro da tela; sem rolagem lateral. Em 1280 px as posições dos painéis são idênticas às de antes. Nenhum erro novo no console.
-- **Não conferido:** toque real num celular (testei com cliques no emulador de 375 px) e iPhone/Safari.
-- **Atenção ao aprovar:** A-02 e A-03 mexem nos mesmos trechos de `app.js`. O segundo merge vai dar um conflito pequeno; eu resolvo e retesto antes de concluir.
+_(vazio)_
 
 ## Prontas
 
@@ -93,4 +74,6 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 
 ## Feito
 
-_(vazio)_
+- **A-03 · Layout de celular** — aprovada em 29/11/2026. Abaixo de 900 px: topo em uma linha com botão "Camadas", perfil do país em folha inferior que recolhe, legenda compacta, câmera ajustada para tela em pé.
+- **A-02 · Link compartilhável** — aprovada em 29/11/2026. A URL guarda país, camada, aba, comparação e marcadores; voltar e avançar do navegador funcionam.
+- **A-01 · Verificador dos dados** — aprovada em 29/11/2026. `node atlas/tools/check-data.mjs` confere os dados e falha se houver erro.
