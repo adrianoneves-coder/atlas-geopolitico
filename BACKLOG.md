@@ -20,15 +20,19 @@ _(máximo de 3 itens)_
 - [x] Feito com canvas, sem biblioteca nova.
 - [x] Texto legível no tamanho de celular.
 
-## Prontas
-
 ### A-11 · Explicações dos indicadores políticos
 - **Porte:** G · **Modelo:** Fable 5.2
-O perfil mostra "Espectro político", "Votos na ONU" e "Risco de tensão política" sem dizer o que cada um mede nem de onde sai.
-- [ ] Botão "?" ao lado de cada indicador político do perfil (espectro político, economia e costumes, votos na ONU, risco de tensão política, chefe de governo e partido) e na legenda das camadas políticas abre uma explicação curta: o que mede, como ler, limites e fonte com link.
-- [ ] Os textos ficam em `atlas/data/conceitos.json`, no formato descrito em `codex/C-03-explicacoes-indicadores.md`, entram no `data.js` por `build-data.mjs`, e cada um registra a página da fonte e a data da conferência.
-- [ ] O perfil mostra a base e a idade do dado do espectro político (ex.: "Global Party Survey 2019") e, quando não há dado, diz por quê.
-- [ ] Funciona por toque em 375 px e fecha com Esc.
+- **Branch:** `loop/a-11-explicacoes-politicas`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/6
+- **O que faz:** um botão "?" ao lado de cada indicador político abre uma explicação curta (o que mede, como ler, limites e fonte), e o perfil passa a dizer de onde vem e de quando é a posição no espectro político.
+- **Como testar:** abrir o Brasil e clicar no "?" de "Espectro político"; fechar com Esc; abrir a China e a Itália e ler a linha da fonte; abrir a Arábia Saudita e ver por que não há espectro.
+- **Feito por:** Fable 5.2 (implementação e conferência no navegador), Opus 5.5 (revisão)
+- [x] Botão "?" ao lado de cada indicador político do perfil (espectro político, economia e costumes, votos na ONU, risco de tensão política, chefe de governo e partido) e na legenda das camadas políticas abre uma explicação curta: o que mede, como ler, limites e fonte com link.
+- [x] Os textos ficam em `atlas/data/conceitos.json`, no formato descrito em `codex/C-03-explicacoes-indicadores.md`, entram no `data.js` por `build-data.mjs`, e cada um registra a página da fonte e a data da conferência.
+- [x] O perfil mostra a base e a idade do dado do espectro político (ex.: "Global Party Survey 2019") e, quando não há dado, diz por quê.
+- [x] Funciona por toque em 375 px e fecha com Esc.
+
+## Prontas
 
 ### A-12 · Regime político e democracia
 - **Porte:** G · **Modelo:** Fable 5.2
@@ -63,7 +67,7 @@ Hoje o globo, o contorno dos países, o céu e as bandeiras vêm de CDN.
 
 ### A-14 · Corrigir chefes de governo e partidos
 - **Porte:** G · **Modelo:** Fable 5.2
-Hoje 31 chefes de governo aparecem sem partido, inclusive casos conhecidos (Colômbia, Ucrânia, Paraguai).
+Hoje 31 chefes de governo aparecem sem partido, inclusive em países grandes (Colômbia, Ucrânia, Paraguai).
 - [ ] Os erros apontados na auditoria do Codex são corrigidos no coletor (`build-data.mjs`) ou, quando o Wikidata não tem o dado, em `manual.json`, com a fonte e a data.
 - [ ] Nenhum chefe de governo com partido confirmado na auditoria aparece sem partido.
 - [ ] O perfil indica quando quem governa de fato não é o chefe de governo (ex.: líder supremo, monarca).
