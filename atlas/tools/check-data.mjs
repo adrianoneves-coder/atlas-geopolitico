@@ -169,6 +169,22 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.geradoEm || '')) erro(`meta.geradoEm invál
 if (!Array.isArray(meta.fontes) || !meta.fontes.length) erro('meta.fontes está vazio');
 else meta.fontes.forEach((f, i) => { if (!f.o || !f.f) erro(`meta.fontes[${i}]: falta o indicador ou o nome da fonte`); });
 
+/* -------------------------------------------- explicações dos indicadores */
+const TEXTO_MAX = 320;
+if (meta.wikidataEm != null && !/^\d{4}-\d{2}-\d{2}$/.test(meta.wikidataEm)) erro(`meta.wikidataEm inválido (${meta.wikidataEm})`);
+if (!D.conceitos) aviso('sem "conceitos": o botão "?" não terá explicações');
+else for (const k of ['gov', 'pol', 'dim', 'alin', 'risco']) if (!D.conceitos[k]) erro(`conceitos: falta a explicação "${k}", usada no perfil`);
+if (D.conceitos) for (const [k, c] of Object.entries(D.conceitos)) {
+  const onde = `conceitos.${k}`;
+  if (!c.titulo) erro(`${onde}: sem título`);
+  for (const campo of ['oQueMede', 'comoLer', 'limites']) {
+    if (!c[campo]) erro(`${onde}: falta "${campo}"`);
+    else if (c[campo].length > TEXTO_MAX) erro(`${onde}.${campo}: ${c[campo].length} caracteres (máximo ${TEXTO_MAX})`);
+  }
+  if (!c.fonte || !c.fonte.nome || !/^https:\/\//.test(c.fonte.url || '')) erro(`${onde}: fonte sem nome ou sem endereço https`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(c.conferidoEm || '')) erro(`${onde}: "conferidoEm" ausente ou fora do formato AAAA-MM-DD`);
+}
+
 /* --------------------------------------------------------------- cobertura */
 const tem = v => v != null && !(Array.isArray(v) && !v.length);
 const CAMPOS = ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct'];

@@ -735,10 +735,16 @@ async function main() {
     return o;
   }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
 
+  /* --- explicações dos indicadores (botão "?"): curadoria em data/conceitos.json */
+  const conceitos = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'conceitos.json'), 'utf8'));
+  delete conceitos._nota;
+  const diaDoCache = async nome => { const d = (await fs.stat(path.join(CACHE, nome))).mtime; return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+
   const meta = {
     geradoEm: HOJE,
     conflitosPeriodo: ucdp.periodo,
     onu: { ano: unga.ano, escala: ALIN_ESCALA },
+    wikidataEm: await diaDoCache('wikidata-governo-v3.json'),   // sem --refresh o cache é reaproveitado: esta é a data real da consulta
     fontes: [
       { o: 'PIB, PIB per capita, população, valor da bolsa, exportações e importações', f: 'Banco Mundial — World Development Indicators', u: 'https://data.worldbank.org/' },
       { o: 'Risco de tensão política', f: 'Banco Mundial — Worldwide Governance Indicators (estabilidade política)', u: 'https://www.worldbank.org/en/publication/worldwide-governance-indicators' },
@@ -756,7 +762,7 @@ async function main() {
       { o: 'Empresas, tensões sem combate e gargalos marítimos', f: 'Curadoria manual (não é dado de API)', u: null },
     ],
   };
-  const js = `/* GERADO por atlas/tools/build-data.mjs em ${HOJE} — não edite à mão.\n   Para atualizar: node atlas/tools/build-data.mjs --refresh\n   Curadoria manual fica em atlas/data/manual.json. */\nwindow.ATLAS = {\n  meta: ${JSON.stringify(meta)},\n  categoriasRel: ${JSON.stringify(Object.values(REL_MAP))},\n  paises: [\n${lista.map(p => '    ' + JSON.stringify(p)).join(',\n')}\n  ],\n  fluxos: ${JSON.stringify(fluxos)},\n  conflitos: [\n${conflitos.map(c => '    ' + JSON.stringify(c)).join(',\n')}\n  ],\n  gargalos: ${JSON.stringify(manual.gargalos)}\n};\n`;
+  const js = `/* GERADO por atlas/tools/build-data.mjs em ${HOJE} — não edite à mão.\n   Para atualizar: node atlas/tools/build-data.mjs --refresh\n   Curadoria manual fica em atlas/data/manual.json e atlas/data/conceitos.json. */\nwindow.ATLAS = {\n  meta: ${JSON.stringify(meta)},\n  categoriasRel: ${JSON.stringify(Object.values(REL_MAP))},\n  paises: [\n${lista.map(p => '    ' + JSON.stringify(p)).join(',\n')}\n  ],\n  fluxos: ${JSON.stringify(fluxos)},\n  conflitos: [\n${conflitos.map(c => '    ' + JSON.stringify(c)).join(',\n')}\n  ],\n  gargalos: ${JSON.stringify(manual.gargalos)},\n  conceitos: ${JSON.stringify(conceitos)}\n};\n`;
   await fs.writeFile(path.join(ROOT, 'js', 'data.js'), js);
 
   const cob = k => lista.filter(p => p[k] != null).length;
