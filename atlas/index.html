@@ -22,8 +22,8 @@
 
     <label class="search">
       <span class="sr-only">Buscar país</span>
-      <input id="search" type="search" list="paises-list" placeholder="Buscar país…" autocomplete="off">
-      <datalist id="paises-list"></datalist>
+      <input id="search" type="search" placeholder="Buscar país…" autocomplete="off"
+        role="combobox" aria-expanded="false" aria-controls="search-list" aria-autocomplete="list">
     </label>
     <!-- só aparece no celular: abre e fecha a lista de camadas e marcadores -->
     <button id="btn-menu" class="chip-btn" type="button" aria-expanded="false" aria-controls="layers overlays">Camadas</button>
@@ -33,6 +33,8 @@
     <h2 class="group-title">Marcadores</h2>
     <div id="overlays"></div>
   </aside>
+  <!-- sugestões da busca: fora do #left para não ser cortada pela rolagem dele -->
+  <ul id="search-list" class="panel" role="listbox" aria-label="Países" hidden></ul>
 
   <!-- Painel direito: ranking / perfil do país / comparador -->
   <aside id="right" class="panel"></aside>

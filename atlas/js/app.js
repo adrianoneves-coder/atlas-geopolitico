@@ -711,15 +711,115 @@
     if (e.target.id === 'cmp-b') { state.cmp = e.target.value; renderRight(); syncHash(); }
   });
 
-  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-  $('#paises-list').innerHTML = D.paises.map(p => `<option value="${esc(p.nome)}">`).join('');
-  const trySearch = e => {
-    const q = norm(e.target.value); if (!q) return;
-    const p = D.paises.find(x => norm(x.nome) === q) || (e.type === 'change' && D.paises.find(x => norm(x.nome).startsWith(q)));
-    if (p) { selectA2(p.a2); e.target.value = ''; e.target.blur(); }
-  };
-  $('#search').addEventListener('input', trySearch);
-  $('#search').addEventListener('change', trySearch);
+  /* ------------------------------------------------------------------ busca */
+  const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const norm = s => fold(s).trim();
+  // Nome sem acento, letra a letra, guardando a posição no nome original (para destacar o trecho certo).
+  const BUSCA = D.paises.map(p => {
+    let n = ''; const pos = [];
+    for (let i = 0; i < p.nome.length; i++) { const c = fold(p.nome[i]); n += c; for (let k = 0; k < c.length; k++) pos.push(i); }
+    return { p, n, pos, a2: p.a2.toLowerCase(), a3: (p.a3 || '').toLowerCase() };
+  }).sort((x, y) => x.p.nome.localeCompare(y.p.nome, 'pt-BR'));
+  const inicioPalavra = (n, q) => { for (let i = n.indexOf(q); i >= 0; i = n.indexOf(q, i + 1)) if (i === 0 || !/[a-z0-9]/.test(n[i - 1])) return i; return -1; };
+
+  // Ordem: código exato, começo do nome, começo de palavra, trecho em qualquer lugar (só com 2+ letras).
+  function sugerir(texto) {
+    const q = norm(texto), grupos = [[], [], [], []];
+    if (!q) return [];
+    for (const it of BUSCA) {
+      const w = inicioPalavra(it.n, q), t = it.n.indexOf(q);
+      const g = q === it.a2 || q === it.a3 ? 0 : t === 0 ? 1 : w > 0 ? 2 : t > 0 && q.length > 1 ? 3 : -1;
+      if (g >= 0) grupos[g].push({ p: it.p, ini: w >= 0 ? w : t, it, q });
+    }
+    return grupos.flat().slice(0, 8);
+  }
+  function nomeDestacado({ p, ini, it, q }) {
+    if (ini < 0) return esc(p.nome);
+    const a = it.pos[ini], b = it.pos[ini + q.length - 1] + 1;
+    return `${esc(p.nome.slice(0, a))}<mark>${esc(p.nome.slice(a, b))}</mark>${esc(p.nome.slice(b))}`;
+  }
+
+  const campo = $('#search'), lista = $('#search-list');
+  let sugs = [], ativa = -1;
+
+  function posLista() {
+    // celular: a lista ocupa a largura da barra do topo; computador: segue o campo
+    const r = (mobile.matches ? $('#left') : campo).getBoundingClientRect();
+    const top = r.bottom + 6;
+    const vv = window.visualViewport, alto = vv ? vv.offsetTop + vv.height : innerHeight;
+    Object.assign(lista.style, {
+      top: top + 'px', left: r.left + 'px',
+      width: (mobile.matches ? r.width : Math.max(r.width, 300)) + 'px',
+      maxHeight: Math.max(120, alto - top - 10) + 'px',
+    });
+  }
+  function marcarAtiva(i) {
+    ativa = i;
+    lista.querySelectorAll('[role="option"]').forEach((li, k) => li.setAttribute('aria-selected', String(k === i)));
+    const li = i >= 0 ? lista.children[i] : null;
+    if (li) { campo.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); }
+    else campo.removeAttribute('aria-activedescendant');
+  }
+  function fecharLista() {
+    lista.hidden = true; sugs = []; ativa = -1;
+    campo.setAttribute('aria-expanded', 'false');
+    campo.removeAttribute('aria-activedescendant');
+  }
+  function abrirLista() {
+    if (!campo.value.trim()) { fecharLista(); return; }
+    setMenu(false);
+    sugs = sugerir(campo.value); ativa = -1;
+    lista.innerHTML = sugs.length ? sugs.map(s =>
+      `<li role="option" id="sug-${s.p.a2}" aria-selected="false" data-a2="${s.p.a2}">
+        <img src="https://flagcdn.com/w80/${s.p.a2.toLowerCase()}.png" alt="" onerror="this.remove()">
+        <span class="sug-nome">${nomeDestacado(s)}</span><small>${esc(s.p.a3 || '')}</small></li>`).join('')
+      : '<li role="option" aria-disabled="true" aria-selected="false" class="sug-vazia">Nenhum país encontrado</li>';
+    lista.hidden = false;
+    campo.setAttribute('aria-expanded', 'true');
+    campo.removeAttribute('aria-activedescendant');
+    posLista();
+  }
+  function escolher(a2) {
+    const p = byA2.get(a2); if (!p) return;
+    fecharLista();
+    campo.value = '';   // o nome já aparece no perfil; deixá-lo aqui ficaria errado quando a seleção muda por outro caminho
+    selectA2(a2);
+    if (mobile.matches) campo.blur();   // recolhe o teclado virtual
+  }
+
+  campo.addEventListener('input', abrirLista);
+  campo.addEventListener('focus', () => setMenu(false));
+  campo.addEventListener('blur', fecharLista);
+  campo.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (lista.hidden) { abrirLista(); if (lista.hidden) return; }
+      if (!sugs.length) return;
+      const n = sugs.length, passo = e.key === 'ArrowDown' ? 1 : -1;
+      marcarAtiva(ativa < 0 ? (passo > 0 ? 0 : n - 1) : (ativa + passo + n) % n);
+    } else if (e.key === 'Enter') {
+      const s = lista.hidden ? sugerir(campo.value) : sugs;
+      const alvo = s[ativa >= 0 ? ativa : 0];
+      if (alvo) { e.preventDefault(); escolher(alvo.p.a2); }
+    } else if (e.key === 'Escape' && !lista.hidden) {
+      e.preventDefault(); e.stopPropagation();   // só fecha a lista: não apaga o texto nem passa para o Esc global
+      fecharLista();
+    }
+  });
+  // sem isso o campo perde o foco (e a lista some) antes do clique ou toque chegar à sugestão
+  lista.addEventListener('mousedown', e => e.preventDefault());
+  lista.addEventListener('click', e => {
+    const li = e.target.closest('[data-a2]');
+    if (li) escolher(li.dataset.a2);
+  });
+  // no iPhone tocar no globo nem sempre tira o foco do campo
+  document.addEventListener('pointerdown', e => {
+    if (!lista.hidden && e.target !== campo && !lista.contains(e.target)) fecharLista();
+  });
+  const reposLista = () => { if (!lista.hidden) posLista(); };
+  addEventListener('resize', reposLista);
+  $('#left').addEventListener('scroll', reposLista);
+  if (window.visualViewport) visualViewport.addEventListener('resize', reposLista);
 
   $('#btn-spin').addEventListener('click', () => setSpin(!state.spin));
   $('#btn-reset').addEventListener('click', () => { select(null); if (globe) globe.pointOfView(home(), 900); });
