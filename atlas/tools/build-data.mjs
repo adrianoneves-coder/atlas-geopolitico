@@ -13,6 +13,7 @@
      UCDP Candidate Events · Votos na ONU (Bailey, Strezhnev, Voeten)
      Global Party Survey 2019 · ParlGov · Party Facts
      Wikidata · Our World in Data / Pew · world-countries · world-atlas
+     Energia: Energy Institute + Ember, via Our World in Data
    ========================================================================== */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -119,6 +120,8 @@ const WB = {
   exp:   ['TX.VAL.MRCH.CD.WT', v => v / 1e9],
   imp:   ['TM.VAL.MRCH.CD.WT', v => v / 1e9],
   wgi:   ['GOV_WGI_PV.EST', v => v],
+  fuelx: ['TX.VAL.FUEL.ZS.UN', v => v],   // combustíveis, % das exportações de bens
+  fuelm: ['TM.VAL.FUEL.ZS.UN', v => v],   // combustíveis, % das importações de bens
 };
 const ANO_MIN = 2019;   // valor mais antigo que isso é tratado como "sem dado"
 async function loadWorldBank() {
@@ -499,6 +502,44 @@ const SETORES = { '01-05_Animal': 'Produtos animais', '06-15_Vegetable': 'Produt
   '68-71_StoneGlas': 'Pedras, vidro, ouro e joias', '72-83_Metals': 'Metais', '84-85_MachElec': 'Máquinas e eletrônicos', '86-89_Transport': 'Veículos, aviões e navios',
   '90-99_Miscellan': 'Diversos (instrumentos, móveis etc.)' };
 
+/* ------------------------------------------------ 9. energia (Our World in Data) */
+/* O OWID junta num só arquivo o Statistical Review of World Energy (Energy Institute: produção e
+   consumo de petróleo, gás e carvão) e a Ember (eletricidade por fonte). No arquivo tudo vem em TWh.
+   Produção fóssil recente só existe para os ~50 produtores que o Energy Institute lista um a um.
+   Para os demais o arquivo traz um valor antigo (2016, Shift Data Portal): ele só é aproveitado, e
+   marcado como antigo, quando o país tem consumo recente no Energy Institute (aí a ausência na lista
+   de produtores quer dizer produção pequena). Valor antigo nunca entra nas camadas de produção. */
+const EN_FOSSIL = ['oil', 'gas', 'coal'];
+const EN_ELEC = { coal: 'Carvão', gas: 'Gás natural', oil: 'Derivados de petróleo', nuclear: 'Nuclear', hydro: 'Hidrelétrica',
+  wind: 'Eólica', solar: 'Solar', other_renewable: 'Biomassa e outras renováveis' };
+const TWH_MTEP = 11.63;   // 1 Mtep (milhão de toneladas equivalentes de petróleo) = 11,63 TWh
+async function loadEnergy() {
+  return cached('owid-energia.json', async () => {
+    const txt = await get('https://owid-public.owid.io/data/energy/owid-energy-data.csv', { as: 'text', timeout: 300000 });
+    // o arquivo tem 16 MB e começa em 1900: só as linhas de 2015 em diante viram objeto
+    const linhas = txt.split(/\r?\n/).filter((l, i) => i === 0 || /,(201[5-9]|20[2-9]\d),/.test(l.slice(0, 90)));
+    const num = v => v === '' || v == null || Number.isNaN(Number(v)) ? null : Number(v);
+    const out = { atualizado: HOJE, mundo: {}, paises: {} };
+    for (const r of parseCSV(linhas.join('\n'))) {
+      const y = Number(r.year); if (!(y >= 2015)) continue;
+      if (r.country === 'World') {
+        for (const k of EN_FOSSIL) { const v = num(r[k + '_production']); if (v != null) (out.mundo[k] ||= {})[y] = v; }
+        continue;
+      }
+      if (!r.iso_code || r.iso_code.length !== 3) continue;   // agregados (continentes, OCDE…) não têm ISO
+      const o = (out.paises[r.iso_code] ||= {});
+      const put = (k, v) => { if (v != null && (!o[k] || o[k][0] < y)) o[k] = [y, v]; };
+      for (const k of EN_FOSSIL) { put(k + 'P', num(r[k + '_production'])); put(k + 'C', num(r[k + '_consumption'])); }
+      put('pc', num(r.energy_per_capita));
+      const g = num(r.electricity_generation);
+      // a matriz elétrica sai inteira do mesmo ano, para as parcelas somarem 100%
+      if (g > 0 && (!o.elec || o.elec.ano < y)) o.elec = { ano: y, twh: g, limpa: num(r.low_carbon_share_elec),
+        mix: Object.fromEntries(Object.keys(EN_ELEC).map(k => [k, num(r[k + '_electricity'])])) };
+    }
+    return out;
+  });
+}
+
 
 /* ==================================================================== main */
 async function main() {
@@ -634,15 +675,60 @@ async function main() {
   for (const p of paises) if (manual.empresas[p.a2]) p.emp = manual.empresas[p.a2];
   for (const t of manual.tensoes) conflitos.push({ ...t, tipo: 'tensao', manual: true });
 
+  /* --- energia: produção e consumo (Energy Institute), eletricidade (Ember) */
+  const energia = await loadEnergy();
+  for (const p of paises) {
+    const e = energia.paises[p.a3]; if (!e) continue;
+    const o = {};
+    for (const k of EN_FOSSIL) {
+      const P = e[k + 'P'], C = e[k + 'C'], x = {};
+      if (C && C[0] >= ANO_MIN) { x.c = sig(C[1] / TWH_MTEP, 3); x.cAno = C[0]; }
+      if (P && P[0] >= ANO_MIN) {
+        x.p = sig(P[1] / TWH_MTEP, 3); x.pAno = P[0];
+        const w = energia.mundo[k] && energia.mundo[k][P[0]];
+        if (w) x.mundo = round(P[1] / w * 100, 1);
+      } else if (P && x.c != null) { x.p = sig(P[1] / TWH_MTEP, 3); x.pAno = P[0]; x.pVelho = true; }
+      if (x.p != null || x.c != null) o[k] = x;
+    }
+    // autossuficiência em petróleo + gás: quanto o país produz para cada unidade que consome
+    const { oil, gas } = o;
+    if (oil && gas && oil.c != null && gas.c != null && oil.p != null && gas.p != null && oil.c + gas.c > 0) {
+      o.og = round((oil.p + gas.p) / (oil.c + gas.c), 2);
+      if (oil.pVelho || gas.pVelho) o.ogVelho = true;
+    }
+    if (e.elec && e.elec.ano >= ANO_MIN) {
+      const mix = Object.entries(e.elec.mix).filter(([, v]) => v > 0).map(([k, v]) => ({ k, nome: EN_ELEC[k], pct: round(v / e.elec.twh * 100, 1) }));
+      const limpa = e.elec.limpa ?? mix.filter(m => !['coal', 'gas', 'oil'].includes(m.k)).reduce((a, m) => a + m.pct, 0);
+      o.elec = { ano: e.elec.ano, twh: sig(e.elec.twh, 3), limpa: Math.round(limpa),
+        mix: mix.filter(m => m.pct >= 0.5).sort((a, b) => b.pct - a.pct).map(({ nome, pct }) => ({ nome, pct })) };
+    }
+    if (e.pc && e.pc[0] >= ANO_MIN) { o.pc = Math.round(e.pc[1]); o.pcAno = e.pc[0]; }
+    if (Object.keys(o).length) p.en = o;
+  }
+  /* --- combustíveis no comércio exterior: participação (Banco Mundial) × total de bens.
+         Só quando o ano da participação e o do total ficam a no máximo 2 anos um do outro. */
+  for (const p of paises) {
+    const perto = (a, b) => a && b && Math.abs(a - b) <= 2;
+    const x = p.fuelx != null && p.exp != null && perto(p.ano.fuelx, p.ano.exp) ? p.exp * p.fuelx / 100 : null;
+    const m = p.fuelm != null && p.imp != null && perto(p.ano.fuelm, p.ano.imp) ? p.imp * p.fuelm / 100 : null;
+    if (x == null && m == null) continue;
+    p.comb = {};
+    if (x != null) { p.comb.x = sig(x, 3); p.comb.xPct = round(p.fuelx, 1); }
+    if (m != null) { p.comb.m = sig(m, 3); p.comb.mPct = round(p.fuelm, 1); }
+    if (x != null && m != null) p.comb.saldo = sig(x - m, 3);
+    p.ano.comb = Math.min(x != null ? p.ano.fuelx : 9999, m != null ? p.ano.fuelm : 9999);
+  }
+  log(`Energia: ${paises.filter(p => p.en).length} países; produção recente de petróleo em ${paises.filter(p => p.en?.oil?.p != null && !p.en.oil.pVelho).length}, autossuficiência em ${paises.filter(p => p.en?.og != null).length}, eletricidade em ${paises.filter(p => p.en?.elec).length}; saldo de combustíveis em ${paises.filter(p => p.comb?.saldo != null).length}`);
+
   /* --- saída */
   const lista = paises.map(p => {
     const o = { id: p.id, a2: p.a2, a3: p.a3, nome: p.nome, lat: p.lat, lng: p.lng, regiao: p.regiao };
     for (const k of ['pop', 'gdp', 'mcap', 'exp', 'imp']) if (p[k] != null) o[k] = sig(p[k], 4);
     if (p.gdppc != null) o.gdppc = Math.round(p.gdppc);
-    for (const k of ['risco', 'wgi', 'alin', 'voto', 'pol', 'gov', 'rel', 'relPct', 'relDet', 'conf', 'prod', 'parcExp', 'parcImp', 'emp']) if (p[k] != null) o[k] = k === 'wgi' ? round(p[k], 2) : p[k];
+    for (const k of ['risco', 'wgi', 'alin', 'voto', 'pol', 'gov', 'rel', 'relPct', 'relDet', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb']) if (p[k] != null) o[k] = k === 'wgi' ? round(p[k], 2) : p[k];
     if (p.fmi) o.fmi = true;
     if (p.expEspelho) o.espelho = true;
-    o.ano = p.ano; delete o.ano.wgi;
+    o.ano = p.ano; for (const k of ['wgi', 'fuelx', 'fuelm']) delete o.ano[k];
     return o;
   }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
 
@@ -659,6 +745,9 @@ async function main() {
       { o: 'Religião predominante', f: 'Pew Research Center, via Our World in Data', u: 'https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation' },
       { o: 'Chefe de governo e partido', f: 'Wikidata', u: 'https://www.wikidata.org/' },
       { o: 'Espectro político (posição dos partidos)', f: 'Global Party Survey 2019 e ParlGov, ligados pelo Party Facts; Wikidata onde faltam', u: 'https://www.globalpartysurvey.org/' },
+      { o: 'Produção e consumo de petróleo, gás e carvão', f: 'Energy Institute — Statistical Review of World Energy, via Our World in Data', u: 'https://ourworldindata.org/energy' },
+      { o: 'Eletricidade por fonte e parcela de baixo carbono', f: 'Ember — Yearly Electricity Data, via Our World in Data', u: 'https://ember-energy.org/data/' },
+      { o: 'Combustíveis nas exportações e importações', f: 'Banco Mundial (WDI), a partir do UN Comtrade', u: 'https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN' },
       { o: 'PIB de Taiwan e outras lacunas', f: 'FMI — World Economic Outlook, via DBnomics', u: 'https://db.nomics.world/IMF' },
       { o: 'Empresas, tensões sem combate e gargalos marítimos', f: 'Curadoria manual (não é dado de API)', u: null },
     ],
@@ -668,8 +757,8 @@ async function main() {
 
   const cob = k => lista.filter(p => p[k] != null).length;
   log('--- cobertura (de ' + lista.length + ' países) ---');
-  for (const k of ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp']) log(`  ${k.padEnd(8)} ${cob(k)}`);
-  await fs.writeFile(path.join(CACHE, 'cobertura.json'), JSON.stringify(Object.fromEntries(['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp'].map(k => [k, cob(k)])), null, 1));
+  for (const k of ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb']) log(`  ${k.padEnd(8)} ${cob(k)}`);
+  await fs.writeFile(path.join(CACHE, 'cobertura.json'), JSON.stringify(Object.fromEntries(['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb'].map(k => [k, cob(k)])), null, 1));
   log('OK → atlas/js/data.js');
 }
 main().catch(e => { console.error('FALHOU:', e); process.exit(1); });

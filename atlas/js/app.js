@@ -77,6 +77,16 @@
   const symlog = max => v => Math.sign(v) * Math.log10(1 + Math.abs(v)) / Math.log10(1 + max);
   const usdShort = v => usd(v);
 
+  /* Energia. Mtep = milhões de toneladas equivalentes de petróleo: põe petróleo, gás e carvão na mesma régua. */
+  const mtep = v => `${nf(v, v < 10 ? 1 : 0)} Mtep`;
+  // produção só entra em camada e comparador quando é recente (valor antigo fica só no perfil, com o ano à vista)
+  const prodDe = k => p => p.en && p.en[k] && !p.en[k].pVelho && p.en[k].p > 0 ? p.en[k].p : null;
+  const prodFmt = k => (v, p) => p && p.en[k].mundo != null ? `${mtep(v)} · ${nf(p.en[k].mundo, 1)}% do mundo` : mtep(v);
+  const autoFmt = v => v < 0.005 ? 'importa praticamente tudo' : v < 0.95 ? `produz ${nf(v * 100)}% do que consome`
+    : v < 1.05 ? 'produz o que consome' : `produz ${nf(v, 1)}× o que consome`;
+  const limpaDe = p => p.en && p.en.elec ? p.en.elec.limpa : null;
+  const combSaldo = p => p.comb ? p.comb.saldo : null;
+
   const LAYERS = [
     { id: 'gdp', grupo: 'Economia', nome: 'PIB nominal', tipo: 'seq', stops: SEQ_BLUE, get: p => p.gdp, fmt: usd, ...logScale(p => p.gdp, usdShort),
       log: true, nota: 'Banco Mundial' },
@@ -86,6 +96,21 @@
       log: true, nota: 'valor de mercado das empresas listadas no país · Banco Mundial' },
     { id: 'saldo', grupo: 'Economia', nome: 'Balança comercial', tipo: 'div', get: p => p.saldo, t: symlog(maxAbs(p => p.saldo)), fmt: signedUsd,
       polos: ['Déficit', 'Equilíbrio', 'Superávit'], rk: ['Maiores déficits', 'Maiores superávits'], nota: 'exportações − importações de bens · Banco Mundial' },
+    { id: 'og', grupo: 'Energia', nome: 'Autossuficiência em petróleo e gás', tipo: 'div', get: p => p.en ? p.en.og : null,
+      t: v => clamp(Math.log2(Math.max(v, 0.01)) / 2, -1, 1), fmt: autoFmt,   // extremos da escala: produz ¼ ou 4× do que consome
+      // empate (vários países importam quase tudo): o maior consumidor aparece primeiro
+      rkGet: p => p.en.og - ((p.en.oil.c || 0) + (p.en.gas.c || 0)) * 1e-7,
+      polos: ['Importa', 'Equilíbrio', 'Exporta'], rk: ['Mais dependentes de importação', 'Maiores excedentes'],
+      nota: 'produção ÷ consumo de petróleo e gás somados · Energy Institute' },
+    { id: 'comb', grupo: 'Energia', nome: 'Saldo comercial de combustíveis', tipo: 'div', get: combSaldo, t: symlog(maxAbs(combSaldo)), fmt: signedUsd,
+      polos: ['Importador', 'Equilíbrio', 'Exportador'], rk: ['Maiores importadores líquidos', 'Maiores exportadores líquidos'],
+      nota: 'exportações − importações de petróleo, gás e carvão (estimativa) · Banco Mundial' },
+    { id: 'oilp', grupo: 'Energia', nome: 'Produção de petróleo', tipo: 'seq', stops: SEQ_BLUE, get: prodDe('oil'), fmt: prodFmt('oil'), ...logScale(prodDe('oil'), mtep),
+      log: true, nota: 'só os produtores listados um a um pelo Energy Institute' },
+    { id: 'gasp', grupo: 'Energia', nome: 'Produção de gás natural', tipo: 'seq', stops: SEQ_BLUE, get: prodDe('gas'), fmt: prodFmt('gas'), ...logScale(prodDe('gas'), mtep),
+      log: true, nota: 'só os produtores listados um a um pelo Energy Institute' },
+    { id: 'limpa', grupo: 'Energia', nome: 'Eletricidade de baixo carbono', tipo: 'seq', stops: SEQ_BLUE, get: limpaDe, t: v => v / 100,
+      fmt: v => `${v}%`, ticks: ['0%', '50%', '100%'], nota: 'nuclear + renováveis na geração de eletricidade · Ember' },
     { id: 'rel', grupo: 'Sociedade e política', nome: 'Religião predominante', tipo: 'cat', get: p => p.rel, fmt: (v, p) => p && p.relPct ? `${v} (${nf(p.relPct)}%)` : v,
       nota: 'maior grupo religioso em 2020 · Pew Research' },
     { id: 'pol', grupo: 'Sociedade e política', nome: 'Espectro político', tipo: 'div', get: p => p.pol, t: v => v, fmt: polLabel,
@@ -375,6 +400,41 @@
       return `<li><span class="dir ${cls}">${seta}</span><button type="button" class="lnk" data-sel="${o.a2}">${esc(o.nome)}</button><span class="num">${usd(x.v)}</span></li>`;
     }).join('')}</ul></div>`;
 
+  const FOSSEIS = [['oil', 'Petróleo'], ['gas', 'Gás natural'], ['coal', 'Carvão']];
+  function energiaHTML(p) {
+    const e = p.en, c = p.comb;
+    let h = '';
+    if (e) {
+      // produção e consumo dos três combustíveis na mesma escala, para dar a noção de tamanho
+      const maxE = Math.max(...FOSSEIS.flatMap(([k]) => e[k] ? [e[k].p || 0, e[k].c || 0] : [0]));
+      const bar = (lbl, v, cor) => v == null ? '' : `<div class="hbar"><span class="lbl">${lbl}</span><span><span class="bar" style="display:block;width:${(v / maxE * 100).toFixed(1)}%;background:${cor}"></span></span><span class="num">${mtep(v)}</span></div>`;
+      const fosseis = FOSSEIS.map(([k, nome]) => {
+        const x = e[k];
+        if (!x || !(Math.max(x.p || 0, x.c || 0) >= maxE * 0.01)) return '';   // combustível irrelevante para o país
+        const sit = x.p != null && x.c > 0 ? autoFmt(x.p / x.c) : x.p != null ? 'sem dado de consumo' : 'sem dado de produção';
+        const obs = [x.mundo >= 0.5 ? `${nf(x.mundo, 1)}% da produção mundial` : '',
+          x.pVelho ? `produção de ${x.pAno}, último dado disponível` : ''].filter(Boolean).join(' · ');
+        return `<div class="en-fuel"><div class="meter-top"><span class="name">${nome} <span class="yr">${x.cAno || x.pAno}</span></span><span class="val">${sit}</span></div>
+          ${bar('Produção', x.p, 'var(--flow-out)')}${bar('Consumo', x.c, 'var(--flow-in)')}${obs ? `<div class="sub2">${obs}</div>` : ''}</div>`;
+      }).join('');
+      if (fosseis) h += `<div class="sec"><h3>Energia: petróleo, gás e carvão</h3>${fosseis}
+        ${e.pc ? `<div class="saldo">Energia consumida por pessoa: <b>${nf(e.pc)} kWh</b> por ano <span class="yr">${e.pcAno}</span></div>` : ''}</div>`;
+    }
+    if (c) {
+      const partes = [c.xPct != null ? `<b>${nf(c.xPct, c.xPct < 10 ? 1 : 0)}%</b> das exportações` : '', c.mPct != null ? `<b>${nf(c.mPct, c.mPct < 10 ? 1 : 0)}%</b> das importações` : ''].filter(Boolean).join(' e ');
+      h += `<div class="sec"><h3>Combustíveis no comércio exterior ${yr(p, 'comb')}</h3>
+        <div class="saldo">Petróleo, gás e carvão são ${partes} de bens.</div>
+        ${c.saldo != null ? `<div class="saldo">Saldo estimado: <b>${signedUsd(c.saldo)}</b> (${c.saldo >= 0 ? 'exportador líquido' : 'importador líquido'})</div>` : ''}</div>`;
+    }
+    if (e && e.elec && e.elec.mix.length) {
+      const top = e.elec.mix.slice(0, 5);
+      h += `<div class="sec"><h3>De onde vem a eletricidade <span class="yr">${e.elec.ano}</span></h3>${top.map(x =>
+        `<div class="hbar wide"><span class="lbl">${esc(x.nome)}</span><span><span class="bar" style="display:block;width:${Math.max(2, x.pct / top[0].pct * 100).toFixed(1)}%;background:var(--accent)"></span></span><span class="num">${nf(x.pct, x.pct < 10 ? 1 : 0)}%</span></div>`).join('')}
+        <div class="saldo">Baixo carbono (nuclear + renováveis): <b>${e.elec.limpa}%</b></div></div>`;
+    }
+    return h;
+  }
+
   function perfilHTML(p) {
     const tile = (k, v, key) => `<div class="tile"><div class="k">${k} ${yr(p, key)}</div><div class="v">${v}</div></div>`;
     const maxT = Math.max(p.exp || 0, p.imp || 0) || 1;
@@ -431,7 +491,7 @@
         ${tile('Valor da bolsa', usd(p.mcap), 'mcap')}${tile('População', popFmt(p.pop), 'pop')}
       </div>
       <div class="sec"><h3>Política</h3>${pol}</div>
-      ${conf}${rel}${emp}${trade}${prod}
+      ${conf}${energiaHTML(p)}${rel}${emp}${trade}${prod}
       ${parceiros('Para onde exporta', p.parcExp, 'out', '→', p)}
       ${parceiros('De onde importa', p.parcImp, 'in', '←', p)}
       <button type="button" class="btn" data-tab="comparar">Comparar com outro país</button>
@@ -446,6 +506,9 @@
       ['PIB nominal', p => p.gdp, usd], ['PIB per capita', p => p.gdppc, usdPc], ['Valor da bolsa', p => p.mcap, usd],
       ['População', p => p.pop, popFmt], ['Exportações', p => p.exp, usd], ['Importações', p => p.imp, usd],
       ['Risco de tensão política', p => p.risco, v => `${v}/100`],
+      ['Produção de petróleo', prodDe('oil'), mtep], ['Produção de gás natural', prodDe('gas'), mtep],
+      ['Combustíveis nas exportações', p => p.comb ? p.comb.xPct : null, v => `${nf(v, v < 10 ? 1 : 0)}%`],
+      ['Eletricidade de baixo carbono', limpaDe, v => `${v}%`],
     ];
     const line = (cls, v, max, fmt) => `<div class="cmp-line"><span>${v == null ? '' : `<span class="bar ${cls}" style="display:block;width:${(v / max * 100).toFixed(1)}%"></span>`}</span><span class="num">${v == null ? '—' : esc(fmt(v))}</span></div>`;
     const rows = metr.map(([nome, get, fmt]) => {

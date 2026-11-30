@@ -171,6 +171,9 @@ button, input, select { font: inherit; color: inherit; }
 .hbar .bar { height: 8px; border-radius: 0 4px 4px 0; min-width: 2px; }
 .hbar .num { font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
 .saldo { margin-top: 4px; color: var(--text-2); }
+.en-fuel { margin-bottom: 12px; }
+.en-fuel .meter-top .val { font-size: 12px; text-align: right; }
+.en-fuel .sub2 { margin-top: 2px; }
 .saldo b { color: var(--text); }
 
 .flows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
