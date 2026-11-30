@@ -9,39 +9,7 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-### A-04 · Ranking completo
-- **Porte:** P · **Modelo:** Sonnet 5.5
-- **Branch:** `loop/a-04-ranking-completo`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/1
-- **O que faz:** o ranking ganha o botão "Ver todos", que abre a lista inteira da camada, e o perfil mostra a posição do país na camada atual.
-- **Como testar:** sem país selecionado, clicar em "Ver todos (168)" e rolar a lista; trocar para "Espectro político" e ver a lista única numerada; abrir o Brasil e conferir "11º de 168 em PIB nominal" abaixo do nome.
-- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Fable 5.2 (conferência no navegador)
-- [x] Botão "Ver todos" expande a lista inteira da camada atual, com rolagem.
-- [x] Com um país selecionado, o perfil mostra a posição dele na camada atual (ex.: "9º de 168").
-- [x] Funciona nas camadas sequenciais e nas divergentes.
-
-### A-05 · Busca melhor
-- **Porte:** M · **Modelo:** Opus 5.5
-- **Branch:** `loop/a-05-busca-melhor`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/2
-- **O que faz:** a busca ganha uma lista de sugestões própria, com bandeira, que acha por trecho do nome, sem acento, e pelo código do país.
-- **Como testar:** digitar "guine" e percorrer com as setas e Enter; digitar "BR", "bra" e "usa"; no celular, tocar numa sugestão.
-- **Feito por:** Opus 5.5 (implementação), Fable 5.2 (revisão e conferência no navegador)
-- [x] Lista de sugestões própria, com bandeira, navegável por setas e Enter.
-- [x] Acha por trecho do nome, sem acento, e pelo código (BR, BRA).
-- [x] Funciona por toque em 375 px.
-
-### A-07 · Camada de gasto militar
-- **Porte:** G · **Modelo:** Fable 5.2
-- **Branch:** `loop/a-07-gasto-militar`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/3
-- **O que faz:** duas camadas novas mostram o gasto militar de cada país, em dólares e como parte do PIB, com dados do SIPRI (via Banco Mundial) em 149 países; o número também aparece no perfil e no comparador.
-- **Como testar:** escolher "Gasto militar" e "Gasto militar (% do PIB)" em "Sociedade e política"; abrir o Brasil e a Costa Rica e ver a seção "Gasto militar"; conferir as duas linhas novas em "Comparar" e o SIPRI em "Fontes".
-- **Feito por:** Fable 5.2 (implementação e conferência no navegador), Opus 5.5 (revisão)
-- [x] Novos campos via `build-data.mjs`: gasto militar em US$ e em % do PIB (Banco Mundial, dados do SIPRI).
-- [x] Duas camadas novas no grupo "Sociedade e política", com legenda, ranking e fonte em "Fontes".
-- [x] Aparece no perfil do país e no comparador.
-- [x] Depende de A-01.
+_(vazio)_
 
 ## Prontas
 
@@ -97,8 +65,28 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Comparar mais de dois países.
 - Gargalos marítimos com a fatia do comércio mundial que passa por cada um.
 - Histórias guiadas: textos curtos que explicam um tema e movem o mapa.
+- Cores das camadas: hoje quase tudo é vermelho ou azul, e isso confunde quando se troca de camada ou se olha um marcador. Estudar paletas diferentes por camada, sem perder a leitura para daltônicos. (pedido em 2026-11-30)
+- Ranking das camadas de dois lados (ex.: saldo comercial de combustíveis): poder abrir "ver todos" só de um lado, só importadores ou só exportadores. A visão inicial com as duas colunas continua; o detalhe é que hoje, para ver quem vem depois dos primeiros de um lado, é preciso rolar a lista inteira. (pedido em 2026-11-30)
 
 ## Feito
+
+### A-07 · Camada de gasto militar
+- **Aprovada em:** 2026-11-30
+- **Feito por:** Fable 5.2 (implementação), Opus 5.5 (revisão)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/3
+- **O que faz:** duas camadas novas mostram o gasto militar de cada país, em dólares e como parte do PIB, com dados do SIPRI em 149 países; o número também aparece no perfil e no comparador.
+
+### A-05 · Busca melhor
+- **Aprovada em:** 2026-11-30
+- **Feito por:** Opus 5.5 (implementação), Fable 5.2 (revisão)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/2
+- **O que faz:** a busca tem uma lista de sugestões própria, com bandeira, que acha por trecho do nome, sem acento, e pelo código do país.
+
+### A-04 · Ranking completo
+- **Aprovada em:** 2026-11-30
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/1
+- **O que faz:** o botão "Ver todos" abre a lista inteira da camada, e o perfil mostra a posição do país na camada atual.
 
 ### A-03 · Layout de celular
 - **Aprovada em:** 2026-11-29
