@@ -36,7 +36,7 @@ try {
 }
 if (!D || typeof D !== 'object') { console.error('ERRO  data.js não define window.ATLAS'); process.exit(1); }
 
-for (const k of ['paises', 'fluxos', 'conflitos', 'gargalos', 'categoriasRel']) {
+for (const k of ['paises', 'fluxos', 'conflitos', 'gargalos', 'categoriasRel', 'categoriasRegime']) {
   if (!Array.isArray(D[k])) erro(`ATLAS.${k} deveria ser uma lista`);
 }
 if (erros.length) finish();
@@ -79,6 +79,9 @@ for (const p of D.paises) {
   pct(onde, 'risco', p.risco);
   pct(onde, 'relPct', p.relPct);
   if (p.rel != null && !D.categoriasRel.includes(p.rel)) erro(`${onde}: religião "${p.rel}" não está em categoriasRel`);
+  if (p.regime != null && !(D.categoriasRegime || []).includes(p.regime)) erro(`${onde}: regime "${p.regime}" não está em categoriasRegime`);
+  faixa(onde, 'dem', p.dem, 0, 1);
+  for (const k of ['regime', 'dem']) if (p[k] != null && !(p.ano && p.ano[k])) erro(`${onde}: "${k}" sem o ano do dado`);
 
   if (p.voto) { pct(onde, 'voto.eua', p.voto.eua); pct(onde, 'voto.china', p.voto.china); }
   if (p.gov) { faixa(onde, 'gov.eco', p.gov.eco, -1, 1); faixa(onde, 'gov.soc', p.gov.soc, -1, 1); naoNeg(onde, 'gov.n', p.gov.n); }
@@ -173,7 +176,7 @@ else meta.fontes.forEach((f, i) => { if (!f.o || !f.f) erro(`meta.fontes[${i}]: 
 const TEXTO_MAX = 320;
 if (meta.wikidataEm != null && !/^\d{4}-\d{2}-\d{2}$/.test(meta.wikidataEm)) erro(`meta.wikidataEm inválido (${meta.wikidataEm})`);
 if (!D.conceitos) aviso('sem "conceitos": o botão "?" não terá explicações');
-else for (const k of ['gov', 'pol', 'dim', 'alin', 'risco']) if (!D.conceitos[k]) erro(`conceitos: falta a explicação "${k}", usada no perfil`);
+else for (const k of ['gov', 'pol', 'dim', 'alin', 'risco', 'regime', 'dem']) if (!D.conceitos[k]) erro(`conceitos: falta a explicação "${k}", usada no perfil`);
 if (D.conceitos) for (const [k, c] of Object.entries(D.conceitos)) {
   const onde = `conceitos.${k}`;
   if (!c.titulo) erro(`${onde}: sem título`);
@@ -187,7 +190,7 @@ if (D.conceitos) for (const [k, c] of Object.entries(D.conceitos)) {
 
 /* --------------------------------------------------------------- cobertura */
 const tem = v => v != null && !(Array.isArray(v) && !v.length);
-const CAMPOS = ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct'];
+const CAMPOS = ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem'];
 const cobertura = Object.fromEntries(CAMPOS.map(k => [k, D.paises.filter(p => tem(p[k])).length]));
 
 let base = null;

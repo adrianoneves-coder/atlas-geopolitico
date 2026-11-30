@@ -54,5 +54,27 @@
       "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators/documentation"
     },
     "conferidoEm": "2026-11-30"
+  },
+  "regime": {
+    "titulo": "Regime político",
+    "oQueMede": "Em qual de quatro tipos de regime o país se encaixa: autocracia fechada, autocracia eleitoral, democracia eleitoral ou democracia liberal. É a classificação \"Regimes of the World\", de cientistas políticos, aplicada pelo Our World in Data às avaliações de especialistas do V-Dem.",
+    "comoLer": "Autocracia fechada: não se escolhe o governo em eleições com vários partidos. Autocracia eleitoral: há eleições, mas faltam liberdades que as tornem livres e justas. Democracia eleitoral: eleições livres e justas. Democracia liberal: além disso, direitos individuais e limites ao Executivo.",
+    "limites": "A classificação reduz um país inteiro a uma de quatro caixas, e quem está perto da fronteira entre duas pode mudar de um ano para outro. Depende do julgamento de especialistas. A categoria é a do último ano publicado, que aparece ao lado.",
+    "fonte": {
+      "nome": "V-Dem (Varieties of Democracy), via Our World in Data",
+      "url": "https://ourworldindata.org/grapher/political-regime"
+    },
+    "conferidoEm": "2026-11-30"
+  },
+  "dem": {
+    "titulo": "Índice de democracia eleitoral",
+    "oQueMede": "O quanto os governantes são escolhidos em eleições livres e justas, com voto amplo e com liberdade de associação e de expressão. É um índice do V-Dem, de 0 a 1.",
+    "comoLer": "Quanto mais perto de 1, mais democrático nesse sentido. Junta cinco medidas: cargos eleitos, eleições livres e justas, liberdade de expressão, liberdade de associação e parcela dos adultos com direito a voto.",
+    "limites": "É uma visão estreita de democracia, centrada nas instituições eleitorais: não mede, por exemplo, limites ao Executivo nem igualdade perante a lei. Baseia-se principalmente em avaliações de especialistas. O Atlas mostra a estimativa central.",
+    "fonte": {
+      "nome": "V-Dem (Varieties of Democracy), via Our World in Data",
+      "url": "https://ourworldindata.org/grapher/electoral-democracy-index"
+    },
+    "conferidoEm": "2026-11-30"
   }
 }

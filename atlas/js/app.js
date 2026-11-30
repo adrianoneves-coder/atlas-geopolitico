@@ -56,6 +56,8 @@
     'Cristianismo': '#3987e5', 'Islã': '#199e70', 'Hinduísmo': '#d95926',
     'Budismo': '#f0d98c', 'Judaísmo': '#e3b4f0', 'Sem religião': '#6f6e69', 'Outras religiões': '#a8876a',
   };
+  // Regime político: do mais fechado ao mais aberto, com tons dos dois polos da paleta divergente.
+  const REGIME_COR = { 'Autocracia fechada': DIV_NEG[2], 'Autocracia eleitoral': DIV_NEG[3], 'Democracia eleitoral': DIV_POS[3], 'Democracia liberal': DIV_POS[2] };
   const CONF = {
     guerra:   { nome: 'Guerra', leg: 'Guerra (1.000+ mortes/ano)', cor: STATUS.critical },
     conflito: { nome: 'Violência organizada', leg: 'Violência organizada (100+ mortes/ano)', cor: STATUS.serious },
@@ -87,6 +89,7 @@
   const limpaDe = p => p.en && p.en.elec ? p.en.elec.limpa : null;
   const combSaldo = p => p.comb ? p.comb.saldo : null;
   const pibPct = v => `${nf(v, v < 10 ? 1 : 0)}% do PIB`;
+  const demFmt = v => `${nf(v, 2)} de 1`;
 
   const LAYERS = [
     { id: 'gdp', grupo: 'Economia', nome: 'PIB nominal', tipo: 'seq', stops: SEQ_BLUE, get: p => p.gdp, fmt: usd, ...logScale(p => p.gdp, usdShort),
@@ -112,13 +115,17 @@
       log: true, nota: 'só os produtores listados um a um pelo Energy Institute' },
     { id: 'limpa', grupo: 'Energia', nome: 'Eletricidade de baixo carbono', tipo: 'seq', stops: SEQ_BLUE, get: limpaDe, t: v => v / 100,
       fmt: v => `${v}%`, ticks: ['0%', '50%', '100%'], nota: 'nuclear + renováveis na geração de eletricidade · Ember' },
-    { id: 'rel', grupo: 'Sociedade e política', nome: 'Religião predominante', tipo: 'cat', get: p => p.rel, fmt: (v, p) => p && p.relPct ? `${v} (${nf(p.relPct)}%)` : v,
+    { id: 'rel', grupo: 'Sociedade e política', nome: 'Religião predominante', tipo: 'cat', cats: D.categoriasRel, cores: REL_COR, get: p => p.rel, fmt: (v, p) => p && p.relPct ? `${v} (${nf(p.relPct)}%)` : v,
       nota: 'maior grupo religioso em 2020 · Pew Research' },
     { id: 'pol', grupo: 'Sociedade e política', nome: 'Espectro político', tipo: 'div', get: p => p.pol, t: v => v, fmt: polLabel,
       polos: ['Esquerda', 'Centro', 'Direita'], rk: ['Mais à esquerda', 'Mais à direita'], nota: 'posição do partido no poder · pesquisas com especialistas (e Wikidata onde faltam)' },
     { id: 'alin', grupo: 'Sociedade e política', nome: 'Alinhamento EUA ↔ China', tipo: 'div', get: p => p.alin, t: v => v, fmt: alinLabel,
       polos: ['China', 'No meio', 'EUA'], rk: ['Votam mais com a China', 'Votam mais com os EUA'],
       rkGet: p => p.voto ? p.voto.eua - p.voto.china : p.alin * 200, rkFmt: p => p.voto ? `EUA ${p.voto.eua}% · China ${p.voto.china}%` : alinLabel(p.alin, p), nota: `com quem o país vota na Assembleia Geral da ONU (${D.meta.onu.ano})` },
+    { id: 'regime', grupo: 'Sociedade e política', nome: 'Regime político', tipo: 'cat', cats: D.categoriasRegime || [], cores: REGIME_COR, get: p => p.regime, fmt: v => v,
+      nota: 'classificação Regimes of the World · V-Dem' },
+    { id: 'dem', grupo: 'Sociedade e política', nome: 'Índice de democracia eleitoral', tipo: 'seq', stops: SEQ_BLUE, get: p => p.dem, t: v => v,
+      fmt: demFmt, ticks: ['0 · menos', '0,5', '1 · mais'], nota: 'eleições livres e justas, voto amplo, liberdades de associação e expressão · V-Dem' },
     { id: 'risco', grupo: 'Sociedade e política', nome: 'Risco de tensão política', tipo: 'seq', stops: SEQ_RISK, get: p => p.risco, t: v => v / 100,
       fmt: v => `${v}/100`, ticks: ['0 · estável', '50', '100 · instável'], nota: 'estabilidade política invertida · Banco Mundial (WGI)' },
     { id: 'mil', grupo: 'Sociedade e política', nome: 'Gasto militar', tipo: 'seq', stops: SEQ_BLUE, get: p => p.mil, fmt: usd, ...logScale(p => p.mil, usdShort),
@@ -155,7 +162,7 @@
     if (v == null || Number.isNaN(v)) return NO_DATA;
     if (lay.tipo === 'seq') return lay.ramp(lay.t(v));
     if (lay.tipo === 'div') return div(clamp(lay.t(v), -1, 1));
-    return REL_COR[v] || NO_DATA;
+    return (lay.cores && lay.cores[v]) || NO_DATA;
   };
   const fmtLayer = p => {
     const lay = L(), v = lay.get(p);
@@ -349,8 +356,8 @@
       scale = `<div class="lg-scale"><div class="lg-bar" style="background:linear-gradient(90deg,${stops.join(',')})"></div>
         <div class="lg-ticks">${lay.polos.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>`;
     } else {
-      const usadas = D.categoriasRel.filter(c => D.paises.some(p => p.rel === c));
-      scale = `<div class="lg-cats">${usadas.map(c => `<span class="lg-item"><i style="background:${REL_COR[c]}"></i>${esc(c)}</span>`).join('')}</div>`;
+      const usadas = lay.cats.filter(c => D.paises.some(p => lay.get(p) === c));
+      scale = `<div class="lg-cats">${usadas.map(c => `<span class="lg-item"><i style="background:${lay.cores[c]}"></i>${esc(c)}</span>`).join('')}</div>`;
     }
     const log = lay.log ? ' <small style="font-weight:400;color:var(--muted)">(escala log)</small>' : '';
     let html = `<div class="lg-block"><span class="lg-title">${esc(lay.nome)}${log}${q(lay.id)}</span>${scale}
@@ -415,11 +422,11 @@
         body = `<div class="rk-cols">${col(lay.rk[0], sorted.slice(0, 6))}${col(lay.rk[1], sorted.slice(-6).reverse())}</div>` + rkToggle(false, list.length);
       }
     } else {
-      const cont = D.categoriasRel.map(c => [c, list.filter(p => p.rel === c).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+      const cont = lay.cats.map(c => [c, list.filter(p => lay.get(p) === c).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
       const max = cont[0][1];
-      body = `<div class="rk">${cont.map(([c, n]) => `<div class="rk-row">
-        <i class="sw" style="background:${REL_COR[c]}"></i><span class="nm">${esc(c)}</span>
-        <span><span class="bar" style="display:block;width:${(n / max * 100).toFixed(1)}%;background:${REL_COR[c]}"></span></span>
+      body = `<div class="rk rk-cat">${cont.map(([c, n]) => `<div class="rk-row">
+        <i class="sw" style="background:${lay.cores[c]}"></i><span class="nm">${esc(c)}</span>
+        <span><span class="bar" style="display:block;width:${(n / max * 100).toFixed(1)}%;background:${lay.cores[c]}"></span></span>
         <span class="num">${n} ${n === 1 ? 'país' : 'países'}</span></div>`).join('')}</div>`;
     }
     return `<div class="rk-title">${lay.tipo === 'cat' ? 'Distribuição' : 'Ranking'} — ${esc(lay.nome)}</div>
@@ -498,6 +505,12 @@
       pol += `<div class="gov">${esc(p.gov.chefe || p.gov.partido)}${p.gov.chefe && p.gov.partido ? ` <small>· ${esc(p.gov.partido)}</small>` : ''}${q('gov')}
         <small class="cargo">${esc(p.gov.cargo || '')}${obs ? ` · ${obs}` : ''}</small></div>`;
     }
+    if (!p.regime) pol += semDado('Regime político', q('regime'));
+    else pol += `<div class="kv regime"><i style="background:${REGIME_COR[p.regime]}"></i><span>Regime político: <b>${esc(p.regime)}</b> ${yr(p, 'regime')}${q('regime')}</span></div>`;
+    if (p.dem == null) pol += semDado('Índice de democracia eleitoral', q('dem'));
+    else pol += `<div class="meter"><div class="meter-top"><span class="name">Índice de democracia eleitoral ${yr(p, 'dem')}${q('dem')}</span>
+          <span class="val">${esc(demFmt(p.dem))}</span></div>
+        <div class="track"><span class="fill" style="width:${(p.dem * 100).toFixed(0)}%;background:var(--accent)"></span></div></div>`;
     pol += meterDiv('Espectro político', p.pol == null ? '' : polLabel(p.pol), p.pol, ['Esquerda', 'Direita'], '', q('pol'));
     if (p.pol == null) pol += `<div class="sub2 porque">${esc(semEspectro(p))}</div>`;
     if (p.pol != null) {
@@ -574,6 +587,7 @@
     const metr = [
       ['PIB nominal', p => p.gdp, usd], ['PIB per capita', p => p.gdppc, usdPc], ['Valor da bolsa', p => p.mcap, usd],
       ['População', p => p.pop, popFmt], ['Exportações', p => p.exp, usd], ['Importações', p => p.imp, usd],
+      ['Índice de democracia eleitoral', p => p.dem, v => nf(v, 2)],
       ['Risco de tensão política', p => p.risco, v => `${v}/100`],
       ['Gasto militar', p => p.mil, usd], ['Gasto militar (% do PIB)', p => p.milPct, v => `${nf(v, v < 10 ? 1 : 0)}%`],
       ['Produção de petróleo', prodDe('oil'), mtep], ['Produção de gás natural', prodDe('gas'), mtep],
@@ -591,6 +605,7 @@
       <div class="track">${mark('a', a[key])}${mark('b', b[key])}</div>
       <div class="poles"><span>${esc(polos[0])}</span><span>${esc(polos[1])}</span></div>
       <div class="duo-vals"><span><i style="background:var(--series-a)"></i>${a[key] == null ? 'sem dado' : esc(lab(a[key], a))}</span><span><i style="background:var(--series-b)"></i>${b[key] == null ? 'sem dado' : esc(lab(b[key], b))}</span></div></div>`;
+    const regLine = (p, cor) => `<div class="kv" style="margin-top:4px"><i style="background:${cor};border-radius:50%"></i><span>${p.regime ? `${esc(p.regime)} ${yr(p, 'regime')}` : '<small>sem dado</small>'}</span></div>`;
     const relLine = (p, cor) => `<div class="kv" style="margin-top:4px"><i style="background:${cor};border-radius:50%"></i><span>${p.rel ? `${esc(p.rel)} <small>· ${esc(p.relDet || '')}</small>` : '<small>sem dado</small>'}</span></div>`;
     return `
       <div class="cmp-pick">
@@ -603,6 +618,7 @@
         ${duo('Espectro político', 'pol', ['Esquerda', 'Direita'], polLabel)}
         ${duo('Votos na ONU', 'alin', ['China', 'EUA'], alinLabel)}
       </div>
+      <div class="sec"><h3>Regime político</h3>${regLine(a, 'var(--series-a)')}${regLine(b, 'var(--series-b)')}</div>
       <div class="sec"><h3>Religião predominante</h3>${relLine(a, 'var(--series-a)')}${relLine(b, 'var(--series-b)')}</div>
       <p class="note">Barras na mesma escala dentro de cada indicador.</p>`;
   }
@@ -1112,7 +1128,7 @@
   let ap = null;            // apresentação em curso: { passos, i, antes, timer, inicio, restante, pausado, fim }
   let apCarregando = false;
   // ano do dado de cada camada (só as que guardam o ano por país em p.ano)
-  const ANO_CAMADA = { gdp: 'gdp', gdppc: 'gdppc', mcap: 'mcap', saldo: 'exp', comb: 'comb', rel: 'rel', alin: 'alin', risco: 'risco', mil: 'mil', milpib: 'milPct' };
+  const ANO_CAMADA = { gdp: 'gdp', gdppc: 'gdppc', mcap: 'mcap', saldo: 'exp', comb: 'comb', rel: 'rel', alin: 'alin', risco: 'risco', mil: 'mil', milpib: 'milPct', regime: 'regime', dem: 'dem' };
   const apBox = $('#apres'), apMsg = $('#apres-msg');
   let apMsgTimer = 0;
 
@@ -1148,8 +1164,8 @@
   // régua de cores da camada, com os rótulos das pontas (a mesma escala da legenda)
   function apEscala(lay) {
     if (lay.tipo === 'cat') {
-      const usadas = D.categoriasRel.filter(c => D.paises.some(p => p.rel === c));
-      return `<div class="ap-cats">${usadas.map(c => `<span><i style="background:${REL_COR[c]}"></i>${esc(c)}</span>`).join('')}</div>`;
+      const usadas = lay.cats.filter(c => D.paises.some(p => lay.get(p) === c));
+      return `<div class="ap-cats">${usadas.map(c => `<span><i style="background:${lay.cores[c]}"></i>${esc(c)}</span>`).join('')}</div>`;
     }
     const stops = lay.tipo === 'seq' ? lay.stops : [...DIV_NEG].reverse().concat(DIV_POS.slice(1));
     const pontas = lay.tipo === 'seq' ? [lay.ticks[0], lay.ticks[lay.ticks.length - 1]] : [lay.polos[0], lay.polos[2]];
