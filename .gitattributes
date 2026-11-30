@@ -1,0 +1,2 @@
+# Arquivos de terceiros: sem conversão de fim de linha, para o SHA-256 anotado em atlas/vendor/LEIAME.md bater em qualquer sistema.
+atlas/vendor/** -text
