@@ -305,6 +305,7 @@
     }
     repaint(); updateArcs();
     renderRight();
+    syncHash();
   }
   const selectA2 = a2 => { const p = byA2.get(a2); if (p) select(featById.get(p.id) || { id: p.id, properties: { name: p.nome } }); };
 
@@ -561,10 +562,56 @@
       <ul>${D.meta.fontes.map(f => `<li><b>${esc(f.o)}</b><span>${f.u ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.f)}</a>` : esc(f.f)}</span></li>`).join('')}</ul>`;
   }
 
+  /* ------------------------------------------------------ link compartilhável */
+  /* O que está na tela fica no #hash da URL, para o link abrir igual em outro lugar.
+     Só entra o que foge do padrão: #pais=BR&camada=og&aba=comparar&vs=AR&sem=flux,garg */
+  const LAYER_PADRAO = 'gdp';
+  let restaurando = false;
+
+  function hashNow() {
+    const q = [], p = state.sel && state.sel.p;
+    if (p) q.push('pais=' + p.a2);
+    if (state.layer !== LAYER_PADRAO) q.push('camada=' + state.layer);
+    if (p && state.tab === 'comparar') { q.push('aba=comparar'); if (state.cmp) q.push('vs=' + state.cmp); }
+    const sem = OVERLAYS.filter(o => !state.show[o.id]).map(o => o.id);
+    if (sem.length) q.push('sem=' + sem.join(','));
+    return q.length ? '#' + q.join('&') : '';
+  }
+  const urlDe = h => h || location.pathname + location.search;
+  // Cada mudança vira uma entrada no histórico: voltar/avançar do navegador desfazem e refazem.
+  function syncHash() {
+    if (restaurando) return;
+    const h = hashNow();
+    if (h !== location.hash) history.pushState(null, '', urlDe(h));
+  }
+  // Lê o hash e põe a tela nesse estado. Valor desconhecido é ignorado (cai no padrão).
+  function applyHash() {
+    const q = new URLSearchParams(location.hash.slice(1));
+    const p = byA2.get((q.get('pais') || '').toUpperCase());
+    const vs = (q.get('vs') || '').toUpperCase();
+    const sem = (q.get('sem') || '').split(',');
+    restaurando = true;
+    try {
+      state.layer = layerById[q.get('camada')] ? q.get('camada') : LAYER_PADRAO;
+      OVERLAYS.forEach(o => { state.show[o.id] = !sem.includes(o.id); });
+      state.tab = p && q.get('aba') === 'comparar' ? 'comparar' : 'perfil';
+      if (p) {
+        // seleciona de novo também quando o globo acabou de carregar e a seleção ainda não aponta para o polígono real
+        const feat = featById.get(p.id);
+        if (!state.sel || state.sel.p !== p || (feat && state.sel.feat !== feat)) selectA2(p.a2);
+        state.cmp = byA2.has(vs) && vs !== p.a2 ? vs : null;
+      } else if (state.sel) select(null);
+      renderLeft(); renderLegend(); renderRight(); repaint(); updateOverlays();
+    } finally { restaurando = false; }
+    const h = hashNow();   // tira da URL o que era inválido, sem criar entrada no histórico
+    if (h !== location.hash) history.replaceState(null, '', urlDe(h));
+  }
+
   /* ---------------------------------------------------------------- eventos */
   function setLayer(id) {
     state.layer = id;
     renderLeft(); renderLegend(); renderRight(); repaint();
+    syncHash();
   }
 
   $('#left').addEventListener('click', e => {
@@ -574,17 +621,18 @@
     else {
       state.show[b.dataset.overlay] = !state.show[b.dataset.overlay];
       renderLeft(); renderLegend(); updateOverlays();
+      syncHash();
     }
   });
   $('#right').addEventListener('click', e => {
     const b = e.target.closest('[data-sel],[data-tab],[data-close]');
     if (!b) return;
     if (b.dataset.sel) selectA2(b.dataset.sel);
-    else if (b.dataset.tab) { state.tab = b.dataset.tab; renderRight(); }
+    else if (b.dataset.tab) { state.tab = b.dataset.tab; renderRight(); syncHash(); }
     else select(null);
   });
   $('#right').addEventListener('change', e => {
-    if (e.target.id === 'cmp-b') { state.cmp = e.target.value; renderRight(); }
+    if (e.target.id === 'cmp-b') { state.cmp = e.target.value; renderRight(); syncHash(); }
   });
 
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -610,14 +658,16 @@
   });
 
   /* ------------------------------------------------------------------- boot */
-  renderLeft(); renderLegend(); renderRight(); renderFontes();
+  applyHash();   // camada, marcadores e país do link já valem para a primeira pintura
+  renderFontes();
   $('#btn-spin').setAttribute('aria-pressed', String(state.spin));
   initGlobe().catch(err => {
     console.error(err);
     const el = $('#loading');
     el.classList.add('err');
     el.textContent = `${err.message || 'Erro ao carregar o mapa.'} O protótipo precisa de internet para baixar o globo.`;
-  });
+  }).then(applyHash);   // com o globo pronto: destaca o país do link e voa até ele
+  addEventListener('popstate', applyHash);
 
   window.__atlas = { state, select: selectA2, setLayer };   // atalho para depurar no console
 })();
