@@ -46,11 +46,16 @@
     <button id="btn-spin" class="chip-btn" type="button" aria-pressed="true">Girar</button>
     <button id="btn-reset" class="chip-btn" type="button">Visão geral</button>
     <button id="btn-fontes" class="chip-btn" type="button" aria-pressed="false">Fontes</button>
+    <button id="btn-apres" class="chip-btn" type="button" title="Apresentar (tecla P)">Apresentar</button>
   </div>
   <section id="fontes" class="panel" hidden></section>
   <!-- explicação de um indicador, aberta pelo botão "?" -->
   <div id="conceito-fundo" hidden></div>
   <section id="conceito" class="panel" role="dialog" aria-modal="true" aria-labelledby="conceito-t" hidden></section>
+
+  <!-- Modo apresentação: faixa de baixo (o conteúdo vem do app.js) e aviso de erro -->
+  <section id="apres" class="panel" aria-label="Apresentação" hidden></section>
+  <div id="apres-msg" class="panel" role="status" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2/dist/globe.gl.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>

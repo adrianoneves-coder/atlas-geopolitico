@@ -1,0 +1,10 @@
+{
+  "titulo": "Gasto militar no mundo",
+  "passos": [
+    { "pais": null, "camada": "mil", "texto": "Quanto cada país gasta com defesa", "duracao": 6 },
+    { "pais": "US", "camada": "mil", "texto": "{pais}: {valor} em gasto militar no ano", "duracao": 7 },
+    { "pais": "CN", "camada": "mil", "texto": "{pais}: {valor} em gasto militar no ano", "duracao": 7 },
+    { "pais": "UA", "camada": "milpib", "texto": "{pais}: gasto militar equivalente a {valor}", "duracao": 7 },
+    { "pais": "BR", "camada": "milpib", "texto": "{pais}: gasto militar equivalente a {valor}", "duracao": 7 }
+  ]
+}
