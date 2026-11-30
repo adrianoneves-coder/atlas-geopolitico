@@ -86,6 +86,7 @@
     : v < 1.05 ? 'produz o que consome' : `produz ${nf(v, 1)}× o que consome`;
   const limpaDe = p => p.en && p.en.elec ? p.en.elec.limpa : null;
   const combSaldo = p => p.comb ? p.comb.saldo : null;
+  const pibPct = v => `${nf(v, v < 10 ? 1 : 0)}% do PIB`;
 
   const LAYERS = [
     { id: 'gdp', grupo: 'Economia', nome: 'PIB nominal', tipo: 'seq', stops: SEQ_BLUE, get: p => p.gdp, fmt: usd, ...logScale(p => p.gdp, usdShort),
@@ -120,6 +121,11 @@
       rkGet: p => p.voto ? p.voto.eua - p.voto.china : p.alin * 200, rkFmt: p => p.voto ? `EUA ${p.voto.eua}% · China ${p.voto.china}%` : alinLabel(p.alin, p), nota: `com quem o país vota na Assembleia Geral da ONU (${D.meta.onu.ano})` },
     { id: 'risco', grupo: 'Sociedade e política', nome: 'Risco de tensão política', tipo: 'seq', stops: SEQ_RISK, get: p => p.risco, t: v => v / 100,
       fmt: v => `${v}/100`, ticks: ['0 · estável', '50', '100 · instável'], nota: 'estabilidade política invertida · Banco Mundial (WGI)' },
+    { id: 'mil', grupo: 'Sociedade e política', nome: 'Gasto militar', tipo: 'seq', stops: SEQ_BLUE, get: p => p.mil, fmt: usd, ...logScale(p => p.mil, usdShort),
+      log: true, nota: 'gasto com defesa no ano, em dólares correntes · SIPRI, via Banco Mundial' },
+    // a escala para em 6% do PIB: acima disso há poucos países (em guerra ou muito militarizados) e eles achatariam o resto
+    { id: 'milpib', grupo: 'Sociedade e política', nome: 'Gasto militar (% do PIB)', tipo: 'seq', stops: SEQ_BLUE, get: p => p.milPct, t: v => v / 6,
+      fmt: pibPct, ticks: ['0%', '3%', '6% ou mais'], nota: 'gasto com defesa como parte da economia · SIPRI, via Banco Mundial' },
   ];
   LAYERS.forEach(L => { if (L.stops) L.ramp = ramp(L.stops); });
   const layerById = Object.fromEntries(LAYERS.map(L => [L.id, L]));
@@ -505,6 +511,18 @@
         <span><b>${nf(p.conf.mortes)}</b> mortes em ${nf(p.conf.eventos)} eventos registrados</span></div>
         ${p.conf.principais.length ? `<div class="sub2">${p.conf.principais.map(esc).join(' · ')}</div>` : ''}</div>` : '';
 
+    let mil = '';
+    if (p.mil != null || p.milPct != null) {
+      // os dois números vêm de indicadores separados: se os anos forem diferentes, o do percentual aparece ao lado dele
+      const anoPct = p.mil != null && p.ano.milPct !== p.ano.mil ? ` ${yr(p, 'milPct')}` : '';
+      const pctTxt = p.milPct != null ? `<b>${pibPct(p.milPct)}</b>${anoPct}` : '';
+      const txt = p.mil === 0 ? 'A fonte registra <b>gasto militar zero</b> no ano.'
+        : p.mil != null ? `<b>${usd(p.mil)}</b> no ano${pctTxt ? `, o equivalente a ${pctTxt}` : ''}.`
+        : `${pctTxt}.`;
+      mil = `<div class="sec"><h3>Gasto militar ${yr(p, p.mil != null ? 'mil' : 'milPct')}</h3>
+        <div class="saldo">${txt}</div><div class="sub2">Fonte: SIPRI, via Banco Mundial</div></div>`;
+    }
+
     const rel = p.rel ? `<div class="sec"><h3>Religião predominante ${yr(p, 'rel')}</h3>
         <div class="kv"><i style="background:${REL_COR[p.rel]}"></i><span>${esc(p.rel)}</span></div>
         ${p.relDet ? `<div class="sub2">${esc(p.relDet)}</div>` : ''}</div>` : '';
@@ -526,7 +544,7 @@
         ${tile('Valor da bolsa', usd(p.mcap), 'mcap')}${tile('População', popFmt(p.pop), 'pop')}
       </div>
       <div class="sec"><h3>Política</h3>${pol}</div>
-      ${conf}${energiaHTML(p)}${rel}${emp}${trade}${prod}
+      ${conf}${mil}${energiaHTML(p)}${rel}${emp}${trade}${prod}
       ${parceiros('Para onde exporta', p.parcExp, 'out', '→', p)}
       ${parceiros('De onde importa', p.parcImp, 'in', '←', p)}
       <button type="button" class="btn" data-tab="comparar">Comparar com outro país</button>
@@ -541,6 +559,7 @@
       ['PIB nominal', p => p.gdp, usd], ['PIB per capita', p => p.gdppc, usdPc], ['Valor da bolsa', p => p.mcap, usd],
       ['População', p => p.pop, popFmt], ['Exportações', p => p.exp, usd], ['Importações', p => p.imp, usd],
       ['Risco de tensão política', p => p.risco, v => `${v}/100`],
+      ['Gasto militar', p => p.mil, usd], ['Gasto militar (% do PIB)', p => p.milPct, v => `${nf(v, v < 10 ? 1 : 0)}%`],
       ['Produção de petróleo', prodDe('oil'), mtep], ['Produção de gás natural', prodDe('gas'), mtep],
       ['Combustíveis nas exportações', p => p.comb ? p.comb.xPct : null, v => `${nf(v, v < 10 ? 1 : 0)}%`],
       ['Eletricidade de baixo carbono', limpaDe, v => `${v}%`],

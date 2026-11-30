@@ -72,7 +72,8 @@ for (const p of D.paises) {
   }
   coord(onde, p);
 
-  for (const k of ['pop', 'gdp', 'gdppc', 'mcap', 'exp', 'imp']) naoNeg(onde, k, p[k]);
+  for (const k of ['pop', 'gdp', 'gdppc', 'mcap', 'exp', 'imp', 'mil']) naoNeg(onde, k, p[k]);
+  pct(onde, 'milPct', p.milPct);
   faixa(onde, 'pol', p.pol, -1, 1);
   faixa(onde, 'alin', p.alin, -1, 1);
   pct(onde, 'risco', p.risco);
@@ -170,7 +171,7 @@ else meta.fontes.forEach((f, i) => { if (!f.o || !f.f) erro(`meta.fontes[${i}]: 
 
 /* --------------------------------------------------------------- cobertura */
 const tem = v => v != null && !(Array.isArray(v) && !v.length);
-const CAMPOS = ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb'];
+const CAMPOS = ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct'];
 const cobertura = Object.fromEntries(CAMPOS.map(k => [k, D.paises.filter(p => tem(p[k])).length]));
 
 let base = null;
