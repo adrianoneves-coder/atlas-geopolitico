@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas Geopolítico — protótipo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="globe" aria-label="Globo interativo"></div>
+  <div id="loading">Carregando o mapa…</div>
+
+  <!-- Painel esquerdo: marca, busca, camadas -->
+  <aside id="left" class="panel">
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>Atlas Geopolítico</h1>
+        <p>protótipo · dados públicos</p>
+      </div>
+    </header>
+
+    <label class="search">
+      <span class="sr-only">Buscar país</span>
+      <input id="search" type="search" list="paises-list" placeholder="Buscar país…" autocomplete="off">
+      <datalist id="paises-list"></datalist>
+    </label>
+
+    <div id="layers"></div>
+
+    <h2 class="group-title">Marcadores</h2>
+    <div id="overlays"></div>
+  </aside>
+
+  <!-- Painel direito: ranking / perfil do país / comparador -->
+  <aside id="right" class="panel"></aside>
+
+  <!-- Legenda -->
+  <footer id="legend" class="panel"></footer>
+
+  <div id="topbar">
+    <button id="btn-spin" class="chip-btn" type="button" aria-pressed="true">Girar</button>
+    <button id="btn-reset" class="chip-btn" type="button">Visão geral</button>
+    <button id="btn-fontes" class="chip-btn" type="button" aria-pressed="false">Fontes</button>
+  </div>
+  <section id="fontes" class="panel" hidden></section>
+
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2/dist/globe.gl.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

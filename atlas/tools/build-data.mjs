@@ -1,0 +1,675 @@
+#!/usr/bin/env node
+/* ============================================================================
+   Atlas Geopolítico — coleta de dados reais
+   ----------------------------------------------------------------------------
+   Uso:   node atlas/tools/build-data.mjs            (usa o cache quando existe)
+          node atlas/tools/build-data.mjs --refresh  (baixa tudo de novo)
+   Saída: atlas/js/data.js   (lido pelo app)
+          atlas/data/cache/  (respostas resumidas de cada fonte)
+   Sem dependências: só Node 18+ (fetch nativo). Nenhuma chave de API.
+
+   Fontes (detalhes no documento "Atlas Geopolítico — fontes de dados"):
+     Banco Mundial (WDI + WGI) · FMI/WEO via DBnomics · WITS (dados do UN Comtrade)
+     UCDP Candidate Events · Votos na ONU (Bailey, Strezhnev, Voeten)
+     Global Party Survey 2019 · ParlGov · Party Facts
+     Wikidata · Our World in Data / Pew · world-countries · world-atlas
+   ========================================================================== */
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const CACHE = path.join(ROOT, 'data', 'cache');
+const REFRESH = process.argv.includes('--refresh');
+const UA = 'atlas-data-builder/0.1 (prototipo pessoal, uso nao comercial)';
+const HOJE = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);   // data local
+const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const round = (v, d = 2) => v == null ? null : Math.round(v * 10 ** d) / 10 ** d;
+const sig = (v, n = 4) => v == null ? null : Number(v.toPrecision(n));
+
+/* ------------------------------------------------------------------ rede */
+async function get(url, { as = 'json', headers = {}, tries = 5, timeout = 120000 } = {}) {
+  let last;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(url, { headers: { 'User-Agent': UA, ...headers }, signal: AbortSignal.timeout(timeout) });
+      if (r.status === 404) { const e = new Error('404'); e.status = 404; throw e; }
+      if (r.status === 429 || r.status >= 500) throw new Error(`http ${r.status}`);
+      if (!r.ok) { const e = new Error(`http ${r.status}`); e.status = r.status; throw e; }
+      return as === 'json' ? await r.json() : await r.text();
+    } catch (e) {
+      last = e;
+      if (e.status && e.status < 500 && e.status !== 429) throw e;
+      await sleep(4000 * (i + 1));
+    }
+  }
+  throw last;
+}
+async function cached(name, fn) {
+  const f = path.join(CACHE, name);
+  if (!REFRESH) { try { return JSON.parse(await fs.readFile(f, 'utf8')); } catch { /* sem cache */ } }
+  let v;
+  try { v = await fn(); }
+  catch (e) {
+    // fonte fora do ar durante um --refresh: melhor o dado antigo do que nenhum
+    try { const old = JSON.parse(await fs.readFile(f, 'utf8')); log(`  AVISO: ${name} não atualizou (${e.message}); usando o cache anterior`); return old; }
+    catch { throw e; }
+  }
+  await fs.mkdir(path.dirname(f), { recursive: true });
+  await fs.writeFile(f, JSON.stringify(v));
+  return v;
+}
+async function pool(items, n, fn) {
+  const out = new Array(items.length); let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => {
+    while (i < items.length) { const k = i++; out[k] = await fn(items[k], k); }
+  }));
+  return out;
+}
+function parseCSV(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+    else if (c !== '\r') cur += c;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  const head = rows.shift();
+  return rows.filter(r => r.length === head.length).map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+/* ------------------------------------------------------- 1. lista de países */
+// nomes mais usuais no Brasil onde o padrão do sistema (CLDR) fica estranho
+const NOMES = { CD: 'RD Congo', CG: 'Congo', MM: 'Mianmar', BF: 'Burkina Faso', PS: 'Palestina', CZ: 'Tchéquia', BA: 'Bósnia e Herzegovina', TT: 'Trinidad e Tobago' };
+async function loadCountries() {
+  const atlas = await cached('world-atlas-ids.json', async () => {
+    const w = await get('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
+    return w.objects.countries.geometries.map(g => ({ id: g.id, name: g.properties.name }));
+  });
+  const wc = await cached('world-countries.json', async () => {
+    const all = await get('https://cdn.jsdelivr.net/npm/world-countries@5/countries.json');
+    return all.map(c => ({ ccn3: c.ccn3, cca2: c.cca2, cca3: c.cca3, latlng: c.latlng, region: c.region, sub: c.subregion,
+      names: [c.name.common, c.name.official, ...(c.altSpellings || [])] }));
+  });
+  const pt = new Intl.DisplayNames(['pt-BR'], { type: 'region' });
+  const byNum = new Map(wc.filter(c => c.ccn3).map(c => [c.ccn3, c]));
+  const paises = [];
+  for (const g of atlas) {
+    const c = g.id && byNum.get(g.id);
+    if (!c) continue;                       // Kosovo, Chipre do Norte, Somalilândia: sem código ISO no mapa
+    if (c.cca2 === 'AQ') continue;          // Antártida
+    paises.push({ id: g.id, a2: c.cca2, a3: c.cca3, nome: NOMES[c.cca2] || pt.of(c.cca2) || g.name, lat: c.latlng[0], lng: c.latlng[1], regiao: c.sub || c.region, ano: {} });
+  }
+  const nameIdx = new Map();
+  for (const c of wc) for (const n of c.names) if (n && n.length > 3) nameIdx.set(n.toLowerCase(), c.cca3);
+  return { paises, nameIdx };
+}
+
+/* ------------------------------------------------------------ 2. Banco Mundial */
+const WB = {
+  gdp:   ['NY.GDP.MKTP.CD', v => v / 1e9],
+  gdppc: ['NY.GDP.PCAP.CD', v => v],
+  pop:   ['SP.POP.TOTL', v => v / 1e6],
+  mcap:  ['CM.MKT.LCAP.CD', v => v / 1e9],
+  exp:   ['TX.VAL.MRCH.CD.WT', v => v / 1e9],
+  imp:   ['TM.VAL.MRCH.CD.WT', v => v / 1e9],
+  wgi:   ['GOV_WGI_PV.EST', v => v],
+};
+const ANO_MIN = 2019;   // valor mais antigo que isso é tratado como "sem dado"
+async function loadWorldBank() {
+  const out = {};
+  for (const [key, [ind]] of Object.entries(WB)) {
+    out[key] = await cached(`wb-${ind}.json`, async () => {
+      const rows = [];
+      for (let page = 1; ; page++) {
+        const j = await get(`https://api.worldbank.org/v2/country/all/indicator/${ind}?format=json&mrnev=1&per_page=400&page=${page}`);
+        if (!Array.isArray(j) || !j[1]) break;
+        for (const r of j[1]) if (r.value != null && r.countryiso3code) rows.push([r.countryiso3code, Number(r.date), r.value]);
+        if (page >= j[0].pages) break;
+      }
+      return { atualizado: HOJE, rows };
+    });
+    log(`Banco Mundial ${ind}: ${out[key].rows.length} valores`);
+  }
+  return out;
+}
+
+/* ------------------------------------------- 3. FMI/WEO via DBnomics (lacunas) */
+const WEO = 'WEO:2025-04', WEO_ANO = 2024;
+async function weoSeries(a3, code) {
+  return cached(`weo-${a3}-${code}.json`, async () => {
+    try {
+      const j = await get(`https://api.db.nomics.world/v22/series/IMF/${WEO}/${a3}.${code}?observations=1`, { tries: 2 });
+      const s = j.series && j.series.docs && j.series.docs[0];
+      if (!s) return { v: null };
+      const i = s.period.indexOf(String(WEO_ANO));
+      const v = i >= 0 ? s.value[i] : null;
+      return { v: typeof v === 'number' ? v : null };
+    } catch { return { v: null }; }
+  });
+}
+
+/* ------------------------------------------------- 4. votos na ONU (alinhamento) */
+/* Para cada país: em que fração das votações ele votou igual aos EUA e igual à China.
+   O arquivo de pares tem 145 MB; é lido em fluxo e só o último ano fica no cache. */
+async function loadUNGA() {
+  return cached('unga-concordancia.json', async () => {
+    const ipTxt = await get('https://dataverse.harvard.edu/api/access/datafile/14098429', { as: 'text' });
+    const cow = {};   // código Correlates of War → ISO3
+    for (const r of parseCSV(ipTxt)) if (r.iso3c) cow[r.ccode] = r.iso3c;
+    const r = await fetch('https://dataverse.harvard.edu/api/access/datafile/11837234?format=original', { headers: { 'User-Agent': UA } });
+    if (!r.ok) throw new Error('Dataverse http ' + r.status);
+    const dec = new TextDecoder(), byYear = {}; let buf = '';
+    const eat = line => {
+      const f = line.split(','); if (f.length < 6) return;
+      const y = Number(f[5]); if (!(y >= 2022)) return;
+      let pole, other;
+      if (f[2] === '2' || f[2] === '710') { pole = f[2]; other = f[3]; }
+      else if (f[3] === '2' || f[3] === '710') { pole = f[3]; other = f[2]; }
+      else return;
+      const a = Number(f[4]), iso = cow[other]; if (Number.isNaN(a) || !iso) return;
+      const o = (byYear[y] ||= { us: {}, cn: {} });
+      (pole === '2' ? o.us : o.cn)[iso] = a;
+    };
+    for await (const chunk of r.body) {
+      buf += dec.decode(chunk, { stream: true });
+      const i = buf.lastIndexOf('\n'); if (i < 0) continue;
+      for (const line of buf.slice(0, i).split('\n')) eat(line);
+      buf = buf.slice(i + 1);
+    }
+    if (buf) eat(buf);
+    const ano = Math.max(...Object.keys(byYear).map(Number));
+    return { arquivo: 'AgreementScores.csv (Dataverse doi:10.7910/DVN/LEJUQZ, v39)', ano, ...byYear[ano] };
+  });
+}
+const ALIN_ESCALA = 0.6;   // diferença de 60 pontos percentuais = extremo da escala
+
+/* ------------------------------------------------------ 5. religião (OWID / Pew) */
+const REL_MAP = { Christians: 'Cristianismo', Muslims: 'Islã', Hindus: 'Hinduísmo', Buddhists: 'Budismo', Jews: 'Judaísmo', 'No religion': 'Sem religião', Other: 'Outras religiões' };
+const REL_PLURAL = { Christians: 'cristãos', Muslims: 'muçulmanos', Hindus: 'hindus', Buddhists: 'budistas', Jews: 'judeus', 'No religion': 'sem religião', Other: 'outras religiões' };
+async function loadReligion() {
+  return cached('owid-religion.json', async () => {
+    const txt = await get('https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation.csv?v=1&csvType=full&useColumnShortNames=false', { as: 'text' });
+    const out = {};
+    for (const r of parseCSV(txt)) {
+      if (!r.Code || r.Year !== '2020') continue;
+      out[r.Code] = Object.keys(REL_MAP).map(k => [k, Number(r[k])]).filter(x => !Number.isNaN(x[1])).sort((a, b) => b[1] - a[1]);
+    }
+    return out;
+  });
+}
+
+/* ------------------- 6. governo e espectro político (Wikidata + pesquisas com especialistas) */
+/* QUEM governa e por qual partido: Wikidata.
+   POSIÇÃO do partido, nesta ordem de preferência:
+     1) Global Party Survey 2019 (Pippa Norris, Harvard): economia (V4) e costumes (V6), escala 0–10
+     2) ParlGov: state_market e liberty_authority, escala 0–10 (democracias da OCDE/UE)
+     3) rótulos do próprio Wikidata (posição declarada do partido; depois ideologias) — último recurso
+   A ponte entre o partido do Wikidata e essas bases é o Party Facts, casando pelo título da Wikipédia em inglês. */
+const ALIGN = [
+  [/far[- ]left|radical left|ultra-left/i, -1], [/cent(re|er)[- ]left/i, -0.35], [/left[- ]wing|^left$/i, -0.7],
+  [/far[- ]right|radical right|extreme right/i, 1], [/cent(re|er)[- ]right/i, 0.35], [/right[- ]wing|^right$/i, 0.7],
+  [/^centrism$|^cent(re|er)$|radical cent/i, 0],
+];
+const IDEO = [
+  [/marxism|communis|juche|maoism/i, -0.9], [/socialism of the 21st|chavism|bolivarian/i, -0.8], [/left-wing populism/i, -0.7],
+  [/democratic socialism|^socialism|eco-socialism|socialism with/i, -0.6], [/social democra|labourism|progressivism|kirchnerism|lulism/i, -0.4],
+  [/social liberalism/i, -0.1], [/^centrism|third way/i, 0], [/^liberalism|classical liberalism/i, 0.15],
+  [/christian democra|gaullism/i, 0.3], [/economic liberalism|islamic democracy/i, 0.4], [/liberal conservatism/i, 0.45],
+  [/neoliberalism|fiscal conservatism|libertarian/i, 0.5], [/^conservatism|social conservatism|monarchism|islamism|putinism/i, 0.6],
+  [/national conservatism|right-wing populism|hindu nationalism|hindutva|ultranationalism/i, 0.8], [/trumpism/i, 0.9],
+];
+const mean = a => { const v = a.filter(x => x != null); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };
+const score = (labels, table, semCentro) => {
+  let vals = [];
+  for (const l of labels) { const m = table.find(([re]) => re.test(l)); if (m) vals.push(m[1]); }
+  // "centro" junto de "centro-direita" quer dizer centro-direita: o rótulo genérico não dilui o específico
+  if (semCentro && vals.some(v => v !== 0)) vals = vals.filter(v => v !== 0);
+  return mean(vals);
+};
+const normT = s => s.replace(/_/g, ' ').trim().toLowerCase();
+
+async function sparql(q) {
+  // o Wikidata às vezes devolve caracteres de controle dentro de rótulos, o que quebra o JSON.parse
+  const txt = await get('https://query.wikidata.org/sparql?query=' + encodeURIComponent(q), { as: 'text', headers: { Accept: 'application/sparql-results+json' } });
+  return JSON.parse(txt.replace(/[\u0000-\u001f]/g, ' ')).results.bindings;
+}
+/* Duas consultas leves em vez de uma pesada (que estourava o tempo do servidor):
+   1) chefes de governo/Estado e suas filiações partidárias, com datas;
+   2) posição e ideologias declaradas de cada partido encontrado. */
+async function loadWikidata() {
+  return cached('wikidata-governo-v3.json', async () => {
+    const out = {}, partidos = {}, semNome = new Set();
+    const q1 = `SELECT ?iso ?role ?hog ?hogLabel ?ps ?party ?partyLabel ?ini ?fim ?enwiki WHERE {
+      ?c wdt:P297 ?iso .
+      { ?c wdt:P6 ?hog . BIND("g" AS ?role) } UNION { ?c wdt:P35 ?hog . BIND("e" AS ?role) }
+      OPTIONAL { ?hog p:P102 ?ps . ?ps ps:P102 ?party ; wikibase:rank ?rk . FILTER(?rk != wikibase:DeprecatedRank)
+        OPTIONAL { ?ps pq:P580 ?ini } OPTIONAL { ?ps pq:P582 ?fim }
+        OPTIONAL { ?art schema:about ?party ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?enwiki } }
+      SERVICE wikibase:label { bd:serviceParam wikibase:language "pt,pt-br,en". } }`;
+    for (const b of await sparql(q1)) {
+      const iso = b.iso.value, o = (out[iso] ||= { chefes: {} });
+      const hq = b.hog.value.split('/').pop();
+      const h = (o.chefes[b.role.value + b.hog.value] ||= { nome: b.hogLabel?.value, hq, cargo: b.role.value, partidos: {} });
+      if (/^Q\d+$/.test(h.nome || '')) semNome.add(hq);
+      if (!b.party) continue;
+      const qid = b.party.value.split('/').pop();
+      const p = (h.partidos[qid] ||= { qid, nome: b.partyLabel?.value, enwiki: b.enwiki?.value, filiacoes: {}, align: [], ideo: [] });
+      p.filiacoes[b.ps.value.split('/').pop()] = { ini: b.ini?.value?.slice(0, 10) || null, fim: b.fim?.value?.slice(0, 10) || null };
+      (partidos[qid] ||= []).push(p);
+    }
+    // chefes sem nome em português nem inglês: pega o nome em qualquer outra língua
+    if (semNome.size) {
+      const nomes = {};
+      const j = await get(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${[...semNome].slice(0, 50).join('|')}&props=labels|sitelinks&sitefilter=ptwiki|enwiki|eswiki&format=json`);
+      for (const [q, e] of Object.entries(j.entities || {})) {
+        const L = e.labels || {}, latim = Object.values(L).map(x => x.value).find(v => /^[ -ɏ]+$/.test(v));
+        // primeiro o título do artigo na Wikipédia (pt, en, es), depois rótulos em outras línguas
+        const wiki = ['ptwiki', 'enwiki', 'eswiki'].map(k => e.sitelinks?.[k]?.title).find(Boolean);
+        const n = (wiki && wiki.replace(/\s*\(.*\)$/, '')) || ['es', 'fr', 'de', 'it', 'nl', 'ca'].map(k => L[k]?.value).find(Boolean) || latim;
+        if (n) nomes[q] = n;
+      }
+      for (const o of Object.values(out)) for (const h of Object.values(o.chefes)) if (nomes[h.hq]) h.nome = nomes[h.hq];
+    }
+    const qids = Object.keys(partidos);
+    // uma propriedade por consulta e rótulos pelo serviço de labels: a versão com UNION + rdfs:label estourava o tempo
+    for (const [prop, campo] of [['P1387', 'align'], ['P1142', 'ideo']]) for (let i = 0; i < qids.length; i += 170) {
+      const q2 = `SELECT ?party ?xLabel WHERE { VALUES ?party { ${qids.slice(i, i + 170).map(x => 'wd:' + x).join(' ')} }
+        ?party wdt:${prop} ?x . SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }`;
+      for (const b of await sparql(q2)) for (const p of partidos[b.party.value.split('/').pop()] || []) {
+        const l = b.xLabel?.value;
+        if (l && !/^Q\d+$/.test(l) && !p[campo].includes(l)) p[campo].push(l);
+      }
+    }
+    return out;
+  });
+}
+
+async function loadPartyFacts() {
+  return cached('partyfacts.json', async () => {
+    const core = parseCSV(await get('https://partyfacts.herokuapp.com/download/core-parties-csv/', { as: 'text' }));
+    const ext = parseCSV(await get('https://partyfacts.herokuapp.com/download/external-parties-csv/', { as: 'text' }));
+    const titulo = {}, ids = {};   // título da Wikipédia → id Party Facts · id Party Facts → ids nas bases
+    for (const r of core) {
+      const m = (r.wikipedia || '').match(/en\.wikipedia\.org\/wiki\/(.+)$/); if (!m) continue;
+      let t = m[1]; try { t = decodeURIComponent(t); } catch { /* fica como está */ }
+      titulo[normT(t)] = r.partyfacts_id;
+    }
+    for (const r of ext) {
+      if (!r.partyfacts_id) continue;
+      if (r.dataset_key === 'wikipedia' && r.name_english) titulo[normT(r.name_english)] ??= r.partyfacts_id;
+      if (r.dataset_key === 'gps' || r.dataset_key === 'parlgov') ((ids[r.partyfacts_id] ||= {})[r.dataset_key] ||= []).push(String(parseInt(r.dataset_party_id, 10)));
+    }
+    return { titulo, ids };
+  });
+}
+/* O Party Facts guarda títulos antigos da Wikipédia. Para casar, busca todos os redirecionamentos
+   que apontam para a página atual de cada partido (API pública da Wikipédia em inglês). */
+async function loadRedirects(titles) {
+  const lista = [...new Set(titles)].sort();
+  const c = await cached('wikipedia-redirects.json', async () => ({ titles: [], map: {} }));
+  const faltam = lista.filter(t => !(t in c.map));
+  if (!faltam.length) return c.map;
+  for (let i = 0; i < faltam.length; i += 50) {
+    const lote = faltam.slice(i, i + 50); let cont = {};
+    for (const t of lote) c.map[t] = [];
+    for (let guard = 0; guard < 20; guard++) {
+      const qs = new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', prop: 'redirects', rdlimit: 'max', titles: lote.join('|'), ...cont });
+      const j = await get('https://en.wikipedia.org/w/api.php?' + qs);
+      const norm = Object.fromEntries((j.query?.normalized || []).map(n => [n.to, n.from]));
+      for (const pg of j.query?.pages || []) { const k = norm[pg.title] || pg.title; if (c.map[k]) for (const r of pg.redirects || []) c.map[k].push(r.title); }
+      if (!j.continue) break; cont = j.continue;
+    }
+  }
+  await fs.writeFile(path.join(CACHE, 'wikipedia-redirects.json'), JSON.stringify(c));
+  return c.map;
+}
+async function loadGPS() {
+  return cached('gps-2019-v2.json', async () => {
+    const lines = (await get('https://dataverse.harvard.edu/api/access/datafile/3788853', { as: 'text' })).split(/\r?\n/).map(l => l.split('\t').map(c => c.replace(/^"|"$/g, '')));
+    const H = lines[0], iId = H.indexOf('ID_GPS'), i4 = H.indexOf('V4_Scale'), i6 = H.indexOf('V6_Scale'), iN = H.indexOf('Partyname'), iE = H.indexOf('Experts');
+    const num = s => s === '' || s == null || Number.isNaN(Number(s)) ? null : Number(s);
+    const out = {};
+    for (const r of lines.slice(1)) if (r[iId]) out[String(parseInt(r[iId], 10))] = [num(r[i4]), num(r[i6]), r[iN], num(r[iE]) || 0];
+    return out;
+  });
+}
+async function loadParlGov() {
+  return cached('parlgov-party.json', async () => {
+    const rows = parseCSV(await get('https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_party.csv', { as: 'text' }));
+    const num = s => s === '' || s == null || Number.isNaN(Number(s)) ? null : Number(s);
+    const out = {};
+    for (const r of rows) out[String(parseInt(r.party_id, 10))] = [num(r.left_right), num(r.state_market), num(r.liberty_authority), r.party_name_english];
+    return out;
+  });
+}
+const GPS_MIN = 5;
+const F_GPS = 'Global Party Survey 2019', F_PG = 'ParlGov', F_WA = 'Wikidata (posição declarada do partido)', F_WI = 'Wikidata (ideologias do partido)';
+const F_ORDEM = [F_GPS, F_PG, F_WA, F_WI];
+function partyScore(p, pf, gps, pg, redir) {
+  const to = v => v == null ? null : clamp((v - 5) / 5, -1, 1);
+  // página atual da Wikipédia e todos os títulos antigos dela; fica com o primeiro que tiver nota de especialistas
+  const pfids = [...new Set((p.enwiki ? [p.enwiki, ...(redir[p.enwiki] || [])] : []).map(t => pf.titulo[normT(t)]).filter(Boolean))];
+  const x = pfids.map(id => pf.ids[id]).filter(Boolean).reduce((a, b) => ({ gps: [...(a.gps || []), ...(b.gps || [])], parlgov: [...(a.parlgov || []), ...(b.parlgov || [])] }), {});
+  for (const id of (x && x.gps) || []) {
+    const g = gps[id]; if (!g || g[3] < GPS_MIN || (g[0] == null && g[1] == null)) continue;   // o codebook pede no mínimo 5 especialistas por país
+    const eco = to(g[0]), soc = to(g[1]);
+    return { v: mean([eco, soc]), eco, soc, n: g[3], fonte: F_GPS };
+  }
+  for (const id of (x && x.parlgov) || []) {
+    const r = pg[id]; if (!r || (r[0] == null && r[1] == null && r[2] == null)) continue;
+    const eco = to(r[1]), soc = to(r[2]);
+    return { v: eco != null && soc != null ? mean([eco, soc]) : to(r[0]) ?? mean([eco, soc]), eco, soc, fonte: F_PG };
+  }
+  const al = score(p.align, ALIGN, true); if (al != null) return { v: al, fonte: F_WA };
+  const id = score(p.ideo, IDEO, false); if (id != null) return { v: id, fonte: F_WI };
+  return null;
+}
+/* Avalia um chefe (de governo ou de Estado): partidos atuais; se não houver, o último partido conhecido. */
+const NAO_PARTIDO = new Set(['Q327591', 'Q49896', 'Q208242']);   // "sem partido", "ditadura militar", Partido Popular Europeu (supranacional)
+const EX_LIMITE = String(new Date().getFullYear() - 10);        // ex-partido só vale se a filiação for dos últimos 10 anos
+function partidosDoChefe(c) {
+  const reais = Object.values(c.partidos).filter(x => !NAO_PARTIDO.has(x.qid) && !/sem partido|independente|independent/i.test(x.nome || ''));
+  for (const x of reais) {
+    const f = Object.values(x.filiacoes);
+    x.atual = f.some(s => !s.fim);
+    x.ini = f.filter(s => !s.fim).map(s => s.ini || '').sort().pop() || '';
+    x.ult = f.map(s => s.fim || s.ini || '').sort().pop() || '';
+  }
+  let sel = reais.filter(x => x.atual), ex = false;
+  // vários partidos "atuais" (o Wikidata esqueceu de fechar os antigos): fica o de filiação mais recente
+  if (sel.length > 1 && sel.some(x => x.ini)) { const max = sel.map(x => x.ini).sort().pop(); sel = sel.filter(x => x.ini === max); }
+  // último partido de que saiu (se foi nos últimos 10 anos): usado quando não há partido atual, ou quando o atual é novo demais para ter nota
+  const ult = [...reais].filter(x => !x.atual).sort((a, b) => b.ult.localeCompare(a.ult))[0];
+  const anterior = ult && ult.ult >= EX_LIMITE ? ult : null;
+  if (!sel.length && anterior) { sel = [anterior]; ex = true; }
+  return { sel, ex, anterior };
+}
+function avaliaChefe(c, pf, gps, pg, redir, governista) {
+  let { sel, ex, anterior } = partidosDoChefe(c), manual = false;
+  // chefe formalmente sem partido, mas com partido de sustentação indicado na curadoria manual
+  if (!sel.length && governista) { sel = [{ nome: governista.nome, enwiki: governista.enwiki, align: [], ideo: [] }]; manual = true; ex = false; }
+  let sc = sel.map(x => ({ x, s: partyScore(x, pf, gps, pg, redir) })).filter(y => y.s);
+  // partido atual sem nenhuma nota (ex.: recém-fundado por fusão): vale o partido anterior, marcado como tal
+  if (!sc.length && !ex && !manual && anterior) {
+    const s = partyScore(anterior, pf, gps, pg, redir);
+    if (s) { sel = [anterior]; sc = [{ x: anterior, s }]; ex = true; }
+  }
+  const fonte = F_ORDEM.find(f => sc.some(y => y.s.fonte === f)) || null;
+  const usados = sc.filter(y => y.s.fonte === fonte);
+  return { c, ex, manual, fonte, n: usados.map(y => y.s.n).find(Boolean) || null, v: mean(usados.map(y => y.s.v)), eco: mean(usados.map(y => y.s.eco)), soc: mean(usados.map(y => y.s.soc)),
+    nomes: (usados.length ? usados.map(y => y.x) : sel).map(x => x.nome).filter(n => n && !/^Q\d+$/.test(n)).slice(0, 2) };
+}
+
+
+/* ---------------------------------------------------------- 7. conflitos (UCDP) */
+const UCDP_ALIAS = { 'dr congo': 'COD', 'congo': 'COG', 'ivory coast': 'CIV', 'bosnia-herzegovina': 'BIH', 'kingdom of eswatini': 'SWZ', 'turkey': 'TUR', 'türkiye': 'TUR',
+  'czech republic': 'CZE', 'macedonia, fyr': 'MKD', 'north macedonia': 'MKD', 'russia': 'RUS', 'myanmar': 'MMR', 'yemen': 'YEM', 'cambodia': 'KHM', 'vietnam': 'VNM',
+  'serbia': 'SRB', 'madagascar': 'MDG', 'zimbabwe': 'ZWE', 'tanzania': 'TZA', 'gambia': 'GMB', 'syria': 'SYR', 'iran': 'IRN', 'laos': 'LAO', 'bolivia': 'BOL',
+  'venezuela': 'VEN', 'moldova': 'MDA', 'south korea': 'KOR', 'north korea': 'PRK', 'united states of america': 'USA', 'united kingdom': 'GBR', 'israel': 'ISR', 'palestine': 'PSE' };
+async function loadUCDP(nameIdx) {
+  const cand = [];
+  const anoAtual = new Date().getFullYear();
+  for (let y = anoAtual; y >= anoAtual - 1; y--) for (let m = 12; m >= 1; m--) cand.push([y, m]);
+  const meses = [];
+  for (const [y, m] of cand) {
+    if (meses.length >= 12) break;
+    const tag = `v${String(y).slice(2)}_0_${m}`;
+    const agg = await cached(`ucdp-${tag}.json`, async () => {
+      let txt;
+      try { txt = await get(`https://ucdp.uu.se/downloads/candidateged/GEDEvent_${tag}.csv`, { as: 'text', tries: 2 }); }
+      catch (e) { if (e.status === 404) return { vazio: true }; throw e; }
+      const byC = {};
+      for (const r of parseCSV(txt)) {
+        const best = Number(r.best) || 0, lat = Number(r.latitude), lng = Number(r.longitude);
+        const o = (byC[r.country] ||= { mortes: 0, eventos: 0, w: 0, lat: 0, lng: 0, conf: {} });
+        o.mortes += best; o.eventos++;
+        if (!Number.isNaN(lat) && !Number.isNaN(lng)) { const w = best + 0.5; o.w += w; o.lat += lat * w; o.lng += lng * w; }
+        o.conf[r.conflict_name] = (o.conf[r.conflict_name] || 0) + best;
+      }
+      return { tag, ano: y, mes: m, byC };
+    });
+    if (!agg.vazio) meses.push(agg);
+  }
+  const tot = {};
+  for (const mth of meses) for (const [name, o] of Object.entries(mth.byC)) {
+    const key = name.replace(/\s*\(.*?\)\s*/g, '').trim().toLowerCase();
+    const a3 = UCDP_ALIAS[key] || nameIdx.get(key);
+    if (!a3) { log('  UCDP: país não mapeado:', name); continue; }
+    const t = (tot[a3] ||= { mortes: 0, eventos: 0, w: 0, lat: 0, lng: 0, conf: {} });
+    t.mortes += o.mortes; t.eventos += o.eventos; t.w += o.w; t.lat += o.lat; t.lng += o.lng;
+    for (const [c, d] of Object.entries(o.conf)) t.conf[c] = (t.conf[c] || 0) + d;
+  }
+  const ord = meses.map(m => m.ano * 100 + m.mes).sort((a, b) => a - b);
+  const fmt = n => `${String(n % 100).padStart(2, '0')}/${Math.floor(n / 100)}`;
+  log(`UCDP: ${meses.length} meses (${fmt(ord[0])} a ${fmt(ord.at(-1))}), ${Object.keys(tot).length} países com eventos`);
+  return { tot, periodo: `${fmt(ord[0])} a ${fmt(ord.at(-1))}`, meses: meses.length };
+}
+
+/* ------------------------------------------- 8. comércio bilateral (WITS / Comtrade) */
+/* O WITS (Banco Mundial) redistribui os dados do UN Comtrade. O endpoint público do próprio
+   Comtrade foi testado e descartado: sem chave ele leva 20 s+ por chamada e trava com frequência. */
+const WITS = 'https://wits.worldbank.org/API/V1/SDMX/V21/datasource/tradestats-trade';
+const WITS_ALIAS = { TWN: 'OAS', ROU: 'ROM', COD: 'ZAR', TLS: 'TMP', SRB: 'SER', MNE: 'MNT', SDN: 'SUD' };   // códigos próprios do WITS
+const WITS_REV = Object.fromEntries(Object.entries(WITS_ALIAS).map(([iso, w]) => [w, iso]));
+const WITS_ANOS = [2024, 2023, 2022, 2021];
+async function witsCall(rep, year, partner, product, ind) {
+  return cached(`wits/${rep}-${year}-${ind}-${partner}-${product}.json`, async () => {
+    let j;
+    try { j = await get(`${WITS}/reporter/${rep.toLowerCase()}/year/${year}/partner/${partner}/product/${product}/indicator/${ind}?format=JSON`, { tries: 4, timeout: 60000 }); }
+    catch (e) { if (e.status === 404 || e.status === 400) return { rows: [] }; throw e; }
+    const dims = j.structure && j.structure.dimensions && j.structure.dimensions.series;
+    const ser = j.dataSets && j.dataSets[0] && j.dataSets[0].series;
+    if (!dims || !ser) return { rows: [] };
+    const iP = dims.findIndex(d => d.id === 'PARTNER'), iC = dims.findIndex(d => d.id === 'PRODUCTCODE');
+    const rows = [];
+    for (const [key, s] of Object.entries(ser)) {
+      const k = key.split(':').map(Number), obs = s.observations && Object.values(s.observations)[0];
+      if (!obs || typeof obs[0] !== 'number') continue;
+      rows.push([dims[iP].values[k[iP]].id, dims[iC].values[k[iC]].id, obs[0]]);   // valor em US$ mil
+    }
+    return { rows };
+  });
+}
+/* Para cada país: último ano disponível, exportações e importações por parceiro, exportações por setor. */
+async function loadTrade(paises) {
+  const out = new Map(); let done = 0;
+  await pool(paises, 4, async p => {
+    const rep = WITS_ALIAS[p.a3] || p.a3;
+    for (const year of WITS_ANOS) {
+      const x = await witsCall(rep, year, 'all', 'Total', 'XPRT-TRD-VL');
+      if (!x.rows.length) continue;
+      const m = await witsCall(rep, year, 'all', 'Total', 'MPRT-TRD-VL');
+      const s = await witsCall(rep, year, 'wld', 'all', 'XPRT-TRD-VL');
+      out.set(p.a3, { ano: year, x: x.rows, m: m.rows, s: s.rows });
+      break;
+    }
+    if (++done % 25 === 0) log(`  WITS: ${done}/${paises.length} países`);
+  });
+  return out;
+}
+const SETORES = { '01-05_Animal': 'Produtos animais', '06-15_Vegetable': 'Produtos vegetais (grãos, soja, café)', '16-24_FoodProd': 'Alimentos processados e bebidas',
+  '25-26_Minerals': 'Minérios', '27-27_Fuels': 'Petróleo, gás e carvão', '28-38_Chemicals': 'Químicos e farmacêuticos', '39-40_PlastiRub': 'Plásticos e borracha',
+  '41-43_HidesSkin': 'Couros e peles', '44-49_Wood': 'Madeira, celulose e papel', '50-63_TextCloth': 'Têxteis e vestuário', '64-67_Footwear': 'Calçados',
+  '68-71_StoneGlas': 'Pedras, vidro, ouro e joias', '72-83_Metals': 'Metais', '84-85_MachElec': 'Máquinas e eletrônicos', '86-89_Transport': 'Veículos, aviões e navios',
+  '90-99_Miscellan': 'Diversos (instrumentos, móveis etc.)' };
+
+
+/* ==================================================================== main */
+async function main() {
+  await fs.mkdir(CACHE, { recursive: true });
+  const { paises, nameIdx } = await loadCountries();
+  const byA3 = new Map(paises.map(p => [p.a3, p]));
+  log(`${paises.length} países no mapa`);
+
+  /* --- Banco Mundial */
+  const wb = await loadWorldBank();
+  for (const [key, [, conv]] of Object.entries(WB)) for (const [a3, ano, v] of wb[key].rows) {
+    const p = byA3.get(a3); if (!p || ano < ANO_MIN) continue;
+    p[key] = conv(v); p.ano[key] = ano;
+  }
+  /* --- lacunas de PIB/população: FMI WEO (via DBnomics) */
+  for (const p of paises.filter(p => p.gdp == null || p.pop == null)) {
+    if (p.gdp == null) { const s = await weoSeries(p.a3, 'NGDPD.us_dollars'); if (s.v != null) { p.gdp = s.v; p.ano.gdp = WEO_ANO; p.fmi = true; } }
+    if (p.pop == null) { const s = await weoSeries(p.a3, 'LP.persons'); if (s.v != null) { p.pop = s.v; p.ano.pop = WEO_ANO; p.fmi = true; } }
+    if (p.gdppc == null && p.gdp != null && p.pop) { p.gdppc = p.gdp * 1000 / p.pop; p.ano.gdppc = p.ano.gdp; }
+  }
+  log('PIB via FMI/WEO para:', paises.filter(p => p.fmi).map(p => p.a2).join(' ') || '(nenhum)');
+
+  /* --- risco = estabilidade política do WGI, invertida para 0–100 */
+  for (const p of paises) if (p.wgi != null) { p.risco = Math.round(clamp((2.5 - p.wgi) / 5 * 100, 0, 100)); p.ano.risco = p.ano.wgi; }
+
+  /* --- alinhamento EUA ↔ China pelos votos na Assembleia Geral da ONU */
+  const unga = await loadUNGA();
+  for (const p of paises) {
+    if (p.a3 === 'USA') { p.alin = 1; p.ano.alin = unga.ano; continue; }
+    if (p.a3 === 'CHN') { p.alin = -1; p.ano.alin = unga.ano; continue; }
+    const a = unga.us[p.a3], b = unga.cn[p.a3]; if (a == null || b == null) continue;
+    p.voto = { eua: Math.round(a * 100), china: Math.round(b * 100) }; p.ano.alin = unga.ano;
+    p.alin = round(clamp((a - b) / ALIN_ESCALA, -1, 1), 2);
+  }
+  {
+    const d = paises.filter(p => p.voto).map(p => p.voto.eua - p.voto.china).sort((x, y) => x - y), q = k => d[Math.floor((d.length - 1) * k)];
+    log(`ONU ${unga.ano}: ${d.length} países; diferença EUA−China em p.p.: mín ${q(0)}, p10 ${q(.1)}, mediana ${q(.5)}, p90 ${q(.9)}, máx ${q(1)}; EUA×China concordam em ${Math.round((unga.us.CHN ?? unga.cn.USA) * 100)}%`);
+  }
+
+  /* --- religião */
+  const rel = await loadReligion();
+  const pct = v => v.toLocaleString('pt-BR', { maximumFractionDigits: v < 10 ? 1 : 0 }) + '%';
+  for (const p of paises) {
+    const r = rel[p.a3]; if (!r || !r.length) continue;
+    p.rel = REL_MAP[r[0][0]]; p.relPct = round(r[0][1], 1); p.ano.rel = 2020;
+    p.relDet = r.slice(0, 3).filter(x => x[1] >= 1).map(x => `${REL_PLURAL[x[0]]} ${pct(x[1])}`).join(' · ');
+  }
+  log(`Religião: ${paises.filter(p => p.rel).length} países`);
+
+  /* --- governo e espectro político (Wikidata + Global Party Survey + ParlGov) */
+  const wd = await loadWikidata();
+  const [pf, gps, pg] = [await loadPartyFacts(), await loadGPS(), await loadParlGov()];
+  const governistas = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'manual.json'), 'utf8')).partidoGovernista || {};
+  const redir = await loadRedirects([
+    ...Object.values(wd).flatMap(w => Object.values(w.chefes).flatMap(c => Object.values(c.partidos).map(x => x.enwiki))),
+    ...Object.values(governistas).map(g => g.enwiki)].filter(Boolean));
+  for (const p of paises) {
+    const w = wd[p.a2]; if (!w) continue;
+    // chefe de governo primeiro; se o partido dele não tiver posição conhecida, tenta o chefe de Estado
+    const chefes = Object.values(w.chefes).sort((a, b) => (a.cargo === 'g' ? 0 : 1) - (b.cargo === 'g' ? 0 : 1));
+    if (!chefes.length) continue;
+    const av = chefes.map(c => avaliaChefe(c, pf, gps, pg, redir, governistas[p.a2])), e = av.find(x => x.v != null) || av[0];
+    p.gov = { chefe: /^Q\d+$/.test(e.c.nome || '') ? null : e.c.nome, cargo: e.c.cargo === 'g' ? 'chefe de governo' : 'chefe de Estado', partido: e.nomes.join(' / ') || null };
+    if (e.ex && p.gov.partido) p.gov.exPartido = true;   // sem filiação atual no Wikidata: vale o último partido conhecido
+    if (e.manual && p.gov.partido) p.gov.partidoManual = true;   // partido de sustentação indicado em manual.json
+    if (e.v != null) {
+      p.pol = round(e.v, 2); p.gov.base = e.fonte;
+      if (e.eco != null) p.gov.eco = round(e.eco, 2);
+      if (e.soc != null) p.gov.soc = round(e.soc, 2);
+      if (e.n) p.gov.n = e.n;   // nº de especialistas que avaliaram os partidos do país
+    }
+  }
+  {
+    const porFonte = {}; for (const p of paises) if (p.pol != null) porFonte[p.gov.base] = (porFonte[p.gov.base] || 0) + 1;
+    log(`Governo: ${paises.filter(p => p.gov).length} chefes; espectro político em ${paises.filter(p => p.pol != null).length} países → ${JSON.stringify(porFonte)}; ${paises.filter(p => p.pol != null && p.gov.exPartido).length} pelo último partido conhecido`);
+  }
+
+
+  /* --- conflitos (UCDP) */
+  const ucdp = await loadUCDP(nameIdx);
+  const conflitos = [];
+  for (const [a3, t] of Object.entries(ucdp.tot)) {
+    const p = byA3.get(a3); if (!p) continue;
+    const principais = Object.entries(t.conf).sort((a, b) => b[1] - a[1]).filter(c => c[1] > 0 && !/XXX/.test(c[0])).slice(0, 3).map(c => c[0]);   // XXX = ator não identificado no UCDP
+    if (t.mortes >= 25) p.conf = { mortes: t.mortes, eventos: t.eventos, principais };
+    if (t.mortes >= 100 && t.w > 0) conflitos.push({
+      nome: p.nome, a2: p.a2, lat: round(t.lat / t.w, 2), lng: round(t.lng / t.w, 2),
+      tipo: t.mortes >= 1000 ? 'guerra' : 'conflito', int: t.mortes >= 10000 ? 3 : t.mortes >= 1000 ? 2 : 1,
+      mortes: t.mortes, principais });
+  }
+  conflitos.sort((a, b) => b.mortes - a.mortes);
+  log(`UCDP: ${conflitos.length} países com 100+ mortes em ${ucdp.meses} meses`);
+
+  /* --- comércio bilateral (WITS, dados do UN Comtrade) */
+  const trade = await loadTrade(paises);
+  const isoOf = w => WITS_REV[w] || w;
+  // fx: declarado pelo exportador · fm: declarado pelo importador (US$ bilhões)
+  const fx = [], fm = [];
+  for (const [a3, t] of trade) {
+    const p = byA3.get(a3); p.ano.parc = t.ano;
+    for (const [par, , v] of t.x) { const o = isoOf(par); if (byA3.has(o) && o !== a3 && v > 0) fx.push({ de: a3, para: o, v: v / 1e6, ano: t.ano }); }
+    for (const [par, , v] of t.m) { const o = isoOf(par); if (byA3.has(o) && o !== a3 && v > 0) fm.push({ de: o, para: a3, v: v / 1e6, ano: t.ano }); }
+    // total de bens: Banco Mundial; se faltar (Taiwan), o total "mundo" do próprio WITS
+    const wld = rows => { const r = rows.find(x => x[0] === 'WLD'); return r ? r[2] / 1e6 : null; };
+    if (p.exp == null && wld(t.x)) { p.exp = wld(t.x); p.ano.exp = t.ano; }
+    if (p.imp == null && wld(t.m)) { p.imp = wld(t.m); p.ano.imp = t.ano; }
+    // setores exportados
+    const set = t.s.filter(r => SETORES[r[1]] && r[2] > 0), tot = set.reduce((a, r) => a + r[2], 0);
+    if (tot) p.prod = set.sort((a, b) => b[2] - a[2]).slice(0, 5).map(r => ({ nome: SETORES[r[1]], v: sig(r[2] / 1e6, 3), pct: Math.round(r[2] / tot * 100) }));
+  }
+  const top = (arr, key, espelho) => arr.sort((a, b) => b.v - a.v).slice(0, 6).map(f => ({ a2: byA3.get(f[key]).a2, v: sig(f.v, 3), ...(espelho ? { espelho: true } : {}) }));
+  for (const p of paises) {
+    const rep = trade.has(p.a3);
+    // quem não reporta: "espelho" = o que os parceiros declaram
+    const ex = rep ? top(fx.filter(f => f.de === p.a3), 'para', false) : top(fm.filter(f => f.de === p.a3), 'para', true);
+    const im = rep ? top(fm.filter(f => f.para === p.a3), 'de', false) : top(fx.filter(f => f.para === p.a3), 'de', true);
+    if (ex.length) p.parcExp = ex;
+    if (im.length) p.parcImp = im;
+    if (!rep) {
+      if (p.exp == null) { const s = fm.filter(f => f.de === p.a3).reduce((a, f) => a + f.v, 0); if (s > 0) { p.exp = s; p.ano.exp = 2023; p.expEspelho = true; } }
+      if (p.imp == null) { const s = fx.filter(f => f.para === p.a3).reduce((a, f) => a + f.v, 0); if (s > 0) { p.imp = s; p.ano.imp = 2023; p.expEspelho = true; } }
+    }
+  }
+  const all = [...fx, ...fm.filter(f => !trade.has(f.de)).map(f => ({ ...f, espelho: true }))];
+  const fluxos = all.sort((a, b) => b.v - a.v).slice(0, 70).map(f => ({ de: byA3.get(f.de).a2, para: byA3.get(f.para).a2, v: sig(f.v, 3), ano: f.ano, ...(f.espelho ? { espelho: true } : {}) }));
+  const anosT = {}; for (const t of trade.values()) anosT[t.ano] = (anosT[t.ano] || 0) + 1;
+  log(`WITS: ${trade.size} países reportam; anos ${JSON.stringify(anosT)}; ${all.length} fluxos bilaterais`);
+  log('WITS sem dados:', paises.filter(p => !trade.has(p.a3)).map(p => p.a2).join(' '));
+
+
+  /* --- curadoria manual */
+  const manual = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'manual.json'), 'utf8'));
+  for (const p of paises) if (manual.empresas[p.a2]) p.emp = manual.empresas[p.a2];
+  for (const t of manual.tensoes) conflitos.push({ ...t, tipo: 'tensao', manual: true });
+
+  /* --- saída */
+  const lista = paises.map(p => {
+    const o = { id: p.id, a2: p.a2, a3: p.a3, nome: p.nome, lat: p.lat, lng: p.lng, regiao: p.regiao };
+    for (const k of ['pop', 'gdp', 'mcap', 'exp', 'imp']) if (p[k] != null) o[k] = sig(p[k], 4);
+    if (p.gdppc != null) o.gdppc = Math.round(p.gdppc);
+    for (const k of ['risco', 'wgi', 'alin', 'voto', 'pol', 'gov', 'rel', 'relPct', 'relDet', 'conf', 'prod', 'parcExp', 'parcImp', 'emp']) if (p[k] != null) o[k] = k === 'wgi' ? round(p[k], 2) : p[k];
+    if (p.fmi) o.fmi = true;
+    if (p.expEspelho) o.espelho = true;
+    o.ano = p.ano; delete o.ano.wgi;
+    return o;
+  }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+
+  const meta = {
+    geradoEm: HOJE,
+    conflitosPeriodo: ucdp.periodo,
+    onu: { ano: unga.ano, escala: ALIN_ESCALA },
+    fontes: [
+      { o: 'PIB, PIB per capita, população, valor da bolsa, exportações e importações', f: 'Banco Mundial — World Development Indicators', u: 'https://data.worldbank.org/' },
+      { o: 'Risco de tensão política', f: 'Banco Mundial — Worldwide Governance Indicators (estabilidade política)', u: 'https://www.worldbank.org/en/publication/worldwide-governance-indicators' },
+      { o: 'Alinhamento EUA ↔ China', f: 'Bailey, Strezhnev e Voeten — concordância de votos na Assembleia Geral da ONU', u: 'https://doi.org/10.7910/DVN/LEJUQZ' },
+      { o: 'Rotas de comércio, parceiros e setores exportados', f: 'UN Comtrade, via WITS (Banco Mundial)', u: 'https://wits.worldbank.org/' },
+      { o: 'Zonas de conflito', f: 'UCDP Candidate Events Dataset (Uppsala)', u: 'https://ucdp.uu.se/downloads/' },
+      { o: 'Religião predominante', f: 'Pew Research Center, via Our World in Data', u: 'https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation' },
+      { o: 'Chefe de governo e partido', f: 'Wikidata', u: 'https://www.wikidata.org/' },
+      { o: 'Espectro político (posição dos partidos)', f: 'Global Party Survey 2019 e ParlGov, ligados pelo Party Facts; Wikidata onde faltam', u: 'https://www.globalpartysurvey.org/' },
+      { o: 'PIB de Taiwan e outras lacunas', f: 'FMI — World Economic Outlook, via DBnomics', u: 'https://db.nomics.world/IMF' },
+      { o: 'Empresas, tensões sem combate e gargalos marítimos', f: 'Curadoria manual (não é dado de API)', u: null },
+    ],
+  };
+  const js = `/* GERADO por atlas/tools/build-data.mjs em ${HOJE} — não edite à mão.\n   Para atualizar: node atlas/tools/build-data.mjs --refresh\n   Curadoria manual fica em atlas/data/manual.json. */\nwindow.ATLAS = {\n  meta: ${JSON.stringify(meta)},\n  categoriasRel: ${JSON.stringify(Object.values(REL_MAP))},\n  paises: [\n${lista.map(p => '    ' + JSON.stringify(p)).join(',\n')}\n  ],\n  fluxos: ${JSON.stringify(fluxos)},\n  conflitos: [\n${conflitos.map(c => '    ' + JSON.stringify(c)).join(',\n')}\n  ],\n  gargalos: ${JSON.stringify(manual.gargalos)}\n};\n`;
+  await fs.writeFile(path.join(ROOT, 'js', 'data.js'), js);
+
+  const cob = k => lista.filter(p => p[k] != null).length;
+  log('--- cobertura (de ' + lista.length + ' países) ---');
+  for (const k of ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp']) log(`  ${k.padEnd(8)} ${cob(k)}`);
+  await fs.writeFile(path.join(CACHE, 'cobertura.json'), JSON.stringify(Object.fromEntries(['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp'].map(k => [k, cob(k)])), null, 1));
+  log('OK → atlas/js/data.js');
+}
+main().catch(e => { console.error('FALHOU:', e); process.exit(1); });

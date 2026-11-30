@@ -1,0 +1,426 @@
+{
+  "_nota": "Curadoria MANUAL (não vem de API). Empresas: lista ilustrativa das maiores empresas por país. Tensões: disputas sem combate aberto, que o UCDP não registra. Gargalos: pontos geográficos fixos. partidoGovernista: partido de sustentação de chefes que o Wikidata lista como sem partido; só o NOME do partido é manual, a nota de esquerda/direita continua vindo das pesquisas com especialistas.",
+  "empresas": {
+    "US": [
+      "Nvidia",
+      "Apple",
+      "Microsoft"
+    ],
+    "CN": [
+      "Tencent",
+      "Alibaba",
+      "ICBC"
+    ],
+    "DE": [
+      "SAP",
+      "Siemens",
+      "Deutsche Telekom"
+    ],
+    "JP": [
+      "Toyota",
+      "Sony",
+      "Mitsubishi UFJ"
+    ],
+    "IN": [
+      "Reliance",
+      "TCS",
+      "HDFC Bank"
+    ],
+    "GB": [
+      "AstraZeneca",
+      "Shell",
+      "HSBC"
+    ],
+    "FR": [
+      "LVMH",
+      "Hermès",
+      "L'Oréal"
+    ],
+    "IT": [
+      "Ferrari",
+      "Enel",
+      "Intesa Sanpaolo"
+    ],
+    "CA": [
+      "RBC",
+      "Shopify",
+      "TD Bank"
+    ],
+    "BR": [
+      "Petrobras",
+      "Itaú Unibanco",
+      "Vale"
+    ],
+    "RU": [
+      "Sberbank",
+      "Rosneft",
+      "Gazprom"
+    ],
+    "KR": [
+      "Samsung",
+      "SK Hynix",
+      "Hyundai"
+    ],
+    "MX": [
+      "América Móvil",
+      "Walmex",
+      "Femsa"
+    ],
+    "AU": [
+      "CBA",
+      "BHP",
+      "CSL"
+    ],
+    "ES": [
+      "Inditex",
+      "Santander",
+      "Iberdrola"
+    ],
+    "ID": [
+      "BCA",
+      "Bank Rakyat",
+      "Telkom"
+    ],
+    "TR": [
+      "Koç Holding",
+      "Garanti BBVA",
+      "Turkish Airlines"
+    ],
+    "NL": [
+      "ASML",
+      "Prosus",
+      "ING"
+    ],
+    "SA": [
+      "Saudi Aramco",
+      "Al Rajhi Bank",
+      "SABIC"
+    ],
+    "CH": [
+      "Nestlé",
+      "Roche",
+      "Novartis"
+    ],
+    "PL": [
+      "PKO BP",
+      "Orlen",
+      "PZU"
+    ],
+    "TW": [
+      "TSMC",
+      "Foxconn",
+      "MediaTek"
+    ],
+    "BE": [
+      "AB InBev",
+      "KBC",
+      "UCB"
+    ],
+    "SE": [
+      "Investor AB",
+      "Atlas Copco",
+      "Volvo"
+    ],
+    "AR": [
+      "YPF",
+      "Mercado Libre",
+      "Grupo Galicia"
+    ],
+    "IE": [
+      "Accenture",
+      "CRH",
+      "Ryanair"
+    ],
+    "IL": [
+      "Teva",
+      "Check Point",
+      "Bank Leumi"
+    ],
+    "AE": [
+      "IHC",
+      "TAQA",
+      "Emirates NBD"
+    ],
+    "TH": [
+      "PTT",
+      "Delta Electronics",
+      "AOT"
+    ],
+    "AT": [
+      "Erste Group",
+      "OMV",
+      "Verbund"
+    ],
+    "NO": [
+      "Equinor",
+      "DNB",
+      "Telenor"
+    ],
+    "VN": [
+      "Vietcombank",
+      "Vingroup",
+      "FPT"
+    ],
+    "PH": [
+      "SM Investments",
+      "BDO",
+      "Ayala"
+    ],
+    "BD": [
+      "Grameenphone",
+      "Square Pharma",
+      "BRAC Bank"
+    ],
+    "IR": [
+      "NIOC",
+      "Mobarakeh Steel",
+      "Persian Gulf Petrochem."
+    ],
+    "MY": [
+      "Maybank",
+      "Petronas",
+      "Tenaga Nasional"
+    ],
+    "DK": [
+      "Novo Nordisk",
+      "Maersk",
+      "DSV"
+    ],
+    "CO": [
+      "Ecopetrol",
+      "Bancolombia",
+      "Grupo Aval"
+    ],
+    "ZA": [
+      "Naspers",
+      "FirstRand",
+      "Standard Bank"
+    ],
+    "EG": [
+      "CIB",
+      "Telecom Egypt",
+      "Elsewedy Electric"
+    ],
+    "RO": [
+      "Hidroelectrica",
+      "OMV Petrom",
+      "Banca Transilvania"
+    ],
+    "PK": [
+      "OGDC",
+      "MCB Bank",
+      "Lucky Cement"
+    ],
+    "CL": [
+      "SQM",
+      "Falabella",
+      "Banco de Chile"
+    ],
+    "CZ": [
+      "ČEZ",
+      "Škoda Auto",
+      "Komerční banka"
+    ],
+    "FI": [
+      "Nordea",
+      "Nokia",
+      "Kone"
+    ],
+    "PT": [
+      "EDP",
+      "Galp",
+      "Jerónimo Martins"
+    ],
+    "KZ": [
+      "Kaspi.kz",
+      "Halyk Bank",
+      "KazMunayGas"
+    ],
+    "PE": [
+      "Credicorp",
+      "Southern Copper",
+      "Buenaventura"
+    ],
+    "GR": [
+      "OTE",
+      "National Bank",
+      "Metlen"
+    ],
+    "IQ": [
+      "Basra Oil Co.",
+      "Asiacell",
+      "Zain Iraq"
+    ],
+    "NZ": [
+      "Fisher & Paykel",
+      "Auckland Airport",
+      "Fonterra"
+    ],
+    "DZ": [
+      "Sonatrach",
+      "Sonelgaz",
+      "Cevital"
+    ],
+    "QA": [
+      "QNB",
+      "QatarEnergy",
+      "Industries Qatar"
+    ],
+    "HU": [
+      "OTP Bank",
+      "MOL",
+      "Richter Gedeon"
+    ],
+    "NG": [
+      "Dangote Cement",
+      "MTN Nigeria",
+      "Airtel Africa"
+    ],
+    "UA": [
+      "Naftogaz",
+      "Metinvest",
+      "Kernel"
+    ],
+    "MA": [
+      "Attijariwafa Bank",
+      "Maroc Telecom",
+      "OCP"
+    ],
+    "KW": [
+      "KFH",
+      "NBK",
+      "Zain"
+    ],
+    "ET": [
+      "Ethiopian Airlines",
+      "Ethio Telecom",
+      "CBE"
+    ],
+    "KE": [
+      "Safaricom",
+      "Equity Group",
+      "KCB"
+    ],
+    "AO": [
+      "Sonangol",
+      "Endiama",
+      "BAI"
+    ],
+    "VE": [
+      "PDVSA",
+      "Empresas Polar",
+      "Banesco"
+    ],
+    "CU": [
+      "GAESA",
+      "CUPET",
+      "ETECSA"
+    ],
+    "GH": [
+      "MTN Ghana",
+      "GCB Bank",
+      "Gold Fields Ghana"
+    ],
+    "CD": [
+      "Gécamines",
+      "Kamoa Copper",
+      "Rawbank"
+    ],
+    "MM": [
+      "MOGE",
+      "MEHL",
+      "KBZ Bank"
+    ],
+    "BO": [
+      "YPFB",
+      "YLB",
+      "BNB"
+    ]
+  },
+  "tensoes": [
+    {
+      "nome": "Estreito de Taiwan",
+      "lat": 24.5,
+      "lng": 119.5,
+      "int": 3,
+      "desc": "Pressão militar da China sobre Taiwan; coração da cadeia de chips."
+    },
+    {
+      "nome": "Mar do Sul da China",
+      "lat": 12,
+      "lng": 114,
+      "int": 2,
+      "desc": "Disputas territoriais marítimas (China × Filipinas, Vietnã…)."
+    },
+    {
+      "nome": "Caxemira",
+      "lat": 34.2,
+      "lng": 75,
+      "int": 2,
+      "desc": "Índia × Paquistão, duas potências nucleares."
+    },
+    {
+      "nome": "Península Coreana",
+      "lat": 38,
+      "lng": 127,
+      "int": 1,
+      "desc": "Programa nuclear e mísseis da Coreia do Norte."
+    }
+  ],
+  "gargalos": [
+    {
+      "nome": "Ormuz",
+      "lat": 26.5,
+      "lng": 56.4,
+      "desc": "Estreito de Ormuz — ~20% do petróleo mundial passa aqui."
+    },
+    {
+      "nome": "Malaca",
+      "lat": 2.5,
+      "lng": 101.3,
+      "desc": "Estreito de Malaca — principal rota entre Índico e Pacífico."
+    },
+    {
+      "nome": "Suez",
+      "lat": 30.4,
+      "lng": 32.4,
+      "desc": "Canal de Suez — ~12% do comércio marítimo global."
+    },
+    {
+      "nome": "Bab el-Mandeb",
+      "lat": 12.6,
+      "lng": 43.4,
+      "desc": "Bab el-Mandeb — porta sul do Mar Vermelho."
+    },
+    {
+      "nome": "Panama",
+      "lat": 9.1,
+      "lng": -79.7,
+      "desc": "Canal do Panamá — liga Atlântico e Pacífico."
+    },
+    {
+      "nome": "Bosforo",
+      "lat": 41.1,
+      "lng": 29.1,
+      "desc": "Bósforo — saída do Mar Negro (grãos e petróleo russos)."
+    },
+    {
+      "nome": "Gibraltar",
+      "lat": 35.95,
+      "lng": -5.6,
+      "desc": "Estreito de Gibraltar — entrada do Mediterrâneo."
+    },
+    {
+      "nome": "Boa Esperanca",
+      "lat": -34.6,
+      "lng": 18.6,
+      "desc": "Cabo da Boa Esperança — rota alternativa quando Suez fecha."
+    }
+  ],
+  "partidoGovernista": {
+    "RU": {
+      "nome": "Rússia Unida",
+      "enwiki": "United Russia"
+    }
+  }
+}

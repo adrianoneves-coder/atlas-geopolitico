@@ -1,0 +1,560 @@
+/* Atlas Geopolítico — protótipo visual (sem backend).
+   Os dados vêm de js/data.js, gerado por tools/build-data.mjs a partir de fontes públicas. */
+(() => {
+  'use strict';
+
+  const D = window.ATLAS;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  D.paises.forEach(p => {
+    p.ano = p.ano || {};
+    if (p.gdppc == null && p.gdp != null && p.pop) p.gdppc = p.gdp * 1000 / p.pop;
+    p.saldo = p.exp != null && p.imp != null ? p.exp - p.imp : null;
+  });
+  const byId = new Map(D.paises.map(p => [p.id, p]));
+  const byA2 = new Map(D.paises.map(p => [p.a2, p]));
+
+  /* ------------------------------------------------------------ formatação */
+  const nf = (v, d = 0) => v.toLocaleString('pt-BR', { maximumFractionDigits: d });
+  const usd = bn => bn == null ? '—'
+    : bn >= 1000 ? `US$ ${nf(bn / 1000, 2)} tri`
+    : bn >= 1 ? `US$ ${nf(bn, bn < 10 ? 1 : 0)} bi`
+    : `US$ ${nf(bn * 1000, bn < 0.01 ? 1 : 0)} mi`;
+  const usdPc = v => v == null ? '—' : `US$ ${nf(v >= 1000 ? Math.round(v / 100) * 100 : Math.round(v / 10) * 10)}`;
+  const popFmt = m => m == null ? '—' : m >= 1000 ? `${nf(m / 1000, 2)} bi` : m >= 1 ? `${nf(m, m < 20 ? 1 : 0)} mi` : `${nf(m * 1000)} mil`;
+  const signedUsd = v => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + usd(Math.abs(v));
+
+  const polLabel = v => v < -0.6 ? 'Esquerda' : v < -0.2 ? 'Centro-esquerda' : v <= 0.2 ? 'Centro' : v <= 0.6 ? 'Centro-direita' : 'Direita';
+  const alinLabel = (v, p) => p && p.a2 === 'US' ? 'Polo (EUA)' : p && p.a2 === 'CN' ? 'Polo (China)'
+    : v < -0.6 ? 'Vota muito mais com a China' : v < -0.2 ? 'Vota mais com a China' : v <= 0.2 ? 'No meio' : v <= 0.6 ? 'Vota mais com os EUA' : 'Vota muito mais com os EUA';
+  const STATUS = { good: '#0ca30c', warning: '#fab219', serious: '#ec835a', critical: '#d03b3b' };
+  const riscoInfo = v => v < 40 ? { t: 'Baixo', c: STATUS.good } : v < 60 ? { t: 'Moderado', c: STATUS.warning }
+    : v < 75 ? { t: 'Alto', c: STATUS.serious } : { t: 'Crítico', c: STATUS.critical };
+
+  /* ------------------------------------------------------------------ cores */
+  const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const ramp = stops => t => {
+    const x = clamp(t, 0, 1) * (stops.length - 1);
+    const i = Math.min(Math.floor(x), stops.length - 2), f = x - i;
+    const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]);
+    return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',')})`;
+  };
+  // Sequencial: um matiz só; no fundo escuro o valor baixo "recua" (escuro) e o alto brilha.
+  const SEQ_BLUE = ['#0d366b', '#184f95', '#256abf', '#3987e5', '#6da7ec', '#9ec5f4', '#cde2fb'];
+  const SEQ_RISK = ['#33170d', '#6e2a13', '#a8431c', '#d95926', '#ec835a', '#f5b093', '#fde0d2'];
+  // Divergente: dois polos (vermelho ↔ azul) com meio neutro cinza.
+  const DIV_NEG = ['#383835', '#8f3030', '#d03b3b', '#f08f8f'];
+  const DIV_POS = ['#383835', '#1f559c', '#3987e5', '#9ec5f4'];
+  const divNeg = ramp(DIV_NEG), divPos = ramp(DIV_POS);
+  const div = t => t < 0 ? divNeg(-t) : divPos(t);
+  const NO_DATA = '#1b2030';
+  // Categórico (validado para daltonismo: 3 matizes + 2 tons claros + neutros).
+  const REL_COR = {
+    'Cristianismo': '#3987e5', 'Islã': '#199e70', 'Hinduísmo': '#d95926',
+    'Budismo': '#f0d98c', 'Judaísmo': '#e3b4f0', 'Sem religião': '#6f6e69', 'Outras religiões': '#a8876a',
+  };
+  const CONF = {
+    guerra:   { nome: 'Guerra', leg: 'Guerra (1.000+ mortes/ano)', cor: STATUS.critical },
+    conflito: { nome: 'Violência organizada', leg: 'Violência organizada (100+ mortes/ano)', cor: STATUS.serious },
+    tensao:   { nome: 'Tensão', leg: 'Tensão sem combate', cor: STATUS.warning },
+  };
+  const FLOW_OUT = [47, 197, 146], FLOW_IN = [144, 133, 233];
+
+  /* ---------------------------------------------------------------- camadas */
+  const nice = (v, up) => { const e = 10 ** Math.floor(Math.log10(v)); return (up ? Math.ceil(v / e) : Math.floor(v / e)) * e; };
+  const extent = get => {
+    const vs = D.paises.map(get).filter(v => v != null && v > 0);
+    return vs.length ? [nice(Math.min(...vs), false), nice(Math.max(...vs), true)] : [1, 10];
+  };
+  const logScale = (get, fmt) => {
+    const [min, max] = extent(get), l0 = Math.log10(min), l1 = Math.log10(max);
+    return { t: v => (Math.log10(v) - l0) / (l1 - l0), ticks: [fmt(min), fmt(Math.sqrt(min * max)), fmt(max)] };
+  };
+  const maxAbs = get => Math.max(1, ...D.paises.map(get).filter(v => v != null).map(Math.abs));
+  const symlog = max => v => Math.sign(v) * Math.log10(1 + Math.abs(v)) / Math.log10(1 + max);
+  const usdShort = v => usd(v);
+
+  const LAYERS = [
+    { id: 'gdp', grupo: 'Economia', nome: 'PIB nominal', tipo: 'seq', stops: SEQ_BLUE, get: p => p.gdp, fmt: usd, ...logScale(p => p.gdp, usdShort),
+      log: true, nota: 'Banco Mundial' },
+    { id: 'gdppc', grupo: 'Economia', nome: 'PIB per capita', tipo: 'seq', stops: SEQ_BLUE, get: p => p.gdppc, fmt: usdPc, ...logScale(p => p.gdppc, usdPc),
+      log: true, nota: 'Banco Mundial' },
+    { id: 'mcap', grupo: 'Economia', nome: 'Valor da bolsa', tipo: 'seq', stops: SEQ_BLUE, get: p => p.mcap, fmt: usd, ...logScale(p => p.mcap, usdShort),
+      log: true, nota: 'valor de mercado das empresas listadas no país · Banco Mundial' },
+    { id: 'saldo', grupo: 'Economia', nome: 'Balança comercial', tipo: 'div', get: p => p.saldo, t: symlog(maxAbs(p => p.saldo)), fmt: signedUsd,
+      polos: ['Déficit', 'Equilíbrio', 'Superávit'], rk: ['Maiores déficits', 'Maiores superávits'], nota: 'exportações − importações de bens · Banco Mundial' },
+    { id: 'rel', grupo: 'Sociedade e política', nome: 'Religião predominante', tipo: 'cat', get: p => p.rel, fmt: (v, p) => p && p.relPct ? `${v} (${nf(p.relPct)}%)` : v,
+      nota: 'maior grupo religioso em 2020 · Pew Research' },
+    { id: 'pol', grupo: 'Sociedade e política', nome: 'Espectro político', tipo: 'div', get: p => p.pol, t: v => v, fmt: polLabel,
+      polos: ['Esquerda', 'Centro', 'Direita'], rk: ['Mais à esquerda', 'Mais à direita'], nota: 'posição do partido no poder · pesquisas com especialistas (e Wikidata onde faltam)' },
+    { id: 'alin', grupo: 'Sociedade e política', nome: 'Alinhamento EUA ↔ China', tipo: 'div', get: p => p.alin, t: v => v, fmt: alinLabel,
+      polos: ['China', 'No meio', 'EUA'], rk: ['Votam mais com a China', 'Votam mais com os EUA'],
+      rkGet: p => p.voto ? p.voto.eua - p.voto.china : p.alin * 200, rkFmt: p => p.voto ? `EUA ${p.voto.eua}% · China ${p.voto.china}%` : alinLabel(p.alin, p), nota: `com quem o país vota na Assembleia Geral da ONU (${D.meta.onu.ano})` },
+    { id: 'risco', grupo: 'Sociedade e política', nome: 'Risco de tensão política', tipo: 'seq', stops: SEQ_RISK, get: p => p.risco, t: v => v / 100,
+      fmt: v => `${v}/100`, ticks: ['0 · estável', '50', '100 · instável'], nota: 'estabilidade política invertida · Banco Mundial (WGI)' },
+  ];
+  LAYERS.forEach(L => { if (L.stops) L.ramp = ramp(L.stops); });
+  const layerById = Object.fromEntries(LAYERS.map(L => [L.id, L]));
+
+  const OVERLAYS = [
+    { id: 'conf', nome: 'Zonas de conflito', sw: `<i class="swatch" style="background:${STATUS.critical}"></i>` },
+    { id: 'flux', nome: 'Rotas de comércio', sw: '<i class="swatch line"></i>' },
+    { id: 'garg', nome: 'Gargalos marítimos', sw: '<i class="swatch ring"></i>' },
+  ];
+
+  const state = {
+    layer: 'gdp',
+    sel: null,          // { feat, p, nome }
+    hover: null,
+    tab: 'perfil',
+    cmp: null,          // a2 do país B
+    show: { conf: true, flux: true, garg: true },
+    spin: !reduceMotion,
+  };
+  const L = () => layerById[state.layer];
+
+  const colorOfPais = p => {
+    const lay = L();
+    if (!p) return NO_DATA;
+    const v = lay.get(p);
+    if (v == null || Number.isNaN(v)) return NO_DATA;
+    if (lay.tipo === 'seq') return lay.ramp(lay.t(v));
+    if (lay.tipo === 'div') return div(clamp(lay.t(v), -1, 1));
+    return REL_COR[v] || NO_DATA;
+  };
+  const fmtLayer = p => {
+    const lay = L(), v = lay.get(p);
+    return v == null ? 'sem dado' : lay.fmt(v, p);
+  };
+  const REGIAO = { 'South America': 'América do Sul', 'North America': 'América do Norte', 'Central America': 'América Central', 'Caribbean': 'Caribe',
+    'Western Europe': 'Europa Ocidental', 'Northern Europe': 'Europa do Norte', 'Southern Europe': 'Europa do Sul', 'Eastern Europe': 'Europa Oriental',
+    'Southeast Europe': 'Sudeste da Europa', 'Central Europe': 'Europa Central', 'Western Asia': 'Oriente Médio', 'Central Asia': 'Ásia Central',
+    'Southern Asia': 'Sul da Ásia', 'South-Eastern Asia': 'Sudeste Asiático', 'Eastern Asia': 'Leste Asiático', 'Northern Africa': 'Norte da África',
+    'Western Africa': 'África Ocidental', 'Middle Africa': 'África Central', 'Eastern Africa': 'África Oriental', 'Southern Africa': 'África Austral',
+    'Australia and New Zealand': 'Oceania', 'Melanesia': 'Oceania', 'Polynesia': 'Oceania', 'Micronesia': 'Oceania' };
+  const yr = (p, k) => p.ano[k] ? `<span class="yr">${p.ano[k]}</span>` : '';
+
+  /* ------------------------------------------------------------------ globo */
+  let globe, features = [], featById = new Map(), arcMax = 1;
+  const HOME = { lat: 12, lng: -35, altitude: 2.3 };
+
+  const capColor = f => colorOfPais(byId.get(f.id));
+  const altitude = f => state.sel && state.sel.feat === f ? 0.035 : state.hover === f ? 0.018 : 0.006;
+
+  /* Sem país selecionado: os maiores fluxos do mundo. Com país: os parceiros dele. */
+  function arcsNow() {
+    if (!state.show.flux) return [];
+    const p = state.sel && state.sel.p;
+    if (p && (p.parcExp || p.parcImp)) {
+      const ok = x => byA2.has(x.a2);
+      return [
+        ...(p.parcExp || []).filter(ok).map(x => ({ de: p.a2, para: x.a2, v: x.v, ano: p.ano.parc, espelho: x.espelho })),
+        ...(p.parcImp || []).filter(ok).map(x => ({ de: x.a2, para: p.a2, v: x.v, espelho: x.espelho })),
+      ];
+    }
+    return D.fluxos.filter(f => byA2.has(f.de) && byA2.has(f.para)).slice(0, 60);
+  }
+
+  const tip = (titulo, linha, extra) =>
+    `<div class="tip"><b>${esc(titulo)}</b>${linha ? `<span>${esc(linha)}</span>` : ''}${extra ? `<em>${esc(extra)}</em>` : ''}</div>`;
+  const tipConf = c => c.manual
+    ? tip(c.nome, 'Tensão sem combate aberto (curadoria manual)', c.desc)
+    : tip(`${CONF[c.tipo].nome} — ${c.nome}`, `${nf(c.mortes)} mortes em 12 meses (UCDP)`, c.principais.join(' · '));
+
+  async function initGlobe() {
+    if (typeof Globe === 'undefined' || typeof topojson === 'undefined') throw new Error('Bibliotecas do mapa não carregaram (sem internet?).');
+    const world = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r => {
+      if (!r.ok) throw new Error('Não consegui baixar o contorno dos países.');
+      return r.json();
+    });
+    features = topojson.feature(world, world.objects.countries).features.filter(f => f.id !== '010');   // sem Antártida
+    features.forEach(f => { if (f.id != null) featById.set(f.id, f); });
+
+    globe = new Globe($('#globe'))
+      .backgroundColor('#05070c')
+      .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
+      .showAtmosphere(true).atmosphereColor('#4c8fe0').atmosphereAltitude(0.17)
+      .width(innerWidth).height(innerHeight)
+      // países
+      .polygonsData(features)
+      .polygonCapColor(capColor)
+      .polygonSideColor(() => 'rgba(10,18,32,0.75)')
+      .polygonStrokeColor(() => '#0a1220')
+      .polygonAltitude(altitude)
+      .polygonsTransitionDuration(220)
+      .polygonLabel(f => {
+        const p = byId.get(f.id);
+        return p ? tip(p.nome, `${L().nome}: ${fmtLayer(p)}`) : tip(f.properties.name, null, 'sem dados');
+      })
+      .onPolygonHover(f => {
+        state.hover = f;
+        globe.polygonAltitude(altitude);
+        document.body.style.cursor = f ? 'pointer' : '';
+      })
+      .onPolygonClick(f => select(f))
+      // rotas de comércio
+      .arcStartLat(f => byA2.get(f.de).lat).arcStartLng(f => byA2.get(f.de).lng)
+      .arcEndLat(f => byA2.get(f.para).lat).arcEndLng(f => byA2.get(f.para).lng)
+      .arcColor(() => [`rgba(${FLOW_OUT},0.9)`, `rgba(${FLOW_IN},0.9)`])
+      .arcStroke(f => 0.16 + Math.sqrt(f.v / arcMax) * 0.75)
+      .arcAltitudeAutoScale(f => f.de < f.para ? 0.3 : 0.18)   // ida e volta não se sobrepõem
+      .arcDashLength(0.55).arcDashGap(0.18)
+      .arcDashAnimateTime(reduceMotion ? 0 : 3200)
+      .arcsTransitionDuration(0)
+      .arcLabel(f => tip(`${byA2.get(f.de).nome} → ${byA2.get(f.para).nome}`,
+        `${usd(f.v)} em bens${f.ano ? ` (${f.ano})` : ''}`, f.espelho ? 'valor declarado pelo parceiro (espelho)' : 'UN Comtrade via WITS'))
+      // conflitos
+      .pointLat('lat').pointLng('lng')
+      .pointColor(c => CONF[c.tipo].cor)
+      .pointAltitude(0.042).pointRadius(c => 0.36 + c.int * 0.1)
+      .pointLabel(tipConf)
+      .onPointClick(c => { if (c.a2 && byA2.has(c.a2)) selectA2(c.a2); else { stopSpin(); globe.pointOfView({ lat: c.lat, lng: c.lng, altitude: 1.3 }, 900); } })
+      .ringLat('lat').ringLng('lng')
+      .ringAltitude(0.04)
+      .ringColor(c => { const rgb = hex2rgb(CONF[c.tipo].cor); return t => `rgba(${rgb},${(1 - t) * 0.9})`; })
+      .ringMaxRadius(c => 1.6 + c.int * 1.4)
+      .ringPropagationSpeed(1.6)
+      .ringRepeatPeriod(c => 1500 - c.int * 250)
+      // gargalos marítimos
+      .labelLat('lat').labelLng('lng').labelText('nome')
+      .labelSize(0.72).labelDotRadius(0.3).labelAltitude(0.045).labelResolution(2)
+      .labelColor(() => 'rgba(240,239,236,0.9)')
+      .labelLabel(g => tip('Gargalo marítimo', g.desc));
+
+    const mat = globe.globeMaterial();
+    mat.color.set('#0a1220');
+    if (mat.emissive) { mat.emissive.set('#0b1a33'); mat.emissiveIntensity = 0.55; }
+    if ('shininess' in mat) mat.shininess = 6;
+
+    const ctl = globe.controls();
+    ctl.autoRotate = state.spin; ctl.autoRotateSpeed = 0.35;
+    ctl.minDistance = 130; ctl.maxDistance = 520;
+    ctl.addEventListener('start', stopSpin);
+
+    globe.pointOfView(HOME, 0);
+    addEventListener('resize', () => globe.width(innerWidth).height(innerHeight));
+    updateOverlays();
+    $('#loading').remove();
+  }
+
+  function updateArcs() {
+    if (!globe) return;
+    const arcs = arcsNow();
+    arcMax = Math.max(1e-9, ...arcs.map(a => a.v));
+    globe.arcsData(arcs);
+  }
+  function updateOverlays() {
+    if (!globe) return;
+    const on = state.show;
+    // só os conflitos de maior intensidade pulsam, para não poluir
+    const rings = D.conflitos.filter(c => c.tipo !== 'conflito' || c.mortes >= 300);
+    globe.pointsData(on.conf ? D.conflitos : []);
+    globe.ringsData(on.conf && !reduceMotion ? rings : []);
+    globe.labelsData(on.garg ? D.gargalos : []);
+    updateArcs();
+  }
+  function repaint() {
+    if (!globe) return;
+    globe.polygonCapColor(capColor).polygonAltitude(altitude);
+  }
+  function stopSpin() { if (state.spin) setSpin(false); }
+  function setSpin(v) {
+    state.spin = v;
+    if (globe) globe.controls().autoRotate = v;
+    $('#btn-spin').setAttribute('aria-pressed', String(v));
+  }
+
+  /* ---------------------------------------------------------------- seleção */
+  function select(feat, opts = {}) {
+    if (!feat) { state.sel = null; }
+    else {
+      const p = byId.get(feat.id);
+      const anterior = state.sel && state.sel.p;
+      if (p && state.cmp === p.a2) state.cmp = anterior && anterior !== p ? anterior.a2 : null;
+      state.sel = { feat, p, nome: p ? p.nome : feat.properties.name };
+      if (!p) state.tab = 'perfil';
+      if (p && opts.fly !== false && globe) { stopSpin(); globe.pointOfView({ lat: p.lat, lng: p.lng, altitude: 1.9 }, 900); }
+    }
+    repaint(); updateArcs();
+    renderRight();
+  }
+  const selectA2 = a2 => { const p = byA2.get(a2); if (p) select(featById.get(p.id) || { id: p.id, properties: { name: p.nome } }); };
+
+  /* ------------------------------------------------------- painel esquerdo */
+  function renderLeft() {
+    let html = '', grupo = '';
+    for (const lay of LAYERS) {
+      if (lay.grupo !== grupo) { grupo = lay.grupo; html += `<h2 class="group-title">${esc(grupo)}</h2>`; }
+      html += `<button type="button" class="row-opt" role="radio" aria-checked="${lay.id === state.layer}" data-layer="${lay.id}"><i class="dot"></i>${esc(lay.nome)}</button>`;
+    }
+    $('#layers').innerHTML = html;
+    $('#overlays').innerHTML = OVERLAYS.map(o =>
+      `<button type="button" class="row-opt" role="checkbox" aria-checked="${state.show[o.id]}" data-overlay="${o.id}"><i class="box">✓</i>${esc(o.nome)}${o.sw}</button>`).join('');
+  }
+
+  /* ---------------------------------------------------------------- legenda */
+  function renderLegend() {
+    const lay = L();
+    let scale;
+    if (lay.tipo === 'seq') {
+      scale = `<div class="lg-scale"><div class="lg-bar" style="background:linear-gradient(90deg,${lay.stops.join(',')})"></div>
+        <div class="lg-ticks">${lay.ticks.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>`;
+    } else if (lay.tipo === 'div') {
+      const stops = [...DIV_NEG].reverse().concat(DIV_POS.slice(1));
+      scale = `<div class="lg-scale"><div class="lg-bar" style="background:linear-gradient(90deg,${stops.join(',')})"></div>
+        <div class="lg-ticks">${lay.polos.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>`;
+    } else {
+      const usadas = D.categoriasRel.filter(c => D.paises.some(p => p.rel === c));
+      scale = `<div class="lg-cats">${usadas.map(c => `<span class="lg-item"><i style="background:${REL_COR[c]}"></i>${esc(c)}</span>`).join('')}</div>`;
+    }
+    const log = lay.log ? ' <small style="font-weight:400;color:var(--muted)">(escala log)</small>' : '';
+    let html = `<div class="lg-block"><span class="lg-title">${esc(lay.nome)}${log}</span>${scale}
+      <span class="lg-item"><i style="background:${NO_DATA};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>sem dados</span></div>`;
+    if (state.show.conf) {
+      html += `<span class="lg-sep"></span><div class="lg-block">${Object.values(CONF).map(c =>
+        `<span class="lg-item"><i class="round" style="background:${c.cor}"></i>${c.leg}</span>`).join('')}</div>`;
+    }
+    if (state.show.flux) {
+      html += `<span class="lg-sep"></span><div class="lg-block"><span class="lg-item">exporta
+        <i style="width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgb(${FLOW_OUT}),rgb(${FLOW_IN}))"></i>importa</span></div>`;
+    }
+    $('#legend').innerHTML = html;
+  }
+
+  /* ---------------------------------------------------------- painel direito */
+  const comDado = () => D.paises.filter(p => L().get(p) != null);
+
+  function rankingHTML() {
+    const lay = L(), list = comDado();
+    let body;
+    if (!list.length) body = '<div class="hint">Sem dados para esta camada.</div>';
+    else if (lay.tipo === 'seq') {
+      const top = [...list].sort((a, b) => lay.get(b) - lay.get(a)).slice(0, 10);
+      const max = lay.get(top[0]);
+      const cor = lay.stops[3];
+      body = `<div class="rk">${top.map((p, i) => `<button type="button" class="rk-row" data-sel="${p.a2}">
+        <span class="pos">${i + 1}</span><span class="nm">${esc(p.nome)}</span>
+        <span><span class="bar" style="display:block;width:${(lay.get(p) / max * 100).toFixed(1)}%;background:${cor}"></span></span>
+        <span class="num">${esc(lay.fmt(lay.get(p), p))}</span></button>`).join('')}</div>`;
+    } else if (lay.tipo === 'div') {
+      const key = lay.rkGet || lay.get;
+      const sorted = [...list].sort((a, b) => key(a) - key(b));
+      const col = (titulo, arr) => `<div><h4>${esc(titulo)}</h4><div class="rk">${arr.map(p => `<button type="button" class="rk-row" data-sel="${p.a2}">
+        <i class="sw" style="background:${colorOfPais(p)}"></i><span class="nm">${esc(p.nome)}<small>${esc(lay.rkFmt ? lay.rkFmt(p) : lay.fmt(lay.get(p), p))}</small></span></button>`).join('')}</div></div>`;
+      body = `<div class="rk-cols">${col(lay.rk[0], sorted.slice(0, 6))}${col(lay.rk[1], sorted.slice(-6).reverse())}</div>`;
+    } else {
+      const cont = D.categoriasRel.map(c => [c, list.filter(p => p.rel === c).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+      const max = cont[0][1];
+      body = `<div class="rk">${cont.map(([c, n]) => `<div class="rk-row">
+        <i class="sw" style="background:${REL_COR[c]}"></i><span class="nm">${esc(c)}</span>
+        <span><span class="bar" style="display:block;width:${(n / max * 100).toFixed(1)}%;background:${REL_COR[c]}"></span></span>
+        <span class="num">${n} ${n === 1 ? 'país' : 'países'}</span></div>`).join('')}</div>`;
+    }
+    return `<div class="rk-title">${lay.tipo === 'cat' ? 'Distribuição' : 'Ranking'} — ${esc(lay.nome)}</div>
+      <div class="rk-sub">${esc(lay.nota)} · ${list.length} de ${D.paises.length} países</div>
+      ${body}
+      <div class="hint">Clique num país do globo (ou da lista) para abrir o perfil e comparar com outro.</div>`;
+  }
+
+  const headHTML = (nome, a2, sub) => `<div class="p-head">
+      ${a2 ? `<img src="https://flagcdn.com/w80/${a2.toLowerCase()}.png" alt="" onerror="this.remove()">` : ''}
+      <div><h2>${esc(nome)}</h2><div class="sub">${esc(sub)}</div></div>
+      <button type="button" class="p-close" data-close title="Fechar (Esc)" aria-label="Fechar">✕</button></div>`;
+
+  const semDado = nome => `<div class="meter"><div class="meter-top"><span class="name">${esc(nome)}</span><span class="val muted">sem dado</span></div></div>`;
+  const meterDiv = (nome, valTxt, v, polos, ano) => v == null ? semDado(nome) : `<div class="meter">
+      <div class="meter-top"><span class="name">${esc(nome)} ${ano || ''}</span><span class="val">${esc(valTxt)}</span></div>
+      <div class="track div"><span class="mark" style="left:${((v + 1) / 2 * 100).toFixed(1)}%"></span></div>
+      <div class="poles"><span>${esc(polos[0])}</span><span>${esc(polos[1])}</span></div></div>`;
+
+  const parceiros = (titulo, arr, cls, seta, p) => !arr || !arr.length ? '' : `<div class="sec"><h3>${esc(titulo)} ${arr[0].espelho ? '<span class="yr">declarado pelos parceiros</span>' : yr(p, 'parc')}</h3><ul class="flows">${arr.slice(0, 5).map(x => {
+      const o = byA2.get(x.a2); if (!o) return '';
+      return `<li><span class="dir ${cls}">${seta}</span><button type="button" class="lnk" data-sel="${o.a2}">${esc(o.nome)}</button><span class="num">${usd(x.v)}</span></li>`;
+    }).join('')}</ul></div>`;
+
+  function perfilHTML(p) {
+    const tile = (k, v, key) => `<div class="tile"><div class="k">${k} ${yr(p, key)}</div><div class="v">${v}</div></div>`;
+    const maxT = Math.max(p.exp || 0, p.imp || 0) || 1;
+    const hbar = (lbl, v, cor) => v == null ? '' : `<div class="hbar"><span class="lbl">${lbl}</span><span><span class="bar" style="display:block;width:${(v / maxT * 100).toFixed(1)}%;background:${cor}"></span></span><span class="num">${usd(v)}</span></div>`;
+
+    let pol = '';
+    if (p.gov && (p.gov.chefe || p.gov.partido)) {
+      const obs = p.gov.partidoManual ? 'partido de sustentação (curadoria manual)' : p.gov.exPartido ? 'último partido; hoje sem filiação' : '';
+      pol += `<div class="gov">${esc(p.gov.chefe || p.gov.partido)}${p.gov.chefe && p.gov.partido ? ` <small>· ${esc(p.gov.partido)}</small>` : ''}
+        <small class="cargo">${esc(p.gov.cargo || '')}${obs ? ` · ${obs}` : ''}</small></div>`;
+    }
+    pol += meterDiv('Espectro político', p.pol == null ? '' : polLabel(p.pol), p.pol, ['Esquerda', 'Direita']);
+    if (p.pol != null) {
+      // as duas dimensões que compõem o índice, quando a fonte é uma pesquisa com especialistas
+      const mini = (nome, v, neg, pos) => v == null ? '' : `<div class="mini"><span>${nome}</span>
+        <div class="track sm div"><span class="mark" style="left:${((v + 1) / 2 * 100).toFixed(1)}%"></span></div>
+        <span class="mini-v">${v < -0.2 ? neg : v > 0.2 ? pos : 'meio-termo'}</span></div>`;
+      pol += `<div class="pol-det">${mini('Economia', p.gov.eco, 'mais Estado', 'mais mercado')}${mini('Costumes', p.gov.soc, 'liberal', 'conservador')}
+        <div class="sub2">Fonte da posição do partido: ${esc(p.gov.base || '—')}${p.gov.n ? ` (${p.gov.n} especialistas no país)` : ''}</div></div>`;
+    }
+    pol += meterDiv('Votos na ONU', p.alin == null ? '' : alinLabel(p.alin, p), p.alin, ['China', 'EUA'], yr(p, 'alin'));
+    if (p.voto) pol += `<div class="sub2 voto">Votou igual aos EUA em <b>${p.voto.eua}%</b> das vezes e igual à China em <b>${p.voto.china}%</b>.</div>`;
+    if (p.risco == null) pol += semDado('Risco de tensão política');
+    else {
+      const r = riscoInfo(p.risco);
+      pol += `<div class="meter"><div class="meter-top"><span class="name">Risco de tensão política ${yr(p, 'risco')}</span>
+          <span class="val"><i style="background:${r.c}"></i>${r.t} · ${p.risco}/100</span></div>
+        <div class="track"><span class="fill" style="width:${p.risco}%;background:${r.c}"></span></div></div>`;
+    }
+
+    const conf = p.conf ? `<div class="sec"><h3>Violência organizada <span class="yr">${esc(D.meta.conflitosPeriodo)}</span></h3>
+        <div class="kv"><i style="background:${p.conf.mortes >= 1000 ? STATUS.critical : STATUS.serious};border-radius:50%"></i>
+        <span><b>${nf(p.conf.mortes)}</b> mortes em ${nf(p.conf.eventos)} eventos registrados</span></div>
+        ${p.conf.principais.length ? `<div class="sub2">${p.conf.principais.map(esc).join(' · ')}</div>` : ''}</div>` : '';
+
+    const rel = p.rel ? `<div class="sec"><h3>Religião predominante ${yr(p, 'rel')}</h3>
+        <div class="kv"><i style="background:${REL_COR[p.rel]}"></i><span>${esc(p.rel)}</span></div>
+        ${p.relDet ? `<div class="sub2">${esc(p.relDet)}</div>` : ''}</div>` : '';
+
+    const emp = p.emp && p.emp.length ? `<div class="sec"><h3>Principais empresas <span class="yr">curadoria manual</span></h3>
+        <div class="chips">${p.emp.map(e => `<span>${esc(e)}</span>`).join('')}</div></div>` : '';
+
+    const trade = p.exp == null && p.imp == null ? '' : `<div class="sec"><h3>Comércio exterior de bens ${yr(p, 'exp')}</h3>
+        ${hbar('Exportações', p.exp, 'var(--flow-out)')}${hbar('Importações', p.imp, 'var(--flow-in)')}
+        ${p.saldo != null ? `<div class="saldo">Saldo: <b>${signedUsd(p.saldo)}</b> (${p.saldo >= 0 ? 'superávit' : 'déficit'})</div>` : ''}
+        ${p.espelho ? '<div class="sub2">total estimado pela soma do que os parceiros declaram</div>' : ''}</div>`;
+
+    const prod = p.prod && p.prod.length ? `<div class="sec"><h3>O que mais exporta ${yr(p, 'parc')}</h3>${p.prod.map(x =>
+        `<div class="hbar wide"><span class="lbl" title="${esc(x.nome)}">${esc(x.nome)}</span><span><span class="bar" style="display:block;width:${Math.max(2, x.pct / p.prod[0].pct * 100).toFixed(1)}%;background:var(--flow-out)"></span></span><span class="num">${x.pct}%</span></div>`).join('')}</div>` : '';
+
+    return `
+      <div class="tiles">
+        ${tile('PIB nominal', usd(p.gdp), 'gdp')}${tile('PIB per capita', usdPc(p.gdppc), 'gdppc')}
+        ${tile('Valor da bolsa', usd(p.mcap), 'mcap')}${tile('População', popFmt(p.pop), 'pop')}
+      </div>
+      <div class="sec"><h3>Política</h3>${pol}</div>
+      ${conf}${rel}${emp}${trade}${prod}
+      ${parceiros('Para onde exporta', p.parcExp, 'out', '→', p)}
+      ${parceiros('De onde importa', p.parcImp, 'in', '←', p)}
+      <button type="button" class="btn" data-tab="comparar">Comparar com outro país</button>
+      <p class="note">Dados públicos, coletados em ${esc(D.meta.geradoEm.split('-').reverse().join('/'))}. O ano de cada número aparece ao lado. Veja "Fontes".</p>`;
+  }
+
+  function compararHTML(a) {
+    if (!state.cmp || state.cmp === a.a2 || !byA2.has(state.cmp)) state.cmp = a.a2 === 'US' ? 'CN' : 'US';
+    const b = byA2.get(state.cmp);
+    const opts = D.paises.filter(p => p !== a).map(p => `<option value="${p.a2}"${p === b ? ' selected' : ''}>${esc(p.nome)}</option>`).join('');
+    const metr = [
+      ['PIB nominal', p => p.gdp, usd], ['PIB per capita', p => p.gdppc, usdPc], ['Valor da bolsa', p => p.mcap, usd],
+      ['População', p => p.pop, popFmt], ['Exportações', p => p.exp, usd], ['Importações', p => p.imp, usd],
+      ['Risco de tensão política', p => p.risco, v => `${v}/100`],
+    ];
+    const line = (cls, v, max, fmt) => `<div class="cmp-line"><span>${v == null ? '' : `<span class="bar ${cls}" style="display:block;width:${(v / max * 100).toFixed(1)}%"></span>`}</span><span class="num">${v == null ? '—' : esc(fmt(v))}</span></div>`;
+    const rows = metr.map(([nome, get, fmt]) => {
+      const va = get(a), vb = get(b), max = Math.max(va || 0, vb || 0) || 1;
+      return `<div class="cmp-row"><div class="lbl">${esc(nome)}</div>${line('a', va, max, fmt)}${line('b', vb, max, fmt)}</div>`;
+    }).join('');
+    const mark = (cls, v) => v == null ? '' : `<span class="mark ${cls}" style="left:${((v + 1) / 2 * 100).toFixed(1)}%"></span>`;
+    const duo = (nome, key, polos, lab) => `<div class="meter">
+      <div class="meter-top"><span class="name">${esc(nome)}</span></div>
+      <div class="track">${mark('a', a[key])}${mark('b', b[key])}</div>
+      <div class="poles"><span>${esc(polos[0])}</span><span>${esc(polos[1])}</span></div>
+      <div class="duo-vals"><span><i style="background:var(--series-a)"></i>${a[key] == null ? 'sem dado' : esc(lab(a[key], a))}</span><span><i style="background:var(--series-b)"></i>${b[key] == null ? 'sem dado' : esc(lab(b[key], b))}</span></div></div>`;
+    const relLine = (p, cor) => `<div class="kv" style="margin-top:4px"><i style="background:${cor};border-radius:50%"></i><span>${p.rel ? `${esc(p.rel)} <small>· ${esc(p.relDet || '')}</small>` : '<small>sem dado</small>'}</span></div>`;
+    return `
+      <div class="cmp-pick">
+        <div class="who"><i style="background:var(--series-a)"></i><span>${esc(a.nome)}</span></div>
+        <span class="vs">vs</span>
+        <div class="who"><i style="background:var(--series-b)"></i><select id="cmp-b" aria-label="País para comparar">${opts}</select></div>
+      </div>
+      ${rows}
+      <div class="sec"><h3>Política</h3>
+        ${duo('Espectro político', 'pol', ['Esquerda', 'Direita'], polLabel)}
+        ${duo('Votos na ONU', 'alin', ['China', 'EUA'], alinLabel)}
+      </div>
+      <div class="sec"><h3>Religião predominante</h3>${relLine(a, 'var(--series-a)')}${relLine(b, 'var(--series-b)')}</div>
+      <p class="note">Barras na mesma escala dentro de cada indicador.</p>`;
+  }
+
+  function renderRight() {
+    const box = $('#right');
+    if (!state.sel) { box.innerHTML = rankingHTML(); return; }
+    const { p, nome } = state.sel;
+    if (!p) {
+      box.innerHTML = headHTML(nome, null, 'sem dados') +
+        '<div class="hint">Este território não tem código ISO próprio no mapa, então as fontes não trazem dados para ele.</div>';
+      return;
+    }
+    box.innerHTML = headHTML(nome, p.a2, REGIAO[p.regiao] || p.regiao || '') +
+      `<div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="${state.tab === 'perfil'}" data-tab="perfil">Perfil</button>
+        <button type="button" role="tab" aria-selected="${state.tab === 'comparar'}" data-tab="comparar">Comparar</button>
+      </div>` + (state.tab === 'comparar' ? compararHTML(p) : perfilHTML(p));
+    box.scrollTop = 0;
+  }
+
+  /* ----------------------------------------------------------------- fontes */
+  function renderFontes() {
+    $('#fontes').innerHTML = `<h2>Fontes dos dados</h2>
+      <p class="sub">Coletados em ${esc(D.meta.geradoEm.split('-').reverse().join('/'))}. Conflitos: ${esc(D.meta.conflitosPeriodo)}.</p>
+      <ul>${D.meta.fontes.map(f => `<li><b>${esc(f.o)}</b><span>${f.u ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.f)}</a>` : esc(f.f)}</span></li>`).join('')}</ul>`;
+  }
+
+  /* ---------------------------------------------------------------- eventos */
+  function setLayer(id) {
+    state.layer = id;
+    renderLeft(); renderLegend(); renderRight(); repaint();
+  }
+
+  $('#left').addEventListener('click', e => {
+    const b = e.target.closest('[data-layer],[data-overlay]');
+    if (!b) return;
+    if (b.dataset.layer) setLayer(b.dataset.layer);
+    else {
+      state.show[b.dataset.overlay] = !state.show[b.dataset.overlay];
+      renderLeft(); renderLegend(); updateOverlays();
+    }
+  });
+  $('#right').addEventListener('click', e => {
+    const b = e.target.closest('[data-sel],[data-tab],[data-close]');
+    if (!b) return;
+    if (b.dataset.sel) selectA2(b.dataset.sel);
+    else if (b.dataset.tab) { state.tab = b.dataset.tab; renderRight(); }
+    else select(null);
+  });
+  $('#right').addEventListener('change', e => {
+    if (e.target.id === 'cmp-b') { state.cmp = e.target.value; renderRight(); }
+  });
+
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  $('#paises-list').innerHTML = D.paises.map(p => `<option value="${esc(p.nome)}">`).join('');
+  const trySearch = e => {
+    const q = norm(e.target.value); if (!q) return;
+    const p = D.paises.find(x => norm(x.nome) === q) || (e.type === 'change' && D.paises.find(x => norm(x.nome).startsWith(q)));
+    if (p) { selectA2(p.a2); e.target.value = ''; e.target.blur(); }
+  };
+  $('#search').addEventListener('input', trySearch);
+  $('#search').addEventListener('change', trySearch);
+
+  $('#btn-spin').addEventListener('click', () => setSpin(!state.spin));
+  $('#btn-reset').addEventListener('click', () => { select(null); if (globe) globe.pointOfView(HOME, 900); });
+  $('#btn-fontes').addEventListener('click', e => {
+    const box = $('#fontes'); box.hidden = !box.hidden;
+    e.currentTarget.setAttribute('aria-pressed', String(!box.hidden));
+  });
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!$('#fontes').hidden) { $('#fontes').hidden = true; $('#btn-fontes').setAttribute('aria-pressed', 'false'); }
+    else if (state.sel) select(null);
+  });
+
+  /* ------------------------------------------------------------------- boot */
+  renderLeft(); renderLegend(); renderRight(); renderFontes();
+  $('#btn-spin').setAttribute('aria-pressed', String(state.spin));
+  initGlobe().catch(err => {
+    console.error(err);
+    const el = $('#loading');
+    el.classList.add('err');
+    el.textContent = `${err.message || 'Erro ao carregar o mapa.'} O protótipo precisa de internet para baixar o globo.`;
+  });
+
+  window.__atlas = { state, select: selectA2, setLayer };   // atalho para depurar no console
+})();

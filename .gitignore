@@ -1,0 +1,18 @@
+# Livros e outros arquivos com direitos autorais: ficam só na máquina, nunca no repositório
+*.pdf
+*.epub
+*.mobi
+
+# Cache das fontes de dados: é recriado por `node atlas/tools/build-data.mjs --refresh`
+atlas/data/cache/
+
+# Chaves de API e configurações locais
+.env
+.env.*
+.claude/settings.local.json
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+node_modules/
