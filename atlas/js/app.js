@@ -168,6 +168,9 @@
     'Western Africa': 'África Ocidental', 'Middle Africa': 'África Central', 'Eastern Africa': 'África Oriental', 'Southern Africa': 'África Austral',
     'Australia and New Zealand': 'Oceania', 'Melanesia': 'Oceania', 'Polynesia': 'Oceania', 'Micronesia': 'Oceania' };
   const yr = (p, k) => p.ano[k] ? `<span class="yr">${p.ano[k]}</span>` : '';
+  // botão "?" que abre a explicação do indicador (só existe para os que têm texto em D.conceitos)
+  const CONCEITOS = D.conceitos || {};
+  const q = k => CONCEITOS[k] ? `<button type="button" class="q" data-q="${k}" aria-haspopup="dialog" aria-label="O que é: ${esc(CONCEITOS[k].titulo)}">?</button>` : '';
 
   /* ------------------------------------------------------------------ globo */
   let globe, features = [], featById = new Map(), arcMax = 1;
@@ -350,7 +353,7 @@
       scale = `<div class="lg-cats">${usadas.map(c => `<span class="lg-item"><i style="background:${REL_COR[c]}"></i>${esc(c)}</span>`).join('')}</div>`;
     }
     const log = lay.log ? ' <small style="font-weight:400;color:var(--muted)">(escala log)</small>' : '';
-    let html = `<div class="lg-block"><span class="lg-title">${esc(lay.nome)}${log}</span>${scale}
+    let html = `<div class="lg-block"><span class="lg-title">${esc(lay.nome)}${log}${q(lay.id)}</span>${scale}
       <span class="lg-item"><i style="background:${NO_DATA};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>sem dados</span></div>`;
     if (state.show.conf) {
       html += `<span class="lg-sep"></span><div class="lg-block">${Object.values(CONF).map(c =>
@@ -430,9 +433,9 @@
       <div><h2>${esc(nome)}</h2><div class="sub">${esc(sub)}</div></div>
       <button type="button" class="p-close" data-close title="Fechar (Esc)" aria-label="Fechar">✕</button></div>`;
 
-  const semDado = nome => `<div class="meter"><div class="meter-top"><span class="name">${esc(nome)}</span><span class="val muted">sem dado</span></div></div>`;
-  const meterDiv = (nome, valTxt, v, polos, ano) => v == null ? semDado(nome) : `<div class="meter">
-      <div class="meter-top"><span class="name">${esc(nome)} ${ano || ''}</span><span class="val">${esc(valTxt)}</span></div>
+  const semDado = (nome, extra = '') => `<div class="meter"><div class="meter-top"><span class="name">${esc(nome)}${extra}</span><span class="val muted">sem dado</span></div></div>`;
+  const meterDiv = (nome, valTxt, v, polos, ano, extra = '') => v == null ? semDado(nome, extra) : `<div class="meter">
+      <div class="meter-top"><span class="name">${esc(nome)} ${ano || ''}${extra}</span><span class="val">${esc(valTxt)}</span></div>
       <div class="track div"><span class="mark" style="left:${((v + 1) / 2 * 100).toFixed(1)}%"></span></div>
       <div class="poles"><span>${esc(polos[0])}</span><span>${esc(polos[1])}</span></div></div>`;
 
@@ -476,6 +479,14 @@
     return h;
   }
 
+  // Por que um país não tem posição no espectro político, e de quando é a base usada quando tem.
+  const semEspectro = p => !p.gov || !p.gov.chefe ? 'O Wikidata não informa quem governa o país.'
+    : !p.gov.partido ? `O Wikidata não registra partido para ${p.gov.chefe}.`
+    : `O partido (${p.gov.partido}) não tem posição nas bases usadas.`;
+  // o Global Party Survey já traz o ano no nome; nas outras bases a idade do dado é dita ao lado
+  const idadeBase = base => /^Wikidata/.test(base || '') ? (D.meta.wikidataEm ? ` · classificação que constava no Wikidata em ${D.meta.wikidataEm.split('-').reverse().join('/')}` : '')
+    : base === 'ParlGov' ? ' · posição única por partido, sem ano na base' : '';
+
   function perfilHTML(p) {
     const tile = (k, v, key) => `<div class="tile"><div class="k">${k} ${yr(p, key)}</div><div class="v">${v}</div></div>`;
     const maxT = Math.max(p.exp || 0, p.imp || 0) || 1;
@@ -483,25 +494,26 @@
 
     let pol = '';
     if (p.gov && (p.gov.chefe || p.gov.partido)) {
-      const obs = p.gov.partidoManual ? 'partido de sustentação (curadoria manual)' : p.gov.exPartido ? 'último partido; hoje sem filiação' : '';
-      pol += `<div class="gov">${esc(p.gov.chefe || p.gov.partido)}${p.gov.chefe && p.gov.partido ? ` <small>· ${esc(p.gov.partido)}</small>` : ''}
+      const obs = p.gov.partidoManual ? 'partido de sustentação (curadoria manual)' : p.gov.exPartido ? 'partido anterior do governante' : '';
+      pol += `<div class="gov">${esc(p.gov.chefe || p.gov.partido)}${p.gov.chefe && p.gov.partido ? ` <small>· ${esc(p.gov.partido)}</small>` : ''}${q('gov')}
         <small class="cargo">${esc(p.gov.cargo || '')}${obs ? ` · ${obs}` : ''}</small></div>`;
     }
-    pol += meterDiv('Espectro político', p.pol == null ? '' : polLabel(p.pol), p.pol, ['Esquerda', 'Direita']);
+    pol += meterDiv('Espectro político', p.pol == null ? '' : polLabel(p.pol), p.pol, ['Esquerda', 'Direita'], '', q('pol'));
+    if (p.pol == null) pol += `<div class="sub2 porque">${esc(semEspectro(p))}</div>`;
     if (p.pol != null) {
       // as duas dimensões que compõem o índice, quando a fonte é uma pesquisa com especialistas
       const mini = (nome, v, neg, pos) => v == null ? '' : `<div class="mini"><span>${nome}</span>
         <div class="track sm div"><span class="mark" style="left:${((v + 1) / 2 * 100).toFixed(1)}%"></span></div>
         <span class="mini-v">${v < -0.2 ? neg : v > 0.2 ? pos : 'meio-termo'}</span></div>`;
       pol += `<div class="pol-det">${mini('Economia', p.gov.eco, 'mais Estado', 'mais mercado')}${mini('Costumes', p.gov.soc, 'liberal', 'conservador')}
-        <div class="sub2">Fonte da posição do partido: ${esc(p.gov.base || '—')}${p.gov.n ? ` (${p.gov.n} especialistas no país)` : ''}</div></div>`;
+        <div class="sub2">Fonte da posição do partido: ${esc(p.gov.base || '—')}${p.gov.n ? ` (${p.gov.n} especialistas no país)` : ''}${esc(idadeBase(p.gov.base))}${p.gov.eco != null || p.gov.soc != null ? q('dim') : ''}</div></div>`;
     }
-    pol += meterDiv('Votos na ONU', p.alin == null ? '' : alinLabel(p.alin, p), p.alin, ['China', 'EUA'], yr(p, 'alin'));
+    pol += meterDiv('Votos na ONU', p.alin == null ? '' : alinLabel(p.alin, p), p.alin, ['China', 'EUA'], yr(p, 'alin'), q('alin'));
     if (p.voto) pol += `<div class="sub2 voto">Votou igual aos EUA em <b>${p.voto.eua}%</b> das vezes e igual à China em <b>${p.voto.china}%</b>.</div>`;
-    if (p.risco == null) pol += semDado('Risco de tensão política');
+    if (p.risco == null) pol += semDado('Risco de tensão política', q('risco'));
     else {
       const r = riscoInfo(p.risco);
-      pol += `<div class="meter"><div class="meter-top"><span class="name">Risco de tensão política ${yr(p, 'risco')}</span>
+      pol += `<div class="meter"><div class="meter-top"><span class="name">Risco de tensão política ${yr(p, 'risco')}${q('risco')}</span>
           <span class="val"><i style="background:${r.c}"></i>${r.t} · ${p.risco}/100</span></div>
         <div class="track"><span class="fill" style="width:${p.risco}%;background:${r.c}"></span></div></div>`;
     }
@@ -547,7 +559,11 @@
       ${conf}${mil}${energiaHTML(p)}${rel}${emp}${trade}${prod}
       ${parceiros('Para onde exporta', p.parcExp, 'out', '→', p)}
       ${parceiros('De onde importa', p.parcImp, 'in', '←', p)}
-      <button type="button" class="btn" data-tab="comparar">Comparar com outro país</button>
+      <div class="acoes">
+        <button type="button" class="btn" data-tab="comparar">Comparar com outro país</button>
+        <button type="button" class="btn" data-cartao>Gerar cartão</button>
+        <p class="cartao-msg" data-cartao-msg role="status" hidden></p>
+      </div>
       <p class="note">Dados públicos, coletados em ${esc(D.meta.geradoEm.split('-').reverse().join('/'))}. O ano de cada número aparece ao lado. Veja "Fontes".</p>`;
   }
 
@@ -648,6 +664,240 @@
       <ul>${D.meta.fontes.map(f => `<li><b>${esc(f.o)}</b><span>${f.u ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.f)}</a>` : esc(f.f)}</span></li>`).join('')}</ul>`;
   }
 
+  /* ------------------------------------------------------ cartão para redes */
+  /* PNG 1080 × 1350 (retrato 4:5) desenhado num canvas fora do DOM. No celular a imagem
+     aparece reduzida a ~35%: por isso nenhum texto tem menos de 30 px. */
+  const CARD = { w: 1080, h: 1350, m: 72, top: 64 };
+  const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+  function carregarBandeira(a2) {
+    return new Promise(res => {
+      const img = new Image();
+      const t = setTimeout(() => res(null), 8000);   // CDN lenta não trava o botão: segue sem bandeira
+      img.crossOrigin = 'anonymous';   // antes do src: sem isso o canvas fica "contaminado" e o toBlob falha
+      img.onload = () => { clearTimeout(t); res(img); };
+      img.onerror = () => { clearTimeout(t); res(null); };
+      img.src = `https://flagcdn.com/w640/${a2.toLowerCase()}.png`;
+    });
+  }
+
+  // Quebra o texto em linhas que cabem em maxW, medidas com a fonte atual do contexto.
+  function quebrar(ctx, txt, maxW) {
+    const linhas = []; let atual = '';
+    txt.split(/\s+/).forEach(w => {
+      const t = atual ? `${atual} ${w}` : w;
+      if (atual && ctx.measureText(t).width > maxW) { linhas.push(atual); atual = w; } else atual = t;
+    });
+    if (atual) linhas.push(atual);
+    return linhas;
+  }
+
+  // Só as fontes dos indicadores que aparecem com dado no cartão.
+  function fontesCartao(p) {
+    const de = ini => (D.meta.fontes.find(f => f.o.startsWith(ini)) || {}).f;
+    const econ = [p.gdp, p.gdppc, p.mcap, p.pop].some(v => v != null);
+    return [...new Set([econ && de('PIB, PIB per capita'), econ && p.fmi && de('PIB de Taiwan'),
+      p.pol != null && de('Espectro político'), p.alin != null && de('Alinhamento')].filter(Boolean))];
+  }
+  // Até 3 linhas: nome completo das fontes; se não couber, só o nome antes do travessão; por fim, corta com reticências.
+  function linhasFonte(ctx, nomes, maxW) {
+    if (!nomes.length) return [];
+    const txt = lista => `Fonte${lista.length > 1 ? 's' : ''}: ${lista.join(' · ')}`;
+    let l = quebrar(ctx, txt(nomes), maxW);
+    if (l.length <= 3) return l;
+    l = quebrar(ctx, txt(nomes.map(f => f.split(' — ')[0])), maxW);
+    if (l.length <= 3) return l;
+    l = l.slice(0, 3);
+    let u = l[2];
+    while (u && ctx.measureText(`${u}…`).width > maxW) u = u.slice(0, -1);
+    l[2] = `${u.trimEnd()}…`;
+    return l;
+  }
+
+  function desenharCartao(p, flag) {
+    const { w: W, h: H, m: M, top: T } = CARD, CW = W - 2 * M;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const C = { text: css('--text'), text2: css('--text-2'), muted: css('--muted'), accent: css('--accent'), solid: css('--panel-solid'), bg: css('--bg'), ocean: css('--ocean') };
+    const fam = getComputedStyle(document.body).fontFamily || 'system-ui, sans-serif';
+    const fonte = (px, peso = 400) => { ctx.font = `${peso} ${px}px ${fam}`; };
+    const larg = (t, px, peso) => { fonte(px, peso); return ctx.measureText(t).width; };
+    const texto = (t, x, y, px, cor, peso = 400, alin = 'left') => { fonte(px, peso); ctx.fillStyle = cor; ctx.textAlign = alin; ctx.fillText(t, x, y); };
+    const caixa = (x, y, w, h, r) => {
+      ctx.beginPath(); ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    };
+    ctx.textBaseline = 'top';
+
+    /* --- medidas primeiro, para distribuir o espaço que sobrar entre os blocos */
+    const headH = flag ? 88 : 44;
+    const flagW = flag ? Math.min(176, Math.round(headH * flag.naturalWidth / flag.naturalHeight)) : 0;
+
+    // nome: o maior tamanho (mín. 84 px) que cabe em uma linha; senão, em duas; senão, 84 px com quantas precisar
+    let nomePx = 84, nomeL = null;
+    for (const [px, max] of [[104, 1], [96, 1], [88, 1], [84, 1], [96, 2], [88, 2], [84, 2]]) {
+      fonte(px, 700);
+      const l = quebrar(ctx, p.nome, CW);
+      if (l.length <= max) { nomePx = px; nomeL = l; break; }
+    }
+    if (!nomeL) { fonte(84, 700); nomeL = quebrar(ctx, p.nome, CW); }
+    const nomeLH = Math.round(nomePx * 1.08), nomeH = nomeL.length * nomeLH;
+
+    const TILE_H = 184, TILE_GAP = 20, tilesH = TILE_H * 2 + TILE_GAP;
+
+    const polVal = p.pol == null ? null : polLabel(p.pol);
+    const alinVal = p.alin == null ? null : alinLabel(p.alin, p);
+    const onuTit = `Votos na ONU${p.ano.alin ? ` · ${p.ano.alin}` : ''}`;
+    // título e valor na mesma linha quando cabem; senão o valor desce
+    const naLinha = (tit, val) => larg(tit, 32) + 32 + larg(val || 'sem dado', 36, 700) <= CW;
+    const ROW = 48, BAR = 36;
+    const espH = (naLinha('Espectro político', polVal) ? ROW : ROW * 2) + 14 + BAR;
+    let onuH = (naLinha(onuTit, alinVal) ? ROW : ROW * 2) + 14 + BAR;
+    const frase = p.voto ? `Votou igual aos EUA em ${p.voto.eua}% das vezes e igual à China em ${p.voto.china}%.` : '';
+    fonte(30);
+    const fraseL = frase ? quebrar(ctx, frase, CW) : [];
+    if (fraseL.length) onuH += 18 + fraseL.length * 40;
+
+    fonte(30);
+    const fonteL = linhasFonte(ctx, fontesCartao(p), CW);
+    const rodH = 28 + fonteL.length * 40 + 8 + 40;
+    const rodY = H - T - rodH;
+
+    const fixo = headH + 20 + nomeH + tilesH + espH + onuH;
+    const gap = clamp((rodY - T - fixo) / 4, 14, 64);
+
+    /* --- fundo: o mesmo azul-escuro do app, com um brilho discreto no alto */
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, C.ocean); bg.addColorStop(1, C.bg);
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W * 0.85, 0, 0, W * 0.85, 0, 760);
+    glow.addColorStop(0, 'rgba(57,135,229,.20)'); glow.addColorStop(1, 'rgba(57,135,229,0)');
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+    /* --- cabeçalho: bandeira, região e nome */
+    let y = T;
+    const regiao = REGIAO[p.regiao] || p.regiao || '';
+    if (flag) {
+      ctx.save(); caixa(M, y, flagW, headH, 10); ctx.clip();
+      ctx.drawImage(flag, M, y, flagW, headH); ctx.restore();
+      caixa(M, y, flagW, headH, 10); ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 2; ctx.stroke();
+    }
+    if (regiao) texto(regiao, M + (flag ? flagW + 28 : 0), y + (headH - 36) / 2, 34, C.text2);
+    y += headH + 20;
+    nomeL.forEach((l, i) => texto(l, M, y + i * nomeLH, nomePx, C.text, 700));
+    y += nomeH + gap;
+
+    /* --- os 4 números principais */
+    const tile = (x, y0, w, rot, v, fmt, ano) => {
+      caixa(x, y0, w, TILE_H, 20);
+      ctx.fillStyle = 'rgba(255,255,255,.055)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2; ctx.stroke();
+      const xi = x + 24, wi = w - 48;
+      texto(rot, xi, y0 + 22, 32, C.text2);
+      if (v == null) { texto('sem dado', xi, y0 + 74, 44, C.muted, 600); return; }
+      // "US$" menor ao lado do número: assim valores como "US$ 30,51 tri" cabem com 64 px
+      const s = fmt(v), pre = s.startsWith('US$ ') ? 'US$' : '', num = pre ? s.slice(4) : s;
+      const preW = pre ? larg(pre, 36, 700) + 12 : 0;
+      let px = 64;
+      while (px > 52 && preW + larg(num, px, 700) > wi) px -= 2;
+      ctx.textBaseline = 'alphabetic';
+      const base = y0 + 124;
+      if (pre) texto(pre, xi, base, 36, C.text2, 700);
+      texto(num, xi + preW, base, px, C.text, 700);
+      ctx.textBaseline = 'top';
+      if (ano) texto(String(ano), xi, y0 + 140, 30, C.muted);
+    };
+    const tw = (CW - TILE_GAP) / 2, x2 = M + tw + TILE_GAP;
+    tile(M, y, tw, 'PIB nominal', p.gdp, usd, p.ano.gdp);
+    tile(x2, y, tw, 'PIB per capita', p.gdppc, usdPc, p.ano.gdppc);
+    tile(M, y + TILE_H + TILE_GAP, tw, 'Valor da bolsa', p.mcap, usd, p.ano.mcap);
+    tile(x2, y + TILE_H + TILE_GAP, tw, 'População', p.pop, popFmt, p.ano.pop);
+    y += tilesH + gap;
+
+    /* --- medidores divergentes (mesma rampa vermelho ↔ azul da legenda) */
+    const poloW = Math.max(...['Esquerda', 'Direita', 'China', 'EUA'].map(t => larg(t, 30))) + 24;
+    const cabec = (tit, val) => {
+      texto(tit, M, y + 6, 32, C.text2);
+      const vy = naLinha(tit, val) ? y + 4 : y + ROW + 4;
+      if (val) texto(val, M + CW, vy, 36, C.text, 700, 'right');
+      else texto('sem dado', M + CW, vy, 36, C.muted, 600, 'right');
+      y = vy + ROW - 4 + 14;
+    };
+    const barra = (v, polos) => {
+      texto(polos[0], M, y + 3, 30, C.text2);
+      texto(polos[1], M + CW, y + 3, 30, C.text2, 400, 'right');
+      const x0 = M + poloW, bw = CW - 2 * poloW, by = y + 10, bh = 16;
+      const g = ctx.createLinearGradient(x0, 0, x0 + bw, 0);
+      const stops = [...DIV_NEG].reverse().concat(DIV_POS.slice(1));
+      stops.forEach((c, i) => g.addColorStop(i / (stops.length - 1), c));
+      ctx.globalAlpha = v == null ? 0.3 : 1;   // sem dado: barra apagada e sem marca, para o layout não mudar
+      caixa(x0, by, bw, bh, bh / 2); ctx.fillStyle = g; ctx.fill();
+      ctx.globalAlpha = 1;
+      if (v != null) {
+        const mx = x0 + (v + 1) / 2 * bw, my = by + bh / 2;
+        ctx.beginPath(); ctx.arc(mx, my, 19, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(mx, my, 17, 0, Math.PI * 2); ctx.fillStyle = C.solid; ctx.fill();
+        ctx.beginPath(); ctx.arc(mx, my, 10, 0, Math.PI * 2); ctx.fillStyle = C.text; ctx.fill();
+      }
+      y += BAR;
+    };
+    cabec('Espectro político', polVal);
+    barra(p.pol, ['Esquerda', 'Direita']);
+    y += gap;
+    cabec(onuTit, alinVal);
+    barra(p.alin, ['China', 'EUA']);
+    if (fraseL.length) { y += 18; fraseL.forEach((l, i) => texto(l, M, y + i * 40, 30, C.text2)); }
+
+    /* --- rodapé: fonte, data da coleta e assinatura */
+    ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fillRect(M, rodY, CW, 2);
+    fonteL.forEach((l, i) => texto(l, M, rodY + 28 + i * 40, 30, C.text2));
+    const ly = rodY + 28 + fonteL.length * 40 + 8;
+    texto(`Dados coletados em ${D.meta.geradoEm.split('-').reverse().join('/')}`, M, ly, 30, C.text2);
+    const assW = larg('Atlas Geopolítico', 32, 700);
+    texto('Atlas Geopolítico', M + CW, ly - 1, 32, C.text, 700, 'right');
+    ctx.beginPath(); ctx.arc(M + CW - assW - 20, ly + 17, 8, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
+    return cv;
+  }
+
+  // Devolve o canvas pronto para exportar (o botão usa esta mesma função; no console: __atlas.cartao('BR')).
+  async function cartao(a2) {
+    const p = byA2.get(String(a2 || '').toUpperCase());
+    if (!p) throw new Error(`Cartão: país sem dados (${a2})`);
+    if (document.fonts) await document.fonts.ready;
+    const flag = await carregarBandeira(p.a2);
+    let cv = desenharCartao(p, flag);
+    if (flag) {
+      // se a CDN não mandou CORS, a bandeira contamina o canvas e a exportação falharia: refaz sem ela
+      try { cv.getContext('2d').getImageData(0, 0, 1, 1); } catch (e) { cv = desenharCartao(p, null); }
+    }
+    return cv;
+  }
+
+  async function baixarCartao(b) {
+    const p = state.sel && state.sel.p;
+    if (!p || b.disabled) return;
+    const msg = b.parentElement.querySelector('[data-cartao-msg]');
+    const rotulo = b.textContent;
+    b.disabled = true; b.textContent = 'Gerando…';
+    if (msg) msg.hidden = true;
+    try {
+      const cv = await cartao(p.a2);
+      const blob = await new Promise((res, rej) => cv.toBlob(bl => bl ? res(bl) : rej(new Error('Cartão: PNG vazio')), 'image/png'));
+      const url = URL.createObjectURL(blob);
+      const a = Object.assign(document.createElement('a'), { href: url, download: `atlas-${slug(p.nome)}.png` });
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);   // revogar na hora pode cancelar o download em alguns navegadores
+    } catch (err) {
+      console.error(err);
+      if (msg) { msg.textContent = 'Não foi possível gerar o cartão. Tente de novo.'; msg.hidden = false; }
+    } finally {
+      b.disabled = false; b.textContent = rotulo;
+    }
+  }
+
   /* ------------------------------------------------------ link compartilhável */
   /* O que está na tela fica no #hash da URL, para o link abrir igual em outro lugar.
      Só entra o que foge do padrão: #pais=BR&camada=og&aba=comparar&vs=AR&sem=flux,garg */
@@ -716,9 +966,10 @@
     if (e.target.closest('[data-sheet]')) { setSheet(!sheetOpen); return; }
     // folha recolhida: o primeiro toque em qualquer ponto dela só expande
     if (mobile.matches && !sheetOpen && !e.target.closest('[data-close]')) { setSheet(true); return; }
-    const b = e.target.closest('[data-sel],[data-tab],[data-close],[data-rk-todos]');
+    const b = e.target.closest('[data-sel],[data-tab],[data-close],[data-rk-todos],[data-cartao]');
     if (!b) return;
-    if (b.hasAttribute('data-rk-todos')) {
+    if (b.hasAttribute('data-cartao')) baixarCartao(b);
+    else if (b.hasAttribute('data-rk-todos')) {
       // o painel é redesenhado inteiro: devolve o foco ao botão para o teclado e o leitor de tela não se perderem
       state.rkTodos = !state.rkTodos; renderRight();
       const novo = $('#right [data-rk-todos]'); if (novo) novo.focus();
@@ -1042,7 +1293,7 @@
   // captura: roda antes dos outros atalhos; durante a apresentação as teclas dela não chegam a mais nada
   addEventListener('keydown', e => {
     if (!ap) {
-      if ((e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !emCampo(e.target)) {
+      if ((e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !emCampo(e.target) && $('#conceito').hidden) {
         e.preventDefault(); apresentar('exemplo');
       }
       return;
@@ -1059,6 +1310,54 @@
   // voltar/avançar do navegador durante a apresentação: sai dela e deixa o link novo valer
   addEventListener('popstate', () => { if (ap) apSair(false); });
 
+  /* ----------------------------------------------- explicação dos indicadores */
+  /* O "?" abre um diálogo com o que o indicador mede, como ler, os limites e a fonte.
+     Os cliques são tratados na fase de captura para não acionar a legenda nem o painel que estão por baixo. */
+  let quemAbriu = null;
+  const dataBR = iso => iso.split('-').reverse().join('/');
+  function abrirConceito(k, botao) {
+    const c = CONCEITOS[k]; if (!c) return;
+    quemAbriu = botao || null;
+    const box = $('#conceito');
+    box.innerHTML = `<div class="c-head"><h2 id="conceito-t">${esc(c.titulo)}</h2>
+        <button type="button" class="p-close" data-fecha-conceito aria-label="Fechar explicação">✕</button></div>
+      <h3>O que mede</h3><p>${esc(c.oQueMede)}</p>
+      <h3>Como ler</h3><p>${esc(c.comoLer)}</p>
+      <h3>Limites</h3><p>${esc(c.limites)}</p>
+      <p class="c-fonte">Fonte: <a href="${esc(c.fonte.url)}" target="_blank" rel="noopener">${esc(c.fonte.nome)}</a> · conferido em ${esc(dataBR(c.conferidoEm))}</p>`;
+    box.hidden = false; $('#conceito-fundo').hidden = false;
+    box.scrollTop = 0;
+    box.querySelector('[data-fecha-conceito]').focus();
+  }
+  function fecharConceito() {
+    if ($('#conceito').hidden) return;
+    $('#conceito').hidden = true; $('#conceito-fundo').hidden = true;
+    // o painel pode ter sido redesenhado: só devolve o foco se o botão ainda estiver na página
+    if (quemAbriu && document.contains(quemAbriu)) quemAbriu.focus();
+    quemAbriu = null;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-q]');
+    if (b) {
+      // folha recolhida no celular: o primeiro toque só expande a folha, como no resto do painel
+      if (mobile.matches && !sheetOpen && b.closest('#right')) return;
+      e.stopPropagation(); e.preventDefault();
+      abrirConceito(b.dataset.q, b);
+    } else if (!$('#conceito').hidden && (e.target.closest('[data-fecha-conceito]') || !e.target.closest('#conceito'))) {
+      e.stopPropagation(); e.preventDefault();
+      fecharConceito();
+    }
+  }, true);
+  addEventListener('keydown', e => {
+    if ($('#conceito').hidden) return;
+    if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); fecharConceito(); return; }
+    if (e.key !== 'Tab') return;
+    // diálogo modal: o Tab circula só entre o que é focável dentro dele
+    const f = [...$('#conceito').querySelectorAll('button, a[href]')], i = f.indexOf(document.activeElement);
+    e.preventDefault();
+    f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }, true);
+
   /* ------------------------------------------------------------------- boot */
   applyHash();   // camada, marcadores e país do link já valem para a primeira pintura
   renderFontes();
@@ -1071,5 +1370,5 @@
   }).then(applyHash);   // com o globo pronto: destaca o país do link e voa até ele
   addEventListener('popstate', applyHash);
 
-  window.__atlas = { state, select: selectA2, setLayer, apresentar };   // atalho para depurar no console
+  window.__atlas = { state, select: selectA2, setLayer, apresentar, cartao };   // atalho para depurar no console
 })();

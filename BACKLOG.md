@@ -32,6 +32,20 @@ _(máximo de 3 itens)_
 - [x] O perfil mostra a base e a idade do dado do espectro político (ex.: "Global Party Survey 2019") e, quando não há dado, diz por quê.
 - [x] Funciona por toque em 375 px e fecha com Esc.
 
+### A-09 · Modo apresentação
+- **Porte:** M · **Modelo:** Opus 5.5
+- **Branch:** `loop/a-09-modo-apresentacao`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/7
+- **O que faz:** o botão "Apresentar" (ou a tecla P) percorre sozinho um roteiro de países e camadas, sem os painéis e com o texto em letra grande, para gravar vídeo.
+- **Como testar:** clicar em "Apresentar"; deixar avançar sozinho, usar as setas e o Espaço; sair com Esc e conferir que o Atlas voltou como estava.
+- **Feito por:** Opus 5.5 (implementação), Fable 5.2 (revisão e conferência no navegador)
+- **Ao mesclar:** conflita em `atlas/js/app.js` com a A-08 (linha de `window.__atlas`) e com a A-11 (dois blocos novos no mesmo ponto). Quem entrar por último precisa trazer a `main` para a branch, manter os dois blocos e as duas funções, e impedir que a tecla P inicie a apresentação com uma explicação aberta (`$('#conceito').hidden`). A prévia local `previa/validacao` já está resolvida assim.
+- [x] Um roteiro é uma lista de passos (país, camada, texto curto, duração) num arquivo JSON.
+- [x] Tecla ou botão inicia; setas avançam e voltam; Esc sai.
+- [x] Durante a apresentação os painéis laterais somem e fica só o globo com uma legenda grande.
+- [x] Vem com um roteiro de exemplo de 5 passos.
+- [x] Depende de A-02.
+
 ## Prontas
 
 ### A-12 · Regime político e democracia
@@ -51,15 +65,6 @@ Três medidas de qualidade do governo que faltam no perfil.
 - [ ] Camada "Controle da corrupção" no grupo "Sociedade e política", com legenda e ranking.
 - [ ] O `check-data.mjs` confere os campos novos.
 - [ ] Depende de A-12.
-
-### A-09 · Modo apresentação
-- **Porte:** M · **Modelo:** Opus 5.5
-Para gravar vídeo: um roteiro de câmera que passa por países e camadas sozinho.
-- [ ] Um roteiro é uma lista de passos (país, camada, texto curto, duração) num arquivo JSON.
-- [ ] Tecla ou botão inicia; setas avançam e voltam; Esc sai.
-- [ ] Durante a apresentação os painéis laterais somem e fica só o globo com uma legenda grande.
-- [ ] Vem com um roteiro de exemplo de 5 passos.
-- [ ] Depende de A-02.
 
 ### A-10 · Funcionar sem internet
 - **Porte:** P · **Modelo:** Sonnet 5.5
@@ -104,7 +109,7 @@ O site não tem ícone, e o link colado em rede social aparece sem imagem.
 
 ### A-06 · Blocos e alianças
 - **Porte:** M · **Modelo:** Opus 5.5
-- **Bloqueada:** como tratar o G20? O site oficial de 2026 (g20.org, presidência dos EUA) lista a Polônia entre os participantes e não lista a África do Sul. Opções: (a) composição histórica do grupo, com a África do Sul e sem a Polônia; (b) a lista do site oficial de 2026; (c) deixar o G20 de fora por enquanto.
+- **Bloqueada:** o G20 entra (decidido em 2026-11-30). Falta escolher a composição: (a) a histórica, com a África do Sul e sem a Polônia, mais uma nota dizendo que o site oficial de 2026 lista a Polônia e não a África do Sul; ou (b) a lista do site oficial de 2026, com a Polônia e sem a África do Sul, mais a nota inversa.
 Filtro para destacar no globo os membros de um bloco.
 - [ ] Blocos: OTAN, União Europeia, BRICS, G7, G20, OPEP+, Mercosul, ASEAN.
 - [ ] Membros ficam em `atlas/data/manual.json`, com a data da conferência e a fonte.

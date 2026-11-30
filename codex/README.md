@@ -1,0 +1,32 @@
+# Tarefas para o Codex
+
+Cada arquivo `C-NN-*.md` desta pasta é uma tarefa completa: contexto, o que fazer, o que entregar e como saber que acabou. As regras comuns estão no `AGENTS.md`, na raiz do repositório. Leia aquele arquivo primeiro.
+
+## Como pedir uma tarefa ao Codex
+
+Abra o Codex nesta pasta do projeto e escreva, por exemplo:
+
+> Leia o AGENTS.md e o arquivo codex/C-01-auditoria-politica.md e execute a tarefa C-01 do começo ao fim, seguindo as regras. No fim, abra o pull request.
+
+Dá para rodar mais de uma ao mesmo tempo: nenhuma delas mexe nos mesmos arquivos que as outras.
+
+## Fila
+
+| ID | Tarefa | Tipo | Depende de |
+|---|---|---|---|
+| C-01 | [Auditoria dos dados políticos](C-01-auditoria-politica.md) | Pesquisa na web | — |
+| C-02 | [Sistema de governo e calendário eleitoral](C-02-governo-e-eleicoes.md) | Pesquisa na web | — |
+| C-03 | [Explicações dos indicadores de economia e energia](C-03-explicacoes-indicadores.md) | Pesquisa e redação | — |
+| C-04 | [Ícone e imagem de compartilhamento](C-04-imagens.md) | Geração de imagem | — |
+| C-05 | [Roteiros de conteúdo a partir dos dados](C-05-roteiros-conteudo.md) | Análise e redação | — |
+| C-06 | [README público do repositório](C-06-readme.md) | Redação | — |
+
+A situação de cada tarefa é acompanhada na seção "Com o Codex" do `BACKLOG.md`, que o Claude atualiza quando um PR do Codex é mesclado.
+
+## Por que estas tarefas
+
+O Atlas mostra o chefe de governo, o partido, o espectro político, os votos na ONU e um índice de risco. Falta contexto: que tipo de regime é, como o governo é escolhido, quando há eleição, o que cada indicador quer dizer. Parte dos dados políticos também está fraca: em novembro de 2026, 36 dos 173 países não têm posição no espectro político, 31 chefes de governo aparecem sem partido, e a pesquisa que sustenta o espectro é de 2019.
+
+As tarefas C-01, C-02 e C-03 atacam isso com pesquisa em fontes públicas. C-04, C-05 e C-06 cuidam da apresentação do projeto e de conteúdo para divulgar.
+
+O que o Codex entrega fica em `codex/entregas/` (ou no caminho que a tarefa indicar). A integração com a interface do Atlas é feita depois, pelo loop do Claude, em tarefas `A-xx` próprias.

@@ -1,0 +1,58 @@
+{
+  "_nota": "Explicações curtas dos indicadores, mostradas no botão \"?\" do Atlas. Cada texto tem no máximo 320 caracteres e cada explicação registra a página da fonte e a data em que foi conferida. Entram no data.js por build-data.mjs.",
+  "gov": {
+    "titulo": "Chefe de governo e partido",
+    "oQueMede": "Quem chefia o governo do país e a que partido pertence. A fonte é o Wikidata, a base de dados aberta ligada à Wikipédia. Em poucos casos o partido de sustentação foi indicado à mão, e isso aparece escrito no perfil.",
+    "comoLer": "O Atlas mostra o chefe de governo. Quando o partido dele não tem posição conhecida no espectro político, mostra o chefe de Estado; o cargo aparece abaixo do nome. \"Partido anterior\" indica que o partido mostrado é o último de que o governante saiu, por falta de filiação atual ou de avaliação do partido atual.",
+    "limites": "O Wikidata é editado por voluntários e pode estar desatualizado depois de uma eleição ou troca de governo. Em alguns países o chefe de governo não é quem concentra o poder de fato. Vários governantes aparecem sem partido por falta de registro.",
+    "fonte": {
+      "nome": "Wikidata — propriedades \"chefe de governo\" e \"chefe de Estado\"",
+      "url": "https://www.wikidata.org/wiki/Property:P6"
+    },
+    "conferidoEm": "2026-11-30"
+  },
+  "pol": {
+    "titulo": "Espectro político",
+    "oQueMede": "A posição, entre esquerda e direita, do partido de quem governa o país. Não mede o país nem a população: mede o partido do chefe de governo (ou do chefe de Estado, quando o partido do primeiro não tem avaliação).",
+    "comoLer": "A escala vai de esquerda (−1) a direita (+1). Com pesquisa de especialistas, é em geral a média de duas notas do partido: economia e costumes. Onde a base é o Wikidata, sai do rótulo do partido (por exemplo, \"centro-esquerda\"). O rótulo no perfil resume a faixa, de esquerda a direita.",
+    "limites": "A base principal é uma pesquisa com especialistas de 2019: partidos mudam, e um governo de coalizão fica reduzido a um partido. Onde não há pesquisa, a posição vem de rótulos do Wikidata, menos confiáveis. O perfil diz qual base foi usada em cada país.",
+    "fonte": {
+      "nome": "Global Party Survey 2019 (Harvard); ParlGov e Wikidata onde falta",
+      "url": "https://www.globalpartysurvey.org/"
+    },
+    "conferidoEm": "2026-11-30"
+  },
+  "dim": {
+    "titulo": "Economia e costumes",
+    "oQueMede": "As duas notas que formam o espectro político. Economia: se o partido defende mais Estado ou mais mercado. Costumes: se é liberal ou conservador em valores sociais.",
+    "comoLer": "Cada régua vai de −1 a +1. Um partido pode ser de esquerda na economia e conservador nos costumes, ou o contrário; por isso as duas réguas dizem mais do que a média.",
+    "limites": "Só aparecem quando a posição vem de pesquisa com especialistas (Global Party Survey ou ParlGov). Onde a base é o Wikidata há só a posição geral. No Global Party Survey, o Atlas só usa países avaliados por pelo menos 5 especialistas.",
+    "fonte": {
+      "nome": "Global Party Survey 2019 (Harvard); ParlGov onde falta",
+      "url": "https://www.globalpartysurvey.org/"
+    },
+    "conferidoEm": "2026-11-30"
+  },
+  "alin": {
+    "titulo": "Votos na ONU",
+    "oQueMede": "Com quem o país vota na Assembleia Geral da ONU. Para cada país, a base de dados traz a concordância dos votos dele com os dos Estados Unidos e com os da China no ano.",
+    "comoLer": "A régua mostra a diferença entre as duas concordâncias: quanto mais para um lado, mais o país vota com aquele polo. Uma diferença de 60 pontos percentuais já é o extremo da escala. Os dois percentuais aparecem logo abaixo da régua.",
+    "limites": "Votar igual não é ser aliado. Os próprios EUA e China votaram igual em 29% das vezes em 2024. O dado é de um ano só e cobre a Assembleia Geral, não o Conselho de Segurança.",
+    "fonte": {
+      "nome": "Bailey, Strezhnev e Voeten — dados de votação da Assembleia Geral da ONU",
+      "url": "https://doi.org/10.7910/DVN/LEJUQZ"
+    },
+    "conferidoEm": "2026-11-30"
+  },
+  "risco": {
+    "titulo": "Risco de tensão política",
+    "oQueMede": "A percepção de estabilidade política do país, pelo indicador \"Estabilidade política\" dos Worldwide Governance Indicators, do Banco Mundial. O Atlas inverte a nota para que número alto signifique mais risco.",
+    "comoLer": "Vai de 0 (mais estável) a 100 (mais instável). Faixas do Atlas: baixo até 39, moderado de 40 a 59, alto de 60 a 74 e crítico a partir de 75. A nota original vai de cerca de −2,5 a +2,5; o Atlas só muda a escala.",
+    "limites": "É um índice de percepção, que combina pesquisas e avaliações de especialistas de várias fontes e tem margem de erro. Diferenças pequenas entre países não significam nada. As faixas e os nomes de \"baixo\" a \"crítico\" são do Atlas, não do Banco Mundial.",
+    "fonte": {
+      "nome": "Banco Mundial — Worldwide Governance Indicators",
+      "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators/documentation"
+    },
+    "conferidoEm": "2026-11-30"
+  }
+}
