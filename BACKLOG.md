@@ -9,16 +9,18 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-_(vazio)_
-
-## Prontas
-
 ### A-08 · Cartão para redes sociais
 - **Porte:** M · **Modelo:** Opus 5.5
-Gerar uma imagem pronta para postar a partir do perfil de um país.
-- [ ] Botão "Gerar cartão" no perfil baixa um PNG 1080 × 1350 com bandeira, nome, 4 números principais, espectro político, voto na ONU e a fonte dos dados.
-- [ ] Feito com canvas, sem biblioteca nova.
-- [ ] Texto legível no tamanho de celular.
+- **Branch:** `loop/a-08-cartao-redes`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/5
+- **O que faz:** o botão "Gerar cartão", no fim do perfil, baixa uma imagem de 1080 × 1350 do país, pronta para postar, com bandeira, os quatro números principais, espectro político, votos na ONU e as fontes.
+- **Como testar:** abrir um país, rolar o perfil até o fim e clicar em "Gerar cartão"; repetir com a República Centro-Africana (nome longo) e Taiwan (sem votos na ONU).
+- **Feito por:** Opus 5.5 (implementação), Fable 5.2 (revisão e conferência no navegador)
+- [x] Botão "Gerar cartão" no perfil baixa um PNG 1080 × 1350 com bandeira, nome, 4 números principais, espectro político, voto na ONU e a fonte dos dados.
+- [x] Feito com canvas, sem biblioteca nova.
+- [x] Texto legível no tamanho de celular.
+
+## Prontas
 
 ### A-11 · Explicações dos indicadores políticos
 - **Porte:** G · **Modelo:** Fable 5.2
