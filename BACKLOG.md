@@ -33,14 +33,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-06 · Blocos e alianças
-- **Porte:** M · **Modelo:** Opus 5.5
-Filtro para destacar no globo os membros de um bloco.
-- [ ] Blocos: OTAN, União Europeia, BRICS, G7, G20, OPEP+, Mercosul, ASEAN.
-- [ ] Membros ficam em `atlas/data/manual.json`, com a data da conferência e a fonte.
-- [ ] Ao escolher um bloco, os não membros ficam esmaecidos e o painel mostra a soma de PIB e população do bloco e a fatia do mundo.
-- [ ] O perfil do país lista os blocos de que ele faz parte.
-
 ### A-07 · Camada de gasto militar
 - **Porte:** G · **Modelo:** Fable 5.2
 Quanto cada país gasta com defesa, em dólares e como parte do PIB.
@@ -73,7 +65,24 @@ Hoje o globo, o contorno dos países, o céu e as bandeiras vêm de CDN.
 
 ## Bloqueadas
 
-_(vazio)_
+### A-06 · Blocos e alianças
+- **Porte:** M · **Modelo:** Opus 5.5
+- **Bloqueada:** como tratar o G20? O site oficial de 2026 (g20.org, presidência dos EUA) lista a Polônia entre os participantes e não lista a África do Sul. Opções: (a) composição histórica do grupo, com a África do Sul e sem a Polônia; (b) a lista do site oficial de 2026; (c) deixar o G20 de fora por enquanto.
+Filtro para destacar no globo os membros de um bloco.
+- [ ] Blocos: OTAN, União Europeia, BRICS, G7, G20, OPEP+, Mercosul, ASEAN.
+- [ ] Membros ficam em `atlas/data/manual.json`, com a data da conferência e a fonte.
+- [ ] Ao escolher um bloco, os não membros ficam esmaecidos e o painel mostra a soma de PIB e população do bloco e a fatia do mundo.
+- [ ] O perfil do país lista os blocos de que ele faz parte.
+- **Levantamento:** feito em 2026-11-30, lendo a página de cada fonte.
+  - OTAN: 32 membros (nato.int, página atualizada em março de 2024).
+  - União Europeia: 27 (european-union.europa.eu).
+  - BRICS: 11, com Arábia Saudita e Indonésia (Itamaraty, página atualizada em 26/10/2026; o site brics.br não abriu).
+  - G7: 7 países, mais a União Europeia como participante sem presidência (governo do Canadá).
+  - G20: g20.org lista 19 "State Participants" com Polônia e sem África do Sul, e União Europeia e União Africana como "Non-State Participants".
+  - OPEP: 12 membros (opec.org). Falta fonte oficial para os países de fora da OPEP na Declaração de Cooperação; a página da OPEP não traz a lista.
+  - Mercosul: Argentina, Brasil, Paraguai e Uruguai; a página oficial lista também a Venezuela (suspensa) e a Bolívia (em processo de adesão).
+  - ASEAN: 11, com Timor-Leste (asean.org).
+- **Padrão que será usado:** só membros plenos entram no destaque e na soma; suspensos e em adesão aparecem como observação do bloco. Se preferir outro critério, diga junto com a resposta do G20.
 
 ## Ideias
 
