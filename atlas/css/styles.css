@@ -290,6 +290,47 @@ button, input, select { font: inherit; color: inherit; }
 .tip span { color: var(--text-2); }
 .tip em { font-style: normal; color: var(--muted); display: block; margin-top: 2px; }
 
+/* ---------- modo apresentação ----------
+   Só o globo e uma faixa embaixo, com letra grande para ser lida num vídeo. */
+body.apresentando #left, body.apresentando #right, body.apresentando #topbar, body.apresentando #fontes,
+body.apresentando #search-list, body.apresentando #legend { display: none !important; }
+/* o mouse não mexe no globo durante a apresentação: sem clique em país, arrasto ou dica flutuante no meio da gravação */
+body.apresentando #globe { pointer-events: none; }
+#apres {
+  left: 50%; bottom: var(--gap); transform: translateX(-50%); z-index: 6;
+  width: min(980px, calc(100vw - 2 * var(--gap)));
+  padding: 20px 26px 0; overflow: hidden; display: grid; gap: 16px;
+}
+#apres[hidden] { display: none; }
+.ap-texto { font-size: 34px; line-height: 1.22; font-weight: 650; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
+.ap-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.ap-camada { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; min-width: 0; }
+.ap-nome { font-size: 21px; font-weight: 600; }
+.ap-nome small { display: block; font-size: 16px; font-weight: 400; color: var(--text-2); }
+.ap-escala { display: grid; gap: 5px; }
+.ap-bar { width: 320px; max-width: 100%; height: 16px; border-radius: 8px; }
+.ap-ticks { display: flex; justify-content: space-between; gap: 16px; font-size: 17px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.ap-cats { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 17px; color: var(--text-2); }
+.ap-cats span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.ap-cats i { width: 14px; height: 14px; border-radius: 4px; }
+.ap-ctl { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.ap-cont { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 4ch; text-align: center; }
+.ap-estado { font-size: 17px; color: var(--warning); }
+.ap-btn {
+  width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid var(--border);
+  background: rgba(255,255,255,.06); color: var(--text-2); font-size: 22px; line-height: 1; cursor: pointer;
+}
+.ap-btn:hover:not(:disabled) { color: var(--text); border-color: rgba(255,255,255,.3); }
+.ap-btn:disabled { opacity: .35; cursor: default; }
+.ap-prog { height: 4px; margin: 0 -26px; background: rgba(255,255,255,.08); }
+.ap-prog i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { .ap-prog { visibility: hidden; } }
+#apres-msg {
+  top: var(--gap); left: 50%; transform: translateX(-50%); z-index: 9;
+  max-width: calc(100vw - 2 * var(--gap)); padding: 10px 16px; color: var(--serious); font-size: 14px;
+}
+#apres-msg[hidden] { display: none; }
+
 /* controles que só existem no celular */
 #btn-menu, .sheet-handle { display: none; }
 
@@ -358,4 +399,23 @@ button, input, select { font: inherit; color: inherit; }
   }
   .sheet-handle::before { content: ''; display: block; width: 40px; height: 4px; margin: 0 auto; border-radius: 2px; background: rgba(255, 255, 255, .3); }
   body.sheet-min #right .rk-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* quatro botões no topo cabem em 375 px */
+  #topbar .chip-btn { padding: 7px 10px; }
+
+  /* apresentação: faixa na largura da tela, régua ocupa a linha toda, botões centralizados embaixo */
+  #apres { padding: 14px 14px 0; padding-bottom: env(safe-area-inset-bottom); gap: 12px; }
+  .ap-texto { font-size: 22px; }
+  .ap-linha { justify-content: center; }
+  .ap-camada { flex: 1 1 100%; }
+  .ap-nome { font-size: 17px; }
+  .ap-nome small { font-size: 15px; }
+  .ap-escala { flex: 1 1 100%; }
+  .ap-bar { width: 100%; height: 12px; }
+  .ap-ticks, .ap-cats { font-size: 15px; }
+  .ap-ctl { margin: 0 auto; }
+  .ap-cont { font-size: 18px; }
+  .ap-estado { font-size: 15px; }
+  .ap-prog { margin: 0 -14px; }
+  #apres-msg { left: var(--gap); right: var(--gap); transform: none; }
 }

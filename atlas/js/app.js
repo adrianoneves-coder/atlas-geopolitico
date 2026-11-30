@@ -632,7 +632,8 @@
   function layoutGlobe() {
     if (!globe || typeof globe.globeOffset !== 'function') return;
     let y = 0;
-    if (mobile.matches) {
+    if (ap) y = Math.round($('#apres').getBoundingClientRect().top / 2 - innerHeight / 2);   // apresentação: área livre acima da faixa
+    else if (mobile.matches) {
       const topo = Math.max($('#legend').getBoundingClientRect().bottom, $('#topbar').getBoundingClientRect().bottom);
       const base = $('#right').getBoundingClientRect().top;
       y = Math.round((topo + base) / 2 - innerHeight / 2);
@@ -665,7 +666,7 @@
   const urlDe = h => h || location.pathname + location.search;
   // Cada mudança vira uma entrada no histórico: voltar/avançar do navegador desfazem e refazem.
   function syncHash() {
-    if (restaurando) return;
+    if (restaurando || ap) return;   // ap: modo apresentação (os passos não entram no link nem no histórico)
     const h = hashNow();
     if (h !== location.hash) history.pushState(null, '', urlDe(h));
   }
@@ -853,6 +854,211 @@
     else if (state.sel) select(null);
   });
 
+  /* ------------------------------------------------------- modo apresentação
+     Roteiro em data/roteiros/<nome>.json: { titulo, passos: [{ pais, camada, texto, duracao }] }.
+     pais: código de duas letras ou null (visão geral). texto aceita {pais} e {valor}, trocados pelos dados do Atlas:
+     o roteiro nunca traz número escrito à mão. Os passos não mexem no link nem no histórico. */
+  let ap = null;            // apresentação em curso: { passos, i, antes, timer, inicio, restante, pausado, fim }
+  let apCarregando = false;
+  // ano do dado de cada camada (só as que guardam o ano por país em p.ano)
+  const ANO_CAMADA = { gdp: 'gdp', gdppc: 'gdppc', mcap: 'mcap', saldo: 'exp', comb: 'comb', rel: 'rel', alin: 'alin', risco: 'risco', mil: 'mil', milpib: 'milPct' };
+  const apBox = $('#apres'), apMsg = $('#apres-msg');
+  let apMsgTimer = 0;
+
+  function apAviso(txt) {
+    apMsg.textContent = txt; apMsg.hidden = false;
+    clearTimeout(apMsgTimer);
+    apMsgTimer = setTimeout(() => { apMsg.hidden = true; }, 6000);
+  }
+
+  // Confere o roteiro. Passo com país ou camada desconhecidos é pulado com aviso no console.
+  function apPassos(rot) {
+    if (!rot || typeof rot !== 'object' || !Array.isArray(rot.passos)) return null;
+    const ok = [];
+    rot.passos.forEach((s, n) => {
+      const pais = s && s.pais != null ? String(s.pais).toUpperCase() : null;
+      if (!s || typeof s !== 'object') { console.warn(`Roteiro: passo ${n + 1} inválido, pulado.`); return; }
+      if (pais && !byA2.has(pais)) { console.warn(`Roteiro: passo ${n + 1} tem país desconhecido (${s.pais}), pulado.`); return; }
+      if (!layerById[s.camada]) { console.warn(`Roteiro: passo ${n + 1} tem camada desconhecida (${s.camada}), pulado.`); return; }
+      const d = Number(s.duracao);
+      ok.push({ pais, camada: s.camada, texto: typeof s.texto === 'string' ? s.texto : '', duracao: Math.max(2, Number.isFinite(d) ? d : 6) });
+    });
+    return ok.length ? ok : null;
+  }
+
+  function apTexto(s) {
+    const p = s.pais ? byA2.get(s.pais) : null, lay = layerById[s.camada];
+    const v = p ? lay.get(p) : null;
+    return s.texto
+      .replace(/\{pais\}/g, p ? p.nome : '')
+      .replace(/\{valor\}/g, !p ? '' : v == null || Number.isNaN(v) ? 'sem dado' : lay.fmt(v, p));
+  }
+
+  // régua de cores da camada, com os rótulos das pontas (a mesma escala da legenda)
+  function apEscala(lay) {
+    if (lay.tipo === 'cat') {
+      const usadas = D.categoriasRel.filter(c => D.paises.some(p => p.rel === c));
+      return `<div class="ap-cats">${usadas.map(c => `<span><i style="background:${REL_COR[c]}"></i>${esc(c)}</span>`).join('')}</div>`;
+    }
+    const stops = lay.tipo === 'seq' ? lay.stops : [...DIV_NEG].reverse().concat(DIV_POS.slice(1));
+    const pontas = lay.tipo === 'seq' ? [lay.ticks[0], lay.ticks[lay.ticks.length - 1]] : [lay.polos[0], lay.polos[2]];
+    return `<div class="ap-escala"><div class="ap-bar" style="background:linear-gradient(90deg,${stops.join(',')})"></div>
+      <div class="ap-ticks"><span>${esc(pontas[0])}</span><span>${esc(pontas[1])}</span></div></div>`;
+  }
+
+  function apRender() {
+    const s = ap.passos[ap.i], lay = layerById[s.camada], p = s.pais ? byA2.get(s.pais) : null;
+    const k = ANO_CAMADA[lay.id], ano = p && k && p.ano[k] ? ` · ${p.ano[k]}` : '';
+    $('.ap-texto', apBox).textContent = apTexto(s);
+    $('.ap-camada', apBox).innerHTML = `<div class="ap-nome">${esc(lay.nome)}<small>${esc(lay.nota.split(' · ').pop())}${ano}</small></div>${apEscala(lay)}`;
+    $('.ap-cont', apBox).textContent = `${ap.i + 1} / ${ap.passos.length}`;
+    $('.ap-estado', apBox).textContent = ap.pausado ? 'Pausado' : '';
+    $('[data-ap="prev"]', apBox).disabled = ap.i === 0;
+    $('[data-ap="next"]', apBox).disabled = ap.i === ap.passos.length - 1;
+    layoutGlobe();   // a altura da faixa muda com o texto
+  }
+
+  // Barra de progresso: parte de "feito" (0 a 1) e, se estiver correndo, anima até o fim no tempo que falta.
+  function apBarra(feito, ms) {
+    const b = $('.ap-prog i', apBox);
+    b.style.transition = 'none';
+    b.style.transform = `scaleX(${feito})`;
+    if (ms > 0 && !reduceMotion) {
+      void b.offsetWidth;   // fixa o ponto de partida antes de ligar a transição
+      b.style.transition = `transform ${ms}ms linear`;
+      b.style.transform = 'scaleX(1)';
+    }
+  }
+  function apCorrer() {
+    clearTimeout(ap.timer);
+    ap.inicio = performance.now();
+    const total = ap.passos[ap.i].duracao * 1000;
+    apBarra(1 - ap.restante / total, ap.restante);
+    ap.timer = setTimeout(() => {
+      if (ap.i < ap.passos.length - 1) apIr(ap.i + 1);
+      else { ap.fim = true; ap.restante = 0; }   // último passo: fica nele até o Esc
+    }, ap.restante);
+  }
+
+  function apIr(i) {
+    ap.i = clamp(i, 0, ap.passos.length - 1);
+    ap.fim = false;
+    const s = ap.passos[ap.i];
+    ap.restante = s.duracao * 1000;
+    state.layer = s.camada; state.tab = 'perfil';
+    if (s.pais) selectA2(s.pais);   // select já para a rotação e voa até o país
+    else { select(null); globe.pointOfView(home(), 900); }
+    apRender();
+    if (ap.pausado) { clearTimeout(ap.timer); apBarra(0, 0); }
+    else apCorrer();
+  }
+
+  function apPausa() {
+    if (ap.fim) return;
+    if (ap.pausado) { ap.pausado = false; apCorrer(); }
+    else {
+      clearTimeout(ap.timer);
+      ap.restante = Math.max(0, ap.restante - (performance.now() - ap.inicio));
+      ap.pausado = true;
+      apBarra(1 - ap.restante / (ap.passos[ap.i].duracao * 1000), 0);
+    }
+    $('.ap-estado', apBox).textContent = ap.pausado ? 'Pausado' : '';
+  }
+
+  async function apresentar(nome = 'exemplo') {
+    if (ap || apCarregando) return false;
+    if (!globe) { apAviso('O globo ainda não carregou. Tente de novo em instantes.'); return false; }
+    if (!/^[\w-]+$/.test(String(nome))) { apAviso('Nome de roteiro inválido.'); return false; }
+    apCarregando = true;
+    let rot;
+    try {
+      const r = await fetch(`data/roteiros/${nome}.json`, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      rot = await r.json();
+    } catch (err) {
+      console.error('Roteiro de apresentação:', err);
+      apAviso('Não consegui carregar o roteiro da apresentação.');
+      return false;
+    } finally { apCarregando = false; }
+    const passos = apPassos(rot);
+    if (!passos) { apAviso('O roteiro da apresentação é inválido ou não tem passos válidos.'); return false; }
+
+    // como estava antes, para voltar igual ao sair
+    const antes = { layer: state.layer, sel: state.sel, tab: state.tab, cmp: state.cmp, show: { ...state.show }, spin: state.spin,
+      rkTodos: state.rkTodos, sheet: sheetOpen, pov: globe.pointOfView(), hash: location.hash, foco: document.activeElement };
+    fecharLista(); campo.blur(); setMenu(false); apMsg.hidden = true;
+    if (!apBox.firstChild) {
+      apBox.innerHTML = `<div class="ap-texto" aria-live="polite"></div>
+        <div class="ap-linha"><div class="ap-camada"></div>
+          <div class="ap-ctl"><span class="ap-estado"></span>
+            <button type="button" class="ap-btn" data-ap="prev" aria-label="Passo anterior">‹</button>
+            <span class="ap-cont"></span>
+            <button type="button" class="ap-btn" data-ap="next" aria-label="Próximo passo">›</button>
+            <button type="button" class="ap-btn" data-ap="sair" aria-label="Sair da apresentação (Esc)">✕</button></div></div>
+        <div class="ap-prog" aria-hidden="true"><i></i></div>`;
+    }
+    ap = { titulo: typeof rot.titulo === 'string' ? rot.titulo : '', passos, i: 0, antes, timer: 0, inicio: 0, restante: 0, pausado: false, fim: false };
+    apBox.hidden = false;
+    document.body.classList.add('apresentando');
+    setSpin(false);
+    apIr(0);
+    return true;
+  }
+
+  // Sai da apresentação. restaurar=false quando o próprio link mudou (voltar do navegador): o hash novo é que vale.
+  function apSair(restaurar = true) {
+    if (!ap) return;
+    const a = ap.antes;
+    clearTimeout(ap.timer);
+    apBox.hidden = true;
+    document.body.classList.remove('apresentando');
+    restaurando = true;   // nada de entrada nova no histórico enquanto restaura
+    ap = null;
+    try {
+      if (restaurar) {
+        state.layer = a.layer; state.show = a.show; state.rkTodos = a.rkTodos;
+        select(a.sel ? a.sel.feat : null, { fly: false });
+        state.tab = a.tab; state.cmp = a.cmp;
+        renderLeft(); renderLegend(); renderRight(); repaint(); updateOverlays();
+        setSheet(a.sheet);
+        globe.pointOfView(a.pov, 900);
+      }
+      setSpin(a.spin);
+    } finally { restaurando = false; }
+    if (restaurar && location.hash !== a.hash) history.replaceState(null, '', urlDe(a.hash));
+    layoutGlobe();
+    if (a.foco && a.foco.isConnected && a.foco !== document.body) a.foco.focus();
+  }
+
+  $('#btn-apres').addEventListener('click', () => apresentar('exemplo'));
+  apBox.addEventListener('mousedown', e => { if (e.target.closest('[data-ap]')) e.preventDefault(); });   // clique não deixa foco no botão
+  apBox.addEventListener('click', e => {
+    const b = e.target.closest('[data-ap]');
+    if (!b || !ap) return;
+    if (b.dataset.ap === 'sair') apSair();
+    else apIr(ap.i + (b.dataset.ap === 'next' ? 1 : -1));
+  });
+  const emCampo = el => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+  // captura: roda antes dos outros atalhos; durante a apresentação as teclas dela não chegam a mais nada
+  addEventListener('keydown', e => {
+    if (!ap) {
+      if ((e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !emCampo(e.target)) {
+        e.preventDefault(); apresentar('exemplo');
+      }
+      return;
+    }
+    const k = e.key;
+    if (k !== 'Escape' && k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== ' ' && k !== 'Spacebar') return;
+    e.preventDefault(); e.stopPropagation();
+    if (k === 'Escape') apSair();
+    else if (k === 'ArrowRight') apIr(ap.i + 1);
+    else if (k === 'ArrowLeft') apIr(ap.i - 1);
+    else if (!e.repeat) apPausa();
+  }, true);
+  addEventListener('keyup', e => { if (ap && (e.key === ' ' || e.key === 'Spacebar')) { e.preventDefault(); e.stopPropagation(); } }, true);
+  // voltar/avançar do navegador durante a apresentação: sai dela e deixa o link novo valer
+  addEventListener('popstate', () => { if (ap) apSair(false); });
+
   /* ------------------------------------------------------------------- boot */
   applyHash();   // camada, marcadores e país do link já valem para a primeira pintura
   renderFontes();
@@ -865,5 +1071,5 @@
   }).then(applyHash);   // com o globo pronto: destaca o país do link e voa até ele
   addEventListener('popstate', applyHash);
 
-  window.__atlas = { state, select: selectA2, setLayer };   // atalho para depurar no console
+  window.__atlas = { state, select: selectA2, setLayer, apresentar };   // atalho para depurar no console
 })();
