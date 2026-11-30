@@ -41,6 +41,7 @@ O Atlas não diz se um país é uma democracia ou uma autocracia.
 - [ ] Camadas "Regime político" e "Índice de democracia" no grupo "Sociedade e política", com legenda e ranking.
 - [ ] Aparece no perfil, na seção "Política", e no comparador.
 - [ ] O `check-data.mjs` confere os campos novos.
+- [ ] Depende de A-11.
 
 ### A-13 · Corrupção e Estado de direito
 - **Porte:** G · **Modelo:** Fable 5.2
@@ -49,6 +50,7 @@ Três medidas de qualidade do governo que faltam no perfil.
 - [ ] Aparecem no perfil, na seção "Política", como medidores com rótulo em palavras, e no comparador.
 - [ ] Camada "Controle da corrupção" no grupo "Sociedade e política", com legenda e ranking.
 - [ ] O `check-data.mjs` confere os campos novos.
+- [ ] Depende de A-12.
 
 ### A-09 · Modo apresentação
 - **Porte:** M · **Modelo:** Opus 5.5
