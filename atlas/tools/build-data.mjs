@@ -122,6 +122,8 @@ const WB = {
   wgi:   ['GOV_WGI_PV.EST', v => v],
   fuelx: ['TX.VAL.FUEL.ZS.UN', v => v],   // combustíveis, % das exportações de bens
   fuelm: ['TM.VAL.FUEL.ZS.UN', v => v],   // combustíveis, % das importações de bens
+  mil:    ['MS.MIL.XPND.CD', v => v / 1e9],   // gasto militar em US$ (dado do SIPRI)
+  milPct: ['MS.MIL.XPND.GD.ZS', v => v],      // gasto militar, % do PIB (dado do SIPRI)
 };
 const ANO_MIN = 2019;   // valor mais antigo que isso é tratado como "sem dado"
 async function loadWorldBank() {
@@ -723,7 +725,8 @@ async function main() {
   /* --- saída */
   const lista = paises.map(p => {
     const o = { id: p.id, a2: p.a2, a3: p.a3, nome: p.nome, lat: p.lat, lng: p.lng, regiao: p.regiao };
-    for (const k of ['pop', 'gdp', 'mcap', 'exp', 'imp']) if (p[k] != null) o[k] = sig(p[k], 4);
+    for (const k of ['pop', 'gdp', 'mcap', 'exp', 'imp', 'mil']) if (p[k] != null) o[k] = sig(p[k], 4);
+    if (p.milPct != null) o.milPct = round(p.milPct, 2);
     if (p.gdppc != null) o.gdppc = Math.round(p.gdppc);
     for (const k of ['risco', 'wgi', 'alin', 'voto', 'pol', 'gov', 'rel', 'relPct', 'relDet', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb']) if (p[k] != null) o[k] = k === 'wgi' ? round(p[k], 2) : p[k];
     if (p.fmi) o.fmi = true;
@@ -747,6 +750,7 @@ async function main() {
       { o: 'Espectro político (posição dos partidos)', f: 'Global Party Survey 2019 e ParlGov, ligados pelo Party Facts; Wikidata onde faltam', u: 'https://www.globalpartysurvey.org/' },
       { o: 'Produção e consumo de petróleo, gás e carvão', f: 'Energy Institute — Statistical Review of World Energy, via Our World in Data', u: 'https://ourworldindata.org/energy' },
       { o: 'Eletricidade por fonte e parcela de baixo carbono', f: 'Ember — Yearly Electricity Data, via Our World in Data', u: 'https://ember-energy.org/data/' },
+      { o: 'Gasto militar, em dólares e em % do PIB', f: 'SIPRI — Military Expenditure Database, via Banco Mundial (WDI)', u: 'https://data.worldbank.org/indicator/MS.MIL.XPND.CD' },
       { o: 'Combustíveis nas exportações e importações', f: 'Banco Mundial (WDI), a partir do UN Comtrade', u: 'https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN' },
       { o: 'PIB de Taiwan e outras lacunas', f: 'FMI — World Economic Outlook, via DBnomics', u: 'https://db.nomics.world/IMF' },
       { o: 'Empresas, tensões sem combate e gargalos marítimos', f: 'Curadoria manual (não é dado de API)', u: null },
@@ -757,8 +761,8 @@ async function main() {
 
   const cob = k => lista.filter(p => p[k] != null).length;
   log('--- cobertura (de ' + lista.length + ' países) ---');
-  for (const k of ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb']) log(`  ${k.padEnd(8)} ${cob(k)}`);
-  await fs.writeFile(path.join(CACHE, 'cobertura.json'), JSON.stringify(Object.fromEntries(['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb'].map(k => [k, cob(k)])), null, 1));
+  for (const k of ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct']) log(`  ${k.padEnd(8)} ${cob(k)}`);
+  await fs.writeFile(path.join(CACHE, 'cobertura.json'), JSON.stringify(Object.fromEntries(['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct'].map(k => [k, cob(k)])), null, 1));
   log('OK → atlas/js/data.js');
 }
 main().catch(e => { console.error('FALHOU:', e); process.exit(1); });
