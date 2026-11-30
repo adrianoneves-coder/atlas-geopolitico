@@ -6,17 +6,16 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 ## Aguardando validação
 
-_(vazio — máximo de 3 itens)_
-
-## Prontas
+_(máximo de 3 itens)_
 
 ### A-01 · Verificador dos dados
-Criar `atlas/tools/check-data.mjs`, que lê `atlas/js/data.js` e confere se os dados estão sãos. Vira a checagem automática de todas as voltas seguintes.
-- [ ] Roda com `node atlas/tools/check-data.mjs`, sem dependências, e termina com código 1 se algo falhar.
-- [ ] Confere: `id`, `a2` e `a3` únicos; `lat`/`lng` dentro do intervalo; `pol` e `alin` entre −1 e 1; `risco` entre 0 e 100; valores monetários e população não negativos.
-- [ ] Confere que todo parceiro comercial e todo fluxo aponta para um país que existe.
-- [ ] Mostra a cobertura por campo (quantos países têm cada dado) e falha se algum campo cair mais de 10% em relação a `data/cache/cobertura.json`.
-- [ ] Passa nos dados atuais. Se achar problema real, lista no relatório em vez de mascarar.
+- **Branch:** `loop/a-01-verificador-dados`
+- **O que faz:** `atlas/tools/check-data.mjs` confere identificadores, intervalos, referências entre países, conflitos, gargalos, fontes e a cobertura por campo; sai com código 1 se houver erro.
+- **Como testar:** `git checkout loop/a-01-verificador-dados` e `node atlas/tools/check-data.mjs`. Deve terminar em "OK: nenhum erro".
+- **Conferido:** passa nos dados atuais (173 países, nenhum problema real encontrado). Em cópias com defeito plantado, acusou código repetido, valor fora do intervalo, parceiro inexistente, queda de cobertura e arquivo quebrado.
+- **Não muda a interface**, então não há captura de tela.
+
+## Prontas
 
 ### A-02 · Link compartilhável
 O endereço da página passa a guardar o que está na tela, para dar para mandar um link que abre igual.
@@ -85,7 +84,6 @@ _(vazio)_
 
 Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até você mover para "Prontas".
 
-- Camadas de energia (produção de petróleo e gás, reservas, matriz elétrica), na linha do livro do Yergin.
 - Série histórica: gráfico de evolução de cada indicador no perfil do país.
 - Minerais críticos e semicondutores: quem produz, quem refina.
 - Comparar mais de dois países.
