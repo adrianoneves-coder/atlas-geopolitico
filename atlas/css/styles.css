@@ -208,6 +208,11 @@ button, input, select { font: inherit; color: inherit; }
   background: rgba(57,135,229,.18); border: 1px solid rgba(57,135,229,.55); color: var(--text); font-weight: 600;
 }
 .btn:hover { background: rgba(57,135,229,.28); }
+.btn:disabled { opacity: .6; cursor: progress; }
+/* botões do fim do perfil: um embaixo do outro, para nenhum ser cortado no painel estreito */
+.acoes { display: grid; gap: 8px; margin-top: 16px; }
+.acoes .btn { margin-top: 0; }
+.cartao-msg { font-size: 12px; color: var(--serious); }
 .note { margin-top: 14px; font-size: 11px; color: var(--muted); }
 
 /* dados reais: ano, governo, listas */
