@@ -121,6 +121,8 @@ function lerPRs(pasta) {
 
 const limpa = s => (s || '').replace(/`/g, '').replace(/\s+/g, ' ').trim();
 const https = u => /^https:\/\/\S+$/.test(u || '') ? u : null;
+// "Opus 5.5 (implementação), Fable 5.2 (revisão)" -> "Opus 5.5": quem implementou é o primeiro nome
+const implementador = s => (s || '').split(',')[0].replace(/\s*\(.*$/, '').trim() || null;
 
 const tarefas = [], entregas = [], pendencias = [];
 let semPRs = false;
@@ -141,7 +143,7 @@ for (const proj of PROJETOS) {
     tarefas.push({
       chave, projeto: proj.nome, id: it.id, titulo: it.titulo, situacao: it.situacao,
       ordem: it.situacao === 'Na fila' ? it.ordem : null,
-      porte: c['Porte'] || null, modelo: c['Modelo'] || c['Feito por'] || null,
+      porte: c['Porte'] || null, modelo: c['Modelo'] || implementador(c['Feito por']),
       depende: c['Depende de'] || null, criterios: it.criterios || null, resumo, link: pr,
     });
     if (it.situacao === 'Entregue') {
