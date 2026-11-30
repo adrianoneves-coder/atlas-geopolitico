@@ -88,10 +88,12 @@ Quem implementa e quem revisa depende do porte anotado no item do backlog:
 
 ### Painel
 
-A Central de Projetos é uma página privada no claude.ai que mostra a situação das tarefas, o que foi entregue e a fila: https://claude.ai/artifact/QTa3fJL7KrDSa7aFZvAc4t
+A Central de Projetos é uma página privada no claude.ai, que o usuário acompanha também pelo celular. No topo ela mostra o que espera por ele (PR para aprovar, pergunta para responder); abaixo, a situação das tarefas, o que foi entregue, a fila do loop e a do Codex: https://claude.ai/artifact/QTa3fJL7KrDSa7aFZvAc4t
 
-- `node tools/painel.mjs` lê o `BACKLOG.md` e o git e gera `painel/tarefas.json` e `painel/entregas.json`.
-- Para atualizar: gerar os arquivos, enviar os dois para a página como arquivos de dados, apontar as fontes `tarefas` e `entregas` para os arquivos novos e apagar os antigos.
+- `node tools/painel.mjs` lê o `BACKLOG.md`, o git e os PRs abertos (pelo `gh`) e gera `painel/tarefas.json`, `painel/entregas.json` e `painel/pendencias.json`.
+- Para atualizar: gerar os arquivos, enviar os que mudaram para a página como arquivos de dados, apontar as fontes `tarefas`, `entregas` e `pendencias` para os arquivos novos e apagar os antigos.
+- Atualizar sempre que mudar o que espera o usuário: PR aberto ou mesclado, tarefa aprovada ou rejeitada, item bloqueado ou desbloqueado. Não só ao fim de cada volta do loop.
+- Todo PR aberto aparece no painel, inclusive os que não são de tarefa `A-xx` (mudança de fluxo, entrega do Codex). Item bloqueado aparece com a pergunta escrita em `- **Bloqueada:**`.
 - A página em si está em `tools/painel-pagina.html`. Antes de mudá-la, ler a versão publicada, porque o texto pode ter sido editado por lá.
 - O painel depende do formato do `BACKLOG.md`: títulos `### ID · Nome` e rótulos em negrito.
 
