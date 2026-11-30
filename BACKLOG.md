@@ -9,16 +9,18 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-_(vazio)_
-
-## Prontas
-
 ### A-04 · Ranking completo
 - **Porte:** P · **Modelo:** Sonnet 5.5
-O ranking mostra só os 10 primeiros.
-- [ ] Botão "Ver todos" expande a lista inteira da camada atual, com rolagem.
-- [ ] Com um país selecionado, o perfil mostra a posição dele na camada atual (ex.: "9º de 168").
-- [ ] Funciona nas camadas sequenciais e nas divergentes.
+- **Branch:** `loop/a-04-ranking-completo`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/1
+- **O que faz:** o ranking ganha o botão "Ver todos", que abre a lista inteira da camada, e o perfil mostra a posição do país na camada atual.
+- **Como testar:** sem país selecionado, clicar em "Ver todos (168)" e rolar a lista; trocar para "Espectro político" e ver a lista única numerada; abrir o Brasil e conferir "11º de 168 em PIB nominal" abaixo do nome.
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Fable 5.2 (conferência no navegador)
+- [x] Botão "Ver todos" expande a lista inteira da camada atual, com rolagem.
+- [x] Com um país selecionado, o perfil mostra a posição dele na camada atual (ex.: "9º de 168").
+- [x] Funciona nas camadas sequenciais e nas divergentes.
+
+## Prontas
 
 ### A-05 · Busca melhor
 - **Porte:** M · **Modelo:** Opus 5.5
@@ -78,7 +80,6 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Comparar mais de dois países.
 - Gargalos marítimos com a fatia do comércio mundial que passa por cada um.
 - Histórias guiadas: textos curtos que explicam um tema e movem o mapa.
-- Publicar o Atlas na web.
 
 ## Feito
 
