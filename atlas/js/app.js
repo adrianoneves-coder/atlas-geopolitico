@@ -168,6 +168,9 @@
     'Western Africa': 'África Ocidental', 'Middle Africa': 'África Central', 'Eastern Africa': 'África Oriental', 'Southern Africa': 'África Austral',
     'Australia and New Zealand': 'Oceania', 'Melanesia': 'Oceania', 'Polynesia': 'Oceania', 'Micronesia': 'Oceania' };
   const yr = (p, k) => p.ano[k] ? `<span class="yr">${p.ano[k]}</span>` : '';
+  // botão "?" que abre a explicação do indicador (só existe para os que têm texto em D.conceitos)
+  const CONCEITOS = D.conceitos || {};
+  const q = k => CONCEITOS[k] ? `<button type="button" class="q" data-q="${k}" aria-haspopup="dialog" aria-label="O que é: ${esc(CONCEITOS[k].titulo)}">?</button>` : '';
 
   /* ------------------------------------------------------------------ globo */
   let globe, features = [], featById = new Map(), arcMax = 1;
@@ -350,7 +353,7 @@
       scale = `<div class="lg-cats">${usadas.map(c => `<span class="lg-item"><i style="background:${REL_COR[c]}"></i>${esc(c)}</span>`).join('')}</div>`;
     }
     const log = lay.log ? ' <small style="font-weight:400;color:var(--muted)">(escala log)</small>' : '';
-    let html = `<div class="lg-block"><span class="lg-title">${esc(lay.nome)}${log}</span>${scale}
+    let html = `<div class="lg-block"><span class="lg-title">${esc(lay.nome)}${log}${q(lay.id)}</span>${scale}
       <span class="lg-item"><i style="background:${NO_DATA};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>sem dados</span></div>`;
     if (state.show.conf) {
       html += `<span class="lg-sep"></span><div class="lg-block">${Object.values(CONF).map(c =>
@@ -430,9 +433,9 @@
       <div><h2>${esc(nome)}</h2><div class="sub">${esc(sub)}</div></div>
       <button type="button" class="p-close" data-close title="Fechar (Esc)" aria-label="Fechar">✕</button></div>`;
 
-  const semDado = nome => `<div class="meter"><div class="meter-top"><span class="name">${esc(nome)}</span><span class="val muted">sem dado</span></div></div>`;
-  const meterDiv = (nome, valTxt, v, polos, ano) => v == null ? semDado(nome) : `<div class="meter">
-      <div class="meter-top"><span class="name">${esc(nome)} ${ano || ''}</span><span class="val">${esc(valTxt)}</span></div>
+  const semDado = (nome, extra = '') => `<div class="meter"><div class="meter-top"><span class="name">${esc(nome)}${extra}</span><span class="val muted">sem dado</span></div></div>`;
+  const meterDiv = (nome, valTxt, v, polos, ano, extra = '') => v == null ? semDado(nome, extra) : `<div class="meter">
+      <div class="meter-top"><span class="name">${esc(nome)} ${ano || ''}${extra}</span><span class="val">${esc(valTxt)}</span></div>
       <div class="track div"><span class="mark" style="left:${((v + 1) / 2 * 100).toFixed(1)}%"></span></div>
       <div class="poles"><span>${esc(polos[0])}</span><span>${esc(polos[1])}</span></div></div>`;
 
@@ -476,6 +479,14 @@
     return h;
   }
 
+  // Por que um país não tem posição no espectro político, e de quando é a base usada quando tem.
+  const semEspectro = p => !p.gov || !p.gov.chefe ? 'O Wikidata não informa quem governa o país.'
+    : !p.gov.partido ? `O Wikidata não registra partido para ${p.gov.chefe}.`
+    : `O partido (${p.gov.partido}) não tem posição nas bases usadas.`;
+  // o Global Party Survey já traz o ano no nome; nas outras bases a idade do dado é dita ao lado
+  const idadeBase = base => /^Wikidata/.test(base || '') ? (D.meta.wikidataEm ? ` · classificação que constava no Wikidata em ${D.meta.wikidataEm.split('-').reverse().join('/')}` : '')
+    : base === 'ParlGov' ? ' · posição única por partido, sem ano na base' : '';
+
   function perfilHTML(p) {
     const tile = (k, v, key) => `<div class="tile"><div class="k">${k} ${yr(p, key)}</div><div class="v">${v}</div></div>`;
     const maxT = Math.max(p.exp || 0, p.imp || 0) || 1;
@@ -483,25 +494,26 @@
 
     let pol = '';
     if (p.gov && (p.gov.chefe || p.gov.partido)) {
-      const obs = p.gov.partidoManual ? 'partido de sustentação (curadoria manual)' : p.gov.exPartido ? 'último partido; hoje sem filiação' : '';
-      pol += `<div class="gov">${esc(p.gov.chefe || p.gov.partido)}${p.gov.chefe && p.gov.partido ? ` <small>· ${esc(p.gov.partido)}</small>` : ''}
+      const obs = p.gov.partidoManual ? 'partido de sustentação (curadoria manual)' : p.gov.exPartido ? 'partido anterior do governante' : '';
+      pol += `<div class="gov">${esc(p.gov.chefe || p.gov.partido)}${p.gov.chefe && p.gov.partido ? ` <small>· ${esc(p.gov.partido)}</small>` : ''}${q('gov')}
         <small class="cargo">${esc(p.gov.cargo || '')}${obs ? ` · ${obs}` : ''}</small></div>`;
     }
-    pol += meterDiv('Espectro político', p.pol == null ? '' : polLabel(p.pol), p.pol, ['Esquerda', 'Direita']);
+    pol += meterDiv('Espectro político', p.pol == null ? '' : polLabel(p.pol), p.pol, ['Esquerda', 'Direita'], '', q('pol'));
+    if (p.pol == null) pol += `<div class="sub2 porque">${esc(semEspectro(p))}</div>`;
     if (p.pol != null) {
       // as duas dimensões que compõem o índice, quando a fonte é uma pesquisa com especialistas
       const mini = (nome, v, neg, pos) => v == null ? '' : `<div class="mini"><span>${nome}</span>
         <div class="track sm div"><span class="mark" style="left:${((v + 1) / 2 * 100).toFixed(1)}%"></span></div>
         <span class="mini-v">${v < -0.2 ? neg : v > 0.2 ? pos : 'meio-termo'}</span></div>`;
       pol += `<div class="pol-det">${mini('Economia', p.gov.eco, 'mais Estado', 'mais mercado')}${mini('Costumes', p.gov.soc, 'liberal', 'conservador')}
-        <div class="sub2">Fonte da posição do partido: ${esc(p.gov.base || '—')}${p.gov.n ? ` (${p.gov.n} especialistas no país)` : ''}</div></div>`;
+        <div class="sub2">Fonte da posição do partido: ${esc(p.gov.base || '—')}${p.gov.n ? ` (${p.gov.n} especialistas no país)` : ''}${esc(idadeBase(p.gov.base))}${p.gov.eco != null || p.gov.soc != null ? q('dim') : ''}</div></div>`;
     }
-    pol += meterDiv('Votos na ONU', p.alin == null ? '' : alinLabel(p.alin, p), p.alin, ['China', 'EUA'], yr(p, 'alin'));
+    pol += meterDiv('Votos na ONU', p.alin == null ? '' : alinLabel(p.alin, p), p.alin, ['China', 'EUA'], yr(p, 'alin'), q('alin'));
     if (p.voto) pol += `<div class="sub2 voto">Votou igual aos EUA em <b>${p.voto.eua}%</b> das vezes e igual à China em <b>${p.voto.china}%</b>.</div>`;
-    if (p.risco == null) pol += semDado('Risco de tensão política');
+    if (p.risco == null) pol += semDado('Risco de tensão política', q('risco'));
     else {
       const r = riscoInfo(p.risco);
-      pol += `<div class="meter"><div class="meter-top"><span class="name">Risco de tensão política ${yr(p, 'risco')}</span>
+      pol += `<div class="meter"><div class="meter-top"><span class="name">Risco de tensão política ${yr(p, 'risco')}${q('risco')}</span>
           <span class="val"><i style="background:${r.c}"></i>${r.t} · ${p.risco}/100</span></div>
         <div class="track"><span class="fill" style="width:${p.risco}%;background:${r.c}"></span></div></div>`;
     }
@@ -1091,6 +1103,54 @@
     else if (!$('#fontes').hidden) { $('#fontes').hidden = true; $('#btn-fontes').setAttribute('aria-pressed', 'false'); }
     else if (state.sel) select(null);
   });
+
+  /* ----------------------------------------------- explicação dos indicadores */
+  /* O "?" abre um diálogo com o que o indicador mede, como ler, os limites e a fonte.
+     Os cliques são tratados na fase de captura para não acionar a legenda nem o painel que estão por baixo. */
+  let quemAbriu = null;
+  const dataBR = iso => iso.split('-').reverse().join('/');
+  function abrirConceito(k, botao) {
+    const c = CONCEITOS[k]; if (!c) return;
+    quemAbriu = botao || null;
+    const box = $('#conceito');
+    box.innerHTML = `<div class="c-head"><h2 id="conceito-t">${esc(c.titulo)}</h2>
+        <button type="button" class="p-close" data-fecha-conceito aria-label="Fechar explicação">✕</button></div>
+      <h3>O que mede</h3><p>${esc(c.oQueMede)}</p>
+      <h3>Como ler</h3><p>${esc(c.comoLer)}</p>
+      <h3>Limites</h3><p>${esc(c.limites)}</p>
+      <p class="c-fonte">Fonte: <a href="${esc(c.fonte.url)}" target="_blank" rel="noopener">${esc(c.fonte.nome)}</a> · conferido em ${esc(dataBR(c.conferidoEm))}</p>`;
+    box.hidden = false; $('#conceito-fundo').hidden = false;
+    box.scrollTop = 0;
+    box.querySelector('[data-fecha-conceito]').focus();
+  }
+  function fecharConceito() {
+    if ($('#conceito').hidden) return;
+    $('#conceito').hidden = true; $('#conceito-fundo').hidden = true;
+    // o painel pode ter sido redesenhado: só devolve o foco se o botão ainda estiver na página
+    if (quemAbriu && document.contains(quemAbriu)) quemAbriu.focus();
+    quemAbriu = null;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-q]');
+    if (b) {
+      // folha recolhida no celular: o primeiro toque só expande a folha, como no resto do painel
+      if (mobile.matches && !sheetOpen && b.closest('#right')) return;
+      e.stopPropagation(); e.preventDefault();
+      abrirConceito(b.dataset.q, b);
+    } else if (!$('#conceito').hidden && (e.target.closest('[data-fecha-conceito]') || !e.target.closest('#conceito'))) {
+      e.stopPropagation(); e.preventDefault();
+      fecharConceito();
+    }
+  }, true);
+  addEventListener('keydown', e => {
+    if ($('#conceito').hidden) return;
+    if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); fecharConceito(); return; }
+    if (e.key !== 'Tab') return;
+    // diálogo modal: o Tab circula só entre o que é focável dentro dele
+    const f = [...$('#conceito').querySelectorAll('button, a[href]')], i = f.indexOf(document.activeElement);
+    e.preventDefault();
+    f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }, true);
 
   /* ------------------------------------------------------------------- boot */
   applyHash();   // camada, marcadores e país do link já valem para a primeira pintura
