@@ -165,6 +165,9 @@
   /* ------------------------------------------------------------------ globo */
   let globe, features = [], featById = new Map(), arcMax = 1;
   const HOME = { lat: 12, lng: -35, altitude: 2.3 };
+  // Tela em pé (celular): o campo de visão horizontal é estreito, então a câmera fica mais longe para o globo caber.
+  const alt = (normal, celular) => mobile.matches ? celular : normal;
+  const home = () => ({ ...HOME, altitude: alt(HOME.altitude, 3.9) });
 
   const capColor = f => colorOfPais(byId.get(f.id));
   const altitude = f => state.sel && state.sel.feat === f ? 0.035 : state.hover === f ? 0.018 : 0.006;
@@ -236,7 +239,7 @@
       .pointColor(c => CONF[c.tipo].cor)
       .pointAltitude(0.042).pointRadius(c => 0.36 + c.int * 0.1)
       .pointLabel(tipConf)
-      .onPointClick(c => { if (c.a2 && byA2.has(c.a2)) selectA2(c.a2); else { stopSpin(); globe.pointOfView({ lat: c.lat, lng: c.lng, altitude: 1.3 }, 900); } })
+      .onPointClick(c => { if (c.a2 && byA2.has(c.a2)) selectA2(c.a2); else { stopSpin(); globe.pointOfView({ lat: c.lat, lng: c.lng, altitude: alt(1.3, 2.1) }, 900); } })
       .ringLat('lat').ringLng('lng')
       .ringAltitude(0.04)
       .ringColor(c => { const rgb = hex2rgb(CONF[c.tipo].cor); return t => `rgba(${rgb},${(1 - t) * 0.9})`; })
@@ -256,11 +259,12 @@
 
     const ctl = globe.controls();
     ctl.autoRotate = state.spin; ctl.autoRotateSpeed = 0.35;
-    ctl.minDistance = 130; ctl.maxDistance = 520;
+    ctl.minDistance = 130; ctl.maxDistance = alt(520, 700);
     ctl.addEventListener('start', stopSpin);
 
-    globe.pointOfView(HOME, 0);
-    addEventListener('resize', () => globe.width(innerWidth).height(innerHeight));
+    globe.pointOfView(home(), 0);
+    addEventListener('resize', () => { globe.width(innerWidth).height(innerHeight); layoutGlobe(); });
+    layoutGlobe();
     updateOverlays();
     $('#loading').remove();
   }
@@ -301,9 +305,11 @@
       if (p && state.cmp === p.a2) state.cmp = anterior && anterior !== p ? anterior.a2 : null;
       state.sel = { feat, p, nome: p ? p.nome : feat.properties.name };
       if (!p) state.tab = 'perfil';
-      if (p && opts.fly !== false && globe) { stopSpin(); globe.pointOfView({ lat: p.lat, lng: p.lng, altitude: 1.9 }, 900); }
+      if (p && opts.fly !== false && globe) { stopSpin(); globe.pointOfView({ lat: p.lat, lng: p.lng, altitude: alt(1.9, 2.7) }, 900); }
     }
     repaint(); updateArcs();
+    if (feat) setMenu(false);
+    setSheet(!!feat);   // no celular: país aberto expande a folha; fechar recolhe e devolve a tela ao globo
     renderRight();
     syncHash();
   }
@@ -538,21 +544,53 @@
       <p class="note">Barras na mesma escala dentro de cada indicador.</p>`;
   }
 
-  function renderRight() {
-    const box = $('#right');
-    if (!state.sel) { box.innerHTML = rankingHTML(); return; }
+  function rightHTML() {
+    if (!state.sel) return rankingHTML();
     const { p, nome } = state.sel;
     if (!p) {
-      box.innerHTML = headHTML(nome, null, 'sem dados') +
+      return headHTML(nome, null, 'sem dados') +
         '<div class="hint">Este território não tem código ISO próprio no mapa, então as fontes não trazem dados para ele.</div>';
-      return;
     }
-    box.innerHTML = headHTML(nome, p.a2, REGIAO[p.regiao] || p.regiao || '') +
+    return headHTML(nome, p.a2, REGIAO[p.regiao] || p.regiao || '') +
       `<div class="tabs" role="tablist">
         <button type="button" role="tab" aria-selected="${state.tab === 'perfil'}" data-tab="perfil">Perfil</button>
         <button type="button" role="tab" aria-selected="${state.tab === 'comparar'}" data-tab="comparar">Comparar</button>
       </div>` + (state.tab === 'comparar' ? compararHTML(p) : perfilHTML(p));
-    box.scrollTop = 0;
+  }
+  function renderRight() {
+    const box = $('#right');
+    // a alça só aparece no celular (CSS); recolhe e expande a folha inferior
+    box.innerHTML = `<button type="button" class="sheet-handle" data-sheet aria-expanded="${sheetOpen}" aria-label="${sheetOpen ? 'Recolher painel' : 'Expandir painel'}"></button>` + rightHTML();
+    if (state.sel && state.sel.p) box.scrollTop = 0;
+    layoutGlobe();
+  }
+
+  /* ------------------------------------------------- celular (até 900 px) */
+  const mobile = matchMedia('(max-width: 900px)');
+  let sheetOpen = false, offsetY = 0;
+  document.body.classList.add('sheet-min');
+
+  function setSheet(open) {
+    sheetOpen = open;
+    document.body.classList.toggle('sheet-min', !open);
+    const h = $('.sheet-handle');
+    if (h) { h.setAttribute('aria-expanded', String(open)); h.setAttribute('aria-label', open ? 'Recolher painel' : 'Expandir painel'); }
+    layoutGlobe();
+  }
+  function setMenu(open) {
+    document.body.classList.toggle('menu-open', open);
+    $('#btn-menu').setAttribute('aria-expanded', String(open));
+  }
+  // Centraliza o globo na faixa livre entre a legenda (em cima) e a folha (embaixo).
+  function layoutGlobe() {
+    if (!globe || typeof globe.globeOffset !== 'function') return;
+    let y = 0;
+    if (mobile.matches) {
+      const topo = Math.max($('#legend').getBoundingClientRect().bottom, $('#topbar').getBoundingClientRect().bottom);
+      const base = $('#right').getBoundingClientRect().top;
+      y = Math.round((topo + base) / 2 - innerHeight / 2);
+    }
+    if (y !== offsetY) { offsetY = y; globe.globeOffset([0, y]); }
   }
 
   /* ----------------------------------------------------------------- fontes */
@@ -617,14 +655,19 @@
   $('#left').addEventListener('click', e => {
     const b = e.target.closest('[data-layer],[data-overlay]');
     if (!b) return;
-    if (b.dataset.layer) setLayer(b.dataset.layer);
+    if (b.dataset.layer) { setLayer(b.dataset.layer); setMenu(false); }   // escolheu a camada: fecha a lista para ver o globo
     else {
       state.show[b.dataset.overlay] = !state.show[b.dataset.overlay];
       renderLeft(); renderLegend(); updateOverlays();
       syncHash();
     }
   });
+  $('#btn-menu').addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $('#legend').addEventListener('click', () => { $('#legend').classList.toggle('open'); layoutGlobe(); });
   $('#right').addEventListener('click', e => {
+    if (e.target.closest('[data-sheet]')) { setSheet(!sheetOpen); return; }
+    // folha recolhida: o primeiro toque em qualquer ponto dela só expande
+    if (mobile.matches && !sheetOpen && !e.target.closest('[data-close]')) { setSheet(true); return; }
     const b = e.target.closest('[data-sel],[data-tab],[data-close]');
     if (!b) return;
     if (b.dataset.sel) selectA2(b.dataset.sel);
@@ -646,14 +689,15 @@
   $('#search').addEventListener('change', trySearch);
 
   $('#btn-spin').addEventListener('click', () => setSpin(!state.spin));
-  $('#btn-reset').addEventListener('click', () => { select(null); if (globe) globe.pointOfView(HOME, 900); });
+  $('#btn-reset').addEventListener('click', () => { select(null); if (globe) globe.pointOfView(home(), 900); });
   $('#btn-fontes').addEventListener('click', e => {
     const box = $('#fontes'); box.hidden = !box.hidden;
     e.currentTarget.setAttribute('aria-pressed', String(!box.hidden));
   });
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (!$('#fontes').hidden) { $('#fontes').hidden = true; $('#btn-fontes').setAttribute('aria-pressed', 'false'); }
+    if (document.body.classList.contains('menu-open')) setMenu(false);
+    else if (!$('#fontes').hidden) { $('#fontes').hidden = true; $('#btn-fontes').setAttribute('aria-pressed', 'false'); }
     else if (state.sel) select(null);
   });
 
