@@ -32,6 +32,19 @@ _(máximo de 3 itens)_
 - [x] O perfil mostra a base e a idade do dado do espectro político (ex.: "Global Party Survey 2019") e, quando não há dado, diz por quê.
 - [x] Funciona por toque em 375 px e fecha com Esc.
 
+### A-09 · Modo apresentação
+- **Porte:** M · **Modelo:** Opus 5.5
+- **Branch:** `loop/a-09-modo-apresentacao`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/7
+- **O que faz:** o botão "Apresentar" (ou a tecla P) percorre sozinho um roteiro de países e camadas, sem os painéis e com o texto em letra grande, para gravar vídeo.
+- **Como testar:** clicar em "Apresentar"; deixar avançar sozinho, usar as setas e o Espaço; sair com Esc e conferir que o Atlas voltou como estava.
+- **Feito por:** Opus 5.5 (implementação), Fable 5.2 (revisão e conferência no navegador)
+- [x] Um roteiro é uma lista de passos (país, camada, texto curto, duração) num arquivo JSON.
+- [x] Tecla ou botão inicia; setas avançam e voltam; Esc sai.
+- [x] Durante a apresentação os painéis laterais somem e fica só o globo com uma legenda grande.
+- [x] Vem com um roteiro de exemplo de 5 passos.
+- [x] Depende de A-02.
+
 ## Prontas
 
 ### A-12 · Regime político e democracia
@@ -51,15 +64,6 @@ Três medidas de qualidade do governo que faltam no perfil.
 - [ ] Camada "Controle da corrupção" no grupo "Sociedade e política", com legenda e ranking.
 - [ ] O `check-data.mjs` confere os campos novos.
 - [ ] Depende de A-12.
-
-### A-09 · Modo apresentação
-- **Porte:** M · **Modelo:** Opus 5.5
-Para gravar vídeo: um roteiro de câmera que passa por países e camadas sozinho.
-- [ ] Um roteiro é uma lista de passos (país, camada, texto curto, duração) num arquivo JSON.
-- [ ] Tecla ou botão inicia; setas avançam e voltam; Esc sai.
-- [ ] Durante a apresentação os painéis laterais somem e fica só o globo com uma legenda grande.
-- [ ] Vem com um roteiro de exemplo de 5 passos.
-- [ ] Depende de A-02.
 
 ### A-10 · Funcionar sem internet
 - **Porte:** P · **Modelo:** Sonnet 5.5
