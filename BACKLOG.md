@@ -20,14 +20,18 @@ _(máximo de 3 itens)_
 - [x] Com um país selecionado, o perfil mostra a posição dele na camada atual (ex.: "9º de 168").
 - [x] Funciona nas camadas sequenciais e nas divergentes.
 
-## Prontas
-
 ### A-05 · Busca melhor
 - **Porte:** M · **Modelo:** Opus 5.5
-A busca usa a lista nativa do navegador, que é ruim no celular e só acha pelo nome exato.
-- [ ] Lista de sugestões própria, com bandeira, navegável por setas e Enter.
-- [ ] Acha por trecho do nome, sem acento, e pelo código (BR, BRA).
-- [ ] Funciona por toque em 375 px.
+- **Branch:** `loop/a-05-busca-melhor`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/2
+- **O que faz:** a busca ganha uma lista de sugestões própria, com bandeira, que acha por trecho do nome, sem acento, e pelo código do país.
+- **Como testar:** digitar "guine" e percorrer com as setas e Enter; digitar "BR", "bra" e "usa"; no celular, tocar numa sugestão.
+- **Feito por:** Opus 5.5 (implementação), Fable 5.2 (revisão e conferência no navegador)
+- [x] Lista de sugestões própria, com bandeira, navegável por setas e Enter.
+- [x] Acha por trecho do nome, sem acento, e pelo código (BR, BRA).
+- [x] Funciona por toque em 375 px.
+
+## Prontas
 
 ### A-06 · Blocos e alianças
 - **Porte:** M · **Modelo:** Opus 5.5
