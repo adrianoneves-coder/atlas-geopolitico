@@ -138,6 +138,7 @@
     cmp: null,          // a2 do país B
     show: { conf: true, flux: true, garg: true },
     spin: !reduceMotion,
+    rkTodos: false,     // ranking expandido (não entra no link)
   };
   const L = () => layerById[state.layer];
 
@@ -359,24 +360,51 @@
   /* ---------------------------------------------------------- painel direito */
   const comDado = () => D.paises.filter(p => L().get(p) != null);
 
-  function rankingHTML() {
+  /* Ordem única da camada atual (só 'seq' e 'div'): a lista expandida e a posição no perfil usam esta mesma. */
+  function ordemRanking() {
     const lay = L(), list = comDado();
+    if (lay.tipo === 'seq') return [...list].sort((a, b) => lay.get(b) - lay.get(a));
+    if (lay.tipo === 'div') { const key = lay.rkGet || lay.get; return [...list].sort((a, b) => key(a) - key(b)); }
+    return [];
+  }
+  function posicaoHTML(p) {
+    const lay = L();
+    if (lay.tipo === 'cat') return '';
+    const ord = ordemRanking(), i = ord.indexOf(p);
+    let txt;
+    if (i < 0) txt = `sem dado em ${esc(lay.nome)}`;
+    else {
+      txt = `${i + 1}º de ${ord.length} em ${esc(lay.nome)}`;
+      if (lay.tipo === 'div') txt += `, contando de «${esc(lay.rk[0])}»`;
+    }
+    return `<div class="p-pos">${txt}</div>`;
+  }
+  const rkToggle = (todos, n, topo) => `<button type="button" class="rk-toggle${topo ? ' topo' : ''}" data-rk-todos aria-expanded="${todos}">${todos ? 'Ver só os primeiros' : `Ver todos (${n})`}</button>`;
+
+  function rankingHTML() {
+    const lay = L(), list = comDado(), todos = state.rkTodos;
     let body;
     if (!list.length) body = '<div class="hint">Sem dados para esta camada.</div>';
     else if (lay.tipo === 'seq') {
-      const top = [...list].sort((a, b) => lay.get(b) - lay.get(a)).slice(0, 10);
-      const max = lay.get(top[0]);
+      const ord = ordemRanking(), top = todos ? ord : ord.slice(0, 10);
+      const max = lay.get(ord[0]);
       const cor = lay.stops[3];
-      body = `<div class="rk">${top.map((p, i) => `<button type="button" class="rk-row" data-sel="${p.a2}">
+      body = (todos ? rkToggle(true, list.length, true) : '') + `<div class="rk${todos ? ' rk-all' : ''}">${top.map((p, i) => `<button type="button" class="rk-row" data-sel="${p.a2}">
         <span class="pos">${i + 1}</span><span class="nm">${esc(p.nome)}</span>
         <span><span class="bar" style="display:block;width:${(lay.get(p) / max * 100).toFixed(1)}%;background:${cor}"></span></span>
-        <span class="num">${esc(lay.fmt(lay.get(p), p))}</span></button>`).join('')}</div>`;
+        <span class="num">${esc(lay.fmt(lay.get(p), p))}</span></button>`).join('')}</div>` + rkToggle(todos, list.length);
     } else if (lay.tipo === 'div') {
-      const key = lay.rkGet || lay.get;
-      const sorted = [...list].sort((a, b) => key(a) - key(b));
-      const col = (titulo, arr) => `<div><h4>${esc(titulo)}</h4><div class="rk">${arr.map(p => `<button type="button" class="rk-row" data-sel="${p.a2}">
-        <i class="sw" style="background:${colorOfPais(p)}"></i><span class="nm">${esc(p.nome)}<small>${esc(lay.rkFmt ? lay.rkFmt(p) : lay.fmt(lay.get(p), p))}</small></span></button>`).join('')}</div></div>`;
-      body = `<div class="rk-cols">${col(lay.rk[0], sorted.slice(0, 6))}${col(lay.rk[1], sorted.slice(-6).reverse())}</div>`;
+      const sorted = ordemRanking();
+      const fmt = p => lay.rkFmt ? lay.rkFmt(p) : lay.fmt(lay.get(p), p);
+      if (todos) {
+        body = rkToggle(true, list.length, true) + `<div class="rk-end">▲ ${esc(lay.rk[0])} (posição 1)</div><div class="rk rk-all">${sorted.map((p, i) => `<button type="button" class="rk-row" data-sel="${p.a2}">
+          <span class="pos">${i + 1}</span><i class="sw" style="background:${colorOfPais(p)}"></i><span class="nm">${esc(p.nome)}<small>${esc(fmt(p))}</small></span></button>`).join('')}</div>
+          <div class="rk-end">▼ ${esc(lay.rk[1])} (posição ${sorted.length})</div>` + rkToggle(true, list.length);
+      } else {
+        const col = (titulo, arr) => `<div><h4>${esc(titulo)}</h4><div class="rk">${arr.map(p => `<button type="button" class="rk-row" data-sel="${p.a2}">
+          <i class="sw" style="background:${colorOfPais(p)}"></i><span class="nm">${esc(p.nome)}<small>${esc(fmt(p))}</small></span></button>`).join('')}</div></div>`;
+        body = `<div class="rk-cols">${col(lay.rk[0], sorted.slice(0, 6))}${col(lay.rk[1], sorted.slice(-6).reverse())}</div>` + rkToggle(false, list.length);
+      }
     } else {
       const cont = D.categoriasRel.map(c => [c, list.filter(p => p.rel === c).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
       const max = cont[0][1];
@@ -551,7 +579,7 @@
       return headHTML(nome, null, 'sem dados') +
         '<div class="hint">Este território não tem código ISO próprio no mapa, então as fontes não trazem dados para ele.</div>';
     }
-    return headHTML(nome, p.a2, REGIAO[p.regiao] || p.regiao || '') +
+    return headHTML(nome, p.a2, REGIAO[p.regiao] || p.regiao || '') + posicaoHTML(p) +
       `<div class="tabs" role="tablist">
         <button type="button" role="tab" aria-selected="${state.tab === 'perfil'}" data-tab="perfil">Perfil</button>
         <button type="button" role="tab" aria-selected="${state.tab === 'comparar'}" data-tab="comparar">Comparar</button>
@@ -668,9 +696,14 @@
     if (e.target.closest('[data-sheet]')) { setSheet(!sheetOpen); return; }
     // folha recolhida: o primeiro toque em qualquer ponto dela só expande
     if (mobile.matches && !sheetOpen && !e.target.closest('[data-close]')) { setSheet(true); return; }
-    const b = e.target.closest('[data-sel],[data-tab],[data-close]');
+    const b = e.target.closest('[data-sel],[data-tab],[data-close],[data-rk-todos]');
     if (!b) return;
-    if (b.dataset.sel) selectA2(b.dataset.sel);
+    if (b.hasAttribute('data-rk-todos')) {
+      // o painel é redesenhado inteiro: devolve o foco ao botão para o teclado e o leitor de tela não se perderem
+      state.rkTodos = !state.rkTodos; renderRight();
+      const novo = $('#right [data-rk-todos]'); if (novo) novo.focus();
+    }
+    else if (b.dataset.sel) selectA2(b.dataset.sel);
     else if (b.dataset.tab) { state.tab = b.dataset.tab; renderRight(); syncHash(); }
     else select(null);
   });
