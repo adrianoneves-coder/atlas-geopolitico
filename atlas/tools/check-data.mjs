@@ -1,0 +1,208 @@
+#!/usr/bin/env node
+/* ============================================================================
+   Atlas Geopolítico — verificador dos dados
+   ----------------------------------------------------------------------------
+   Uso:   node atlas/tools/check-data.mjs            (confere atlas/js/data.js)
+          node atlas/tools/check-data.mjs <arquivo>  (confere outro arquivo)
+   Lê atlas/js/data.js (gerado por build-data.mjs) e confere se os dados estão
+   sãos: identificadores únicos, valores dentro dos intervalos, referências
+   entre países e cobertura por campo.
+   Termina com código 1 se houver algum ERRO. AVISO não derruba a checagem.
+   Sem dependências: só Node 18+.
+   ========================================================================== */
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DATA = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, 'js', 'data.js');   // outro arquivo, para testar o verificador
+const COBERTURA = path.join(ROOT, 'data', 'cache', 'cobertura.json');
+const QUEDA_MAX = 0.10;   // um campo pode perder até 10% dos países em relação à última coleta
+
+const erros = [], avisos = [];
+const erro = m => erros.push(m);
+const aviso = m => avisos.push(m);
+
+/* ------------------------------------------------------------------ carga */
+let D;
+try {
+  const sandbox = { window: {} };
+  vm.runInNewContext(await fs.readFile(DATA, 'utf8'), sandbox, { filename: DATA });
+  D = sandbox.window.ATLAS;
+} catch (e) {
+  console.error(`ERRO  não consegui ler ${path.relative(process.cwd(), DATA)}: ${e.message}`);
+  process.exit(1);
+}
+if (!D || typeof D !== 'object') { console.error('ERRO  data.js não define window.ATLAS'); process.exit(1); }
+
+for (const k of ['paises', 'fluxos', 'conflitos', 'gargalos', 'categoriasRel']) {
+  if (!Array.isArray(D[k])) erro(`ATLAS.${k} deveria ser uma lista`);
+}
+if (erros.length) finish();
+
+/* -------------------------------------------------------------- utilitários */
+const num = v => typeof v === 'number' && Number.isFinite(v);
+const ANO_MAX = new Date().getFullYear() + 1;
+
+// Confere um número opcional: se existir, tem de ser finito e estar em [min, max].
+function faixa(onde, nome, v, min, max) {
+  if (v == null) return;
+  if (!num(v)) return erro(`${onde}: ${nome} não é um número (${JSON.stringify(v)})`);
+  if (v < min || v > max) erro(`${onde}: ${nome} = ${v}, fora de ${min} a ${max}`);
+}
+const naoNeg = (onde, nome, v) => faixa(onde, nome, v, 0, Infinity);
+const pct = (onde, nome, v) => faixa(onde, nome, v, 0, 100);
+const ano = (onde, nome, v) => faixa(onde, nome, v, 1990, ANO_MAX);
+const coord = (onde, o) => {
+  if (!num(o.lat) || !num(o.lng)) return erro(`${onde}: sem lat/lng`);
+  faixa(onde, 'lat', o.lat, -90, 90);
+  faixa(onde, 'lng', o.lng, -180, 180);
+};
+
+/* ------------------------------------------------------------------ países */
+const vistos = { id: new Map(), a2: new Map(), a3: new Map() };
+for (const p of D.paises) {
+  const onde = p.nome || p.a2 || p.id || '(país sem nome)';
+  if (!p.nome) erro(`${onde}: sem nome`);
+  for (const k of ['id', 'a2', 'a3']) {
+    if (!p[k]) { erro(`${onde}: sem ${k}`); continue; }
+    if (vistos[k].has(p[k])) erro(`${onde}: ${k} "${p[k]}" repetido (também em ${vistos[k].get(p[k])})`);
+    else vistos[k].set(p[k], onde);
+  }
+  coord(onde, p);
+
+  for (const k of ['pop', 'gdp', 'gdppc', 'mcap', 'exp', 'imp']) naoNeg(onde, k, p[k]);
+  faixa(onde, 'pol', p.pol, -1, 1);
+  faixa(onde, 'alin', p.alin, -1, 1);
+  pct(onde, 'risco', p.risco);
+  pct(onde, 'relPct', p.relPct);
+  if (p.rel != null && !D.categoriasRel.includes(p.rel)) erro(`${onde}: religião "${p.rel}" não está em categoriasRel`);
+
+  if (p.voto) { pct(onde, 'voto.eua', p.voto.eua); pct(onde, 'voto.china', p.voto.china); }
+  if (p.gov) { faixa(onde, 'gov.eco', p.gov.eco, -1, 1); faixa(onde, 'gov.soc', p.gov.soc, -1, 1); naoNeg(onde, 'gov.n', p.gov.n); }
+  if (p.conf) { naoNeg(onde, 'conf.mortes', p.conf.mortes); naoNeg(onde, 'conf.eventos', p.conf.eventos); }
+  if (p.ano && typeof p.ano === 'object') for (const [k, v] of Object.entries(p.ano)) ano(onde, `ano.${k}`, v);
+
+  for (const x of p.prod || []) {
+    if (!x.nome) erro(`${onde}: produto exportado sem nome`);
+    pct(onde, `prod "${x.nome}" pct`, x.pct);
+    naoNeg(onde, `prod "${x.nome}" v`, x.v);
+  }
+
+  if (p.comb) {
+    naoNeg(onde, 'comb.x', p.comb.x); naoNeg(onde, 'comb.m', p.comb.m);
+    pct(onde, 'comb.xPct', p.comb.xPct); pct(onde, 'comb.mPct', p.comb.mPct);
+    faixa(onde, 'comb.saldo', p.comb.saldo, -Infinity, Infinity);
+  }
+  if (p.en) {
+    naoNeg(onde, 'en.pc', p.en.pc); ano(onde, 'en.pcAno', p.en.pcAno); naoNeg(onde, 'en.og', p.en.og);
+    for (const f of ['oil', 'gas', 'coal']) {
+      const e = p.en[f]; if (!e) continue;
+      naoNeg(onde, `en.${f}.p`, e.p); naoNeg(onde, `en.${f}.c`, e.c);
+      ano(onde, `en.${f}.pAno`, e.pAno); ano(onde, `en.${f}.cAno`, e.cAno);
+      pct(onde, `en.${f}.mundo`, e.mundo);
+    }
+    const el = p.en.elec;
+    if (el) {
+      naoNeg(onde, 'en.elec.twh', el.twh); pct(onde, 'en.elec.limpa', el.limpa); ano(onde, 'en.elec.ano', el.ano);
+      let soma = 0;
+      for (const m of el.mix || []) { pct(onde, `matriz elétrica "${m.nome}"`, m.pct); if (num(m.pct)) soma += m.pct; }
+      if (el.mix && el.mix.length && soma > 101) erro(`${onde}: matriz elétrica soma ${soma.toFixed(1)}%`);
+    }
+  }
+}
+
+/* ------------------------------------------------- referências entre países */
+const a2 = vistos.a2;
+const orfaos = new Map();   // código que não existe -> quantas vezes foi citado
+const cita = cod => orfaos.set(cod, (orfaos.get(cod) || 0) + 1);
+
+for (const p of D.paises) {
+  for (const k of ['parcExp', 'parcImp']) {
+    for (const x of p[k] || []) {
+      if (!x.a2) { erro(`${p.nome}: parceiro sem código em ${k}`); continue; }
+      if (x.a2 === p.a2) erro(`${p.nome}: aparece como parceiro de si mesmo em ${k}`);
+      if (!a2.has(x.a2)) cita(x.a2);
+      naoNeg(p.nome, `${k} → ${x.a2}`, x.v);
+    }
+  }
+}
+D.fluxos.forEach((f, i) => {
+  const onde = `fluxo ${i + 1} (${f.de} → ${f.para})`;
+  for (const cod of [f.de, f.para]) { if (!cod) erro(`${onde}: sem origem ou destino`); else if (!a2.has(cod)) cita(cod); }
+  if (f.de && f.de === f.para) erro(`${onde}: origem igual ao destino`);
+  if (!num(f.v) || f.v <= 0) erro(`${onde}: valor inválido (${f.v})`);
+  ano(onde, 'ano', f.ano);
+});
+if (orfaos.size) {
+  // O app ignora esses registros em silêncio (não há país para ligar a rota): a rota some sem ninguém ver.
+  const lista = [...orfaos].sort((a, b) => b[1] - a[1]).map(([c, n]) => `${c} (${n}x)`).join(', ');
+  erro(`parceiros ou fluxos citam códigos que não estão em paises: ${lista}`);
+}
+
+/* ------------------------------------------------------ conflitos e gargalos */
+const TIPOS = ['guerra', 'conflito', 'tensao'];
+D.conflitos.forEach((c, i) => {
+  const onde = `conflito "${c.nome || i + 1}"`;
+  if (!c.nome) erro(`${onde}: sem nome`);
+  coord(onde, c);
+  if (!TIPOS.includes(c.tipo)) erro(`${onde}: tipo "${c.tipo}" desconhecido`);
+  faixa(onde, 'int', c.int, 1, 3);
+  if (c.a2 && !a2.has(c.a2)) erro(`${onde}: país "${c.a2}" não existe`);
+  if (c.manual) { if (!c.desc) erro(`${onde}: tensão manual sem descrição`); }
+  else {
+    if (!num(c.mortes)) erro(`${onde}: sem número de mortes`); else naoNeg(onde, 'mortes', c.mortes);
+    if (!Array.isArray(c.principais)) erro(`${onde}: sem lista "principais"`);
+  }
+});
+D.gargalos.forEach((g, i) => {
+  const onde = `gargalo "${g.nome || i + 1}"`;
+  if (!g.nome || !g.desc) erro(`${onde}: sem nome ou descrição`);
+  coord(onde, g);
+});
+
+/* -------------------------------------------------------------------- meta */
+const meta = D.meta || {};
+if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.geradoEm || '')) erro(`meta.geradoEm inválido (${meta.geradoEm})`);
+if (!Array.isArray(meta.fontes) || !meta.fontes.length) erro('meta.fontes está vazio');
+else meta.fontes.forEach((f, i) => { if (!f.o || !f.f) erro(`meta.fontes[${i}]: falta o indicador ou o nome da fonte`); });
+
+/* --------------------------------------------------------------- cobertura */
+const tem = v => v != null && !(Array.isArray(v) && !v.length);
+const CAMPOS = ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb'];
+const cobertura = Object.fromEntries(CAMPOS.map(k => [k, D.paises.filter(p => tem(p[k])).length]));
+
+let base = null;
+try { base = JSON.parse(await fs.readFile(COBERTURA, 'utf8')); }
+catch { aviso('sem data/cache/cobertura.json: a cobertura foi contada, mas não comparada com a última coleta'); }
+
+const linhas = CAMPOS.map(k => {
+  const n = cobertura[k], antes = base ? base[k] : undefined;
+  let nota = '';
+  if (antes != null) {
+    if (n < antes * (1 - QUEDA_MAX)) { erro(`cobertura de "${k}" caiu de ${antes} para ${n} países (mais de ${QUEDA_MAX * 100}%)`); nota = `  ← era ${antes}`; }
+    else if (n !== antes) nota = `  (era ${antes})`;
+  } else if (base) nota = '  (campo novo, sem base)';
+  return `  ${k.padEnd(8)} ${String(n).padStart(4)}${nota}`;
+});
+
+/* ---------------------------------------------------------------- relatório */
+finish(linhas);
+
+function finish(linhasCobertura) {
+  const total = Array.isArray(D.paises) ? D.paises.length : 0;
+  console.log(`Atlas — verificação dos dados (gerados em ${D.meta && D.meta.geradoEm || '?'})`);
+  if (Array.isArray(D.paises)) {
+    console.log(`${total} países · ${D.fluxos.length} fluxos · ${D.conflitos.length} conflitos · ${D.gargalos.length} gargalos`);
+  }
+  if (linhasCobertura) console.log(`\nCobertura (países com o dado, de ${total}):\n${linhasCobertura.join('\n')}`);
+  if (avisos.length) console.log(`\n${avisos.map(a => `AVISO ${a}`).join('\n')}`);
+  if (erros.length) {
+    console.error(`\n${erros.map(e => `ERRO  ${e}`).join('\n')}`);
+    console.error(`\nFALHOU: ${erros.length} erro(s).`);
+    process.exit(1);
+  }
+  console.log(`\nOK: nenhum erro${avisos.length ? `, ${avisos.length} aviso(s)` : ''}.`);
+  process.exit(0);
+}
