@@ -21,15 +21,15 @@ _(máximo de 3 itens)_
 - **Como testar:** `git checkout loop/a-02-link-compartilhavel`, abrir o Atlas, clicar num país e trocar de camada: o endereço muda. Copiar o endereço numa aba nova: abre igual. Voltar e avançar do navegador desfazem e refazem.
 - **Conferido no preview:** cada um dos 5 tipos de mudança atualiza o endereço; 5 voltas e 2 avanços restauraram o estado certo; link completo abriu no Japão × Alemanha com a camada e os marcadores do link; link com valores inválidos caiu na visão geral e limpou o endereço; funciona em 1280 px e em 375 px; nenhum erro novo no console.
 
-## Prontas
-
 ### A-03 · Layout de celular
-Hoje, abaixo de 900 px, a legenda e os botões do topo somem e os dois painéis disputam a tela.
-- [ ] Em 375 × 812 o globo fica visível e utilizável com um país selecionado.
-- [ ] Camadas e marcadores ficam num painel que abre e fecha.
-- [ ] O perfil do país vira uma folha inferior que dá para recolher.
-- [ ] Legenda, "Fontes" e "Visão geral" ficam acessíveis no celular.
-- [ ] Nada muda em 1280 px.
+- **Branch:** `loop/a-03-layout-celular`
+- **O que faz:** abaixo de 900 px o topo vira uma linha (marca, busca, botão "Camadas" que abre e fecha a lista), o painel do país vira uma folha inferior com alça que recolhe e expande, a legenda fica compacta (tocar mostra a dos marcadores) e "Girar", "Visão geral" e "Fontes" voltam a aparecer. A câmera fica mais longe em tela em pé e o globo é centralizado na faixa livre.
+- **Como testar:** `git checkout loop/a-03-layout-celular`, abrir o Atlas no celular (ou estreitar a janela do navegador para menos de 900 px), tocar num país, recolher a folha pela alça, abrir "Camadas" e trocar de camada.
+- **Conferido no preview em 375 × 812:** globo inteiro visível na visão geral; com país aberto sobra uma faixa de 250 px de globo com o país no centro; lista de camadas abre, fecha e fecha sozinha ao escolher camada; folha recolhe, expande e recolhe ao fechar o país; legenda expande; "Fontes" abre dentro da tela; sem rolagem lateral. Em 1280 px as posições dos painéis são idênticas às de antes. Nenhum erro novo no console.
+- **Não conferido:** toque real num celular (testei com cliques no emulador de 375 px) e iPhone/Safari.
+- **Atenção ao aprovar:** A-02 e A-03 mexem nos mesmos trechos de `app.js`. O segundo merge vai dar um conflito pequeno; eu resolvo e retesto antes de concluir.
+
+## Prontas
 
 ### A-04 · Ranking completo
 O ranking mostra só os 10 primeiros.
@@ -83,6 +83,7 @@ _(vazio)_
 
 Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até você mover para "Prontas".
 
+- **Fluxo de trabalho (pedido em 29/11, fazer depois da validação de A-01 a A-03):** tarefas com vários agentes e modelo escolhido por tipo de tarefa (mais barato no simples, Opus 5.5 onde couber, Fable no difícil); e um painel para acompanhar o que cada funcionalidade fez e o que foi lançado, na visão de PO/CTO.
 - Série histórica: gráfico de evolução de cada indicador no perfil do país.
 - Minerais críticos e semicondutores: quem produz, quem refina.
 - Comparar mais de dois países.
