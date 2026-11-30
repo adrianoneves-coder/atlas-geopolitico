@@ -22,6 +22,16 @@ _(máximo de 3 itens)_
 - [x] O `check-data.mjs` confere os campos novos.
 - [x] Depende de A-11.
 
+### A-10 · Funcionar sem internet
+- **Porte:** P · **Modelo:** Sonnet 5.5
+- **Branch:** `loop/a-10-sem-internet`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/10
+- **O que faz:** as bibliotecas, o contorno dos países e a imagem de fundo passam a ficar em `atlas/vendor/`, e o Atlas abre e funciona sem rede; só as bandeiras continuam vindo de fora.
+- **Como testar:** abrir pelo `abrir-atlas.cmd`, desligar o Wi-Fi e recarregar a página; conferir as versões e licenças em `atlas/vendor/LEIAME.md`.
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Fable 5.2 (conferência no navegador)
+- [x] Bibliotecas, contorno dos países e imagem de fundo ficam em `atlas/vendor/`, com a versão e a licença anotadas.
+- [x] Com a rede desligada, o Atlas abre e funciona (as bandeiras podem faltar).
+
 ## Prontas
 
 ### A-13 · Corrupção e Estado de direito
@@ -32,12 +42,6 @@ Três medidas de qualidade do governo que faltam no perfil.
 - [ ] Camada "Controle da corrupção" no grupo "Sociedade e política", com legenda e ranking.
 - [ ] O `check-data.mjs` confere os campos novos.
 - [ ] Depende de A-12.
-
-### A-10 · Funcionar sem internet
-- **Porte:** P · **Modelo:** Sonnet 5.5
-Hoje o globo, o contorno dos países, o céu e as bandeiras vêm de CDN.
-- [ ] Bibliotecas, contorno dos países e imagem de fundo ficam em `atlas/vendor/`, com a versão e a licença anotadas.
-- [ ] Com a rede desligada, o Atlas abre e funciona (as bandeiras podem faltar).
 
 ### A-14 · Corrigir chefes de governo e partidos
 - **Porte:** G · **Modelo:** Fable 5.2
