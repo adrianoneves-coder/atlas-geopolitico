@@ -16,3 +16,6 @@ Thumbs.db
 desktop.ini
 .DS_Store
 node_modules/
+
+# Dados do painel: recriados por `node tools/painel.mjs`
+painel/

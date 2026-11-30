@@ -1,0 +1,273 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  /* Página de acompanhamento lida no celular: uma coluna, resumo em cima, detalhe embaixo. */
+  .cp { display: grid; gap: var(--cds-gap-xl); max-width: 920px; margin: 0 auto; color: var(--color-fg);
+        font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); }
+  .cp-title { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); text-wrap: balance; }
+  .cp-lede { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); max-width: 65ch; }
+  .cp-sec { display: grid; gap: var(--cds-gap-sm); min-width: 0; }
+  .cp-h2 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); text-wrap: balance; }
+  .cp-sub { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 70ch; }
+  .cp-nota { margin: 0; padding: var(--cds-pad-md); border: 1px dashed var(--color-border-line); border-radius: var(--cds-radius); color: var(--color-fg-muted); }
+  .cp-erro { margin: 0; color: var(--color-bad); }
+
+  .cp-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: var(--cds-gap-md); }
+  .cp-tile { display: grid; gap: var(--cds-gap-xs); padding: var(--cds-pad-lg); background: var(--color-panel);
+             border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); min-width: 0; }
+  .cp-tile-k { display: flex; align-items: center; gap: 7px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .cp-tile-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title);
+               font-variant-numeric: tabular-nums; line-height: 1.15; min-height: 1.15em; min-width: 2ch; justify-self: start; }
+  .cp-dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; }
+  .cp-ok { background: var(--color-ok); } .cp-warn { background: var(--color-warn); }
+  .cp-fila { background: var(--cds-chart-muted); } .cp-bad { background: var(--color-bad); }
+
+  .cp-lista { display: grid; gap: var(--cds-gap-sm); min-height: 3.2em; min-width: 0; }
+  .cp-item { display: grid; gap: var(--cds-gap-xs); padding: var(--cds-pad-md) var(--cds-pad-lg); background: var(--color-panel);
+             border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); min-width: 0; }
+  .cp-topo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--cds-gap-sm); }
+  .cp-id { flex: none; padding: 1px 7px; border: 1px solid var(--color-border-line); border-radius: 6px;
+           font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cp-nome { flex: 1 1 14ch; min-width: 0; font-weight: var(--cds-font-weight-medium); overflow-wrap: anywhere; }
+  .cp-quando, .cp-ordem { flex: none; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cp-texto { margin: 0; max-width: 72ch; overflow-wrap: anywhere; }
+  .cp-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .cp-meta b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); font-variant-numeric: tabular-nums; }
+  .cp-mais { color: var(--color-ok); } .cp-menos { color: var(--color-bad); }
+
+  .cp-barra { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--color-border-line); }
+  .cp-seg { flex: none; height: 100%; }
+  .cp-leg { display: flex; flex-wrap: wrap; gap: 2px 16px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .cp-leg span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .cp-leg b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); font-variant-numeric: tabular-nums; }
+</style>
+
+<div class="cp">
+  <header id="cabecalho">
+    <h1 class="cp-title" id="titulo">Central de Projetos</h1>
+    <p class="cp-lede" id="recado-validar" hidden>Há trabalho pronto esperando a sua validação. O loop para quando três tarefas se acumulam.</p>
+    <p class="cp-lede" id="recado-livre" hidden>Nada espera a sua validação agora. O loop segue pela fila, uma tarefa por vez.</p>
+  </header>
+
+  <section class="cp-tiles" id="numeros" aria-label="Situação das tarefas">
+    <div class="cp-tile" id="tile-entregues">
+      <span class="cp-tile-k"><i class="cp-dot cp-ok"></i>Entregues</span>
+      <span class="cp-tile-v dash-skeleton" data-draw="n-entregues" data-source="resumo" data-field="entregues" data-row="0">—</span>
+    </div>
+    <div class="cp-tile" id="tile-aguardando">
+      <span class="cp-tile-k"><i class="cp-dot cp-warn"></i>Esperando você</span>
+      <span class="cp-tile-v dash-skeleton" data-draw="n-aguardando" data-source="resumo" data-field="aguardando" data-row="0">—</span>
+    </div>
+    <div class="cp-tile" id="tile-fila">
+      <span class="cp-tile-k"><i class="cp-dot cp-fila"></i>Na fila</span>
+      <span class="cp-tile-v dash-skeleton" data-draw="n-fila" data-source="resumo" data-field="fila" data-row="0">—</span>
+    </div>
+    <div class="cp-tile" id="tile-bloqueadas">
+      <span class="cp-tile-k"><i class="cp-dot cp-bad"></i>Bloqueadas</span>
+      <span class="cp-tile-v dash-skeleton" data-draw="n-bloqueadas" data-source="resumo" data-field="bloqueadas" data-row="0">—</span>
+    </div>
+  </section>
+
+  <section class="cp-sec" id="validar">
+    <h2 class="cp-h2" id="validar-titulo">Esperando a sua validação</h2>
+    <p class="cp-sub" id="validar-como" hidden>Responda na sessão do Claude: "aprova" e o código da tarefa, ou "rejeita", o código e o motivo.</p>
+    <p class="cp-nota" id="validar-vazio" hidden>Nenhuma tarefa esperando validação.</p>
+    <div class="cp-lista dash-skeleton" id="validar-lista" data-draw="validar" data-source="tarefas"></div>
+  </section>
+
+  <section class="cp-sec" id="projetos">
+    <h2 class="cp-h2" id="projetos-titulo">Andamento por projeto</h2>
+    <p class="cp-sub" id="projetos-sub">Cada barra soma todas as tarefas do projeto que já entraram no backlog.</p>
+    <div class="cp-lista dash-skeleton" id="projetos-lista" data-draw="projetos" data-source="por_projeto"></div>
+  </section>
+
+  <section class="cp-sec" id="entregas">
+    <h2 class="cp-h2" id="entregas-titulo">O que foi entregue</h2>
+    <p class="cp-sub" id="entregas-sub">Funcionalidades aprovadas por você e já na versão principal, da mais recente para a mais antiga. As linhas contam o código acrescentado e removido.</p>
+    <p class="cp-nota" id="entregas-vazio" hidden>Nenhuma funcionalidade aprovada ainda.</p>
+    <div class="cp-lista dash-skeleton" id="entregas-lista" data-draw="entregas" data-source="entregas"></div>
+  </section>
+
+  <section class="cp-sec" id="fila">
+    <h2 class="cp-h2" id="fila-titulo">Fila</h2>
+    <p class="cp-sub" id="fila-sub">Na ordem em que o loop vai pegar. Porte P é mudança localizada, M é funcionalidade com várias partes, G mexe em dados ou em várias áreas. O modelo é quem implementa; outro modelo revisa.</p>
+    <p class="cp-nota" id="fila-vazio" hidden>A fila está vazia.</p>
+    <div class="cp-lista dash-skeleton" id="fila-lista" data-draw="fila" data-source="tarefas"></div>
+  </section>
+
+  <section class="cp-sec" id="modelos">
+    <h2 class="cp-h2" id="modelos-titulo">Quem faz o quê</h2>
+    <p class="cp-sub" id="modelos-sub">Tarefas entregues e tarefas na fila, por modelo responsável pela implementação.</p>
+    <div class="cp-lista dash-skeleton" id="modelos-lista" data-draw="modelos" data-source="por_modelo"></div>
+  </section>
+</div>
+
+<script>
+  /* ---- valores calculados a partir das tarefas ---- */
+  dash.calc('resumo', {
+    inputs: ['tarefas'],
+    title: 'Tarefas por situação',
+    description: 'Conta as tarefas de todos os projetos em cada situação.',
+    fn: (tarefas) => {
+      const conta = (situacao) => tarefas.filter((t) => t.situacao === situacao).length;
+      return [{ entregues: conta('Entregue'), aguardando: conta('Aguardando validação'), fila: conta('Na fila'), bloqueadas: conta('Bloqueada'), total: tarefas.length }];
+    },
+  });
+  dash.calc('por_projeto', {
+    inputs: ['tarefas'],
+    title: 'Tarefas por projeto e situação',
+    description: 'Conta, em cada projeto, as tarefas de cada situação.',
+    fn: (tarefas) => {
+      const projetos = [...new Set(tarefas.map((t) => t.projeto))];
+      return projetos.map((projeto) => {
+        const doProjeto = tarefas.filter((t) => t.projeto === projeto);
+        const conta = (situacao) => doProjeto.filter((t) => t.situacao === situacao).length;
+        return { projeto, entregues: conta('Entregue'), aguardando: conta('Aguardando validação'), fila: conta('Na fila'), bloqueadas: conta('Bloqueada'), total: doProjeto.length };
+      });
+    },
+  });
+  dash.calc('por_modelo', {
+    inputs: ['tarefas'],
+    title: 'Tarefas por modelo',
+    description: 'Conta as tarefas entregues e as tarefas na fila por modelo responsável.',
+    fn: (tarefas) => {
+      const modelos = [...new Set(tarefas.map((t) => t.modelo || 'Sem modelo definido'))];
+      return modelos.map((modelo) => {
+        const doModelo = tarefas.filter((t) => (t.modelo || 'Sem modelo definido') === modelo);
+        return { modelo, entregues: doModelo.filter((t) => t.situacao === 'Entregue').length, fila: doModelo.filter((t) => t.situacao === 'Na fila').length };
+      }).sort((a, b) => (b.entregues + b.fila) - (a.entregues + a.fila));
+    },
+  });
+
+  /* ---- utilitários de desenho ---- */
+  const cria = (tag, classe, texto) => { const e = document.createElement(tag); if (classe) e.className = classe; if (texto != null) e.textContent = texto; return e; };
+  const cod = (v) => String(v).replace(/[%&=]/g, (c) => encodeURIComponent(c));
+  const marca = (e, fonte, campo, onde) => { e.dataset.source = fonte; e.dataset.field = campo; if (onde) e.dataset.where = onde; return e; };
+  const fmtDia = d3.utcFormat('%d/%m/%Y');
+  const dia = (s) => { const d = new Date(String(s) + 'T00:00:00Z'); return isNaN(d) ? '—' : fmtDia(d); };
+  const linhasDe = (id) => { const r = dash.data(id); return r.status === 'ok' && Array.isArray(r.data) ? r.data : null; };
+
+  // Enche uma lista: some o esqueleto quando a carga termina; em erro, avisa no próprio lugar.
+  function lista(box, id, falha, monta) {
+    const r = dash.data(id);
+    box.classList.toggle('dash-skeleton', r.status === 'loading');
+    if (r.status === 'error') { box.replaceChildren(cria('p', 'cp-erro', falha)); return; }
+    if (r.status !== 'ok' || !Array.isArray(r.data)) { box.replaceChildren(); return; }
+    box.replaceChildren(...monta(r.data));
+  }
+
+  /* ---- números do topo ---- */
+  const numero = (campo) => (e) => {
+    const r = dash.data('resumo');
+    e.classList.toggle('dash-skeleton', r.status === 'loading');
+    e.textContent = r.status === 'ok' && r.data && r.data[0] ? String(r.data[0][campo]) : '—';
+  };
+  dash.draw('n-entregues', numero('entregues'));
+  dash.draw('n-aguardando', numero('aguardando'));
+  dash.draw('n-fila', numero('fila'));
+  dash.draw('n-bloqueadas', numero('bloqueadas'));
+
+  /* ---- frases que dependem dos dados: todas estão no HTML; aqui só se escolhe qual aparece ---- */
+  dash.onData(() => {
+    const tarefas = linhasDe('tarefas'), entregas = linhasDe('entregas');
+    const mostra = (sel, sim) => document.querySelectorAll(sel).forEach((e) => { e.hidden = !sim; });
+    const aguardando = tarefas ? tarefas.filter((t) => t.situacao === 'Aguardando validação').length : null;
+    const naFila = tarefas ? tarefas.filter((t) => t.situacao === 'Na fila').length : null;
+    mostra('#recado-validar', aguardando > 0);
+    mostra('#recado-livre', aguardando === 0);
+    mostra('#validar-como', aguardando > 0);
+    mostra('#validar-vazio', aguardando === 0);
+    mostra('#validar-lista', aguardando !== 0);
+    mostra('#fila-vazio', naFila === 0);
+    mostra('#fila-lista', naFila !== 0);
+    mostra('#entregas-vazio', !!entregas && entregas.length === 0);
+    mostra('#entregas-lista', !entregas || entregas.length > 0);
+  });
+
+  /* ---- cartão de uma tarefa (fila e validação) ---- */
+  function cartaoTarefa(t, comOrdem) {
+    const onde = 'chave=' + cod(t.chave);
+    const item = cria('article', 'cp-item');
+    const topo = cria('div', 'cp-topo');
+    if (comOrdem && t.ordem != null) topo.append(marca(cria('span', 'cp-ordem', t.ordem + 'º'), 'tarefas', 'ordem', onde));
+    topo.append(marca(cria('span', 'cp-id', t.id), 'tarefas', 'id', onde), marca(cria('span', 'cp-nome', t.titulo), 'tarefas', 'titulo', onde));
+    item.append(topo);
+    if (t.resumo) item.append(marca(cria('p', 'cp-texto', t.resumo), 'tarefas', 'resumo', onde));
+    const meta = cria('div', 'cp-meta');
+    const par = (rotulo, valor, campo) => { const s = cria('span', null, rotulo + ' '); s.append(marca(cria('b', null, String(valor)), 'tarefas', campo, onde)); return s; };
+    meta.append(marca(cria('span', null, t.projeto), 'tarefas', 'projeto', onde));
+    if (t.porte) meta.append(par('porte', t.porte, 'porte'));
+    if (t.modelo) meta.append(par('modelo', t.modelo, 'modelo'));
+    if (t.criterios != null) meta.append(par('critérios de aceite:', t.criterios, 'criterios'));
+    if (t.depende) meta.append(par('depende de', t.depende, 'depende'));
+    item.append(meta);
+    return item;
+  }
+
+  dash.draw('validar', (box) => lista(box, 'tarefas', 'Não consegui carregar as tarefas.',
+    (tarefas) => tarefas.filter((t) => t.situacao === 'Aguardando validação').map((t) => cartaoTarefa(t, false))));
+
+  dash.draw('fila', (box) => lista(box, 'tarefas', 'Não consegui carregar a fila.',
+    (tarefas) => tarefas.filter((t) => t.situacao === 'Na fila')
+      .sort((a, b) => String(a.projeto).localeCompare(String(b.projeto)) || (a.ordem || 0) - (b.ordem || 0))
+      .map((t) => cartaoTarefa(t, true))));
+
+  /* ---- entregas ---- */
+  dash.draw('entregas', (box) => lista(box, 'entregas', 'Não consegui carregar as entregas.', (entregas) => entregas.map((x) => {
+    const onde = 'chave=' + cod(x.chave);
+    const item = cria('article', 'cp-item');
+    const topo = cria('div', 'cp-topo');
+    topo.append(marca(cria('span', 'cp-id', x.id), 'entregas', 'id', onde), marca(cria('span', 'cp-nome', x.titulo), 'entregas', 'titulo', onde));
+    if (x.aprovada_em) topo.append(marca(cria('span', 'cp-quando', dia(x.aprovada_em)), 'entregas', 'aprovada_em', onde));
+    item.append(topo);
+    if (x.resumo) item.append(marca(cria('p', 'cp-texto', x.resumo), 'entregas', 'resumo', onde));
+    const meta = cria('div', 'cp-meta');
+    meta.append(marca(cria('span', null, x.projeto), 'entregas', 'projeto', onde));
+    if (x.feito_por) { const s = cria('span', null, 'feito por '); s.append(marca(cria('b', null, x.feito_por), 'entregas', 'feito_por', onde)); meta.append(s); }
+    if (x.arquivos != null) { const s = cria('span', null, 'arquivos alterados: '); s.append(marca(cria('b', null, String(x.arquivos)), 'entregas', 'arquivos', onde)); meta.append(s); }
+    if (x.linhas_mais != null || x.linhas_menos != null) {
+      const s = cria('span', null, 'linhas ');
+      const mais = marca(cria('b', 'cp-mais', '+' + (x.linhas_mais || 0)), 'entregas', 'linhas_mais', onde);
+      const menos = marca(cria('b', 'cp-menos', '−' + (x.linhas_menos || 0)), 'entregas', 'linhas_menos', onde);
+      s.append(mais, ' ', menos); meta.append(s);
+    }
+    item.append(meta);
+    return item;
+  })));
+
+  /* ---- andamento por projeto ---- */
+  const PARTES = [['entregues', 'cp-ok', 'entregues'], ['aguardando', 'cp-warn', 'esperando você'], ['fila', 'cp-fila', 'na fila'], ['bloqueadas', 'cp-bad', 'bloqueadas']];
+  dash.draw('projetos', (box) => lista(box, 'por_projeto', 'Não consegui calcular o andamento.', (projetos) => projetos.map((p) => {
+    const onde = 'projeto=' + cod(p.projeto);
+    const item = cria('article', 'cp-item');
+    const topo = cria('div', 'cp-topo');
+    topo.append(marca(cria('span', 'cp-nome', p.projeto), 'por_projeto', 'projeto', onde));
+    const total = cria('span', 'cp-quando', 'tarefas: '); total.append(marca(cria('b', null, String(p.total)), 'por_projeto', 'total', onde));
+    topo.append(total);
+    const barra = cria('div', 'cp-barra');
+    barra.setAttribute('role', 'img');
+    barra.setAttribute('aria-label', p.projeto + ': ' + PARTES.map(([campo, , nome]) => p[campo] + ' ' + nome).join(', '));
+    const leg = cria('div', 'cp-leg');
+    for (const [campo, classe, nome] of PARTES) {
+      if (p.total > 0 && p[campo] > 0) { const seg = cria('i', 'cp-seg ' + classe); seg.style.width = (p[campo] / p.total * 100) + '%'; barra.append(seg); }
+      const s = cria('span'); s.append(cria('i', 'cp-dot ' + classe), marca(cria('b', null, String(p[campo])), 'por_projeto', campo, onde), nome);
+      leg.append(s);
+    }
+    item.append(topo, barra, leg);
+    return item;
+  })));
+
+  /* ---- por modelo ---- */
+  dash.draw('modelos', (box) => lista(box, 'por_modelo', 'Não consegui calcular a divisão por modelo.', (modelos) => modelos.map((m) => {
+    const onde = 'modelo=' + cod(m.modelo);
+    const item = cria('article', 'cp-item');
+    const topo = cria('div', 'cp-topo');
+    topo.append(marca(cria('span', 'cp-nome', m.modelo), 'por_modelo', 'modelo', onde));
+    const leg = cria('div', 'cp-leg');
+    const a = cria('span'); a.append(cria('i', 'cp-dot cp-ok'), marca(cria('b', null, String(m.entregues)), 'por_modelo', 'entregues', onde), 'entregues');
+    const b = cria('span'); b.append(cria('i', 'cp-dot cp-fila'), marca(cria('b', null, String(m.fila)), 'por_modelo', 'fila', onde), 'na fila');
+    leg.append(a, b);
+    item.append(topo, leg);
+    return item;
+  })));
+</script>

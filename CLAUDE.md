@@ -46,19 +46,51 @@ A fila de trabalho é o `BACKLOG.md`. Cada volta do loop faz **uma** tarefa.
 1. Conferir quantos itens estão em "Aguardando validação". Se forem 3, parar e avisar.
 2. Pegar o primeiro item de "Prontas" cujas dependências já estejam na `main`.
 3. Criar a branch `loop/<id>-<slug>` a partir da `main`.
-4. Implementar só o que o item pede.
-5. Verificar (ver "Pronto significa").
-6. Fazer commit na branch.
-7. Voltar para a `main` e mover o item para "Aguardando validação", com a branch, um resumo de uma linha e como testar. Commit só do `BACKLOG.md`.
-8. Mandar uma notificação curta dizendo o que está pronto para validar.
+4. Implementar só o que o item pede, com o modelo do porte do item (ver "Equipe e modelos").
+5. Revisar com outro modelo e corrigir o que a revisão achar.
+6. Verificar (ver "Pronto significa").
+7. Fazer commit na branch.
+8. Voltar para a `main` e mover o item para "Aguardando validação", com a branch, um resumo de uma linha, como testar e quem fez. Commit só do `BACKLOG.md`.
+9. Atualizar a Central de Projetos (ver "Painel").
+10. Mandar uma notificação curta dizendo o que está pronto para validar.
 
 ### Pronto significa
 
 - Funciona no preview em 1280 px e em 375 px de largura.
 - Console sem erros novos.
 - Todos os critérios do item conferidos, um por um.
+- A revisão por outro modelo não deixou defeito em aberto.
 - Captura de tela do resultado mostrada no relatório.
-- `node atlas/tools/check-data.mjs` passa (depois que o item A-01 existir).
+- `node atlas/tools/check-data.mjs` passa.
+
+### Equipe e modelos
+
+A sessão principal é a orquestradora: escolhe a tarefa, escreve o pedido para quem implementa, confere no preview, atualiza o backlog e o painel e faz o merge depois da aprovação. Só ela tem o preview, então a verificação no navegador nunca é delegada.
+
+Quem implementa e quem revisa depende do porte anotado no item do backlog:
+
+| Porte | O que é | Implementa | Revisa |
+|---|---|---|---|
+| P | Mudança localizada, critérios objetivos | Sonnet 5.5 (`dev-p`) | Opus 5.5 (`revisor`) |
+| M | Funcionalidade com várias partes de interface | Opus 5.5 (`dev-m`) | Fable 5.2 (orquestradora) |
+| G | Dados de fonte nova, várias áreas ou decisão de arquitetura | Fable 5.2 (orquestradora) | Opus 5.5 (`revisor`) |
+| — | Só localizar código ou levantar fontes | Haiku 5.5 | — |
+
+- Os agentes ficam em `.claude/agents/`. Se um deles não estiver disponível na sessão, usar a ferramenta de agentes com o modelo da tabela e o mesmo pedido.
+- O pedido para quem implementa leva: o texto do item, os critérios de aceite, os arquivos envolvidos e as convenções deste arquivo. Quem implementa não faz commit, não troca de branch e não mexe no `BACKLOG.md`.
+- Quem revisa recebe o diff e os critérios, não a conclusão de quem implementou.
+- Se a implementação falhar na verificação duas vezes, a tarefa sobe um nível (P vira M, M vira G) e o item registra os dois modelos.
+- Todo item novo do backlog nasce com `- **Porte:** X · **Modelo:** Y`. Item entregue registra `- **Feito por:**`.
+- Em paralelo: no máximo duas tarefas, só quando não tocam os mesmos arquivos, cada uma em worktree isolado. Como quase tudo passa por `atlas/js/app.js`, o padrão é uma por vez.
+
+### Painel
+
+A Central de Projetos é uma página privada no claude.ai que mostra a situação das tarefas, o que foi entregue e a fila: https://claude.ai/artifact/QTa3fJL7KrDSa7aFZvAc4t
+
+- `node tools/painel.mjs` lê o `BACKLOG.md` e o git e gera `painel/tarefas.json` e `painel/entregas.json`.
+- Para atualizar: gerar os arquivos, enviar os dois para a página como arquivos de dados, apontar as fontes `tarefas` e `entregas` para os arquivos novos e apagar os antigos.
+- A página em si está em `tools/painel-pagina.html`. Antes de mudá-la, ler a versão publicada, porque o texto pode ter sido editado por lá.
+- O painel depende do formato do `BACKLOG.md`: títulos `### ID · Nome` e rótulos em negrito.
 
 ### Limites
 
