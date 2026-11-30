@@ -46,15 +46,31 @@ Um objeto com uma chave por país (código ISO de duas letras, como no Atlas):
 
 ```json
 {
-  "BR": {
-    "nome": "Brasil",
+  "XX": {
+    "nome": "País de exemplo",
     "forma": "presidencialismo",
     "mesmaPessoa": true,
     "comoChega": "eleito por voto direto, em até dois turnos",
-    "mandato": { "anos": 4, "reeleicao": "uma reeleição consecutiva" },
-    "ultimaEleicao": { "data": "2022-10-30", "tipo": "presidencial (2º turno)" },
-    "proximaEleicao": { "data": "2026-10", "precisao": "mês", "tipo": "geral" },
-    "fontes": [{ "url": "https://...", "lidaEm": "2026-12-01", "tipo": "oficial" }],
+    "mandato": {
+      "anos": 4,
+      "reeleicao": "uma reeleição consecutiva"
+    },
+    "ultimaEleicao": {
+      "data": "AAAA-MM-DD",
+      "tipo": "presidencial (2º turno)"
+    },
+    "proximaEleicao": {
+      "data": "AAAA-MM",
+      "precisao": "mês",
+      "tipo": "geral"
+    },
+    "fontes": [
+      {
+        "url": "https://...",
+        "lidaEm": "AAAA-MM-DD",
+        "tipo": "oficial"
+      }
+    ],
     "observacao": null
   }
 }
@@ -62,7 +78,7 @@ Um objeto com uma chave por país (código ISO de duas letras, como no Atlas):
 
 - `precisao` é `dia`, `mês` ou `ano`.
 - O que não foi confirmado fica `null`, com o motivo em `observacao`. Não preencha de memória.
-- Os valores do exemplo acima são só para mostrar o formato: confira o Brasil como qualquer outro país.
+- O exemplo acima só mostra o formato. Não copie nenhum valor dele; a chave de cada país é o código de duas letras usado no Atlas.
 
 ## O que entregar no relatório
 

@@ -7,7 +7,7 @@
 
 O perfil de cada país no Atlas mostra o chefe de governo, o cargo, o partido e uma posição no espectro político (de −1, esquerda, a +1, direita). Esses campos vêm do Wikidata e de pesquisas com especialistas, juntados por `atlas/tools/build-data.mjs`. Ninguém conferiu o resultado país por país, e há sinais de erro:
 
-- 31 chefes de governo aparecem **sem partido**, inclusive casos em que o partido é conhecido (Colômbia, Ucrânia, Paraguai, Bolívia, Egito).
+- 31 chefes de governo aparecem **sem partido**, inclusive em países grandes, onde é pouco provável que o governante não tenha partido (Colômbia, Ucrânia, Paraguai, Bolívia, Egito). Confira cada um; não presuma.
 - 36 países não têm posição no espectro político.
 - O Wikidata pode estar desatualizado depois de eleições, golpes ou trocas de primeiro-ministro.
 - Em vários países o "chefe de governo" do Wikidata não é quem manda de fato (monarquias, regimes de partido único, presidentes com primeiro-ministro fraco).
@@ -49,23 +49,24 @@ Uma lista com um objeto por país, na ordem do `C-01-atual.json`:
 
 ```json
 {
-  "a2": "CO",
-  "nome": "Colômbia",
+  "a2": "XX",
+  "nome": "País de exemplo",
   "situacao": "incompleto",
-  "atlas": { "chefe": "Gustavo Petro", "cargo": "chefe de governo", "partido": null },
+  "atlas": { "chefe": "Nome que o Atlas mostra", "cargo": "chefe de governo", "partido": null },
   "conferido": {
-    "chefe": "Gustavo Petro",
+    "chefe": "Nome confirmado na fonte",
     "cargo": "presidente",
-    "desde": "2022-08-07",
-    "partido": "Colombia Humana (coalizão Pacto Histórico)",
+    "desde": "AAAA-MM-DD",
+    "partido": "Partido ou coalizão confirmados na fonte",
     "poderDeFato": null
   },
-  "fontes": [{ "url": "https://...", "lidaEm": "2026-12-01", "tipo": "oficial" }],
+  "fontes": [{ "url": "https://...", "lidaEm": "AAAA-MM-DD", "tipo": "oficial" }],
   "observacao": "O Wikidata não liga o presidente ao partido atual."
 }
 ```
 
-- `poderDeFato` fica `null` quando o chefe de governo é quem manda; senão, um texto curto ("Líder supremo Ali Khamenei").
+- O exemplo acima só mostra o formato. Não copie nenhum valor dele.
+- `poderDeFato` fica `null` quando o chefe de governo é quem manda; senão, um texto curto com o cargo e o nome de quem manda, confirmados na fonte.
 - Campo que você não conseguiu confirmar fica `null`, com a explicação em `observacao`.
 
 ## O que entregar no relatório
