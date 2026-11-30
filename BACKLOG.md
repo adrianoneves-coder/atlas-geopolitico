@@ -31,15 +31,19 @@ _(máximo de 3 itens)_
 - [x] Acha por trecho do nome, sem acento, e pelo código (BR, BRA).
 - [x] Funciona por toque em 375 px.
 
-## Prontas
-
 ### A-07 · Camada de gasto militar
 - **Porte:** G · **Modelo:** Fable 5.2
-Quanto cada país gasta com defesa, em dólares e como parte do PIB.
-- [ ] Novos campos via `build-data.mjs`: gasto militar em US$ e em % do PIB (Banco Mundial, dados do SIPRI).
-- [ ] Duas camadas novas no grupo "Sociedade e política", com legenda, ranking e fonte em "Fontes".
-- [ ] Aparece no perfil do país e no comparador.
-- [ ] Depende de A-01.
+- **Branch:** `loop/a-07-gasto-militar`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/3
+- **O que faz:** duas camadas novas mostram o gasto militar de cada país, em dólares e como parte do PIB, com dados do SIPRI (via Banco Mundial) em 149 países; o número também aparece no perfil e no comparador.
+- **Como testar:** escolher "Gasto militar" e "Gasto militar (% do PIB)" em "Sociedade e política"; abrir o Brasil e a Costa Rica e ver a seção "Gasto militar"; conferir as duas linhas novas em "Comparar" e o SIPRI em "Fontes".
+- **Feito por:** Fable 5.2 (implementação e conferência no navegador), Opus 5.5 (revisão)
+- [x] Novos campos via `build-data.mjs`: gasto militar em US$ e em % do PIB (Banco Mundial, dados do SIPRI).
+- [x] Duas camadas novas no grupo "Sociedade e política", com legenda, ranking e fonte em "Fontes".
+- [x] Aparece no perfil do país e no comparador.
+- [x] Depende de A-01.
+
+## Prontas
 
 ### A-08 · Cartão para redes sociais
 - **Porte:** M · **Modelo:** Opus 5.5
