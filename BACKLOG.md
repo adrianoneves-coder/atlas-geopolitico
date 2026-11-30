@@ -109,7 +109,7 @@ O site não tem ícone, e o link colado em rede social aparece sem imagem.
 
 ### A-06 · Blocos e alianças
 - **Porte:** M · **Modelo:** Opus 5.5
-- **Bloqueada:** como tratar o G20? O site oficial de 2026 (g20.org, presidência dos EUA) lista a Polônia entre os participantes e não lista a África do Sul. Opções: (a) composição histórica do grupo, com a África do Sul e sem a Polônia; (b) a lista do site oficial de 2026; (c) deixar o G20 de fora por enquanto.
+- **Bloqueada:** o G20 entra (decidido em 2026-11-30). Falta escolher a composição: (a) a histórica, com a África do Sul e sem a Polônia, mais uma nota dizendo que o site oficial de 2026 lista a Polônia e não a África do Sul; ou (b) a lista do site oficial de 2026, com a Polônia e sem a África do Sul, mais a nota inversa.
 Filtro para destacar no globo os membros de um bloco.
 - [ ] Blocos: OTAN, União Europeia, BRICS, G7, G20, OPEP+, Mercosul, ASEAN.
 - [ ] Membros ficam em `atlas/data/manual.json`, com a data da conferência e a fonte.
