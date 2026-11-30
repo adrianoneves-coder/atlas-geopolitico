@@ -20,6 +20,30 @@ Gerar uma imagem pronta para postar a partir do perfil de um país.
 - [ ] Feito com canvas, sem biblioteca nova.
 - [ ] Texto legível no tamanho de celular.
 
+### A-11 · Explicações dos indicadores políticos
+- **Porte:** G · **Modelo:** Fable 5.2
+O perfil mostra "Espectro político", "Votos na ONU" e "Risco de tensão política" sem dizer o que cada um mede nem de onde sai.
+- [ ] Botão "?" ao lado de cada indicador político do perfil (espectro político, economia e costumes, votos na ONU, risco de tensão política, chefe de governo e partido) e na legenda das camadas políticas abre uma explicação curta: o que mede, como ler, limites e fonte com link.
+- [ ] Os textos ficam em `atlas/data/conceitos.json`, no formato descrito em `codex/C-03-explicacoes-indicadores.md`, entram no `data.js` por `build-data.mjs`, e cada um registra a página da fonte e a data da conferência.
+- [ ] O perfil mostra a base e a idade do dado do espectro político (ex.: "Global Party Survey 2019") e, quando não há dado, diz por quê.
+- [ ] Funciona por toque em 375 px e fecha com Esc.
+
+### A-12 · Regime político e democracia
+- **Porte:** G · **Modelo:** Fable 5.2
+O Atlas não diz se um país é uma democracia ou uma autocracia.
+- [ ] Novos campos via `build-data.mjs`: tipo de regime (autocracia fechada, autocracia eleitoral, democracia eleitoral, democracia liberal) e índice de democracia eleitoral, do V-Dem via Our World in Data, com ano e fonte em `meta.fontes`.
+- [ ] Camadas "Regime político" e "Índice de democracia" no grupo "Sociedade e política", com legenda e ranking.
+- [ ] Aparece no perfil, na seção "Política", e no comparador.
+- [ ] O `check-data.mjs` confere os campos novos.
+
+### A-13 · Corrupção e Estado de direito
+- **Porte:** G · **Modelo:** Fable 5.2
+Três medidas de qualidade do governo que faltam no perfil.
+- [ ] Novos campos via `build-data.mjs`: controle da corrupção, Estado de direito e eficácia do governo (Worldwide Governance Indicators, Banco Mundial), com ano e fonte em `meta.fontes`.
+- [ ] Aparecem no perfil, na seção "Política", como medidores com rótulo em palavras, e no comparador.
+- [ ] Camada "Controle da corrupção" no grupo "Sociedade e política", com legenda e ranking.
+- [ ] O `check-data.mjs` confere os campos novos.
+
 ### A-09 · Modo apresentação
 - **Porte:** M · **Modelo:** Opus 5.5
 Para gravar vídeo: um roteiro de câmera que passa por países e camadas sozinho.
@@ -34,6 +58,39 @@ Para gravar vídeo: um roteiro de câmera que passa por países e camadas sozinh
 Hoje o globo, o contorno dos países, o céu e as bandeiras vêm de CDN.
 - [ ] Bibliotecas, contorno dos países e imagem de fundo ficam em `atlas/vendor/`, com a versão e a licença anotadas.
 - [ ] Com a rede desligada, o Atlas abre e funciona (as bandeiras podem faltar).
+
+### A-14 · Corrigir chefes de governo e partidos
+- **Porte:** G · **Modelo:** Fable 5.2
+Hoje 31 chefes de governo aparecem sem partido, inclusive casos conhecidos (Colômbia, Ucrânia, Paraguai).
+- [ ] Os erros apontados na auditoria do Codex são corrigidos no coletor (`build-data.mjs`) ou, quando o Wikidata não tem o dado, em `manual.json`, com a fonte e a data.
+- [ ] Nenhum chefe de governo com partido confirmado na auditoria aparece sem partido.
+- [ ] O perfil indica quando quem governa de fato não é o chefe de governo (ex.: líder supremo, monarca).
+- [ ] Depende de C-01.
+
+### A-15 · Forma de governo e eleições no perfil
+- **Porte:** G · **Modelo:** Fable 5.2
+Mostrar como o governo é escolhido e quando pode mudar.
+- [ ] Os dados levantados pelo Codex entram por `build-data.mjs`, a partir de um arquivo de curadoria com fonte e data por país.
+- [ ] O perfil mostra a forma de governo, como o governante chega ao cargo, a última eleição e a próxima prevista.
+- [ ] Uma lista das eleições dos próximos 12 meses, com link para cada país.
+- [ ] Depende de C-02.
+
+### A-16 · Explicações dos demais indicadores
+- **Porte:** P · **Modelo:** Sonnet 5.5
+Levar o botão "?" para economia, comércio, energia, conflitos, religião e gasto militar.
+- [ ] Os textos de `codex/entregas/C-03-conceitos.json` entram em `atlas/data/conceitos.json`, depois de conferidos.
+- [ ] O botão "?" aparece nos indicadores correspondentes do perfil e na legenda das camadas.
+- [ ] Depende de A-11.
+- [ ] Depende de C-03.
+
+### A-17 · Ícone e imagem de compartilhamento
+- **Porte:** P · **Modelo:** Sonnet 5.5
+O site não tem ícone, e o link colado em rede social aparece sem imagem.
+- [ ] `atlas/index.html` aponta para os ícones de `atlas/img/` e tem as marcações de compartilhamento (título, descrição e imagem).
+- [ ] O título é aplicado por código sobre `atlas/img/compartilhar.png`, sem texto gerado por IA.
+- [ ] O cartão de país usa `atlas/img/fundo-cartao.png` como fundo, mantendo o texto legível.
+- [ ] Depende de A-08.
+- [ ] Depende de C-04.
 
 ## Bloqueadas
 
@@ -56,6 +113,17 @@ Filtro para destacar no globo os membros de um bloco.
   - ASEAN: 11, com Timor-Leste (asean.org).
 - **Padrão que será usado:** só membros plenos entram no destaque e na soma; suspensos e em adesão aparecem como observação do bloco. Se preferir outro critério, diga junto com a resposta do G20.
 
+## Com o Codex
+
+Tarefas de outro agente de código. O loop do Claude não pega estes itens; cada um está descrito por inteiro em `codex/`, e as regras estão no `AGENTS.md`.
+
+- C-01 · Auditoria dos dados políticos — `codex/C-01-auditoria-politica.md` — pronta para começar
+- C-02 · Sistema de governo e calendário eleitoral — `codex/C-02-governo-e-eleicoes.md` — pronta para começar
+- C-03 · Explicações dos indicadores de economia e energia — `codex/C-03-explicacoes-indicadores.md` — pronta para começar
+- C-04 · Ícone e imagem de compartilhamento — `codex/C-04-imagens.md` — pronta para começar
+- C-05 · Roteiros de conteúdo a partir dos dados — `codex/C-05-roteiros-conteudo.md` — pronta para começar
+- C-06 · README público do repositório — `codex/C-06-readme.md` — pronta para começar
+
 ## Ideias
 
 Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até você mover para "Prontas".
@@ -67,6 +135,16 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Histórias guiadas: textos curtos que explicam um tema e movem o mapa.
 - Cores das camadas: hoje quase tudo é vermelho ou azul, e isso confunde quando se troca de camada ou se olha um marcador. Estudar paletas diferentes por camada, sem perder a leitura para daltônicos. (pedido em 2026-11-30)
 - Ranking das camadas de dois lados (ex.: saldo comercial de combustíveis): poder abrir "ver todos" só de um lado, só importadores ou só exportadores. A visão inicial com as duas colunas continua; o detalhe é que hoje, para ver quem vem depois dos primeiros de um lado, é preciso rolar a lista inteira. (pedido em 2026-11-30)
+- Central de Projetos na área de trabalho: acompanhar as duas filas (loop e Codex) e as entregas de um jeito mais fácil de abrir no PC. Falta definir o formato. (pedido em 2026-11-30)
+- "O que mudou": comparar cada coleta com a anterior e listar as maiores mudanças por país. Rende conteúdo a cada atualização.
+- Linha do tempo dos conflitos: mortes por mês em cada zona, já que o UCDP vem mensal.
+- Indicadores macro: inflação, juros, dívida pública e desemprego (FMI e Banco Mundial).
+- Demografia: idade mediana, urbanização e crescimento da população.
+- Comparar o país com a média da região ou do bloco.
+- Baixar os dados da camada atual em CSV.
+- Modo quiz: adivinhar o país pelo indicador.
+- Espectro político mais completo: usar o V-Party (V-Dem) para os 36 países sem dado e para atualizar a base de 2019.
+- Sanções e embargos em vigor (falta achar fonte pública estruturada).
 
 ## Feito
 
