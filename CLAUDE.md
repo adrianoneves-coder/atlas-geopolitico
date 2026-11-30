@@ -35,6 +35,7 @@ Protótipo estático: sem backend, sem build, sem framework, sem dependências i
 - Interface em português do Brasil.
 - Cores: usar as paletas já definidas em `app.js` (validadas para daltonismo).
 - PDFs e livros nunca entram no repositório (ver `.gitignore`).
+- Imagens geradas por IA: só pelo chat do Codex do usuário, que é um aplicativo de desktop (não fica no navegador). Nunca por API nem por outro serviço. Usar esse chat apenas para gerar imagens e conversar sobre elas, sem mexer em mais nada da conta. Exige controle do computador (Computer use); se não estiver disponível na sessão, marcar a tarefa como bloqueada em vez de procurar outro caminho.
 
 ## Modo loop (trabalho autônomo)
 
