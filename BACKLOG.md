@@ -39,6 +39,7 @@ _(máximo de 3 itens)_
 - **O que faz:** o botão "Apresentar" (ou a tecla P) percorre sozinho um roteiro de países e camadas, sem os painéis e com o texto em letra grande, para gravar vídeo.
 - **Como testar:** clicar em "Apresentar"; deixar avançar sozinho, usar as setas e o Espaço; sair com Esc e conferir que o Atlas voltou como estava.
 - **Feito por:** Opus 5.5 (implementação), Fable 5.2 (revisão e conferência no navegador)
+- **Ao mesclar:** conflita em `atlas/js/app.js` com a A-08 (linha de `window.__atlas`) e com a A-11 (dois blocos novos no mesmo ponto). Quem entrar por último precisa trazer a `main` para a branch, manter os dois blocos e as duas funções, e impedir que a tecla P inicie a apresentação com uma explicação aberta (`$('#conceito').hidden`). A prévia local `previa/validacao` já está resolvida assim.
 - [x] Um roteiro é uma lista de passos (país, camada, texto curto, duração) num arquivo JSON.
 - [x] Tecla ou botão inicia; setas avançam e voltam; Esc sai.
 - [x] Durante a apresentação os painéis laterais somem e fica só o globo com uma legenda grande.
