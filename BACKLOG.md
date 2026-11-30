@@ -9,42 +9,7 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-### A-08 · Cartão para redes sociais
-- **Porte:** M · **Modelo:** Opus 5.5
-- **Branch:** `loop/a-08-cartao-redes`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/5
-- **O que faz:** o botão "Gerar cartão", no fim do perfil, baixa uma imagem de 1080 × 1350 do país, pronta para postar, com bandeira, os quatro números principais, espectro político, votos na ONU e as fontes.
-- **Como testar:** abrir um país, rolar o perfil até o fim e clicar em "Gerar cartão"; repetir com a República Centro-Africana (nome longo) e Taiwan (sem votos na ONU).
-- **Feito por:** Opus 5.5 (implementação), Fable 5.2 (revisão e conferência no navegador)
-- [x] Botão "Gerar cartão" no perfil baixa um PNG 1080 × 1350 com bandeira, nome, 4 números principais, espectro político, voto na ONU e a fonte dos dados.
-- [x] Feito com canvas, sem biblioteca nova.
-- [x] Texto legível no tamanho de celular.
-
-### A-11 · Explicações dos indicadores políticos
-- **Porte:** G · **Modelo:** Fable 5.2
-- **Branch:** `loop/a-11-explicacoes-politicas`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/6
-- **O que faz:** um botão "?" ao lado de cada indicador político abre uma explicação curta (o que mede, como ler, limites e fonte), e o perfil passa a dizer de onde vem e de quando é a posição no espectro político.
-- **Como testar:** abrir o Brasil e clicar no "?" de "Espectro político"; fechar com Esc; abrir a China e a Itália e ler a linha da fonte; abrir a Arábia Saudita e ver por que não há espectro.
-- **Feito por:** Fable 5.2 (implementação e conferência no navegador), Opus 5.5 (revisão)
-- [x] Botão "?" ao lado de cada indicador político do perfil (espectro político, economia e costumes, votos na ONU, risco de tensão política, chefe de governo e partido) e na legenda das camadas políticas abre uma explicação curta: o que mede, como ler, limites e fonte com link.
-- [x] Os textos ficam em `atlas/data/conceitos.json`, no formato descrito em `codex/C-03-explicacoes-indicadores.md`, entram no `data.js` por `build-data.mjs`, e cada um registra a página da fonte e a data da conferência.
-- [x] O perfil mostra a base e a idade do dado do espectro político (ex.: "Global Party Survey 2019") e, quando não há dado, diz por quê.
-- [x] Funciona por toque em 375 px e fecha com Esc.
-
-### A-09 · Modo apresentação
-- **Porte:** M · **Modelo:** Opus 5.5
-- **Branch:** `loop/a-09-modo-apresentacao`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/7
-- **O que faz:** o botão "Apresentar" (ou a tecla P) percorre sozinho um roteiro de países e camadas, sem os painéis e com o texto em letra grande, para gravar vídeo.
-- **Como testar:** clicar em "Apresentar"; deixar avançar sozinho, usar as setas e o Espaço; sair com Esc e conferir que o Atlas voltou como estava.
-- **Feito por:** Opus 5.5 (implementação), Fable 5.2 (revisão e conferência no navegador)
-- **Ao mesclar:** conflita em `atlas/js/app.js` com a A-08 (linha de `window.__atlas`) e com a A-11 (dois blocos novos no mesmo ponto). Quem entrar por último precisa trazer a `main` para a branch, manter os dois blocos e as duas funções, e impedir que a tecla P inicie a apresentação com uma explicação aberta (`$('#conceito').hidden`). A prévia local `previa/validacao` já está resolvida assim.
-- [x] Um roteiro é uma lista de passos (país, camada, texto curto, duração) num arquivo JSON.
-- [x] Tecla ou botão inicia; setas avançam e voltam; Esc sai.
-- [x] Durante a apresentação os painéis laterais somem e fica só o globo com uma legenda grande.
-- [x] Vem com um roteiro de exemplo de 5 passos.
-- [x] Depende de A-02.
+_(vazio)_
 
 ## Prontas
 
@@ -160,6 +125,24 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Sanções e embargos em vigor (falta achar fonte pública estruturada).
 
 ## Feito
+
+### A-09 · Modo apresentação
+- **Aprovada em:** 2026-11-30
+- **Feito por:** Opus 5.5 (implementação), Fable 5.2 (revisão)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/7
+- **O que faz:** o botão "Apresentar" (ou a tecla P) percorre sozinho um roteiro de países e camadas, sem os painéis e com o texto em letra grande, para gravar vídeo.
+
+### A-11 · Explicações dos indicadores políticos
+- **Aprovada em:** 2026-11-30
+- **Feito por:** Fable 5.2 (implementação), Opus 5.5 (revisão)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/6
+- **O que faz:** um botão "?" ao lado de cada indicador político abre uma explicação curta (o que mede, como ler, limites e fonte), e o perfil diz de onde vem e de quando é a posição no espectro político.
+
+### A-08 · Cartão para redes sociais
+- **Aprovada em:** 2026-11-30
+- **Feito por:** Opus 5.5 (implementação), Fable 5.2 (revisão)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/5
+- **O que faz:** o botão "Gerar cartão", no fim do perfil, baixa uma imagem de 1080 × 1350 do país, pronta para postar.
 
 ### A-07 · Camada de gasto militar
 - **Aprovada em:** 2026-11-30
