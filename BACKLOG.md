@@ -9,18 +9,20 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-_(vazio)_
-
-## Prontas
-
 ### A-12 · Regime político e democracia
 - **Porte:** G · **Modelo:** Fable 5.2
-O Atlas não diz se um país é uma democracia ou uma autocracia.
-- [ ] Novos campos via `build-data.mjs`: tipo de regime (autocracia fechada, autocracia eleitoral, democracia eleitoral, democracia liberal) e índice de democracia eleitoral, do V-Dem via Our World in Data, com ano e fonte em `meta.fontes`.
-- [ ] Camadas "Regime político" e "Índice de democracia" no grupo "Sociedade e política", com legenda e ranking.
-- [ ] Aparece no perfil, na seção "Política", e no comparador.
-- [ ] O `check-data.mjs` confere os campos novos.
-- [ ] Depende de A-11.
+- **Branch:** `loop/a-12-regime-politico`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/9
+- **O que faz:** duas camadas novas dizem se o país é democracia ou autocracia (regime em quatro categorias e índice de democracia eleitoral, do V-Dem, em 163 países); os dois também aparecem no perfil e no comparador.
+- **Como testar:** escolher "Regime político" e "Índice de democracia eleitoral" em "Sociedade e política"; abrir o Brasil e ver os dois na seção "Política"; abrir a Palestina e ver "sem dado".
+- **Feito por:** Fable 5.2 (implementação e conferência no navegador), Opus 5.5 (revisão)
+- [x] Novos campos via `build-data.mjs`: tipo de regime (autocracia fechada, autocracia eleitoral, democracia eleitoral, democracia liberal) e índice de democracia eleitoral, do V-Dem via Our World in Data, com ano e fonte em `meta.fontes`.
+- [x] Camadas "Regime político" e "Índice de democracia" no grupo "Sociedade e política", com legenda e ranking.
+- [x] Aparece no perfil, na seção "Política", e no comparador.
+- [x] O `check-data.mjs` confere os campos novos.
+- [x] Depende de A-11.
+
+## Prontas
 
 ### A-13 · Corrupção e Estado de direito
 - **Porte:** G · **Modelo:** Fable 5.2
