@@ -15,14 +15,13 @@ _(máximo de 3 itens)_
 - **Conferido:** passa nos dados atuais (173 países, nenhum problema real encontrado). Em cópias com defeito plantado, acusou código repetido, valor fora do intervalo, parceiro inexistente, queda de cobertura e arquivo quebrado.
 - **Não muda a interface**, então não há captura de tela.
 
-## Prontas
-
 ### A-02 · Link compartilhável
-O endereço da página passa a guardar o que está na tela, para dar para mandar um link que abre igual.
-- [ ] Camada, país selecionado, aba (perfil/comparar), país comparado e marcadores ligados ficam no `#hash` da URL.
-- [ ] Abrir um link com hash restaura a tela e voa até o país.
-- [ ] Voltar/avançar do navegador funcionam.
-- [ ] Hash inválido não quebra nada: cai na visão geral.
+- **Branch:** `loop/a-02-link-compartilhavel`
+- **O que faz:** a URL passa a guardar camada, país, aba, país comparado e marcadores desligados, no formato `#pais=BR&camada=og&aba=comparar&vs=AR&sem=flux`. Só entra o que foge do padrão.
+- **Como testar:** `git checkout loop/a-02-link-compartilhavel`, abrir o Atlas, clicar num país e trocar de camada: o endereço muda. Copiar o endereço numa aba nova: abre igual. Voltar e avançar do navegador desfazem e refazem.
+- **Conferido no preview:** cada um dos 5 tipos de mudança atualiza o endereço; 5 voltas e 2 avanços restauraram o estado certo; link completo abriu no Japão × Alemanha com a camada e os marcadores do link; link com valores inválidos caiu na visão geral e limpou o endereço; funciona em 1280 px e em 375 px; nenhum erro novo no console.
+
+## Prontas
 
 ### A-03 · Layout de celular
 Hoje, abaixo de 900 px, a legenda e os botões do topo somem e os dois painéis disputam a tela.
