@@ -66,7 +66,10 @@ function lerMerges(pasta) {
   try { saida = git(pasta, 'log', '--merges', '--first-parent', '--format=%h|%cI|%s'); } catch { return merges; }
   for (const linha of saida.split('\n').filter(Boolean)) {
     const [commit, data, ...resto] = linha.split('|');
-    const m = resto.join('|').match(/^Merge ([A-Z]+-\d+):/);
+    // "Merge A-03: ..." (pelo chat) ou "Merge pull request #7 from dono/loop/a-03-slug" (pelo app do GitHub)
+    const assunto = resto.join('|');
+    const m = assunto.match(/^Merge ([A-Z]+-\d+):/) || assunto.match(/^Merge pull request #\d+ from \S*loop\/([a-z]+-\d+)/);
+    if (m) m[1] = m[1].toUpperCase();
     if (!m || merges.has(m[1])) continue;
     const stat = git(pasta, 'diff', '--shortstat', `${commit}^1`, commit);
     const n = re => Number((stat.match(re) || [0, 0])[1]);

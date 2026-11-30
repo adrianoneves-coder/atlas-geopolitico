@@ -1,0 +1,22 @@
+# Confere cada pull request: sintaxe do JavaScript e verificador dos dados.
+name: Verificar
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Sintaxe do JavaScript
+        run: |
+          node --check atlas/js/app.js
+          node --check atlas/tools/build-data.mjs
+          node --check atlas/tools/check-data.mjs
+          node --check tools/painel.mjs
+      - name: Verificador dos dados
+        run: node atlas/tools/check-data.mjs
