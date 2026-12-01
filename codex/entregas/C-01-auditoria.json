@@ -832,7 +832,7 @@
  {
   "a2": "CA",
   "nome": "Canadá",
-  "situacao": "ok",
+  "situacao": "não confirmado",
   "atlas": {
    "chefe": "Mark Carney",
    "cargo": "chefe de governo",
@@ -857,7 +857,7 @@
     "tipo": "internacional"
    }
   ],
-  "observacao": "Matéria de 16/04/2026 confirma Carney como primeiro-ministro, com maioria liberal conquistada em eleições parciais. A data de posse (14/03/2025) e o partido vêm de resumos de busca; a página lida não os traz. Chefe de Estado: governadora-geral Mary Simon (página da CIA, desatualizada)."
+  "observacao": "Matéria de 16/04/2026 confirma Carney como primeiro-ministro, com maioria liberal conquistada em eleições parciais. A data de posse (14/03/2025) e o partido vêm de resumos de busca; a página lida não os traz. Chefe de Estado: governadora-geral Mary Simon (página da CIA, desatualizada). Revisão de coerência (2026-11-30): situação alterada de \"ok\" para \"não confirmado\": nome e cargo conferem, mas a própria observação diz que o partido não foi lido em página aberta (vem do Atlas ou de página não aberta); o campo partido repete o do Atlas."
  },
  {
   "a2": "QA",
@@ -987,7 +987,7 @@
  {
   "a2": "CN",
   "nome": "China",
-  "situacao": "ok",
+  "situacao": "não confirmado",
   "atlas": {
    "chefe": "Li Qiang",
    "cargo": "chefe de governo",
@@ -1012,7 +1012,7 @@
     "tipo": "wikipedia"
    }
   ],
-  "observacao": "O partido de Li Qiang não foi lido numa página; vem do Atlas e de reportagem de busca que o lista entre dirigentes do Partido e do Estado na Assembleia Popular Nacional de mar/2026."
+  "observacao": "O partido de Li Qiang não foi lido numa página; vem do Atlas e de reportagem de busca que o lista entre dirigentes do Partido e do Estado na Assembleia Popular Nacional de mar/2026. Revisão de coerência (2026-11-30): situação alterada de \"ok\" para \"não confirmado\": nome e cargo conferem, mas a própria observação diz que o partido não foi lido em página aberta (vem do Atlas ou de página não aberta); o campo partido repete o do Atlas."
  },
  {
   "a2": "CY",
@@ -1602,7 +1602,7 @@
  {
   "a2": "US",
   "nome": "Estados Unidos",
-  "situacao": "ok",
+  "situacao": "não confirmado",
   "atlas": {
    "chefe": "Donald Trump",
    "cargo": "chefe de governo",
@@ -1622,7 +1622,7 @@
     "tipo": "imprensa"
    }
   ],
-  "observacao": "Matéria de 04/11/2026 confirma Trump em segundo mandato e a vitória democrata nas duas casas do Congresso. A data de posse e o partido não constam da página lida; o partido Republicano aparece só no Atlas. Cargo no Atlas ('chefe de governo') é correto, mas o título é presidente."
+  "observacao": "Matéria de 04/11/2026 confirma Trump em segundo mandato e a vitória democrata nas duas casas do Congresso. A data de posse e o partido não constam da página lida; o partido Republicano aparece só no Atlas. Cargo no Atlas ('chefe de governo') é correto, mas o título é presidente. Revisão de coerência (2026-11-30): situação alterada de \"ok\" para \"não confirmado\": nome e cargo conferem, mas a própria observação diz que o partido não foi lido em página aberta (vem do Atlas ou de página não aberta); o campo partido repete o do Atlas."
  },
  {
   "a2": "EE",
@@ -1987,7 +1987,7 @@
  {
   "a2": "GT",
   "nome": "Guatemala",
-  "situacao": "ok",
+  "situacao": "não confirmado",
   "atlas": {
    "chefe": "Bernardo Arévalo",
    "cargo": "chefe de governo",
@@ -2012,7 +2012,7 @@
     "tipo": "wikipedia"
    }
   ],
-  "observacao": "Atlas mostra Semilla Movement (nome em inglês). Fonte lida diz que o partido está suspenso e que Arévalo não tem partido próprio para 2027; sua filiação atual não foi confirmada."
+  "observacao": "Atlas mostra Semilla Movement (nome em inglês). Fonte lida diz que o partido está suspenso e que Arévalo não tem partido próprio para 2027; sua filiação atual não foi confirmada. Revisão de coerência (2026-11-30): situação alterada de \"ok\" para \"não confirmado\": nome e cargo conferem, mas o partido que o Atlas mostra está suspenso e a filiação atual não foi confirmada, caso parecido com o da Guiné."
  },
  {
   "a2": "GY",
@@ -2482,7 +2482,7 @@
  {
   "a2": "IL",
   "nome": "Israel",
-  "situacao": "ok",
+  "situacao": "não confirmado",
   "atlas": {
    "chefe": "Benjamin Netanyahu",
    "cargo": "chefe de governo",
@@ -2507,7 +2507,7 @@
     "tipo": "wikipedia"
    }
   ],
-  "observacao": "Só a Wikipedia em inglês foi lida; não houve confirmação por fonte melhor. Eleição de 2026-10-27; a página diz que Netanyahu chefia o governo de transição e a formação do novo governo estava em curso. Data de posse do mandato atual não aparece nas partes lidas, por isso desde=null. O partido Likud segue o Atlas e não foi confirmado como filiação dele nas páginas lidas."
+  "observacao": "Só a Wikipedia em inglês foi lida; não houve confirmação por fonte melhor. Eleição de 2026-10-27; a página diz que Netanyahu chefia o governo de transição e a formação do novo governo estava em curso. Data de posse do mandato atual não aparece nas partes lidas, por isso desde=null. O partido Likud segue o Atlas e não foi confirmado como filiação dele nas páginas lidas. Revisão de coerência (2026-11-30): situação alterada de \"ok\" para \"não confirmado\": nome e cargo conferem, mas a própria observação diz que o partido não foi lido em página aberta (vem do Atlas ou de página não aberta); o campo partido repete o do Atlas."
  },
  {
   "a2": "IT",
@@ -3097,7 +3097,7 @@
  {
   "a2": "MX",
   "nome": "México",
-  "situacao": "ok",
+  "situacao": "não confirmado",
   "atlas": {
    "chefe": "Claudia Sheinbaum",
    "cargo": "chefe de governo",
@@ -3117,7 +3117,7 @@
     "tipo": "internacional"
    }
   ],
-  "observacao": "A página da CIA lida confirma Sheinbaum como presidente. Posse em 01/10/2024 e Morena vêm de resumos de busca (opb.org), não de página aberta."
+  "observacao": "A página da CIA lida confirma Sheinbaum como presidente. Posse em 01/10/2024 e Morena vêm de resumos de busca (opb.org), não de página aberta. Revisão de coerência (2026-11-30): situação alterada de \"ok\" para \"não confirmado\": nome e cargo conferem, mas a própria observação diz que o partido não foi lido em página aberta (vem do Atlas ou de página não aberta); o campo partido repete o do Atlas."
  },
  {
   "a2": "MM",
@@ -3407,7 +3407,7 @@
     "tipo": "wikipedia"
    }
   ],
-  "observacao": "Wikipedia lista Zeine como independente, com ligações antigas ao MNSD. O Atlas diz MNSD; situação ok pelo nome e cargo, mas o partido do Atlas não se confirma. Revisão de coerência (2026-11-30): situação alterada de \"ok\" para \"errado\": o Atlas mostra o MNSD e a fonte lida lista o primeiro-ministro como independente."
+  "observacao": "Wikipedia lista Zeine como independente, com ligações antigas ao MNSD. O Atlas diz MNSD; nome e cargo conferem, mas o partido do Atlas não se confirma. Revisão de coerência (2026-11-30): situação alterada de \"ok\" para \"errado\": o Atlas mostra o MNSD e a fonte lida lista o primeiro-ministro como independente."
  },
  {
   "a2": "NG",
@@ -4902,7 +4902,7 @@
     "tipo": "oficial"
    }
   ],
-  "observacao": "Nabbanja foi reconduzida na lista do gabinete de 26/05/2026 (data da lista, vista em resultado de busca; a página oficial não foi aberta). Partido não confirmado em página lida (o Atlas diz NRM); Museveni é do NRM só por conhecimento prévio, não conferido. Revisão de coerência (2026-11-30): situação alterada de \"ok\" para \"não confirmado\": nome e cargo conferem, mas o partido que o Atlas mostra não foi confirmado em página lida, o mesmo caso do Cazaquistão. A página oficial da Presidência (posse do gabinete, publicada em 08/06/2026) foi aberta nesta revisão e chama Robinah Nabbanja de primeira-ministra. Fica a dúvida de qual cargo mostrar: a pesquisa registra Museveni como chefe de Estado e de governo, caso parecido com o da Guiana, que está como \"errado\"."
+  "observacao": "Nabbanja foi reconduzida na lista do gabinete de 26/05/2026 (data da lista, vista em resultado de busca; a página oficial não tinha sido aberta na pesquisa). Partido não confirmado em página lida (o Atlas diz NRM); Museveni é do NRM só por conhecimento prévio, não conferido. Revisão de coerência (2026-11-30): situação alterada de \"ok\" para \"não confirmado\": nome e cargo conferem, mas o partido que o Atlas mostra não foi confirmado em página lida, o mesmo caso do Cazaquistão. A página oficial da Presidência (posse do gabinete, publicada em 08/06/2026) foi aberta nesta revisão e chama Robinah Nabbanja de primeira-ministra. Fica a dúvida de qual cargo mostrar: a pesquisa registra Museveni como chefe de Estado e de governo, caso parecido com o da Guiana, que está como \"errado\"."
  },
  {
   "a2": "UY",

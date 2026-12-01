@@ -26,10 +26,10 @@ Conclusão: isto é material a conferir, não dado pronto. Nada daqui deve ir pa
 
 | Situação | Países |
 |---|---|
-| ok | 109 |
+| ok | 103 |
 | errado | 26 |
 | desatualizado | 21 |
-| não confirmado | 9 |
+| não confirmado | 15 |
 | incompleto | 8 |
 | Total | 173 |
 
@@ -39,15 +39,15 @@ Como cada classe foi usada:
 - **desatualizado:** o Atlas mostra alguém que já saiu do cargo.
 - **errado:** nome, cargo ou partido errado. Inclui os países em que o Atlas mostra o chefe de Estado e o chefe de governo é outra pessoa.
 - **incompleto:** o Atlas não mostra partido (ou não mostra ninguém) e a pesquisa achou; ou o governo é de mais de uma pessoa e o Atlas mostra só parte (Nicarágua, Suíça).
-- **não confirmado:** nome e cargo conferem, mas o partido que o Atlas mostra não foi confirmado em página lida; e o Saara Ocidental, onde não há o que comparar.
+- **não confirmado:** nome e cargo conferem, mas o partido que o Atlas mostra não foi confirmado em página lida; e o Saara Ocidental, onde não há o que comparar. Não quer dizer que o partido esteja errado: nos Estados Unidos, por exemplo, a página lida confirma o presidente e não cita o partido, e memória do modelo não conta como fonte.
 
 ### Revisão de coerência
 
-Os lotes foram pesquisados por agentes diferentes e o mesmo caso saiu em classes diferentes. A revisão por outro modelo apontou isso, e 20 países foram reclassificados; cada um tem, na `observacao`, a anotação "Revisão de coerência (2026-11-30)" com a classe anterior e o motivo.
+Os lotes foram pesquisados por agentes diferentes e o mesmo caso saiu em classes diferentes. A revisão por outro modelo apontou isso, e 26 países foram reclassificados; cada um tem, na `observacao`, a anotação "Revisão de coerência (2026-11-30)" com a classe anterior e o motivo.
 
 - De "incompleto" para "errado" (8): Argélia, Guiné Equatorial, Iêmen, Iraque, Laos, Palestina, Ruanda e Ilhas Malvinas. O Atlas mostra o chefe de Estado e o chefe de governo é outra pessoa, como em Costa do Marfim, Mauritânia, Moldávia e Romênia, que já estavam como "errado".
 - De "incompleto" para "ok" (4): Camboja (estava "incompleto" só pelo poder de fato), Tanzânia (só grafia), Brunei e Síria (sem partido dos dois lados).
-- De "ok" para "não confirmado" (6): Bósnia e Herzegovina, Camarões, Congo, Guiné, Turcomenistão e Uganda. Nome e cargo conferem, mas o partido do Atlas não foi confirmado, como no Cazaquistão.
+- De "ok" para "não confirmado" (12): Bósnia e Herzegovina, Camarões, Congo, Guiné, Turcomenistão e Uganda (o campo partido ficou nulo) e Canadá, China, Estados Unidos, Guatemala, Israel e México (o campo repete o partido do Atlas, mas a observação diz que ele não foi lido em página aberta ou, na Guatemala, que o partido está suspenso). Nome e cargo conferem em todos, como no Cazaquistão.
 - De "ok" para "errado" (1): Níger (o Atlas mostra o MNSD; a fonte lista o primeiro-ministro como independente).
 - De "ok" para "incompleto" (1): Líbia (o Atlas não mostra partido e a pesquisa achou um).
 
@@ -123,15 +123,21 @@ Falta no Atlas algo que a pesquisa achou: o partido, a pessoa ou parte de um gov
 - **Suíça (CH):** o Atlas mostra Conselho Federal, sem partido; a pesquisa achou Conselho Federal (colegiado de sete membros); presidente da Confederação em 2026: Guy Parmelin, órgão colegiado; presidente da Confederação (rotativo, anual); partido: Partido Popular Suíço (UDC/SVP), no caso do presidente de 2026; desde 2026. Melhor fonte: só Wikipedia.
 - **Territórios Franceses do Sul (TF):** o Atlas não mostra ninguém; a pesquisa achou Mikaël Quimbert, prefeito e administrador superior (préfet, administrateur supérieur) dos TAAF; partido: sem partido; desde 2025-12. Melhor fonte: imprensa.
 
-## Não confirmado (9)
+## Não confirmado (15)
 
-Nome e cargo conferem; o que ficou em aberto é o partido que o Atlas mostra. A exceção é o Saara Ocidental.
+Nome e cargo conferem; o que ficou em aberto é o partido que o Atlas mostra. A exceção é o Saara Ocidental. Onde a linha traz um partido, ele repete o do Atlas e não foi lido em página aberta.
 
 - **Bósnia e Herzegovina (BA):** o Atlas mostra Borjana Krišto (Croatian Democratic Union of Bosnia and Herzegovina); a pesquisa achou Borjana Krišto, presidente do Conselho de Ministros; partido não confirmado; desde 2023-01-25. Melhor fonte: só Wikipedia.
 - **Camarões (CM):** o Atlas mostra Joseph Dion Ngute (Reunião Democrática do Povo de Camarões); a pesquisa achou Joseph Dion Ngute, primeiro-ministro; partido não confirmado; data não confirmada. Melhor fonte: imprensa.
+- **Canadá (CA):** o Atlas mostra Mark Carney (Partido Liberal do Canadá); a pesquisa achou Mark Carney, primeiro-ministro; partido: Partido Liberal do Canadá; desde 2025-03-14. Melhor fonte: internacional. O partido vem de trecho de busca.
 - **Cazaquistão (KZ):** o Atlas mostra Oljas Bektenov (Amanat); a pesquisa achou Olzhas Bektenov, primeiro-ministro; partido não confirmado; desde 2024-02-06. Melhor fonte: oficial do país. Pessoa, cargo e data conferem em fonte oficial.
+- **China (CN):** o Atlas mostra Li Qiang (Partido Comunista da China); a pesquisa achou Li Qiang, premier do Conselho de Estado; partido: Partido Comunista da China; desde 2023-03-11. Melhor fonte: só Wikipedia. O partido não foi lido em página aberta.
 - **Congo (CG):** o Atlas mostra Anatole Collinet Makosso (Partido Congolês do Trabalho); a pesquisa achou Anatole Collinet Makosso, primeiro-ministro; partido não confirmado; desde 2021-05. Melhor fonte: imprensa.
+- **Estados Unidos (US):** o Atlas mostra Donald Trump (Partido Republicano); a pesquisa achou Donald Trump, presidente (chefe de Estado e de governo); partido: Partido Republicano; data não confirmada. Melhor fonte: imprensa. O partido não foi lido em página aberta.
+- **Guatemala (GT):** o Atlas mostra Bernardo Arévalo (Semilla Movement); a pesquisa achou Bernardo Arévalo, presidente; partido: Movimiento Semilla (eleito por ele; partido suspenso judicialmente); desde 2024-01. Melhor fonte: imprensa. O partido está suspenso e a filiação atual não foi confirmada.
 - **Guiné (GN):** o Atlas mostra Bah Oury (Union of Democratic Forces of Guinea); a pesquisa achou Amadou Oury Bah (Bah Oury), primeiro-ministro; partido não confirmado; desde 2026-01-26. Melhor fonte: internacional.
+- **Israel (IL):** o Atlas mostra Benjamin Netanyahu (Likud); a pesquisa achou Benjamin Netanyahu, Primeiro-ministro (governo de transição); partido: Likud; data não confirmada. Melhor fonte: só Wikipedia. O partido não foi lido em página aberta.
+- **México (MX):** o Atlas mostra Claudia Sheinbaum (Movimento Regeneração Nacional); a pesquisa achou Claudia Sheinbaum Pardo, presidente (chefe de Estado e de governo); partido: Movimento Regeneração Nacional (Morena); desde 2024-10-01. Melhor fonte: internacional. O partido vem de trecho de busca.
 - **Mianmar (MM):** o Atlas mostra Min Aung Hlaing (Union Solidarity and Development Party); a pesquisa achou Min Aung Hlaing, presidente (o cargo de primeiro-ministro foi extinto em 10/04/2026); partido não confirmado; desde 2026-04-10. Melhor fonte: imprensa.
 - **Saara Ocidental (EH):** o Atlas não mostra ninguém e não há chefe de governo local a comparar. Melhor fonte: internacional. A fonte é a página da ONU, que só confirma a condição de território não autônomo.
 - **Turcomenistão (TM):** o Atlas mostra Serdar Berdimuhammedow (Partido Democrático do Turcomenistão); a pesquisa achou Serdar Berdimuhamedow, presidente (chefe de Estado e de governo); partido não confirmado; desde 2022-03-19. Melhor fonte: só Wikipedia.
@@ -205,7 +211,7 @@ Depois da amostra, durante a revisão, mais duas páginas foram abertas para cor
 - **Fatos vindos de trecho de busca, sem abrir a página:** 59 países têm observação que cita busca. Cada observação diz qual fato.
 - **Campos null no JSON:** partido conferido null em 24 países; `desde` null em 12; chefe null em 1 (Saara Ocidental). Todos explicados na `observacao` de cada país. Contagem por script.
 - **Saara Ocidental:** a única fonte é a página da ONU, que confirma só a condição de território não autônomo.
-- **O campo `desde` não segue uma regra só.** Em pelo menos 8 países é a posse do mandato atual ou uma recondução (Angola, Bahamas, El Salvador, Etiópia, Guiné, Tanzânia, Uganda e Zâmbia); nos outros é o início do período contínuo no cargo. A observação de cada um diz qual é. Não foi uniformizado.
+- **O campo `desde` não segue uma regra só.** Em pelo menos 8 países é a posse do mandato atual ou uma recondução (Angola, Bahamas, El Salvador, Etiópia, Guiné, Tanzânia, Uganda e Zâmbia); nos outros, pelo que as observações indicam, é o início do período contínuo no cargo. A observação de cada um desses 8 diz qual é a data gravada. Não foi uniformizado.
 - **`desde` com data parcial:** 14 países têm só o ano (Nicarágua, República Centro-Africana, Suíça) ou só ano e mês (Argélia, Belize, Bielorrússia, Burundi, Congo, Guatemala, Guiné Equatorial, Porto Rico, Quirguistão, RD Congo, Territórios Franceses do Sul). As observações explicam.
 - **Espectro político:** o número não foi avaliado, como o enunciado pede. Só foi apontado onde o partido usado parece errado.
 - **Governos em mudança:** Espanha, Suécia, Nova Zelândia, Israel, Sérvia e Bósnia podem ter mudado depois da leitura.
@@ -219,7 +225,7 @@ Depois da amostra, durante a revisão, mais duas páginas foram abertas para cor
 4. **Territórios e entidades sem chefe de governo individual.** Mostrar o governador ou administrador nomeado (Malvinas, Territórios Franceses do Sul), o chefe do governo local (Nova Caledônia, Porto Rico), ou nada? E qual partido em Porto Rico, o local ou o nacional? Saara Ocidental fica sem dados.
 5. **Colegiados e copresidência.** Suíça (Conselho Federal, presidência rotativa) e Nicarágua (Ortega e Murillo): como representar duas pessoas ou um órgão.
 6. **Poder de fato e governos rivais.** Exibir `poderDeFato` na interface? E, em Líbia e Iêmen, mostrar só o governo reconhecido pela ONU ou também o rival (Líbia: governo no leste; Iêmen: governo houthi em Sanaa)?
-7. **Partido não confirmado.** Nos 8 países de "não confirmado" com nome e cargo certos, manter o partido que o Atlas mostra até alguém conferir, ou esconder?
+7. **Partido não confirmado.** Nos 14 países de "não confirmado" com nome e cargo certos, manter o partido que o Atlas mostra até alguém conferir, ou esconder?
 
 ## Como conferir
 
@@ -229,7 +235,7 @@ Pronto quando (enunciado):
 node -e "JSON.parse(require('fs').readFileSync('codex/entregas/C-01-auditoria.json','utf8'))"
 ```
 
-Contagem de países por situação (deve dar 173 no total: 109 ok, 26 errado, 21 desatualizado, 9 não confirmado, 8 incompleto):
+Contagem de países por situação (deve dar 173 no total: 103 ok, 26 errado, 21 desatualizado, 15 não confirmado, 8 incompleto):
 
 ```
 node -e "const a=JSON.parse(require('fs').readFileSync('codex/entregas/C-01-auditoria.json','utf8'));const c={};a.forEach(p=>c[p.situacao]=(c[p.situacao]||0)+1);console.log(a.length,c)"
