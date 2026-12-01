@@ -209,6 +209,26 @@ async function loadReligion() {
   });
 }
 
+/* ----------------------------- 5b. regime político e democracia (V-Dem, via OWID) */
+/* Classificação "Regimes of the World" e índice de democracia eleitoral do V-Dem, pelo Our World in Data.
+   Fica só o ano mais recente de cada país. */
+const REGIME_MAP = { 'Closed autocracy': 'Autocracia fechada', 'Electoral autocracy': 'Autocracia eleitoral', 'Electoral democracy': 'Democracia eleitoral', 'Liberal democracy': 'Democracia liberal' };
+async function loadVDem() {
+  return cached('owid-vdem.json', async () => {
+    const ultimo = async (slug, col) => {
+      const txt = await get(`https://ourworldindata.org/grapher/${slug}.csv?v=1&csvType=full&useColumnShortNames=true`, { as: 'text' });
+      const out = {};
+      for (const r of parseCSV(txt)) {
+        const y = Number(r.year), v = r[col];
+        if (!r.code || v == null || v === '' || !(y > 0)) continue;
+        if (!out[r.code] || out[r.code][0] < y) out[r.code] = [y, v];
+      }
+      return out;
+    };
+    return { atualizado: HOJE, regime: await ultimo('political-regime', 'regime_row_owid'), dem: await ultimo('electoral-democracy-index', 'electdem_vdem__estimate_best') };
+  });
+}
+
 /* ------------------- 6. governo e espectro político (Wikidata + pesquisas com especialistas) */
 /* QUEM governa e por qual partido: Wikidata.
    POSIÇÃO do partido, nesta ordem de preferência:
@@ -591,6 +611,15 @@ async function main() {
   }
   log(`Religião: ${paises.filter(p => p.rel).length} países`);
 
+  /* --- regime político e índice de democracia eleitoral (V-Dem) */
+  const vdem = await loadVDem();
+  for (const p of paises) {
+    const r = vdem.regime[p.a3], d = vdem.dem[p.a3];
+    if (r && r[0] >= ANO_MIN && REGIME_MAP[r[1]]) { p.regime = REGIME_MAP[r[1]]; p.ano.regime = r[0]; }
+    if (d && d[0] >= ANO_MIN && d[1] !== '' && !Number.isNaN(Number(d[1]))) { p.dem = round(Number(d[1]), 3); p.ano.dem = d[0]; }
+  }
+  log(`V-Dem: regime em ${paises.filter(p => p.regime).length} países, índice de democracia em ${paises.filter(p => p.dem != null).length}`);
+
   /* --- governo e espectro político (Wikidata + Global Party Survey + ParlGov) */
   const wd = await loadWikidata();
   const [pf, gps, pg] = [await loadPartyFacts(), await loadGPS(), await loadParlGov()];
@@ -728,7 +757,7 @@ async function main() {
     for (const k of ['pop', 'gdp', 'mcap', 'exp', 'imp', 'mil']) if (p[k] != null) o[k] = sig(p[k], 4);
     if (p.milPct != null) o.milPct = round(p.milPct, 2);
     if (p.gdppc != null) o.gdppc = Math.round(p.gdppc);
-    for (const k of ['risco', 'wgi', 'alin', 'voto', 'pol', 'gov', 'rel', 'relPct', 'relDet', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb']) if (p[k] != null) o[k] = k === 'wgi' ? round(p[k], 2) : p[k];
+    for (const k of ['risco', 'wgi', 'alin', 'voto', 'pol', 'gov', 'regime', 'dem', 'rel', 'relPct', 'relDet', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb']) if (p[k] != null) o[k] = k === 'wgi' ? round(p[k], 2) : p[k];
     if (p.fmi) o.fmi = true;
     if (p.expEspelho) o.espelho = true;
     o.ano = p.ano; for (const k of ['wgi', 'fuelx', 'fuelm']) delete o.ano[k];
@@ -751,6 +780,7 @@ async function main() {
       { o: 'Alinhamento EUA ↔ China', f: 'Bailey, Strezhnev e Voeten — concordância de votos na Assembleia Geral da ONU', u: 'https://doi.org/10.7910/DVN/LEJUQZ' },
       { o: 'Rotas de comércio, parceiros e setores exportados', f: 'UN Comtrade, via WITS (Banco Mundial)', u: 'https://wits.worldbank.org/' },
       { o: 'Zonas de conflito', f: 'UCDP Candidate Events Dataset (Uppsala)', u: 'https://ucdp.uu.se/downloads/' },
+      { o: 'Regime político e índice de democracia eleitoral', f: 'V-Dem (Varieties of Democracy), via Our World in Data', u: 'https://ourworldindata.org/grapher/political-regime' },
       { o: 'Religião predominante', f: 'Pew Research Center, via Our World in Data', u: 'https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation' },
       { o: 'Chefe de governo e partido', f: 'Wikidata', u: 'https://www.wikidata.org/' },
       { o: 'Espectro político (posição dos partidos)', f: 'Global Party Survey 2019 e ParlGov, ligados pelo Party Facts; Wikidata onde faltam', u: 'https://www.globalpartysurvey.org/' },
@@ -762,13 +792,13 @@ async function main() {
       { o: 'Empresas, tensões sem combate e gargalos marítimos', f: 'Curadoria manual (não é dado de API)', u: null },
     ],
   };
-  const js = `/* GERADO por atlas/tools/build-data.mjs em ${HOJE} — não edite à mão.\n   Para atualizar: node atlas/tools/build-data.mjs --refresh\n   Curadoria manual fica em atlas/data/manual.json e atlas/data/conceitos.json. */\nwindow.ATLAS = {\n  meta: ${JSON.stringify(meta)},\n  categoriasRel: ${JSON.stringify(Object.values(REL_MAP))},\n  paises: [\n${lista.map(p => '    ' + JSON.stringify(p)).join(',\n')}\n  ],\n  fluxos: ${JSON.stringify(fluxos)},\n  conflitos: [\n${conflitos.map(c => '    ' + JSON.stringify(c)).join(',\n')}\n  ],\n  gargalos: ${JSON.stringify(manual.gargalos)},\n  conceitos: ${JSON.stringify(conceitos)}\n};\n`;
+  const js = `/* GERADO por atlas/tools/build-data.mjs em ${HOJE} — não edite à mão.\n   Para atualizar: node atlas/tools/build-data.mjs --refresh\n   Curadoria manual fica em atlas/data/manual.json e atlas/data/conceitos.json. */\nwindow.ATLAS = {\n  meta: ${JSON.stringify(meta)},\n  categoriasRel: ${JSON.stringify(Object.values(REL_MAP))},\n  categoriasRegime: ${JSON.stringify(Object.values(REGIME_MAP))},\n  paises: [\n${lista.map(p => '    ' + JSON.stringify(p)).join(',\n')}\n  ],\n  fluxos: ${JSON.stringify(fluxos)},\n  conflitos: [\n${conflitos.map(c => '    ' + JSON.stringify(c)).join(',\n')}\n  ],\n  gargalos: ${JSON.stringify(manual.gargalos)},\n  conceitos: ${JSON.stringify(conceitos)}\n};\n`;
   await fs.writeFile(path.join(ROOT, 'js', 'data.js'), js);
 
   const cob = k => lista.filter(p => p[k] != null).length;
   log('--- cobertura (de ' + lista.length + ' países) ---');
-  for (const k of ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct']) log(`  ${k.padEnd(8)} ${cob(k)}`);
-  await fs.writeFile(path.join(CACHE, 'cobertura.json'), JSON.stringify(Object.fromEntries(['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct'].map(k => [k, cob(k)])), null, 1));
+  for (const k of ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem']) log(`  ${k.padEnd(8)} ${cob(k)}`);
+  await fs.writeFile(path.join(CACHE, 'cobertura.json'), JSON.stringify(Object.fromEntries(['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem'].map(k => [k, cob(k)])), null, 1));
   log('OK → atlas/js/data.js');
 }
 main().catch(e => { console.error('FALHOU:', e); process.exit(1); });
