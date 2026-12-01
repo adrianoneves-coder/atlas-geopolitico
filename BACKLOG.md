@@ -146,6 +146,14 @@ No celular o cartão sai como download de arquivo; o esperado é a folha de comp
 - [ ] Acima de 900 px o botão continua baixando o arquivo.
 - [ ] Depende de A-08.
 
+### A-26 · Celular: marcadores no globo pequeno
+- **Porte:** P · **Modelo:** Sonnet 5.5
+No celular os marcadores vêm todos ligados e ficam por cima das cores da camada (ponto D13 do diagnóstico). Decidido pelo dono em 2026-11-30: só as zonas de conflito começam ligadas.
+- [ ] Abaixo de 900 px, quando o link não diz quais marcadores mostrar, o Atlas abre só com as zonas de conflito ligadas. Rotas de comércio e gargalos marítimos começam desligados e são ligados na tela Camadas.
+- [ ] Acima de 900 px os três marcadores continuam ligados ao abrir, como hoje.
+- [ ] Um link gerado no celular abre com os mesmos marcadores no computador, e o contrário também.
+- [ ] Depende de A-19.
+
 ## Bloqueadas
 
 ### A-06 · Blocos e alianças
@@ -166,14 +174,6 @@ Filtro para destacar no globo os membros de um bloco.
   - Mercosul: Argentina, Brasil, Paraguai e Uruguai; a página oficial lista também a Venezuela (suspensa) e a Bolívia (em processo de adesão).
   - ASEAN: 11, com Timor-Leste (asean.org).
 - **Padrão que será usado:** só membros plenos entram no destaque e na soma; suspensos e em adesão aparecem como observação do bloco. Se preferir outro critério, diga junto com a resposta do G20.
-
-### A-26 · Celular: marcadores no globo pequeno
-- **Porte:** P · **Modelo:** Sonnet 5.5
-- **Bloqueada:** no celular os marcadores (conflitos, rotas e gargalos) vêm ligados e ficam por cima das cores da camada (ponto D13 do diagnóstico). Escolher: (a) continuam ligados, como hoje; (b) começam desligados no celular e a pessoa liga na tela Camadas; (c) só as zonas de conflito começam ligadas.
-Define o que aparece sobre o globo quando o Atlas abre no celular.
-- [ ] O padrão escolhido vale só abaixo de 900 px e só quando o link não diz quais marcadores mostrar.
-- [ ] Um link gerado no celular abre com os mesmos marcadores no computador, e o contrário também.
-- [ ] Depende de A-19.
 
 ## Com o Codex
 
