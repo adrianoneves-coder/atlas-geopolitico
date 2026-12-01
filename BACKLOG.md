@@ -63,7 +63,7 @@ O site não tem ícone, e o link colado em rede social aparece sem imagem.
 
 ### A-18 · Celular: barra de abas e telas
 - **Porte:** G · **Modelo:** Fable 5.2
-- **Referência:** protótipo `propostas/celular/b-abas.html` e diagnóstico em `propostas/celular/LEIAME.md` (PR 16, que precisa estar na `main` antes de começar)
+- **Referência:** protótipo `propostas/celular/b-abas.html` e diagnóstico em `propostas/celular/LEIAME.md` (na `main` desde 2026-11-30, pelo PR 16)
 Abaixo de 900 px o Atlas passa a seguir a proposta B, escolhida pelo dono em 2026-11-30: uma barra fixa embaixo e uma tela por assunto. Este item monta a estrutura; os seguintes refinam cada tela.
 - [ ] Abaixo de 900 px há uma barra fixa embaixo com cinco botões de pelo menos 48 px de altura: Globo, Camadas, Ranking, Buscar e Mais. O botão da tela aberta fica destacado e leva `aria-current`.
 - [ ] Cada botão abre uma tela que vai do topo até a barra: Globo (o mapa), Camadas (a lista de camadas e marcadores de hoje), Ranking (o ranking da camada), Buscar (campo e sugestões) e Mais (Girar, Visão geral, Fontes e Apresentar). "Fontes" abre como tela, com botão de voltar.
