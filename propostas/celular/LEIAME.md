@@ -92,8 +92,8 @@ Como um aplicativo: barra fixa com Globo, Camadas, Ranking, Buscar e Mais. Tocar
 
 O globo fica sempre na parte de cima (42% da altura) e nada flutua sobre ele além de dois botões. A régua fica colada na base do globo. Logo abaixo, um passador com setas troca de camada com um toque. A parte de baixo alterna entre Ranking, País (cartões por assunto, deslizando para o lado) e Comparar (uma linha por indicador).
 
-- **Resolve**: D1, D3, D4, D6, D7, D9, D10. D2 em parte (os controles ficam no meio da tela).
-- **Não resolve sozinha**: D5 e D8 (a janela de leitura continua com cerca de 390 px), D11, D12, D13, D14.
+- **Resolve**: D1, D3, D4, D6, D7, D9, D10, D11. D2 em parte (os controles ficam no meio da tela).
+- **Não resolve sozinha**: D5 e D8 (a janela de leitura continua com cerca de 390 px), D12, D13, D14.
 - **Custo**: médio para baixo. Sem gestos novos: é disposição fixa em CSS, mais `layoutGlobe` e a montagem do perfil em cartões.
 - **Perde**: o globo fica menor (disco de cerca de 330 px contra 370 hoje) e não há como ler em tela cheia.
 
