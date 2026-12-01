@@ -12,10 +12,10 @@
       "id": "codex",
       "nome": "Codex",
       "funcao": "pesquisa e arte",
-      "faz": "Pesquisa com fonte, redação e geração de imagem. Depois de entrar no loop, também a segunda revisão das tarefas de porte G.",
+      "faz": "Pesquisa com fonte, redação, geração de imagem e a segunda revisão das tarefas de porte G.",
       "branch": "codex/",
       "acorda": "Tarefa agendada no aplicativo dele, criada pelo dono.",
-      "limite_de_uso": "No máximo 70% da janela de 5 horas."
+      "limite_de_uso": "No máximo 70% da janela de 5 horas. Na prática: os pedidos da caixa e no máximo uma tarefa por execução."
     },
     {
       "id": "dono",
