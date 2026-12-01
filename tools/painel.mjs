@@ -162,7 +162,7 @@ function lerCorpo(corpo) {
   }
   if (!feito.length && !revisado.length && paragrafo(quem)) feito.push(paragrafo(quem));
   return {
-    o_que_muda: muda ? semMarca(muda[1]) : faz ? corta((faz.match(/^.*?[.!?](?=\s|$)/) || [faz])[0], 280) : null,
+    o_que_muda: muda ? semMarca(muda[1]).replace(/^./, c => c.toUpperCase()) : faz ? corta((faz.match(/^.*?[.!?](?=\s|$)/) || [faz])[0], 280) : null,
     como_testar: passos.length ? corta(passos.map((p, i) => `${i + 1}. ${p}`).join(' '), 600) : paragrafo(testar) ? corta(paragrafo(testar), 600) : null,
     nao_testado: naoTestado.length ? corta(naoTestado.join(' · '), 400) : null,
     feito_por: feito.length ? corta(feito.join(', '), 160) : null,
