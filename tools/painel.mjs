@@ -10,7 +10,8 @@
      entregas.json    uma linha por entrega aprovada, com o que mudou
      pendencias.json  uma linha por coisa que espera o dono: PR para aprovar (com o
                       que muda, como conferir, quem fez e o que não foi testado,
-                      tirados do corpo do PR) ou pergunta para responder
+                      tirados do corpo do PR), pergunta para responder ou pedido
+                      da caixa do escritório em que a vez é do dono
    Os três arquivos são enviados para a Central de Projetos (página no claude.ai).
    Sem dependências: só Node 18+ e git. Com o GitHub CLI (gh) instalado, cada
    pendência ganha a situação da verificação automática do PR.
@@ -19,6 +20,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { lerCaixa } from '../escritorio/caixa.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SAIDA = path.join(RAIZ, 'painel');
@@ -272,6 +274,16 @@ for (const proj of PROJETOS) {
       acao: `Responda "aprova o PR ${pr.numero}" na sessão do Claude.`, link: https(pr.url), verificacao: pr.verificacao,
     }]);
   }
+  // pedidos da caixa do escritório (escritorio/README.md) em que a vez é do dono: mostra a última mensagem
+  for (const p of lerCaixa(proj.pasta).filter(x => x.situacao === 'aberto' && x.vez === 'dono')) {
+    const ultima = p.mensagens.at(-1);
+    pend.push([3, {
+      chave: `${proj.nome} · ${p.id}`, projeto: proj.nome, tipo: 'Responder pedido', id: p.id, titulo: p.titulo,
+      detalhe: ultima ? corta(limpa(`${ultima.de}: ${ultima.texto}`), 600) : null,
+      o_que_muda: null, como_testar: null, feito_por: null, revisado_por: null, nao_testado: null,
+      acao: 'Responda na sessão do Claude.', link: null, verificacao: null,
+    }]);
+  }
   pend.sort((a, b) => a[0] - b[0]).forEach(([, linha]) => pendencias.push({ ...linha, ordem: pendencias.length + 1 }));
 
   // tarefas do outro agente (Codex): entram na contagem do projeto, fora da fila do loop.
@@ -298,6 +310,10 @@ for (const proj of PROJETOS) {
 }
 entregas.sort((a, b) => (b.aprovada_em || '').localeCompare(a.aprovada_em || '') || b.id.localeCompare(a.id));
 
+// A caixa de pedidos do escritório fica só neste computador. Se ela aparecer no GitHub, alguém a enviou por engano.
+let caixaNoGitHub = false;
+for (const proj of PROJETOS) { try { if (git(proj.pasta, 'ls-remote', 'origin', 'refs/escritorio/*')) caixaNoGitHub = true; } catch { /* sem rede ou sem remoto: não dá para saber */ } }
+
 await fs.mkdir(SAIDA, { recursive: true });
 const grava = (nome, linhas) => fs.writeFile(path.join(SAIDA, nome), JSON.stringify(linhas, null, 1) + '\n');
 await grava('tarefas.json', tarefas);
@@ -308,3 +324,4 @@ const conta = s => tarefas.filter(t => t.situacao === s).length;
 console.log(`painel/tarefas.json     ${tarefas.length} tarefas (${conta('Entregue')} entregues, ${conta('Aguardando validação')} aguardando, ${conta('Na fila')} na fila, ${conta('Bloqueada')} bloqueadas, ${conta(SECAO_CODEX)} com o Codex, ${tarefas.filter(t => t.aberto).length} em aberto)`);
 console.log(`painel/entregas.json    ${entregas.length} entregas`);
 console.log(`painel/pendencias.json  ${pendencias.length} pendências${semPRs ? ' (sem os PRs: o GitHub CLI não respondeu)' : ''}`);
+if (caixaNoGitHub) console.log('ATENÇÃO: a caixa de pedidos (refs/escritorio/caixa) está no GitHub. Ela devia ficar só neste computador: avise o dono antes de qualquer outra coisa.');
