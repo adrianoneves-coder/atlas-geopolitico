@@ -129,11 +129,9 @@ No celular os marcadores vêm todos ligados e ficam por cima das cores da camada
 - [ ] Um link gerado no celular abre com os mesmos marcadores no computador, e o contrário também.
 - [ ] Depende de A-19.
 
-## Bloqueadas
-
 ### A-06 · Blocos e alianças
 - **Porte:** M · **Modelo:** Opus 5.5
-- **Bloqueada:** o G20 entra (decidido em 2026-11-30). Falta escolher a composição: (a) a histórica, com a África do Sul e sem a Polônia, mais uma nota dizendo que o site oficial de 2026 lista a Polônia e não a África do Sul; ou (b) a lista do site oficial de 2026, com a Polônia e sem a África do Sul, mais a nota inversa.
+- **Decisão do G20:** decidida pelo dono em 2026-11-30. Vale a lista do site oficial de 2026 (g20.org): 19 países, com a Polônia e sem a África do Sul. O painel do bloco leva uma nota dizendo que a composição histórica tinha a África do Sul e não a Polônia.
 Filtro para destacar no globo os membros de um bloco.
 - [ ] Blocos: OTAN, União Europeia, BRICS, G7, G20, OPEP+, Mercosul, ASEAN.
 - [ ] Membros ficam em `atlas/data/manual.json`, com a data da conferência e a fonte.
@@ -148,7 +146,11 @@ Filtro para destacar no globo os membros de um bloco.
   - OPEP: 12 membros (opec.org). Falta fonte oficial para os países de fora da OPEP na Declaração de Cooperação; a página da OPEP não traz a lista.
   - Mercosul: Argentina, Brasil, Paraguai e Uruguai; a página oficial lista também a Venezuela (suspensa) e a Bolívia (em processo de adesão).
   - ASEAN: 11, com Timor-Leste (asean.org).
-- **Padrão que será usado:** só membros plenos entram no destaque e na soma; suspensos e em adesão aparecem como observação do bloco. Se preferir outro critério, diga junto com a resposta do G20.
+- **Padrão que será usado:** só membros plenos entram no destaque e na soma; suspensos e em adesão aparecem como observação do bloco. O dono respondeu ao G20 sem pedir outro critério.
+
+## Bloqueadas
+
+_(nenhum item)_
 
 ## Com o Codex
 
