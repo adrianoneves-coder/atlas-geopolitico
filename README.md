@@ -6,7 +6,7 @@ Um globo 3D interativo que mostra indicadores públicos de cada país (economia,
 
 ## O que dá para fazer
 
-- Girar o globo e escolher uma entre 15 camadas que pintam os países (tabela abaixo). A legenda mostra a escala de cores.
+- Girar o globo e escolher uma entre 17 camadas que pintam os países (tabela abaixo). A legenda mostra a escala de cores.
 - Ver, para a camada escolhida, o ranking dos países (os 10 primeiros, com opção de expandir) ou, na camada de religião, a distribuição.
 - Buscar um país pelo nome e clicar nele para abrir o perfil: indicadores econômicos, comércio exterior, principais exportações, energia, gasto militar, religião, governo e partido, violência organizada e principais empresas.
 - Comparar o país com outro, na aba "Comparar".
@@ -36,6 +36,8 @@ A tabela sai da lista `LAYERS` em `atlas/js/app.js` (a coluna da direita é o ca
 | Sociedade e política | Religião predominante | maior grupo religioso em 2020 · Pew Research |
 | Sociedade e política | Espectro político | posição do partido no poder · pesquisas com especialistas (e Wikidata onde faltam) |
 | Sociedade e política | Alinhamento EUA ↔ China | com quem o país vota na Assembleia Geral da ONU (2024) |
+| Sociedade e política | Regime político | classificação Regimes of the World · V-Dem |
+| Sociedade e política | Índice de democracia eleitoral | eleições livres e justas, voto amplo, liberdades de associação e expressão · V-Dem |
 | Sociedade e política | Risco de tensão política | estabilidade política invertida · Banco Mundial (WGI) |
 | Sociedade e política | Gasto militar | gasto com defesa no ano, em dólares correntes · SIPRI, via Banco Mundial |
 | Sociedade e política | Gasto militar (% do PIB) | gasto com defesa como parte da economia · SIPRI, via Banco Mundial |
@@ -52,6 +54,7 @@ A tabela sai de `meta.fontes` em `atlas/js/data.js`. Os dados foram coletados em
 | Rotas de comércio, parceiros e setores exportados | UN Comtrade, via WITS (Banco Mundial) | <https://wits.worldbank.org/> |
 | Zonas de conflito | UCDP Candidate Events Dataset (Uppsala) | <https://ucdp.uu.se/downloads/> |
 | Religião predominante | Pew Research Center, via Our World in Data | <https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation> |
+| Regime político e índice de democracia eleitoral | V-Dem (Varieties of Democracy), via Our World in Data | <https://ourworldindata.org/grapher/political-regime> |
 | Chefe de governo e partido | Wikidata | <https://www.wikidata.org/> |
 | Espectro político (posição dos partidos) | Global Party Survey 2019 e ParlGov, ligados pelo Party Facts; Wikidata onde faltam | <https://www.globalpartysurvey.org/> |
 | Produção e consumo de petróleo, gás e carvão | Energy Institute — Statistical Review of World Energy, via Our World in Data | <https://ourworldindata.org/energy> |
@@ -61,7 +64,7 @@ A tabela sai de `meta.fontes` em `atlas/js/data.js`. Os dados foram coletados em
 | PIB de Taiwan e outras lacunas | FMI — World Economic Outlook, via DBnomics | <https://db.nomics.world/IMF> |
 | Empresas, tensões sem combate e gargalos marítimos | Curadoria manual (não é dado de API) | — |
 
-Também vêm de fora, mas não estão em `meta.fontes`: o contorno dos países (pacote `world-atlas`) e as bandeiras (flagcdn.com), carregados por CDN, e a lista de países (`world-countries`), usada na geração dos dados.
+Também vêm de fora, mas não estão em `meta.fontes`: o contorno dos países (pacote `world-atlas`, com cópia em `atlas/vendor/`), as bandeiras (flagcdn.com, carregadas da internet) e a lista de países (`world-countries`), usada na geração dos dados.
 
 ## Limites dos dados
 
@@ -78,7 +81,7 @@ Também vêm de fora, mas não estão em `meta.fontes`: o contorno dos países (
 
 ## Como rodar no seu computador
 
-O Atlas é estático: basta um servidor de arquivos na pasta `atlas/`. É preciso internet, porque as bibliotecas do globo, o contorno dos países e as bandeiras vêm de CDN.
+O Atlas é estático: basta um servidor de arquivos na pasta `atlas/`. Funciona sem internet: as bibliotecas do globo, o contorno dos países e a imagem de fundo ficam em `atlas/vendor/` (versões e licenças em `atlas/vendor/LEIAME.md`). Só as bandeiras vêm de fora e podem faltar com a rede desligada.
 
 Com Python 3 instalado:
 

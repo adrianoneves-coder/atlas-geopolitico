@@ -33,6 +33,10 @@
   const STATUS = { good: '#0ca30c', warning: '#fab219', serious: '#ec835a', critical: '#d03b3b' };
   const riscoInfo = v => v < 40 ? { t: 'Baixo', c: STATUS.good } : v < 60 ? { t: 'Moderado', c: STATUS.warning }
     : v < 75 ? { t: 'Alto', c: STATUS.serious } : { t: 'Crítico', c: STATUS.critical };
+  // qualidade do governo (WGI): nota de 0 a 100 em que mais alto é melhor; as faixas são do Atlas
+  const govInfo = v => v >= 60 ? { t: 'Forte', c: STATUS.good } : v >= 40 ? { t: 'Médio', c: STATUS.warning }
+    : v >= 25 ? { t: 'Fraco', c: STATUS.serious } : { t: 'Muito fraco', c: STATUS.critical };
+  const GOV_Q = [['corr', 'Controle da corrupção'], ['lei', 'Estado de direito'], ['efic', 'Eficácia do governo']];
 
   /* ------------------------------------------------------------------ cores */
   const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -128,6 +132,8 @@
       fmt: demFmt, ticks: ['0 · menos', '0,5', '1 · mais'], nota: 'eleições livres e justas, voto amplo, liberdades de associação e expressão · V-Dem' },
     { id: 'risco', grupo: 'Sociedade e política', nome: 'Risco de tensão política', tipo: 'seq', stops: SEQ_RISK, get: p => p.risco, t: v => v / 100,
       fmt: v => `${v}/100`, ticks: ['0 · estável', '50', '100 · instável'], nota: 'estabilidade política invertida · Banco Mundial (WGI)' },
+    { id: 'corr', grupo: 'Sociedade e política', nome: 'Controle da corrupção', tipo: 'seq', stops: SEQ_BLUE, get: p => p.corr, t: v => v / 100,
+      fmt: v => `${v}/100`, ticks: ['0 · pior', '50', '100 · melhor'], nota: 'percepção do uso do poder público para ganho privado, nota de 0 a 100 · Banco Mundial (WGI)' },
     { id: 'mil', grupo: 'Sociedade e política', nome: 'Gasto militar', tipo: 'seq', stops: SEQ_BLUE, get: p => p.mil, fmt: usd, ...logScale(p => p.mil, usdShort),
       log: true, nota: 'gasto com defesa no ano, em dólares correntes · SIPRI, via Banco Mundial' },
     // a escala para em 6% do PIB: acima disso há poucos países (em guerra ou muito militarizados) e eles achatariam o resto
@@ -533,6 +539,13 @@
           <span class="val"><i style="background:${r.c}"></i>${r.t} · ${p.risco}/100</span></div>
         <div class="track"><span class="fill" style="width:${p.risco}%;background:${r.c}"></span></div></div>`;
     }
+    for (const [k, nome] of GOV_Q) {
+      if (p[k] == null) { pol += semDado(nome, q(k)); continue; }
+      const g = govInfo(p[k]);
+      pol += `<div class="meter"><div class="meter-top"><span class="name">${nome} ${yr(p, k)}${q(k)}</span>
+          <span class="val"><i style="background:${g.c}"></i>${g.t} · ${p[k]}/100</span></div>
+        <div class="track"><span class="fill" style="width:${p[k]}%;background:${g.c}"></span></div></div>`;
+    }
 
     const conf = p.conf ? `<div class="sec"><h3>Violência organizada <span class="yr">${esc(D.meta.conflitosPeriodo)}</span>${q('conf')}</h3>
         <div class="kv"><i style="background:${p.conf.mortes >= 1000 ? STATUS.critical : STATUS.serious};border-radius:50%"></i>
@@ -592,6 +605,7 @@
       ['População', p => p.pop, popFmt], ['Exportações', p => p.exp, usd], ['Importações', p => p.imp, usd],
       ['Índice de democracia eleitoral', p => p.dem, v => nf(v, 2)],
       ['Risco de tensão política', p => p.risco, v => `${v}/100`],
+      ...GOV_Q.map(([k, nome]) => [nome, p => p[k], v => `${v}/100`]),
       ['Gasto militar', p => p.mil, usd], ['Gasto militar (% do PIB)', p => p.milPct, v => `${nf(v, v < 10 ? 1 : 0)}%`],
       ['Produção de petróleo', prodDe('oil'), mtep], ['Produção de gás natural', prodDe('gas'), mtep],
       ['Combustíveis nas exportações', p => p.comb ? p.comb.xPct : null, v => `${nf(v, v < 10 ? 1 : 0)}%`],
@@ -1131,7 +1145,7 @@
   let ap = null;            // apresentação em curso: { passos, i, antes, timer, inicio, restante, pausado, fim }
   let apCarregando = false;
   // ano do dado de cada camada (só as que guardam o ano por país em p.ano)
-  const ANO_CAMADA = { gdp: 'gdp', gdppc: 'gdppc', mcap: 'mcap', saldo: 'exp', comb: 'comb', rel: 'rel', alin: 'alin', risco: 'risco', mil: 'mil', milpib: 'milPct', regime: 'regime', dem: 'dem' };
+  const ANO_CAMADA = { gdp: 'gdp', gdppc: 'gdppc', mcap: 'mcap', saldo: 'exp', comb: 'comb', rel: 'rel', alin: 'alin', risco: 'risco', mil: 'mil', milpib: 'milPct', regime: 'regime', dem: 'dem', corr: 'corr' };
   const apBox = $('#apres'), apMsg = $('#apres-msg');
   let apMsgTimer = 0;
 

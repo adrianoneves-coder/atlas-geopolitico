@@ -77,6 +77,39 @@
     },
     "conferidoEm": "2026-11-30"
   },
+  "corr": {
+    "titulo": "Controle da corrupção",
+    "oQueMede": "A percepção de até que ponto o poder público é usado para ganho privado: a corrupção pequena e a grande, e também a captura do Estado por elites e interesses privados. É uma das seis dimensões dos Worldwide Governance Indicators, do Banco Mundial.",
+    "comoLer": "Nota de 0 a 100 publicada pelo próprio Banco Mundial: quanto mais alta, menos corrupção se percebe. Faixas do Atlas: forte a partir de 60, médio de 40 a 59, fraco de 25 a 39 e muito fraco abaixo de 25.",
+    "limites": "Mede percepção, não casos de corrupção: junta pesquisas com famílias e empresas e avaliações de especialistas, e tem margem de erro. Diferenças pequenas entre países, ou de um ano para o outro, não significam nada. As faixas e os nomes de \"forte\" a \"muito fraco\" são do Atlas.",
+    "fonte": {
+      "nome": "Banco Mundial — Worldwide Governance Indicators",
+      "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators/documentation"
+    },
+    "conferidoEm": "2026-11-30"
+  },
+  "lei": {
+    "titulo": "Estado de direito",
+    "oQueMede": "A percepção de até que ponto as regras da sociedade são respeitadas e seguidas: cumprimento de contratos, direito de propriedade, polícia, tribunais e a probabilidade de crime e violência. É uma das seis dimensões dos Worldwide Governance Indicators, do Banco Mundial.",
+    "comoLer": "Nota de 0 a 100 publicada pelo próprio Banco Mundial: quanto mais alta, mais se percebe que as regras valem na prática. Faixas do Atlas: forte a partir de 60, médio de 40 a 59, fraco de 25 a 39 e muito fraco abaixo de 25.",
+    "limites": "Mede percepção: junta pesquisas com famílias e empresas e avaliações de especialistas, e tem margem de erro. Diferenças pequenas entre países, ou de um ano para o outro, não significam nada. Não diz se as leis são justas. As faixas e os nomes de \"forte\" a \"muito fraco\" são do Atlas.",
+    "fonte": {
+      "nome": "Banco Mundial — Worldwide Governance Indicators",
+      "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators/documentation"
+    },
+    "conferidoEm": "2026-11-30"
+  },
+  "efic": {
+    "titulo": "Eficácia do governo",
+    "oQueMede": "A percepção da qualidade dos serviços públicos e do funcionalismo, da formulação e da execução das políticas, e da credibilidade das decisões do governo. É uma das seis dimensões dos Worldwide Governance Indicators, do Banco Mundial.",
+    "comoLer": "Nota de 0 a 100 publicada pelo próprio Banco Mundial: quanto mais alta, melhor a avaliação da máquina pública. Faixas do Atlas: forte a partir de 60, médio de 40 a 59, fraco de 25 a 39 e muito fraco abaixo de 25.",
+    "limites": "Mede percepção: junta pesquisas com famílias e empresas e avaliações de especialistas, e tem margem de erro. Diferenças pequenas entre países, ou de um ano para o outro, não significam nada. Democracia é outra dimensão, fora desta nota. As faixas e os nomes das faixas são do Atlas.",
+    "fonte": {
+      "nome": "Banco Mundial — Worldwide Governance Indicators",
+      "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators/documentation"
+    },
+    "conferidoEm": "2026-11-30"
+  },
   "gdp": {
     "titulo": "PIB nominal",
     "oQueMede": "A renda total gerada pela produção de bens e serviços dentro do país no ano, em dólares. \"Nominal\" quer dizer a preços correntes: o número não é corrigido pela variação dos preços ao longo do tempo.",
