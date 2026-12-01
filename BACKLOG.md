@@ -9,19 +9,6 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-### A-13 · Corrupção e Estado de direito
-- **Porte:** G · **Modelo:** Fable 5.2
-- **Branch:** `loop/a-13-corrupcao-estado-de-direito`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/15
-- **O que faz:** controle da corrupção, Estado de direito e eficácia do governo (nota de 0 a 100 do Banco Mundial) aparecem no perfil e no comparador, e a corrupção ganha uma camada com ranking.
-- **Como testar:** escolher a camada "Controle da corrupção" em "Sociedade e política" e ver o ranking; abrir o Brasil e rolar a seção "Política" até os três medidores novos; clicar no "?" de um deles; abrir Taiwan e ver "sem dado".
-- **Feito por:** Fable 5.2 (implementação e conferência no navegador), Opus 5.5 (revisão)
-- [x] Novos campos via `build-data.mjs`: controle da corrupção, Estado de direito e eficácia do governo (Worldwide Governance Indicators, Banco Mundial), com ano e fonte em `meta.fontes`.
-- [x] Aparecem no perfil, na seção "Política", como medidores com rótulo em palavras, e no comparador.
-- [x] Camada "Controle da corrupção" no grupo "Sociedade e política", com legenda e ranking.
-- [x] O `check-data.mjs` confere os campos novos.
-- [x] Depende de A-12.
-
 ### A-16 · Explicações dos demais indicadores
 - **Porte:** P · **Modelo:** Sonnet 5.5
 - **Branch:** `loop/a-16-explicacoes-demais-indicadores`
@@ -212,6 +199,12 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Os textos das explicações citam números de exemplo (Brasil 2025, Ucrânia 11/2025 a 10/2026) que envelhecem a cada coleta nova: o verificador poderia avisar quando um exemplo deixa de bater com o `data.js`. (surgiu na A-16)
 
 ## Feito
+
+### A-13 · Corrupção e Estado de direito
+- **Aprovada em:** 2026-11-30
+- **Feito por:** Fable 5.2 (implementação e conferência no navegador), Opus 5.5 (revisão)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/15
+- **O que faz:** controle da corrupção, Estado de direito e eficácia do governo (nota de 0 a 100 do Banco Mundial) aparecem no perfil e no comparador, e a corrupção ganha uma camada com ranking.
 
 ### A-10 · Funcionar sem internet
 - **Aprovada em:** 2026-11-30
