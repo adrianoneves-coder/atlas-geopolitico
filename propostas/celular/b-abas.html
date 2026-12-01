@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proposta B — Barra de abas embaixo</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --nav: 64px; }
+  /* Barra fixa embaixo: tudo o que se usa sempre fica ao alcance do polegar. */
+  .nav {
+    position: absolute; z-index: 20; left: 0; right: 0; bottom: 0; height: var(--nav);
+    display: grid; grid-template-columns: repeat(5, 1fr); border-width: 1px 0 0; background: rgba(13,17,26,.97);
+  }
+  .nav button { border: 0; background: none; display: grid; place-content: center; justify-items: center; gap: 3px; color: var(--muted); font-size: 12px; }
+  .nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .nav button[aria-current="page"] { color: var(--text); }
+  .nav button[aria-current="page"] svg { stroke: var(--accent); }
+
+  /* Telas: uma por aba. Só o Globo deixa o mapa à vista; as outras usam a tela toda para ler. */
+  .vista { position: absolute; inset: 0 0 var(--nav) 0; display: none; flex-direction: column; background: var(--bg); }
+  .vista.on { display: flex; }
+  .vista > header { flex: none; padding: 14px 16px 10px; border-bottom: 1px solid var(--hair); background: var(--panel-solid); }
+  .vista > header h1 { font-size: 20px; font-weight: 650; }
+  .rola { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 8px 24px; }
+  .rola.dentro { padding: 14px 16px 28px; }
+
+  /* Globo */
+  #v-globo { background: none; }
+  .legenda {
+    position: absolute; z-index: 3; top: 12px; left: 12px; right: 12px; border-radius: 16px; padding: 10px 14px; text-align: left;
+    display: grid; gap: 8px; color: var(--text);
+  }
+  .legenda .l1 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .legenda b { font-size: 16px; }
+  .legenda small { color: var(--accent); font-size: 13px; }
+  /* cartão do país tocado: resumo curto, logo acima da barra */
+  .cartao-pais {
+    position: absolute; z-index: 4; left: 12px; right: 12px; bottom: 12px; border-radius: 18px; padding: 12px 12px 12px 14px;
+    display: grid; gap: 10px;
+  }
+  .cartao-pais .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cartao-pais .abrir { min-height: var(--toque); border-radius: 12px; font-weight: 600; background: var(--accent); border: 0; color: #fff; }
+  .fechar { border: 1px solid var(--border); background: none; color: var(--text-2); }
+  .dica { position: absolute; z-index: 3; left: 0; right: 0; bottom: 18px; text-align: center; color: var(--text-2); font-size: 13px; pointer-events: none; }
+
+  /* Camadas: grade de cartões grandes por grupo */
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 4px; }
+  .cam {
+    min-height: 68px; padding: 10px 12px; border-radius: 14px; text-align: left; display: grid; align-content: space-between; gap: 8px;
+    border: 1px solid var(--hair); background: rgba(255,255,255,.045); color: var(--text-2); font-size: 14px; line-height: 1.25;
+  }
+  .cam i { display: block; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #0d366b, #3987e5, #cde2fb); }
+  .cam.div i { background: linear-gradient(90deg, #d03b3b, #383835 50%, #3987e5); }
+  .cam.cat i { background: linear-gradient(90deg, #3987e5 0 25%, #199e70 25% 50%, #d95926 50% 75%, #f0d98c 75%); }
+  .cam[aria-checked="true"] { border-color: var(--accent); background: rgba(57,135,229,.18); color: var(--text); font-weight: 600; }
+  .interruptor { margin-left: auto; width: 44px; height: 26px; border-radius: 13px; background: var(--accent); position: relative; flex: none; }
+  .interruptor::after { content: ''; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+
+  /* Buscar */
+  .campo { display: flex; align-items: center; height: var(--toque); padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid var(--hair); margin-top: 10px; }
+  .campo input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 16px; }
+
+  /* País: página inteira, com uma faixa do globo no alto */
+  #v-pais > header { padding: 0; border: 0; }
+  .faixa { height: 132px; position: relative; background: url(img/globo-brasil.jpg) center 46% / cover; }
+  .faixa::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,17,26,0) 40%, var(--panel-solid)); }
+  .voltar { position: absolute; z-index: 2; top: 10px; left: 10px; }
+  .pais-topo { padding: 0 16px 10px; margin-top: -18px; position: relative; z-index: 2; }
+  #v-pais .abas { padding: 0 14px 10px; border-bottom: 1px solid var(--hair); }
+</style>
+</head>
+<body>
+<div class="tela">
+  <!-- GLOBO -->
+  <section class="vista on" id="v-globo">
+    <button class="globo" data-g="pib" aria-label="Globo. Toque para escolher o Brasil."></button>
+    <button class="legenda vidro" data-ir="camadas">
+      <span class="l1"><b id="leg-nome">PIB nominal</b><small>trocar camada</small></span>
+      <span class="regua" data-g="pib" id="leg-regua"><i></i><span id="leg-ticks"></span></span>
+    </button>
+    <p class="dica" id="dica">Toque num país para ver o resumo</p>
+    <div class="cartao-pais vidro" id="cartao" hidden>
+      <div class="pais-cab"><img id="c-band" alt=""><div><h2>Brasil</h2><p class="sub">11º de 168 em PIB nominal</p></div>
+        <button class="redondo fechar" id="c-fecha" aria-label="Fechar">✕</button></div>
+      <div class="nums">
+        <div class="bloco"><div class="k">PIB nominal <span class="ano">2025</span></div><div class="v">US$ 2,28 tri</div></div>
+        <div class="bloco"><div class="k">População <span class="ano">2025</span></div><div class="v">213 mi</div></div>
+      </div>
+      <button class="abrir" id="c-abre">Ver o perfil completo</button>
+    </div>
+  </section>
+
+  <!-- CAMADAS -->
+  <section class="vista" id="v-camadas">
+    <header><h1>Camadas</h1><p class="sub">O que as cores do globo mostram</p></header>
+    <div class="rola" id="camadas"></div>
+  </section>
+
+  <!-- RANKING -->
+  <section class="vista" id="v-ranking">
+    <header><h1>Ranking</h1><p class="sub" id="rk-sub"></p></header>
+    <div class="rola" id="ranking"></div>
+  </section>
+
+  <!-- BUSCAR -->
+  <section class="vista" id="v-buscar">
+    <header><h1>Buscar país</h1><label class="campo"><input id="busca" type="search" placeholder="Nome ou código do país" autocomplete="off"></label></header>
+    <div class="rola" id="resultados"></div>
+  </section>
+
+  <!-- MAIS -->
+  <section class="vista" id="v-mais">
+    <header><h1>Mais</h1></header>
+    <div class="rola">
+      <button class="linha" data-aviso="Ligaria ou desligaria o giro"><span class="nm">Girar o globo</span><span class="interruptor"></span></button>
+      <button class="linha" data-aviso="Voltaria à visão geral"><span class="nm">Visão geral</span></button>
+      <button class="linha" data-aviso="Abriria a lista de fontes nesta tela"><span class="nm">Fontes dos dados</span></button>
+      <button class="linha" data-aviso="Entraria no modo apresentação"><span class="nm">Apresentar</span></button>
+    </div>
+  </section>
+
+  <!-- PAÍS -->
+  <section class="vista" id="v-pais">
+    <header>
+      <div class="faixa"><button class="redondo vidro voltar" data-ir="globo" aria-label="Voltar ao globo">←</button></div>
+      <div class="pais-topo pais-cab"><img id="p-band" alt=""><div><h2>Brasil</h2><p class="sub">América do Sul · 11º de 168 em PIB nominal</p></div></div>
+      <div class="abas" role="tablist" id="p-abas"></div>
+    </header>
+    <div class="rola dentro" id="p-corpo"></div>
+  </section>
+
+  <nav class="nav vidro" aria-label="Seções">
+    <button data-ir="globo" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg>Globo</button>
+    <button data-ir="camadas"><svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5 9-5zM3 14l9 5 9-5"/></svg>Camadas</button>
+    <button data-ir="ranking"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Ranking</button>
+    <button data-ir="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>Buscar</button>
+    <button data-ir="mais"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="19" cy="12" r="1.200"/></svg>Mais</button>
+  </nav>
+  <div class="aviso" role="status"></div>
+</div>
+<a class="volta-indice" href="index.html">← todas as propostas</a>
+
+<script src="conteudo.js"></script>
+<script>
+(() => {
+  const P = window.PROTO, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const est = { camada: 'PIB nominal', secao: 'resumo' };
+  const DIVERGENTES = ['Balança comercial', 'Autossuficiência em petróleo e gás', 'Saldo comercial de combustíveis', 'Espectro político', 'Alinhamento EUA ↔ China'];
+
+  function ir(v) {
+    $$('.vista').forEach(el => el.classList.toggle('on', el.id === 'v-' + v));
+    $$('.nav button').forEach(b => b.toggleAttribute('aria-current', false));
+    const b = $(`.nav [data-ir="${v === 'pais' ? 'globo' : v}"]`); if (b) b.setAttribute('aria-current', 'page');
+    if (v === 'buscar') { $('#busca').value = ''; resultados(); }
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) ir(b.dataset.ir); });
+
+  function pintaCamada() {
+    const leg = P.LEGENDA[est.camada];
+    $('.globo').dataset.g = leg.g; $('#leg-nome').textContent = est.camada; $('#leg-regua').dataset.g = leg.g;
+    $('#leg-ticks').innerHTML = leg.ticks.map(t => `<b style="font-weight:400">${t}</b>`).join('');
+    $('#rk-sub').textContent = est.camada + ' · ' + leg.nota;
+    $('#ranking').innerHTML = leg.g === 'pib' ? P.rankingHTML() : '<p class="sub" style="margin:12px">No protótipo, o ranking só está preenchido para o PIB nominal.</p>';
+    $('#camadas').innerHTML = P.CAMADAS.map(c => `<h2 class="titulo-grupo">${c.g}</h2><div class="grade" role="radiogroup">` +
+      c.itens.map(n => `<button class="cam ${n === 'Religião predominante' ? 'cat' : DIVERGENTES.includes(n) ? 'div' : ''}" role="radio" aria-checked="${n === est.camada}" data-camada="${n}">${n}<i></i></button>`).join('') + '</div>').join('') +
+      `<h2 class="titulo-grupo">Marcadores</h2>` + P.MARCADORES.map(n => `<button class="linha" data-aviso="Ligaria ou desligaria ${n.toLowerCase()}"><span class="nm">${n}</span><span class="interruptor"></span></button>`).join('');
+  }
+  $('#camadas').addEventListener('click', e => {
+    const b = e.target.closest('[data-camada]'); if (!b) return;
+    if (!P.LEGENDA[b.dataset.camada]) return P.aviso('No protótipo, só PIB nominal e Espectro político mudam o globo');
+    est.camada = b.dataset.camada; pintaCamada(); ir('globo');
+  });
+
+  /* país: primeiro o cartão curto sobre o globo, depois a página inteira */
+  function cartao(abre) { $('#cartao').hidden = !abre; $('#dica').hidden = abre; $('.globo').dataset.g = abre ? 'br' : P.LEGENDA[est.camada].g; }
+  $('.globo').addEventListener('click', () => cartao($('#cartao').hidden));
+  $('#c-fecha').addEventListener('click', () => cartao(false));
+  function abrePais() { est.secao = 'resumo'; pintaPais(); ir('pais'); }
+  $('#c-abre').addEventListener('click', abrePais);
+  function pintaPais() {
+    $('#p-abas').innerHTML = P.SECOES.map(s => `<button role="tab" aria-selected="${s.id === est.secao}" data-secao="${s.id}">${s.nome}</button>`).join('');
+    $('#p-corpo').innerHTML = P.SECOES.find(s => s.id === est.secao).html; $('#p-corpo').scrollTop = 0;
+  }
+  $('#p-abas').addEventListener('click', e => { const b = e.target.closest('[data-secao]'); if (b) { est.secao = b.dataset.secao; pintaPais(); } });
+  document.addEventListener('click', e => { if (e.target.closest('[data-pais]')) { cartao(true); abrePais(); } });
+
+  function resultados() {
+    const q = $('#busca').value.trim().toLowerCase();
+    $('#resultados').innerHTML = P.BUSCA.filter(n => n.toLowerCase().includes(q))
+      .map(n => `<button class="linha" ${n === 'Brasil' ? 'data-pais' : 'data-aviso="No protótipo, só o Brasil abre"'}><span class="nm">${n}</span></button>`).join('') || '<p class="sub" style="margin:12px">Nenhum país no protótipo com esse nome</p>';
+  }
+  $('#busca').addEventListener('input', resultados);
+
+  $('#c-band').src = $('#p-band').src = P.BANDEIRA;
+  pintaCamada();
+})();
+</script>
+</body>
+</html>

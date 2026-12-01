@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proposta C — Tela dividida</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* Duas metades fixas: globo em cima, painel embaixo. Nada flutua sobre o mapa além de dois botões. */
+  .tela { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 42% auto auto minmax(0, 1fr); }
+  .mapa { position: relative; min-height: 0; }
+  .mapa .globo { background-position: center 46%; }
+  /* visão geral: o globo inteiro cabe na metade de cima */
+  .mapa .globo:not([data-g="br"]) {
+    background-size: auto 97%; background-position: center;
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 96%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 96%, transparent 100%);
+  }
+  .canto { position: absolute; z-index: 3; top: 10px; }
+  .canto.e { left: 10px; } .canto.d { right: 10px; }
+
+  /* Régua da camada: colada na base do globo, nunca em cima de um país. */
+  .faixa-leg { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: var(--panel-solid); border-top: 1px solid var(--hair); }
+  .faixa-leg .regua { flex: 1; }
+  .faixa-leg small { color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+  /* Passador de camada: setas grandes dos dois lados, nome no meio (toque abre a lista). */
+  .passador { display: grid; grid-template-columns: var(--toque) 1fr var(--toque); align-items: center; gap: 6px; padding: 6px 10px; background: var(--panel-solid); border-bottom: 1px solid var(--hair); }
+  .passador .seta { border: 1px solid var(--border); background: rgba(255,255,255,.05); }
+  .passador .nome { min-height: var(--toque); border: 0; background: none; display: grid; justify-items: center; align-content: center; line-height: 1.2; }
+  .passador .nome small { color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .passador .nome b { font-size: 16px; text-align: center; }
+
+  .painel { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--panel-solid); }
+  .seg { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 8px 12px; padding: 4px; background: rgba(255,255,255,.05); border-radius: 12px; }
+  .seg button { min-height: 40px; border: 0; border-radius: 9px; background: none; color: var(--text-2); }
+  .seg button[aria-selected="true"] { background: rgba(255,255,255,.12); color: var(--text); font-weight: 600; }
+  .rola { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 6px 20px; }
+
+  /* País: cartões lado a lado, um por assunto. Desliza para o lado em vez de rolar uma página longa. */
+  .pais-topo { flex: none; padding: 2px 14px 8px; }
+  .pontos { flex: none; display: flex; justify-content: center; gap: 6px; padding: 6px 0 10px; }
+  .pontos button { min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--hair); background: none; color: var(--muted); font-size: 12px; }
+  .pontos button[aria-selected="true"] { border-color: var(--accent); color: var(--text); background: rgba(57,135,229,.18); }
+  .trilha { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .trilha::-webkit-scrollbar { display: none; }
+  .cartao { flex: 0 0 100%; scroll-snap-align: start; overflow-y: auto; padding: 4px 14px 20px; }
+
+  /* Comparar: uma linha por indicador, os dois países lado a lado. */
+  .cmp-cab, .cmp { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 8px; align-items: center; padding: 0 10px; }
+  .cmp-cab { position: sticky; top: 0; background: var(--panel-solid); padding-top: 4px; padding-bottom: 8px; font-weight: 600; }
+  .cmp-cab span:first-child, .cmp .a { color: #7fb3f1; }
+  .cmp-cab span:last-child, .cmp .b { color: #ec9a76; text-align: right; }
+  .cmp-cab .troca { min-height: 40px; border-radius: 10px; border: 1px solid var(--border); background: none; font-size: 13px; color: var(--text-2); }
+  .cmp { min-height: 44px; border-top: 1px solid var(--hair); font-variant-numeric: tabular-nums; }
+  .cmp .k { text-align: center; color: var(--muted); font-size: 13px; line-height: 1.2; }
+  .cmp .a, .cmp .b { font-weight: 600; }
+
+  /* Lista de camadas: abre no painel; o globo continua inteiro em cima. */
+  .lista-cam { padding: 0 6px 20px; }
+  .sugestoes { position: absolute; z-index: 9; top: 66px; left: 10px; right: 10px; border-radius: 16px; padding: 6px; }
+  .campo-busca { position: absolute; z-index: 9; top: 10px; left: 10px; right: 10px; display: flex; align-items: center; height: var(--toque); padding: 0 14px; border-radius: 999px; }
+  .campo-busca input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 16px; }
+  .menu-mais { position: absolute; z-index: 9; top: 66px; right: 10px; width: 230px; border-radius: 16px; padding: 6px; }
+</style>
+</head>
+<body>
+<div class="tela">
+  <div class="mapa">
+    <button class="globo quadrado" data-g="pib" aria-label="Globo. Toque para abrir o Brasil."></button>
+    <button class="redondo vidro canto e" id="abre-busca" aria-label="Buscar país">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    </button>
+    <button class="redondo vidro canto d" id="mais" aria-label="Mais opções">⋯</button>
+    <label class="campo-busca vidro" hidden><input id="busca" type="search" placeholder="Buscar país…" autocomplete="off"></label>
+    <ul class="sugestoes vidro" hidden></ul>
+    <div class="menu-mais vidro" hidden>
+      <button class="linha" data-aviso="Ligaria ou desligaria o giro">Girar o globo</button>
+      <button class="linha" data-aviso="Voltaria à visão geral">Visão geral</button>
+      <button class="linha" data-aviso="Abriria as fontes no painel">Fontes dos dados</button>
+      <button class="linha" data-aviso="Entraria no modo apresentação">Apresentar</button>
+    </div>
+  </div>
+
+  <div class="faixa-leg"><div class="regua" data-g="pib" id="regua"><i></i><span id="ticks"></span></div><small>cinza: sem dados</small></div>
+
+  <div class="passador">
+    <button class="redondo seta" id="ant" aria-label="Camada anterior">‹</button>
+    <button class="nome" id="abre-camadas" aria-label="Escolher camada"><small id="grupo"></small><b id="nome"></b></button>
+    <button class="redondo seta" id="prox" aria-label="Próxima camada">›</button>
+  </div>
+
+  <div class="painel" id="painel"></div>
+  <div class="aviso" role="status"></div>
+</div>
+<a class="volta-indice" href="index.html">← todas as propostas</a>
+
+<script src="conteudo.js"></script>
+<script>
+(() => {
+  const P = window.PROTO, $ = s => document.querySelector(s);
+  const TODAS = P.CAMADAS.flatMap(c => c.itens.map(n => ({ n, g: c.g })));
+  const est = { i: 0, aba: 'ranking', pais: false, lista: false, visivel: 'PIB nominal' };
+  const painel = $('#painel'), globo = $('.globo');
+
+  function pintaCamada() {
+    const c = TODAS[est.i], leg = P.LEGENDA[c.n];
+    $('#grupo').textContent = `${c.g} · ${est.i + 1} de ${TODAS.length}`; $('#nome').textContent = c.n;
+    if (leg) est.visivel = c.n;   // só duas camadas têm captura do globo
+    const v = P.LEGENDA[est.visivel];
+    if (!est.pais) globo.dataset.g = v.g;
+    $('#regua').dataset.g = leg ? leg.g : v.g;
+    $('#ticks').innerHTML = (leg ? leg.ticks : ['menor', '', 'maior']).map(t => `<b style="font-weight:400">${t}</b>`).join('');
+  }
+  function passo(d) { est.i = (est.i + d + TODAS.length) % TODAS.length; est.lista = false; pintaCamada(); pinta(); }
+  $('#ant').addEventListener('click', () => passo(-1)); $('#prox').addEventListener('click', () => passo(1));
+  $('#abre-camadas').addEventListener('click', () => { est.lista = !est.lista; pinta(); });
+
+  function pinta() {
+    if (est.lista) {
+      painel.innerHTML = `<div class="rola lista-cam">` + P.CAMADAS.map(c => `<h2 class="titulo-grupo">${c.g}</h2>` +
+        c.itens.map(n => `<button class="linha" role="radio" aria-checked="${n === TODAS[est.i].n}" data-camada="${n}"><span class="ponto"></span><span class="nm">${n}</span></button>`).join('')).join('') +
+        `<h2 class="titulo-grupo">Marcadores</h2>` + P.MARCADORES.map(n => `<button class="linha" data-aviso="Ligaria ou desligaria ${n.toLowerCase()}"><span class="nm">${n}</span></button>`).join('') + '</div>';
+      return;
+    }
+    const seg = `<div class="seg" role="tablist">${[['ranking', 'Ranking'], ['pais', 'País'], ['comparar', 'Comparar']].map(([k, t]) => `<button role="tab" aria-selected="${est.aba === k}" data-aba="${k}">${t}</button>`).join('')}</div>`;
+    if (est.aba === 'ranking') {
+      const leg = P.LEGENDA[TODAS[est.i].n];
+      painel.innerHTML = seg + `<div class="rola">${leg && leg.g === 'pib' ? P.rankingHTML() : '<p class="sub" style="margin:8px 12px">No protótipo, o ranking só está preenchido para o PIB nominal.</p>'}</div>`;
+    } else if (est.aba === 'pais') {
+      painel.innerHTML = seg + (est.pais
+        ? `<div class="pais-topo pais-cab"><img src="${P.BANDEIRA}" alt=""><div><h2>Brasil</h2><p class="sub">América do Sul · 11º de 168 em PIB nominal</p></div></div>
+           <div class="pontos" role="tablist">${P.SECOES.map((s, i) => `<button role="tab" aria-selected="${i === 0}" data-cartao="${i}">${s.nome}</button>`).join('')}</div>
+           <div class="trilha">${P.SECOES.map(s => `<div class="cartao">${s.html}</div>`).join('')}</div>`
+        : `<p class="sub" style="margin:8px 16px">Toque num país no globo, no ranking ou na busca para ver o perfil aqui.</p>`);
+      const tr = painel.querySelector('.trilha');
+      if (tr) tr.addEventListener('scroll', () => {
+        const i = Math.round(tr.scrollLeft / tr.clientWidth);
+        painel.querySelectorAll('.pontos button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+      });
+    } else {
+      painel.innerHTML = seg + `<div class="rola"><div class="cmp-cab"><span>Brasil</span><button class="troca" data-aviso="Abriria a busca para trocar o segundo país">trocar país</button><span>Argentina</span></div>` +
+        P.COMPARAR.map(r => `<div class="cmp"><span class="a">${r[1]}</span><span class="k">${r[0]}</span><span class="b" style="text-align:right">${r[2]}</span></div>`).join('') + '</div>';
+    }
+  }
+  function abrePais() { est.pais = true; est.aba = 'pais'; est.lista = false; globo.dataset.g = 'br'; pinta(); }
+  painel.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.aba) { est.aba = b.dataset.aba; pinta(); }
+    else if (b.dataset.camada) { est.i = TODAS.findIndex(c => c.n === b.dataset.camada); est.lista = false; pintaCamada(); pinta(); }
+    else if (b.dataset.cartao) { const tr = painel.querySelector('.trilha'); tr.scrollTo({ left: +b.dataset.cartao * tr.clientWidth, behavior: 'smooth' }); }
+    else if (b.hasAttribute('data-pais')) abrePais();
+  });
+  globo.addEventListener('click', () => { fechaTopo(); if (est.pais) { est.pais = false; est.aba = 'ranking'; pintaCamada(); pinta(); } else abrePais(); });
+
+  /* busca e menu */
+  const campo = $('.campo-busca'), sug = $('.sugestoes'), menu = $('.menu-mais'), inp = $('#busca');
+  function fechaTopo() { campo.hidden = true; sug.hidden = true; menu.hidden = true; }
+  function lista() {
+    const q = inp.value.trim().toLowerCase();
+    sug.innerHTML = P.BUSCA.filter(n => n.toLowerCase().includes(q)).map(n => `<li><button class="linha" data-sug="${n}"><span class="nm">${n}</span></button></li>`).join('') || '<li class="sub" style="padding:12px">Nenhum país no protótipo com esse nome</li>';
+    sug.hidden = false;
+  }
+  $('#abre-busca').addEventListener('click', () => { fechaTopo(); campo.hidden = false; inp.value = ''; inp.focus(); lista(); });
+  inp.addEventListener('input', lista);
+  sug.addEventListener('click', e => { const b = e.target.closest('[data-sug]'); if (!b) return; fechaTopo(); if (b.dataset.sug === 'Brasil') abrePais(); else P.aviso('No protótipo, só o Brasil abre'); });
+  $('#mais').addEventListener('click', () => { const abre = menu.hidden; fechaTopo(); menu.hidden = !abre; });
+  menu.addEventListener('click', fechaTopo);
+
+  pintaCamada(); pinta();
+})();
+</script>
+</body>
+</html>
