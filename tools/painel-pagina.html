@@ -35,6 +35,10 @@
   .cp-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
   .cp-meta b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); font-variant-numeric: tabular-nums; }
   .cp-mais { color: var(--color-ok); } .cp-menos { color: var(--color-bad); }
+  /* quem faz a tarefa (Claude ou Codex) e o que ela espera para começar */
+  .cp-quem { flex: none; padding: 1px 8px; border-radius: 999px; background: var(--color-border-line);
+             font-size: var(--cds-font-size-caption); white-space: nowrap; }
+  .cp-espera { margin: 0; color: var(--color-fg-muted); overflow-wrap: anywhere; }
 
   /* pendência: o que fazer em destaque, e o botão que abre o pull request */
   .cp-tipo { flex: none; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); white-space: nowrap; }
@@ -57,14 +61,35 @@
   <header id="cabecalho">
     <h1 class="cp-title" id="titulo">Central de Projetos</h1>
     <p class="cp-lede" id="recado-validar" hidden>Há coisas esperando você: trabalho pronto para aprovar ou pergunta para responder. O loop para quando três tarefas se acumulam na validação.</p>
-    <p class="cp-lede" id="recado-livre" hidden>Nada espera você agora. O loop segue pela fila, uma tarefa por vez.</p>
+    <p class="cp-lede" id="recado-livre" hidden>Nada espera você agora. Os agentes seguem pela fila, uma tarefa por vez.</p>
   </header>
 
   <section class="cp-sec" id="validar">
-    <h2 class="cp-h2" id="validar-titulo">Esperando você</h2>
-    <p class="cp-sub" id="validar-como" hidden>Tudo se responde na sessão do Claude, pelo computador ou pelo celular. O botão de cada cartão abre o pull request no GitHub, onde dá para ver o que mudou. Para rejeitar uma tarefa, responda "rejeita", o código e o motivo.</p>
-    <p class="cp-nota" id="validar-vazio" hidden>Nada esperando você.</p>
+    <h2 class="cp-h2" id="validar-titulo">Você está aprovando</h2>
+    <p class="cp-sub" id="validar-como" hidden>Cada cartão diz o que muda, como conferir, quem fez e o que ficou sem teste. O botão abre o pull request no GitHub, onde dá para ver a mudança inteira. Tudo se responde na sessão do Claude, pelo computador ou pelo celular. Para rejeitar, responda "rejeita", o código e o motivo.</p>
+    <p class="cp-nota" id="validar-vazio" hidden>Nada esperando a sua aprovação.</p>
     <div class="cp-lista dash-skeleton" id="validar-lista" data-draw="pendencias" data-source="pendencias"></div>
+  </section>
+
+  <section class="cp-sec" id="abertos">
+    <h2 class="cp-h2" id="abertos-titulo">Em aberto</h2>
+    <p class="cp-sub" id="abertos-sub">O que está parado e o motivo. Quando o que falta é uma decisão sua, a pergunta também aparece em "Você está aprovando".</p>
+    <p class="cp-nota" id="abertos-vazio" hidden>Nada travado.</p>
+    <div class="cp-lista dash-skeleton" id="abertos-lista" data-draw="abertos" data-source="tarefas"></div>
+  </section>
+
+  <section class="cp-sec" id="proximas">
+    <h2 class="cp-h2" id="proximas-titulo">Próximas implementações</h2>
+    <p class="cp-sub" id="proximas-sub">Na ordem em que vão ser feitas: primeiro a fila do Claude, depois as tarefas do Codex. Cada uma diz se está pronta para começar ou o que ela espera. Porte P é mudança localizada, M é funcionalidade com várias partes, G mexe em dados ou em várias áreas. O modelo é quem implementa; outro modelo revisa.</p>
+    <p class="cp-nota" id="proximas-vazio" hidden>Nada na fila.</p>
+    <div class="cp-lista dash-skeleton" id="proximas-lista" data-draw="proximas" data-source="tarefas"></div>
+  </section>
+
+  <section class="cp-sec" id="entregas">
+    <h2 class="cp-h2" id="entregas-titulo">Já aprovado por você</h2>
+    <p class="cp-sub" id="entregas-sub">O que você aprovou e já está na versão principal, do mais recente para o mais antigo. As linhas contam o que foi acrescentado e removido.</p>
+    <p class="cp-nota" id="entregas-vazio" hidden>Nada aprovado ainda.</p>
+    <div class="cp-lista dash-skeleton" id="entregas-lista" data-draw="entregas" data-source="entregas"></div>
   </section>
 
   <section class="cp-tiles" id="numeros" aria-label="Situação das tarefas">
@@ -92,29 +117,8 @@
 
   <section class="cp-sec" id="projetos">
     <h2 class="cp-h2" id="projetos-titulo">Andamento por projeto</h2>
-    <p class="cp-sub" id="projetos-sub">Cada barra soma todas as tarefas do projeto que já entraram no backlog, as do Codex também.</p>
+    <p class="cp-sub" id="projetos-sub">Cada barra soma todas as tarefas do projeto que já entraram no backlog, as do Codex também. "Com o Codex" conta só as que ele ainda não entregou.</p>
     <div class="cp-lista dash-skeleton" id="projetos-lista" data-draw="projetos" data-source="por_projeto"></div>
-  </section>
-
-  <section class="cp-sec" id="entregas">
-    <h2 class="cp-h2" id="entregas-titulo">O que foi entregue</h2>
-    <p class="cp-sub" id="entregas-sub">Funcionalidades aprovadas por você e já na versão principal, da mais recente para a mais antiga. As linhas contam o código acrescentado e removido.</p>
-    <p class="cp-nota" id="entregas-vazio" hidden>Nenhuma funcionalidade aprovada ainda.</p>
-    <div class="cp-lista dash-skeleton" id="entregas-lista" data-draw="entregas" data-source="entregas"></div>
-  </section>
-
-  <section class="cp-sec" id="fila">
-    <h2 class="cp-h2" id="fila-titulo">Fila do loop</h2>
-    <p class="cp-sub" id="fila-sub">Na ordem em que o loop vai pegar. Tarefa que depende de outra espera a outra entrar na versão principal. Porte P é mudança localizada, M é funcionalidade com várias partes, G mexe em dados ou em várias áreas. O modelo é quem implementa; outro modelo revisa.</p>
-    <p class="cp-nota" id="fila-vazio" hidden>A fila está vazia.</p>
-    <div class="cp-lista dash-skeleton" id="fila-lista" data-draw="fila" data-source="tarefas"></div>
-  </section>
-
-  <section class="cp-sec" id="codex">
-    <h2 class="cp-h2" id="codex-titulo">Com o Codex</h2>
-    <p class="cp-sub" id="codex-sub">Tarefas do outro agente de código. Cada uma está descrita por inteiro num arquivo do repositório, e você pede ao Codex que execute. O que ele entrega chega como pull request e aparece em "Esperando você".</p>
-    <p class="cp-nota" id="codex-vazio" hidden>Nenhuma tarefa com o Codex.</p>
-    <div class="cp-lista dash-skeleton" id="codex-lista" data-draw="codex" data-source="tarefas"></div>
   </section>
 
   <section class="cp-sec" id="modelos">
@@ -151,7 +155,7 @@
   dash.calc('por_modelo', {
     inputs: ['tarefas'],
     title: 'Tarefas por modelo',
-    description: 'Conta, por modelo responsável, as tarefas entregues e as que ainda estão por fazer (na fila do loop ou com o Codex).',
+    description: 'Conta, por modelo responsável, as tarefas entregues e as que ainda estão por fazer (na fila do Claude ou com o Codex).',
     fn: (tarefas) => {
       const modelos = [...new Set(tarefas.map((t) => t.modelo || 'Sem modelo definido'))];
       return modelos.map((modelo) => {
@@ -197,22 +201,26 @@
   dash.draw('n-bloqueadas', numero('bloqueadas'));
   dash.draw('n-codex', numero('codex'));
 
+  // Por fazer: a fila do Claude e as tarefas que o Codex ainda não entregou.
+  const porFazer = (t) => t.situacao === 'Na fila' || t.situacao === 'Com o Codex';
+  const naOrdem = (a, b) => String(a.projeto).localeCompare(String(b.projeto)) || (a.situacao === 'Na fila' ? 0 : 1) - (b.situacao === 'Na fila' ? 0 : 1) || (a.ordem || 0) - (b.ordem || 0);
+
   /* ---- frases que dependem dos dados: todas estão no HTML; aqui só se escolhe qual aparece ---- */
   dash.onData(() => {
     const tarefas = linhasDe('tarefas'), entregas = linhasDe('entregas'), pendencias = linhasDe('pendencias');
     const mostra = (sel, sim) => document.querySelectorAll(sel).forEach((e) => { e.hidden = !sim; });
     const esperando = pendencias ? pendencias.length : null;
-    const naFila = tarefas ? tarefas.filter((t) => t.situacao === 'Na fila').length : null;
-    const comCodex = tarefas ? tarefas.filter((t) => t.situacao === 'Com o Codex').length : null;
+    const proximas = tarefas ? tarefas.filter(porFazer).length : null;
+    const abertos = tarefas ? tarefas.filter((t) => t.aberto).length : null;
     mostra('#recado-validar', esperando > 0);
     mostra('#recado-livre', esperando === 0);
     mostra('#validar-como', esperando > 0);
     mostra('#validar-vazio', esperando === 0);
     mostra('#validar-lista', esperando !== 0);
-    mostra('#fila-vazio', naFila === 0);
-    mostra('#fila-lista', naFila !== 0);
-    mostra('#codex-vazio', comCodex === 0);
-    mostra('#codex-lista', comCodex !== 0);
+    mostra('#abertos-vazio', abertos === 0);
+    mostra('#abertos-lista', abertos !== 0);
+    mostra('#proximas-vazio', proximas === 0);
+    mostra('#proximas-lista', proximas !== 0);
     mostra('#entregas-vazio', !!entregas && entregas.length === 0);
     mostra('#entregas-lista', !entregas || entregas.length > 0);
   });
@@ -226,11 +234,19 @@
     topo.append(marca(cria('span', 'cp-id', x.id), 'pendencias', 'id', onde), marca(cria('span', 'cp-nome', x.titulo), 'pendencias', 'titulo', onde),
       marca(cria('span', 'cp-tipo', x.tipo), 'pendencias', 'tipo', onde));
     item.append(topo);
-    if (x.detalhe) item.append(marca(cria('p', 'cp-texto', x.detalhe), 'pendencias', 'detalhe', onde));
-    if (x.como_testar) {
-      const p = cria('p', 'cp-texto'); p.append(cria('span', 'cp-rot', 'Como testar: '), marca(cria('span', null, x.como_testar), 'pendencias', 'como_testar', onde));
-      item.append(p);
+    const linha = (rotulo, campo) => { const p = cria('p', 'cp-texto'); p.append(cria('span', 'cp-rot', rotulo + ' '), marca(cria('span', null, x[campo]), 'pendencias', campo, onde)); return p; };
+    // pull request: o que muda; pergunta: a própria pergunta
+    if (x.o_que_muda) item.append(linha('O que muda:', 'o_que_muda'));
+    else if (x.detalhe) item.append(marca(cria('p', 'cp-texto', x.detalhe), 'pendencias', 'detalhe', onde));
+    if (x.como_testar) item.append(linha('Como conferir:', 'como_testar'));
+    if (x.feito_por || x.revisado_por) {
+      const meta = cria('div', 'cp-meta');
+      const par = (rotulo, campo) => { const s = cria('span', null, rotulo + ' '); s.append(marca(cria('b', null, x[campo]), 'pendencias', campo, onde)); return s; };
+      if (x.feito_por) meta.append(par('feito por', 'feito_por'));
+      if (x.revisado_por) meta.append(par('revisado por', 'revisado_por'));
+      item.append(meta);
     }
+    if (x.nao_testado) item.append(linha('Não testado:', 'nao_testado'));
     if (x.acao) item.append(marca(cria('p', 'cp-acao', x.acao), 'pendencias', 'acao', onde));
     const pe = cria('div', 'cp-pe');
     if (x.link) pe.append(ligacao(x.link, 'Abrir o pull request', 'pendencias', onde));
@@ -243,36 +259,39 @@
     return item;
   })));
 
-  /* ---- cartão de uma tarefa (fila do loop e do Codex) ---- */
-  function cartaoTarefa(t, comOrdem, textoDoLink) {
-    const onde = 'chave=' + cod(t.chave);
-    const item = cria('article', 'cp-item');
+  /* ---- o que está parado, e por quê ---- */
+  const topoTarefa = (t, onde, comOrdem) => {
     const topo = cria('div', 'cp-topo');
-    if (comOrdem && t.ordem != null) topo.append(marca(cria('span', 'cp-ordem', t.ordem + 'º'), 'tarefas', 'ordem', onde));
+    if (comOrdem && t.situacao === 'Na fila' && t.ordem != null) topo.append(marca(cria('span', 'cp-ordem', t.ordem + 'º'), 'tarefas', 'ordem', onde));
     topo.append(marca(cria('span', 'cp-id', t.id), 'tarefas', 'id', onde), marca(cria('span', 'cp-nome', t.titulo), 'tarefas', 'titulo', onde));
-    item.append(topo);
-    if (t.resumo) item.append(marca(cria('p', 'cp-texto', t.resumo), 'tarefas', 'resumo', onde));
-    const meta = cria('div', 'cp-meta');
-    const par = (rotulo, valor, campo) => { const s = cria('span', null, rotulo + ' '); s.append(marca(cria('b', null, String(valor)), 'tarefas', campo, onde)); return s; };
-    meta.append(marca(cria('span', null, t.projeto), 'tarefas', 'projeto', onde));
-    if (t.porte) meta.append(par('porte', t.porte, 'porte'));
-    if (t.modelo) meta.append(par('modelo', t.modelo, 'modelo'));
-    if (t.criterios != null) meta.append(par('critérios de aceite:', t.criterios, 'criterios'));
-    if (t.depende) meta.append(par('depende de', t.depende, 'depende'));
-    item.append(meta);
-    if (textoDoLink && t.link) { const pe = cria('div', 'cp-pe'); pe.append(ligacao(t.link, textoDoLink, 'tarefas', onde)); item.append(pe); }
-    return item;
-  }
+    if (t.quem) topo.append(marca(cria('span', 'cp-quem', t.quem), 'tarefas', 'quem', onde));
+    return topo;
+  };
+  dash.draw('abertos', (box) => lista(box, 'tarefas', 'Não consegui carregar o que está em aberto.',
+    (tarefas) => tarefas.filter((t) => t.aberto).sort(naOrdem).map((t) => {
+      const onde = 'chave=' + cod(t.chave);
+      const item = cria('article', 'cp-item');
+      item.append(topoTarefa(t, onde, false), marca(cria('p', 'cp-texto', t.aberto), 'tarefas', 'aberto', onde));
+      return item;
+    })));
 
-  dash.draw('fila', (box) => lista(box, 'tarefas', 'Não consegui carregar a fila.',
-    (tarefas) => tarefas.filter((t) => t.situacao === 'Na fila')
-      .sort((a, b) => String(a.projeto).localeCompare(String(b.projeto)) || (a.ordem || 0) - (b.ordem || 0))
-      .map((t) => cartaoTarefa(t, true))));
-
-  dash.draw('codex', (box) => lista(box, 'tarefas', 'Não consegui carregar as tarefas do Codex.',
-    (tarefas) => tarefas.filter((t) => t.situacao === 'Com o Codex')
-      .sort((a, b) => String(a.projeto).localeCompare(String(b.projeto)) || (a.ordem || 0) - (b.ordem || 0))
-      .map((t) => cartaoTarefa(t, false, 'Abrir a descrição da tarefa'))));
+  /* ---- próximas implementações: a fila do Claude na ordem, depois o que falta do Codex ---- */
+  dash.draw('proximas', (box) => lista(box, 'tarefas', 'Não consegui carregar as próximas implementações.',
+    (tarefas) => tarefas.filter(porFazer).sort(naOrdem).map((t) => {
+      const onde = 'chave=' + cod(t.chave);
+      const item = cria('article', 'cp-item');
+      item.append(topoTarefa(t, onde, true));
+      if (t.espera) item.append(marca(cria('p', 'cp-espera', t.espera), 'tarefas', 'espera', onde));
+      const meta = cria('div', 'cp-meta');
+      const par = (rotulo, valor, campo) => { const s = cria('span', null, rotulo + ' '); s.append(marca(cria('b', null, String(valor)), 'tarefas', campo, onde)); return s; };
+      meta.append(marca(cria('span', null, t.projeto), 'tarefas', 'projeto', onde));
+      if (t.porte) meta.append(par('porte', t.porte, 'porte'));
+      if (t.modelo && t.modelo !== t.quem) meta.append(par('modelo', t.modelo, 'modelo'));
+      if (t.criterios != null) meta.append(par('critérios de aceite:', t.criterios, 'criterios'));
+      item.append(meta);
+      if (t.situacao === 'Com o Codex' && t.link) { const pe = cria('div', 'cp-pe'); pe.append(ligacao(t.link, 'Abrir a descrição da tarefa', 'tarefas', onde)); item.append(pe); }
+      return item;
+    })));
 
   /* ---- entregas ---- */
   dash.draw('entregas', (box) => lista(box, 'entregas', 'Não consegui carregar as entregas.', (entregas) => entregas.map((x) => {

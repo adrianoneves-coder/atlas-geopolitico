@@ -5,10 +5,12 @@
    Uso:   node tools/painel.mjs
    Lê o BACKLOG.md, o histórico do git e os pull requests abertos de cada projeto
    listado em PROJETOS e escreve em painel/:
-     tarefas.json     uma linha por tarefa, com a situação atual
-     entregas.json    uma linha por funcionalidade aprovada, com o que mudou
-     pendencias.json  uma linha por coisa que espera o dono: PR para aprovar ou
-                      pergunta para responder
+     tarefas.json     uma linha por tarefa, com a situação atual, o que ela espera
+                      para começar e, se estiver travada, o motivo
+     entregas.json    uma linha por entrega aprovada, com o que mudou
+     pendencias.json  uma linha por coisa que espera o dono: PR para aprovar (com o
+                      que muda, como conferir, quem fez e o que não foi testado,
+                      tirados do corpo do PR) ou pergunta para responder
    Os três arquivos são enviados para a Central de Projetos (página no claude.ai).
    Sem dependências: só Node 18+ e git. Com o GitHub CLI (gh) instalado, cada
    pendência ganha a situação da verificação automática do PR.
@@ -60,14 +62,14 @@ function lerBacklog(texto) {
     }
     const h = linha.match(/^### (\S+) · (.+)$/);
     if (h) {
-      item = SECOES[secao] ? { id: h[1], titulo: h[2].trim(), situacao: SECOES[secao], ordem: ++ordem, campos: {}, texto: [], criterios: 0 } : null;
+      item = SECOES[secao] ? { id: h[1], titulo: h[2].trim(), situacao: SECOES[secao], ordem: ++ordem, campos: {}, deps: [], texto: [], criterios: 0 } : null;
       if (item) itens.push(item);
       continue;
     }
     if (!item) continue;
     if (/^- \[[ x]\]/.test(linha)) {
       const d = linha.match(/Depende de ([A-Z]+-\d+)/);
-      if (d) item.campos['Depende de'] = d[1]; else item.criterios++;   // a dependência não é critério de aceite
+      if (d) item.deps.push(d[1]); else item.criterios++;   // a dependência não é critério de aceite
       continue;
     }
     // "- **Rótulo:** valor", com um ou mais pares na mesma linha separados por " · "
@@ -107,7 +109,7 @@ function repoUrl(pasta) {
 
 /* Pull requests abertos, com o resumo da verificação automática: "verde", "vermelha", "rodando" ou null (sem verificação). */
 function lerPRs(pasta) {
-  const saida = gh(pasta, 'pr', 'list', '--state', 'open', '--limit', '50', '--json', 'number,title,url,headRefName,statusCheckRollup');
+  const saida = gh(pasta, 'pr', 'list', '--state', 'open', '--limit', '50', '--json', 'number,title,url,headRefName,statusCheckRollup,body');
   if (!saida) return null;
   let lista; try { lista = JSON.parse(saida); } catch { return null; }
   return lista.map(pr => {
@@ -115,11 +117,70 @@ function lerPRs(pasta) {
     const ruim = c => ['FAILURE', 'TIMED_OUT', 'CANCELLED', 'ACTION_REQUIRED', 'ERROR'].includes(c.conclusion || c.state);
     const feito = c => c.status === 'COMPLETED' || ['SUCCESS', 'FAILURE', 'ERROR'].includes(c.state);
     const verificacao = !checks.length ? null : checks.some(ruim) ? 'vermelha' : checks.every(feito) ? 'verde' : 'rodando';
-    return { numero: pr.number, titulo: pr.title, url: pr.url, branch: pr.headRefName, verificacao };
+    return { numero: pr.number, titulo: pr.title, url: pr.url, branch: pr.headRefName, verificacao, ...lerCorpo(pr.body) };
   }).sort((a, b) => a.numero - b.numero);
 }
 
 const limpa = s => (s || '').replace(/`/g, '').replace(/\s+/g, ' ').trim();
+// Texto de PR para o cartão: sem marcação de Markdown, numa linha só e com tamanho limitado.
+const semMarca = s => limpa((s || '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*/g, ''));
+const corta = (s, n) => s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…';
+
+/* Corpo de um pull request -> o que o cartão de aprovação mostra. As seções são as que o CLAUDE.md e o AGENTS.md
+   pedem ("## O que faz", "## Como testar", "## Não testado", "## Quem fez"); a linha "**O que muda:**" abre o corpo.
+   O que não existir no corpo volta como null. */
+function lerCorpo(corpo) {
+  const secoes = new Map();
+  let atual = '', bloco = false;
+  for (const linha of String(corpo || '').replace(/\r\n/g, '\n').split('\n')) {
+    if (/^\s*```/.test(linha)) { bloco = !bloco; continue; }   // bloco de código não entra no cartão
+    if (bloco || /Generated with \[Claude Code\]/.test(linha)) continue;
+    if (/^#{3,}\s/.test(linha)) continue;   // subtítulo dentro de uma seção: os itens continuam sendo dela
+    const h = linha.match(/^##\s+(.+?):?\s*$/);
+    if (h) { atual = h[1].toLowerCase(); continue; }
+    if (!secoes.has(atual)) secoes.set(atual, []);
+    secoes.get(atual).push(linha);
+  }
+  const secao = (...nomes) => { for (const n of nomes) if (secoes.has(n)) return secoes.get(n); return []; };
+  // só os itens do primeiro nível: subitem recuado não vira passo próprio
+  const itens = linhas => linhas.map(l => l.match(/^ ?(?:[-*]|\d+\.)\s+(?:\[[ x]\]\s*)?(.+)$/)).filter(Boolean).map(m => semMarca(m[1]));
+  const paragrafo = linhas => { const i = linhas.findIndex(l => l.trim()); if (i < 0) return ''; const f = linhas.slice(i).findIndex(l => !l.trim()); return semMarca(linhas.slice(i, f < 0 ? undefined : i + f).join(' ')); };
+
+  const todas = [...secoes.values()].flat();
+  const muda = todas.map(l => l.match(/^\*\*O que muda:?\*\*:?\s*(.+)$/)).find(Boolean);
+  const faz = paragrafo(secao('o que faz', 'o que muda'));
+  const testar = secao('como testar', 'como conferir');
+  const passos = itens(testar);
+  const naoTestado = itens(secao('não testado', 'não verificado'));
+  const quem = secao('quem fez');
+  const feito = [], revisado = [];
+  // "Implementação: X" e "Revisão: Y", um por linha ou os dois na mesma, separados por " · ".
+  // Só é rótulo o que vem antes dos dois-pontos se for curto e sem número ("Sonnet 5.5 implementou: ..." não é).
+  for (const q of itens(quem).flatMap(i => i.split(/\s+·\s+/))) {
+    const m = q.match(/^([^:\d]{1,100}):\s*(.+)$/);
+    if (m && /revis/i.test(m[1])) revisado.push(m[2]); else feito.push(m ? m[2] : q);
+  }
+  if (!feito.length && !revisado.length && paragrafo(quem)) feito.push(paragrafo(quem));
+  return {
+    o_que_muda: muda ? semMarca(muda[1]).replace(/^./, c => c.toUpperCase()) : faz ? corta((faz.match(/^.*?[.!?](?=\s|$)/) || [faz])[0], 280) : null,
+    como_testar: passos.length ? corta(passos.map((p, i) => `${i + 1}. ${p}`).join(' '), 600) : paragrafo(testar) ? corta(paragrafo(testar), 600) : null,
+    nao_testado: naoTestado.length ? corta(naoTestado.join(' · '), 400) : null,
+    feito_por: feito.length ? corta(feito.join(', '), 160) : null,
+    revisado_por: revisado.length ? corta(revisado.join(', '), 160) : null,
+  };
+}
+
+/* Linha do Codex no backlog -> andamento. "feita": o PR já foi mesclado; "parada": não anda sem alguém agir;
+   "em validação": PR aberto; "na fila": o resto. */
+function andamentoCodex(situacao) {
+  const s = situacao.toLowerCase();
+  // A ordem importa: "parada: espera o PR 20 ser mesclado" é parada, e "PR 22 aberto (o PR 20 já foi mesclado)" está em validação.
+  // Só conta como feita a linha que diz "PR N mesclado".
+  const andamento = /^parada/.test(s) ? 'parada' : /pr( \d+)? aberto|aguardando/.test(s) ? 'em validação' : /pr \d+ mesclad/.test(s) ? 'feita' : 'na fila';
+  const feita = andamento === 'feita';
+  const data = feita ? (situacao.match(/mesclad\w* em (\d{4}-\d{2}-\d{2})/) || [])[1] || null : null;
+  return { andamento, data, feito_por: !feita ? null : /feita pelo claude/.test(s) ? 'Claude' : 'Codex' };
+}
 const https = u => /^https:\/\/\S+$/.test(u || '') ? u : null;
 // "Opus 5.5 (implementação), Fable 5.2 (revisão)" -> "Opus 5.5": quem implementou é o primeiro nome
 const implementador = s => (s || '').split(',')[0].replace(/\s*\(.*$/, '').trim() || null;
@@ -136,6 +197,30 @@ for (const proj of PROJETOS) {
   const usados = new Set();
   const pend = [];   // [prioridade, linha]: primeiro o que dá para aprovar, depois as perguntas
 
+  // Estado de cada tarefa, para dizer o que cada item da fila espera e o que está travado.
+  const cdx = new Map(codex.map(x => [x.id, andamentoCodex(x.situacao)]));
+  const estado = new Map(itens.map(it => [it.id, it.situacao]));
+  for (const [id, a] of cdx) estado.set(id, a.andamento === 'feita' ? 'Entregue' : a.andamento === 'parada' ? 'Parada' : SECAO_CODEX);
+  const faltam = it => it.deps.filter(d => estado.get(d) !== 'Entregue');
+  const porId = new Map(itens.map(it => [it.id, it]));
+  // Uma tarefa está travada se espera, direta ou indiretamente, algo bloqueado ou parado. Devolve o id que trava, ou null.
+  const trava = (id, vistos = new Set()) => {
+    if (vistos.has(id)) return null;
+    vistos.add(id);
+    if (estado.get(id) === 'Bloqueada' || estado.get(id) === 'Parada') return id;
+    const it = porId.get(id);
+    for (const d of it ? faltam(it) : []) { const t = trava(d, vistos); if (t) return t; }
+    return null;
+  };
+  const nomeDep = d => d + (cdx.has(d) ? ', do Codex' : estado.get(d) === 'Aguardando validação' ? ', que está com você para aprovar' : '');
+  const lista = ds => ds.length === 1 ? `a ${nomeDep(ds[0])}` : ds.slice(0, -1).map(nomeDep).join('; ') + ' e ' + nomeDep(ds.at(-1));
+  const motivoTrava = it => {
+    const t = trava(it.id), f = faltam(it);
+    if (!t) return null;
+    const porque = estado.get(t) === 'Bloqueada' ? 'bloqueada' : 'parada';
+    return `Travada: espera ${lista(f)}. ${f.includes(t) && f.length === 1 ? 'Ela' : `A ${t}`} está ${porque}.`;
+  };
+
   for (const it of itens) {
     const c = it.campos, chave = `${proj.nome} · ${it.id}`;
     const resumo = limpa(c['O que faz'] || it.texto[0]);
@@ -144,7 +229,10 @@ for (const proj of PROJETOS) {
       chave, projeto: proj.nome, id: it.id, titulo: it.titulo, situacao: it.situacao,
       ordem: it.situacao === 'Na fila' ? it.ordem : null,
       porte: c['Porte'] || null, modelo: c['Modelo'] || implementador(c['Feito por']),
-      depende: c['Depende de'] || null, criterios: it.criterios || null, resumo, link: pr,
+      depende: it.deps.join(', ') || null, criterios: it.criterios || null, resumo, link: pr,
+      quem: 'Claude',
+      espera: it.situacao !== 'Na fila' ? null : faltam(it).length ? `espera ${lista(faltam(it))}` : 'pronta para começar',
+      aberto: it.situacao === 'Bloqueada' ? (limpa(c['Bloqueada']) || 'Bloqueada, sem motivo anotado.') : it.situacao === 'Na fila' ? motivoTrava(it) : null,
     });
     if (it.situacao === 'Entregue') {
       const m = merges.get(it.id) || {};
@@ -157,16 +245,21 @@ for (const proj of PROJETOS) {
     if (it.situacao === 'Aguardando validação') {
       const aberto = pr && prPorUrl.get(pr);
       if (aberto) usados.add(aberto.url);
+      const a = aberto || {};
       pend.push([1, {
         chave, projeto: proj.nome, tipo: 'Aprovar tarefa', id: it.id, titulo: it.titulo, detalhe: resumo,
-        como_testar: limpa(c['Como testar']) || null, acao: `Responda "aprova ${it.id}" na sessão do Claude.`,
+        o_que_muda: a.o_que_muda || resumo || null,
+        como_testar: limpa(c['Como testar']) || a.como_testar || null,
+        feito_por: a.feito_por || c['Feito por'] || null, revisado_por: a.revisado_por || null, nao_testado: a.nao_testado || null,
+        acao: `Responda "aprova ${it.id}" na sessão do Claude.`,
         link: pr, verificacao: aberto ? aberto.verificacao : null,
       }]);
     }
     if (it.situacao === 'Bloqueada') {
       pend.push([3, {
         chave, projeto: proj.nome, tipo: 'Responder pergunta', id: it.id, titulo: it.titulo, detalhe: limpa(c['Bloqueada']) || resumo,
-        como_testar: null, acao: 'Responda na sessão do Claude.', link: null, verificacao: null,
+        o_que_muda: null, como_testar: null, feito_por: null, revisado_por: null, nao_testado: null,
+        acao: 'Responda na sessão do Claude.', link: null, verificacao: null,
       }]);
     }
   }
@@ -175,18 +268,32 @@ for (const proj of PROJETOS) {
     if (usados.has(pr.url)) continue;
     pend.push([2, {
       chave: `${proj.nome} · PR ${pr.numero}`, projeto: proj.nome, tipo: 'Aprovar mudança', id: `PR ${pr.numero}`, titulo: pr.titulo, detalhe: null,
-      como_testar: null, acao: `Responda "aprova o PR ${pr.numero}" na sessão do Claude.`, link: https(pr.url), verificacao: pr.verificacao,
+      o_que_muda: pr.o_que_muda, como_testar: pr.como_testar, feito_por: pr.feito_por, revisado_por: pr.revisado_por, nao_testado: pr.nao_testado,
+      acao: `Responda "aprova o PR ${pr.numero}" na sessão do Claude.`, link: https(pr.url), verificacao: pr.verificacao,
     }]);
   }
   pend.sort((a, b) => a[0] - b[0]).forEach(([, linha]) => pendencias.push({ ...linha, ordem: pendencias.length + 1 }));
 
-  // tarefas do outro agente (Codex): entram na contagem do projeto, fora da fila do loop
+  // tarefas do outro agente (Codex): entram na contagem do projeto, fora da fila do loop.
+  // A que já teve o PR mesclado conta como entregue; as outras seguem "Com o Codex".
   for (const x of codex) {
+    const a = cdx.get(x.id), chave = `${proj.nome} · ${x.id}`, feita = a.andamento === 'feita';
     tarefas.push({
-      chave: `${proj.nome} · ${x.id}`, projeto: proj.nome, id: x.id, titulo: x.titulo, situacao: SECAO_CODEX, ordem: x.ordem,
-      porte: null, modelo: 'Codex', depende: null, criterios: null, resumo: x.situacao,
+      chave, projeto: proj.nome, id: x.id, titulo: x.titulo, situacao: feita ? 'Entregue' : SECAO_CODEX, ordem: feita ? null : x.ordem,
+      // em "Quem faz o quê", a tarefa do Codex que o Claude fez não conta para o Codex nem se mistura com os modelos das A-xx
+      porte: null, modelo: a.feito_por === 'Claude' ? 'Claude, em tarefa do Codex' : 'Codex', depende: null, criterios: null, resumo: x.situacao,
       link: repo ? `${repo}/blob/main/${x.arquivo}` : null,
+      quem: 'Codex', espera: feita ? null : x.situacao,
+      aberto: a.andamento === 'parada' ? x.situacao.replace(/^parada:\s*/i, 'Parada: ').replace(/\.?$/, '.') : null,
     });
+    if (feita) {
+      const m = merges.get(x.id) || {};
+      entregas.push({
+        chave, projeto: proj.nome, id: x.id, titulo: x.titulo, resumo: null,
+        aprovada_em: a.data || m.data || null, feito_por: a.feito_por,
+        commit: m.commit || null, arquivos: m.arquivos ?? null, linhas_mais: m.mais ?? null, linhas_menos: m.menos ?? null,
+      });
+    }
   }
 }
 entregas.sort((a, b) => (b.aprovada_em || '').localeCompare(a.aprovada_em || '') || b.id.localeCompare(a.id));
@@ -198,6 +305,6 @@ await grava('entregas.json', entregas);
 await grava('pendencias.json', pendencias);
 
 const conta = s => tarefas.filter(t => t.situacao === s).length;
-console.log(`painel/tarefas.json     ${tarefas.length} tarefas (${conta('Entregue')} entregues, ${conta('Aguardando validação')} aguardando, ${conta('Na fila')} na fila, ${conta('Bloqueada')} bloqueadas, ${conta(SECAO_CODEX)} com o Codex)`);
+console.log(`painel/tarefas.json     ${tarefas.length} tarefas (${conta('Entregue')} entregues, ${conta('Aguardando validação')} aguardando, ${conta('Na fila')} na fila, ${conta('Bloqueada')} bloqueadas, ${conta(SECAO_CODEX)} com o Codex, ${tarefas.filter(t => t.aberto).length} em aberto)`);
 console.log(`painel/entregas.json    ${entregas.length} entregas`);
 console.log(`painel/pendencias.json  ${pendencias.length} pendências${semPRs ? ' (sem os PRs: o GitHub CLI não respondeu)' : ''}`);
