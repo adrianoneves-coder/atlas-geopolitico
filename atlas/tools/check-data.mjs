@@ -176,7 +176,8 @@ else meta.fontes.forEach((f, i) => { if (!f.o || !f.f) erro(`meta.fontes[${i}]: 
 const TEXTO_MAX = 320;
 if (meta.wikidataEm != null && !/^\d{4}-\d{2}-\d{2}$/.test(meta.wikidataEm)) erro(`meta.wikidataEm inválido (${meta.wikidataEm})`);
 if (!D.conceitos) aviso('sem "conceitos": o botão "?" não terá explicações');
-else for (const k of ['gov', 'pol', 'dim', 'alin', 'risco', 'regime', 'dem']) if (!D.conceitos[k]) erro(`conceitos: falta a explicação "${k}", usada no perfil`);
+else for (const k of ['gov', 'pol', 'dim', 'alin', 'risco', 'regime', 'dem',
+  'gdp', 'gdppc', 'pop', 'mcap', 'comercio', 'parceiros', 'prod', 'og', 'fosseis', 'comb', 'elec', 'pc', 'conf', 'rel', 'mil']) if (!D.conceitos[k]) erro(`conceitos: falta a explicação "${k}", usada na interface`);
 if (D.conceitos) for (const [k, c] of Object.entries(D.conceitos)) {
   const onde = `conceitos.${k}`;
   if (!c.titulo) erro(`${onde}: sem título`);

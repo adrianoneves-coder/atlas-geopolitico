@@ -177,6 +177,9 @@
   const yr = (p, k) => p.ano[k] ? `<span class="yr">${p.ano[k]}</span>` : '';
   // botão "?" que abre a explicação do indicador (só existe para os que têm texto em D.conceitos)
   const CONCEITOS = D.conceitos || {};
+  // camada da legenda -> explicação, quando o id da camada não é a chave.
+  // As camadas de produção de petróleo e de gás ficam sem "?": o texto que existe ("fosseis") descreve as barras do perfil, não a camada.
+  const CONCEITO_CAMADA = { saldo: 'comercio', limpa: 'elec', milpib: 'mil' };
   const q = k => CONCEITOS[k] ? `<button type="button" class="q" data-q="${k}" aria-haspopup="dialog" aria-label="O que é: ${esc(CONCEITOS[k].titulo)}">?</button>` : '';
 
   /* ------------------------------------------------------------------ globo */
@@ -360,11 +363,11 @@
       scale = `<div class="lg-cats">${usadas.map(c => `<span class="lg-item"><i style="background:${lay.cores[c]}"></i>${esc(c)}</span>`).join('')}</div>`;
     }
     const log = lay.log ? ' <small style="font-weight:400;color:var(--muted)">(escala log)</small>' : '';
-    let html = `<div class="lg-block"><span class="lg-title">${esc(lay.nome)}${log}${q(lay.id)}</span>${scale}
+    let html = `<div class="lg-block"><span class="lg-title">${esc(lay.nome)}${log}${q(CONCEITO_CAMADA[lay.id] || lay.id)}</span>${scale}
       <span class="lg-item"><i style="background:${NO_DATA};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>sem dados</span></div>`;
     if (state.show.conf) {
       html += `<span class="lg-sep"></span><div class="lg-block">${Object.values(CONF).map(c =>
-        `<span class="lg-item"><i class="round" style="background:${c.cor}"></i>${c.leg}</span>`).join('')}</div>`;
+        `<span class="lg-item"><i class="round" style="background:${c.cor}"></i>${c.leg}</span>`).join('')}${q('conf')}</div>`;
     }
     if (state.show.flux) {
       html += `<span class="lg-sep"></span><div class="lg-block"><span class="lg-item">exporta
@@ -446,7 +449,7 @@
       <div class="track div"><span class="mark" style="left:${((v + 1) / 2 * 100).toFixed(1)}%"></span></div>
       <div class="poles"><span>${esc(polos[0])}</span><span>${esc(polos[1])}</span></div></div>`;
 
-  const parceiros = (titulo, arr, cls, seta, p) => !arr || !arr.length ? '' : `<div class="sec"><h3>${esc(titulo)} ${arr[0].espelho ? '<span class="yr">declarado pelos parceiros</span>' : yr(p, 'parc')}</h3><ul class="flows">${arr.slice(0, 5).map(x => {
+  const parceiros = (titulo, arr, cls, seta, p) => !arr || !arr.length ? '' : `<div class="sec"><h3>${esc(titulo)} ${arr[0].espelho ? '<span class="yr">declarado pelos parceiros</span>' : yr(p, 'parc')}${q('parceiros')}</h3><ul class="flows">${arr.slice(0, 5).map(x => {
       const o = byA2.get(x.a2); if (!o) return '';
       return `<li><span class="dir ${cls}">${seta}</span><button type="button" class="lnk" data-sel="${o.a2}">${esc(o.nome)}</button><span class="num">${usd(x.v)}</span></li>`;
     }).join('')}</ul></div>`;
@@ -468,18 +471,18 @@
         return `<div class="en-fuel"><div class="meter-top"><span class="name">${nome} <span class="yr">${x.cAno || x.pAno}</span></span><span class="val">${sit}</span></div>
           ${bar('Produção', x.p, 'var(--flow-out)')}${bar('Consumo', x.c, 'var(--flow-in)')}${obs ? `<div class="sub2">${obs}</div>` : ''}</div>`;
       }).join('');
-      if (fosseis) h += `<div class="sec"><h3>Energia: petróleo, gás e carvão</h3>${fosseis}
-        ${e.pc ? `<div class="saldo">Energia consumida por pessoa: <b>${nf(e.pc)} kWh</b> por ano <span class="yr">${e.pcAno}</span></div>` : ''}</div>`;
+      if (fosseis) h += `<div class="sec"><h3>Energia: petróleo, gás e carvão${q('fosseis')}</h3>${fosseis}
+        ${e.pc ? `<div class="saldo">Energia consumida por pessoa: <b>${nf(e.pc)} kWh</b> por ano <span class="yr">${e.pcAno}</span>${q('pc')}</div>` : ''}</div>`;
     }
     if (c) {
       const partes = [c.xPct != null ? `<b>${nf(c.xPct, c.xPct < 10 ? 1 : 0)}%</b> das exportações` : '', c.mPct != null ? `<b>${nf(c.mPct, c.mPct < 10 ? 1 : 0)}%</b> das importações` : ''].filter(Boolean).join(' e ');
-      h += `<div class="sec"><h3>Combustíveis no comércio exterior ${yr(p, 'comb')}</h3>
+      h += `<div class="sec"><h3>Combustíveis no comércio exterior ${yr(p, 'comb')}${q('comb')}</h3>
         <div class="saldo">Petróleo, gás e carvão são ${partes} de bens.</div>
         ${c.saldo != null ? `<div class="saldo">Saldo estimado: <b>${signedUsd(c.saldo)}</b> (${c.saldo >= 0 ? 'exportador líquido' : 'importador líquido'})</div>` : ''}</div>`;
     }
     if (e && e.elec && e.elec.mix.length) {
       const top = e.elec.mix.slice(0, 5);
-      h += `<div class="sec"><h3>De onde vem a eletricidade <span class="yr">${e.elec.ano}</span></h3>${top.map(x =>
+      h += `<div class="sec"><h3>De onde vem a eletricidade <span class="yr">${e.elec.ano}</span>${q('elec')}</h3>${top.map(x =>
         `<div class="hbar wide"><span class="lbl">${esc(x.nome)}</span><span><span class="bar" style="display:block;width:${Math.max(2, x.pct / top[0].pct * 100).toFixed(1)}%;background:var(--accent)"></span></span><span class="num">${nf(x.pct, x.pct < 10 ? 1 : 0)}%</span></div>`).join('')}
         <div class="saldo">Baixo carbono (nuclear + renováveis): <b>${e.elec.limpa}%</b></div></div>`;
     }
@@ -495,7 +498,7 @@
     : base === 'ParlGov' ? ' · posição única por partido, sem ano na base' : '';
 
   function perfilHTML(p) {
-    const tile = (k, v, key) => `<div class="tile"><div class="k">${k} ${yr(p, key)}</div><div class="v">${v}</div></div>`;
+    const tile = (k, v, key) => `<div class="tile"><div class="k">${k} ${yr(p, key)}${q(key)}</div><div class="v">${v}</div></div>`;
     const maxT = Math.max(p.exp || 0, p.imp || 0) || 1;
     const hbar = (lbl, v, cor) => v == null ? '' : `<div class="hbar"><span class="lbl">${lbl}</span><span><span class="bar" style="display:block;width:${(v / maxT * 100).toFixed(1)}%;background:${cor}"></span></span><span class="num">${usd(v)}</span></div>`;
 
@@ -531,7 +534,7 @@
         <div class="track"><span class="fill" style="width:${p.risco}%;background:${r.c}"></span></div></div>`;
     }
 
-    const conf = p.conf ? `<div class="sec"><h3>Violência organizada <span class="yr">${esc(D.meta.conflitosPeriodo)}</span></h3>
+    const conf = p.conf ? `<div class="sec"><h3>Violência organizada <span class="yr">${esc(D.meta.conflitosPeriodo)}</span>${q('conf')}</h3>
         <div class="kv"><i style="background:${p.conf.mortes >= 1000 ? STATUS.critical : STATUS.serious};border-radius:50%"></i>
         <span><b>${nf(p.conf.mortes)}</b> mortes em ${nf(p.conf.eventos)} eventos registrados</span></div>
         ${p.conf.principais.length ? `<div class="sub2">${p.conf.principais.map(esc).join(' · ')}</div>` : ''}</div>` : '';
@@ -544,23 +547,23 @@
       const txt = p.mil === 0 ? 'A fonte registra <b>gasto militar zero</b> no ano.'
         : p.mil != null ? `<b>${usd(p.mil)}</b> no ano${pctTxt ? `, o equivalente a ${pctTxt}` : ''}.`
         : `${pctTxt}.`;
-      mil = `<div class="sec"><h3>Gasto militar ${yr(p, p.mil != null ? 'mil' : 'milPct')}</h3>
+      mil = `<div class="sec"><h3>Gasto militar ${yr(p, p.mil != null ? 'mil' : 'milPct')}${q('mil')}</h3>
         <div class="saldo">${txt}</div><div class="sub2">Fonte: SIPRI, via Banco Mundial</div></div>`;
     }
 
-    const rel = p.rel ? `<div class="sec"><h3>Religião predominante ${yr(p, 'rel')}</h3>
+    const rel = p.rel ? `<div class="sec"><h3>Religião predominante ${yr(p, 'rel')}${q('rel')}</h3>
         <div class="kv"><i style="background:${REL_COR[p.rel]}"></i><span>${esc(p.rel)}</span></div>
         ${p.relDet ? `<div class="sub2">${esc(p.relDet)}</div>` : ''}</div>` : '';
 
     const emp = p.emp && p.emp.length ? `<div class="sec"><h3>Principais empresas <span class="yr">curadoria manual</span></h3>
         <div class="chips">${p.emp.map(e => `<span>${esc(e)}</span>`).join('')}</div></div>` : '';
 
-    const trade = p.exp == null && p.imp == null ? '' : `<div class="sec"><h3>Comércio exterior de bens ${yr(p, 'exp')}</h3>
+    const trade = p.exp == null && p.imp == null ? '' : `<div class="sec"><h3>Comércio exterior de bens ${yr(p, 'exp')}${q('comercio')}</h3>
         ${hbar('Exportações', p.exp, 'var(--flow-out)')}${hbar('Importações', p.imp, 'var(--flow-in)')}
         ${p.saldo != null ? `<div class="saldo">Saldo: <b>${signedUsd(p.saldo)}</b> (${p.saldo >= 0 ? 'superávit' : 'déficit'})</div>` : ''}
         ${p.espelho ? '<div class="sub2">total estimado pela soma do que os parceiros declaram</div>' : ''}</div>`;
 
-    const prod = p.prod && p.prod.length ? `<div class="sec"><h3>O que mais exporta ${yr(p, 'parc')}</h3>${p.prod.map(x =>
+    const prod = p.prod && p.prod.length ? `<div class="sec"><h3>O que mais exporta ${yr(p, 'parc')}${q('prod')}</h3>${p.prod.map(x =>
         `<div class="hbar wide"><span class="lbl" title="${esc(x.nome)}">${esc(x.nome)}</span><span><span class="bar" style="display:block;width:${Math.max(2, x.pct / p.prod[0].pct * 100).toFixed(1)}%;background:var(--flow-out)"></span></span><span class="num">${x.pct}%</span></div>`).join('')}</div>` : '';
 
     return `
