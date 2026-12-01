@@ -22,6 +22,18 @@ _(máximo de 3 itens)_
 - [x] O `check-data.mjs` confere os campos novos.
 - [x] Depende de A-12.
 
+### A-16 · Explicações dos demais indicadores
+- **Porte:** P · **Modelo:** Sonnet 5.5
+- **Branch:** `loop/a-16-explicacoes-demais-indicadores`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/17
+- **O que faz:** o botão "?" passa a existir também em economia, comércio, energia, conflitos, religião e gasto militar, no perfil e na legenda, com os 15 textos da C-03 conferidos e três deles corrigidos.
+- **Como testar:** abrir o Brasil e tocar no "?" de "PIB nominal", de "Comércio exterior de bens" e de "Violência organizada"; escolher a camada "Eletricidade de baixo carbono" e tocar no "?" da legenda.
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Fable 5.2 (conferência das fontes, correções e conferência no navegador)
+- [x] Os textos de `codex/entregas/C-03-conceitos.json` entram em `atlas/data/conceitos.json`, depois de conferidos.
+- [x] O botão "?" aparece nos indicadores correspondentes do perfil e na legenda das camadas. As camadas "Produção de petróleo" e "Produção de gás natural" ficaram sem "?" na legenda, porque nenhum texto entregue descreve essas camadas.
+- [x] Depende de A-11.
+- [x] Depende de C-03.
+
 ## Prontas
 
 ### A-14 · Corrigir chefes de governo e partidos
@@ -39,14 +51,6 @@ Mostrar como o governo é escolhido e quando pode mudar.
 - [ ] O perfil mostra a forma de governo, como o governante chega ao cargo, a última eleição e a próxima prevista.
 - [ ] Uma lista das eleições dos próximos 12 meses, com link para cada país.
 - [ ] Depende de C-02.
-
-### A-16 · Explicações dos demais indicadores
-- **Porte:** P · **Modelo:** Sonnet 5.5
-Levar o botão "?" para economia, comércio, energia, conflitos, religião e gasto militar.
-- [ ] Os textos de `codex/entregas/C-03-conceitos.json` entram em `atlas/data/conceitos.json`, depois de conferidos.
-- [ ] O botão "?" aparece nos indicadores correspondentes do perfil e na legenda das camadas.
-- [ ] Depende de A-11.
-- [ ] Depende de C-03.
 
 ### A-17 · Ícone e imagem de compartilhamento
 - **Porte:** P · **Modelo:** Sonnet 5.5
@@ -111,6 +115,8 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Espectro político mais completo: usar o V-Party (V-Dem) para os 36 países sem dado e para atualizar a base de 2019.
 - Sanções e embargos em vigor (falta achar fonte pública estruturada).
 - Risco de tensão política na escala oficial: hoje o Atlas converte por conta própria a estimativa do Banco Mundial (de −2,5 a +2,5); o Banco já publica uma nota de 0 a 100, a mesma usada em corrupção e Estado de direito. Trocar muda os números e as faixas do risco. (surgiu na A-13)
+- Explicação própria para as camadas "Produção de petróleo" e "Produção de gás natural", que ficaram sem "?" na legenda. (surgiu na A-16)
+- Os textos das explicações citam números de exemplo (Brasil 2025, Ucrânia 11/2025 a 10/2026) que envelhecem a cada coleta nova: o verificador poderia avisar quando um exemplo deixa de bater com o `data.js`. (surgiu na A-16)
 
 ## Feito
 
