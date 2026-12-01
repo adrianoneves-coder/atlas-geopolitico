@@ -89,9 +89,11 @@ Quem implementa e quem revisa depende do porte anotado no item do backlog:
 
 ### Painel
 
-A Central de Projetos é uma página privada no claude.ai, que o usuário acompanha também pelo celular. No topo ela mostra o que espera por ele (PR para aprovar, pergunta para responder); abaixo, a situação das tarefas, o que foi entregue, a fila do loop e a do Codex: https://claude.ai/artifact/QTa3fJL7KrDSa7aFZvAc4t
+A Central de Projetos é uma página privada no claude.ai, que o usuário acompanha também pelo celular. No topo ela mostra o que ele está aprovando (PR para aprovar, pergunta para responder); abaixo, o que está em aberto e por quê, as próximas implementações na ordem, o que ele já aprovou e os números: https://claude.ai/artifact/QTa3fJL7KrDSa7aFZvAc4t
 
-- `node tools/painel.mjs` lê o `BACKLOG.md`, o git e os PRs abertos (pelo `gh`) e gera `painel/tarefas.json`, `painel/entregas.json` e `painel/pendencias.json`.
+- `node tools/painel.mjs` lê o `BACKLOG.md`, o git e os PRs abertos com o corpo de cada um (pelo `gh`) e gera `painel/tarefas.json`, `painel/entregas.json` e `painel/pendencias.json`.
+- O cartão de aprovação sai do corpo do PR: a linha "O que muda" e as seções "Como testar", "Quem fez" e "Não testado" (ver "GitHub"). PR sem elas aparece só com o título e o botão.
+- "Em aberto" mostra item bloqueado, tarefa do Codex marcada como `parada` em "Com o Codex" e item da fila que depende de um dos dois. Tarefa do Codex com PR mesclado conta como entregue.
 - Para atualizar: gerar os arquivos, enviar os que mudaram para a página como arquivos de dados, apontar as fontes `tarefas`, `entregas` e `pendencias` para os arquivos novos e apagar os antigos.
 - Atualizar sempre que mudar o que espera o usuário: PR aberto ou mesclado, tarefa aprovada ou rejeitada, item bloqueado ou desbloqueado. Não só ao fim de cada volta do loop.
 - Todo PR aberto aparece no painel, inclusive os que não são de tarefa `A-xx` (mudança de fluxo, entrega do Codex). Item bloqueado aparece com a pergunta escrita em `- **Bloqueada:**`.
@@ -103,6 +105,7 @@ A Central de Projetos é uma página privada no claude.ai, que o usuário acompa
 O repositório é público e o Atlas é publicado pelo GitHub Pages a cada mudança de `atlas/` na `main` (`.github/workflows/pages.yml`). Os endereços estão em "Como rodar".
 
 - Um pull request por tarefa, aberto com `gh pr create --base main`. Título: `A-04 · Nome do item`. Corpo: o que faz, como testar, os critérios conferidos um por um, quem implementou e quem revisou, e o que não foi testado.
+- O corpo começa com `**O que muda:**` e uma frase para quem usa o produto, sem nome de arquivo nem termo de código. É o que o dono lê no cartão de aprovação do painel. As seções que o painel lê têm estes títulos: `## Como testar` (ou `## Como conferir`), `## Não testado` (ou `## Não verificado`) e `## Quem fez`, com uma linha `- Implementação: ...` e outra `- Revisão: ...`.
 - Cada PR roda `.github/workflows/verificar.yml` (sintaxe do JavaScript e verificador dos dados). PR com verificação vermelha não vai para "Aguardando validação".
 - O site só mostra o que já está na `main`. Tarefa em validação se confere pelo PR e pela captura de tela enviada no chat.
 - Como o repositório é público, nada de dado pessoal, chave ou caminho da máquina do usuário em commit, PR ou comentário. Os commits usam o e-mail `noreply` do GitHub configurado neste repositório.
