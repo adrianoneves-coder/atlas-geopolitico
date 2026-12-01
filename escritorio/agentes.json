@@ -1,0 +1,29 @@
+{
+  "agentes": [
+    {
+      "id": "claude",
+      "nome": "Claude",
+      "funcao": "engenharia",
+      "faz": "Constrói e confere no navegador, cuida da fila e do painel, escreve as tarefas dos outros agentes e revisa o que eles entregam.",
+      "branch": "loop/",
+      "acorda": "Sessão em loop no aplicativo do Claude."
+    },
+    {
+      "id": "codex",
+      "nome": "Codex",
+      "funcao": "pesquisa e arte",
+      "faz": "Pesquisa com fonte, redação e geração de imagem. Depois de entrar no loop, também a segunda revisão das tarefas de porte G.",
+      "branch": "codex/",
+      "acorda": "Tarefa agendada no aplicativo dele, criada pelo dono.",
+      "limite_de_uso": "No máximo 70% da janela de 5 horas."
+    },
+    {
+      "id": "dono",
+      "nome": "Dono",
+      "funcao": "aprova e homologa",
+      "faz": "Aprova pull request, responde pergunta e muda a prioridade da fila.",
+      "branch": null,
+      "acorda": "Painel e notificação."
+    }
+  ]
+}
