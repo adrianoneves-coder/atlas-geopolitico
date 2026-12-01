@@ -7,7 +7,8 @@ Protótipo estático: sem backend, sem build, sem framework, sem dependências i
 
 | Caminho | O que é |
 |---|---|
-| `atlas/index.html` | Página única. Carrega globe.gl e topojson por CDN. |
+| `atlas/index.html` | Página única. Carrega globe.gl e topojson de `atlas/vendor/`. |
+| `atlas/vendor/` | Bibliotecas, contorno dos países e imagem de fundo (cópias locais, versões no `LEIAME.md`). |
 | `atlas/js/app.js` | Toda a interface: camadas, globo, painéis, eventos. |
 | `atlas/js/data.js` | **Gerado.** Nunca editar à mão. |
 | `atlas/tools/build-data.mjs` | Baixa as fontes públicas e gera `data.js`. |
@@ -22,7 +23,7 @@ Protótipo estático: sem backend, sem build, sem framework, sem dependências i
 - Fora do Claude: `atlas/abrir-atlas.cmd`.
 - Na web (só o que já está na `main`): https://adrianoneves-coder.github.io/atlas-geopolitico/
 - Repositório: https://github.com/adrianoneves-coder/atlas-geopolitico
-- Precisa de internet (bibliotecas, contorno dos países e bandeiras vêm de CDN).
+- Funciona sem internet: bibliotecas, contorno dos países e imagem de fundo ficam em `atlas/vendor/`. Só as bandeiras vêm de CDN (`flagcdn.com`) e podem faltar.
 - Depuração no console: `window.__atlas` (`state`, `select('BR')`, `setLayer('gdp')`).
 
 ## Dados

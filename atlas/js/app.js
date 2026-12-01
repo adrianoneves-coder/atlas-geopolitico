@@ -210,8 +210,8 @@
     : tip(`${CONF[c.tipo].nome} — ${c.nome}`, `${nf(c.mortes)} mortes em 12 meses (UCDP)`, c.principais.join(' · '));
 
   async function initGlobe() {
-    if (typeof Globe === 'undefined' || typeof topojson === 'undefined') throw new Error('Bibliotecas do mapa não carregaram (sem internet?).');
-    const world = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r => {
+    if (typeof Globe === 'undefined' || typeof topojson === 'undefined') throw new Error('Os arquivos do mapa em vendor/ não carregaram.');
+    const world = await fetch('vendor/countries-110m.json').then(r => {
       if (!r.ok) throw new Error('Não consegui baixar o contorno dos países.');
       return r.json();
     });
@@ -220,7 +220,7 @@
 
     globe = new Globe($('#globe'))
       .backgroundColor('#05070c')
-      .backgroundImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png')
+      .backgroundImageUrl('vendor/night-sky.png')
       .showAtmosphere(true).atmosphereColor('#4c8fe0').atmosphereAltitude(0.17)
       .width(innerWidth).height(innerHeight)
       // países
@@ -1382,7 +1382,10 @@
     console.error(err);
     const el = $('#loading');
     el.classList.add('err');
-    el.textContent = `${err.message || 'Erro ao carregar o mapa.'} O protótipo precisa de internet para baixar o globo.`;
+    // o globo vem da pasta vendor/: o que impede a carga é a página aberta direto do arquivo ou a pasta faltando
+    const dica = location.protocol === 'file:' ? 'Aberto direto do arquivo, o navegador bloqueia os dados do mapa: use o atalho abrir-atlas.cmd.'
+      : 'Confira se a pasta vendor/ está junto do Atlas.';
+    el.textContent = `${err.message || 'Erro ao carregar o mapa.'} ${dica}`;
   }).then(applyHash);   // com o globo pronto: destaca o país do link e voa até ele
   addEventListener('popstate', applyHash);
 
