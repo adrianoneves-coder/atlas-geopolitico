@@ -120,6 +120,9 @@ const WB = {
   exp:   ['TX.VAL.MRCH.CD.WT', v => v / 1e9],
   imp:   ['TM.VAL.MRCH.CD.WT', v => v / 1e9],
   wgi:   ['GOV_WGI_PV.EST', v => v],
+  corr:  ['GOV_WGI_CC.SC', v => v],   // controle da corrupção: nota de 0 a 100 publicada pelo próprio WGI
+  lei:   ['GOV_WGI_RL.SC', v => v],   // Estado de direito, idem
+  efic:  ['GOV_WGI_GE.SC', v => v],   // eficácia do governo, idem
   fuelx: ['TX.VAL.FUEL.ZS.UN', v => v],   // combustíveis, % das exportações de bens
   fuelm: ['TM.VAL.FUEL.ZS.UN', v => v],   // combustíveis, % das importações de bens
   mil:    ['MS.MIL.XPND.CD', v => v / 1e9],   // gasto militar em US$ (dado do SIPRI)
@@ -757,6 +760,7 @@ async function main() {
     for (const k of ['pop', 'gdp', 'mcap', 'exp', 'imp', 'mil']) if (p[k] != null) o[k] = sig(p[k], 4);
     if (p.milPct != null) o.milPct = round(p.milPct, 2);
     if (p.gdppc != null) o.gdppc = Math.round(p.gdppc);
+    for (const k of ['corr', 'lei', 'efic']) if (p[k] != null) o[k] = Math.round(p[k]);
     for (const k of ['risco', 'wgi', 'alin', 'voto', 'pol', 'gov', 'regime', 'dem', 'rel', 'relPct', 'relDet', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb']) if (p[k] != null) o[k] = k === 'wgi' ? round(p[k], 2) : p[k];
     if (p.fmi) o.fmi = true;
     if (p.expEspelho) o.espelho = true;
@@ -777,6 +781,7 @@ async function main() {
     fontes: [
       { o: 'PIB, PIB per capita, população, valor da bolsa, exportações e importações', f: 'Banco Mundial — World Development Indicators', u: 'https://data.worldbank.org/' },
       { o: 'Risco de tensão política', f: 'Banco Mundial — Worldwide Governance Indicators (estabilidade política)', u: 'https://www.worldbank.org/en/publication/worldwide-governance-indicators' },
+      { o: 'Controle da corrupção, Estado de direito e eficácia do governo', f: 'Banco Mundial — Worldwide Governance Indicators (nota de 0 a 100)', u: 'https://www.worldbank.org/en/publication/worldwide-governance-indicators' },
       { o: 'Alinhamento EUA ↔ China', f: 'Bailey, Strezhnev e Voeten — concordância de votos na Assembleia Geral da ONU', u: 'https://doi.org/10.7910/DVN/LEJUQZ' },
       { o: 'Rotas de comércio, parceiros e setores exportados', f: 'UN Comtrade, via WITS (Banco Mundial)', u: 'https://wits.worldbank.org/' },
       { o: 'Zonas de conflito', f: 'UCDP Candidate Events Dataset (Uppsala)', u: 'https://ucdp.uu.se/downloads/' },
@@ -797,8 +802,8 @@ async function main() {
 
   const cob = k => lista.filter(p => p[k] != null).length;
   log('--- cobertura (de ' + lista.length + ' países) ---');
-  for (const k of ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem']) log(`  ${k.padEnd(8)} ${cob(k)}`);
-  await fs.writeFile(path.join(CACHE, 'cobertura.json'), JSON.stringify(Object.fromEntries(['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem'].map(k => [k, cob(k)])), null, 1));
+  for (const k of ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem', 'corr', 'lei', 'efic']) log(`  ${k.padEnd(8)} ${cob(k)}`);
+  await fs.writeFile(path.join(CACHE, 'cobertura.json'), JSON.stringify(Object.fromEntries(['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem', 'corr', 'lei', 'efic'].map(k => [k, cob(k)])), null, 1));
   log('OK → atlas/js/data.js');
 }
 main().catch(e => { console.error('FALHOU:', e); process.exit(1); });
