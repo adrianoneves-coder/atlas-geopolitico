@@ -9,16 +9,20 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-## Prontas
-
 ### A-13 · Corrupção e Estado de direito
 - **Porte:** G · **Modelo:** Fable 5.2
-Três medidas de qualidade do governo que faltam no perfil.
-- [ ] Novos campos via `build-data.mjs`: controle da corrupção, Estado de direito e eficácia do governo (Worldwide Governance Indicators, Banco Mundial), com ano e fonte em `meta.fontes`.
-- [ ] Aparecem no perfil, na seção "Política", como medidores com rótulo em palavras, e no comparador.
-- [ ] Camada "Controle da corrupção" no grupo "Sociedade e política", com legenda e ranking.
-- [ ] O `check-data.mjs` confere os campos novos.
-- [ ] Depende de A-12.
+- **Branch:** `loop/a-13-corrupcao-estado-de-direito`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/15
+- **O que faz:** controle da corrupção, Estado de direito e eficácia do governo (nota de 0 a 100 do Banco Mundial) aparecem no perfil e no comparador, e a corrupção ganha uma camada com ranking.
+- **Como testar:** escolher a camada "Controle da corrupção" em "Sociedade e política" e ver o ranking; abrir o Brasil e rolar a seção "Política" até os três medidores novos; clicar no "?" de um deles; abrir Taiwan e ver "sem dado".
+- **Feito por:** Fable 5.2 (implementação e conferência no navegador), Opus 5.5 (revisão)
+- [x] Novos campos via `build-data.mjs`: controle da corrupção, Estado de direito e eficácia do governo (Worldwide Governance Indicators, Banco Mundial), com ano e fonte em `meta.fontes`.
+- [x] Aparecem no perfil, na seção "Política", como medidores com rótulo em palavras, e no comparador.
+- [x] Camada "Controle da corrupção" no grupo "Sociedade e política", com legenda e ranking.
+- [x] O `check-data.mjs` confere os campos novos.
+- [x] Depende de A-12.
+
+## Prontas
 
 ### A-14 · Corrigir chefes de governo e partidos
 - **Porte:** G · **Modelo:** Fable 5.2
@@ -106,6 +110,7 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Modo quiz: adivinhar o país pelo indicador.
 - Espectro político mais completo: usar o V-Party (V-Dem) para os 36 países sem dado e para atualizar a base de 2019.
 - Sanções e embargos em vigor (falta achar fonte pública estruturada).
+- Risco de tensão política na escala oficial: hoje o Atlas converte por conta própria a estimativa do Banco Mundial (de −2,5 a +2,5); o Banco já publica uma nota de 0 a 100, a mesma usada em corrupção e Estado de direito. Trocar muda os números e as faixas do risco. (surgiu na A-13)
 
 ## Feito
 
