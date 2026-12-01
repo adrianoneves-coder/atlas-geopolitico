@@ -105,7 +105,7 @@ Atenção às datas que a própria linha diz serem incertas:
 - **Sudão do Sul:** a observação diz que a eleição pode ser adiada de novo.
 - **Haiti:** as datas já foram adiadas várias vezes.
 - **Camarões:** a data de 07/02/2027 e o decreto vêm de resultados de busca; a página lida só dá a janela de 29 de janeiro a 19 de abril de 2027.
-- **Burundi:** a data de 03/05/2027 vem de resultados de busca; a fonte registrada é o diretório da CIA, que não traz a data.
+- **Burundi:** a data de 03/05/2027 vem de resultados de busca, segundo a observação; a única fonte registrada é o diretório da CIA.
 - **Eslováquia:** "setembro de 2027" é fala do primeiro-ministro Fico, de fevereiro de 2026, vista em resultado de busca; em setembro de 2026 discutia-se eleição antecipada.
 - **Somália:** a data de 15/05/2027 e o mandato de 5 anos vêm de resultados de busca (AFP, Reuters), não abertos; o mandato está em disputa.
 - **Finlândia, Palestina, Argentina:** só Wikipedia. A tentativa de conferir a Finlândia em fonte oficial falhou (ver "Conferência por amostragem").
@@ -131,19 +131,19 @@ Fora dos 12 meses, o arquivo registra eleições em 2028 (18 países), 2029 (25)
 
 ## Países sem eleição prevista ou com eleição adiada
 
-O arquivo tem 74 países com `proximaEleicao` nula (contagem por script). A separação em dois grupos abaixo é leitura das observações por quem redigiu, não resultado de script: no grupo (a) só entram os países em que a observação diz que não há eleição nacional ou que não há eleição prevista.
+O arquivo tem 74 países com `proximaEleicao` nula (contagem por script). A separação em dois grupos abaixo é leitura das observações por quem redigiu, não resultado de script: no grupo (a) entram os países em que o governo não saiu de eleição nacional e a observação não aponta nenhum ciclo eleitoral em curso (não há eleição nacional, o parlamento foi dissolvido, ou o país está em transição ou em guerra sem data). Onde houve eleição recente ou há conselho ou parlamento eleito com ciclo, o país está no grupo (b).
 
-### (a) A observação diz que não há eleição nacional ou que nenhuma está prevista: 14
+### (a) O governo não saiu de eleição e a observação não aponta ciclo eleitoral em curso: 14
 
 - **Arábia Saudita:** sem eleições nacionais nem partidos; Conselho Consultivo nomeado pelo rei.
 - **Brunei:** o governo não sai de eleição; Conselho Legislativo nomeado (a página lida vai até 2007).
 - **Kuwait:** em 10/05/2024 o emir dissolveu a Assembleia e suspendeu artigos da Constituição por até quatro anos; sem eleição prevista confirmada.
 - **Afeganistão:** emirado sem escrutínio desde 2021.
-- **Burkina Faso:** governo saído do golpe; transição prorrogada por 5 anos segundo a Wikipedia, sem data de fim.
-- **Iêmen:** última presidencial em 2012 e última legislativa em 2003; país dividido.
+- **Burkina Faso:** o governo não saiu de eleição; a última eleição geral listada é de 2020, e a transição foi prorrogada por 5 anos segundo a Wikipedia, sem data de fim confirmada.
+- **Iêmen:** o governo não saiu de eleição; última presidencial em 2012 e última legislativa em 2003; país dividido.
 - **Mali:** partidos dissolvidos em 14/05/2025; a eleição de 2022 foi adiada e não há outra prevista nas fontes lidas.
-- **Níger:** governo saído do golpe; a duração da transição não aparece e não há eleição prevista confirmada.
-- **Sudão:** transição militar em guerra civil; nenhuma data encontrada.
+- **Níger:** o governo não saiu de eleição (a última é de 2020-21); a duração da transição não aparece e não há eleição prevista confirmada.
+- **Sudão:** o governo não saiu de eleição; transição militar em guerra civil, e nenhuma data de eleição foi encontrada.
 - **China:** não há eleição nacional que defina o governo.
 - **Eritreia:** sem eleições nacionais desde a independência.
 - **Líbia:** eleições de 24/12/2021 adiadas sem data.
@@ -207,7 +207,7 @@ Fora da amostra, a página da ONU sobre territórios não autônomos foi aberta 
 - **Forma de governo e `mesmaPessoa`:** não foram conferidos na constituição de nenhum país.
 - **Fatos de trecho de busca:** 49 países têm observação que cita resultado de busca sem abrir a página.
 - **Saara Ocidental:** a única fonte é a página da ONU, que confirma só a condição de território não autônomo; os demais campos são nulos.
-- **Nulos sem motivo na observação:** em 34 países `mandato.anos` é nulo e a observação não fala de mandato, prazo ou duração (contagem por script): Afeganistão, Arábia Saudita, Belize, Bósnia e Herzegovina, Brunei, Catar, Emirados Árabes Unidos, Eritreia, Geórgia, Groenlândia, Haiti, Iêmen, Ilhas Salomão, Índia, Israel, Jordânia, Kuwait, Letônia, Líbano, Líbia, Macedônia do Norte, Madagascar, Marrocos, Montenegro, Nepal, Omã, Papua-Nova Guiné, Rússia, Sérvia, Sudão, Taiwan, Territórios Franceses do Sul, Ucrânia, Vietnã. O enunciado pede o motivo de cada nulo; aqui ele falta. `mesmaPessoa` é nulo em Burundi, Saara Ocidental e Tadjiquistão (os três explicados).
+- **Nulos sem motivo na observação:** em 34 países `mandato.anos` é nulo e a observação não fala de mandato, prazo ou duração (contagem por script): Afeganistão, Arábia Saudita, Belize, Bósnia e Herzegovina, Brunei, Catar, Emirados Árabes Unidos, Eritreia, Geórgia, Groenlândia, Haiti, Iêmen, Ilhas Salomão, Índia, Israel, Jordânia, Kuwait, Letônia, Líbano, Líbia, Macedônia do Norte, Madagascar, Marrocos, Montenegro, Nepal, Omã, Papua-Nova Guiné, Rússia, Sérvia, Sudão, Taiwan, Territórios Franceses do Sul, Ucrânia, Vietnã. O enunciado pede o motivo de cada nulo na observação; nesses países ele não está lá (no Afeganistão aparece em `comoChega`: "por prazo indefinido"). `mesmaPessoa` é nulo em Burundi, Saara Ocidental e Tadjiquistão (os três explicados).
 - **Sérvia depois de 25/10/2026:** a pesquisa registra que o governo não estava formado; o site do governo (srbija.gov.rs) deu erro 500 e não se conferiu quem é o primeiro-ministro depois dessa eleição.
 - **Finlândia:** os sites oficiais pedem verificação anti-robô, que não foi contornada; a data de 18/04/2027 segue só com Wikipedia.
 - **Contradição não resolvida no Níger:** a Wikipedia sobre a política do país lista o cargo de primeiro-ministro como vago, enquanto o arquivo registra que Tiani nomeou o PM.
@@ -237,4 +237,4 @@ node -e "const d=require('./codex/entregas/C-02-governo-eleicoes.json');const c=
 
 Para conferir as datas: reabrir as fontes dos países com eleição mais próxima (Gâmbia, Sudão do Sul, Sérvia, Nigéria, Quirguistão, El Salvador, Fiji, Camarões), que são as que mais mudam, e comparar com `proximaEleicao` e `fontes[].lidaEm`.
 
-Na seção "Países sem eleição prevista", o total de 74 é contagem por script; a separação em 14 e 60 é leitura das observações.
+Na seção "Países sem eleição prevista", o total de 74 é contagem por script; a separação em 14 e 60 é leitura das observações, pelo critério dito na seção.
