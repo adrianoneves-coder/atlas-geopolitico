@@ -1,0 +1,2292 @@
+[
+ {
+  "a2": "AF",
+  "a3": "AFG",
+  "nome": "Afeganistão",
+  "gov": {
+   "chefe": "Mohammad Hasan Akhund",
+   "cargo": "chefe de governo",
+   "partido": "Taliban",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.7
+ },
+ {
+  "a2": "ZA",
+  "a3": "ZAF",
+  "nome": "África do Sul",
+  "gov": {
+   "chefe": "Cyril Ramaphosa",
+   "cargo": "chefe de governo",
+   "partido": "Congresso Nacional Africano",
+   "base": "Global Party Survey 2019",
+   "eco": -0.39,
+   "soc": -0.4,
+   "n": 26
+  },
+  "pol": -0.39
+ },
+ {
+  "a2": "AL",
+  "a3": "ALB",
+  "nome": "Albânia",
+  "gov": {
+   "chefe": "Edi Rama",
+   "cargo": "chefe de governo",
+   "partido": "Partido Socialista da Albânia",
+   "base": "Global Party Survey 2019",
+   "eco": 0.28,
+   "soc": -0.62,
+   "n": 13
+  },
+  "pol": -0.17
+ },
+ {
+  "a2": "DE",
+  "a3": "DEU",
+  "nome": "Alemanha",
+  "gov": {
+   "chefe": "Friedrich Merz",
+   "cargo": "chefe de governo",
+   "partido": "União Democrata-Cristã",
+   "base": "Global Party Survey 2019",
+   "eco": 0.38,
+   "soc": 0.5,
+   "n": 20
+  },
+  "pol": 0.44
+ },
+ {
+  "a2": "AO",
+  "a3": "AGO",
+  "nome": "Angola",
+  "gov": {
+   "chefe": "João Lourenço",
+   "cargo": "chefe de governo",
+   "partido": "Movimento Popular de Libertação de Angola",
+   "base": "Global Party Survey 2019",
+   "eco": -0.3,
+   "soc": 0.64,
+   "n": 10
+  },
+  "pol": 0.17
+ },
+ {
+  "a2": "SA",
+  "a3": "SAU",
+  "nome": "Arábia Saudita",
+  "gov": {
+   "chefe": "Salman bin Abdalaziz Al Saud",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "DZ",
+  "a3": "DZA",
+  "nome": "Argélia",
+  "gov": {
+   "chefe": "Abdelmadjid Tebboune",
+   "cargo": "chefe de Estado",
+   "partido": "Frente de Libertação Nacional",
+   "base": "Global Party Survey 2019",
+   "eco": -0.4,
+   "soc": 0.43,
+   "n": 10
+  },
+  "pol": 0.01
+ },
+ {
+  "a2": "AR",
+  "a3": "ARG",
+  "nome": "Argentina",
+  "gov": {
+   "chefe": "Javier Milei",
+   "cargo": "chefe de governo",
+   "partido": "A Liberdade Avança",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.7
+ },
+ {
+  "a2": "AM",
+  "a3": "ARM",
+  "nome": "Armênia",
+  "gov": {
+   "chefe": "Nikol Pashinyan",
+   "cargo": "chefe de governo",
+   "partido": "Contrato Civil",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0
+ },
+ {
+  "a2": "AU",
+  "a3": "AUS",
+  "nome": "Austrália",
+  "gov": {
+   "chefe": "Anthony Albanese",
+   "cargo": "chefe de governo",
+   "partido": "Partido Trabalhista Australiano",
+   "base": "Global Party Survey 2019",
+   "eco": -0.3,
+   "soc": -0.38,
+   "n": 15
+  },
+  "pol": -0.34
+ },
+ {
+  "a2": "AT",
+  "a3": "AUT",
+  "nome": "Áustria",
+  "gov": {
+   "chefe": "Christian Stocker",
+   "cargo": "chefe de governo",
+   "partido": "Partido Popular Austríaco",
+   "base": "Global Party Survey 2019",
+   "eco": 0.47,
+   "soc": 0.54,
+   "n": 23
+  },
+  "pol": 0.5
+ },
+ {
+  "a2": "AZ",
+  "a3": "AZE",
+  "nome": "Azerbaijão",
+  "gov": {
+   "chefe": "Ali Asadov",
+   "cargo": "chefe de governo",
+   "partido": "Partido Novo Azerbaijão",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": 0.48
+ },
+ {
+  "a2": "BS",
+  "a3": "BHS",
+  "nome": "Bahamas",
+  "gov": {
+   "chefe": "Philip Edward Davis",
+   "cargo": "chefe de governo",
+   "partido": "Partido Liberal Progressista",
+   "base": "Global Party Survey 2019",
+   "eco": -0.4,
+   "soc": 0.8,
+   "n": 5
+  },
+  "pol": 0.2
+ },
+ {
+  "a2": "BD",
+  "a3": "BGD",
+  "nome": "Bangladesh",
+  "gov": {
+   "chefe": "Tarique Rahman",
+   "cargo": "chefe de governo",
+   "partido": "Partido Nacionalista de Bangladesh",
+   "base": "Global Party Survey 2019",
+   "eco": 0.12,
+   "soc": 0.36,
+   "n": 12
+  },
+  "pol": 0.24
+ },
+ {
+  "a2": "BE",
+  "a3": "BEL",
+  "nome": "Bélgica",
+  "gov": {
+   "chefe": "Bart De Wever",
+   "cargo": "chefe de governo",
+   "partido": "Nova Aliança Flamenga",
+   "base": "Global Party Survey 2019",
+   "eco": 0.65,
+   "soc": 0.31,
+   "n": 16
+  },
+  "pol": 0.48
+ },
+ {
+  "a2": "BZ",
+  "a3": "BLZ",
+  "nome": "Belize",
+  "gov": {
+   "chefe": "Johnny Briceño",
+   "cargo": "chefe de governo",
+   "partido": "People's United Party",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "BJ",
+  "a3": "BEN",
+  "nome": "Benin",
+  "gov": {
+   "chefe": "Pascal Koupaki",
+   "cargo": "chefe de governo",
+   "partido": "Cowry Forces for an Emerging Benin",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": 0.15
+ },
+ {
+  "a2": "BY",
+  "a3": "BLR",
+  "nome": "Bielorrússia",
+  "gov": {
+   "chefe": "Alexandre Tourchine",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "BO",
+  "a3": "BOL",
+  "nome": "Bolívia",
+  "gov": {
+   "chefe": "Rodrigo Paz Pereira",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "BA",
+  "a3": "BIH",
+  "nome": "Bósnia e Herzegovina",
+  "gov": {
+   "chefe": "Borjana Krišto",
+   "cargo": "chefe de governo",
+   "partido": "Croatian Democratic Union of Bosnia and Herzegovina",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": 0.3
+ },
+ {
+  "a2": "BW",
+  "a3": "BWA",
+  "nome": "Botsuana",
+  "gov": {
+   "chefe": "Duma Boko",
+   "cargo": "chefe de Estado",
+   "partido": "Umbrella for Democratic Change",
+   "base": "Global Party Survey 2019",
+   "eco": -0.1,
+   "soc": -0.16,
+   "n": 7
+  },
+  "pol": -0.13
+ },
+ {
+  "a2": "BR",
+  "a3": "BRA",
+  "nome": "Brasil",
+  "gov": {
+   "chefe": "Luiz Inácio Lula da Silva",
+   "cargo": "chefe de governo",
+   "partido": "Partido dos Trabalhadores",
+   "base": "Global Party Survey 2019",
+   "eco": -0.51,
+   "soc": -0.7,
+   "n": 47
+  },
+  "pol": -0.61
+ },
+ {
+  "a2": "BN",
+  "a3": "BRN",
+  "nome": "Brunei",
+  "gov": {
+   "chefe": "Hassanal Bolkiah",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "BG",
+  "a3": "BGR",
+  "nome": "Bulgária",
+  "gov": {
+   "chefe": "Rumen Radev",
+   "cargo": "chefe de governo",
+   "partido": "Bulgária Progressista",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": 0.8
+ },
+ {
+  "a2": "BF",
+  "a3": "BFA",
+  "nome": "Burkina Faso",
+  "gov": {
+   "chefe": "Apollinaire Kyélem de Tambèla",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "BI",
+  "a3": "BDI",
+  "nome": "Burundi",
+  "gov": {
+   "chefe": "Gervais Ndirakobuca",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "BT",
+  "a3": "BTN",
+  "nome": "Butão",
+  "gov": {
+   "chefe": "Tshering Tobgay",
+   "cargo": "chefe de governo",
+   "partido": "People's Democratic Party (Bhutan)",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0
+ },
+ {
+  "a2": "CM",
+  "a3": "CMR",
+  "nome": "Camarões",
+  "gov": {
+   "chefe": "Joseph Dion Ngute",
+   "cargo": "chefe de governo",
+   "partido": "Reunião Democrática do Povo de Camarões",
+   "base": "Global Party Survey 2019",
+   "eco": 0,
+   "soc": 0.9,
+   "n": 7
+  },
+  "pol": 0.45
+ },
+ {
+  "a2": "KH",
+  "a3": "KHM",
+  "nome": "Camboja",
+  "gov": {
+   "chefe": "Hun Manet",
+   "cargo": "chefe de governo",
+   "partido": "Partido Popular de Camboja",
+   "base": "Global Party Survey 2019",
+   "eco": 0.03,
+   "soc": 0.63,
+   "n": 9
+  },
+  "pol": 0.33
+ },
+ {
+  "a2": "CA",
+  "a3": "CAN",
+  "nome": "Canadá",
+  "gov": {
+   "chefe": "Mark Carney",
+   "cargo": "chefe de governo",
+   "partido": "Partido Liberal do Canadá",
+   "base": "Global Party Survey 2019",
+   "eco": -0.28,
+   "soc": -0.48,
+   "n": 18
+  },
+  "pol": -0.38
+ },
+ {
+  "a2": "QA",
+  "a3": "QAT",
+  "nome": "Catar",
+  "gov": {
+   "chefe": "Mohammed bin Abdul Rahman Al Thani",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "KZ",
+  "a3": "KAZ",
+  "nome": "Cazaquistão",
+  "gov": {
+   "chefe": "Oljas Bektenov",
+   "cargo": "chefe de governo",
+   "partido": "Amanat",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.7
+ },
+ {
+  "a2": "TD",
+  "a3": "TCD",
+  "nome": "Chade",
+  "gov": {
+   "chefe": "Albert Pahimi Padacké",
+   "cargo": "chefe de governo",
+   "partido": "National Rally for Democracy in Chad",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": -0.4
+ },
+ {
+  "a2": "CL",
+  "a3": "CHL",
+  "nome": "Chile",
+  "gov": {
+   "chefe": "José Antonio Kast",
+   "cargo": "chefe de governo",
+   "partido": "Partido Republicano (Chile)",
+   "exPartido": true,
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.7
+ },
+ {
+  "a2": "CN",
+  "a3": "CHN",
+  "nome": "China",
+  "gov": {
+   "chefe": "Li Qiang",
+   "cargo": "chefe de governo",
+   "partido": "Partido Comunista da China",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": -0.7
+ },
+ {
+  "a2": "CY",
+  "a3": "CYP",
+  "nome": "Chipre",
+  "gov": {
+   "chefe": "Nikos Christodoulides",
+   "cargo": "chefe de governo",
+   "partido": "Unificação Democrata",
+   "exPartido": true,
+   "base": "Global Party Survey 2019",
+   "eco": 0.62,
+   "soc": 0.18,
+   "n": 15
+  },
+  "pol": 0.4
+ },
+ {
+  "a2": "CO",
+  "a3": "COL",
+  "nome": "Colômbia",
+  "gov": {
+   "chefe": "Abelardo de la Espriella",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "CG",
+  "a3": "COG",
+  "nome": "Congo",
+  "gov": {
+   "chefe": "Anatole Collinet Makosso",
+   "cargo": "chefe de governo",
+   "partido": "Partido Congolês do Trabalho",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "KP",
+  "a3": "PRK",
+  "nome": "Coreia do Norte",
+  "gov": {
+   "chefe": "Pak Thae-song",
+   "cargo": "chefe de governo",
+   "partido": "Partido dos Trabalhadores da Coreia",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -1
+ },
+ {
+  "a2": "KR",
+  "a3": "KOR",
+  "nome": "Coreia do Sul",
+  "gov": {
+   "chefe": "Lee Jae-myung",
+   "cargo": "chefe de Estado",
+   "partido": "Partido Democrático da Coreia",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0
+ },
+ {
+  "a2": "CI",
+  "a3": "CIV",
+  "nome": "Costa do Marfim",
+  "gov": {
+   "chefe": "Alassane Ouattara",
+   "cargo": "chefe de Estado",
+   "partido": "Partido Democrata da Costa do Marfim",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.35
+ },
+ {
+  "a2": "CR",
+  "a3": "CRI",
+  "nome": "Costa Rica",
+  "gov": {
+   "chefe": "Laura Fernández Delgado",
+   "cargo": "chefe de governo",
+   "partido": "Partido Povo Soberano",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": 0.7
+ },
+ {
+  "a2": "HR",
+  "a3": "HRV",
+  "nome": "Croácia",
+  "gov": {
+   "chefe": "Andrej Plenković",
+   "cargo": "chefe de governo",
+   "partido": "União Democrata Croata",
+   "base": "Global Party Survey 2019",
+   "eco": -0.03,
+   "soc": 0.8,
+   "n": 16
+  },
+  "pol": 0.38
+ },
+ {
+  "a2": "CU",
+  "a3": "CUB",
+  "nome": "Cuba",
+  "gov": {
+   "chefe": "Manuel Marrero Cruz",
+   "cargo": "chefe de governo",
+   "partido": "Partido Comunista de Cuba",
+   "base": "Global Party Survey 2019",
+   "eco": -0.88,
+   "soc": 0.15,
+   "n": 5
+  },
+  "pol": -0.37
+ },
+ {
+  "a2": "DK",
+  "a3": "DNK",
+  "nome": "Dinamarca",
+  "gov": {
+   "chefe": "Mette Frederiksen",
+   "cargo": "chefe de governo",
+   "partido": "Partido Social-Democrata",
+   "base": "Global Party Survey 2019",
+   "eco": -0.33,
+   "soc": -0.31,
+   "n": 14
+  },
+  "pol": -0.32
+ },
+ {
+  "a2": "DJ",
+  "a3": "DJI",
+  "nome": "Djibuti",
+  "gov": {
+   "chefe": "Abdoulkader Kamil Mohamed",
+   "cargo": "chefe de governo",
+   "partido": "People's Rally for Progress"
+  },
+  "pol": null
+ },
+ {
+  "a2": "EG",
+  "a3": "EGY",
+  "nome": "Egito",
+  "gov": {
+   "chefe": "Moustafa Madbouly",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "SV",
+  "a3": "SLV",
+  "nome": "El Salvador",
+  "gov": {
+   "chefe": "Nayib Bukele",
+   "cargo": "chefe de governo",
+   "partido": "Nuevas Ideas",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.35
+ },
+ {
+  "a2": "AE",
+  "a3": "ARE",
+  "nome": "Emirados Árabes Unidos",
+  "gov": {
+   "chefe": "Mohammed bin Rashid Al Maktoum",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "EC",
+  "a3": "ECU",
+  "nome": "Equador",
+  "gov": {
+   "chefe": "Daniel Noboa",
+   "cargo": "chefe de governo",
+   "partido": "Ação Democrática Nacional (Equador)",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "ER",
+  "a3": "ERI",
+  "nome": "Eritreia",
+  "gov": {
+   "chefe": "Isaias Afewerki",
+   "cargo": "chefe de governo",
+   "partido": "Frente Popular pela Democracia e Justiça",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": -0.9
+ },
+ {
+  "a2": "SK",
+  "a3": "SVK",
+  "nome": "Eslováquia",
+  "gov": {
+   "chefe": "Robert Fico",
+   "cargo": "chefe de governo",
+   "partido": "Direção—Social-Democracia",
+   "base": "Global Party Survey 2019",
+   "eco": -0.36,
+   "soc": 0.56,
+   "n": 12
+  },
+  "pol": 0.1
+ },
+ {
+  "a2": "SI",
+  "a3": "SVN",
+  "nome": "Eslovênia",
+  "gov": {
+   "chefe": "Janez Janša",
+   "cargo": "chefe de governo",
+   "partido": "Partido Democrático Esloveno",
+   "base": "Global Party Survey 2019",
+   "eco": 0.66,
+   "soc": 0.83,
+   "n": 18
+  },
+  "pol": 0.75
+ },
+ {
+  "a2": "ES",
+  "a3": "ESP",
+  "nome": "Espanha",
+  "gov": {
+   "chefe": "Pedro Sánchez",
+   "cargo": "chefe de governo",
+   "partido": "Partido Socialista Operário Espanhol",
+   "base": "Global Party Survey 2019",
+   "eco": -0.2,
+   "soc": -0.48,
+   "n": 93
+  },
+  "pol": -0.34
+ },
+ {
+  "a2": "SZ",
+  "a3": "SWZ",
+  "nome": "Essuatíni",
+  "gov": {
+   "chefe": "Russell Dlamini",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "US",
+  "a3": "USA",
+  "nome": "Estados Unidos",
+  "gov": {
+   "chefe": "Donald Trump",
+   "cargo": "chefe de governo",
+   "partido": "Partido Republicano",
+   "base": "Global Party Survey 2019",
+   "eco": 0.64,
+   "soc": 0.66,
+   "n": 50
+  },
+  "pol": 0.65
+ },
+ {
+  "a2": "EE",
+  "a3": "EST",
+  "nome": "Estônia",
+  "gov": {
+   "chefe": "Kristen Michal",
+   "cargo": "chefe de governo",
+   "partido": "Partido Reformista Estónio",
+   "base": "Global Party Survey 2019",
+   "eco": 0.46,
+   "soc": -0.57,
+   "n": 15
+  },
+  "pol": -0.05
+ },
+ {
+  "a2": "ET",
+  "a3": "ETH",
+  "nome": "Etiópia",
+  "gov": {
+   "chefe": "Abiy Ahmed Ali",
+   "cargo": "chefe de governo",
+   "partido": "Frente Democrática Revolucionária do Povo Etíope",
+   "base": "Global Party Survey 2019",
+   "eco": -0.29,
+   "soc": 0.55,
+   "n": 10
+  },
+  "pol": 0.13
+ },
+ {
+  "a2": "FJ",
+  "a3": "FJI",
+  "nome": "Fiji",
+  "gov": {
+   "chefe": "Sitiveni Rabuka",
+   "cargo": "chefe de governo",
+   "partido": "Soqosoqo ni Vakavulewa ni Taukei",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.7
+ },
+ {
+  "a2": "PH",
+  "a3": "PHL",
+  "nome": "Filipinas",
+  "gov": {
+   "chefe": "Bongbong Marcos",
+   "cargo": "chefe de governo",
+   "partido": "Partido Federal ng Pilipinas",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": -0.4
+ },
+ {
+  "a2": "FI",
+  "a3": "FIN",
+  "nome": "Finlândia",
+  "gov": {
+   "chefe": "Petteri Orpo",
+   "cargo": "chefe de governo",
+   "partido": "Partido da Coligação Nacional",
+   "base": "Global Party Survey 2019",
+   "eco": 0.64,
+   "soc": 0.76,
+   "n": 11
+  },
+  "pol": 0.7
+ },
+ {
+  "a2": "FR",
+  "a3": "FRA",
+  "nome": "França",
+  "gov": {
+   "chefe": "Sébastien Lecornu",
+   "cargo": "chefe de governo",
+   "partido": "Renaissance",
+   "base": "Global Party Survey 2019",
+   "eco": 0.34,
+   "soc": -0.34,
+   "n": 18
+  },
+  "pol": 0
+ },
+ {
+  "a2": "GA",
+  "a3": "GAB",
+  "nome": "Gabão",
+  "gov": {
+   "chefe": "Raymond Ndong Sima",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "GM",
+  "a3": "GMB",
+  "nome": "Gâmbia",
+  "gov": {
+   "chefe": "Adama Barrow",
+   "cargo": "chefe de governo",
+   "partido": "UDP",
+   "exPartido": true,
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "GH",
+  "a3": "GHA",
+  "nome": "Gana",
+  "gov": {
+   "chefe": "Nana Akufo-Addo",
+   "cargo": "chefe de governo",
+   "partido": "New Patriotic Party",
+   "base": "Global Party Survey 2019",
+   "eco": 0.53,
+   "soc": -0.07,
+   "n": 5
+  },
+  "pol": 0.23
+ },
+ {
+  "a2": "GE",
+  "a3": "GEO",
+  "nome": "Geórgia",
+  "gov": {
+   "chefe": "Irakli Kobakhidze",
+   "cargo": "chefe de governo",
+   "partido": "Sonho Georgiano - Geórgia Democrática",
+   "base": "Global Party Survey 2019",
+   "eco": -0.08,
+   "soc": 0.5,
+   "n": 9
+  },
+  "pol": 0.21
+ },
+ {
+  "a2": "GR",
+  "a3": "GRC",
+  "nome": "Grécia",
+  "gov": {
+   "chefe": "Kyriákos Mitsotákis",
+   "cargo": "chefe de governo",
+   "partido": "Nova Democracia",
+   "base": "Global Party Survey 2019",
+   "eco": 0.45,
+   "soc": 0.6,
+   "n": 14
+  },
+  "pol": 0.53
+ },
+ {
+  "a2": "GL",
+  "a3": "GRL",
+  "nome": "Groenlândia",
+  "gov": {
+   "chefe": "Jens-Frederik Nielsen",
+   "cargo": "chefe de governo",
+   "partido": "Democratas",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.35
+ },
+ {
+  "a2": "GT",
+  "a3": "GTM",
+  "nome": "Guatemala",
+  "gov": {
+   "chefe": "Bernardo Arévalo",
+   "cargo": "chefe de governo",
+   "partido": "Semilla Movement",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "GY",
+  "a3": "GUY",
+  "nome": "Guiana",
+  "gov": {
+   "chefe": "Mark Phillips",
+   "cargo": "chefe de governo",
+   "partido": "Partido Popular Progressista",
+   "base": "Global Party Survey 2019",
+   "eco": -0.2,
+   "soc": -0.2,
+   "n": 6
+  },
+  "pol": -0.2
+ },
+ {
+  "a2": "GN",
+  "a3": "GIN",
+  "nome": "Guiné",
+  "gov": {
+   "chefe": "Bah Oury",
+   "cargo": "chefe de governo",
+   "partido": "Union of Democratic Forces of Guinea",
+   "exPartido": true,
+   "base": "Global Party Survey 2019",
+   "eco": 0.7,
+   "soc": 0.1,
+   "n": 5
+  },
+  "pol": 0.4
+ },
+ {
+  "a2": "GQ",
+  "a3": "GNQ",
+  "nome": "Guiné Equatorial",
+  "gov": {
+   "chefe": "Teodoro Obiang Nguema Mbasogo",
+   "cargo": "chefe de Estado",
+   "partido": "Partido Democrático da Guiné Equatorial",
+   "base": "Global Party Survey 2019",
+   "eco": 0.27,
+   "soc": 0.77,
+   "n": 7
+  },
+  "pol": 0.52
+ },
+ {
+  "a2": "GW",
+  "a3": "GNB",
+  "nome": "Guiné-Bissau",
+  "gov": {
+   "chefe": "Umaro Sissoco Embaló",
+   "cargo": "chefe de Estado",
+   "partido": "Partido Africano para a Independência da Guiné e Cabo Verde",
+   "exPartido": true,
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": -0.6
+ },
+ {
+  "a2": "HT",
+  "a3": "HTI",
+  "nome": "Haiti",
+  "gov": {
+   "chefe": "Alix Didier Fils-Aimé",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "HN",
+  "a3": "HND",
+  "nome": "Honduras",
+  "gov": {
+   "chefe": "Nasry Asfura",
+   "cargo": "chefe de governo",
+   "partido": "Partido Nacional de Honduras",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.7
+ },
+ {
+  "a2": "HU",
+  "a3": "HUN",
+  "nome": "Hungria",
+  "gov": {
+   "chefe": "Péter Magyar",
+   "cargo": "chefe de governo",
+   "partido": "Partido Respeito e Liberdade",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.35
+ },
+ {
+  "a2": "YE",
+  "a3": "YEM",
+  "nome": "Iêmen",
+  "gov": {
+   "chefe": "Rashad al-Alimi",
+   "cargo": "chefe de Estado",
+   "partido": "Congresso Geral do Povo",
+   "base": "Global Party Survey 2019",
+   "eco": 0.4,
+   "soc": 0.9,
+   "n": 6
+  },
+  "pol": 0.65
+ },
+ {
+  "a2": "FK",
+  "a3": "FLK",
+  "nome": "Ilhas Malvinas",
+  "gov": {
+   "chefe": "Carlos III do Reino Unido",
+   "cargo": "chefe de Estado",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "SB",
+  "a3": "SLB",
+  "nome": "Ilhas Salomão",
+  "gov": {
+   "chefe": "Jeremiah Manele",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "IN",
+  "a3": "IND",
+  "nome": "Índia",
+  "gov": {
+   "chefe": "Narendra Modi",
+   "cargo": "chefe de governo",
+   "partido": "Partido do Povo Indiano",
+   "base": "Global Party Survey 2019",
+   "eco": 0.54,
+   "soc": 0.78,
+   "n": 43
+  },
+  "pol": 0.66
+ },
+ {
+  "a2": "ID",
+  "a3": "IDN",
+  "nome": "Indonésia",
+  "gov": {
+   "chefe": "Prabowo Subianto",
+   "cargo": "chefe de governo",
+   "partido": "Partido Gerindra",
+   "base": "Global Party Survey 2019",
+   "eco": -0.17,
+   "soc": 0.5,
+   "n": 11
+  },
+  "pol": 0.16
+ },
+ {
+  "a2": "IR",
+  "a3": "IRN",
+  "nome": "Irã",
+  "gov": {
+   "chefe": "Masoud Pezeshkian",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "IQ",
+  "a3": "IRQ",
+  "nome": "Iraque",
+  "gov": {
+   "chefe": "Nizar Amidi",
+   "cargo": "chefe de Estado",
+   "partido": "União Patriótica do Curdistão",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "IE",
+  "a3": "IRL",
+  "nome": "Irlanda",
+  "gov": {
+   "chefe": "Micheál Martin",
+   "cargo": "chefe de governo",
+   "partido": "Fianna Fáil",
+   "base": "Global Party Survey 2019",
+   "eco": 0.17,
+   "soc": 0.33,
+   "n": 24
+  },
+  "pol": 0.25
+ },
+ {
+  "a2": "IS",
+  "a3": "ISL",
+  "nome": "Islândia",
+  "gov": {
+   "chefe": "Kristrún Frostadóttir",
+   "cargo": "chefe de governo",
+   "partido": "Aliança Social Democrática",
+   "base": "Global Party Survey 2019",
+   "eco": -0.42,
+   "soc": -0.7,
+   "n": 15
+  },
+  "pol": -0.56
+ },
+ {
+  "a2": "IL",
+  "a3": "ISR",
+  "nome": "Israel",
+  "gov": {
+   "chefe": "Benjamin Netanyahu",
+   "cargo": "chefe de governo",
+   "partido": "Likud",
+   "base": "Global Party Survey 2019",
+   "eco": 0.64,
+   "soc": 0.53,
+   "n": 16
+  },
+  "pol": 0.58
+ },
+ {
+  "a2": "IT",
+  "a3": "ITA",
+  "nome": "Itália",
+  "gov": {
+   "chefe": "Giorgia Meloni",
+   "cargo": "chefe de governo",
+   "partido": "Irmãos de Itália",
+   "base": "ParlGov",
+   "eco": 0.18,
+   "soc": 0.7
+  },
+  "pol": 0.44
+ },
+ {
+  "a2": "JM",
+  "a3": "JAM",
+  "nome": "Jamaica",
+  "gov": {
+   "chefe": "Andrew Holness",
+   "cargo": "chefe de governo",
+   "partido": "Partido Trabalhista da Jamaica",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.35
+ },
+ {
+  "a2": "JP",
+  "a3": "JPN",
+  "nome": "Japão",
+  "gov": {
+   "chefe": "Sanae Takaichi",
+   "cargo": "chefe de governo",
+   "partido": "Partido Liberal Democrata",
+   "base": "Global Party Survey 2019",
+   "eco": 0.11,
+   "soc": 0.65,
+   "n": 15
+  },
+  "pol": 0.38
+ },
+ {
+  "a2": "JO",
+  "a3": "JOR",
+  "nome": "Jordânia",
+  "gov": {
+   "chefe": "Jafar Hassan",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "KW",
+  "a3": "KWT",
+  "nome": "Kuwait",
+  "gov": {
+   "chefe": "Sabah Al-Khalid Al-Sabah",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "LA",
+  "a3": "LAO",
+  "nome": "Laos",
+  "gov": {
+   "chefe": "Thongloun Sisoulith",
+   "cargo": "chefe de Estado",
+   "partido": "Partido Popular Revolucionário do Laos",
+   "base": "Global Party Survey 2019",
+   "eco": -0.4,
+   "soc": 0.74,
+   "n": 7
+  },
+  "pol": 0.17
+ },
+ {
+  "a2": "LS",
+  "a3": "LSO",
+  "nome": "Lesoto",
+  "gov": {
+   "chefe": "Sam Matekane",
+   "cargo": "chefe de governo",
+   "partido": "Revolution for Prosperity"
+  },
+  "pol": null
+ },
+ {
+  "a2": "LV",
+  "a3": "LVA",
+  "nome": "Letônia",
+  "gov": {
+   "chefe": "Andris Kulbergs",
+   "cargo": "chefe de governo",
+   "partido": "United List",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0
+ },
+ {
+  "a2": "LB",
+  "a3": "LBN",
+  "nome": "Líbano",
+  "gov": {
+   "chefe": "Nawaf Salam",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "LR",
+  "a3": "LBR",
+  "nome": "Libéria",
+  "gov": {
+   "chefe": "Joseph Boakai",
+   "cargo": "chefe de governo",
+   "partido": "Unity Party",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": 0.4
+ },
+ {
+  "a2": "LY",
+  "a3": "LBY",
+  "nome": "Líbia",
+  "gov": {
+   "chefe": "Abdulhamid Dabaiba",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "LT",
+  "a3": "LTU",
+  "nome": "Lituânia",
+  "gov": {
+   "chefe": "Mindaugas Sinkevičius",
+   "cargo": "chefe de governo",
+   "partido": "Partido Social Democrata da Lituânia",
+   "base": "Global Party Survey 2019",
+   "eco": -0.46,
+   "soc": -0.24,
+   "n": 10
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "LU",
+  "a3": "LUX",
+  "nome": "Luxemburgo",
+  "gov": {
+   "chefe": "Luc Frieden",
+   "cargo": "chefe de governo",
+   "partido": "Partido Popular Social Cristão",
+   "base": "ParlGov",
+   "eco": 0.34,
+   "soc": 0.5
+  },
+  "pol": 0.42
+ },
+ {
+  "a2": "MK",
+  "a3": "MKD",
+  "nome": "Macedônia do Norte",
+  "gov": {
+   "chefe": "Hristijan Mickoski",
+   "cargo": "chefe de governo",
+   "partido": "Organização Revolucionária Interna da Macedónia - Partido Democrático para a Unidade Nacional Macedónia",
+   "base": "Global Party Survey 2019",
+   "eco": 0,
+   "soc": 0.65,
+   "n": 7
+  },
+  "pol": 0.33
+ },
+ {
+  "a2": "MG",
+  "a3": "MDG",
+  "nome": "Madagascar",
+  "gov": {
+   "chefe": "Mamitiana Rajaonarison",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "MY",
+  "a3": "MYS",
+  "nome": "Malásia",
+  "gov": {
+   "chefe": "Anwar Ibrahim",
+   "cargo": "chefe de governo",
+   "partido": "People's Justice Party",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "MW",
+  "a3": "MWI",
+  "nome": "Malaui",
+  "gov": {
+   "chefe": "Lazarus Chakwera",
+   "cargo": "chefe de governo",
+   "partido": "Partido do Congresso do Malawi",
+   "base": "Global Party Survey 2019",
+   "eco": -0.16,
+   "soc": 0.7,
+   "n": 10
+  },
+  "pol": 0.27
+ },
+ {
+  "a2": "ML",
+  "a3": "MLI",
+  "nome": "Mali",
+  "gov": {
+   "chefe": "Abdoulaye Maïga",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "MA",
+  "a3": "MAR",
+  "nome": "Marrocos",
+  "gov": {
+   "chefe": "Fatima Ezzahra El Mansouri",
+   "cargo": "chefe de governo",
+   "partido": "Authenticity and Modernity Party",
+   "base": "Global Party Survey 2019",
+   "eco": 0.2,
+   "soc": -0.68,
+   "n": 8
+  },
+  "pol": -0.24
+ },
+ {
+  "a2": "MR",
+  "a3": "MRT",
+  "nome": "Mauritânia",
+  "gov": {
+   "chefe": "Mohamed Ould Ghazouani",
+   "cargo": "chefe de Estado",
+   "partido": "Union for the Republic",
+   "base": "Global Party Survey 2019",
+   "eco": 0.7,
+   "soc": 0.8,
+   "n": 5
+  },
+  "pol": 0.75
+ },
+ {
+  "a2": "MX",
+  "a3": "MEX",
+  "nome": "México",
+  "gov": {
+   "chefe": "Claudia Sheinbaum",
+   "cargo": "chefe de governo",
+   "partido": "Movimento Regeneração Nacional",
+   "base": "Global Party Survey 2019",
+   "eco": -0.47,
+   "soc": -0.23,
+   "n": 28
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "MM",
+  "a3": "MMR",
+  "nome": "Mianmar",
+  "gov": {
+   "chefe": "Min Aung Hlaing",
+   "cargo": "chefe de governo",
+   "partido": "Union Solidarity and Development Party",
+   "base": "Global Party Survey 2019",
+   "eco": -0.02,
+   "soc": 0.83,
+   "n": 12
+  },
+  "pol": 0.4
+ },
+ {
+  "a2": "MZ",
+  "a3": "MOZ",
+  "nome": "Moçambique",
+  "gov": {
+   "chefe": "Daniel Chapo",
+   "cargo": "chefe de Estado",
+   "partido": "Frente de Libertação de Moçambique",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.7
+ },
+ {
+  "a2": "MD",
+  "a3": "MDA",
+  "nome": "Moldávia",
+  "gov": {
+   "chefe": "Maia Sandu",
+   "cargo": "chefe de Estado",
+   "partido": "Partido Liberal Democrata da Moldávia",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": 0.53
+ },
+ {
+  "a2": "MN",
+  "a3": "MNG",
+  "nome": "Mongólia",
+  "gov": {
+   "chefe": "Ukhnaagiin Khürelsükh",
+   "cargo": "chefe de Estado",
+   "partido": "Partido Popular da Mongólia",
+   "base": "Global Party Survey 2019",
+   "eco": -0.26,
+   "soc": 0.25,
+   "n": 8
+  },
+  "pol": 0
+ },
+ {
+  "a2": "ME",
+  "a3": "MNE",
+  "nome": "Montenegro",
+  "gov": {
+   "chefe": "Milojko Spajić",
+   "cargo": "chefe de governo",
+   "partido": "Europa Agora!",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.35
+ },
+ {
+  "a2": "NA",
+  "a3": "NAM",
+  "nome": "Namíbia",
+  "gov": {
+   "chefe": "Elijah Ngurare",
+   "cargo": "chefe de governo",
+   "partido": "Organização do Povo do Sudoeste Africano",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.52
+ },
+ {
+  "a2": "NP",
+  "a3": "NPL",
+  "nome": "Nepal",
+  "gov": {
+   "chefe": "Pushpa Kamal Dahal",
+   "cargo": "chefe de governo",
+   "partido": "Partido Comunista do Nepal (Centro Maoísta)",
+   "base": "Global Party Survey 2019",
+   "eco": -0.76,
+   "soc": -0.05,
+   "n": 13
+  },
+  "pol": -0.4
+ },
+ {
+  "a2": "NI",
+  "a3": "NIC",
+  "nome": "Nicarágua",
+  "gov": {
+   "chefe": "Daniel Ortega",
+   "cargo": "chefe de governo",
+   "partido": "Frente Sandinista de Libertação Nacional",
+   "base": "Global Party Survey 2019",
+   "eco": -0.6,
+   "soc": -0.7,
+   "n": 5
+  },
+  "pol": -0.65
+ },
+ {
+  "a2": "NE",
+  "a3": "NER",
+  "nome": "Níger",
+  "gov": {
+   "chefe": "Ali Lamine Zeine",
+   "cargo": "chefe de governo",
+   "partido": "National Movement for the Development of Society",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": 0.6
+ },
+ {
+  "a2": "NG",
+  "a3": "NGA",
+  "nome": "Nigéria",
+  "gov": {
+   "chefe": "Bola Tinubu",
+   "cargo": "chefe de governo",
+   "partido": "Congresso de Todos os Progressistas",
+   "base": "Global Party Survey 2019",
+   "eco": 0,
+   "soc": 0.51,
+   "n": 11
+  },
+  "pol": 0.26
+ },
+ {
+  "a2": "NO",
+  "a3": "NOR",
+  "nome": "Noruega",
+  "gov": {
+   "chefe": "Jonas Gahr Støre",
+   "cargo": "chefe de governo",
+   "partido": "Partido Trabalhista Norueguês",
+   "base": "Global Party Survey 2019",
+   "eco": -0.31,
+   "soc": -0.38,
+   "n": 11
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "NC",
+  "a3": "NCL",
+  "nome": "Nova Caledônia",
+  "gov": {
+   "chefe": "Milakulo Tukumuli",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "NZ",
+  "a3": "NZL",
+  "nome": "Nova Zelândia",
+  "gov": {
+   "chefe": "Christopher Luxon",
+   "cargo": "chefe de governo",
+   "partido": "Partido Nacional da Nova Zelândia",
+   "base": "Global Party Survey 2019",
+   "eco": 0.48,
+   "soc": 0.37,
+   "n": 12
+  },
+  "pol": 0.42
+ },
+ {
+  "a2": "OM",
+  "a3": "OMN",
+  "nome": "Omã",
+  "gov": {
+   "chefe": "Haitham bin Tarik Al Said",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "NL",
+  "a3": "NLD",
+  "nome": "Países Baixos",
+  "gov": {
+   "chefe": "Rob Jetten",
+   "cargo": "chefe de governo",
+   "partido": "Democratas 66",
+   "base": "Global Party Survey 2019",
+   "eco": 0.2,
+   "soc": -0.75,
+   "n": 25
+  },
+  "pol": -0.27
+ },
+ {
+  "a2": "PS",
+  "a3": "PSE",
+  "nome": "Palestina",
+  "gov": {
+   "chefe": "Mahmoud Abbas",
+   "cargo": "chefe de Estado",
+   "partido": "Fatah",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "PA",
+  "a3": "PAN",
+  "nome": "Panamá",
+  "gov": {
+   "chefe": "José Raúl Mulino",
+   "cargo": "chefe de governo",
+   "partido": "Realizando Metas",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.35
+ },
+ {
+  "a2": "PG",
+  "a3": "PNG",
+  "nome": "Papua-Nova Guiné",
+  "gov": {
+   "chefe": "James Marape",
+   "cargo": "chefe de governo",
+   "partido": "Partido Pangu",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "PK",
+  "a3": "PAK",
+  "nome": "Paquistão",
+  "gov": {
+   "chefe": "Shehbaz Sharif",
+   "cargo": "chefe de governo",
+   "partido": "Liga Muçulmana do Paquistão-N",
+   "base": "Global Party Survey 2019",
+   "eco": 0.16,
+   "soc": 0.57,
+   "n": 16
+  },
+  "pol": 0.37
+ },
+ {
+  "a2": "PY",
+  "a3": "PRY",
+  "nome": "Paraguai",
+  "gov": {
+   "chefe": "Pedro Alliana",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "PE",
+  "a3": "PER",
+  "nome": "Peru",
+  "gov": {
+   "chefe": "Keiko Fujimori",
+   "cargo": "chefe de Estado",
+   "partido": "Fuerza Popular",
+   "base": "Global Party Survey 2019",
+   "eco": 0.47,
+   "soc": 0.7,
+   "n": 9
+  },
+  "pol": 0.58
+ },
+ {
+  "a2": "PL",
+  "a3": "POL",
+  "nome": "Polônia",
+  "gov": {
+   "chefe": "Donald Tusk",
+   "cargo": "chefe de governo",
+   "partido": "Plataforma Cívica",
+   "exPartido": true,
+   "base": "Global Party Survey 2019",
+   "eco": 0.53,
+   "soc": -0.17,
+   "n": 15
+  },
+  "pol": 0.18
+ },
+ {
+  "a2": "PR",
+  "a3": "PRI",
+  "nome": "Porto Rico",
+  "gov": {
+   "chefe": "Jenniffer González",
+   "cargo": "chefe de governo",
+   "partido": "Partido Republicano",
+   "base": "Global Party Survey 2019",
+   "eco": 0.64,
+   "soc": 0.66,
+   "n": 50
+  },
+  "pol": 0.65
+ },
+ {
+  "a2": "PT",
+  "a3": "PRT",
+  "nome": "Portugal",
+  "gov": {
+   "chefe": "Luís Montenegro",
+   "cargo": "chefe de governo",
+   "partido": "Partido Social Democrata",
+   "base": "ParlGov",
+   "eco": 0.37,
+   "soc": 0.4
+  },
+  "pol": 0.39
+ },
+ {
+  "a2": "KE",
+  "a3": "KEN",
+  "nome": "Quênia",
+  "gov": {
+   "chefe": "William Ruto",
+   "cargo": "chefe de governo",
+   "partido": "Jubilee Party of Kenya",
+   "exPartido": true,
+   "base": "Global Party Survey 2019",
+   "eco": 0.47,
+   "soc": 0.46,
+   "n": 9
+  },
+  "pol": 0.46
+ },
+ {
+  "a2": "KG",
+  "a3": "KGZ",
+  "nome": "Quirguistão",
+  "gov": {
+   "chefe": "Sooronbay Jeenbekov",
+   "cargo": "chefe de governo",
+   "partido": "Social Democratic Party of Kyrgyzstan",
+   "base": "Global Party Survey 2019",
+   "eco": -0.1,
+   "soc": 0.6,
+   "n": 7
+  },
+  "pol": 0.25
+ },
+ {
+  "a2": "CD",
+  "a3": "COD",
+  "nome": "RD Congo",
+  "gov": {
+   "chefe": "Sylvestre Ilunga",
+   "cargo": "chefe de governo",
+   "partido": "Partido Popular pela Reconstrução e Democracia",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": -0.4
+ },
+ {
+  "a2": "GB",
+  "a3": "GBR",
+  "nome": "Reino Unido",
+  "gov": {
+   "chefe": "Andy Burnham",
+   "cargo": "chefe de governo",
+   "partido": "Partido Trabalhista",
+   "base": "Global Party Survey 2019",
+   "eco": -0.57,
+   "soc": -0.51,
+   "n": 48
+  },
+  "pol": -0.54
+ },
+ {
+  "a2": "CF",
+  "a3": "CAF",
+  "nome": "República Centro-Africana",
+  "gov": {
+   "chefe": "Félix Moloua",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "DO",
+  "a3": "DOM",
+  "nome": "República Dominicana",
+  "gov": {
+   "chefe": "Luis Abinader",
+   "cargo": "chefe de governo",
+   "partido": "Partido Revolucionário Moderno",
+   "base": "Global Party Survey 2019",
+   "eco": -0.3,
+   "soc": 0,
+   "n": 7
+  },
+  "pol": -0.15
+ },
+ {
+  "a2": "RO",
+  "a3": "ROU",
+  "nome": "Romênia",
+  "gov": {
+   "chefe": "Nicușor Dan",
+   "cargo": "chefe de Estado",
+   "partido": "Save Romania Union",
+   "exPartido": true,
+   "base": "Global Party Survey 2019",
+   "eco": 0.39,
+   "soc": -0.35,
+   "n": 24
+  },
+  "pol": 0.02
+ },
+ {
+  "a2": "RW",
+  "a3": "RWA",
+  "nome": "Ruanda",
+  "gov": {
+   "chefe": "Paul Kagame",
+   "cargo": "chefe de Estado",
+   "partido": "Frente Patriótica de Ruanda",
+   "base": "Global Party Survey 2019",
+   "eco": -0.12,
+   "soc": 0.63,
+   "n": 5
+  },
+  "pol": 0.26
+ },
+ {
+  "a2": "RU",
+  "a3": "RUS",
+  "nome": "Rússia",
+  "gov": {
+   "chefe": "Mikhail Mishustin",
+   "cargo": "chefe de governo",
+   "partido": "Rússia Unida",
+   "partidoManual": true,
+   "base": "Global Party Survey 2019",
+   "eco": -0.1,
+   "soc": 0.57,
+   "n": 16
+  },
+  "pol": 0.24
+ },
+ {
+  "a2": "EH",
+  "a3": "ESH",
+  "nome": "Saara Ocidental",
+  "gov": null,
+  "pol": null
+ },
+ {
+  "a2": "SN",
+  "a3": "SEN",
+  "nome": "Senegal",
+  "gov": {
+   "chefe": "Bassirou Diomaye Diakhar Faye",
+   "cargo": "chefe de governo",
+   "partido": "African Patriots of Senegal for Work, Ethics and Fraternity",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": -0.7
+ },
+ {
+  "a2": "SL",
+  "a3": "SLE",
+  "nome": "Serra Leoa",
+  "gov": {
+   "chefe": "Julius Maada Bio",
+   "cargo": "chefe de Estado",
+   "partido": "Partido Popular de Serra Leoa",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "RS",
+  "a3": "SRB",
+  "nome": "Sérvia",
+  "gov": {
+   "chefe": "Ana Brnabić",
+   "cargo": "chefe de Estado",
+   "partido": "Partido Progressista Sérvio",
+   "base": "Global Party Survey 2019",
+   "eco": 0.27,
+   "soc": 0.8,
+   "n": 6
+  },
+  "pol": 0.53
+ },
+ {
+  "a2": "SY",
+  "a3": "SYR",
+  "nome": "Síria",
+  "gov": {
+   "chefe": "Ahmed al-Sharaa",
+   "cargo": "chefe de Estado",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "SO",
+  "a3": "SOM",
+  "nome": "Somália",
+  "gov": {
+   "chefe": "Hamza Abdi Barre",
+   "cargo": "chefe de governo",
+   "partido": "Union for Peace and Development Party",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.35
+ },
+ {
+  "a2": "LK",
+  "a3": "LKA",
+  "nome": "Sri Lanka",
+  "gov": {
+   "chefe": "Anura Kumara Dissanayaka",
+   "cargo": "chefe de Estado",
+   "partido": "National People's Power / Janatha Vimukthi Peramuna",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.85
+ },
+ {
+  "a2": "SD",
+  "a3": "SDN",
+  "nome": "Sudão",
+  "gov": {
+   "chefe": "Abdalla Hamdok",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "SS",
+  "a3": "SSD",
+  "nome": "Sudão do Sul",
+  "gov": {
+   "chefe": "Salva Kiir Mayardit",
+   "cargo": "chefe de governo",
+   "partido": "Exército Popular de Libertação do Sudão"
+  },
+  "pol": null
+ },
+ {
+  "a2": "SE",
+  "a3": "SWE",
+  "nome": "Suécia",
+  "gov": {
+   "chefe": "Ulf Kristersson",
+   "cargo": "chefe de governo",
+   "partido": "Partido Moderado",
+   "base": "Global Party Survey 2019",
+   "eco": 0.55,
+   "soc": 0.18,
+   "n": 28
+  },
+  "pol": 0.36
+ },
+ {
+  "a2": "CH",
+  "a3": "CHE",
+  "nome": "Suíça",
+  "gov": {
+   "chefe": "Conselho Federal",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "SR",
+  "a3": "SUR",
+  "nome": "Suriname",
+  "gov": {
+   "chefe": "Jennifer Geerlings-Simons",
+   "cargo": "chefe de governo",
+   "partido": "Partido Democrático Nacional (Suriname)",
+   "base": "Global Party Survey 2019",
+   "eco": -0.33,
+   "soc": 0.1,
+   "n": 9
+  },
+  "pol": -0.12
+ },
+ {
+  "a2": "TJ",
+  "a3": "TJK",
+  "nome": "Tadjiquistão",
+  "gov": {
+   "chefe": "Kokhir Rasulzoda",
+   "cargo": "chefe de governo",
+   "partido": "Partido Democrático Popular do Tajiquistão",
+   "base": "Global Party Survey 2019",
+   "eco": -0.33,
+   "soc": 0.25,
+   "n": 5
+  },
+  "pol": -0.04
+ },
+ {
+  "a2": "TH",
+  "a3": "THA",
+  "nome": "Tailândia",
+  "gov": {
+   "chefe": "Peatongtarn Shinawatra",
+   "cargo": "chefe de governo",
+   "partido": "Partido Pheu Thai",
+   "base": "Global Party Survey 2019",
+   "eco": -0.3,
+   "soc": -0.2,
+   "n": 6
+  },
+  "pol": -0.25
+ },
+ {
+  "a2": "TW",
+  "a3": "TWN",
+  "nome": "Taiwan",
+  "gov": {
+   "chefe": "Cho Jung-tai",
+   "cargo": "chefe de governo",
+   "partido": "Partido Democrático Progressista",
+   "base": "Global Party Survey 2019",
+   "eco": -0.15,
+   "soc": -0.25,
+   "n": 14
+  },
+  "pol": -0.2
+ },
+ {
+  "a2": "TZ",
+  "a3": "TZA",
+  "nome": "Tanzânia",
+  "gov": {
+   "chefe": "Samia Suluhu",
+   "cargo": "chefe de governo",
+   "partido": "Partido da Revolução",
+   "base": "Global Party Survey 2019",
+   "eco": 0.25,
+   "soc": 0.63,
+   "n": 7
+  },
+  "pol": 0.44
+ },
+ {
+  "a2": "CZ",
+  "a3": "CZE",
+  "nome": "Tchéquia",
+  "gov": {
+   "chefe": "Andrej Babiš",
+   "cargo": "chefe de governo",
+   "partido": "ANO 2011",
+   "base": "Global Party Survey 2019",
+   "eco": -0.23,
+   "soc": 0,
+   "n": 31
+  },
+  "pol": -0.12
+ },
+ {
+  "a2": "TF",
+  "a3": "ATF",
+  "nome": "Territórios Franceses do Sul",
+  "gov": null,
+  "pol": null
+ },
+ {
+  "a2": "TL",
+  "a3": "TLS",
+  "nome": "Timor-Leste",
+  "gov": {
+   "chefe": "Xanana Gusmão",
+   "cargo": "chefe de governo",
+   "partido": "Congresso Nacional para a Reconstrução de Timor-Leste",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "TG",
+  "a3": "TGO",
+  "nome": "Togo",
+  "gov": {
+   "chefe": "Faure Gnassingbé",
+   "cargo": "chefe de governo",
+   "partido": "Rally of the Togolese People",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.7
+ },
+ {
+  "a2": "TT",
+  "a3": "TTO",
+  "nome": "Trinidad e Tobago",
+  "gov": {
+   "chefe": "Kamla Persad-Bissessar",
+   "cargo": "chefe de governo",
+   "partido": "United National Congress",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.35
+ },
+ {
+  "a2": "TN",
+  "a3": "TUN",
+  "nome": "Tunísia",
+  "gov": {
+   "chefe": "Sara Zaafarani",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "TM",
+  "a3": "TKM",
+  "nome": "Turcomenistão",
+  "gov": {
+   "chefe": "Serdar Berdimuhammedow",
+   "cargo": "chefe de governo",
+   "partido": "Partido Democrático do Turcomenistão",
+   "base": "Wikidata (ideologias do partido)"
+  },
+  "pol": 0.6
+ },
+ {
+  "a2": "TR",
+  "a3": "TUR",
+  "nome": "Turquia",
+  "gov": {
+   "chefe": "Recep Tayyip Erdoğan",
+   "cargo": "chefe de governo",
+   "partido": "Partido da Justiça e Desenvolvimento",
+   "base": "Global Party Survey 2019",
+   "eco": 0.2,
+   "soc": 0.96,
+   "n": 8
+  },
+  "pol": 0.58
+ },
+ {
+  "a2": "UA",
+  "a3": "UKR",
+  "nome": "Ucrânia",
+  "gov": {
+   "chefe": "Sergii Koretskyi",
+   "cargo": "chefe de governo",
+   "partido": null
+  },
+  "pol": null
+ },
+ {
+  "a2": "UG",
+  "a3": "UGA",
+  "nome": "Uganda",
+  "gov": {
+   "chefe": "Robinah Nabbanja",
+   "cargo": "chefe de governo",
+   "partido": "Movimento de Resistência Nacional",
+   "base": "Global Party Survey 2019",
+   "eco": 0,
+   "soc": 0.73,
+   "n": 7
+  },
+  "pol": 0.37
+ },
+ {
+  "a2": "UY",
+  "a3": "URY",
+  "nome": "Uruguai",
+  "gov": {
+   "chefe": "Yamandú Orsi",
+   "cargo": "chefe de governo",
+   "partido": "Frente Ampla",
+   "base": "Global Party Survey 2019",
+   "eco": -0.42,
+   "soc": -0.8,
+   "n": 15
+  },
+  "pol": -0.61
+ },
+ {
+  "a2": "UZ",
+  "a3": "UZB",
+  "nome": "Uzbequistão",
+  "gov": {
+   "chefe": "Shavkat Mirziyayev",
+   "cargo": "chefe de governo",
+   "partido": "Uzbekistan Liberal Democratic Party",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": 0.35
+ },
+ {
+  "a2": "VU",
+  "a3": "VUT",
+  "nome": "Vanuatu",
+  "gov": {
+   "chefe": "Bob Loughman",
+   "cargo": "chefe de governo",
+   "partido": "Vanua'aku Pati",
+   "base": "Wikidata (posição declarada do partido)"
+  },
+  "pol": -0.7
+ },
+ {
+  "a2": "VE",
+  "a3": "VEN",
+  "nome": "Venezuela",
+  "gov": {
+   "chefe": "Delcy Rodriguez",
+   "cargo": "chefe de Estado",
+   "partido": "Partido Socialista Unido da Venezuela",
+   "base": "Global Party Survey 2019",
+   "eco": -0.73,
+   "soc": 0.11,
+   "n": 14
+  },
+  "pol": -0.31
+ },
+ {
+  "a2": "VN",
+  "a3": "VNM",
+  "nome": "Vietnã",
+  "gov": {
+   "chefe": "Phạm Minh Chính",
+   "cargo": "chefe de governo",
+   "partido": "Partido Comunista do Vietnã",
+   "base": "Global Party Survey 2019",
+   "eco": -0.67,
+   "soc": 0.56,
+   "n": 6
+  },
+  "pol": -0.05
+ },
+ {
+  "a2": "ZM",
+  "a3": "ZMB",
+  "nome": "Zâmbia",
+  "gov": {
+   "chefe": "Edgar Lungu",
+   "cargo": "chefe de governo",
+   "partido": "Frente Patriótica (Zâmbia)",
+   "base": "Global Party Survey 2019",
+   "eco": -0.27,
+   "soc": 0.76,
+   "n": 7
+  },
+  "pol": 0.25
+ },
+ {
+  "a2": "ZW",
+  "a3": "ZWE",
+  "nome": "Zimbábue",
+  "gov": {
+   "chefe": "Emmerson Mnangagwa",
+   "cargo": "chefe de governo",
+   "partido": "União Nacional Africana do Zimbábue - Frente Patriótica",
+   "base": "Global Party Survey 2019",
+   "eco": -0.17,
+   "soc": 0.67,
+   "n": 12
+  },
+  "pol": 0.25
+ }
+]
