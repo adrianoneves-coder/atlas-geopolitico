@@ -9,29 +9,6 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-### A-12 · Regime político e democracia
-- **Porte:** G · **Modelo:** Fable 5.2
-- **Branch:** `loop/a-12-regime-politico`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/9
-- **O que faz:** duas camadas novas dizem se o país é democracia ou autocracia (regime em quatro categorias e índice de democracia eleitoral, do V-Dem, em 163 países); os dois também aparecem no perfil e no comparador.
-- **Como testar:** escolher "Regime político" e "Índice de democracia eleitoral" em "Sociedade e política"; abrir o Brasil e ver os dois na seção "Política"; abrir a Palestina e ver "sem dado".
-- **Feito por:** Fable 5.2 (implementação e conferência no navegador), Opus 5.5 (revisão)
-- [x] Novos campos via `build-data.mjs`: tipo de regime (autocracia fechada, autocracia eleitoral, democracia eleitoral, democracia liberal) e índice de democracia eleitoral, do V-Dem via Our World in Data, com ano e fonte em `meta.fontes`.
-- [x] Camadas "Regime político" e "Índice de democracia" no grupo "Sociedade e política", com legenda e ranking.
-- [x] Aparece no perfil, na seção "Política", e no comparador.
-- [x] O `check-data.mjs` confere os campos novos.
-- [x] Depende de A-11.
-
-### A-10 · Funcionar sem internet
-- **Porte:** P · **Modelo:** Sonnet 5.5
-- **Branch:** `loop/a-10-sem-internet`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/10
-- **O que faz:** as bibliotecas, o contorno dos países e a imagem de fundo passam a ficar em `atlas/vendor/`, e o Atlas abre e funciona sem rede; só as bandeiras continuam vindo de fora.
-- **Como testar:** abrir pelo `abrir-atlas.cmd`, desligar o Wi-Fi e recarregar a página; conferir as versões e licenças em `atlas/vendor/LEIAME.md`.
-- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Fable 5.2 (conferência no navegador)
-- [x] Bibliotecas, contorno dos países e imagem de fundo ficam em `atlas/vendor/`, com a versão e a licença anotadas.
-- [x] Com a rede desligada, o Atlas abre e funciona (as bandeiras podem faltar).
-
 ## Prontas
 
 ### A-13 · Corrupção e Estado de direito
@@ -103,10 +80,10 @@ Tarefas de outro agente de código. O loop do Claude não pega estes itens; cada
 
 - C-01 · Auditoria dos dados políticos — `codex/C-01-auditoria-politica.md` — pesquisa feita em lotes; falta juntar e abrir o PR
 - C-02 · Sistema de governo e calendário eleitoral — `codex/C-02-governo-e-eleicoes.md` — pesquisa feita em lotes; falta juntar e abrir o PR
-- C-03 · Explicações dos indicadores de economia e energia — `codex/C-03-explicacoes-indicadores.md` — feita pelo Claude, PR 13 esperando aprovação
+- C-03 · Explicações dos indicadores de economia e energia — `codex/C-03-explicacoes-indicadores.md` — feita pelo Claude, PR 13 mesclado em 2026-11-30
 - C-04 · Ícone e imagem de compartilhamento — `codex/C-04-imagens.md` — parada: imagem só é gerada pelo chat do Codex
-- C-05 · Roteiros de conteúdo a partir dos dados — `codex/C-05-roteiros-conteudo.md` — feita pelo Claude, PR 12 esperando aprovação
-- C-06 · README público do repositório — `codex/C-06-readme.md` — feita pelo Claude, PR 11 esperando aprovação
+- C-05 · Roteiros de conteúdo a partir dos dados — `codex/C-05-roteiros-conteudo.md` — feita pelo Claude, PR 12 mesclado em 2026-11-30
+- C-06 · README público do repositório — `codex/C-06-readme.md` — feita pelo Claude, PR 11 mesclado em 2026-11-30
 
 ## Ideias
 
@@ -131,6 +108,18 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Sanções e embargos em vigor (falta achar fonte pública estruturada).
 
 ## Feito
+
+### A-10 · Funcionar sem internet
+- **Aprovada em:** 2026-11-30
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Fable 5.2 (conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/10
+- **O que faz:** as bibliotecas, o contorno dos países e a imagem de fundo ficam em `atlas/vendor/`, e o Atlas abre e funciona sem rede; só as bandeiras continuam vindo de fora.
+
+### A-12 · Regime político e democracia
+- **Aprovada em:** 2026-11-30
+- **Feito por:** Fable 5.2 (implementação e conferência no navegador), Opus 5.5 (revisão)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/9
+- **O que faz:** duas camadas novas dizem se o país é democracia ou autocracia (regime em quatro categorias e índice de democracia eleitoral, do V-Dem, em 163 países); os dois também aparecem no perfil e no comparador.
 
 ### A-09 · Modo apresentação
 - **Aprovada em:** 2026-11-30
