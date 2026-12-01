@@ -117,6 +117,26 @@ O usuário também usa o Codex, outro agente de código. Ele faz as tarefas `C-x
 - O que o Codex entrega é material a conferir, não dado pronto: antes de ir para `manual.json`, `conceitos.json` ou a interface, conferir as fontes por amostragem e registrar o que foi conferido.
 - Quando o usuário pedir, a orquestradora revisa o PR do Codex contra o "pronto quando" do arquivo da tarefa. A aprovação continua sendo do usuário.
 - PR do Codex mesclado: atualizar a seção "Com o Codex" do `BACKLOG.md`.
+- O Codex também serve de segunda leitura independente em tarefa de pesquisa (reconferir as fontes de uma entrega do Claude). Pedir ao usuário com o texto pronto para colar no Codex; ele roda quando quiser.
+
+### Pesquisa em lotes
+
+Vale para tarefa que levanta dados de muitos países na web, dividida entre vários agentes (como a C-01 e a C-02). Quando a tarefa for do Codex, o arquivo dela em `codex/` repete estas regras.
+
+- Antes de dividir, o pedido de cada lote leva as classes ou categorias permitidas, cada uma com a regra e um exemplo de caso de fronteira. Sem isso, cada lote classifica o mesmo caso de um jeito.
+- Cada lote passa por um validador em script antes de ser aceito: tipo de cada campo, valores permitidos, toda fonte com endereço, data de leitura e tipo, e todo campo nulo com o motivo na observação.
+- Memória do modelo não é fonte. Fato que veio de trecho de busca, sem abrir a página, fica marcado na observação, e o relatório diz em quantos países isso aconteceu.
+- "Fonte oficial" é só o site do próprio governo, parlamento ou órgão eleitoral do país. Fonte de governo estrangeiro (como o diretório World Leaders da CIA) não conta como oficial, e o relatório diz quantos países dependem dela.
+- Site oficial que não abre para leitura automática se confere pelo navegador. Verificação anti-robô não se contorna: registrar e tentar outra fonte oficial.
+- Ordem: juntar os lotes, revisar os dados com outro modelo, corrigir, e só então escrever o relatório. As listas e as contagens do relatório saem do arquivo final por script, que também confere os números citados no texto.
+- Modelos: redação do relatório em Sonnet 5.5; revisão dos dados e do relatório em Opus 5.5, com segunda passada quando a primeira mudar os dados; conferência no navegador pela orquestradora.
+- A conferência antes de integrar (ver "Codex") é feita pelo navegador e começa pelos países em que o dado novo contradiz o que o Atlas mostra.
+
+### Sessões em paralelo
+
+- Sessão iniciada por outra entrega o PR e o relato. Quem registra no `BACKLOG.md` e no painel é a orquestradora, para duas sessões não escreverem por cima uma da outra, salvo quando o pedido que iniciou a sessão disser o contrário.
+- Sessão em worktree não escreve na pasta principal. Material de trabalho que outra sessão vai precisar (lotes de pesquisa, scripts de junção, notas de passagem) fica na pasta de notas compartilhadas das sessões enquanto o trabalho corre, e na branch da tarefa quando vira entrega. Não em `atlas/data/cache/`.
+- Ao terminar, a sessão remove os worktrees temporários que criou e não deixa branch local vazia. Se a branch da tarefa estiver presa no worktree de outra sessão, criar com sufixo (`-v2`) e dizer isso no relato.
 
 ### Limites
 
