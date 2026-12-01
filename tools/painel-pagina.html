@@ -39,6 +39,16 @@
   .cp-quem { flex: none; padding: 1px 8px; border-radius: 999px; background: var(--color-border-line);
              font-size: var(--cds-font-size-caption); white-space: nowrap; }
   .cp-espera { margin: 0; color: var(--color-fg-muted); overflow-wrap: anywhere; }
+  .cp-espera b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); font-variant-numeric: tabular-nums; }
+  /* agora: o ponto pulsa enquanto o agente trabalha, e a barra mostra o passo da volta */
+  .cp-passos { display: flex; gap: 3px; }
+  .cp-passos i { flex: 1 1 0; height: 6px; border-radius: 3px; background: var(--color-border-line); }
+  .cp-passos .cp-feito { background: var(--color-fg-muted); }
+  .cp-passos .cp-atual { background: var(--color-ok); }
+  @media (prefers-reduced-motion: no-preference) {
+    .cp-pulso { animation: cp-pulso 1.6s ease-in-out infinite; }
+    @keyframes cp-pulso { 50% { opacity: 0.25; } }
+  }
 
   /* pendência: o que fazer em destaque, e o botão que abre o pull request */
   .cp-tipo { flex: none; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); white-space: nowrap; }
@@ -63,6 +73,13 @@
     <p class="cp-lede" id="recado-validar" hidden>Há coisas esperando você: trabalho pronto para aprovar ou pergunta para responder. O loop para quando três tarefas se acumulam na validação.</p>
     <p class="cp-lede" id="recado-livre" hidden>Nada espera você agora. Os agentes seguem pela fila, uma tarefa por vez.</p>
   </header>
+
+  <section class="cp-sec" id="agora">
+    <h2 class="cp-h2" id="agora-titulo">Agora</h2>
+    <p class="cp-sub" id="agora-sub">O que cada agente está fazendo e em que passo. Quem avisa é o próprio agente, ao começar cada passo; a hora do último sinal diz se o aviso é recente. As horas aparecem no fuso do seu aparelho.</p>
+    <p class="cp-nota" id="agora-vazio" hidden>Nenhum agente avisou o que está fazendo.</p>
+    <div class="cp-lista dash-skeleton" id="agora-lista" data-draw="agora" data-source="agora"></div>
+  </section>
 
   <section class="cp-sec" id="validar">
     <h2 class="cp-h2" id="validar-titulo">Você está aprovando</h2>
@@ -217,6 +234,11 @@
     mostra('#validar-como', esperando > 0);
     mostra('#validar-vazio', esperando === 0);
     mostra('#validar-lista', esperando !== 0);
+    // sem a fonte "agora" (página antiga dos dados) ou sem nenhum aviso, vale o recado de vazio
+    const agora = dash.data('agora');
+    const semAgora = agora.status === 'missing' || (agora.status === 'ok' && Array.isArray(agora.data) && agora.data.length === 0);
+    mostra('#agora-vazio', semAgora);
+    mostra('#agora-lista', !semAgora);
     mostra('#abertos-vazio', abertos === 0);
     mostra('#abertos-lista', abertos !== 0);
     mostra('#proximas-vazio', proximas === 0);
@@ -224,6 +246,59 @@
     mostra('#entregas-vazio', !!entregas && entregas.length === 0);
     mostra('#entregas-lista', !entregas || entregas.length > 0);
   });
+
+  /* ---- agora: o que cada agente está fazendo, pelo último aviso dele ---- */
+  const fmtHora = d3.timeFormat('%d/%m %H:%M');
+  const SEM_SINAL_MIN = 45;   // sem aviso há mais tempo que isto, a sessão pode ter parado
+  dash.draw('agora', (box) => lista(box, 'agora', 'Não consegui carregar o que os agentes estão fazendo.', (linhas) => linhas
+    .slice().sort((a, b) => String(a.agente).localeCompare(String(b.agente)) || String(a.id).localeCompare(String(b.id)))
+    .map((x) => {
+      const onde = 'id=' + cod(x.id);
+      const m = (e, campo) => marca(e, 'agora', campo, onde);
+      const hora = (v) => { const d = new Date(String(v || '')); return isNaN(d) ? null : d; };
+      const trabalhando = x.situacao === 'trabalhando';
+      const sinal = hora(x.sinal), desde = hora(x.desde);
+      // aviso sem hora legível não é "sem sinal": só não dá para saber se é recente
+      const semHora = trabalhando && !sinal;
+      const semSinal = trabalhando && !!sinal && (Date.now() - sinal) / 60000 > SEM_SINAL_MIN;
+      const passo = Number(x.passo), passos = Number(x.passos);
+      const item = cria('article', 'cp-item');
+      const topo = cria('div', 'cp-topo');
+      topo.append(cria('i', 'cp-dot ' + (trabalhando && !semSinal && !semHora ? 'cp-ok cp-pulso' : 'cp-fila')),
+        m(cria('span', 'cp-nome', x.agente || x.id), x.agente ? 'agente' : 'id'));
+      if (x.situacao) topo.append(m(cria('span', 'cp-quem', x.situacao), 'situacao'));
+      item.append(topo);
+      if (x.tarefa || x.titulo) {
+        const p = cria('p', 'cp-texto');
+        if (x.tarefa) p.append(m(cria('span', 'cp-id', x.tarefa), 'tarefa'), ' ');
+        if (x.titulo) p.append(m(cria('span', null, x.titulo), 'titulo'));
+        item.append(p);
+      }
+      if (trabalhando && Number.isInteger(passo) && Number.isInteger(passos) && passo >= 1 && passos >= passo) {
+        // a barra só cabe até 12 passos; acima disso fica só o texto, que diz o mesmo número do dado
+        if (passos <= 12) {
+          const barra = cria('div', 'cp-passos');
+          barra.setAttribute('role', 'img');
+          barra.setAttribute('aria-label', 'Passo ' + passo + ' de ' + passos);
+          for (let i = 1; i <= passos; i++) barra.append(cria('i', i < passo ? 'cp-feito' : i === passo ? 'cp-atual' : null));
+          item.append(barra);
+        }
+        const p = cria('p', 'cp-espera');
+        p.append('Passo ', m(cria('b', null, String(x.passo)), 'passo'), ' de ', m(cria('b', null, String(x.passos)), 'passos'));
+        if (x.passo_nome) p.append(': ', m(cria('span', null, x.passo_nome), 'passo_nome'));
+        item.append(p);
+      }
+      if (x.motivo) item.append(m(cria('p', 'cp-texto', x.motivo), 'motivo'));
+      const meta = cria('div', 'cp-meta');
+      if (trabalhando && desde) { const e = cria('span', null, 'começou '); e.append(m(cria('b', null, fmtHora(desde)), 'desde')); meta.append(e); }
+      if (sinal) { const e = cria('span', null, 'último sinal '); e.append(m(cria('b', null, fmtHora(sinal)), 'sinal')); meta.append(e); }
+      if (meta.childNodes.length) item.append(meta);
+      if (semSinal) item.append(cria('p', 'cp-erro', 'Sem sinal há mais de ' + SEM_SINAL_MIN + ' minutos: a sessão pode ter parado.'));
+      if (semHora) item.append(cria('p', 'cp-erro', 'O aviso veio sem hora: não dá para saber se é recente.'));
+      return item;
+    })));
+  // "sem sinal" depende da hora, não só do dado: redesenha a cada minuto
+  setInterval(() => dash.draw('agora'), 60000);
 
   /* ---- o que espera o dono: PR para aprovar ou pergunta para responder ---- */
   const VERIF = { verde: ['cp-ok', 'verificação automática passou'], vermelha: ['cp-bad', 'verificação automática falhou'], rodando: ['cp-warn', 'verificação automática rodando'] };

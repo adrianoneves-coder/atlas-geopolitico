@@ -58,6 +58,8 @@ A fila de trabalho é o `BACKLOG.md`. Cada volta do loop faz **uma** tarefa.
 9. Atualizar a Central de Projetos (ver "Painel").
 10. Mandar uma notificação curta dizendo o que está pronto para validar.
 
+Ao começar a tarefa, ao trocar de passo e ao parar, avisar a Central do que está fazendo (ver "Agora", em "Painel"). É uma chamada só e não espera resposta.
+
 ### Pronto significa
 
 - Funciona no preview em 1280 px e em 375 px de largura.
@@ -94,6 +96,9 @@ A Central de Projetos é uma página privada no claude.ai, que o usuário acompa
 - `node tools/painel.mjs` lê o `BACKLOG.md`, o git e os PRs abertos com o corpo de cada um (pelo `gh`) e gera `painel/tarefas.json`, `painel/entregas.json` e `painel/pendencias.json`.
 - O cartão de aprovação sai do corpo do PR: a linha "O que muda" e as seções "Como testar", "Quem fez" e "Não testado" (ver "GitHub"). PR sem elas aparece só com o título e o botão.
 - "Em aberto" mostra item bloqueado, tarefa do Codex marcada como `parada` em "Com o Codex" e item da fila que depende de um dos dois. Tarefa do Codex com PR mesclado conta como entregue.
+- **Agora:** a faixa do topo mostra o último aviso de cada agente. Ela lê, sem arquivo gerado, os documentos da coleção `data/escritorio/agora` guardada na própria página (fonte `agora`). A orquestradora grava o documento `claude` com a ferramenta `ArtifactData` (ação `set`, que substitui o documento inteiro): `agente` ("Claude"), `situacao` (`trabalhando`, `esperando você` ou `parado`), `tarefa`, `titulo`, `passo`, `passos`, `passo_nome`, `desde` (começo da tarefa) e `sinal` (hora do aviso), as duas horas em UTC no formato ISO. Fora de `trabalhando`, o documento leva só `agente`, `situacao`, `motivo` e `sinal`: como o `set` substitui tudo, a tarefa anterior não fica para trás.
+- Os passos de uma volta, para o aviso, são cinco (`passos: 5`), e cada um cobre itens de "Cada volta": 1 preparando a tarefa (itens 1 a 3), 2 implementando (item 4), 3 revisão por outro modelo (item 5), 4 conferindo no navegador (item 6), 5 abrindo o pull request (itens 7 a 10). Terminado o item 10, o próximo aviso já é o da volta seguinte ou o de parada.
+- Ao parar: três itens em validação ou pergunta sem resposta é `esperando você`; fila sem item pronto, pausa pedida pelo dono ou fim da sessão é `parado`. Nos dois casos o `motivo` diz qual foi. Sessão em paralelo grava um documento próprio, `claude-<id da tarefa>`, e o apaga ao terminar. A página avisa quando um agente que estava trabalhando fica mais de 45 minutos sem sinal.
 - Para atualizar: gerar os arquivos, enviar os que mudaram para a página como arquivos de dados, apontar as fontes `tarefas`, `entregas` e `pendencias` para os arquivos novos e apagar os antigos.
 - Atualizar sempre que mudar o que espera o usuário: PR aberto ou mesclado, tarefa aprovada ou rejeitada, item bloqueado ou desbloqueado. Não só ao fim de cada volta do loop.
 - Todo PR aberto aparece no painel, inclusive os que não são de tarefa `A-xx` (mudança de fluxo, entrega do Codex). Item bloqueado aparece com a pergunta escrita em `- **Bloqueada:**`.
