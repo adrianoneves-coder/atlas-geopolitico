@@ -3,6 +3,8 @@
 Material de decisão. Nada aqui é carregado pelo Atlas, e nenhum arquivo de `atlas/` foi alterado.
 Feito em 30/11/2026, depois de o dono dizer que a usabilidade no celular está muito ruim.
 
+**Escolha do dono em 30/11/2026: proposta B (barra de abas embaixo).** As tarefas que a implementam são A-18 a A-26 no `BACKLOG.md`.
+
 ## Como abrir
 
 Abrir `index.html` no navegador (funciona direto do arquivo, sem servidor) e escolher a proposta.
