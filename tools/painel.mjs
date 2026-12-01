@@ -12,11 +12,16 @@
                       que muda, como conferir, quem fez e o que não foi testado,
                       tirados do corpo do PR), pergunta para responder ou pedido
                       da caixa do escritório em que a vez é do dono
-   Os três arquivos são enviados para a Central de Projetos (página no claude.ai).
+     conversa.json    uma linha por mensagem trocada na caixa de pedidos
+     agora-codex.json o que o Codex está fazendo, pelos sinais que ele deixa
+                      (pull request em rascunho, branch enviada, pedidos na vez
+                      dele); o Claude grava isso na faixa "Agora" da Central
+   Os arquivos são enviados para a Central de Projetos (página no claude.ai).
    Sem dependências: só Node 18+ e git. Com o GitHub CLI (gh) instalado, cada
    pendência ganha a situação da verificação automática do PR.
    ========================================================================== */
 import fs from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -111,7 +116,7 @@ function repoUrl(pasta) {
 
 /* Pull requests abertos, com o resumo da verificação automática: "verde", "vermelha", "rodando" ou null (sem verificação). */
 function lerPRs(pasta) {
-  const saida = gh(pasta, 'pr', 'list', '--state', 'open', '--limit', '50', '--json', 'number,title,url,headRefName,statusCheckRollup,body,isDraft');
+  const saida = gh(pasta, 'pr', 'list', '--state', 'open', '--limit', '50', '--json', 'number,title,url,headRefName,headRefOid,isCrossRepository,statusCheckRollup,body,isDraft');
   if (!saida) return null;
   let lista; try { lista = JSON.parse(saida); } catch { return null; }
   return lista.map(pr => {
@@ -119,7 +124,7 @@ function lerPRs(pasta) {
     const ruim = c => ['FAILURE', 'TIMED_OUT', 'CANCELLED', 'ACTION_REQUIRED', 'ERROR'].includes(c.conclusion || c.state);
     const feito = c => c.status === 'COMPLETED' || ['SUCCESS', 'FAILURE', 'ERROR'].includes(c.state);
     const verificacao = !checks.length ? null : checks.some(ruim) ? 'vermelha' : checks.every(feito) ? 'verde' : 'rodando';
-    return { numero: pr.number, titulo: pr.title, url: pr.url, branch: pr.headRefName, rascunho: !!pr.isDraft, verificacao, ...lerCorpo(pr.body) };
+    return { numero: pr.number, titulo: pr.title, url: pr.url, branch: pr.headRefName, rascunho: !!pr.isDraft, fork: !!pr.isCrossRepository, commit: pr.headRefOid || null, verificacao, ...lerCorpo(pr.body) };
   }).sort((a, b) => a.numero - b.numero);
 }
 
@@ -187,7 +192,42 @@ const https = u => /^https:\/\/\S+$/.test(u || '') ? u : null;
 // "Opus 5.5 (implementação), Fable 5.2 (revisão)" -> "Opus 5.5": quem implementou é o primeiro nome
 const implementador = s => (s || '').split(',')[0].replace(/\s*\(.*$/, '').trim() || null;
 
-const tarefas = [], entregas = [], pendencias = [];
+/* O Codex não alcança a Central. O que ele está fazendo se deduz dos sinais que deixa no GitHub e na caixa.
+   Devolve o documento que vai para a faixa "Agora" (coleção data/escritorio/agora, documento "codex"). */
+function agoraCodex(pasta, prs, pedidos, tarefasCodex, entregue) {
+  const idDe = branch => ((branch.match(/^codex\/(c-\d+)/i) || [])[1] || '').toUpperCase() || null;
+  const tituloDe = id => (tarefasCodex.find(t => t.id === id) || {}).titulo || null;
+  const dataDoCommit = sha => { const d = sha ? gh(pasta, 'api', `repos/{owner}/{repo}/commits/${sha}`, '--jq', '.commit.committer.date') : null; return /^\d{4}-/.test(d || '') ? d : null; };
+  const base = { agente: 'Codex' };
+  // sem o GitHub CLI não dá para saber de PR nenhum: melhor dizer isso do que chutar
+  if (!prs) return { ...base, situacao: 'sem informação', motivo: 'Não consegui consultar o GitHub nesta atualização do painel.' };
+  // só conta PR de branch codex/ deste repositório: num repositório público, qualquer um abre PR de um fork com esse nome
+  const dele = prs.filter(p => p.branch.startsWith('codex/') && !p.fork);
+  const abertos = dele.filter(p => !p.rascunho);
+  // Em andamento: PR em rascunho, ou branch enviada sem PR de tarefa que ainda não foi entregue.
+  // Não é "trabalhando": cada execução do Codex termina, e a tarefa fica no meio até a próxima.
+  let andamento = null;
+  const rascunho = dele.find(p => p.rascunho);
+  if (rascunho) {
+    const id = idDe(rascunho.branch);
+    andamento = { tarefa: id, titulo: tituloDe(id) || rascunho.titulo, frase: `PR ${rascunho.numero} em rascunho`, sinal: dataDoCommit(rascunho.commit) };
+  } else {
+    let remotas = [];
+    try { remotas = git(pasta, 'ls-remote', '--heads', 'origin', 'codex/c-*').split('\n').filter(Boolean).map(l => l.split('\t')); } catch { /* sem rede */ }
+    const solta = remotas.find(([, ref]) => !dele.some(p => `refs/heads/${p.branch}` === ref) && !entregue(idDe(ref.replace('refs/heads/', ''))));
+    if (solta) { const id = idDe(solta[1].replace('refs/heads/', '')); andamento = { tarefa: id, titulo: tituloDe(id), frase: 'branch enviada, ainda sem pull request', sinal: dataDoCommit(solta[0]) }; }
+  }
+  const tambem = andamento ? ` Em andamento: ${andamento.tarefa || 'uma tarefa'} (${andamento.frase}).` : '';
+  if (abertos.length) return { ...base, situacao: 'esperando você', motivo: `${abertos.map(p => `PR ${p.numero}`).join(', ')} aberto${abertos.length > 1 ? 's' : ''} para você aprovar.${tambem}` };
+  if (andamento) return { ...base, situacao: 'em andamento', tarefa: andamento.tarefa, titulo: andamento.titulo,
+    motivo: `Tarefa no meio: ${andamento.frase}. A próxima execução dele continua daqui. O último sinal é o último commit.`, sinal: andamento.sinal };
+  const naVez = pedidos.filter(p => p.situacao === 'aberto' && p.vez === 'codex');
+  if (naVez.length) return { ...base, situacao: 'parado', motivo: `${naVez.length === 1 ? 'Um pedido espera' : `${naVez.length} pedidos esperam`} a próxima execução dele: ${naVez.map(p => p.id).join(', ')}.` };
+  return { ...base, situacao: 'parado', motivo: 'Sem tarefa em andamento e sem pedido na vez dele.' };
+}
+
+const tarefas = [], entregas = [], pendencias = [], conversa = [];
+let codexAgora = null;
 let semPRs = false;
 for (const proj of PROJETOS) {
   const { itens, codex } = lerBacklog(await fs.readFile(path.join(proj.pasta, 'BACKLOG.md'), 'utf8'));
@@ -275,7 +315,8 @@ for (const proj of PROJETOS) {
     }]);
   }
   // pedidos da caixa do escritório (escritorio/README.md) em que a vez é do dono: mostra a última mensagem
-  for (const p of lerCaixa(proj.pasta).filter(x => x.situacao === 'aberto' && x.vez === 'dono')) {
+  const pedidos = lerCaixa(proj.pasta);
+  for (const p of pedidos.filter(x => x.situacao === 'aberto' && x.vez === 'dono')) {
     const ultima = p.mensagens.at(-1);
     pend.push([3, {
       chave: `${proj.nome} · ${p.id}`, projeto: proj.nome, tipo: 'Responder pedido', id: p.id, titulo: p.titulo,
@@ -284,6 +325,26 @@ for (const proj of PROJETOS) {
       acao: 'Responda na sessão do Claude.', link: null, verificacao: null,
     }]);
   }
+  // A conversa da caixa: uma linha por mensagem. Entram todos os pedidos abertos e, até completar 20, os fechados
+  // mexidos por último. O texto mantém as quebras de linha (uma lista de achados continua lista) e é cortado em 1500 caracteres.
+  const recentes = pedidos.slice().sort((a, b) => String(b.atualizado).localeCompare(String(a.atualizado)));
+  const emAberto = recentes.filter(p => p.situacao !== 'fechado');
+  const naConversa = [...emAberto, ...recentes.filter(p => p.situacao === 'fechado').slice(0, Math.max(0, 20 - emAberto.length))];
+  const textoDaMensagem = s => String(s || '').replace(/`/g, '').replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  for (const p of naConversa) {
+    // pedido cujas mensagens não deu para ler (arquivo mexido à mão) aparece mesmo assim, para não sumir da vista do dono
+    const mensagens = p.mensagens.length ? p.mensagens : [{ de: p.de, quando: p.criado, texto: `Não consegui ler as mensagens deste pedido. Para ver o arquivo: node escritorio/caixa.mjs ler ${p.id}` }];
+    mensagens.forEach((m, i) => {
+      const inteiro = textoDaMensagem(m.texto);
+      conversa.push({
+        chave: `${proj.nome} · ${p.id} · ${i + 1}`, projeto: proj.nome, pedido: p.id, titulo: p.titulo, tipo: p.tipo,
+        pedido_de: p.de, pedido_para: p.para, situacao: p.situacao, vez: p.situacao === 'fechado' ? null : p.vez, atualizado: p.atualizado,
+        n: i + 1, de: m.de, quando: m.quando, texto: corta(inteiro, 1500), cortado: inteiro.length > 1500,
+      });
+    });
+  }
+  const entregue = id => !!id && (cdx.get(id)?.andamento === 'feita' || existsSync(path.join(proj.pasta, 'codex', 'entregas', `${id}-relatorio.md`)));
+  if (!codexAgora) codexAgora = agoraCodex(proj.pasta, prs, pedidos, codex, entregue);
   pend.sort((a, b) => a[0] - b[0]).forEach(([, linha]) => pendencias.push({ ...linha, ordem: pendencias.length + 1 }));
 
   // tarefas do outro agente (Codex): entram na contagem do projeto, fora da fila do loop.
@@ -319,9 +380,13 @@ const grava = (nome, linhas) => fs.writeFile(path.join(SAIDA, nome), JSON.string
 await grava('tarefas.json', tarefas);
 await grava('entregas.json', entregas);
 await grava('pendencias.json', pendencias);
+await grava('conversa.json', conversa);
+await grava('agora-codex.json', codexAgora);
 
 const conta = s => tarefas.filter(t => t.situacao === s).length;
 console.log(`painel/tarefas.json     ${tarefas.length} tarefas (${conta('Entregue')} entregues, ${conta('Aguardando validação')} aguardando, ${conta('Na fila')} na fila, ${conta('Bloqueada')} bloqueadas, ${conta(SECAO_CODEX)} com o Codex, ${tarefas.filter(t => t.aberto).length} em aberto)`);
 console.log(`painel/entregas.json    ${entregas.length} entregas`);
+console.log(`painel/conversa.json    ${conversa.length} mensagens em ${new Set(conversa.map(c => c.pedido)).size} pedidos`);
+console.log(`painel/agora-codex.json Codex: ${codexAgora.situacao}${codexAgora.tarefa ? ` (${codexAgora.tarefa})` : ''}`);
 console.log(`painel/pendencias.json  ${pendencias.length} pendências${semPRs ? ' (sem os PRs: o GitHub CLI não respondeu)' : ''}`);
 if (caixaNoGitHub) console.log('ATENÇÃO: a caixa de pedidos (refs/escritorio/caixa) está no GitHub. Ela devia ficar só neste computador: avise o dono antes de qualquer outra coisa.');

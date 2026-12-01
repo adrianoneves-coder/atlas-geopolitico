@@ -41,6 +41,9 @@
   .cp-espera { margin: 0; color: var(--color-fg-muted); overflow-wrap: anywhere; }
   .cp-espera b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); font-variant-numeric: tabular-nums; }
   /* agora: o ponto pulsa enquanto o agente trabalha, e a barra mostra o passo da volta */
+  /* conversa: cada mensagem de um pedido, com quem falou e quando */
+  .cp-fala { display: grid; gap: 2px; padding-left: var(--cds-pad-md); border-left: 2px solid var(--color-border-line); min-width: 0; }
+  .cp-fala .cp-texto { white-space: pre-line; }   /* uma lista de achados continua em linhas */
   .cp-passos { display: flex; gap: 3px; }
   .cp-passos i { flex: 1 1 0; height: 6px; border-radius: 3px; background: var(--color-border-line); }
   .cp-passos .cp-feito { background: var(--color-fg-muted); }
@@ -76,7 +79,7 @@
 
   <section class="cp-sec" id="agora">
     <h2 class="cp-h2" id="agora-titulo">Agora</h2>
-    <p class="cp-sub" id="agora-sub">O que cada agente está fazendo e em que passo. Quem avisa é o próprio agente, ao começar cada passo; a hora do último sinal diz se o aviso é recente. As horas aparecem no fuso do seu aparelho.</p>
+    <p class="cp-sub" id="agora-sub">O que cada agente está fazendo e em que passo. O Claude avisa ao começar cada passo. A linha do Codex é deduzida do que ele deixa no GitHub e na caixa de pedidos, a cada atualização do painel. A hora do último sinal diz se a informação é recente. As horas aparecem no fuso do seu aparelho.</p>
     <p class="cp-nota" id="agora-vazio" hidden>Nenhum agente avisou o que está fazendo.</p>
     <div class="cp-lista dash-skeleton" id="agora-lista" data-draw="agora" data-source="agora"></div>
   </section>
@@ -107,6 +110,13 @@
     <p class="cp-sub" id="entregas-sub">O que você aprovou e já está na versão principal, do mais recente para o mais antigo. As linhas contam o que foi acrescentado e removido.</p>
     <p class="cp-nota" id="entregas-vazio" hidden>Nada aprovado ainda.</p>
     <div class="cp-lista dash-skeleton" id="entregas-lista" data-draw="entregas" data-source="entregas"></div>
+  </section>
+
+  <section class="cp-sec" id="conversa">
+    <h2 class="cp-h2" id="conversa-titulo">Conversa entre os agentes</h2>
+    <p class="cp-sub" id="conversa-sub">Os pedidos que um agente fez ao outro, do mais recente para o mais antigo, com cada resposta. Quando um pedido passa para você, ele sobe para "Você está aprovando".</p>
+    <p class="cp-nota" id="conversa-vazio" hidden>Nenhum pedido entre os agentes ainda.</p>
+    <div class="cp-lista dash-skeleton" id="conversa-lista" data-draw="conversa" data-source="conversa"></div>
   </section>
 
   <section class="cp-tiles" id="numeros" aria-label="Situação das tarefas">
@@ -239,6 +249,10 @@
     const semAgora = agora.status === 'missing' || (agora.status === 'ok' && Array.isArray(agora.data) && agora.data.length === 0);
     mostra('#agora-vazio', semAgora);
     mostra('#agora-lista', !semAgora);
+    const conversa = dash.data('conversa');
+    const semConversa = conversa.status === 'missing' || (conversa.status === 'ok' && Array.isArray(conversa.data) && conversa.data.length === 0);
+    mostra('#conversa-vazio', semConversa);
+    mostra('#conversa-lista', !semConversa);
     mostra('#abertos-vazio', abertos === 0);
     mostra('#abertos-lista', abertos !== 0);
     mostra('#proximas-vazio', proximas === 0);
@@ -367,6 +381,42 @@
       if (t.situacao === 'Com o Codex' && t.link) { const pe = cria('div', 'cp-pe'); pe.append(ligacao(t.link, 'Abrir a descrição da tarefa', 'tarefas', onde)); item.append(pe); }
       return item;
     })));
+
+  /* ---- conversa entre os agentes: um cartão por pedido, com as mensagens na ordem ---- */
+  dash.draw('conversa', (box) => lista(box, 'conversa', 'Não consegui carregar a conversa entre os agentes.', (linhas) => {
+    const pedidos = new Map();
+    for (const x of linhas) { const k = x.projeto + ' · ' + x.pedido; if (!pedidos.has(k)) pedidos.set(k, []); pedidos.get(k).push(x); }
+    return [...pedidos.values()]
+      .sort((a, b) => String(b[0].atualizado).localeCompare(String(a[0].atualizado)))
+      .map((msgs) => {
+        msgs.sort((a, b) => (a.n || 0) - (b.n || 0));
+        const p = msgs[0], ondeP = 'chave=' + cod(p.chave);
+        const item = cria('article', 'cp-item');
+        const topo = cria('div', 'cp-topo');
+        topo.append(marca(cria('span', 'cp-id', p.pedido), 'conversa', 'pedido', ondeP), marca(cria('span', 'cp-nome', p.titulo), 'conversa', 'titulo', ondeP));
+        if (p.situacao === 'fechado') topo.append(marca(cria('span', 'cp-quem', p.situacao), 'conversa', 'situacao', ondeP));
+        else if (p.vez) { const v = cria('span', 'cp-quem', 'vez de '); v.append(marca(cria('span', null, p.vez), 'conversa', 'vez', ondeP)); topo.append(v); }
+        item.append(topo);
+        const meta = cria('div', 'cp-meta');
+        const par = (rotulo, campo) => { const s = cria('span', null, rotulo + ' '); s.append(marca(cria('b', null, String(p[campo])), 'conversa', campo, ondeP)); return s; };
+        if (p.tipo) meta.append(par('tipo', 'tipo'));
+        if (p.pedido_de) meta.append(par('de', 'pedido_de'));
+        if (p.pedido_para) meta.append(par('para', 'pedido_para'));
+        item.append(meta);
+        for (const x of msgs) {
+          const onde = 'chave=' + cod(x.chave);
+          const fala = cria('div', 'cp-fala');
+          const quem = cria('div', 'cp-meta');
+          const d = new Date(String(x.quando || ''));
+          quem.append(marca(cria('b', null, x.de), 'conversa', 'de', onde));
+          if (!isNaN(d)) quem.append(marca(cria('span', null, fmtHora(d)), 'conversa', 'quando', onde));
+          fala.append(quem, marca(cria('p', 'cp-texto', x.texto), 'conversa', 'texto', onde));
+          if (x.cortado) fala.append(cria('p', 'cp-espera', 'Texto cortado aqui. A mensagem inteira está na caixa de pedidos.'));
+          item.append(fala);
+        }
+        return item;
+      });
+  }));
 
   /* ---- entregas ---- */
   dash.draw('entregas', (box) => lista(box, 'entregas', 'Não consegui carregar as entregas.', (entregas) => entregas.map((x) => {
