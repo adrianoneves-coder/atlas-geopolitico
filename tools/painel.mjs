@@ -111,7 +111,7 @@ function repoUrl(pasta) {
 
 /* Pull requests abertos, com o resumo da verificação automática: "verde", "vermelha", "rodando" ou null (sem verificação). */
 function lerPRs(pasta) {
-  const saida = gh(pasta, 'pr', 'list', '--state', 'open', '--limit', '50', '--json', 'number,title,url,headRefName,statusCheckRollup,body');
+  const saida = gh(pasta, 'pr', 'list', '--state', 'open', '--limit', '50', '--json', 'number,title,url,headRefName,statusCheckRollup,body,isDraft');
   if (!saida) return null;
   let lista; try { lista = JSON.parse(saida); } catch { return null; }
   return lista.map(pr => {
@@ -119,7 +119,7 @@ function lerPRs(pasta) {
     const ruim = c => ['FAILURE', 'TIMED_OUT', 'CANCELLED', 'ACTION_REQUIRED', 'ERROR'].includes(c.conclusion || c.state);
     const feito = c => c.status === 'COMPLETED' || ['SUCCESS', 'FAILURE', 'ERROR'].includes(c.state);
     const verificacao = !checks.length ? null : checks.some(ruim) ? 'vermelha' : checks.every(feito) ? 'verde' : 'rodando';
-    return { numero: pr.number, titulo: pr.title, url: pr.url, branch: pr.headRefName, verificacao, ...lerCorpo(pr.body) };
+    return { numero: pr.number, titulo: pr.title, url: pr.url, branch: pr.headRefName, rascunho: !!pr.isDraft, verificacao, ...lerCorpo(pr.body) };
   }).sort((a, b) => a.numero - b.numero);
 }
 
@@ -267,7 +267,7 @@ for (const proj of PROJETOS) {
   }
   // PRs abertos que não são de uma tarefa em validação: mudanças de fluxo e entregas do Codex
   for (const pr of prs || []) {
-    if (usados.has(pr.url)) continue;
+    if (usados.has(pr.url) || pr.rascunho) continue;   // rascunho é tarefa em andamento, ainda não é para aprovar
     pend.push([2, {
       chave: `${proj.nome} · PR ${pr.numero}`, projeto: proj.nome, tipo: 'Aprovar mudança', id: `PR ${pr.numero}`, titulo: pr.titulo, detalhe: null,
       o_que_muda: pr.o_que_muda, como_testar: pr.como_testar, feito_por: pr.feito_por, revisado_por: pr.revisado_por, nao_testado: pr.nao_testado,

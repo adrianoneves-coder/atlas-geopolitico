@@ -90,6 +90,7 @@ Quem implementa e quem revisa depende do porte anotado no item do backlog:
 - Quem revisa recebe o diff e os critérios, não a conclusão de quem implementou.
 - Se a implementação falhar na verificação duas vezes, a tarefa sobe um nível (P vira M, M vira G) e o item registra os dois modelos.
 - Todo item novo do backlog nasce com `- **Porte:** X · **Modelo:** Y`. Item entregue registra `- **Feito por:**`.
+- Tarefa de porte G ganha uma segunda revisão, do Codex (decisão do dono em 2026-12-01). O PR é aberto (item 7) com a linha `- Revisão: Codex (pedida pela caixa, sem resposta ainda)` em "Quem fez". Logo depois, pedir pela caixa: `node escritorio/caixa.mjs novo --de claude --para codex --tipo revisão`, com o número do PR e o item em `--sobre` e os critérios de aceite do item copiados em `--texto`, porque o Codex não vai procurá-los no backlog. O PR vai para "Aguardando validação" sem esperar a resposta. Quando o Codex responder, corrigir na mesma branch o que proceder e trocar a linha pelo resultado com `gh pr edit`. Se o PR já tiver sido mesclado, o que proceder vai para "Ideias" como correção, e o dono é avisado. Portes P e M não pedem, para poupar o uso do Codex.
 - Em paralelo: no máximo duas tarefas, só quando não tocam os mesmos arquivos, cada uma em worktree isolado. Como quase tudo passa por `atlas/js/app.js`, o padrão é uma por vez.
 
 ### Painel
@@ -104,7 +105,7 @@ A Central de Projetos é uma página privada no claude.ai, que o usuário acompa
 - Ao parar: três itens em validação ou pergunta sem resposta é `esperando você`; fila sem item pronto, pausa pedida pelo dono ou fim da sessão é `parado`. Nos dois casos o `motivo` diz qual foi. Sessão em paralelo grava um documento próprio, `claude-<id da tarefa>`, e o apaga ao terminar. A página avisa quando um agente que estava trabalhando fica mais de 45 minutos sem sinal.
 - Para atualizar: gerar os arquivos, enviar os que mudaram para a página como arquivos de dados, apontar as fontes `tarefas`, `entregas` e `pendencias` para os arquivos novos e apagar os antigos.
 - Atualizar sempre que mudar o que espera o usuário: PR aberto ou mesclado, tarefa aprovada ou rejeitada, item bloqueado ou desbloqueado. Não só ao fim de cada volta do loop.
-- Todo PR aberto aparece no painel, inclusive os que não são de tarefa `A-xx` (mudança de fluxo, entrega do Codex). Item bloqueado aparece com a pergunta escrita em `- **Bloqueada:**`.
+- Todo PR aberto e fora de rascunho aparece no painel, inclusive os que não são de tarefa `A-xx` (mudança de fluxo, entrega do Codex). Item bloqueado aparece com a pergunta escrita em `- **Bloqueada:**`.
 - A página em si está em `tools/painel-pagina.html`. Antes de mudá-la, ler a versão publicada, porque o texto pode ter sido editado por lá.
 - O painel depende do formato do `BACKLOG.md`: títulos `### ID · Nome` e rótulos em negrito.
 
@@ -121,14 +122,17 @@ O repositório é público e o Atlas é publicado pelo GitHub Pages a cada mudan
 
 ### Codex
 
-O usuário também usa o Codex, outro agente de código. Ele faz as tarefas `C-xx`, descritas uma por arquivo em `codex/`, seguindo o `AGENTS.md`, sempre numa cópia de trabalho própria e com um PR por tarefa.
+O usuário também usa o Codex, outro agente de código. Ele faz as tarefas `C-xx`, descritas uma por arquivo em `codex/`, seguindo o `AGENTS.md`, sempre numa cópia de trabalho própria e com um PR por tarefa. Ele roda em voltas, pela seção "Modo loop" do `AGENTS.md`: responde os pedidos da caixa e pega a primeira tarefa livre. Quem o acorda é uma tarefa agendada no aplicativo dele, criada pelo dono, ou o dono pedindo uma volta. O dono fixou o uso dele em no máximo 70% da janela de 5 horas: cada execução faz no máximo uma tarefa.
 
 - O loop não executa tarefa `C-xx` e não mexe em `codex/entregas/`. Tarefa nova para o Codex: um arquivo `codex/C-NN-slug.md` completo (contexto, o que fazer, arquivos permitidos, formato da entrega, "pronto quando"), mais a linha na tabela de `codex/README.md` e em "Com o Codex" no `BACKLOG.md`. Arquivo de tarefa novo entra na `main` por PR, como código.
 - Tarefa do Codex só cria arquivos novos ou mexe em arquivos que o loop não toca. A integração com a interface é sempre um item `A-xx` com "Depende de C-NN", que só entra no loop quando o PR do Codex estiver na `main`.
 - O que o Codex entrega é material a conferir, não dado pronto: antes de ir para `manual.json`, `conceitos.json` ou a interface, conferir as fontes por amostragem e registrar o que foi conferido.
-- Quando o usuário pedir, a orquestradora revisa o PR do Codex contra o "pronto quando" do arquivo da tarefa. A aprovação continua sendo do usuário.
+- O Codex avisa pela caixa quando uma tarefa está pronta (pedido do tipo entrega, com a vez no Claude). A orquestradora revisa o PR contra o "pronto quando" do arquivo da tarefa e responde no próprio pedido: achados, ou "sem achados" com `--fechar`. A aprovação continua sendo do usuário.
+- PR do Codex em rascunho é tarefa em andamento: não entra em "Você está aprovando" até ele tirar do rascunho.
+- A linha da tarefa em "Com o Codex", no `BACKLOG.md`, acompanha o andamento, porque o painel lê dali: ao ver o PR em rascunho, trocar para "em andamento, PR N em rascunho"; ao receber o pedido de entrega, para "PR N aberto"; depois do merge, para "PR N mesclado em AAAA-MM-DD". O Codex não mexe no `BACKLOG.md`.
+- Se o Claude assumir uma tarefa `C-xx`, a branch é `loop/c-NN-slug`, nunca `codex/`: o Codex trata toda branch `codex/` como trabalho dele e retoma o que achar ali.
 - PR do Codex mesclado: atualizar a seção "Com o Codex" do `BACKLOG.md`.
-- O Codex também serve de segunda leitura independente em tarefa de pesquisa (reconferir as fontes de uma entrega do Claude). O pedido vai pela caixa (ver "Escritório"). Enquanto o Codex não rodar em loop, entregar também ao usuário um texto pronto para colar no Codex, mandando ele ler a caixa; ele roda quando quiser.
+- O Codex também serve de segunda leitura independente em tarefa de pesquisa (reconferir as fontes de uma entrega do Claude). O pedido vai pela caixa (ver "Escritório") e espera a próxima execução dele.
 
 ### Escritório
 
