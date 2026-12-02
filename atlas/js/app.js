@@ -471,6 +471,7 @@
       if (p && state.cmp === p.a2) state.cmp = anterior && anterior !== p ? anterior.a2 : null;
       state.sel = { feat, p, nome: p ? p.nome : feat.properties.name };
       if (!p) state.tab = 'perfil';
+      else if (mobile.matches && !restaurando && anterior !== p) state.tab = 'perfil';   // país novo no celular abre no Resumo
       const voo = p ? { lat: p.lat, lng: p.lng } : cartao ? centroDe(feat) : null;
       if (voo && opts.fly !== false && globe) { stopSpin(); globe.pointOfView({ ...voo, altitude: alt(1.9, 2.7) }, 900); }
     }
@@ -692,7 +693,7 @@
   const idadeBase = base => /^Wikidata/.test(base || '') ? (D.meta.wikidataEm ? ` · classificação que constava no Wikidata em ${D.meta.wikidataEm.split('-').reverse().join('/')}` : '')
     : base === 'ParlGov' ? ' · posição única por partido, sem ano na base' : '';
 
-  function perfilHTML(p) {
+  function perfilHTML(p, porAba = false) {
     const tile = (k, v, key) => `<div class="tile"><div class="k">${k} ${yr(p, key)}${q(key)}</div><div class="v">${v}</div></div>`;
     const maxT = Math.max(p.exp || 0, p.imp || 0) || 1;
     const hbar = (lbl, v, cor) => v == null ? '' : `<div class="hbar"><span class="lbl">${lbl}</span><span><span class="bar" style="display:block;width:${(v / maxT * 100).toFixed(1)}%;background:${cor}"></span></span><span class="num">${usd(v)}</span></div>`;
@@ -772,22 +773,29 @@
     const prod = p.prod && p.prod.length ? `<div class="sec"><h3>O que mais exporta ${yr(p, 'parc')}${q('prod')}</h3>${p.prod.map(x =>
         `<div class="hbar wide"><span class="lbl" title="${esc(x.nome)}">${esc(x.nome)}</span><span><span class="bar" style="display:block;width:${Math.max(2, x.pct / p.prod[0].pct * 100).toFixed(1)}%;background:var(--flow-out)"></span></span><span class="num">${x.pct}%</span></div>`).join('')}</div>` : '';
 
-    return `
-      <div class="tiles">
+    const numeros = `<div class="tiles">
         ${tile('PIB nominal', usd(p.gdp), 'gdp')}${tile('PIB per capita', usdPc(p.gdppc), 'gdppc')}
         ${tile('Valor da bolsa', usd(p.mcap), 'mcap')}${tile('População', popFmt(p.pop), 'pop')}
-      </div>
+      </div>`;
+    const politica = `<div class="sec"><h3>Política</h3>${pol}</div>`, energia = energiaHTML(p);
+    const exporta = parceiros('Para onde exporta', p.parcExp, 'out', '→', p), importa = parceiros('De onde importa', p.parcImp, 'in', '←', p);
+    const nota = `<p class="note">Dados públicos, coletados em ${esc(D.meta.geradoEm.split('-').reverse().join('/'))}. O ano de cada número aparece ao lado. Veja "Fontes".</p>`;
+    // celular: as mesmas seções, soltas, para a página do país distribuir pelas abas (paisCelularHTML)
+    if (porAba) return { numeros, blocos, emp, politica, conf, mil, energia, rel, trade, prod, exporta, importa, nota };
+
+    return `
+      ${numeros}
       ${blocos}
-      <div class="sec"><h3>Política</h3>${pol}</div>
-      ${conf}${mil}${energiaHTML(p)}${rel}${emp}${trade}${prod}
-      ${parceiros('Para onde exporta', p.parcExp, 'out', '→', p)}
-      ${parceiros('De onde importa', p.parcImp, 'in', '←', p)}
+      ${politica}
+      ${conf}${mil}${energia}${rel}${emp}${trade}${prod}
+      ${exporta}
+      ${importa}
       <div class="acoes">
         <button type="button" class="btn" data-tab="comparar">Comparar com outro país</button>
         <button type="button" class="btn" data-cartao>Gerar cartão</button>
         <p class="cartao-msg" data-cartao-msg role="status" hidden></p>
       </div>
-      <p class="note">Dados públicos, coletados em ${esc(D.meta.geradoEm.split('-').reverse().join('/'))}. O ano de cada número aparece ao lado. Veja "Fontes".</p>`;
+      ${nota}`;
   }
 
   function compararHTML(a) {
@@ -843,7 +851,7 @@
     }
     return headHTML(nome, p.a2, REGIAO[p.regiao] || p.regiao || '') + posicaoHTML(p) +
       `<div class="tabs" role="tablist">
-        <button type="button" role="tab" aria-selected="${state.tab === 'perfil'}" data-tab="perfil">Perfil</button>
+        <button type="button" role="tab" aria-selected="${state.tab !== 'comparar'}" data-tab="perfil">Perfil</button>
         <button type="button" role="tab" aria-selected="${state.tab === 'comparar'}" data-tab="comparar">Comparar</button>
       </div>` + (state.tab === 'comparar' ? compararHTML(p) : perfilHTML(p));
   }
@@ -859,7 +867,7 @@
     }
     else if (tela === 'pais' && state.sel) {
       if (eraRanking) rkRolagem = y;
-      box.innerHTML = `<section id="mobile-pais" aria-label="Perfil do país">${voltarHTML}${rightHTML()}</section>`;
+      box.innerHTML = paisCelularHTML(); mostrarAbaAtiva();
     }
     else { rkRolagem = null; box.replaceChildren(); }
     if (state.sel && state.sel.p) box.scrollTop = 0;
@@ -973,6 +981,7 @@
 
   function mostrarTela(destino, origem = abaAtual) {
     if (tela === 'buscar' && destino !== tela) { fecharLista(); campo.blur(); }
+    if (destino === 'pais' && tela !== 'pais' && !restaurando) state.tab = 'perfil';   // a página do país abre no Resumo
     tela = destino;
     abaAtual = telasPrincipais.has(destino) ? destino : destino === 'fontes' ? 'mais' : origem;
     document.body.dataset.tela = tela;
@@ -1315,6 +1324,113 @@
     }
   }
 
+  /* ------------------------------------------- página do país no celular
+     Cabeçalho fixo (voltar, bandeira, nome, região, posição na camada) e abas. As seções são as mesmas do
+     perfil do computador (perfilHTML), só distribuídas. A aba aberta fica em state.tab e no link (aba=). */
+  const ABAS_PAIS = [['perfil', 'Resumo'], ['politica', 'Política'], ['energia', 'Energia'], ['comercio', 'Comércio'], ['sociedade', 'Sociedade'], ['comparar', 'Comparar']];
+  const abaPaisValida = id => ABAS_PAIS.some(([k]) => k === id);
+  const vazioAba = txt => `<div class="hint">${txt}</div>`;
+
+  function paisCelularHTML() {
+    const { p, nome } = state.sel;
+    if (!p) return `<section id="mobile-pais" aria-label="Perfil do país">${voltarHTML}${rightHTML()}</section>`;
+    const aba = abaPaisValida(state.tab) ? state.tab : 'perfil';
+    const s = perfilHTML(p, true);
+    let corpo;
+    if (aba === 'comparar') corpo = compararHTML(p);
+    else if (aba === 'perfil') {
+      corpo = `${s.numeros}
+        <div class="mp-acoes">
+          <button type="button" class="btn" data-mp-aba="comparar">Comparar</button>
+          <button type="button" class="btn" data-cartao>Cartão</button>
+          <button type="button" class="btn" data-enviar>Enviar</button>
+          <p class="cartao-msg" data-cartao-msg role="status" hidden></p>
+          <p class="cartao-msg envio-msg" data-enviar-msg role="status" hidden></p>
+        </div>${s.blocos}${s.emp}${s.nota}`;
+    } else {
+      const secoes = {
+        politica: s.politica,
+        energia: s.energia || vazioAba('As fontes do Atlas não trazem dados de energia para este país.'),
+        comercio: s.trade + s.prod + s.exporta + s.importa || vazioAba('As fontes do Atlas não trazem dados de comércio exterior para este país.'),
+        sociedade: s.rel + s.conf + s.mil || vazioAba('Sem dados de religião, violência organizada ou gasto militar para este país.'),
+      };
+      corpo = secoes[aba] + s.nota;
+    }
+    const abas = ABAS_PAIS.map(([k, rot]) => `<button type="button" role="tab" id="mp-aba-${k}" aria-controls="mp-painel"
+        aria-selected="${k === aba}" tabindex="${k === aba ? 0 : -1}" data-mp-aba="${k}">${rot}</button>`).join('');
+    return `<section id="mobile-pais" aria-label="Perfil do país">
+      <div class="mp-fixo">
+        <header class="mp-head">
+          <button type="button" class="mp-voltar" data-mobile-voltar aria-label="Voltar" title="Voltar">←</button>
+          <img src="https://flagcdn.com/w80/${p.a2.toLowerCase()}.png" alt="" onerror="this.remove()">
+          <div class="mp-nome"><h2>${esc(nome)}</h2><div class="sub">${esc(REGIAO[p.regiao] || p.regiao || '')}</div></div>
+        </header>
+        ${posicaoHTML(p)}
+        <div class="mp-abas" role="tablist" aria-label="Seções do país">${abas}</div>
+      </div>
+      <div class="mp-painel" id="mp-painel" role="tabpanel" aria-labelledby="mp-aba-${aba}" tabindex="0">${corpo}</div>
+    </section>`;
+  }
+
+  // Depois de redesenhar: a aba aberta fica visível na fileira, que rola para o lado.
+  function mostrarAbaAtiva() {
+    const barra = $('#right .mp-abas'), b = barra && barra.querySelector('[aria-selected="true"]');
+    if (b) barra.scrollLeft = b.offsetLeft - (barra.clientWidth - b.offsetWidth) / 2;
+  }
+
+  // Troca de aba: entra no link e no histórico como as outras mudanças; o redesenho volta a rolagem ao topo.
+  function trocarAbaPais(id, focar) {
+    if (!abaPaisValida(id)) return;
+    if (id !== state.tab) { state.tab = id; renderRight(); syncHash(); }
+    if (focar) $(`#mp-aba-${id}`)?.focus({ preventScroll: true });
+  }
+
+  // Enviar: folha de compartilhar do sistema; sem ela, copia o link e avisa.
+  async function enviarLink(b) {
+    const p = state.sel && state.sel.p;
+    if (!p) return;
+    const url = location.href, msg = b.parentElement.querySelector('[data-enviar-msg]');
+    const avisar = txt => {
+      if (!msg) return;
+      msg.hidden = false; msg.textContent = txt;
+      clearTimeout(enviarLink.t); enviarLink.t = setTimeout(() => { msg.hidden = true; }, 5000);
+    };
+    if (msg) msg.hidden = true;
+    if (navigator.share) {
+      try { await navigator.share({ title: `Atlas Geopolítico · ${p.nome}`, url }); return; } catch (err) {
+        if (err && err.name === 'AbortError') return;   // a pessoa fechou a folha: não é erro
+      }
+    }
+    let copiou = false;
+    try { await navigator.clipboard.writeText(url); copiou = true; } catch (e) {
+      // sem a API (página fora de https): o jeito antigo, por um campo temporário
+      const t = Object.assign(document.createElement('textarea'), { value: url });
+      t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { copiou = document.execCommand('copy'); } catch (e2) { copiou = false; }
+      t.remove();
+      b.focus({ preventScroll: true });
+    }
+    avisar(copiou ? 'Link copiado. É só colar onde quiser enviar.' : 'Não deu para copiar. O link do país está na barra de endereço.');
+  }
+
+  $('#right').addEventListener('click', e => {
+    const b = e.target.closest('[data-mp-aba],[data-enviar]');
+    if (!b) return;
+    if (b.hasAttribute('data-enviar')) enviarLink(b);
+    else trocarAbaPais(b.dataset.mpAba, true);   // o botão some no redesenho: o foco vai para a aba aberta
+  });
+  // Setas, Home e End andam entre as abas; Enter ou espaço abre (ativação manual: não enche o histórico).
+  $('#right').addEventListener('keydown', e => {
+    const t = e.target.closest && e.target.closest('.mp-abas [role="tab"]');
+    if (!t || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    const abas = [...t.parentElement.children], i = abas.indexOf(t), n = abas.length;
+    const j = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
+    e.preventDefault();
+    abas[j].focus();
+    abas[j].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+
   /* ------------------------------------------------------ link compartilhável */
   /* O que está na tela fica no #hash da URL, para o link abrir igual em outro lugar.
      Só entra o que foge do padrão: #pais=BR&camada=og&aba=comparar&vs=AR&sem=flux,garg */
@@ -1326,7 +1442,7 @@
     if (p) q.push('pais=' + p.a2);
     if (state.layer !== LAYER_PADRAO) q.push('camada=' + state.layer);
     if (state.bloco) q.push('bloco=' + state.bloco);
-    if (p && state.tab === 'comparar') { q.push('aba=comparar'); if (state.cmp) q.push('vs=' + state.cmp); }
+    if (p && state.tab !== 'perfil' && (mobile.matches || state.tab === 'comparar')) { q.push('aba=' + state.tab); if (state.tab === 'comparar' && state.cmp) q.push('vs=' + state.cmp); }
     const sem = OVERLAYS.filter(o => !state.show[o.id]).map(o => o.id);
     if (sem.length) q.push('sem=' + sem.join(','));
     const rota = mobile.matches ? tela : telaDoDesktop;
@@ -1367,7 +1483,8 @@
       state.bloco = blocoById.has(q.get('bloco')) ? q.get('bloco') : null;
       $('#bloco').value = state.bloco || '';
       OVERLAYS.forEach(o => { state.show[o.id] = !sem.includes(o.id); });
-      state.tab = p && q.get('aba') === 'comparar' ? 'comparar' : 'perfil';
+      // aba= das abas do celular (resumo é o padrão, sem parâmetro); no computador, qualquer uma fora "comparar" mostra o perfil
+      state.tab = p && abaPaisValida(q.get('aba')) ? q.get('aba') : 'perfil';
       if (mobile.matches) {
         const rota = destino === 'pais' && !p && !featTerritorio && !aguardaMapa ? 'globo' : destino;
         mostrarTela(rota, history.state?.atlasVolta?.tela || 'globo');

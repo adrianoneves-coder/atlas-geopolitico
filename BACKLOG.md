@@ -9,20 +9,20 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-### A-21 · Celular: página do país com abas
-- **Porte:** M · **Modelo:** Opus 5.5
-- **Branch:** `loop/a-21-pais-abas`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/42
-- **O que faz:** no celular, a página do país ganha abas (Resumo, Política, Energia, Comércio, Sociedade, Comparar) com cabeçalho fixo, e o link guarda a aba aberta.
-- **Como testar:** em 375 px, tocar num país, abrir o perfil e trocar as abas; abrir `#pais=BR&aba=energia&tela=pais`; escolher outro país e ver que volta ao Resumo. Pode dar conflito com os PRs 39 e 41 (mesmas funções); resolver depois do merge deles.
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
-
 ### A-22 · Celular: ranking em tela inteira
 - **Porte:** P · **Modelo:** Sonnet 5.5
 - **Branch:** `loop/a-22-ranking-tela`
 - **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/43
 - **O que faz:** no celular, a tela Ranking usa a tela toda: cabeçalho fixo com camada, fonte e contagem, linhas de 48 px sem nome cortado e o voltar devolve a rolagem.
 - **Como testar:** em 375 px, tocar em Ranking, abrir "Ver todos", rolar, tocar num país e voltar; trocar para Balança comercial. Pode dar conflito com os PRs 41 e 42 (renderRight e CSS móvel).
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
+
+### A-26 · Celular: marcadores no globo pequeno
+- **Porte:** P · **Modelo:** Sonnet 5.5
+- **Branch:** `loop/a-26-marcadores`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/44
+- **O que faz:** no celular o globo abre só com as zonas de conflito ligadas; rotas de comércio e gargalos se ligam na tela Camadas. No computador os três continuam ligados.
+- **Como testar:** em 375 px, abrir sem nada no endereço e ligar as rotas em Camadas; abrir o mesmo link a 1280 px. Decisão do dono: o endereço passa a dizer sempre os marcadores (`sem=nenhum` no computador).
 - **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
 
 ## Prontas
@@ -47,14 +47,6 @@ Passada final de medidas, depois que as telas novas existirem (pontos D3 e D9).
 - [ ] Depende de A-20.
 - [ ] Depende de A-22.
 - [ ] Depende de A-23.
-
-### A-26 · Celular: marcadores no globo pequeno
-- **Porte:** P · **Modelo:** Sonnet 5.5
-No celular os marcadores vêm todos ligados e ficam por cima das cores da camada (ponto D13 do diagnóstico). Decidido pelo dono em 2026-11-30: só as zonas de conflito começam ligadas.
-- [ ] Abaixo de 900 px, quando o link não diz quais marcadores mostrar, o Atlas abre só com as zonas de conflito ligadas. Rotas de comércio e gargalos marítimos começam desligados e são ligados na tela Camadas.
-- [ ] Acima de 900 px os três marcadores continuam ligados ao abrir, como hoje.
-- [ ] Um link gerado no celular abre com os mesmos marcadores no computador, e o contrário também.
-- [ ] Depende de A-19.
 
 ## Bloqueadas
 
@@ -103,6 +95,12 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-21 · Celular: página do país com abas
+- **Aprovada em:** 2026-12-02
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/42
+- **O que faz:** no celular, a página do país ganha abas (Resumo, Política, Energia, Comércio, Sociedade, Comparar) com cabeçalho fixo, e o link guarda a aba aberta.
 
 ### A-20 · Celular: cartão do país sobre o globo
 - **Aprovada em:** 2026-12-02
