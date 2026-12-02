@@ -9,6 +9,13 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
+### A-25 · Cartão pelo compartilhar do aparelho
+- **Branch:** `loop/a-25-cartao-compartilhar`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/30
+- **O que faz:** no celular, "Gerar cartão" abre a folha de compartilhar do aparelho com a imagem do país; no computador continua baixando o arquivo.
+- **Como testar:** no celular, abrir um país e tocar em "Gerar cartão" (a folha de compartilhar deve abrir; cancelar não mostra erro); no computador, o botão baixa `atlas-<país>.png`.
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
+
 ## Prontas
 
 ### A-14 · Corrigir chefes de governo e partidos
@@ -111,15 +118,6 @@ Passada final de medidas, depois que as telas novas existirem (pontos D3 e D9).
 - [ ] Depende de A-20.
 - [ ] Depende de A-22.
 - [ ] Depende de A-23.
-
-### A-25 · Cartão pelo compartilhar do aparelho
-- **Porte:** P · **Modelo:** Sonnet 5.5
-No celular o cartão sai como download de arquivo; o esperado é a folha de compartilhar do sistema (ponto D14).
-- [ ] Abaixo de 900 px, onde o navegador aceita compartilhar arquivo (`navigator.canShare` com o PNG), gerar o cartão abre a folha de compartilhar do sistema com a imagem do país.
-- [ ] Onde não aceita, o cartão continua sendo baixado como hoje.
-- [ ] Se a pessoa cancelar o compartilhamento, não aparece mensagem de erro.
-- [ ] Acima de 900 px o botão continua baixando o arquivo.
-- [ ] Depende de A-08.
 
 ### A-26 · Celular: marcadores no globo pequeno
 - **Porte:** P · **Modelo:** Sonnet 5.5
