@@ -9,14 +9,6 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-### A-17 · Ícone e imagem de compartilhamento
-- **Porte:** P · **Modelo:** Sonnet 5.5
-- **Branch:** `loop/a-17-icone-compartilhar`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/36
-- **O que faz:** o Atlas ganha ícone na aba e na tela inicial, o link colado em redes mostra uma imagem com o título (aplicado por código) e o cartão de país usa o fundo novo.
-- **Como testar:** abrir o Atlas e ver o ícone na aba; gerar o cartão de um país; ver `atlas/img/compartilhar-og.png`. A imagem nas redes só aparece depois do deploy.
-- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
-
 ## Prontas
 
 ### A-27 · Toque no país abre na primeira vez
@@ -146,6 +138,12 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Os textos das explicações citam números de exemplo (Brasil 2025, Ucrânia 11/2025 a 10/2026) que envelhecem a cada coleta nova: o verificador poderia avisar quando um exemplo deixa de bater com o `data.js`. (surgiu na A-16)
 
 ## Feito
+
+### A-17 · Ícone e imagem de compartilhamento
+- **Aprovada em:** 2026-12-02
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/36
+- **O que faz:** o Atlas ganha ícone na aba e na tela inicial, o link colado em redes mostra uma imagem com o título e o cartão de país usa um fundo com textura.
 
 ### A-06 · Blocos e alianças
 - **Aprovada em:** 2026-12-02
