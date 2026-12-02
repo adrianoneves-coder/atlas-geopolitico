@@ -9,14 +9,6 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-### A-21 · Celular: página do país com abas
-- **Porte:** M · **Modelo:** Opus 5.5
-- **Branch:** `loop/a-21-pais-abas`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/42
-- **O que faz:** no celular, a página do país ganha abas (Resumo, Política, Energia, Comércio, Sociedade, Comparar) com cabeçalho fixo, e o link guarda a aba aberta.
-- **Como testar:** em 375 px, tocar num país, abrir o perfil e trocar as abas; abrir `#pais=BR&aba=energia&tela=pais`; escolher outro país e ver que volta ao Resumo. Pode dar conflito com os PRs 39 e 41 (mesmas funções); resolver depois do merge deles.
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
-
 ### A-22 · Celular: ranking em tela inteira
 - **Porte:** P · **Modelo:** Sonnet 5.5
 - **Branch:** `loop/a-22-ranking-tela`
@@ -103,6 +95,12 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-21 · Celular: página do país com abas
+- **Aprovada em:** 2026-12-02
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/42
+- **O que faz:** no celular, a página do país ganha abas (Resumo, Política, Energia, Comércio, Sociedade, Comparar) com cabeçalho fixo, e o link guarda a aba aberta.
 
 ### A-20 · Celular: cartão do país sobre o globo
 - **Aprovada em:** 2026-12-02
