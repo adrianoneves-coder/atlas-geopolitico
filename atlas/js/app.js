@@ -149,7 +149,13 @@
     { id: 'garg', nome: 'Gargalos marítimos', sw: '<i class="swatch ring"></i>' },
   ];
 
+  /* Blocos e alianças (membros plenos, curadoria em data/manual.json) */
+  const BLOCOS = (D.blocos || []).map(b => ({ ...b, set: new Set(b.membros) }));
+  const blocoById = new Map(BLOCOS.map(b => [b.id, b]));
+  const blocosDe = p => BLOCOS.filter(b => b.set.has(p.a2));
+
   const state = {
+    bloco: null,        // id do bloco em destaque (os não membros ficam esmaecidos)
     layer: 'gdp',
     sel: null,          // { feat, p, nome }
     hover: null,
@@ -195,7 +201,16 @@
   const alt = (normal, celular) => mobile.matches ? celular : normal;
   const home = () => ({ ...HOME, altitude: alt(HOME.altitude, 3.9) });
 
-  const capColor = f => colorOfPais(byId.get(f.id));
+  // Bloco em destaque: o país de fora mantém um resto da cor da camada, misturada com o azul do oceano do globo.
+  const OCEANO = hex2rgb('#0a1220');
+  const esmaecer = c => {
+    const rgb = c[0] === '#' ? hex2rgb(c) : c.match(/\d+/g).map(Number);
+    return `rgb(${rgb.map((v, k) => Math.round(v * 0.28 + OCEANO[k] * 0.72)).join(',')})`;
+  };
+  const capColor = f => {
+    const p = byId.get(f.id), c = colorOfPais(p), b = state.bloco && blocoById.get(state.bloco);
+    return b && !(p && b.set.has(p.a2)) ? esmaecer(c) : c;
+  };
   const altitude = f => state.sel && state.sel.feat === f ? 0.035 : state.hover === f ? 0.018 : 0.006;
 
   /* Sem país selecionado: os maiores fluxos do mundo. Com país: os parceiros dele. */
@@ -444,6 +459,41 @@
       <div class="hint">Clique num país do globo (ou da lista) para abrir o perfil e comparar com outro.</div>`;
   }
 
+  /* Painel do bloco: soma de PIB e população dos membros e a fatia do total dos países do Atlas com dado. */
+  const anosDe = (ps, k) => {
+    const a = ps.map(p => p.ano[k]).filter(Boolean);
+    if (!a.length) return '';
+    const lo = Math.min(...a), hi = Math.max(...a);
+    return `<span class="yr">${lo === hi ? lo : `${lo}–${hi}`}</span>`;
+  };
+  function blocoHTML() {
+    const b = state.bloco && blocoById.get(state.bloco);
+    if (!b) return '';
+    const membros = b.membros.map(a2 => byA2.get(a2)), fora = b.foraDoAtlas || [], total = membros.length + fora.length;
+    const soma = (k, fmt, nome) => {
+      const com = membros.filter(p => p[k] != null), sem = total - com.length;
+      const mundo = D.paises.reduce((s, p) => s + (p[k] || 0), 0), v = com.reduce((s, p) => s + p[k], 0);
+      const fatia = mundo ? v / mundo * 100 : 0;
+      return `<div class="tile"><div class="k">${nome} ${anosDe(com, k)}</div><div class="v">${com.length ? fmt(v) : '—'}</div>
+        <div class="bl-pct">${com.length ? `${nf(fatia, fatia < 10 ? 1 : 0)}% do mundo` : 'sem dado'}</div>
+        ${sem ? `<div class="bl-sem">${sem} de ${total} membros sem dado</div>` : ''}</div>`;
+    };
+    const fontes = [b.fonte, ...(b.outrasFontes || [])].map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>`).join(' · ');
+    const nomes = [...membros].sort((x, y) => x.nome.localeCompare(y.nome, 'pt-BR'));
+    return `<div class="bloco-card">
+      <div class="p-head"><div><h2>${esc(b.nome)}</h2><div class="sub">${total} ${total === 1 ? 'membro' : 'membros'}${b.nomeCompleto ? ` · ${esc(b.nomeCompleto)}` : ''}</div></div>
+        <button type="button" class="p-close" data-bloco-limpar title="Tirar o destaque do bloco" aria-label="Tirar o destaque do bloco">✕</button></div>
+      <div class="tiles bl-tiles">${soma('gdp', usd, 'PIB nominal')}${soma('pop', popFmt, 'População')}</div>
+      <div class="sub2">«Mundo» é a soma dos ${D.paises.length} países do Atlas que têm o dado. Só membros plenos entram na soma.</div>
+      ${b.nota ? `<div class="sub2 bl-nota">${esc(b.nota)}</div>` : ''}
+      ${b.obs ? `<div class="sub2">${esc(b.obs)}</div>` : ''}
+      <div class="sec"><h3>Membros no mapa</h3><div class="chips">${nomes.map(p => `<button type="button" data-sel="${p.a2}">${esc(p.nome)}</button>`).join('')}</div>
+        ${fora.length ? `<div class="sub2">Fora do mapa do Atlas (sem dados): ${fora.map(esc).join(', ')}.</div>` : ''}</div>
+      <div class="sub2 bl-fonte">Fonte: ${fontes} · conferido em ${esc(b.conferidoEm.split('-').reverse().join('/'))}</div>
+      <button type="button" class="btn" data-bloco-limpar>Limpar destaque do bloco</button>
+    </div>`;
+  }
+
   const headHTML = (nome, a2, sub) => `<div class="p-head">
       ${a2 ? `<img src="https://flagcdn.com/w80/${a2.toLowerCase()}.png" alt="" onerror="this.remove()">` : ''}
       <div><h2>${esc(nome)}</h2><div class="sub">${esc(sub)}</div></div>
@@ -568,6 +618,10 @@
         <div class="kv"><i style="background:${REL_COR[p.rel]}"></i><span>${esc(p.rel)}</span></div>
         ${p.relDet ? `<div class="sub2">${esc(p.relDet)}</div>` : ''}</div>` : '';
 
+    const bls = blocosDe(p);
+    const blocos = bls.length ? `<div class="sec"><h3>Blocos e alianças</h3>
+        <div class="chips">${bls.map(b => `<span>${esc(b.nome)}</span>`).join('')}</div></div>` : '';
+
     const emp = p.emp && p.emp.length ? `<div class="sec"><h3>Principais empresas <span class="yr">curadoria manual</span></h3>
         <div class="chips">${p.emp.map(e => `<span>${esc(e)}</span>`).join('')}</div></div>` : '';
 
@@ -584,6 +638,7 @@
         ${tile('PIB nominal', usd(p.gdp), 'gdp')}${tile('PIB per capita', usdPc(p.gdppc), 'gdppc')}
         ${tile('Valor da bolsa', usd(p.mcap), 'mcap')}${tile('População', popFmt(p.pop), 'pop')}
       </div>
+      ${blocos}
       <div class="sec"><h3>Política</h3>${pol}</div>
       ${conf}${mil}${energiaHTML(p)}${rel}${emp}${trade}${prod}
       ${parceiros('Para onde exporta', p.parcExp, 'out', '→', p)}
@@ -641,7 +696,7 @@
   }
 
   function rightHTML() {
-    if (!state.sel) return rankingHTML();
+    if (!state.sel) return blocoHTML() + rankingHTML();
     const { p, nome } = state.sel;
     if (!p) {
       return headHTML(nome, null, 'sem dados') +
@@ -941,6 +996,7 @@
     const q = [], p = state.sel && state.sel.p;
     if (p) q.push('pais=' + p.a2);
     if (state.layer !== LAYER_PADRAO) q.push('camada=' + state.layer);
+    if (state.bloco) q.push('bloco=' + state.bloco);
     if (p && state.tab === 'comparar') { q.push('aba=comparar'); if (state.cmp) q.push('vs=' + state.cmp); }
     const sem = OVERLAYS.filter(o => !state.show[o.id]).map(o => o.id);
     if (sem.length) q.push('sem=' + sem.join(','));
@@ -962,6 +1018,8 @@
     restaurando = true;
     try {
       state.layer = layerById[q.get('camada')] ? q.get('camada') : LAYER_PADRAO;
+      state.bloco = blocoById.has(q.get('bloco')) ? q.get('bloco') : null;
+      $('#bloco').value = state.bloco || '';
       OVERLAYS.forEach(o => { state.show[o.id] = !sem.includes(o.id); });
       state.tab = p && q.get('aba') === 'comparar' ? 'comparar' : 'perfil';
       if (p) {
@@ -983,6 +1041,21 @@
     syncHash();
   }
 
+  // Bloco em destaque (null = nenhum): pinta o globo de novo e mostra a soma no painel direito
+  // fecharPais: ao escolher um bloco, o painel dele aparece no lugar do perfil aberto
+  function setBloco(id, fecharPais = false) {
+    state.bloco = blocoById.has(id) ? id : null;
+    $('#bloco').value = state.bloco || '';
+    if (fecharPais && state.bloco && state.sel) { select(null); return; }   // select repinta, redesenha e grava o link
+    repaint(); renderRight();
+    syncHash();
+  }
+  $('#bloco').innerHTML = '<option value="">Nenhum</option>' + BLOCOS.map(b => `<option value="${esc(b.id)}">${esc(b.nome)}</option>`).join('');
+  $('#bloco').addEventListener('change', e => {
+    setBloco(e.target.value, true);
+    setMenu(false);   // celular: fecha a lista para ver o globo
+  });
+
   $('#left').addEventListener('click', e => {
     const b = e.target.closest('[data-layer],[data-overlay]');
     if (!b) return;
@@ -999,9 +1072,10 @@
     if (e.target.closest('[data-sheet]')) { setSheet(!sheetOpen); return; }
     // folha recolhida: o primeiro toque em qualquer ponto dela só expande
     if (mobile.matches && !sheetOpen && !e.target.closest('[data-close]')) { setSheet(true); return; }
-    const b = e.target.closest('[data-sel],[data-tab],[data-close],[data-rk-todos],[data-cartao]');
+    const b = e.target.closest('[data-sel],[data-tab],[data-close],[data-rk-todos],[data-cartao],[data-bloco-limpar]');
     if (!b) return;
-    if (b.hasAttribute('data-cartao')) baixarCartao(b);
+    if (b.hasAttribute('data-bloco-limpar')) setBloco(null);
+    else if (b.hasAttribute('data-cartao')) baixarCartao(b);
     else if (b.hasAttribute('data-rk-todos')) {
       // o painel é redesenhado inteiro: devolve o foco ao botão para o teclado e o leitor de tela não se perderem
       state.rkTodos = !state.rkTodos; renderRight();
@@ -1268,7 +1342,7 @@
     if (!passos) { apAviso('O roteiro da apresentação é inválido ou não tem passos válidos.'); return false; }
 
     // como estava antes, para voltar igual ao sair
-    const antes = { layer: state.layer, sel: state.sel, tab: state.tab, cmp: state.cmp, show: { ...state.show }, spin: state.spin,
+    const antes = { bloco: state.bloco, layer: state.layer, sel: state.sel, tab: state.tab, cmp: state.cmp, show: { ...state.show }, spin: state.spin,
       rkTodos: state.rkTodos, sheet: sheetOpen, pov: globe.pointOfView(), hash: location.hash, foco: document.activeElement };
     fecharLista(); campo.blur(); setMenu(false); apMsg.hidden = true;
     if (!apBox.firstChild) {
@@ -1284,6 +1358,7 @@
     ap = { titulo: typeof rot.titulo === 'string' ? rot.titulo : '', passos, i: 0, antes, timer: 0, inicio: 0, restante: 0, pausado: false, fim: false };
     apBox.hidden = false;
     document.body.classList.add('apresentando');
+    state.bloco = null;   // o roteiro mostra a camada sem destaque de bloco (volta ao sair)
     setSpin(false);
     apIr(0);
     return true;
@@ -1300,7 +1375,7 @@
     ap = null;
     try {
       if (restaurar) {
-        state.layer = a.layer; state.show = a.show; state.rkTodos = a.rkTodos;
+        state.layer = a.layer; state.show = a.show; state.rkTodos = a.rkTodos; state.bloco = a.bloco;
         select(a.sel ? a.sel.feat : null, { fly: false });
         state.tab = a.tab; state.cmp = a.cmp;
         renderLeft(); renderLegend(); renderRight(); repaint(); updateOverlays();

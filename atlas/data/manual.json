@@ -422,5 +422,80 @@
       "nome": "Rússia Unida",
       "enwiki": "United Russia"
     }
-  }
+  },
+  "_notaBlocos": "blocos: membros plenos de cada bloco, lidos no site oficial na data de conferidoEm. 'membros' usa o código de duas letras do Atlas e é o que entra no destaque e na soma. 'foraDoAtlas': membros plenos que não estão entre os países do Atlas (só o nome). Suspensos, em adesão, parceiros e participantes que não são países ficam em 'obs' e não entram na soma.",
+  "blocos": [
+    {
+      "id": "otan",
+      "nome": "OTAN",
+      "nomeCompleto": "Organização do Tratado do Atlântico Norte",
+      "membros": ["AL", "BE", "BG", "CA", "HR", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IT", "LV", "LT", "LU", "ME", "MK", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "NL", "TR", "GB", "US"],
+      "conferidoEm": "2026-12-02",
+      "fonte": { "nome": "OTAN — Member countries", "url": "https://www.nato.int/cps/en/natohq/topics_52044.htm" }
+    },
+    {
+      "id": "ue",
+      "nome": "União Europeia",
+      "membros": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"],
+      "foraDoAtlas": ["Malta"],
+      "conferidoEm": "2026-12-02",
+      "fonte": { "nome": "União Europeia — EU countries", "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en" }
+    },
+    {
+      "id": "brics",
+      "nome": "BRICS",
+      "membros": ["ZA", "SA", "BR", "CN", "EG", "AE", "ET", "ID", "IN", "IR", "RU"],
+      "conferidoEm": "2026-12-02",
+      "fonte": { "nome": "Itamaraty — Nota à imprensa nº 74 (atualizada em 26/10/2026)", "url": "https://www.gov.br/mre/pt-br/canais_atendimento/imprensa/notas-a-imprensa/escolha-do-rio-de-janeiro-para-sediar-a-cupula-do-brics-dias-6-e-7-de-julho" },
+      "obs": "Países parceiros, que não entram na soma: Belarus, Bolívia, Cazaquistão, Cuba, Malásia, Nigéria, Tailândia, Uganda e Uzbequistão."
+    },
+    {
+      "id": "g7",
+      "nome": "G7",
+      "membros": ["CA", "FR", "DE", "IT", "JP", "GB", "US"],
+      "conferidoEm": "2026-12-02",
+      "fonte": { "nome": "Governo do Canadá — G7", "url": "https://www.international.gc.ca/world-monde/international_relations-relations_internationales/g7/index.aspx?lang=eng" },
+      "obs": "A União Europeia participa das reuniões, mas não é país e não entra na soma."
+    },
+    {
+      "id": "g20",
+      "nome": "G20",
+      "membros": ["AR", "AU", "BR", "CA", "CN", "FR", "DE", "IN", "ID", "IT", "JP", "MX", "PL", "RU", "SA", "KR", "TR", "GB", "US"],
+      "conferidoEm": "2026-12-02",
+      "fonte": { "nome": "G20 — presidência dos EUA em 2026 (participantes Estados)", "url": "https://g20.org/" },
+      "obs": "União Europeia e União Africana participam como membros que não são países e não entram na soma.",
+      "nota": "Lista da presidência de 2026, com a Polônia e sem a África do Sul. A composição histórica do G20 tinha a África do Sul e não a Polônia."
+    },
+    {
+      "id": "opep",
+      "nome": "OPEP+",
+      "nomeCompleto": "OPEP e países da Declaração de Cooperação",
+      "membros": ["DZ", "CG", "GQ", "GA", "IR", "IQ", "KW", "LY", "NG", "SA", "AE", "VE", "AZ", "BN", "KZ", "MY", "MX", "OM", "RU", "SD", "SS"],
+      "foraDoAtlas": ["Bahrein"],
+      "conferidoEm": "2026-12-02",
+      "fonte": { "nome": "OPEP — Member Countries (12 membros)", "url": "https://www.opec.org/member-countries.html" },
+      "outrasFontes": [
+        { "nome": "OPEP — Nine years for the historic Declaration of Cooperation (10/12/2025)", "url": "https://www.opec.org/pr-detail/585-10-december-2025.html" }
+      ],
+      "obs": "12 membros da OPEP (Argélia, Congo, Guiné Equatorial, Gabão, Irã, Iraque, Kuwait, Líbia, Nigéria, Arábia Saudita, Emirados Árabes Unidos e Venezuela) e 10 países de fora dela na Declaração de Cooperação: Azerbaijão, Bahrein, Brunei, Cazaquistão, Malásia, México, Omã, Rússia, Sudão e Sudão do Sul.",
+      "nota": "A OPEP não mantém página com a lista atual da Declaração de Cooperação. Os 10 países de fora da OPEP vêm do comunicado de 10/12/2025, que cita os signatários de 2016 (a Guiné Equatorial assinou e depois entrou na OPEP)."
+    },
+    {
+      "id": "mercosul",
+      "nome": "Mercosul",
+      "membros": ["AR", "BR", "PY", "UY"],
+      "conferidoEm": "2026-12-02",
+      "fonte": { "nome": "Mercosul — Países", "url": "https://www.mercosur.int/acerca-del-mercosur/paises" },
+      "obs": "Venezuela: suspensa de todos os direitos e obrigações. Bolívia: em adesão (entregou a ratificação em julho de 2024 e tem até 4 anos para incorporar as normas do bloco). As duas não entram na soma. Estados associados: Chile, Colômbia, Equador, Guiana, Panamá, Peru e Suriname."
+    },
+    {
+      "id": "asean",
+      "nome": "ASEAN",
+      "nomeCompleto": "Associação de Nações do Sudeste Asiático",
+      "membros": ["BN", "KH", "ID", "LA", "MY", "MM", "PH", "TH", "TL", "VN"],
+      "foraDoAtlas": ["Singapura"],
+      "conferidoEm": "2026-12-02",
+      "fonte": { "nome": "ASEAN — Member States", "url": "https://asean.org/member-states/" }
+    }
+  ]
 }

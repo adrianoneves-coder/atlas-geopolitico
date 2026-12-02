@@ -126,6 +126,25 @@ button, input, select { font: inherit; color: inherit; }
 .row-opt .swatch.line { width: 18px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--flow-out), var(--flow-in)); }
 .row-opt .swatch.ring { background: none; border: 1.5px solid var(--text-2); }
 
+/* ---------- blocos e alianças ---------- */
+#bloco-box .group-title { display: block; }
+#bloco {
+  width: 100%; padding: 7px 10px; border-radius: 9px; cursor: pointer;
+  background: var(--panel-solid); border: 1px solid var(--hair);
+}
+#bloco:hover { border-color: rgba(255,255,255,.25); }
+#bloco:focus-visible { border-color: var(--accent); outline: 2px solid rgba(57,135,229,.45); outline-offset: 1px; }
+.bloco-card { margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--hair); }
+.bloco-card .p-head { margin-bottom: 12px; }
+.bl-pct { margin-top: 2px; font-size: 12px; color: var(--text-2); }
+.bl-sem { margin-top: 2px; font-size: 11px; color: var(--muted); }
+.bl-nota { color: var(--text); }
+.bl-fonte { margin-top: 12px; color: var(--muted); }
+.bl-fonte a { color: #9ec5f4; }
+.bloco-card .btn { margin-top: 12px; }
+.chips button { padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid var(--hair); font-size: 12px; cursor: pointer; }
+.chips button:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); }
+
 /* ---------- legenda ---------- */
 .lg-block { display: flex; align-items: center; gap: 10px; }
 .lg-title { font-weight: 600; white-space: nowrap; }
@@ -382,8 +401,10 @@ body.apresentando #globe { pointer-events: none; }
   #btn-menu::after { content: '▾'; font-size: 10px; color: var(--muted); }
   body.menu-open #btn-menu { border-color: var(--accent); }
   body.menu-open #btn-menu::after { content: '▴'; }
-  #layers, #overlays, #left > .group-title { grid-column: 1 / -1; display: none; }
-  body.menu-open #layers, body.menu-open #overlays, body.menu-open #left > .group-title { display: block; }
+  #layers, #overlays, #left > .group-title, #bloco-box { grid-column: 1 / -1; display: none; }
+  body.menu-open #layers, body.menu-open #overlays, body.menu-open #left > .group-title, body.menu-open #bloco-box { display: block; }
+  #bloco { min-height: 44px; font-size: 16px; }   /* alvo de toque; 16 px: o iPhone não dá zoom ao focar */
+  .bloco-card .chips button { min-height: 40px; padding: 6px 12px; font-size: 13px; }
   .row-opt { padding: 10px 8px; }   /* alvo de toque maior */
   #search-list li { min-height: 44px; font-size: 15px; }
 

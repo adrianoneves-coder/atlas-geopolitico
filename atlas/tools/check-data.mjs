@@ -176,6 +176,26 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.geradoEm || '')) erro(`meta.geradoEm invál
 if (!Array.isArray(meta.fontes) || !meta.fontes.length) erro('meta.fontes está vazio');
 else meta.fontes.forEach((f, i) => { if (!f.o || !f.f) erro(`meta.fontes[${i}]: falta o indicador ou o nome da fonte`); });
 
+/* -------------------------------------------------------- blocos e alianças */
+if (!Array.isArray(D.blocos) || !D.blocos.length) erro('ATLAS.blocos deveria ser uma lista com os blocos e alianças');
+else {
+  const ids = new Set();
+  const fonteOk = f => f && f.nome && /^https:\/\//.test(f.url || '');
+  D.blocos.forEach((b, i) => {
+    const onde = `bloco "${b.nome || b.id || i + 1}"`;
+    if (!b.id || !b.nome) erro(`${onde}: sem id ou nome`);
+    if (ids.has(b.id)) erro(`${onde}: id "${b.id}" repetido`); else ids.add(b.id);
+    if (!Array.isArray(b.membros) || !b.membros.length) { erro(`${onde}: sem membros`); return; }
+    const fora = b.membros.filter(c => !a2.has(c));
+    if (fora.length) erro(`${onde}: membros que não estão em paises: ${fora.join(', ')}`);
+    if (new Set(b.membros).size !== b.membros.length) erro(`${onde}: membro repetido`);
+    if (b.foraDoAtlas != null && (!Array.isArray(b.foraDoAtlas) || b.foraDoAtlas.some(n => typeof n !== 'string' || !n))) erro(`${onde}: "foraDoAtlas" deveria ser uma lista de nomes`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(b.conferidoEm || '') || Number.isNaN(Date.parse(b.conferidoEm))) erro(`${onde}: "conferidoEm" ausente ou inválido (${b.conferidoEm})`);
+    if (!fonteOk(b.fonte)) erro(`${onde}: fonte sem nome ou sem endereço https`);
+    (b.outrasFontes || []).forEach((f, k) => { if (!fonteOk(f)) erro(`${onde}: outrasFontes[${k}] sem nome ou sem endereço https`); });
+  });
+}
+
 /* -------------------------------------------- explicações dos indicadores */
 const TEXTO_MAX = 320;
 if (meta.wikidataEm != null && !/^\d{4}-\d{2}-\d{2}$/.test(meta.wikidataEm)) erro(`meta.wikidataEm inválido (${meta.wikidataEm})`);

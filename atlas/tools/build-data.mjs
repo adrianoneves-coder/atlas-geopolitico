@@ -771,6 +771,25 @@ async function main() {
   /* --- explicações dos indicadores (botão "?"): curadoria em data/conceitos.json */
   const conceitos = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'conceitos.json'), 'utf8'));
   delete conceitos._nota;
+  /* --- blocos e alianças: membros plenos, curadoria em manual.json (cada bloco com fonte e data da conferência) */
+  const temA2 = new Set(lista.map(p => p.a2));
+  const fonteOk = f => f && f.nome && /^https:\/\//.test(f.url || '');
+  const blocos = (manual.blocos || []).map(b => {
+    const onde = `manual.json, bloco "${b.id || b.nome}"`;
+    if (!b.id || !b.nome) throw new Error(`${onde}: sem id ou nome`);
+    if (!Array.isArray(b.membros) || !b.membros.length) throw new Error(`${onde}: sem membros`);
+    const fora = b.membros.filter(a2 => !temA2.has(a2));
+    if (fora.length) throw new Error(`${onde}: códigos que não estão no Atlas (${fora.join(', ')}); membro sem dado vai em "foraDoAtlas"`);
+    if (new Set(b.membros).size !== b.membros.length) throw new Error(`${onde}: membro repetido`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(b.conferidoEm || '')) throw new Error(`${onde}: "conferidoEm" fora do formato AAAA-MM-DD`);
+    if (!fonteOk(b.fonte) || !(b.outrasFontes || []).every(fonteOk)) throw new Error(`${onde}: fonte sem nome ou sem endereço https`);
+    const o = { id: b.id, nome: b.nome, membros: b.membros, conferidoEm: b.conferidoEm, fonte: b.fonte };
+    for (const k of ['nomeCompleto', 'foraDoAtlas', 'outrasFontes', 'obs', 'nota']) if (b[k] != null && !(Array.isArray(b[k]) && !b[k].length)) o[k] = b[k];
+    return o;
+  });
+  if (new Set(blocos.map(b => b.id)).size !== blocos.length) throw new Error('manual.json: id de bloco repetido');
+  log(`Blocos: ${blocos.map(b => `${b.nome} (${b.membros.length}${b.foraDoAtlas ? ` + ${b.foraDoAtlas.length} fora do Atlas` : ''})`).join(', ')}`);
+
   const diaDoCache = async nome => { const d = (await fs.stat(path.join(CACHE, nome))).mtime; return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 
   const meta = {
@@ -795,9 +814,10 @@ async function main() {
       { o: 'Combustíveis nas exportações e importações', f: 'Banco Mundial (WDI), a partir do UN Comtrade', u: 'https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN' },
       { o: 'PIB de Taiwan e outras lacunas', f: 'FMI — World Economic Outlook, via DBnomics', u: 'https://db.nomics.world/IMF' },
       { o: 'Empresas, tensões sem combate e gargalos marítimos', f: 'Curadoria manual (não é dado de API)', u: null },
+      { o: 'Blocos e alianças (membros)', f: `Sites oficiais de cada bloco, lidos à mão (curadoria manual); fonte e data de cada um no painel do bloco: ${blocos.map(b => b.nome).join(', ')}`, u: null },
     ],
   };
-  const js = `/* GERADO por atlas/tools/build-data.mjs em ${HOJE} — não edite à mão.\n   Para atualizar: node atlas/tools/build-data.mjs --refresh\n   Curadoria manual fica em atlas/data/manual.json e atlas/data/conceitos.json. */\nwindow.ATLAS = {\n  meta: ${JSON.stringify(meta)},\n  categoriasRel: ${JSON.stringify(Object.values(REL_MAP))},\n  categoriasRegime: ${JSON.stringify(Object.values(REGIME_MAP))},\n  paises: [\n${lista.map(p => '    ' + JSON.stringify(p)).join(',\n')}\n  ],\n  fluxos: ${JSON.stringify(fluxos)},\n  conflitos: [\n${conflitos.map(c => '    ' + JSON.stringify(c)).join(',\n')}\n  ],\n  gargalos: ${JSON.stringify(manual.gargalos)},\n  conceitos: ${JSON.stringify(conceitos)}\n};\n`;
+  const js = `/* GERADO por atlas/tools/build-data.mjs em ${HOJE} — não edite à mão.\n   Para atualizar: node atlas/tools/build-data.mjs --refresh\n   Curadoria manual fica em atlas/data/manual.json e atlas/data/conceitos.json. */\nwindow.ATLAS = {\n  meta: ${JSON.stringify(meta)},\n  categoriasRel: ${JSON.stringify(Object.values(REL_MAP))},\n  categoriasRegime: ${JSON.stringify(Object.values(REGIME_MAP))},\n  paises: [\n${lista.map(p => '    ' + JSON.stringify(p)).join(',\n')}\n  ],\n  fluxos: ${JSON.stringify(fluxos)},\n  conflitos: [\n${conflitos.map(c => '    ' + JSON.stringify(c)).join(',\n')}\n  ],\n  gargalos: ${JSON.stringify(manual.gargalos)},\n  conceitos: ${JSON.stringify(conceitos)},\n  blocos: [\n${blocos.map(b => '    ' + JSON.stringify(b)).join(',\n')}\n  ]\n};\n`;
   await fs.writeFile(path.join(ROOT, 'js', 'data.js'), js);
 
   const cob = k => lista.filter(p => p[k] != null).length;
