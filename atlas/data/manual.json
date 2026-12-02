@@ -1,5 +1,5 @@
 {
-  "_nota": "Curadoria MANUAL (não vem de API). Empresas: lista ilustrativa das maiores empresas por país. Tensões: disputas sem combate aberto, que o UCDP não registra. Gargalos: pontos geográficos fixos. partidoGovernista: partido de sustentação de chefes que o Wikidata lista como sem partido; só o NOME do partido é manual, a nota de esquerda/direita continua vindo das pesquisas com especialistas.",
+  "_nota": "Curadoria MANUAL (não vem de API). Empresas: lista ilustrativa das maiores empresas por país. Tensões: disputas sem combate aberto, que o UCDP não registra. Gargalos: pontos geográficos fixos. governo: chefes, filiações e poder de fato conferidos com fonte e data de leitura. partidoGovernista: partido de sustentação de chefes que o Wikidata lista como sem partido; só o NOME do partido é manual, a nota de esquerda/direita continua vindo das pesquisas com especialistas.",
   "empresas": {
     "US": [
       "Nvidia",
@@ -417,6 +417,492 @@
       "desc": "Cabo da Boa Esperança — rota alternativa quando Suez fecha."
     }
   ],
+  "governo": {
+    "BF": {
+      "chefe": "Rimtalba Jean Emmanuel Ouédraogo",
+      "cargo": "primeiro-ministro",
+      "fonte": {
+        "nome": "Presidência do Faso",
+        "url": "https://www.presidencedufaso.bf/le-premier-ministre/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "BI": {
+      "chefe": "Nestor Ntahontuye",
+      "cargo": "primeiro-ministro",
+      "fonte": {
+        "nome": "Presidência do Burundi · decreto de nomeação",
+        "url": "https://presidence.gov.bi/wp-content/uploads/2025/08/DECRET-PORTANT-NOMINATION-DU-PREMIER-MINISTRE.pdf",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "BJ": {
+      "chefe": "Romuald Wadagni",
+      "cargo": "presidente e chefe de governo",
+      "fonte": {
+        "nome": "Governo do Benin · Conselho de Ministros",
+        "url": "https://www.gouv.bj/article/3733/violences-faites-femmes-benin-engage-ratification-convention-union-africaine/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "CD": {
+      "chefe": "Judith Suminwa Tuluka",
+      "cargo": "primeira-ministra",
+      "partido": "União para a Democracia e o Progresso Social",
+      "fonte": {
+        "nome": "Primatura da República Democrática do Congo",
+        "url": "https://www.primature.gouv.cd/primature/birographie-de-la-premiere-ministre/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "CI": {
+      "chefe": "Robert Beugré Mambé",
+      "cargo": "primeiro-ministro",
+      "partido": "Rassemblement des Houphouëtistes pour la Démocratie et la Paix (RHDP)",
+      "fonte": {
+        "nome": "Presidência da Costa do Marfim",
+        "url": "https://www.presidence.ci/communiques-presidence/communique-de-la-presidence-de-la-republique-7/",
+        "lidaEm": "2026-12-02"
+      },
+      "fontePartido": {
+        "nome": "RHDP · organização do partido",
+        "url": "https://www.rhdpofficiel.ci/parti/organisation",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "CL": {
+      "chefe": "José Antonio Kast",
+      "cargo": "presidente",
+      "partido": null,
+      "fonte": {
+        "nome": "Biblioteca do Congresso Nacional do Chile",
+        "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Antonio_Kast_Rist",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "CN": {
+      "chefe": "Li Qiang",
+      "cargo": "primeiro-ministro",
+      "partido": "Partido Comunista da China",
+      "fonte": {
+        "nome": "Conselho de Estado da China",
+        "url": "https://english.www.gov.cn/news/202611/17/content_WS6afba4a5c6d00ca5f9a0e545.html",
+        "lidaEm": "2026-12-02"
+      },
+      "fontePartido": {
+        "nome": "Supremo Tribunal Popular da China · Comitê Permanente do partido",
+        "url": "https://english.court.gov.cn/2022-10/24/c_823878.htm",
+        "lidaEm": "2026-12-02"
+      },
+      "poderDeFato": {
+        "descricao": "Xi Jinping, secretário-geral do Partido Comunista da China",
+        "fonte": {
+          "nome": "Conselho de Estado da China · comunicado do Comitê Central",
+          "url": "https://english.www.gov.cn/news/202610/29/content_WS6ae348a0c6d00ca5f9a0df80.html",
+          "lidaEm": "2026-12-02"
+        }
+      }
+    },
+    "CO": {
+      "chefe": "Abelardo de la Espriella",
+      "cargo": "presidente",
+      "partido": "Defensores de la Patria",
+      "fonte": {
+        "nome": "Conselho Nacional Eleitoral · resolução publicada no Diário Oficial",
+        "url": "https://jurismart.co/biblioteca/107403-diario-oficial-53685-de-2026/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "ET": {
+      "chefe": "Abiy Ahmed Ali",
+      "cargo": "primeiro-ministro",
+      "partido": "Partido da Prosperidade",
+      "fonte": {
+        "nome": "Gabinete do Primeiro-Ministro da Etiópia · agenda oficial",
+        "url": "https://www.pmo.gov.et/media/documents/New_Horizon_of_Hope_-_February_2024_Issue.pdf#page=9",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "FJ": {
+      "chefe": "Sitiveni Rabuka",
+      "cargo": "primeiro-ministro",
+      "partido": "People's Alliance",
+      "fonte": {
+        "nome": "Governo de Fiji · pronunciamento do primeiro-ministro",
+        "url": "https://www.fiji.gov.fj/national-address-by-the-prime-minister-hon-sitiveni-rabuka/",
+        "lidaEm": "2026-12-02"
+      },
+      "fontePartido": {
+        "nome": "Autoridade Eleitoral de Fiji · cadastro de partidos",
+        "url": "https://www.feo.org.fj/storage/2022/06/OnlineRegister_PrintableTemplate_220622.pdf#page=7",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "GA": {
+      "chefe": "Brice Clotaire Oligui Nguema",
+      "cargo": "presidente e chefe de governo",
+      "fonte": {
+        "nome": "Presidência do Gabão",
+        "url": "https://presidence.ga/2026/11/18/le-chef-de-letat-recoit-une-delegation-dinvestisseurs-italiens/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "GH": {
+      "chefe": "John Dramani Mahama",
+      "cargo": "presidente",
+      "partido": "Congresso Democrático Nacional",
+      "fonte": {
+        "nome": "Presidência de Gana · biografia",
+        "url": "https://presidency.gov.gh/biography/",
+        "lidaEm": "2026-12-02"
+      },
+      "fontePartido": {
+        "nome": "Ghana News Agency · declaração eleitoral",
+        "url": "https://gna.org.gh/2024/12/john-mahama-wins-9th-presidential-election-in-fourth-republic/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "GM": {
+      "chefe": "Adama Barrow",
+      "cargo": "presidente",
+      "partido": "National People's Party",
+      "fonte": {
+        "nome": "Foroyaa · congresso do National People's Party",
+        "url": "https://foroyaa.net/npp-holds-congress-in-soma/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "GW": {
+      "chefe": "Ilídio Vieira Té",
+      "cargo": "primeiro-ministro de transição",
+      "fonte": {
+        "nome": "ONU · lista de protocolo de chefes de governo",
+        "url": "https://www.un.org/dgacm/sites/www.un.org.dgacm/files/Documents_Protocol/hspmfmlist.pdf#page=19",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "GY": {
+      "chefe": "Irfaan Ali",
+      "cargo": "presidente e chefe do Executivo",
+      "partido": "Partido Popular Progressista",
+      "fonte": {
+        "nome": "Departamento de Informação Pública da Guiana · declaração eleitoral",
+        "url": "https://dpi.gov.gy/gecom-declares-dr-mohamed-irfaan-ali-president/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "IQ": {
+      "chefe": "Ali al-Zaidi",
+      "cargo": "primeiro-ministro",
+      "fonte": {
+        "nome": "Ministério da Educação Superior do Iraque · perfil de Ali al-Zaidi",
+        "url": "https://reg.iec.mohesr.gov.iq/e/iec-2026/speakers/6481",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "IR": {
+      "chefe": "Masoud Pezeshkian",
+      "cargo": "presidente",
+      "fonte": {
+        "nome": "The Times of Israel · declaração do presidente iraniano",
+        "url": "https://www.timesofisrael.com/liveblog_entry/iranian-president-supreme-leader-told-us-to-end-no-war-no-peace-reality/",
+        "lidaEm": "2026-12-02"
+      },
+      "poderDeFato": {
+        "descricao": "Mojtaba Khamenei, líder supremo",
+        "fonte": {
+          "nome": "The Times of Israel · declaração do presidente iraniano",
+          "url": "https://www.timesofisrael.com/liveblog_entry/iranian-president-supreme-leader-told-us-to-end-no-war-no-peace-reality/",
+          "lidaEm": "2026-12-02"
+        }
+      }
+    },
+    "KE": {
+      "chefe": "William Ruto",
+      "cargo": "presidente",
+      "partido": "United Democratic Alliance",
+      "fonte": {
+        "nome": "Presidência do Quênia",
+        "url": "https://www.president.go.ke/administration/office-of-the-president/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "KG": {
+      "chefe": "Adylbek Kasymaliev",
+      "cargo": "presidente do Gabinete de Ministros",
+      "fonte": {
+        "nome": "Kabar · agência pública do Quirguistão",
+        "url": "https://en.kabar.kg/news/kyrgyz-cabinet-head-soncludes-working-visit-to-turkiye/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "KR": {
+      "chefe": "Lee Jae-myung",
+      "cargo": "presidente",
+      "fonte": {
+        "nome": "Presidência da Coreia do Sul",
+        "url": "https://en.president.go.kr/president",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "KW": {
+      "chefe": "Ahmad Al-Abdullah Al-Ahmad Al-Sabah",
+      "cargo": "primeiro-ministro",
+      "fonte": {
+        "nome": "Gabinete do Primeiro-Ministro do Kuwait",
+        "url": "https://pm.gov.kw/en/administration/prime-minister/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "LA": {
+      "chefe": "Saleumxay Kommasith",
+      "cargo": "primeiro-ministro",
+      "fonte": {
+        "nome": "KPL · agência pública do Laos",
+        "url": "https://kpl.gov.la/EN/detail.aspx?id=111935",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "LK": {
+      "chefe": "Anura Kumara Dissanayaka",
+      "cargo": "presidente e chefe do gabinete",
+      "fonte": {
+        "nome": "Divisão de Imprensa da Presidência do Sri Lanka",
+        "url": "https://www.pmd.gov.lk/president/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "MN": {
+      "chefe": "Uchral Nyam-Osor",
+      "cargo": "primeiro-ministro",
+      "partido": "Partido Popular da Mongólia",
+      "fonte": {
+        "nome": "MONTSAME · agência pública da Mongólia",
+        "url": "https://montsame.mn/en/article/Tzdi60qzKdYXqnXQue-co",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "MW": {
+      "chefe": "Peter Mutharika",
+      "cargo": "presidente",
+      "partido": "Partido Progressista Democrático",
+      "fonte": {
+        "nome": "Governo do Malawi · Poder Executivo",
+        "url": "https://www.malawi.gov.mw/index.php/60-executive",
+        "lidaEm": "2026-12-02"
+      },
+      "fontePartido": {
+        "nome": "União Europeia · missão de observação eleitoral no Malawi",
+        "url": "https://www.eeas.europa.eu/sites/default/files/2025/documents/EU%20EOM%20Malawi%202025%20Final%20Report.pdf#page=52",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "MZ": {
+      "chefe": "Daniel Chapo",
+      "cargo": "presidente e chefe de governo",
+      "fonte": {
+        "nome": "Presidência de Moçambique · biografia",
+        "url": "https://presidencia.gov.mz/?page_id=414",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "NP": {
+      "chefe": "Balendra Shah",
+      "cargo": "primeiro-ministro",
+      "partido": "Rastriya Swatantra Party",
+      "fonte": {
+        "nome": "Ministério das Relações Exteriores do Nepal",
+        "url": "https://mofa.gov.np/content/1934/press-release--state-visit-of-the-rt-hon/",
+        "lidaEm": "2026-12-02"
+      },
+      "fontePartido": {
+        "nome": "The Kathmandu Post · escolha da liderança parlamentar",
+        "url": "https://kathmandupost.com/national/2026/03/26/rsp-picks-balendra-shah-as-pp-leader-clearing-path-for-prime-ministership",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "PY": {
+      "chefe": "Pedro Alliana",
+      "cargo": "presidente",
+      "partido": "Partido Colorado (ANR)",
+      "fonte": {
+        "nome": "Senado do Paraguai · posse",
+        "url": "https://www.senado.gov.py/index.php/menu-dircom/sub-menu-noticias-presidencia/pedro-alliana-juro-como-nuevo-presidente-de-la-republica.html",
+        "lidaEm": "2026-12-02"
+      },
+      "fontePartido": {
+        "nome": "Congresso do Paraguai · ficha parlamentar",
+        "url": "https://silpy.congreso.gov.py/web/legislador/100163",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "RO": {
+      "chefe": "Luca Niculescu",
+      "cargo": "primeiro-ministro",
+      "partido": null,
+      "fonte": {
+        "nome": "AGERPRES · decreto de nomeação publicado no Diário Oficial",
+        "url": "https://agerpres.ro/x/2026/10/16/x--1605099",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "RS": {
+      "chefe": "Đuro Macut",
+      "cargo": "primeiro-ministro interino",
+      "fonte": {
+        "nome": "Governo da Sérvia",
+        "url": "https://www.srbija.gov.rs/vest/en/291027/macut-extends-condolences-regarding-accident-in-republic-of-bulgaria.php",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "SA": {
+      "chefe": "Mohammed bin Salman Al Saud",
+      "cargo": "primeiro-ministro e príncipe herdeiro",
+      "fonte": {
+        "nome": "Ministério das Relações Exteriores da Arábia Saudita",
+        "url": "https://mofa.gov.sa/en/ksa/Pages/leadership.aspx?csrt=17361284708293069918",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "SB": {
+      "chefe": "Matthew Wale",
+      "cargo": "primeiro-ministro",
+      "partido": "Partido Democrata das Ilhas Salomão",
+      "fonte": {
+        "nome": "Parlamento das Ilhas Salomão",
+        "url": "https://parliament.gov.sb/media/pressrelease/?action=load_post&id=230",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "SD": {
+      "chefe": "Kamil Idris",
+      "cargo": "primeiro-ministro",
+      "fonte": {
+        "nome": "SUNA · agência pública do Sudão",
+        "url": "https://suna.sd/posts/le-premier-ministre-se-rend-au-caire-pour-une-visite-officielle",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "SL": {
+      "chefe": "Julius Maada Bio",
+      "cargo": "presidente",
+      "fonte": {
+        "nome": "Presidência de Serra Leoa · biografia oficial",
+        "url": "https://statehouse.gov.sl/presidential-press-kit/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "SN": {
+      "chefe": "Ahmadou Alhaminou Mohamed Lo",
+      "cargo": "primeiro-ministro",
+      "fonte": {
+        "nome": "Presidência do Senegal · biografia do primeiro-ministro",
+        "url": "https://www.presidence.sn/en/actualites/profile-of-the-new-prime-minister-of-the-republic-of-senegal-1/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "TD": {
+      "chefe": "Allah Maye Halina",
+      "cargo": "primeiro-ministro",
+      "fonte": {
+        "nome": "Primatura do Chade",
+        "url": "https://primature.gouv.td/le-premier-ministre-appelle-a-une-gestion-rigoureuse-et-transparente-des-finances-publiques-en-afrique/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "TG": {
+      "chefe": "Faure Gnassingbé",
+      "cargo": "presidente do Conselho",
+      "partido": "União pela República",
+      "fonte": {
+        "nome": "Governo do Togo · designação do chefe do Executivo",
+        "url": "https://www.republiquetogolaise.tg/politique/0305-10622-faure-essozimna-gnassingbe-officiellement-designe-president-du-conseil",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "TH": {
+      "chefe": "Anutin Charnvirakul",
+      "cargo": "primeiro-ministro",
+      "partido": "Bhumjaithai",
+      "fonte": {
+        "nome": "Governo Real da Tailândia · Departamento de Relações Públicas",
+        "url": "https://thailand.prd.go.th/en/content/category/detail/id/48/iid/486890",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "UZ": {
+      "chefe": "Abdulla Aripov",
+      "cargo": "primeiro-ministro",
+      "partido": "Uzbekistan Liberal Democratic Party",
+      "fonte": {
+        "nome": "Governo do Uzbequistão · Gabinete de Ministros",
+        "url": "https://gov.uz/en/lists/guidance",
+        "lidaEm": "2026-12-02"
+      },
+      "fontePartido": {
+        "nome": "UzLiDeP · Conselho Político",
+        "url": "https://uzlidep.uz/en/menu/political-council",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "VN": {
+      "chefe": "Lê Minh Hưng",
+      "cargo": "primeiro-ministro",
+      "partido": "Partido Comunista do Vietnã",
+      "fonte": {
+        "nome": "Ministério das Relações Exteriores do Vietnã",
+        "url": "https://mofa.gov.vn/vi/tin-chi-tiet/chi-tiet/dong-chi-le-minh-hung-duoc-bau-lam-thu-tuong-chinh-phu-59334-138.html",
+        "lidaEm": "2026-12-02"
+      },
+      "fontePartido": {
+        "nome": "Governo do Vietnã · perfil oficial",
+        "url": "https://vietnam.gov.vn/member-detail?id=9818",
+        "lidaEm": "2026-12-02"
+      },
+      "poderDeFato": {
+        "descricao": "Tô Lâm, secretário-geral do Partido Comunista do Vietnã",
+        "fonte": {
+          "nome": "Portal do Governo do Vietnã · resolução do Comitê Central",
+          "url": "https://en.baochinhphu.vn/resolution-of-the-3rd-plenum-of-the-14th-cpv-central-committee-111260728092405166.htm",
+          "lidaEm": "2026-12-02"
+        }
+      }
+    },
+    "VU": {
+      "chefe": "Jotham Napat",
+      "cargo": "primeiro-ministro",
+      "partido": "Partido dos Líderes de Vanuatu",
+      "fonte": {
+        "nome": "Parlamento de Vanuatu",
+        "url": "https://parliament.gov.vu/members/148",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "YE": {
+      "chefe": "Shaya al-Zindani",
+      "cargo": "primeiro-ministro do governo reconhecido internacionalmente",
+      "fonte": {
+        "nome": "Ministério das Relações Exteriores do Iêmen · decreto de nomeação",
+        "url": "https://www.mofa-ye.org/Pages/36202/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "ZM": {
+      "chefe": "Hakainde Hichilema",
+      "cargo": "presidente",
+      "partido": "Partido Unido para o Desenvolvimento Nacional",
+      "fonte": {
+        "nome": "Associated Press · posse no segundo mandato",
+        "url": "https://www.washingtonpost.com/world/2026/09/01/zambia-president-hichilema-sworn-second-term-election/b5f911fa-a605-11f1-9e38-f705d048bd5a_story.html",
+        "lidaEm": "2026-12-02"
+      },
+      "fontePartido": {
+        "nome": "ZANIS · agência pública da Zâmbia",
+        "url": "https://www.zanis.gov.zm/?p=4631",
+        "lidaEm": "2026-12-02"
+      }
+    }
+  },
   "partidoGovernista": {
     "RU": {
       "nome": "Rússia Unida",
