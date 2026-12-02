@@ -36,11 +36,11 @@ Os dois trocam pedidos por uma caixa que fica só neste computador (`escritorio/
 
 ## Modo loop
 
-Quando o pedido for "siga o modo loop", você faz uma volta de trabalho sozinho, sem esperar instrução a cada passo. As regras de cima continuam valendo em toda volta. Como os agentes conversam e quando param para esperar o dono está em `escritorio/README.md`: leia antes da primeira volta.
+Quando o pedido for "siga o modo loop", você trabalha sozinho, em voltas seguidas, sem esperar instrução a cada passo. As regras de cima continuam valendo em toda volta. Como os agentes conversam e quando param para esperar o dono está em `escritorio/README.md`: leia antes da primeira volta.
 
 ### Antes de começar
 
-- **Cada execução é uma volta.** Você não fica rodando: faz a volta, diz o que aconteceu e termina.
+- **Faça voltas seguidas.** Terminou uma volta, comece a próxima na mesma execução, até cair numa das paradas de "Quando parar". Uma tarefa pronta não é motivo para parar se ainda há outra livre ou pedido na sua vez.
 - **Onde você está.** Compare `git rev-parse --git-dir` com `git rev-parse --git-common-dir`. Se os dois derem o mesmo caminho, você está na pasta principal: não trabalhe nela, crie a cópia de trabalho da regra 1. Se derem caminhos diferentes, você já está numa cópia de trabalho e pode usá-la.
 - **Comece atualizado.** Rode `git fetch origin`. Se você estiver numa cópia de trabalho (não na pasta principal) e sem branch (o `git status` diz "HEAD detached"), rode `git switch --detach origin/main`: assim você lê as regras e roda os scripts da versão principal de agora, não de quando a cópia foi criada. Se o git recusar porque uma mudança local seria sobrescrita, não force: há trabalho sem commit nessa cópia. Pare e diga isso no resumo.
 - **Se um comando precisar de aprovação e ninguém aprovar, não contorne.** Pare e diga no resumo qual comando foi. Vale para criar pasta fora da sua área de trabalho, para o `git push`, para o `gh` e para a caixa. A tarefa agendada deve estar marcada no aplicativo para rodar numa cópia de trabalho nova, justamente para você não precisar criar pasta.
@@ -79,18 +79,17 @@ Quando o pedido da caixa for do tipo revisão, você é o segundo revisor de um 
 - A caixa não tem pedido na sua vez, não há tarefa sua em andamento e não há tarefa livre.
 - Você tem três pull requests abertos, fora de rascunho, esperando o dono.
 - Uma regra deste arquivo, do arquivo da tarefa ou de `escritorio/README.md` impede o próximo passo. Não contorne e pare. Se a dúvida for sobre um pedido que já existe, responda nele com `--para-dono`. Se for assunto novo, abra um pedido para o dono: `node escritorio/caixa.mjs novo --de codex --para dono --tipo pergunta --titulo "..." --texto "..."`.
-- O limite de uso, abaixo.
+- O limite do plano acabou, ou continuar geraria cobrança (ver "Limite de uso").
 
 No fim da execução, diga em três linhas o que entregou, o que ficou esperando e por quê.
 
 ### Limite de uso
 
-O dono fixou o seu uso em no máximo 70% da janela de cinco horas. Você não consegue ler o medidor de dentro de uma execução, então o limite vale assim, por execução:
+Não há teto de uso por execução (decisão do dono em 02/12/2026, que substitui o limite de 70% da janela de cinco horas). Trabalhe até uma das paradas acima. O que continua valendo:
 
-- **No máximo um trabalho grande.** Trabalho grande é uma tarefa `C-NN` (nova ou retomada), um pedido da caixa do tipo pesquisa ou imagem, ou a correção de uma entrega sua. Feito um, não comece outro.
-- **No máximo três pedidos pequenos** (revisão ou pergunta). Os que sobrarem ficam na caixa para a próxima execução.
-- Não refaça pesquisa nem imagem que já está na branch. Se o trabalho não couber numa execução, faça commit e `git push` do que está pronto, deixe o pull request em rascunho e diga no resumo o que falta: a próxima execução retoma pelo passo 3.
-- Se o aplicativo avisar que o limite está perto, pare na hora e diga isso no resumo.
+- **Nada que gere cobrança.** Use só o que o plano do dono já inclui. Não use chave de API (`OPENAI_API_KEY` ou outra), não gere imagem por API, não compre crédito ou uso extra e não aceite oferta de cobrança à parte. Se a única forma de continuar for uma dessas, pare e diga isso no resumo.
+- **Se o limite do plano acabar, pare.** Faça commit e `git push` do que está pronto, deixe o pull request em rascunho e diga no resumo o que falta: a próxima execução retoma pelo passo 3.
+- Não refaça pesquisa nem imagem que já está na branch.
 
 ### O que você nunca faz no modo loop
 
