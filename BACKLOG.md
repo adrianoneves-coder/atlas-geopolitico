@@ -9,38 +9,31 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-## Prontas
-
 ### A-27 · Toque no país abre na primeira vez
 - **Porte:** M · **Modelo:** Opus 5.5
-Pedido do dono em 2026-12-02: abrir um país pelo globo demora e, na Nova Zelândia, não funcionava. Conferido no navegador: clicar direto na Nova Zelândia não abre o país; passando o mouse antes, abre. Causa provável: o globe.gl 2.46.2 dispara `onPolygonClick` com o país do último cálculo de "mouse por cima" (feito no ciclo de animação, no máximo a cada 50 ms), não com o país sob o dedo; e qualquer movimento de mais de 1 px durante o toque conta como arrasto e cancela o clique. Além disso, `onPolygonHover` chama `globe.polygonAltitude(altitude)` a cada troca, o que recalcula a altura de todos os países.
-- [ ] Um toque ou clique num país do globo abre esse país na primeira vez, sem passar o mouse antes, inclusive país pequeno (Nova Zelândia, Uruguai, Sri Lanka), em 375 × 812 e em 1280 × 800.
-- [ ] O país aberto é o que está sob o dedo ou o ponteiro no momento do toque, nunca o último por onde o mouse passou.
-- [ ] Toque com tremida pequena do dedo (até 10 px) conta como toque; arrastar continua girando o globo e não abre país.
-- [ ] Do toque até o perfil começar a aparecer, menos de 300 ms, medido no navegador; o voo da câmera pode continuar depois.
-- [ ] No celular, tocar ou passar o dedo não recalcula a altura de todos os países. Acima de 900 px, o realce ao passar o mouse continua.
-- [ ] Sugestão de caminho, sem obrigação: tratar o toque no próprio Atlas, com a posição do `pointerdown` e do `pointerup`, `globe.toGlobeCoords(x, y)` e um teste de ponto dentro do polígono nas `features` (cuidado com país que cruza a linha de 180°). Sem dependência nova e sem mexer em `atlas/vendor/`.
+- **Branch:** `loop/a-27-toque-pais`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/38
+- **O que faz:** tocar ou clicar num país do globo abre esse país na primeira vez, inclusive os pequenos, e o que abre é o país sob o dedo, não o último do mouse.
+- **Como testar:** abrir o Atlas e clicar direto na Nova Zelândia, no Uruguai e no Sri Lanka, sem passar o mouse antes; arrastar o globo não abre país.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
 
 ### A-19 · Celular: tela de camadas em cartões
 - **Porte:** M · **Modelo:** Opus 5.5
-A lista de 18 linhas vira uma grade que mostra mais camadas por tela e a cor de cada escala (ponto D4 do diagnóstico).
-- [ ] Na tela Camadas, cada grupo (Economia, Energia, Sociedade e política) tem título e uma grade de duas colunas. Cada camada é um cartão de pelo menos 64 px de altura, com o nome inteiro (sem reticências) e uma faixa com as cores da escala daquela camada, tiradas das paletas de `app.js`.
-- [ ] A camada em uso fica destacada e marcada com `aria-checked`.
-- [ ] Escolher uma camada troca as cores do globo e volta para a tela Globo.
-- [ ] Os marcadores (zonas de conflito, rotas de comércio, gargalos marítimos) ficam num grupo próprio no fim, cada um com chave de ligar e desligar de pelo menos 44 px. Ligar ou desligar não sai da tela.
-- [ ] Em 375 × 812, os grupos Economia e Energia aparecem inteiros sem rolar.
-- [ ] Depende de C-09.
+- **Branch:** `loop/a-19-camadas-cartoes`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/39
+- **O que faz:** no celular, a tela Camadas vira cartões em duas colunas com a faixa de cores da escala de cada camada, e os marcadores ganham chaves de ligar e desligar.
+- **Como testar:** abrir o Atlas em 375 px, tocar em Camadas: Economia e Energia aparecem sem rolar; tocar numa camada troca o globo; no fim da tela, ligar e desligar os marcadores.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
 
 ### A-20 · Celular: cartão do país sobre o globo
 - **Porte:** M · **Modelo:** Opus 5.5
-Tocar num país mostra primeiro um resumo curto, sem tirar o globo da tela; o perfil completo fica a um toque (pontos D7 e D12).
-- [ ] Tocar num país na tela Globo mostra um cartão logo acima da barra, sem sair da tela: bandeira, nome, a posição e o valor do país na camada em uso, a população, um botão "Ver o perfil completo" e um botão de fechar, os dois com pelo menos 44 px.
-- [ ] O cartão tem no máximo 240 px de altura em 375 × 812, e o globo se reposiciona para o país ficar visível entre a legenda e o cartão.
-- [ ] "Ver o perfil completo" abre a página do país. Tocar em outro país troca o conteúdo do cartão.
-- [ ] Fechar o cartão desfaz a seleção e devolve o globo à visão geral.
-- [ ] Território sem dados mostra o cartão com o nome e o aviso de que não há dados, sem o botão do perfil.
-- [ ] Vindo do ranking ou da busca, o país abre direto na página do perfil.
-- [ ] Depende de C-09.
+- **Branch:** `loop/a-20-cartao-pais` (parte da branch da A-27: mesclar depois do PR 38)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/40
+- **O que faz:** no celular, tocar num país mostra um cartão curto acima da barra, sem tirar o globo da tela; o perfil completo fica em "Ver o perfil completo".
+- **Como testar:** em 375 px, tocar no Brasil, trocar de país, abrir o perfil completo e voltar, fechar o cartão; tocar num território sem dados (Kosovo, Somaliland).
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
+
+## Prontas
 
 ### A-21 · Celular: página do país com abas
 - **Porte:** M · **Modelo:** Opus 5.5
@@ -136,6 +129,7 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Risco de tensão política na escala oficial: hoje o Atlas converte por conta própria a estimativa do Banco Mundial (de −2,5 a +2,5); o Banco já publica uma nota de 0 a 100, a mesma usada em corrupção e Estado de direito. Trocar muda os números e as faixas do risco. (surgiu na A-13)
 - Explicação própria para as camadas "Produção de petróleo" e "Produção de gás natural", que ficaram sem "?" na legenda. (surgiu na A-16)
 - Os textos das explicações citam números de exemplo (Brasil 2025, Ucrânia 11/2025 a 10/2026) que envelhecem a cada coleta nova: o verificador poderia avisar quando um exemplo deixa de bater com o `data.js`. (surgiu na A-16)
+- Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
 
