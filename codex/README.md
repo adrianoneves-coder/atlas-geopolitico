@@ -10,6 +10,8 @@ O jeito normal é o modo loop: o Codex olha a caixa de pedidos, responde o que e
 
 O mesmo texto serve para a tarefa agendada no aplicativo. As regras de uma volta, o que conta como tarefa livre e quando ele para estão no `AGENTS.md`. Não há teto de uso por execução; o que ele não pode é gerar cobrança.
 
+A coluna "Depende de" vale no loop: tarefa cuja dependência ainda não está mesclada na `main` não está livre, e o Codex segue para a próxima.
+
 Para pedir uma tarefa específica, fora do loop:
 
 > Leia o AGENTS.md e o arquivo codex/C-01-auditoria-politica.md e execute a tarefa C-01 do começo ao fim, seguindo as regras. No fim, abra o pull request.
@@ -26,6 +28,8 @@ Dá para rodar mais de uma ao mesmo tempo: nenhuma delas mexe nos mesmos arquivo
 | C-04 | [Ícone e imagem de compartilhamento](C-04-imagens.md) | Geração de imagem | — |
 | C-05 | [Roteiros de conteúdo a partir dos dados](C-05-roteiros-conteudo.md) | Análise e redação | — |
 | C-06 | [README público do repositório](C-06-readme.md) | Redação | — |
+| C-07 | [Corrigir chefes de governo e partidos](C-07-chefes-de-governo.md) | Implementação e dados (muda o aplicativo) | — |
+| C-08 | [Forma de governo e eleições no perfil](C-08-governo-no-perfil.md) | Implementação e dados (muda o aplicativo) | C-07 mesclada |
 
 A situação de cada tarefa é acompanhada na seção "Com o Codex" do `BACKLOG.md`, que o Claude atualiza quando um PR do Codex é mesclado.
 

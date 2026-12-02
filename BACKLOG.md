@@ -25,22 +25,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-14 · Corrigir chefes de governo e partidos
-- **Porte:** G · **Modelo:** Fable 5.2
-Hoje 31 chefes de governo aparecem sem partido, inclusive em países grandes (Colômbia, Ucrânia, Paraguai).
-- [ ] Os erros apontados na auditoria do Codex são corrigidos no coletor (`build-data.mjs`) ou, quando o Wikidata não tem o dado, em `manual.json`, com a fonte e a data.
-- [ ] Nenhum chefe de governo com partido confirmado na auditoria aparece sem partido.
-- [ ] O perfil indica quando quem governa de fato não é o chefe de governo (ex.: líder supremo, monarca).
-- [ ] Depende de C-01.
-
-### A-15 · Forma de governo e eleições no perfil
-- **Porte:** G · **Modelo:** Fable 5.2
-Mostrar como o governo é escolhido e quando pode mudar.
-- [ ] Os dados levantados pelo Codex entram por `build-data.mjs`, a partir de um arquivo de curadoria com fonte e data por país.
-- [ ] O perfil mostra a forma de governo, como o governante chega ao cargo, a última eleição e a próxima prevista.
-- [ ] Uma lista das eleições dos próximos 12 meses, com link para cada país.
-- [ ] Depende de C-02.
-
 ### A-17 · Ícone e imagem de compartilhamento
 - **Porte:** P · **Modelo:** Sonnet 5.5
 O site não tem ícone, e o link colado em rede social aparece sem imagem.
@@ -142,12 +126,16 @@ _(nenhum item)_
 
 Tarefas de outro agente de código. O loop do Claude não pega estes itens; cada um está descrito por inteiro em `codex/`, e as regras estão no `AGENTS.md`. Em 2026-11-30 o dono pediu que o Claude assuma estas tarefas enquanto o Codex está fora do fluxo; a C-04 continua com o Codex, porque imagem só é gerada pelo chat dele.
 
+Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Codex como C-07 e C-08, que também mexem no aplicativo. O motivo é gastar menos do limite semanal do Claude e mais do plano do Codex. Por isso o Claude não pega A-14 nem A-15; o PR do Codex é conferido no navegador pela orquestradora antes de ir para a aprovação.
+
 - C-01 · Auditoria dos dados políticos — `codex/C-01-auditoria-politica.md` — feita pelo Claude, PR 18 mesclado em 2026-11-30
 - C-02 · Sistema de governo e calendário eleitoral — `codex/C-02-governo-e-eleicoes.md` — feita pelo Claude, PR 19 mesclado em 2026-11-30
 - C-03 · Explicações dos indicadores de economia e energia — `codex/C-03-explicacoes-indicadores.md` — feita pelo Claude, PR 13 mesclado em 2026-11-30
 - C-04 · Ícone e imagem de compartilhamento — `codex/C-04-imagens.md` — em andamento, PR 27 em rascunho
 - C-05 · Roteiros de conteúdo a partir dos dados — `codex/C-05-roteiros-conteudo.md` — feita pelo Claude, PR 12 mesclado em 2026-11-30
 - C-06 · README público do repositório — `codex/C-06-readme.md` — feita pelo Claude, PR 11 mesclado em 2026-11-30
+- C-07 · Corrigir chefes de governo e partidos (era a A-14, porte G) — `codex/C-07-chefes-de-governo.md` — na fila
+- C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — na fila, depois da C-07
 
 ## Ideias
 
