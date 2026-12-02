@@ -909,6 +909,26 @@
     return cv;
   }
 
+  // No celular, tenta a folha de compartilhar do sistema; senão (ou em tela larga) baixa o arquivo.
+  // Cancelar a folha (AbortError) não é erro. Qualquer outro erro do share cai no download.
+  // Obs.: o share vem depois de awaits; o Chrome mantém o gesto por alguns segundos, o Safari pode recusar
+  // (NotAllowedError) e então cai no download. A media query é relida a cada chamada (testável no console).
+  async function entregarCartao(blob, nome, titulo) {
+    const arquivo = new File([blob], nome, { type: 'image/png' });
+    if (matchMedia(mobile.media).matches && navigator.share && navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+      try {
+        await navigator.share({ files: [arquivo], title: titulo });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), { href: url, download: nome });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);   // revogar na hora pode cancelar o download em alguns navegadores
+  }
+
   async function baixarCartao(b) {
     const p = state.sel && state.sel.p;
     if (!p || b.disabled) return;
@@ -919,10 +939,7 @@
     try {
       const cv = await cartao(p.a2);
       const blob = await new Promise((res, rej) => cv.toBlob(bl => bl ? res(bl) : rej(new Error('Cartão: PNG vazio')), 'image/png'));
-      const url = URL.createObjectURL(blob);
-      const a = Object.assign(document.createElement('a'), { href: url, download: `atlas-${slug(p.nome)}.png` });
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 10000);   // revogar na hora pode cancelar o download em alguns navegadores
+      await entregarCartao(blob, `atlas-${slug(p.nome)}.png`, `Atlas Geopolítico · ${p.nome}`);
     } catch (err) {
       console.error(err);
       if (msg) { msg.textContent = 'Não foi possível gerar o cartão. Tente de novo.'; msg.hidden = false; }
@@ -1406,5 +1423,5 @@
   }).then(applyHash);   // com o globo pronto: destaca o país do link e voa até ele
   addEventListener('popstate', applyHash);
 
-  window.__atlas = { state, select: selectA2, setLayer, apresentar, cartao };   // atalho para depurar no console
+  window.__atlas = { state, select: selectA2, setLayer, apresentar, cartao, entregarCartao };   // atalho para depurar no console
 })();
