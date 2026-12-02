@@ -9,14 +9,6 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-### A-19 · Celular: tela de camadas em cartões
-- **Porte:** M · **Modelo:** Opus 5.5
-- **Branch:** `loop/a-19-camadas-cartoes`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/39
-- **O que faz:** no celular, a tela Camadas vira cartões em duas colunas com a faixa de cores da escala de cada camada, e os marcadores ganham chaves de ligar e desligar.
-- **Como testar:** abrir o Atlas em 375 px, tocar em Camadas: Economia e Energia aparecem sem rolar; tocar numa camada troca o globo; no fim da tela, ligar e desligar os marcadores.
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
-
 ### A-20 · Celular: cartão do país sobre o globo
 - **Porte:** M · **Modelo:** Opus 5.5
 - **Branch:** `loop/a-20-cartao-pais`
@@ -121,6 +113,12 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-19 · Celular: tela de camadas em cartões
+- **Aprovada em:** 2026-12-02
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/39
+- **O que faz:** no celular, a tela Camadas vira cartões em duas colunas com a faixa de cores da escala de cada camada, e os marcadores ganham chaves de ligar e desligar.
 
 ### A-27 · Toque no país abre na primeira vez
 - **Aprovada em:** 2026-12-02
