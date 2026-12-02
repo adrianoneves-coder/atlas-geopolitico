@@ -389,9 +389,18 @@
     }
     return melhor;
   }
-  function abrirConflito(c) {
-    if (c.a2 && byA2.has(c.a2)) selectA2(c.a2);
-    else { stopSpin(); globe.pointOfView({ lat: c.lat, lng: c.lng, altitude: alt(1.3, 2.1) }, 900); }
+  function abrirConflito(c, opts = {}) {
+    if (c.a2 && byA2.has(c.a2)) selectA2(c.a2, opts);
+    else {
+      if (opts.cartao && mobile.matches && state.sel) select(null);   // zona sem país: o cartão aberto ficaria fora de vista
+      stopSpin(); globe.pointOfView({ lat: c.lat, lng: c.lng, altitude: alt(1.3, 2.1) }, 900);
+    }
+  }
+  // Centro da caixa do maior pedaço do polígono: para onde a câmera vai num território sem dados (que não tem lat/lng).
+  function centroDe(f) {
+    let maior = null, area = -1;
+    for (const b of aneis(f)) { const a = (b.e - b.w) * (b.n - b.s); if (a > area) { area = a; maior = b; } }
+    return maior && { lat: (maior.s + maior.n) / 2, lng: ((maior.w + maior.e) / 2 + 540) % 360 - 180 };
   }
   // Toque = pointerdown e pointerup do mesmo dedo, sem passar da tolerância e sem segundo dedo (pinça).
   function ouvirToqueNoGlobo() {
@@ -414,8 +423,11 @@
       const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       const f = paisNoPonto(x, y);
       const conf = conflitoNoPonto(x, y, e.pointerType === 'touch' ? 0.6 : 0.15, f);
-      if (conf) { abrirConflito(conf); return; }
-      if (f) select(f);
+      // No celular o toque abre o cartão curto. Trocar de país com o cartão aberto não cria entrada nova no
+      // histórico: o "voltar" do navegador fecha o cartão em vez de passar por cada país tocado.
+      const opts = { cartao: true, substituir: cartaoAberto() };
+      if (conf) { abrirConflito(conf, opts); return; }
+      if (f) select(f, opts);
     };
     document.addEventListener('pointerup', soltar);
     document.addEventListener('pointercancel', soltar);
@@ -449,7 +461,9 @@
   }
 
   /* ---------------------------------------------------------------- seleção */
+  // opts.cartao: veio de um toque no globo. No celular abre o cartão curto na tela Globo em vez da página do país.
   function select(feat, opts = {}) {
+    const cartao = mobile.matches && !!opts.cartao;
     if (!feat) { state.sel = null; }
     else {
       const p = byId.get(feat.id);
@@ -457,17 +471,18 @@
       if (p && state.cmp === p.a2) state.cmp = anterior && anterior !== p ? anterior.a2 : null;
       state.sel = { feat, p, nome: p ? p.nome : feat.properties.name };
       if (!p) state.tab = 'perfil';
-      if (p && opts.fly !== false && globe) { stopSpin(); globe.pointOfView({ lat: p.lat, lng: p.lng, altitude: alt(1.9, 2.7) }, 900); }
+      const voo = p ? { lat: p.lat, lng: p.lng } : cartao ? centroDe(feat) : null;
+      if (voo && opts.fly !== false && globe) { stopSpin(); globe.pointOfView({ ...voo, altitude: alt(1.9, 2.7) }, 900); }
     }
     repaint(); updateArcs();
-    const abrirPais = mobile.matches && !restaurando && !ap && !!feat;
+    const abrirPais = mobile.matches && !restaurando && !ap && !!feat && !cartao;
     if (abrirPais) mostrarTela('pais');
     else if (mobile.matches && !restaurando && !ap && tela === 'pais') mostrarTela('globo');
     renderRight();
     syncHash(opts.substituir);
     if (abrirPais) $('#right [data-mobile-voltar]').focus({ preventScroll: true });
   }
-  const selectA2 = a2 => { const p = byA2.get(a2); if (p) select(featById.get(p.id) || { id: p.id, properties: { name: p.nome } }); };
+  const selectA2 = (a2, opts) => { const p = byA2.get(a2); if (p) select(featById.get(p.id) || { id: p.id, properties: { name: p.nome } }, opts); };
 
   /* ------------------------------------------------------- painel esquerdo */
   // Cores da escala de cada camada, as mesmas da legenda: degradê nas numéricas, blocos nas categóricas.
@@ -531,18 +546,16 @@
     if (lay.tipo === 'div') { const key = lay.rkGet || lay.get; return [...list].sort((a, b) => key(a) - key(b)); }
     return [];
   }
-  function posicaoHTML(p) {
+  // Texto (já escapado) da posição do país na camada atual; vazio nas camadas de categoria.
+  function posicaoTexto(p) {
     const lay = L();
     if (lay.tipo === 'cat') return '';
     const ord = ordemRanking(), i = ord.indexOf(p);
-    let txt;
-    if (i < 0) txt = `sem dado em ${esc(lay.nome)}`;
-    else {
-      txt = `${i + 1}º de ${ord.length} em ${esc(lay.nome)}`;
-      if (lay.tipo === 'div') txt += `, contando de «${esc(lay.rk[0])}»`;
-    }
-    return `<div class="p-pos">${txt}</div>`;
+    if (i < 0) return `sem dado em ${esc(lay.nome)}`;
+    const txt = `${i + 1}º de ${ord.length} em ${esc(lay.nome)}`;
+    return lay.tipo === 'div' ? `${txt}, contando de «${esc(lay.rk[0])}»` : txt;
   }
+  const posicaoHTML = p => { const txt = posicaoTexto(p); return txt ? `<div class="p-pos">${txt}</div>` : ''; };
   const rkToggle = (todos, n, topo) => `<button type="button" class="rk-toggle${topo ? ' topo' : ''}" data-rk-todos aria-expanded="${todos}">${todos ? 'Ver só os primeiros' : `Ver todos (${n})`}</button>`;
 
   function rankingHTML() {
@@ -839,7 +852,51 @@
     else if (tela === 'pais' && state.sel) box.innerHTML = `<section id="mobile-pais" aria-label="Perfil do país">${voltarHTML}${rightHTML()}</section>`;
     else box.replaceChildren();
     if (state.sel && state.sel.p) box.scrollTop = 0;
+    renderCartao();
     layoutGlobe();
+  }
+
+  /* Cartão do país (celular): o resultado de tocar num país na tela Globo. Fica logo acima da barra de abas.
+     O CSS só o mostra na tela Globo e fora da apresentação; aqui ele só é preenchido ou escondido. */
+  const cartaoAberto = () => mobile.matches && tela === 'globo' && !!state.sel && !ap;
+  function cartaoHTML() {
+    const { p, nome } = state.sel;
+    const fechar = `<button type="button" class="mc-fechar" data-mc-fechar title="Fechar (Esc)" aria-label="Fechar o resumo de ${esc(nome)}">✕</button>`;
+    if (!p) {
+      return `<div class="mc-head"><div class="mc-nome"><h2>${esc(nome)}</h2><div class="sub">sem dados</div></div>${fechar}</div>
+        <p class="mc-linha">Este território não tem código ISO próprio no mapa, então as fontes não trazem dados para ele.</p>`;
+    }
+    const lay = L(), v = lay.get(p), k = ANO_CAMADA[lay.id];
+    const pos = posicaoTexto(p);
+    const valor = v == null || Number.isNaN(v) ? `<span class="muted">sem dado em ${esc(lay.nome)}</span>`
+      : `<b>${esc(lay.fmt(v, p))}</b>${k ? yr(p, k) : ''} · ${pos || esc(lay.nome)}`;
+    return `<div class="mc-head">
+        <img src="https://flagcdn.com/w80/${p.a2.toLowerCase()}.png" alt="" onerror="this.remove()">
+        <div class="mc-nome"><h2>${esc(nome)}</h2><div class="sub">${esc(REGIAO[p.regiao] || p.regiao || '')}</div></div>${fechar}</div>
+      <p class="mc-linha">${valor}</p>
+      <p class="mc-linha">População: <b>${popFmt(p.pop)}</b>${p.pop != null ? yr(p, 'pop') : ''}</p>
+      <button type="button" class="btn mc-perfil" data-mc-perfil>Ver o perfil completo</button>`;
+  }
+  function renderCartao() {
+    const box = $('#mobile-cartao');
+    if (!box) return;
+    const mostrar = mobile.matches && !!state.sel;
+    if (mostrar) box.innerHTML = cartaoHTML();
+    else box.replaceChildren();
+    box.hidden = !mostrar;
+  }
+  // "Ver o perfil completo": a página do país, com o cartão como origem do "voltar".
+  function abrirPerfil() {
+    if (!state.sel || !state.sel.p) return;
+    mostrarTela('pais');
+    renderRight();
+    syncHash();
+    $('#right [data-mobile-voltar]')?.focus({ preventScroll: true });
+  }
+  // Fechar: desfaz a seleção e devolve o globo à visão geral.
+  function fecharCartao() {
+    select(null);
+    if (globe) globe.pointOfView(home(), 900);
   }
 
   /* ------------------------------------------------- celular (até 900 px) */
@@ -862,15 +919,21 @@
         `<section id="mobile-buscar" class="panel" aria-labelledby="mobile-buscar-titulo">
           <h2 id="mobile-buscar-titulo">Buscar país</h2>
         </section>
+        <section id="mobile-cartao" class="panel" role="region" aria-label="Resumo do país" hidden></section>
         <nav id="mobile-nav" aria-label="Telas do Atlas">${abasCelular.map(([id, nome, icone]) =>
           `<button type="button" data-mobile-tela="${id}">
             <svg viewBox="0 0 24 24" aria-hidden="true">${icone}</svg>${nome}
           </button>`).join('')}</nav>`);
       $('#left').insertAdjacentHTML('afterbegin', '<h2 class="mobile-titulo">Camadas</h2>');
       $('#topbar').insertAdjacentHTML('afterbegin', '<h2 class="mobile-titulo">Mais</h2>');
+      $('#mobile-cartao').addEventListener('click', e => {
+        if (e.target.closest('[data-mc-perfil]')) abrirPerfil();
+        else if (e.target.closest('[data-mc-fechar]')) fecharCartao();
+      });
       const observarGlobo = new ResizeObserver(layoutGlobe);
       observarGlobo.observe($('#legend'));
       observarGlobo.observe($('#mobile-nav'));
+      observarGlobo.observe($('#mobile-cartao'));
     }
     fontesDesktopAbertas = !$('#fontes').hidden;
     $('#btn-fontes').removeAttribute('aria-pressed');
@@ -944,7 +1007,7 @@
     return { atlasVolta: { tela: abaAtual, passos: anterior === tela ? volta.passos + 1 : 1 } };
   }
 
-  // Centraliza o globo na faixa livre entre a legenda e a barra, ou acima da apresentação.
+  // Centraliza o globo na faixa livre entre a legenda e a barra (ou o cartão do país), ou acima da apresentação.
   function layoutGlobe() {
     if (!globe) return;
     // Painéis em tela cheia cobrem o mapa. Poupa renderização até voltar ou apresentar.
@@ -956,7 +1019,8 @@
     if (ap) y = Math.round($('#apres').getBoundingClientRect().top / 2 - innerHeight / 2);
     else if (mobile.matches) {
       const topo = $('#legend').getBoundingClientRect().bottom;
-      const base = $('#mobile-nav')?.getBoundingClientRect().top ?? innerHeight;
+      const cartao = $('#mobile-cartao');
+      const base = (cartao && cartao.offsetHeight ? cartao : $('#mobile-nav'))?.getBoundingClientRect().top ?? innerHeight;
       y = Math.round((topo + base) / 2 - innerHeight / 2);
     }
     if (y !== offsetY) { offsetY = y; globe.globeOffset([0, y]); }
@@ -1255,9 +1319,10 @@
     const sem = OVERLAYS.filter(o => !state.show[o.id]).map(o => o.id);
     if (sem.length) q.push('sem=' + sem.join(','));
     const rota = mobile.matches ? tela : telaDoDesktop;
-    if (rota && rota !== 'globo') q.push('tela=' + rota);
     const territorio = mobile.matches ? state.sel && !p && state.sel.nome : territorioDesktop;
-    if (rota === 'pais' && territorio) q.push('territorio=' + encodeURIComponent(territorio));
+    // Com país, "tela=globo" é o cartão do país: sem ela, #pais=BR continua abrindo a página do país.
+    if (rota && (rota !== 'globo' || p || territorio)) q.push('tela=' + rota);
+    if ((rota === 'pais' || rota === 'globo') && territorio) q.push('territorio=' + encodeURIComponent(territorio));
     return q.length ? '#' + q.join('&') : '';
   }
   const urlDe = h => h || location.pathname + location.search;
@@ -1278,8 +1343,10 @@
     const aguardaMapa = territorio && !features.length && !$('#loading')?.classList.contains('err');
     const featTerritorio = territorio && features.find(f => !byId.has(f.id) && f.properties.name === territorio);
     const destino = telaDoLink(q, !!pais);
-    const abrirPais = !mobile.matches || destino === 'pais';
+    // No celular o país vale na página dele (tela=pais) e no cartão sobre o globo (tela=globo).
+    const abrirPais = !mobile.matches || destino === 'pais' || destino === 'globo';
     const p = abrirPais ? pais : null;
+    const cartaoAntes = cartaoAberto();
     const vs = (q.get('vs') || '').toUpperCase();
     const camada = q.get('camada');
     const sem = (q.get('sem') || '').split(',');
@@ -1303,6 +1370,8 @@
       else if (state.sel) select(null);
       renderLeft(); renderLegend(); renderRight(); repaint(); updateOverlays();
     } finally { restaurando = false; }
+    // "Voltar" do navegador a partir do cartão: fecha o cartão como o botão de fechar, na visão geral.
+    if (cartaoAntes && !state.sel && tela === 'globo' && globe) globe.pointOfView(home(), 900);
     if (aguardaMapa) return;
     // No computador, preserva a rota recebida de um celular, sem aplicá-la aos painéis.
     const rotaDesktop = q.has('tela') ? destino : null;
@@ -1494,6 +1563,7 @@
     if (e.key !== 'Escape') return;
     if (mobile.matches) {
       if (tela === 'pais' || tela === 'fontes') voltarTela();
+      else if (cartaoAberto()) fecharCartao();
       return;
     }
     if (!$('#fontes').hidden) { $('#fontes').hidden = true; $('#btn-fontes').setAttribute('aria-pressed', 'false'); }

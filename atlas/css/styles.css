@@ -380,7 +380,7 @@ body.apresentando #globe { pointer-events: none; }
 #apres-msg[hidden] { display: none; }
 
 /* ---------- celular e telas estreitas ---------- */
-#mobile-nav, #mobile-buscar, .mobile-titulo { display: none; }
+#mobile-nav, #mobile-buscar, #mobile-cartao, .mobile-titulo { display: none; }
 
 @media (max-width: 900px) {
   :root {
@@ -506,6 +506,28 @@ body.apresentando #globe { pointer-events: none; }
     position: absolute; inset: 4px 6px auto auto; padding: 3px 4px;
     border: 0; border-radius: 5px; background: none; color: var(--text-2); font-size: 12px; cursor: pointer;
   }
+
+  /* Cartão do país: logo acima da barra, só na tela Globo e fora da apresentação. No máximo 240 px de altura. */
+  #mobile-cartao:not([hidden]) {
+    display: grid; gap: 6px; z-index: 6;
+    left: calc(var(--gap) + var(--mobile-esq)); right: calc(var(--gap) + var(--mobile-dir));
+    bottom: calc(var(--mobile-nav-altura) + var(--gap));
+    max-height: 240px; overflow-y: auto; overscroll-behavior: contain;
+    padding: 8px 8px 10px 12px; background: rgba(13, 17, 26, 0.94);
+  }
+  body:not([data-tela="globo"]) #mobile-cartao, body.apresentando #mobile-cartao { display: none; }
+  .mc-head { display: flex; align-items: center; gap: 10px; }
+  .mc-head img { width: 40px; height: 27px; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px var(--border); flex: none; }
+  .mc-nome { flex: 1; min-width: 0; }
+  .mc-nome h2 { font-size: 17px; font-weight: 650; line-height: 1.2; overflow-wrap: anywhere; }
+  .mc-nome .sub { color: var(--muted); font-size: 12px; }
+  .mc-fechar {
+    width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid var(--border);
+    background: none; color: var(--text-2); font-size: 16px; cursor: pointer;
+  }
+  .mc-linha { color: var(--text-2); font-size: 14px; line-height: 1.35; }
+  .mc-linha b { color: var(--text); }
+  .mc-perfil { min-height: 44px; margin-top: 4px; }
 
   /* apresentação: faixa na largura da tela, régua ocupa a linha toda, botões centralizados embaixo */
   #apres { padding: 14px 14px 0; padding-bottom: env(safe-area-inset-bottom); gap: 12px; }
