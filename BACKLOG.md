@@ -9,22 +9,6 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-### A-22 · Celular: ranking em tela inteira
-- **Porte:** P · **Modelo:** Sonnet 5.5
-- **Branch:** `loop/a-22-ranking-tela`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/43
-- **O que faz:** no celular, a tela Ranking usa a tela toda: cabeçalho fixo com camada, fonte e contagem, linhas de 48 px sem nome cortado e o voltar devolve a rolagem.
-- **Como testar:** em 375 px, tocar em Ranking, abrir "Ver todos", rolar, tocar num país e voltar; trocar para Balança comercial. Pode dar conflito com os PRs 41 e 42 (renderRight e CSS móvel).
-- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
-
-### A-26 · Celular: marcadores no globo pequeno
-- **Porte:** P · **Modelo:** Sonnet 5.5
-- **Branch:** `loop/a-26-marcadores`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/44
-- **O que faz:** no celular o globo abre só com as zonas de conflito ligadas; rotas de comércio e gargalos se ligam na tela Camadas. No computador os três continuam ligados.
-- **Como testar:** em 375 px, abrir sem nada no endereço e ligar as rotas em Camadas; abrir o mesmo link a 1280 px. Decisão do dono: o endereço passa a dizer sempre os marcadores (`sem=nenhum` no computador).
-- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
-
 ## Prontas
 
 ### A-24 · Celular: letra e toque mínimos
@@ -86,6 +70,18 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-26 · Celular: marcadores no globo pequeno
+- **Aprovada em:** 2026-12-02
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/44
+- **O que faz:** no celular o globo abre só com as zonas de conflito ligadas; rotas de comércio e gargalos se ligam na tela Camadas. No computador os três continuam ligados.
+
+### A-22 · Celular: ranking em tela inteira
+- **Aprovada em:** 2026-12-02
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/43
+- **O que faz:** no celular, a tela Ranking usa a tela toda: cabeçalho fixo com camada, fonte e contagem, linhas de 48 px sem nome cortado e o voltar devolve a rolagem.
 
 ### A-23 · Celular: comparador em tabela
 - **Aprovada em:** 2026-12-02
