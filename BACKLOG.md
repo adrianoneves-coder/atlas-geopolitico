@@ -25,14 +25,6 @@ _(máximo de 3 itens)_
 - **Como testar:** em 375 px, abrir sem nada no endereço e ligar as rotas em Camadas; abrir o mesmo link a 1280 px. Decisão do dono: o endereço passa a dizer sempre os marcadores (`sem=nenhum` no computador).
 - **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
 
-### A-23 · Celular: comparador em tabela
-- **Porte:** P · **Modelo:** Sonnet 5.5
-- **Branch:** `loop/a-23-comparador`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/45
-- **O que faz:** no celular, o comparador vira uma tabela de uma linha por indicador, com cabeçalho fixo dos dois países e "Trocar país" abrindo uma busca no lugar da lista de 172 países.
-- **Como testar:** em 375 px, abrir um país, aba Comparar; rolar, tocar em "Trocar país", digitar "arg" e escolher; a 1280 px o comparador segue com as barras.
-- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
-
 ## Prontas
 
 ### A-24 · Celular: letra e toque mínimos
@@ -94,6 +86,12 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-23 · Celular: comparador em tabela
+- **Aprovada em:** 2026-12-02
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/45
+- **O que faz:** no celular, o comparador vira uma tabela de uma linha por indicador, com cabeçalho fixo dos dois países e "Trocar país" abrindo uma busca no lugar da lista de 172 países.
 
 ### A-21 · Celular: página do país com abas
 - **Aprovada em:** 2026-12-02
