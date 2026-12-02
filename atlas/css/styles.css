@@ -487,6 +487,44 @@ body.apresentando #globe { pointer-events: none; }
   #right .rk button.rk-row, #right .rk-toggle { min-height: 44px; }
   #right .rk .nm { white-space: normal; overflow-wrap: anywhere; }
 
+  /* página do país: cabeçalho e abas presos no alto ao rolar */
+  #mobile-pais .mp-fixo {
+    /* cobre também o respiro do alto do painel, para o texto rolado não aparecer por cima do cabeçalho */
+    position: sticky; z-index: 2; top: -16px;   /* o conteúdo do cabeçalho para em --mobile-topo, abaixo do entalhe */
+    margin: calc(-16px - var(--mobile-topo)) calc(-16px - var(--mobile-dir)) 4px calc(-16px - var(--mobile-esq));
+    padding: calc(16px + var(--mobile-topo)) calc(16px + var(--mobile-dir)) 0 calc(16px + var(--mobile-esq));
+    background: var(--panel-solid); border-bottom: 1px solid var(--border);
+  }
+  .mp-head { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+  .mp-voltar {
+    flex: none; width: 44px; height: 44px; margin-left: -8px; border: 0; border-radius: 50%;
+    background: none; color: var(--text); font-size: 22px; line-height: 1; cursor: pointer;
+  }
+  .mp-voltar:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .mp-head img { width: 40px; height: 27px; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px var(--border); flex: none; }
+  .mp-nome { min-width: 0; }
+  .mp-head h2 { font-size: 18px; font-weight: 650; line-height: 1.15; overflow-wrap: anywhere; }
+  .mp-head .sub { color: var(--muted); font-size: 12px; }
+  .mp-fixo .p-pos { margin: 0 0 2px; font-size: 12px; }
+  .mp-abas {
+    display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
+    margin: 2px calc(-16px - var(--mobile-dir)) 0 calc(-16px - var(--mobile-esq));
+    padding: 0 calc(10px + var(--mobile-dir)) 0 calc(10px + var(--mobile-esq));
+  }
+  .mp-abas::-webkit-scrollbar { display: none; }
+  .mp-abas button {
+    flex: none; min-height: 44px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent;
+    background: none; color: var(--text-2); font-size: 14px; white-space: nowrap; cursor: pointer;
+  }
+  .mp-abas button[aria-selected="true"] { color: var(--text); font-weight: 650; border-bottom-color: var(--accent); }
+  .mp-abas button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .mp-painel { padding-top: 12px; }
+  .mp-painel > .sec:first-child { margin-top: 0; }
+  .mp-acoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .mp-acoes .btn { margin-top: 0; min-height: 48px; padding: 8px 4px; }
+  .mp-acoes .cartao-msg { grid-column: 1 / -1; }
+  .mp-acoes .envio-msg { color: var(--text-2); }
+
   /* Na primeira linha, o nome e o atalho. Na segunda, a escala da camada. */
   #legend {
     top: calc(var(--gap) + var(--mobile-topo)); bottom: auto;
