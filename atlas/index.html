@@ -26,7 +26,13 @@
         role="combobox" aria-expanded="false" aria-controls="search-list" aria-autocomplete="list">
     </label>
     <!-- só aparece no celular: abre e fecha a lista de camadas e marcadores -->
-    <button id="btn-menu" class="chip-btn" type="button" aria-expanded="false" aria-controls="layers overlays">Camadas</button>
+    <button id="btn-menu" class="chip-btn" type="button" aria-expanded="false" aria-controls="bloco-box layers overlays">Camadas</button>
+
+    <!-- bloco em destaque: os países de fora ficam esmaecidos (opções vêm do app.js) -->
+    <div id="bloco-box">
+      <label for="bloco" class="group-title">Blocos e alianças</label>
+      <select id="bloco"><option value="">Nenhum</option></select>
+    </div>
 
     <div id="layers"></div>
 
