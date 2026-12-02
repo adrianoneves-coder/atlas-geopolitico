@@ -154,6 +154,11 @@
   const blocoById = new Map(BLOCOS.map(b => [b.id, b]));
   const blocosDe = p => BLOCOS.filter(b => b.set.has(p.a2));
 
+  // Celular (até 900 px). Declarado aqui, antes do estado, porque o padrão dos marcadores depende da largura.
+  const mobile = matchMedia('(max-width: 900px)');
+  // Padrão dos marcadores quando o link não diz quais mostrar: no celular só as zonas de conflito (o globo é pequeno), no computador todos.
+  const marcadoresPadrao = () => Object.fromEntries(OVERLAYS.map(o => [o.id, !mobile.matches || o.id === 'conf']));
+
   const state = {
     bloco: null,        // id do bloco em destaque (os não membros ficam esmaecidos)
     layer: 'gdp',
@@ -161,7 +166,7 @@
     hover: null,
     tab: 'perfil',
     cmp: null,          // a2 do país B
-    show: { conf: true, flux: true, garg: true },
+    show: marcadoresPadrao(),
     spin: !reduceMotion,
     rkTodos: false,     // ranking expandido (não entra no link)
   };
@@ -984,7 +989,6 @@
   }
 
   /* ------------------------------------------------- celular (até 900 px) */
-  const mobile = matchMedia('(max-width: 900px)');
   const abasCelular = [
     ['globo', 'Globo', '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>'],
     ['camadas', 'Camadas', '<path d="m3 9 9-5 9 5-9 5zM3 13l9 5 9-5M3 17l9 5 9-5"/>'],
@@ -1506,7 +1510,7 @@
 
   /* ------------------------------------------------------ link compartilhável */
   /* O que está na tela fica no #hash da URL, para o link abrir igual em outro lugar.
-     Só entra o que foge do padrão: #pais=BR&camada=og&aba=comparar&vs=AR&sem=flux,garg */
+     Só entra o que foge do padrão (menos os marcadores, que sempre entram): #pais=BR&camada=og&aba=comparar&vs=AR&sem=flux,garg */
   const LAYER_PADRAO = 'gdp';
   let restaurando = false;
 
@@ -1517,7 +1521,9 @@
     if (state.bloco) q.push('bloco=' + state.bloco);
     if (p && state.tab !== 'perfil' && (mobile.matches || state.tab === 'comparar')) { q.push('aba=' + state.tab); if (state.tab === 'comparar' && state.cmp) q.push('vs=' + state.cmp); }
     const sem = OVERLAYS.filter(o => !state.show[o.id]).map(o => o.id);
-    if (sem.length) q.push('sem=' + sem.join(','));
+    // O padrão dos marcadores depende da largura (celular: só conflitos; computador: todos), então o link sempre diz
+    // quais valem ("nenhum" = todos ligados): assim ele abre igual nos dois aparelhos.
+    q.push('sem=' + (sem.length ? sem.join(',') : 'nenhum'));
     const rota = mobile.matches ? tela : telaDoDesktop;
     const territorio = mobile.matches ? state.sel && !p && state.sel.nome : territorioDesktop;
     // Com país, "tela=globo" é o cartão do país: sem ela, #pais=BR continua abrindo a página do país.
@@ -1549,14 +1555,16 @@
     const cartaoAntes = cartaoAberto();
     const vs = (q.get('vs') || '').toUpperCase();
     const camada = q.get('camada');
-    const sem = (q.get('sem') || '').split(',');
+    // Com "sem" no link (mesmo "nenhum"), vale ao pé da letra em qualquer largura; sem ele, vale o padrão da largura.
+    const sem = q.has('sem') ? q.get('sem').split(',') : null;
+    const padrao = marcadoresPadrao();
     restaurando = true;
     cmpEscolhendo = null;
     try {
       state.layer = Object.hasOwn(layerById, camada) ? camada : LAYER_PADRAO;
       state.bloco = blocoById.has(q.get('bloco')) ? q.get('bloco') : null;
       $('#bloco').value = state.bloco || '';
-      OVERLAYS.forEach(o => { state.show[o.id] = !sem.includes(o.id); });
+      OVERLAYS.forEach(o => { state.show[o.id] = sem ? !sem.includes(o.id) : padrao[o.id]; });
       // aba= das abas do celular (resumo é o padrão, sem parâmetro); no computador, qualquer uma fora "comparar" mostra o perfil
       state.tab = p && abaPaisValida(q.get('aba')) ? q.get('aba') : 'perfil';
       if (mobile.matches) {
