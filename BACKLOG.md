@@ -11,14 +11,15 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-17 · Ícone e imagem de compartilhamento
-- **Porte:** P · **Modelo:** Sonnet 5.5
-O site não tem ícone, e o link colado em rede social aparece sem imagem.
-- [ ] `atlas/index.html` aponta para os ícones de `atlas/img/` e tem as marcações de compartilhamento (título, descrição e imagem).
-- [ ] O título é aplicado por código sobre `atlas/img/compartilhar.png`, sem texto gerado por IA.
-- [ ] O cartão de país usa `atlas/img/fundo-cartao.png` como fundo, mantendo o texto legível.
-- [ ] Depende de A-08.
-- [ ] Depende de C-04.
+### A-27 · Toque no país abre na primeira vez
+- **Porte:** M · **Modelo:** Opus 5.5
+Pedido do dono em 2026-12-02: abrir um país pelo globo demora e, na Nova Zelândia, não funcionava. Conferido no navegador: clicar direto na Nova Zelândia não abre o país; passando o mouse antes, abre. Causa provável: o globe.gl 2.46.2 dispara `onPolygonClick` com o país do último cálculo de "mouse por cima" (feito no ciclo de animação, no máximo a cada 50 ms), não com o país sob o dedo; e qualquer movimento de mais de 1 px durante o toque conta como arrasto e cancela o clique. Além disso, `onPolygonHover` chama `globe.polygonAltitude(altitude)` a cada troca, o que recalcula a altura de todos os países.
+- [ ] Um toque ou clique num país do globo abre esse país na primeira vez, sem passar o mouse antes, inclusive país pequeno (Nova Zelândia, Uruguai, Sri Lanka), em 375 × 812 e em 1280 × 800.
+- [ ] O país aberto é o que está sob o dedo ou o ponteiro no momento do toque, nunca o último por onde o mouse passou.
+- [ ] Toque com tremida pequena do dedo (até 10 px) conta como toque; arrastar continua girando o globo e não abre país.
+- [ ] Do toque até o perfil começar a aparecer, menos de 300 ms, medido no navegador; o voo da câmera pode continuar depois.
+- [ ] No celular, tocar ou passar o dedo não recalcula a altura de todos os países. Acima de 900 px, o realce ao passar o mouse continua.
+- [ ] Sugestão de caminho, sem obrigação: tratar o toque no próprio Atlas, com a posição do `pointerdown` e do `pointerup`, `globe.toGlobeCoords(x, y)` e um teste de ponto dentro do polígono nas `features` (cuidado com país que cruza a linha de 180°). Sem dependência nova e sem mexer em `atlas/vendor/`.
 
 ### A-19 · Celular: tela de camadas em cartões
 - **Porte:** M · **Modelo:** Opus 5.5
@@ -137,6 +138,12 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Os textos das explicações citam números de exemplo (Brasil 2025, Ucrânia 11/2025 a 10/2026) que envelhecem a cada coleta nova: o verificador poderia avisar quando um exemplo deixa de bater com o `data.js`. (surgiu na A-16)
 
 ## Feito
+
+### A-17 · Ícone e imagem de compartilhamento
+- **Aprovada em:** 2026-12-02
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/36
+- **O que faz:** o Atlas ganha ícone na aba e na tela inicial, o link colado em redes mostra uma imagem com o título e o cartão de país usa um fundo com textura.
 
 ### A-06 · Blocos e alianças
 - **Aprovada em:** 2026-12-02
