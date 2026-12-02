@@ -9,14 +9,6 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-### A-27 · Toque no país abre na primeira vez
-- **Porte:** M · **Modelo:** Opus 5.5
-- **Branch:** `loop/a-27-toque-pais`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/38
-- **O que faz:** tocar ou clicar num país do globo abre esse país na primeira vez, inclusive os pequenos, e o que abre é o país sob o dedo, não o último do mouse.
-- **Como testar:** abrir o Atlas e clicar direto na Nova Zelândia, no Uruguai e no Sri Lanka, sem passar o mouse antes; arrastar o globo não abre país.
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
-
 ### A-19 · Celular: tela de camadas em cartões
 - **Porte:** M · **Modelo:** Opus 5.5
 - **Branch:** `loop/a-19-camadas-cartoes`
@@ -27,8 +19,8 @@ _(máximo de 3 itens)_
 
 ### A-20 · Celular: cartão do país sobre o globo
 - **Porte:** M · **Modelo:** Opus 5.5
-- **Branch:** `loop/a-20-cartao-pais` (parte da branch da A-27: mesclar depois do PR 38)
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/40
+- **Branch:** `loop/a-20-cartao-pais`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/41
 - **O que faz:** no celular, tocar num país mostra um cartão curto acima da barra, sem tirar o globo da tela; o perfil completo fica em "Ver o perfil completo".
 - **Como testar:** em 375 px, tocar no Brasil, trocar de país, abrir o perfil completo e voltar, fechar o cartão; tocar num território sem dados (Kosovo, Somaliland).
 - **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
@@ -132,6 +124,12 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-27 · Toque no país abre na primeira vez
+- **Aprovada em:** 2026-12-02
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/38
+- **O que faz:** tocar ou clicar num país do globo abre esse país na primeira vez, inclusive os pequenos, e o que abre é o país sob o dedo, não o último do mouse.
 
 ### A-17 · Ícone e imagem de compartilhamento
 - **Aprovada em:** 2026-12-02
