@@ -16,7 +16,7 @@ Para pedir uma tarefa específica, fora do loop:
 
 > Leia o AGENTS.md e o arquivo codex/C-01-auditoria-politica.md e execute a tarefa C-01 do começo ao fim, seguindo as regras. No fim, abra o pull request.
 
-Dá para rodar ao mesmo tempo as tarefas de pesquisa e redação (C-01 a C-06). C-07, C-08 e C-09 mexem no aplicativo e nos mesmos arquivos: uma de cada vez.
+Dá para rodar ao mesmo tempo as tarefas de pesquisa e redação (C-01 a C-06 e C-10). C-07, C-08 e C-09 mexem no aplicativo e nos mesmos arquivos: uma de cada vez.
 
 ## Fila
 
@@ -31,6 +31,7 @@ Dá para rodar ao mesmo tempo as tarefas de pesquisa e redação (C-01 a C-06). 
 | C-09 | [Celular: barra de abas e telas](C-09-celular-abas.md) | Implementação de interface (muda o aplicativo; o dono pediu antes da C-07) | — |
 | C-07 | [Corrigir chefes de governo e partidos](C-07-chefes-de-governo.md) | Implementação e dados (muda o aplicativo) | C-09 mesclada |
 | C-08 | [Forma de governo e eleições no perfil](C-08-governo-no-perfil.md) | Implementação e dados (muda o aplicativo) | C-07 mesclada |
+| C-10 | [Minerais críticos e semicondutores](C-10-minerais-criticos.md) | Pesquisa na web (meta 1.0) | — |
 
 A situação de cada tarefa é acompanhada na seção "Com o Codex" do `BACKLOG.md`, que o Claude atualiza quando um PR do Codex é mesclado.
 

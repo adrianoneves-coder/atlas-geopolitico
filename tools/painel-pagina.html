@@ -87,19 +87,33 @@
   .cp-card .cp-espera, .cp-card .cp-texto { font-size: var(--cds-font-size-caption); }
   .cp-card .cp-link { padding: 3px 9px; font-size: var(--cds-font-size-caption); justify-self: start; }
   .cp-card-ativo { border-color: var(--color-ok); }
+  /* topo: a meta e uma linha por agente */
+  .cp-meta-bloco { display: grid; gap: 6px; margin-top: var(--cds-gap-sm); max-width: 520px; }
+  .cp-meta-linha { display: flex; justify-content: space-between; gap: 12px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .cp-meta-linha b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .cp-meta-barra { height: 8px; border-radius: 4px; background: var(--color-border-line); overflow: hidden; }
+  .cp-meta-barra > i { display: block; height: 100%; width: 0; background: var(--color-ok); border-radius: 4px; }
+  .cp-agentes { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: var(--cds-gap-sm) 0 0; padding: 0; list-style: none; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .cp-agentes b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .cp-detalhes > summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-gap-sm) 0; }
+  .cp-detalhes-corpo { display: grid; gap: var(--cds-gap-xl); padding-top: var(--cds-gap-md); }
+  .cp-tag-meta { font-size: 11px; padding: 0 6px; border-radius: 9px; border: 1px solid var(--color-border-line); color: var(--color-fg-muted); }
   .cp-mais-cards { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
 </style>
 
 <div class="cp">
   <header id="cabecalho">
     <h1 class="cp-title" id="titulo">Central de Projetos</h1>
-    <p class="cp-lede" id="recado-validar" hidden>Há coisas esperando você: trabalho pronto para aprovar ou pergunta para responder. O loop para quando três tarefas se acumulam na validação.</p>
-    <p class="cp-lede" id="recado-livre" hidden>Nada espera você agora. Os agentes seguem pela fila, uma tarefa por vez.</p>
+    <div class="cp-meta-bloco" id="meta-bloco">
+      <div class="cp-meta-linha"><span>Meta 1.0</span><span data-draw="meta-n" data-source="tarefas">—</span></div>
+      <div class="cp-meta-barra" role="img" aria-label="Andamento da meta 1.0" data-draw="meta-barra" data-source="tarefas"><i></i></div>
+    </div>
+    <ul class="cp-agentes" id="agentes" data-draw="agentes" data-source="agora"></ul>
   </header>
 
   <section class="cp-sec cp-quadro-sec" id="quadro">
     <h2 class="cp-h2" id="quadro-titulo">Quadro</h2>
-    <p class="cp-sub" id="quadro-sub">Cada tarefa numa coluna, da fila até o que você já aprovou. No celular, deslize para o lado. O detalhe de cada uma está nas seções abaixo.</p>
+    <p class="cp-sub" id="quadro-sub">Cada tarefa numa coluna, da fila até o que você já aprovou. No celular, deslize para o lado. O detalhe de cada tarefa fica no PR dela.</p>
     <div class="cp-quadro" role="list">
       <div class="cp-col" role="listitem" aria-labelledby="col-fila-h">
         <h3 class="cp-col-h" id="col-fila-h"><i class="cp-dot cp-fila"></i>Fila<span class="cp-col-n" data-draw="n-col-fila" data-source="tarefas">—</span></h3>
@@ -129,6 +143,9 @@
     </div>
   </section>
 
+  <details class="cp-detalhes" id="detalhes">
+  <summary>Detalhes: avisos, aprovações, fila, histórico e conversa</summary>
+  <div class="cp-detalhes-corpo">
   <section class="cp-sec" id="agora">
     <h2 class="cp-h2" id="agora-titulo">Agora</h2>
     <p class="cp-sub" id="agora-sub">O que cada agente está fazendo e em que passo. O Claude avisa ao começar cada passo. A linha do Codex é deduzida do que ele deixa no GitHub e na caixa de pedidos, a cada atualização do painel. A hora do último sinal diz se a informação é recente. As horas aparecem no fuso do seu aparelho.</p>
@@ -205,6 +222,8 @@
     <p class="cp-sub" id="modelos-sub">Tarefas entregues e tarefas ainda por fazer, por modelo responsável pela implementação.</p>
     <div class="cp-lista dash-skeleton" id="modelos-lista" data-draw="modelos" data-source="por_modelo"></div>
   </section>
+  </div>
+  </details>
 </div>
 
 <script>
@@ -345,6 +364,32 @@
   dash.draw('n-col-travada', contagem(() => { const t = linhasDe('tarefas'); return t ? travadas(t).length : null; }));
   dash.draw('n-col-feito', contagem(() => { const e = linhasDe('entregas'); return e ? e.length : null; }));
 
+  /* ---- topo: andamento da meta e uma linha por agente ---- */
+  const META = '1.0';
+  const daMeta = () => { const t = linhasDe('tarefas'); return t ? t.filter((x) => x.meta === META) : null; };
+  dash.draw('meta-n', (e) => {
+    const m = daMeta(); e.classList.toggle('dash-skeleton', m == null);
+    if (!m) { e.textContent = '—'; return; }
+    const feitas = m.filter((x) => x.situacao === 'Entregue').length;
+    e.replaceChildren(cria('b', null, String(feitas)), ` de ${m.length} feitas`);
+  });
+  dash.draw('meta-barra', (e) => {
+    const m = daMeta(); const i = e.querySelector('i');
+    const frac = m && m.length ? m.filter((x) => x.situacao === 'Entregue').length / m.length : 0;
+    if (i) i.style.width = Math.round(frac * 100) + '%';
+  });
+  dash.draw('agentes', (box) => {
+    const linhas = (linhasDe('agora') || []).slice().sort((a, b) => String(a.agente).localeCompare(String(b.agente)));
+    box.replaceChildren(...linhas.map((x) => {
+      const onde = 'id=' + cod(x.id);
+      const li = cria('li');
+      li.append(marca(cria('b', null, x.agente || x.id), 'agora', 'agente', onde), ': ', marca(cria('span', null, x.situacao || '—'), 'agora', 'situacao', onde));
+      if (x.tarefa) li.append(' · ', marca(cria('span', null, x.tarefa), 'agora', 'tarefa', onde));
+      if (x.motivo) li.title = x.motivo;
+      return li;
+    }));
+  });
+
   const cartao = (id, titulo, quem, fonte, onde, campos) => {
     const c = cria('article', 'cp-card');
     const topo = cria('div', 'cp-topo');
@@ -359,7 +404,9 @@
     const onde = 'chave=' + cod(t.chave);
     const c = cartao(t.id, t.titulo, t.quem, 'tarefas', onde, {});
     if (t.espera) c.append(marca(cria('p', 'cp-espera', t.espera), 'tarefas', 'espera', onde));
-    if (t.porte) { const m = cria('div', 'cp-meta'); const s = cria('span', null, 'porte '); s.append(marca(cria('b', null, String(t.porte)), 'tarefas', 'porte', onde)); m.append(s); c.append(m); }
+    if (t.porte) { const m = cria('div', 'cp-meta'); const s = cria('span', null, 'porte '); s.append(marca(cria('b', null, String(t.porte)), 'tarefas', 'porte', onde)); m.append(s);
+      if (t.meta) m.append(marca(cria('span', 'cp-tag-meta', 'meta ' + t.meta), 'tarefas', 'meta', onde));
+      c.append(m); }
     return c;
   })));
 
@@ -406,7 +453,7 @@
       if (m.childNodes.length) c.append(m);
       return c;
     });
-    if (entregas.length > LIMITE_FEITO) cards.push(cria('p', 'cp-mais-cards', 'As outras estão em "Já aprovado por você", mais abaixo.'));
+    if (entregas.length > LIMITE_FEITO) cards.push(cria('p', 'cp-mais-cards', 'As outras estão em "Detalhes", mais abaixo.'));
     return cards;
   }));
 
