@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Imagem de compartilhamento</title>
+  <!-- Molde da imagem que aparece quando o link é colado em redes sociais (1200 × 630).
+       Não faz parte do app: node atlas/tools/gerar-compartilhar.mjs fotografa esta página em img/compartilhar-og.png. -->
+  <style>
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #05070c; }
+    .og {
+      position: relative; width: 1200px; height: 630px;
+      background: #05070c url("../img/compartilhar.png") no-repeat 0 0 / 1200px 630px;
+      color: #f0efec;
+      font: 400 32px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    /* metade esquerda livre da imagem: margem de 80 px, longe das bordas */
+    .txt { position: absolute; left: 80px; top: 0; bottom: 0; width: 500px; display: flex; flex-direction: column; justify-content: center; }
+    .ponto { width: 28px; height: 28px; border-radius: 50%; background: #3987e5; box-shadow: 0 0 24px rgba(57,135,229,.7); margin-bottom: 28px; }
+    h1 { margin: 0 0 24px; font-size: 76px; line-height: 1.04; font-weight: 700; letter-spacing: -.5px; }
+    p { margin: 0; font-size: 32px; color: #f0efec; opacity: .88; }
+  </style>
+</head>
+<body>
+  <div class="og">
+    <div class="txt">
+      <div class="ponto"></div>
+      <h1>Atlas Geopolítico</h1>
+      <p>Globo interativo com indicadores públicos de cada país: economia, política, comércio e conflitos.</p>
+    </div>
+  </div>
+</body>
+</html>

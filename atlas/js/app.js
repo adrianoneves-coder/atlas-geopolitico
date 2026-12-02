@@ -866,6 +866,19 @@
     });
   }
 
+  // Fundo do cartão (img/fundo-cartao.png, mesma origem: não contamina o canvas). Carrega uma vez só;
+  // se falhar, devolve null e o cartão mantém o degradê.
+  let fundoCartao = null;
+  function carregarFundo() {
+    if (!fundoCartao) fundoCartao = new Promise(res => {
+      const img = new Image();
+      img.onload = () => res(img);
+      img.onerror = () => { fundoCartao = null; res(null); };   // tenta de novo no próximo cartão
+      img.src = 'img/fundo-cartao.png';
+    });
+    return fundoCartao;
+  }
+
   // Quebra o texto em linhas que cabem em maxW, medidas com a fonte atual do contexto.
   function quebrar(ctx, txt, maxW) {
     const linhas = []; let atual = '';
@@ -899,7 +912,7 @@
     return l;
   }
 
-  function desenharCartao(p, flag) {
+  function desenharCartao(p, flag, fundo) {
     const { w: W, h: H, m: M, top: T } = CARD, CW = W - 2 * M;
     const cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
@@ -954,10 +967,16 @@
     const fixo = headH + 20 + nomeH + tilesH + espH + onuH;
     const gap = clamp((rodY - T - fixo) / 4, 14, 64);
 
-    /* --- fundo: o mesmo azul-escuro do app, com um brilho discreto no alto */
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, C.ocean); bg.addColorStop(1, C.bg);
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    /* --- fundo: imagem escura (ou, sem ela, o azul-escuro do app), com um brilho discreto no alto */
+    if (fundo && fundo.naturalWidth) {
+      const k = Math.max(W / fundo.naturalWidth, H / fundo.naturalHeight);   // cobre o cartão inteiro (cover)
+      const fw = fundo.naturalWidth * k, fh = fundo.naturalHeight * k;
+      ctx.drawImage(fundo, (W - fw) / 2, (H - fh) / 2, fw, fh);
+    } else {
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, C.ocean); bg.addColorStop(1, C.bg);
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    }
     const glow = ctx.createRadialGradient(W * 0.85, 0, 0, W * 0.85, 0, 760);
     glow.addColorStop(0, 'rgba(57,135,229,.20)'); glow.addColorStop(1, 'rgba(57,135,229,0)');
     ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
@@ -1052,11 +1071,11 @@
     const p = byA2.get(String(a2 || '').toUpperCase());
     if (!p) throw new Error(`Cartão: país sem dados (${a2})`);
     if (document.fonts) await document.fonts.ready;
-    const flag = await carregarBandeira(p.a2);
-    let cv = desenharCartao(p, flag);
+    const [flag, fundo] = await Promise.all([carregarBandeira(p.a2), carregarFundo()]);
+    let cv = desenharCartao(p, flag, fundo);
     if (flag) {
       // se a CDN não mandou CORS, a bandeira contamina o canvas e a exportação falharia: refaz sem ela
-      try { cv.getContext('2d').getImageData(0, 0, 1, 1); } catch (e) { cv = desenharCartao(p, null); }
+      try { cv.getContext('2d').getImageData(0, 0, 1, 1); } catch (e) { cv = desenharCartao(p, null, fundo); }
     }
     return cv;
   }
