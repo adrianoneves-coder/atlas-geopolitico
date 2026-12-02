@@ -9,6 +9,13 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
+### A-06 · Blocos e alianças
+- **Branch:** `loop/a-06-blocos-aliancas`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/31
+- **O que faz:** seletor de bloco (OTAN, UE, BRICS, G7, G20, OPEP+, Mercosul, ASEAN) que destaca os membros no globo e mostra a soma de PIB e população e a fatia do mundo; o perfil do país lista os blocos dele.
+- **Como testar:** escolher "OTAN" em "Blocos e alianças" (painel esquerdo; no celular, dentro de "Camadas"); abrir o Brasil e ver BRICS, G20 e Mercosul no perfil. Decisão pendente: OPEP+ com 22 países ou só OPEP com 12.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
+
 ### A-25 · Cartão pelo compartilhar do aparelho
 - **Branch:** `loop/a-25-cartao-compartilhar`
 - **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/30
@@ -126,25 +133,6 @@ No celular os marcadores vêm todos ligados e ficam por cima das cores da camada
 - [ ] Acima de 900 px os três marcadores continuam ligados ao abrir, como hoje.
 - [ ] Um link gerado no celular abre com os mesmos marcadores no computador, e o contrário também.
 - [ ] Depende de A-19.
-
-### A-06 · Blocos e alianças
-- **Porte:** M · **Modelo:** Opus 5.5
-- **Decisão do G20:** decidida pelo dono em 2026-11-30. Vale a lista do site oficial de 2026 (g20.org): 19 países, com a Polônia e sem a África do Sul. O painel do bloco leva uma nota dizendo que a composição histórica tinha a África do Sul e não a Polônia.
-Filtro para destacar no globo os membros de um bloco.
-- [ ] Blocos: OTAN, União Europeia, BRICS, G7, G20, OPEP+, Mercosul, ASEAN.
-- [ ] Membros ficam em `atlas/data/manual.json`, com a data da conferência e a fonte.
-- [ ] Ao escolher um bloco, os não membros ficam esmaecidos e o painel mostra a soma de PIB e população do bloco e a fatia do mundo.
-- [ ] O perfil do país lista os blocos de que ele faz parte.
-- **Levantamento:** feito em 2026-11-30, lendo a página de cada fonte.
-  - OTAN: 32 membros (nato.int, página atualizada em março de 2024).
-  - União Europeia: 27 (european-union.europa.eu).
-  - BRICS: 11, com Arábia Saudita e Indonésia (Itamaraty, página atualizada em 26/10/2026; o site brics.br não abriu).
-  - G7: 7 países, mais a União Europeia como participante sem presidência (governo do Canadá).
-  - G20: g20.org lista 19 "State Participants" com Polônia e sem África do Sul, e União Europeia e União Africana como "Non-State Participants".
-  - OPEP: 12 membros (opec.org). Falta fonte oficial para os países de fora da OPEP na Declaração de Cooperação; a página da OPEP não traz a lista.
-  - Mercosul: Argentina, Brasil, Paraguai e Uruguai; a página oficial lista também a Venezuela (suspensa) e a Bolívia (em processo de adesão).
-  - ASEAN: 11, com Timor-Leste (asean.org).
-- **Padrão que será usado:** só membros plenos entram no destaque e na soma; suspensos e em adesão aparecem como observação do bloco. O dono respondeu ao G20 sem pedir outro critério.
 
 ## Bloqueadas
 
