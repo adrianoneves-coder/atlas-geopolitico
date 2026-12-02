@@ -79,7 +79,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-04 · Ícone e imagem de compartilhamento — `codex/C-04-imagens.md` — PR 27 mesclado em 2026-12-02
 - C-05 · Roteiros de conteúdo a partir dos dados — `codex/C-05-roteiros-conteudo.md` — feita pelo Claude, PR 12 mesclado em 2026-11-30
 - C-06 · README público do repositório — `codex/C-06-readme.md` — feita pelo Claude, PR 11 mesclado em 2026-11-30
-- C-07 · Corrigir chefes de governo e partidos (era a A-14, porte G) — `codex/C-07-chefes-de-governo.md` — na fila, depois da C-09
+- C-07 · Corrigir chefes de governo e partidos (era a A-14, porte G) — `codex/C-07-chefes-de-governo.md` — PR 37 aberto, conferido pelo Claude em 2026-12-02 (piloto da rodada do Codex)
 - C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — na fila, depois da C-07
 - C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 mesclado em 2026-12-02
 - C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — na fila, pode rodar junto com a C-07
