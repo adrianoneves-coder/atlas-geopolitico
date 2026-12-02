@@ -562,13 +562,14 @@
 
   function rankingHTML() {
     const lay = L(), list = comDado(), todos = state.rkTodos;
-    let body;
+    let body, topo = '';   // topo: botão "Ver só os primeiros", que fica no cabeçalho (fixo no celular)
     if (!list.length) body = '<div class="hint">Sem dados para esta camada.</div>';
     else if (lay.tipo === 'seq') {
       const ord = ordemRanking(), top = todos ? ord : ord.slice(0, 10);
       const max = lay.get(ord[0]);
       const cor = lay.stops[3];
-      body = (todos ? rkToggle(true, list.length, true) : '') + `<div class="rk${todos ? ' rk-all' : ''}">${top.map((p, i) => `<button type="button" class="rk-row" data-sel="${p.a2}">
+      if (todos) topo = rkToggle(true, list.length, true);
+      body = `<div class="rk rk-seq${todos ? ' rk-all' : ''}">${top.map((p, i) => `<button type="button" class="rk-row" data-sel="${p.a2}">
         <span class="pos">${i + 1}</span><span class="nm">${esc(p.nome)}</span>
         <span><span class="bar" style="display:block;width:${(lay.get(p) / max * 100).toFixed(1)}%;background:${cor}"></span></span>
         <span class="num">${esc(lay.fmt(lay.get(p), p))}</span></button>`).join('')}</div>` + rkToggle(todos, list.length);
@@ -576,7 +577,8 @@
       const sorted = ordemRanking();
       const fmt = p => lay.rkFmt ? lay.rkFmt(p) : lay.fmt(lay.get(p), p);
       if (todos) {
-        body = rkToggle(true, list.length, true) + `<div class="rk-end">▲ ${esc(lay.rk[0])} (posição 1)</div><div class="rk rk-all">${sorted.map((p, i) => `<button type="button" class="rk-row" data-sel="${p.a2}">
+        topo = rkToggle(true, list.length, true);
+        body = `<div class="rk-end">▲ ${esc(lay.rk[0])} (posição 1)</div><div class="rk rk-all">${sorted.map((p, i) => `<button type="button" class="rk-row" data-sel="${p.a2}">
           <span class="pos">${i + 1}</span><i class="sw" style="background:${colorOfPais(p)}"></i><span class="nm">${esc(p.nome)}<small>${esc(fmt(p))}</small></span></button>`).join('')}</div>
           <div class="rk-end">▼ ${esc(lay.rk[1])} (posição ${sorted.length})</div>` + rkToggle(true, list.length);
       } else {
@@ -592,8 +594,8 @@
         <span><span class="bar" style="display:block;width:${(n / max * 100).toFixed(1)}%;background:${lay.cores[c]}"></span></span>
         <span class="num">${n} ${n === 1 ? 'país' : 'países'}</span></div>`).join('')}</div>`;
     }
-    return `<div class="rk-title">${lay.tipo === 'cat' ? 'Distribuição' : 'Ranking'} — ${esc(lay.nome)}</div>
-      <div class="rk-sub">${esc(lay.nota)} · ${list.length} de ${D.paises.length} países</div>
+    return `<div class="rk-cab"><div class="rk-title">${lay.tipo === 'cat' ? 'Distribuição' : 'Ranking'} — ${esc(lay.nome)}</div>
+      <div class="rk-sub">${esc(lay.nota)} · ${list.length} de ${D.paises.length} países</div>${topo}</div>
       ${body}
       <div class="hint">Clique num país do globo (ou da lista) para abrir o perfil e comparar com outro.</div>`;
   }
@@ -918,12 +920,21 @@
         <button type="button" role="tab" aria-selected="${state.tab === 'comparar'}" data-tab="comparar">Comparar</button>
       </div>` + (state.tab === 'comparar' ? compararHTML(p) : perfilHTML(p));
   }
+  let rkRolagem = null;   // celular: rolagem do ranking guardada ao abrir um país (null = abrir no topo)
   function renderRight() {
     const box = $('#right');
-    if (!mobile.matches) box.innerHTML = rightHTML();
-    else if (tela === 'ranking') box.innerHTML = `<section id="mobile-ranking" aria-label="Ranking">${blocoHTML()}${rankingHTML()}</section>`;
-    else if (tela === 'pais' && state.sel) { box.innerHTML = paisCelularHTML(); mostrarAbaAtiva(); }
-    else box.replaceChildren();
+    const eraRanking = !!box.querySelector('#mobile-ranking'), y = box.scrollTop;
+    if (!mobile.matches) { rkRolagem = null; box.innerHTML = rightHTML(); }
+    else if (tela === 'ranking') {
+      box.innerHTML = `<section id="mobile-ranking" aria-label="Ranking">${blocoHTML()}${rankingHTML()}</section>`;
+      // redesenhar o próprio ranking (camada, lista) mantém onde estava; voltar do país devolve a posição guardada
+      box.scrollTop = eraRanking ? y : rkRolagem ?? 0;
+    }
+    else if (tela === 'pais' && state.sel) {
+      if (eraRanking) rkRolagem = y;
+      box.innerHTML = paisCelularHTML(); mostrarAbaAtiva();
+    }
+    else { rkRolagem = null; box.replaceChildren(); }
     if (state.sel && state.sel.p) box.scrollTop = 0;
     renderCartao();
     layoutGlobe();

@@ -484,8 +484,25 @@ body.apresentando #globe { pointer-events: none; }
     position: sticky; z-index: 2; top: var(--mobile-topo); margin: 0 0 12px; padding-bottom: 4px; background: var(--panel-solid);
   }
   .mobile-voltar button { min-height: 44px; padding-inline: 14px; }
-  #right .rk button.rk-row, #right .rk-toggle { min-height: 44px; }
+  #right .rk .rk-row { min-height: 48px; }
+  #right .rk-toggle { min-height: 44px; }
   #right .rk .nm { white-space: normal; overflow-wrap: anywhere; }
+  #right .rk small { white-space: normal; overflow: visible; text-overflow: clip; }
+
+  /* Tela Ranking: título, fonte, contagem e o botão de ver todos ficam fixos ao rolar (mesmo padrão do .mobile-voltar).
+     A sombra para cima cobre a faixa do entalhe, para a lista não aparecer por trás dela. */
+  #mobile-ranking .rk-cab {
+    position: sticky; z-index: 2; top: -16px; margin: 0 0 8px; padding: 0 0 8px;   /* -16px: o painel tem 16px de respiro no alto; o cabeçalho para abaixo do entalhe */
+    background: var(--panel-solid); border-bottom: 1px solid var(--hair);
+    box-shadow: 0 calc(-1 * var(--mobile-topo)) 0 var(--panel-solid);
+  }
+  #mobile-ranking .rk-title { font-size: 17px; }
+  #mobile-ranking .rk-sub { margin-bottom: 0; font-size: 12px; }
+  #mobile-ranking .rk-toggle.topo { margin: 8px 0 0; }
+  /* com a lista toda aberta, o botão fixo do cabeçalho basta */
+  #mobile-ranking .rk-toggle:not(.topo)[aria-expanded="true"] { display: none; }
+  /* posição, nome (quebra em até duas linhas), barra e valor */
+  #right .rk-seq .rk-row { grid-template-columns: 28px minmax(0, 2fr) minmax(36px, 1fr) auto; }
 
   /* página do país: cabeçalho e abas presos no alto ao rolar */
   #mobile-pais .mp-fixo {
