@@ -525,6 +525,48 @@ body.apresentando #globe { pointer-events: none; }
   .mp-acoes .cartao-msg { grid-column: 1 / -1; }
   .mp-acoes .envio-msg { color: var(--text-2); }
 
+  /* Aba Comparar: cabeçalho com os dois países preso logo abaixo do .mp-fixo (altura medida em JS: --mp-fixo-alto) */
+  #mobile-pais .cmp-pick, #mobile-pais .cmp-busca-top {
+    position: sticky; z-index: 1; top: calc(var(--mp-fixo-alto, 112px) - 16px);
+    margin: -16px calc(-16px - var(--mobile-dir)) 4px calc(-16px - var(--mobile-esq));
+    padding: 8px calc(16px + var(--mobile-dir)) 8px calc(16px + var(--mobile-esq));
+    background: var(--panel-solid); border-bottom: 1px solid var(--hair);
+  }
+  #mobile-pais .cmp-pick { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px 8px; }
+  .cmp-pick .who span { white-space: normal; overflow-wrap: anywhere; font-size: 14px; line-height: 1.2; }
+  .cmp-pick .who:last-of-type { justify-content: flex-end; text-align: right; }
+  .cmp-trocar { grid-column: 1 / -1; margin-top: 0; min-height: 44px; }
+
+  /* Uma linha por indicador: valor do país A, nome do indicador, valor do país B */
+  .cmp-row {
+    display: grid; grid-template-columns: minmax(88px, 30%) minmax(0, 1fr) minmax(88px, 30%);
+    column-gap: 8px; align-items: center; min-height: 48px; margin-bottom: 0; padding: 4px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .cmp-row .lbl { grid-column: 2; grid-row: 1; margin: 0; text-align: center; font-size: 12px; line-height: 1.2; }
+  .cmp-line { display: contents; }
+  .cmp-line > span:first-child { display: none; }   /* as barras ficam só no computador */
+  .cmp-line .num { grid-row: 1; font-size: 14px; font-weight: 650; }
+  .cmp-line.a .num { grid-column: 1; text-align: left; color: var(--series-a); }
+  .cmp-line.b .num { grid-column: 3; text-align: right; color: var(--series-b); }
+
+  /* Busca do segundo país, embutida na aba */
+  #mobile-pais .cmp-busca-top { display: flex; gap: 8px; align-items: center; }
+  .cmp-busca-top input {
+    flex: 1; min-width: 0; min-height: 48px; padding: 7px 10px; font-size: 16px; border-radius: 10px;
+    background: var(--panel-solid); border: 1px solid var(--border); color: var(--text);
+  }
+  .cmp-busca-top .btn { flex: none; width: auto; margin-top: 0; min-height: 48px; padding: 0 14px; }
+  .cmp-busca-lista { list-style: none; margin: 0; padding: 0; }
+  .cmp-busca-lista button {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 4px;
+    border: 0; border-bottom: 1px solid var(--hair); background: none; color: var(--text);
+    font-size: 15px; text-align: left; cursor: pointer;
+  }
+  .cmp-busca-lista button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .cmp-busca-lista img { width: 28px; height: 19px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px var(--border); flex: none; }
+  .cmp-busca-vazia { padding: 14px 4px; color: var(--muted); }
+
   /* Na primeira linha, o nome e o atalho. Na segunda, a escala da camada. */
   #legend {
     top: calc(var(--gap) + var(--mobile-topo)); bottom: auto;

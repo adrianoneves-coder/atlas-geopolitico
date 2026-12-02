@@ -464,6 +464,7 @@
   // opts.cartao: veio de um toque no globo. No celular abre o cartão curto na tela Globo em vez da página do país.
   function select(feat, opts = {}) {
     const cartao = mobile.matches && !!opts.cartao;
+    cmpEscolhendo = null;
     if (!feat) { state.sel = null; }
     else {
       const p = byId.get(feat.id);
@@ -799,6 +800,8 @@
   function compararHTML(a) {
     if (!state.cmp || state.cmp === a.a2 || !byA2.has(state.cmp)) state.cmp = a.a2 === 'US' ? 'CN' : 'US';
     const b = byA2.get(state.cmp);
+    // Celular: sem lista de 172 opções. Ao tocar em "Trocar país", a aba mostra uma busca embutida (cmpBuscaHTML).
+    if (mobile.matches && cmpEscolhendo === a.a2) return cmpBuscaHTML(a);
     const opts = D.paises.filter(p => p !== a).map(p => `<option value="${p.a2}"${p === b ? ' selected' : ''}>${esc(p.nome)}</option>`).join('');
     const metr = [
       ['PIB nominal', p => p.gdp, usd], ['PIB per capita', p => p.gdppc, usdPc], ['Valor da bolsa', p => p.mcap, usd],
@@ -811,7 +814,7 @@
       ['Combustíveis nas exportações', p => p.comb ? p.comb.xPct : null, v => `${nf(v, v < 10 ? 1 : 0)}%`],
       ['Eletricidade de baixo carbono', limpaDe, v => `${v}%`],
     ];
-    const line = (cls, v, max, fmt) => `<div class="cmp-line"><span>${v == null ? '' : `<span class="bar ${cls}" style="display:block;width:${(v / max * 100).toFixed(1)}%"></span>`}</span><span class="num">${v == null ? '—' : esc(fmt(v))}</span></div>`;
+    const line = (cls, v, max, fmt) => `<div class="cmp-line ${cls}"><span>${v == null ? '' : `<span class="bar ${cls}" style="display:block;width:${(v / max * 100).toFixed(1)}%"></span>`}</span><span class="num">${v == null ? '—' : esc(fmt(v))}</span></div>`;
     const rows = metr.map(([nome, get, fmt]) => {
       const va = get(a), vb = get(b), max = Math.max(va || 0, vb || 0) || 1;
       return `<div class="cmp-row"><div class="lbl">${esc(nome)}</div>${line('a', va, max, fmt)}${line('b', vb, max, fmt)}</div>`;
@@ -824,21 +827,83 @@
       <div class="duo-vals"><span><i style="background:var(--series-a)"></i>${a[key] == null ? 'sem dado' : esc(lab(a[key], a))}</span><span><i style="background:var(--series-b)"></i>${b[key] == null ? 'sem dado' : esc(lab(b[key], b))}</span></div></div>`;
     const regLine = (p, cor) => `<div class="kv" style="margin-top:4px"><i style="background:${cor};border-radius:50%"></i><span>${p.regime ? `${esc(p.regime)} ${yr(p, 'regime')}` : '<small>sem dado</small>'}</span></div>`;
     const relLine = (p, cor) => `<div class="kv" style="margin-top:4px"><i style="background:${cor};border-radius:50%"></i><span>${p.rel ? `${esc(p.rel)} <small>· ${esc(p.relDet || '')}</small>` : '<small>sem dado</small>'}</span></div>`;
-    return `
-      <div class="cmp-pick">
+    const cel = mobile.matches;
+    const pick = cel
+      ? `<div class="cmp-pick cmp-pick-cel">
+        <div class="who"><i style="background:var(--series-a)"></i><span>${esc(a.nome)}</span></div>
+        <span class="vs">vs</span>
+        <div class="who"><i style="background:var(--series-b)"></i><span>${esc(b.nome)}</span></div>
+        <button type="button" class="btn cmp-trocar" data-cmp-trocar>Trocar país</button>
+      </div>`
+      : `<div class="cmp-pick">
         <div class="who"><i style="background:var(--series-a)"></i><span>${esc(a.nome)}</span></div>
         <span class="vs">vs</span>
         <div class="who"><i style="background:var(--series-b)"></i><select id="cmp-b" aria-label="País para comparar">${opts}</select></div>
-      </div>
-      ${rows}
+      </div>`;
+    return `
+      ${pick}
+      <div class="cmp-tabela">${rows}</div>
       <div class="sec"><h3>Política</h3>
         ${duo('Espectro político', 'pol', ['Esquerda', 'Direita'], polLabel)}
         ${duo('Votos na ONU', 'alin', ['China', 'EUA'], alinLabel)}
       </div>
       <div class="sec"><h3>Regime político</h3>${regLine(a, 'var(--series-a)')}${regLine(b, 'var(--series-b)')}</div>
       <div class="sec"><h3>Religião predominante</h3>${relLine(a, 'var(--series-a)')}${relLine(b, 'var(--series-b)')}</div>
-      <p class="note">Barras na mesma escala dentro de cada indicador.</p>`;
+      <p class="note">${cel ? 'O traço (—) indica que as fontes não trazem o dado para o país.' : 'Barras na mesma escala dentro de cada indicador.'}</p>`;
   }
+
+  // Celular: busca embutida na aba Comparar para escolher o segundo país (no lugar do <select> de 172 opções).
+  // Sem digitar, lista todos em ordem alfabética; digitando, usa a mesma busca da tela Buscar. Escolher só troca state.cmp.
+  let cmpEscolhendo = null;   // celular, aba Comparar: código do país A enquanto a busca do segundo país está aberta
+  let cmpRolagem = 0;         // rolagem da aba antes de abrir a busca (volta ao cancelar ou escolher)
+  let medidorFixo = null;     // celular: observa a altura do cabeçalho da página do país (variável --mp-fixo-alto)
+  function cmpItensHTML(texto, a) {
+    const q = texto.trim();
+    const itens = q ? sugerir(q).filter(s => s.p !== a) : BUSCA.filter(it => it.p !== a).map(it => ({ p: it.p, ini: -1 }));
+    if (!itens.length) return '<li class="cmp-busca-vazia">Nenhum país encontrado</li>';
+    return itens.map(s => `<li><button type="button" data-cmp-escolher="${s.p.a2}">
+      <img src="https://flagcdn.com/w80/${s.p.a2.toLowerCase()}.png" alt="" loading="lazy" onerror="this.remove()">
+      <span>${q ? nomeDestacado(s) : esc(s.p.nome)}</span></button></li>`).join('');
+  }
+  function cmpBuscaHTML(a) {
+    return `<div class="cmp-busca-top">
+        <input type="search" id="cmp-busca-campo" placeholder="Buscar país para comparar com ${esc(a.nome)}" aria-label="Buscar país para comparar com ${esc(a.nome)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <button type="button" class="btn" data-cmp-cancelar>Cancelar</button>
+      </div>
+      <ul class="cmp-busca-lista" id="cmp-busca-lista" aria-label="Países">${cmpItensHTML('', a)}</ul>`;
+  }
+  function cmpFecharBusca(escolhido) {
+    cmpEscolhendo = null;
+    if (escolhido) state.cmp = escolhido;
+    renderRight();
+    $('#right').scrollTop = cmpRolagem;
+    if (escolhido) syncHash();
+    $('#right [data-cmp-trocar]')?.focus({ preventScroll: true });
+  }
+  $('#right').addEventListener('click', e => {
+    if (!mobile.matches) return;
+    if (e.target.closest('[data-cmp-trocar]')) {
+      if (!(state.sel && state.sel.p)) return;
+      cmpRolagem = $('#right').scrollTop; cmpEscolhendo = state.sel.p.a2; renderRight();
+      $('#cmp-busca-campo')?.focus();
+    } else if (e.target.closest('[data-cmp-cancelar]')) cmpFecharBusca(null);
+    else {
+      const b = e.target.closest('[data-cmp-escolher]');
+      if (b && byA2.has(b.dataset.cmpEscolher)) cmpFecharBusca(b.dataset.cmpEscolher);
+    }
+  });
+  $('#right').addEventListener('input', e => {
+    if (e.target.id !== 'cmp-busca-campo' || !(state.sel && state.sel.p)) return;
+    $('#cmp-busca-lista').innerHTML = cmpItensHTML(e.target.value, state.sel.p);
+  });
+  $('#right').addEventListener('keydown', e => {
+    if (!e.target.closest('.cmp-busca-top, .cmp-busca-lista')) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cmpFecharBusca(null); }   // não passa para o Esc global (voltar)
+    else if (e.key === 'Enter' && e.target.id === 'cmp-busca-campo') {
+      const primeiro = $('#cmp-busca-lista [data-cmp-escolher]');
+      if (primeiro) { e.preventDefault(); cmpFecharBusca(primeiro.dataset.cmpEscolher); }
+    }
+  });
 
   function rightHTML() {
     if (!state.sel) return blocoHTML() + rankingHTML();
@@ -1365,12 +1430,20 @@
   function mostrarAbaAtiva() {
     const barra = $('#right .mp-abas'), b = barra && barra.querySelector('[aria-selected="true"]');
     if (b) barra.scrollLeft = b.offsetLeft - (barra.clientWidth - b.offsetWidth) / 2;
+    // A altura do cabeçalho fixo vira variável CSS: o cabeçalho do comparador (.cmp-pick) fica preso logo abaixo dele.
+    const fixo = $('#right .mp-fixo');
+    if (medidorFixo) { medidorFixo.disconnect(); medidorFixo = null; }
+    if (fixo) {
+      const medir = () => { const h = fixo.offsetHeight; if (h) $('#right').style.setProperty('--mp-fixo-alto', h + 'px'); };
+      medir();
+      if (window.ResizeObserver) { medidorFixo = new ResizeObserver(medir); medidorFixo.observe(fixo); }
+    }
   }
 
   // Troca de aba: entra no link e no histórico como as outras mudanças; o redesenho volta a rolagem ao topo.
   function trocarAbaPais(id, focar) {
     if (!abaPaisValida(id)) return;
-    if (id !== state.tab) { state.tab = id; renderRight(); syncHash(); }
+    if (id !== state.tab) { state.tab = id; cmpEscolhendo = null; renderRight(); syncHash(); }
     if (focar) $(`#mp-aba-${id}`)?.focus({ preventScroll: true });
   }
 
@@ -1467,6 +1540,7 @@
     const camada = q.get('camada');
     const sem = (q.get('sem') || '').split(',');
     restaurando = true;
+    cmpEscolhendo = null;
     try {
       state.layer = Object.hasOwn(layerById, camada) ? camada : LAYER_PADRAO;
       state.bloco = blocoById.has(q.get('bloco')) ? q.get('bloco') : null;
