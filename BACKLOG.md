@@ -5,6 +5,8 @@ O formato dos itens é lido por `tools/painel.mjs` para alimentar a Central de P
 A ordem dentro de "Prontas" é a prioridade: o loop sempre pega o primeiro item.
 Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias".
 
+**Meta atual: versão 1.0** (decidida pelo dono em 2026-12-02). Entram nela os itens marcados com `**Meta:** 1.0`. Quando todos estiverem em "Feito", o loop para e avisa: item fora da meta só entra se o dono mover para "Prontas".
+
 ## Aguardando validação
 
 _(máximo de 3 itens)_
@@ -12,7 +14,7 @@ _(máximo de 3 itens)_
 ## Prontas
 
 ### A-24 · Celular: letra e toque mínimos
-- **Porte:** P · **Modelo:** Sonnet 5.5
+- **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** 1.0
 Passada final de medidas, depois que as telas novas existirem (pontos D3 e D9).
 - [ ] Abaixo de 900 px, nenhum texto visível tem menos de 12 px (no diagnóstico havia 40 trechos entre 10 e 11,5 px) e o texto corrido tem pelo menos 15 px.
 - [ ] Nenhum botão, aba, linha de lista ou campo tem menos de 44 px de altura. O "?" mantém o desenho pequeno, com área de toque de pelo menos 44 px.
@@ -22,6 +24,44 @@ Passada final de medidas, depois que as telas novas existirem (pontos D3 e D9).
 - [ ] Depende de A-20.
 - [ ] Depende de A-22.
 - [ ] Depende de A-23.
+
+### A-28 · Indicadores macro
+- **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.0
+Quatro camadas novas no grupo Economia, com o valor também no perfil do país: inflação (% ao ano), juros, dívida pública (% do PIB) e desemprego (% da força de trabalho).
+- [ ] Fonte pública registrada em `meta.fontes`. Ponto de partida: FMI (World Economic Outlook, pelo DataMapper) para inflação, dívida e desemprego, e Banco Mundial (WDI) para juros. Se outra fonte pública cobrir mais países, o PR diz qual e por quê.
+- [ ] Só anos com dado realizado: projeção do FMI fica de fora. Cada valor mostra fonte e ano.
+- [ ] País sem dado aparece sem cor, nunca com zero.
+- [ ] A escala de inflação e de juros não deixa os extremos (hiperinflação) apagarem a diferença entre os outros países.
+- [ ] Explicação "?" de cada camada, no padrão das que já existem.
+- [ ] `check-data.mjs` confere as quatro: faixa plausível e cobertura mínima.
+- [ ] Funciona em 375 e 1280 px.
+
+### A-30 · Histórias guiadas
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.0
+Uma lista de histórias que move o globo passo a passo, usando o modo apresentação que já existe.
+- [ ] Um botão "Histórias" (no computador, na barra de cima; no celular, em Mais) abre a lista com título e uma linha de resumo de cada roteiro de `atlas/data/roteiros/`.
+- [ ] Pelo menos três histórias prontas, sobre temas que o Atlas já mostra (por exemplo, gargalos de petróleo, gasto militar, democracia). Nenhum número escrito à mão: os valores vêm do `data.js`, como no modo apresentação.
+- [ ] O link compartilhável abre direto numa história.
+- [ ] Funciona em 375 e 1280 px.
+
+### A-29 · Série histórica no perfil
+- **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.0
+No perfil do país, um gráfico pequeno com a evolução de cada indicador principal ao longo dos anos.
+- [ ] Indicadores: PIB, PIB per capita, inflação, dívida pública, desemprego e gasto militar (% do PIB), os que tiverem série na fonte.
+- [ ] Período: de 2000 até o último ano realizado, ano a ano.
+- [ ] O `data.js` não passa de 1 MB (hoje tem 0,35 MB). Se passar, as séries vão num arquivo à parte, carregado só ao abrir o perfil.
+- [ ] Gráfico em SVG feito no próprio Atlas, sem biblioteca nova, com ano e valor ao passar o dedo ou o mouse e a fonte embaixo.
+- [ ] Funciona em 375 px (aba do país) e 1280 px, no tema escuro.
+- [ ] Depende de A-28.
+
+### A-31 · Minerais críticos e semicondutores
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.0
+Leva para o Atlas o levantamento da C-10: quem produz e quem refina cada mineral crítico, e onde estão as fábricas de chips.
+- [ ] Uma camada por mineral escolhido na C-10 (ou uma camada com seletor), com fonte e ano.
+- [ ] O perfil do país lista os minerais em que ele está entre os maiores produtores ou refinadores.
+- [ ] Antes de entrar, os dados da C-10 são conferidos por amostragem, e o PR diz o que foi conferido.
+- [ ] Funciona em 375 e 1280 px.
+- [ ] Depende de C-10.
 
 ## Bloqueadas
 
@@ -42,22 +82,18 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-07 · Corrigir chefes de governo e partidos (era a A-14, porte G) — `codex/C-07-chefes-de-governo.md` — na fila, depois da C-09
 - C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — na fila, depois da C-07
 - C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 mesclado em 2026-12-02
+- C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — na fila, pode rodar junto com a C-07
 
 ## Ideias
 
 Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até você mover para "Prontas".
 
-- Série histórica: gráfico de evolução de cada indicador no perfil do país.
-- Minerais críticos e semicondutores: quem produz, quem refina.
 - Comparar mais de dois países.
 - Gargalos marítimos com a fatia do comércio mundial que passa por cada um.
-- Histórias guiadas: textos curtos que explicam um tema e movem o mapa.
 - Cores das camadas: hoje quase tudo é vermelho ou azul, e isso confunde quando se troca de camada ou se olha um marcador. Estudar paletas diferentes por camada, sem perder a leitura para daltônicos. (pedido em 2026-11-30)
 - Ranking das camadas de dois lados (ex.: saldo comercial de combustíveis): poder abrir "ver todos" só de um lado, só importadores ou só exportadores. A visão inicial com as duas colunas continua; o detalhe é que hoje, para ver quem vem depois dos primeiros de um lado, é preciso rolar a lista inteira. (pedido em 2026-11-30)
-- Central de Projetos na área de trabalho: acompanhar as duas filas (loop e Codex) e as entregas de um jeito mais fácil de abrir no PC. Falta definir o formato. (pedido em 2026-11-30)
 - "O que mudou": comparar cada coleta com a anterior e listar as maiores mudanças por país. Rende conteúdo a cada atualização.
 - Linha do tempo dos conflitos: mortes por mês em cada zona, já que o UCDP vem mensal.
-- Indicadores macro: inflação, juros, dívida pública e desemprego (FMI e Banco Mundial).
 - Demografia: idade mediana, urbanização e crescimento da população.
 - Comparar o país com a média da região ou do bloco.
 - Baixar os dados da camada atual em CSV.
