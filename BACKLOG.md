@@ -25,18 +25,15 @@ _(máximo de 3 itens)_
 - **Como testar:** em 375 px, tocar no Brasil, trocar de país, abrir o perfil completo e voltar, fechar o cartão; tocar num território sem dados (Kosovo, Somaliland).
 - **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
 
-## Prontas
-
 ### A-21 · Celular: página do país com abas
 - **Porte:** M · **Modelo:** Opus 5.5
-O perfil deixa de ser uma página só de 2.364 px e ganha índice (pontos D5 e D6).
-- [ ] O cabeçalho da página do país fica fixo ao rolar: botão de voltar, bandeira, nome, região e a posição na camada em uso.
-- [ ] Abaixo dele, uma fileira de abas de pelo menos 44 px que rola para o lado: Resumo, Política, Energia, Comércio, Sociedade e Comparar. As seções de hoje ficam distribuídas nas cinco primeiras, sem nenhuma sumir; "Comparar" mostra o comparador de hoje.
-- [ ] A aba Resumo traz os quatro números principais e três botões de pelo menos 48 px: Comparar (abre a aba Comparar), Cartão (gera o cartão) e Enviar (compartilha o link do país; onde o navegador não compartilha, copia o link e avisa).
-- [ ] Trocar de aba volta a rolagem ao topo, e a aba aberta entra no link (o `aba=` que já existe), valendo também para o "voltar" do navegador.
-- [ ] Em 375 × 812, nenhuma das cinco abas de perfil do Brasil passa de 1.200 px de altura de conteúdo.
-- [ ] Acima de 900 px o perfil continua como hoje.
-- [ ] Depende de C-09.
+- **Branch:** `loop/a-21-pais-abas`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/42
+- **O que faz:** no celular, a página do país ganha abas (Resumo, Política, Energia, Comércio, Sociedade, Comparar) com cabeçalho fixo, e o link guarda a aba aberta.
+- **Como testar:** em 375 px, tocar num país, abrir o perfil e trocar as abas; abrir `#pais=BR&aba=energia&tela=pais`; escolher outro país e ver que volta ao Resumo. Pode dar conflito com os PRs 39 e 41 (mesmas funções); resolver depois do merge deles.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
+
+## Prontas
 
 ### A-22 · Celular: ranking em tela inteira
 - **Porte:** P · **Modelo:** Sonnet 5.5
