@@ -475,7 +475,7 @@
       "cargo": "presidente",
       "partido": null,
       "fonte": {
-        "nome": "Biblioteca do Congresso Nacional do Chile",
+        "nome": "Biblioteca do Congresso Nacional do Chile · Kast deixou o Partido Republicano ao assumir a Presidência",
         "url": "https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Jos%C3%A9_Antonio_Kast_Rist",
         "lidaEm": "2026-12-02"
       }
@@ -490,8 +490,8 @@
         "lidaEm": "2026-12-02"
       },
       "fontePartido": {
-        "nome": "Supremo Tribunal Popular da China · Comitê Permanente do partido",
-        "url": "https://english.court.gov.cn/2022-10/24/c_823878.htm",
+        "nome": "Conselho de Estado da China · biografia de Li Qiang",
+        "url": "https://english.www.gov.cn/Homepage/202303/12/content_WS641a9b39c6d0f528699db818.html",
         "lidaEm": "2026-12-02"
       },
       "poderDeFato": {
@@ -510,6 +510,15 @@
       "fonte": {
         "nome": "Conselho Nacional Eleitoral · resolução publicada no Diário Oficial",
         "url": "https://jurismart.co/biblioteca/107403-diario-oficial-53685-de-2026/",
+        "lidaEm": "2026-12-02"
+      }
+    },
+    "DZ": {
+      "chefe": "Sifi Ghrieb",
+      "cargo": "primeiro-ministro",
+      "fonte": {
+        "nome": "Primatura da Argélia · reunião de governo de 25 de novembro",
+        "url": "https://premier-ministre.gov.dz/fr/post/le-premier-ministre-preside-une-reunion-du-gouvernement-203",
         "lidaEm": "2026-12-02"
       }
     },
@@ -726,7 +735,7 @@
       "cargo": "presidente",
       "partido": "Partido Colorado (ANR)",
       "fonte": {
-        "nome": "Senado do Paraguai · posse",
+        "nome": "Senado do Paraguai · posse de Alliana em 6 de novembro de 2026",
         "url": "https://www.senado.gov.py/index.php/menu-dircom/sub-menu-noticias-presidencia/pedro-alliana-juro-como-nuevo-presidente-de-la-republica.html",
         "lidaEm": "2026-12-02"
       },
