@@ -15,7 +15,7 @@
       "faz": "Pesquisa com fonte, redação, geração de imagem e a segunda revisão das tarefas de porte G.",
       "branch": "codex/",
       "acorda": "Tarefa agendada no aplicativo dele, criada pelo dono.",
-      "limite_de_uso": "No máximo 70% da janela de 5 horas. Na prática: os pedidos da caixa e no máximo uma tarefa por execução."
+      "limite_de_uso": "Sem teto por execução. Para quando o limite do plano acaba. Nada que gere cobrança: sem chave de API e sem crédito extra."
     },
     {
       "id": "dono",

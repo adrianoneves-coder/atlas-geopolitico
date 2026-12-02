@@ -6,9 +6,9 @@ Cada arquivo `C-NN-*.md` desta pasta é uma tarefa completa: contexto, o que faz
 
 O jeito normal é o modo loop: o Codex olha a caixa de pedidos, responde o que estiver na vez dele e pega a primeira tarefa livre da fila abaixo. Abra o Codex na pasta do projeto e escreva:
 
-> Leia o AGENTS.md e siga a seção "Modo loop". Faça uma volta. No fim, diga em três linhas o que entregou, o que ficou esperando e por quê.
+> Rode "git fetch origin". Se você estiver numa cópia de trabalho sem branch, rode "git switch --detach origin/main". Depois leia o AGENTS.md e siga a seção "Modo loop", em voltas seguidas, até uma das paradas. No fim, diga em três linhas o que entregou, o que ficou esperando e por quê.
 
-O mesmo texto serve para a tarefa agendada no aplicativo. As regras de uma volta, o que conta como tarefa livre e o limite de uso estão no `AGENTS.md`.
+O mesmo texto serve para a tarefa agendada no aplicativo. As regras de uma volta, o que conta como tarefa livre e quando ele para estão no `AGENTS.md`. Não há teto de uso por execução; o que ele não pode é gerar cobrança.
 
 Para pedir uma tarefa específica, fora do loop:
 
