@@ -125,6 +125,7 @@ button, input, select { font: inherit; color: inherit; }
 .row-opt .swatch { margin-left: auto; width: 9px; height: 9px; border-radius: 50%; flex: none; }
 .row-opt .swatch.line { width: 18px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--flow-out), var(--flow-in)); }
 .row-opt .swatch.ring { background: none; border: 1.5px solid var(--text-2); }
+.row-opt .faixa { display: none; }   /* faixa de cores da escala: só nos cartões do celular */
 
 /* ---------- blocos e alianças ---------- */
 #bloco-box .group-title { display: block; }
@@ -379,7 +380,7 @@ body.apresentando #globe { pointer-events: none; }
 #apres-msg[hidden] { display: none; }
 
 /* ---------- celular e telas estreitas ---------- */
-#mobile-nav, #mobile-buscar, .mobile-titulo { display: none; }
+#mobile-nav, #mobile-buscar, #mobile-cartao, .mobile-titulo { display: none; }
 
 @media (max-width: 900px) {
   :root {
@@ -435,6 +436,38 @@ body.apresentando #globe { pointer-events: none; }
   #bloco { min-height: 44px; font-size: 16px; }   /* 16 px evita o zoom ao focar no iPhone */
   .bloco-card .chips button { min-height: 40px; padding: 6px 12px; font-size: 13px; }
   .row-opt { min-height: 44px; padding: 10px 8px; }
+
+  /* Tela Camadas: por grupo, um título e uma grade de 2 colunas de cartões com a faixa de cores da escala */
+  #left .mobile-titulo { margin-bottom: 4px; }
+  #bloco-box .group-title { margin: 8px 2px 4px; }
+  #layers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #layers .group-title { grid-column: 1 / -1; margin: 10px 2px -2px; }
+  #layers .row-opt {
+    flex-direction: column; align-items: stretch; justify-content: space-between; gap: 8px;
+    min-height: 64px; padding: 10px; border: 1px solid var(--hair); border-radius: 10px;
+    background: rgba(255,255,255,.03); font-size: 14px; line-height: 1.25;
+  }
+  #layers .row-opt .dot { display: none; }
+  #layers .row-opt .nome { white-space: normal; overflow-wrap: anywhere; }
+  #layers .row-opt .faixa { display: block; height: 8px; border-radius: 3px; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+  #layers .row-opt[aria-checked="true"] {
+    border: 2px solid var(--accent); padding: 9px; background: rgba(57,135,229,.18);
+    color: var(--text); font-weight: 650;
+  }
+  /* Marcadores: chave de ligar e desligar à direita */
+  #overlays .row-opt { min-height: 48px; font-size: 14px; }
+  #overlays .row-opt .swatch { margin-left: auto; }
+  #overlays .row-opt .box {
+    order: 2; position: relative; width: 40px; height: 24px; margin-left: 12px;
+    border-radius: 12px; font-size: 0; background: rgba(255,255,255,.08);
+  }
+  #overlays .row-opt .box::after {
+    content: ''; position: absolute; top: 3px; left: 3px; width: 15px; height: 15px;
+    border-radius: 50%; background: var(--muted); transition: transform .15s;
+  }
+  #overlays .row-opt[aria-checked="true"] .box { background: var(--accent); }
+  #overlays .row-opt[aria-checked="true"] .box::after { transform: translateX(16px); background: #fff; }
+  @media (prefers-reduced-motion: reduce) { #overlays .row-opt .box::after { transition: none; } }
 
   #mobile-buscar .search { display: block; }
   .search input { min-height: 48px; font-size: 16px; padding: 7px 10px; }
@@ -511,6 +544,28 @@ body.apresentando #globe { pointer-events: none; }
     position: absolute; inset: 4px 6px auto auto; padding: 3px 4px;
     border: 0; border-radius: 5px; background: none; color: var(--text-2); font-size: 12px; cursor: pointer;
   }
+
+  /* Cartão do país: logo acima da barra, só na tela Globo e fora da apresentação. No máximo 240 px de altura. */
+  #mobile-cartao:not([hidden]) {
+    display: grid; gap: 6px; z-index: 6;
+    left: calc(var(--gap) + var(--mobile-esq)); right: calc(var(--gap) + var(--mobile-dir));
+    bottom: calc(var(--mobile-nav-altura) + var(--gap));
+    max-height: 240px; overflow-y: auto; overscroll-behavior: contain;
+    padding: 8px 8px 10px 12px; background: rgba(13, 17, 26, 0.94);
+  }
+  body:not([data-tela="globo"]) #mobile-cartao, body.apresentando #mobile-cartao { display: none; }
+  .mc-head { display: flex; align-items: center; gap: 10px; }
+  .mc-head img { width: 40px; height: 27px; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px var(--border); flex: none; }
+  .mc-nome { flex: 1; min-width: 0; }
+  .mc-nome h2 { font-size: 17px; font-weight: 650; line-height: 1.2; overflow-wrap: anywhere; }
+  .mc-nome .sub { color: var(--muted); font-size: 12px; }
+  .mc-fechar {
+    width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid var(--border);
+    background: none; color: var(--text-2); font-size: 16px; cursor: pointer;
+  }
+  .mc-linha { color: var(--text-2); font-size: 14px; line-height: 1.35; }
+  .mc-linha b { color: var(--text); }
+  .mc-perfil { min-height: 44px; margin-top: 4px; }
 
   /* apresentação: faixa na largura da tela, régua ocupa a linha toda, botões centralizados embaixo */
   #apres { padding: 14px 14px 0; padding-bottom: env(safe-area-inset-bottom); gap: 12px; }
