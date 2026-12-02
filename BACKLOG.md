@@ -9,17 +9,15 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-## Prontas
-
 ### A-27 · Toque no país abre na primeira vez
 - **Porte:** M · **Modelo:** Opus 5.5
-Pedido do dono em 2026-12-02: abrir um país pelo globo demora e, na Nova Zelândia, não funcionava. Conferido no navegador: clicar direto na Nova Zelândia não abre o país; passando o mouse antes, abre. Causa provável: o globe.gl 2.46.2 dispara `onPolygonClick` com o país do último cálculo de "mouse por cima" (feito no ciclo de animação, no máximo a cada 50 ms), não com o país sob o dedo; e qualquer movimento de mais de 1 px durante o toque conta como arrasto e cancela o clique. Além disso, `onPolygonHover` chama `globe.polygonAltitude(altitude)` a cada troca, o que recalcula a altura de todos os países.
-- [ ] Um toque ou clique num país do globo abre esse país na primeira vez, sem passar o mouse antes, inclusive país pequeno (Nova Zelândia, Uruguai, Sri Lanka), em 375 × 812 e em 1280 × 800.
-- [ ] O país aberto é o que está sob o dedo ou o ponteiro no momento do toque, nunca o último por onde o mouse passou.
-- [ ] Toque com tremida pequena do dedo (até 10 px) conta como toque; arrastar continua girando o globo e não abre país.
-- [ ] Do toque até o perfil começar a aparecer, menos de 300 ms, medido no navegador; o voo da câmera pode continuar depois.
-- [ ] No celular, tocar ou passar o dedo não recalcula a altura de todos os países. Acima de 900 px, o realce ao passar o mouse continua.
-- [ ] Sugestão de caminho, sem obrigação: tratar o toque no próprio Atlas, com a posição do `pointerdown` e do `pointerup`, `globe.toGlobeCoords(x, y)` e um teste de ponto dentro do polígono nas `features` (cuidado com país que cruza a linha de 180°). Sem dependência nova e sem mexer em `atlas/vendor/`.
+- **Branch:** `loop/a-27-toque-pais`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/38
+- **O que faz:** tocar ou clicar num país do globo abre esse país na primeira vez, inclusive os pequenos, e o que abre é o país sob o dedo, não o último do mouse.
+- **Como testar:** abrir o Atlas e clicar direto na Nova Zelândia, no Uruguai e no Sri Lanka, sem passar o mouse antes; arrastar o globo não abre país.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
+
+## Prontas
 
 ### A-19 · Celular: tela de camadas em cartões
 - **Porte:** M · **Modelo:** Opus 5.5
