@@ -25,16 +25,15 @@ _(máximo de 3 itens)_
 - **Como testar:** em 375 px, abrir sem nada no endereço e ligar as rotas em Camadas; abrir o mesmo link a 1280 px. Decisão do dono: o endereço passa a dizer sempre os marcadores (`sem=nenhum` no computador).
 - **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
 
-## Prontas
-
 ### A-23 · Celular: comparador em tabela
 - **Porte:** P · **Modelo:** Sonnet 5.5
-Hoje cada indicador ocupa duas barras empilhadas, e 13 indicadores somavam 1.498 px no diagnóstico (ponto D10).
-- [ ] Abaixo de 900 px, cada indicador numérico do comparador ocupa uma única linha de 44 a 56 px: valor do primeiro país à esquerda, nome do indicador no meio, valor do segundo à direita, nas cores das duas séries de hoje.
-- [ ] O cabeçalho com os dois países fica fixo ao rolar e tem um botão "trocar país" de pelo menos 44 px, que abre a busca para escolher o segundo país, no lugar da lista de 172 opções.
-- [ ] Espectro político, votos na ONU e religião continuam aparecendo, abaixo da tabela.
-- [ ] Acima de 900 px o comparador continua com as barras de hoje.
-- [ ] Depende de A-21.
+- **Branch:** `loop/a-23-comparador`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/45
+- **O que faz:** no celular, o comparador vira uma tabela de uma linha por indicador, com cabeçalho fixo dos dois países e "Trocar país" abrindo uma busca no lugar da lista de 172 países.
+- **Como testar:** em 375 px, abrir um país, aba Comparar; rolar, tocar em "Trocar país", digitar "arg" e escolher; a 1280 px o comparador segue com as barras.
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
+
+## Prontas
 
 ### A-24 · Celular: letra e toque mínimos
 - **Porte:** P · **Modelo:** Sonnet 5.5
