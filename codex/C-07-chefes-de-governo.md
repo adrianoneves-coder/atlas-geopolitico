@@ -2,7 +2,7 @@
 
 **Tipo:** correção de dados e integração na interface. **Altera o aplicativo**, ao contrário das tarefas C-01 a C-06 (exceção decidida pelo dono em 02/12/2026; era o item A-14, de porte G).
 **Branch:** `codex/c-07-chefes-de-governo`
-**Depois desta vem a C-08**, que mexe nos mesmos arquivos. Termine esta antes de começar aquela.
+**Antes desta vem a C-09** (celular), e **depois desta vem a C-08**: as três mexem nos mesmos arquivos. Só comece com a C-09 mesclada na `main`, e termine esta antes da C-08.
 
 ## Contexto
 

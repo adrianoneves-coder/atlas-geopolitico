@@ -34,19 +34,6 @@ O site não tem ícone, e o link colado em rede social aparece sem imagem.
 - [ ] Depende de A-08.
 - [ ] Depende de C-04.
 
-### A-18 · Celular: barra de abas e telas
-- **Porte:** G · **Modelo:** Fable 5.2
-- **Referência:** protótipo `propostas/celular/b-abas.html` e diagnóstico em `propostas/celular/LEIAME.md` (na `main` desde 2026-11-30, pelo PR 16)
-Abaixo de 900 px o Atlas passa a seguir a proposta B, escolhida pelo dono em 2026-11-30: uma barra fixa embaixo e uma tela por assunto. Este item monta a estrutura; os seguintes refinam cada tela.
-- [ ] Abaixo de 900 px há uma barra fixa embaixo com cinco botões de pelo menos 48 px de altura: Globo, Camadas, Ranking, Buscar e Mais. O botão da tela aberta fica destacado e leva `aria-current`.
-- [ ] Cada botão abre uma tela que vai do topo até a barra: Globo (o mapa), Camadas (a lista de camadas e marcadores de hoje), Ranking (o ranking da camada), Buscar (campo e sugestões) e Mais (Girar, Visão geral, Fontes e Apresentar). "Fontes" abre como tela, com botão de voltar.
-- [ ] Na tela Globo só a legenda da camada fica sobre o mapa, no alto, com no máximo 80 px de altura em 375 × 812; tocar nela abre Camadas. As três faixas do topo de hoje deixam de existir no celular.
-- [ ] Tocar num país (no globo, no ranking ou na busca) abre o perfil numa tela inteira, com botão de voltar de pelo menos 44 px que devolve à tela de onde se veio.
-- [ ] O link guarda a tela aberta (por exemplo `#tela=ranking`) e o "voltar" do navegador percorre as telas na ordem inversa. Um link antigo (`#pais=BR&camada=og`) continua abrindo o país e a camada certos.
-- [ ] A barra respeita a área segura de baixo do aparelho (`env(safe-area-inset-bottom)`), e o `layoutGlobe` centraliza o globo entre a legenda e a barra.
-- [ ] O modo apresentação continua funcionando no celular e esconde a barra.
-- [ ] Acima de 900 px nada muda: mesma disposição e mesmos painéis de hoje.
-
 ### A-19 · Celular: tela de camadas em cartões
 - **Porte:** M · **Modelo:** Opus 5.5
 A lista de 18 linhas vira uma grade que mostra mais camadas por tela e a cor de cada escala (ponto D4 do diagnóstico).
@@ -55,7 +42,7 @@ A lista de 18 linhas vira uma grade que mostra mais camadas por tela e a cor de 
 - [ ] Escolher uma camada troca as cores do globo e volta para a tela Globo.
 - [ ] Os marcadores (zonas de conflito, rotas de comércio, gargalos marítimos) ficam num grupo próprio no fim, cada um com chave de ligar e desligar de pelo menos 44 px. Ligar ou desligar não sai da tela.
 - [ ] Em 375 × 812, os grupos Economia e Energia aparecem inteiros sem rolar.
-- [ ] Depende de A-18.
+- [ ] Depende de C-09.
 
 ### A-20 · Celular: cartão do país sobre o globo
 - **Porte:** M · **Modelo:** Opus 5.5
@@ -66,7 +53,7 @@ Tocar num país mostra primeiro um resumo curto, sem tirar o globo da tela; o pe
 - [ ] Fechar o cartão desfaz a seleção e devolve o globo à visão geral.
 - [ ] Território sem dados mostra o cartão com o nome e o aviso de que não há dados, sem o botão do perfil.
 - [ ] Vindo do ranking ou da busca, o país abre direto na página do perfil.
-- [ ] Depende de A-18.
+- [ ] Depende de C-09.
 
 ### A-21 · Celular: página do país com abas
 - **Porte:** M · **Modelo:** Opus 5.5
@@ -77,7 +64,7 @@ O perfil deixa de ser uma página só de 2.364 px e ganha índice (pontos D5 e D
 - [ ] Trocar de aba volta a rolagem ao topo, e a aba aberta entra no link (o `aba=` que já existe), valendo também para o "voltar" do navegador.
 - [ ] Em 375 × 812, nenhuma das cinco abas de perfil do Brasil passa de 1.200 px de altura de conteúdo.
 - [ ] Acima de 900 px o perfil continua como hoje.
-- [ ] Depende de A-18.
+- [ ] Depende de C-09.
 
 ### A-22 · Celular: ranking em tela inteira
 - **Porte:** P · **Modelo:** Sonnet 5.5
@@ -87,7 +74,7 @@ O ranking passa a usar a tela toda, com linhas que dá para tocar (pontos D3 e D
 - [ ] O botão "Ver todos" aparece sem rolar em 375 × 812. Com a lista completa aberta, "Ver só os primeiros" fica no cabeçalho fixo.
 - [ ] Nas camadas de dois lados, as duas colunas continuam, com linhas de pelo menos 48 px.
 - [ ] Tocar numa linha abre a página do país, e o voltar devolve ao ranking na mesma posição de rolagem.
-- [ ] Depende de A-18.
+- [ ] Depende de C-09.
 
 ### A-23 · Celular: comparador em tabela
 - **Porte:** P · **Modelo:** Sonnet 5.5
@@ -126,16 +113,17 @@ _(nenhum item)_
 
 Tarefas de outro agente de código. O loop do Claude não pega estes itens; cada um está descrito por inteiro em `codex/`, e as regras estão no `AGENTS.md`. Em 2026-11-30 o dono pediu que o Claude assuma estas tarefas enquanto o Codex está fora do fluxo; a C-04 continua com o Codex, porque imagem só é gerada pelo chat dele.
 
-Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Codex como C-07 e C-08, que também mexem no aplicativo. O motivo é gastar menos do limite semanal do Claude e mais do plano do Codex. Por isso o Claude não pega A-14 nem A-15; o PR do Codex é conferido no navegador pela orquestradora antes de ir para a aprovação.
+Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Codex como C-07 e C-08, e A-18 (celular, porte G) como C-09; as três mexem no aplicativo. O motivo é gastar menos do limite semanal do Claude e mais do plano do Codex. Por isso o Claude não pega A-14, A-15 nem A-18; o PR do Codex é conferido no navegador pela orquestradora antes de ir para a aprovação.
 
 - C-01 · Auditoria dos dados políticos — `codex/C-01-auditoria-politica.md` — feita pelo Claude, PR 18 mesclado em 2026-11-30
 - C-02 · Sistema de governo e calendário eleitoral — `codex/C-02-governo-e-eleicoes.md` — feita pelo Claude, PR 19 mesclado em 2026-11-30
 - C-03 · Explicações dos indicadores de economia e energia — `codex/C-03-explicacoes-indicadores.md` — feita pelo Claude, PR 13 mesclado em 2026-11-30
-- C-04 · Ícone e imagem de compartilhamento — `codex/C-04-imagens.md` — em andamento, PR 27 em rascunho
+- C-04 · Ícone e imagem de compartilhamento — `codex/C-04-imagens.md` — PR 27 mesclado em 2026-12-02
 - C-05 · Roteiros de conteúdo a partir dos dados — `codex/C-05-roteiros-conteudo.md` — feita pelo Claude, PR 12 mesclado em 2026-11-30
 - C-06 · README público do repositório — `codex/C-06-readme.md` — feita pelo Claude, PR 11 mesclado em 2026-11-30
-- C-07 · Corrigir chefes de governo e partidos (era a A-14, porte G) — `codex/C-07-chefes-de-governo.md` — na fila
+- C-07 · Corrigir chefes de governo e partidos (era a A-14, porte G) — `codex/C-07-chefes-de-governo.md` — na fila, depois da C-09
 - C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — na fila, depois da C-07
+- C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — na fila, primeira (o dono pediu o celular primeiro)
 
 ## Ideias
 
