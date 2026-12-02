@@ -259,11 +259,13 @@
         return p ? tip(p.nome, `${L().nome}: ${fmtLayer(p)}`) : tip(f.properties.name, null, 'sem dados');
       })
       .onPolygonHover(f => {
+        // No celular não há ponteiro: realçar o país sob o dedo recalcularia a altura de todos os países a cada toque.
+        if (mobile.matches) { if (state.hover) { state.hover = null; globe.polygonAltitude(altitude); } return; }
         state.hover = f;
         globe.polygonAltitude(altitude);
         document.body.style.cursor = f ? 'pointer' : '';
       })
-      .onPolygonClick(f => select(f))
+      // O clique em país é tratado em ouvirToqueNoGlobo(): o do globe.gl usa o último país do "mouse por cima".
       // rotas de comércio
       .arcStartLat(f => byA2.get(f.de).lat).arcStartLng(f => byA2.get(f.de).lng)
       .arcEndLat(f => byA2.get(f.para).lat).arcEndLng(f => byA2.get(f.para).lng)
@@ -280,7 +282,8 @@
       .pointColor(c => CONF[c.tipo].cor)
       .pointAltitude(0.042).pointRadius(c => 0.36 + c.int * 0.1)
       .pointLabel(tipConf)
-      .onPointClick(c => { if (c.a2 && byA2.has(c.a2)) selectA2(c.a2); else { stopSpin(); globe.pointOfView({ lat: c.lat, lng: c.lng, altitude: alt(1.3, 2.1) }, 900); } })
+      // o clique no marcador também é tratado em ouvirToqueNoGlobo(); aqui fica só o cursor de mão
+      .onPointHover(c => { if (!mobile.matches) document.body.style.cursor = c ? 'pointer' : ''; })
       .ringLat('lat').ringLng('lng')
       .ringAltitude(0.04)
       .ringColor(c => { const rgb = hex2rgb(CONF[c.tipo].cor); return t => `rgba(${rgb},${(1 - t) * 0.9})`; })
@@ -304,10 +307,118 @@
     ctl.addEventListener('start', stopSpin);
 
     globe.pointOfView(home(), 0);
+    ouvirToqueNoGlobo();
     addEventListener('resize', () => { globe.width(innerWidth).height(innerHeight); layoutGlobe(); });
     layoutGlobe();
     updateOverlays();
     $('#loading').remove();
+  }
+
+  /* ------------------------------------------------ toque e clique no globo
+     O globe.gl entrega o clique com o último objeto do "mouse por cima", que só se atualiza a cada quadro:
+     tocar direto num país pequeno abria outro país, ou nenhum. Aqui o Atlas acha o país pela posição do toque. */
+  const TOLERANCIA_TOQUE = 10;   // px que o dedo pode tremer sem virar arrasto
+
+  // Anéis com a longitude "desenrolada" (sem o salto de 360° na linha de 180°) e a caixa de cada polígono, calculados uma vez.
+  const aneisDe = new WeakMap();
+  function aneis(f) {
+    let polis = aneisDe.get(f);
+    if (polis) return polis;
+    const g = f.geometry;
+    const brutos = !g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+    polis = brutos.map(poli => {
+      let w = 180, e = -180, s = 90, n = -90;
+      const rings = poli.map(anel => {
+        let antes = null, ajuste = 0;
+        return anel.map(([lng, lat]) => {
+          if (antes !== null) { const d = lng - antes; if (d > 180) ajuste -= 360; else if (d < -180) ajuste += 360; }
+          antes = lng;
+          const x = lng + ajuste;
+          w = Math.min(w, x); e = Math.max(e, x); s = Math.min(s, lat); n = Math.max(n, lat);
+          return [x, lat];
+        });
+      });
+      return { rings, w, e, s, n };
+    });
+    aneisDe.set(f, polis);
+    return polis;
+  }
+  // Teste do raio: quantas vezes uma linha horizontal saindo do ponto cruza o anel.
+  function dentroDoAnel(x, y, anel) {
+    let dentro = false;
+    for (let i = 0, j = anel.length - 1; i < anel.length; j = i++) {
+      const [xi, yi] = anel[i], [xj, yj] = anel[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) dentro = !dentro;
+    }
+    return dentro;
+  }
+  // País (feature do contorno) que contém a coordenada, ou null. Buracos (lagos, enclaves) ficam de fora.
+  function paisEm(lat, lng) {
+    for (const f of features) {
+      for (const { rings, w, e, s, n } of aneis(f)) {
+        if (lat < s || lat > n) continue;
+        for (const x of [lng, lng + 360, lng - 360]) {
+          if (x < w || x > e) continue;
+          if (dentroDoAnel(x, lat, rings[0]) && !rings.slice(1).some(b => dentroDoAnel(x, lat, b))) return f;
+        }
+      }
+    }
+    return null;
+  }
+  // País sob o ponto (x, y) da tela, em px a partir do canto do globo; null fora do globo ou no mar.
+  function paisNoPonto(x, y) {
+    const c = globe && globe.toGlobeCoords(x, y);
+    return c ? paisEm(c.lat, c.lng) : null;
+  }
+  // Distância em graus de arco entre duas coordenadas.
+  function grausEntre(lat1, lng1, lat2, lng2) {
+    const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lng2 - lng1) * r / 2) ** 2;
+    return 2 * Math.asin(Math.min(1, Math.sqrt(a))) / r;
+  }
+  // Zona de conflito sob o ponto (fica por cima do país). Dentro do raio desenhado, ela vence. A folga para o dedo
+  // só vale no mar ou no próprio país da zona: assim não rouba o toque de um país pequeno vizinho (Palestina, Ruanda).
+  function conflitoNoPonto(x, y, folga, pais) {
+    const c = state.show.conf && globe && globe.toGlobeCoords(x, y);
+    if (!c) return null;
+    let melhor = null, menor = Infinity;
+    for (const z of D.conflitos) {
+      const d = grausEntre(c.lat, c.lng, z.lat, z.lng), raio = 0.36 + z.int * 0.1;
+      const p = pais && byId.get(pais.id);
+      const folgaOk = !pais || (p && z.a2 && p.a2 === z.a2);
+      if (d <= raio + (folgaOk ? folga : 0) && d < menor) { melhor = z; menor = d; }
+    }
+    return melhor;
+  }
+  function abrirConflito(c) {
+    if (c.a2 && byA2.has(c.a2)) selectA2(c.a2);
+    else { stopSpin(); globe.pointOfView({ lat: c.lat, lng: c.lng, altitude: alt(1.3, 2.1) }, 900); }
+  }
+  // Toque = pointerdown e pointerup do mesmo dedo, sem passar da tolerância e sem segundo dedo (pinça).
+  function ouvirToqueNoGlobo() {
+    const el = $('#globe');
+    let ini = null;
+    const dedos = new Set();
+    el.addEventListener('pointerdown', e => {
+      dedos.add(e.pointerId);
+      ini = dedos.size === 1 && e.isPrimary && e.button === 0 && e.target.tagName === 'CANVAS' ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
+    });
+    const longe = e => Math.hypot(e.clientX - ini.x, e.clientY - ini.y) > TOLERANCIA_TOQUE;
+    // pointermove e pointerup vão para o documento: os controles do globo capturam o ponteiro
+    document.addEventListener('pointermove', e => { if (ini && e.pointerId === ini.id && longe(e)) ini = null; });
+    const soltar = e => {
+      dedos.delete(e.pointerId);
+      if (!ini || e.pointerId !== ini.id) return;
+      const toque = !longe(e) && e.type === 'pointerup';
+      ini = null;
+      if (!toque || ap) return;
+      const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      const f = paisNoPonto(x, y);
+      const conf = conflitoNoPonto(x, y, e.pointerType === 'touch' ? 0.6 : 0.15, f);
+      if (conf) { abrirConflito(conf); return; }
+      if (f) select(f);
+    };
+    document.addEventListener('pointerup', soltar);
+    document.addEventListener('pointercancel', soltar);
   }
 
   function updateArcs() {
@@ -1628,5 +1739,5 @@
   }).then(applyHash);   // com o globo pronto: destaca o país do link e voa até ele
   addEventListener('popstate', applyHash);
 
-  window.__atlas = { state, select: selectA2, setLayer, apresentar, cartao, entregarCartao };   // atalho para depurar no console
+  window.__atlas = { state, select: selectA2, setLayer, apresentar, cartao, entregarCartao, paisNoPonto, paisEm };   // atalho para depurar no console
 })();
