@@ -9,20 +9,6 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-### A-06 · Blocos e alianças
-- **Branch:** `loop/a-06-blocos-aliancas`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/31
-- **O que faz:** seletor de bloco (OTAN, UE, BRICS, G7, G20, OPEP+, Mercosul, ASEAN) que destaca os membros no globo e mostra a soma de PIB e população e a fatia do mundo; o perfil do país lista os blocos dele.
-- **Como testar:** escolher "OTAN" em "Blocos e alianças" (painel esquerdo; no celular, dentro de "Camadas"); abrir o Brasil e ver BRICS, G20 e Mercosul no perfil. Decisão pendente: OPEP+ com 22 países ou só OPEP com 12.
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
-
-### A-25 · Cartão pelo compartilhar do aparelho
-- **Branch:** `loop/a-25-cartao-compartilhar`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/30
-- **O que faz:** no celular, "Gerar cartão" abre a folha de compartilhar do aparelho com a imagem do país; no computador continua baixando o arquivo.
-- **Como testar:** no celular, abrir um país e tocar em "Gerar cartão" (a folha de compartilhar deve abrir; cancelar não mostra erro); no computador, o botão baixa `atlas-<país>.png`.
-- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
-
 ## Prontas
 
 ### A-17 · Ícone e imagem de compartilhamento
@@ -151,6 +137,18 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Os textos das explicações citam números de exemplo (Brasil 2025, Ucrânia 11/2025 a 10/2026) que envelhecem a cada coleta nova: o verificador poderia avisar quando um exemplo deixa de bater com o `data.js`. (surgiu na A-16)
 
 ## Feito
+
+### A-06 · Blocos e alianças
+- **Aprovada em:** 2026-12-02
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/31
+- **O que faz:** seletor de bloco (OTAN, UE, BRICS, G7, G20, OPEP+, Mercosul, ASEAN) que destaca os membros no globo e mostra a soma de PIB e população e a fatia do mundo; o perfil do país lista os blocos dele.
+
+### A-25 · Cartão pelo compartilhar do aparelho
+- **Aprovada em:** 2026-12-02
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/30
+- **O que faz:** no celular, "Gerar cartão" abre a folha de compartilhar do aparelho com a imagem do país; no computador continua baixando o arquivo.
 
 ### A-16 · Explicações dos demais indicadores
 - **Aprovada em:** 2026-11-30
