@@ -109,7 +109,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-06 · README público do repositório — `codex/C-06-readme.md` — feita pelo Claude, PR 11 mesclado em 2026-11-30
 - C-07 · Corrigir chefes de governo e partidos (era a A-14, porte G) — `codex/C-07-chefes-de-governo.md` — na fila, depois da C-09
 - C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — na fila, depois da C-07
-- C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — na fila, primeira (o dono pediu o celular primeiro)
+- C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 aberto, conferido no navegador em 2026-12-02
 
 ## Ideias
 
