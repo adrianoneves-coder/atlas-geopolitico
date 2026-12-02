@@ -2,7 +2,7 @@
 <meta name="dash-form" content="dashboard">
 <style>
   /* Página de acompanhamento lida no celular: uma coluna, o que espera o dono em cima, detalhe embaixo. */
-  .cp { display: grid; gap: var(--cds-gap-xl); max-width: 920px; margin: 0 auto; color: var(--color-fg);
+  .cp { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-xl); max-width: 1280px; margin: 0 auto; color: var(--color-fg);
         font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); }
   .cp-title { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); text-wrap: balance; }
   .cp-lede { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); max-width: 65ch; }
@@ -68,6 +68,26 @@
   .cp-leg { display: flex; flex-wrap: wrap; gap: 2px 16px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
   .cp-leg span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .cp-leg b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); font-variant-numeric: tabular-nums; }
+  /* quadro: uma coluna por etapa, como um kanban; no celular as colunas deslizam para o lado */
+  /* o quadro usa a largura toda; o resto fica numa coluna de leitura */
+  .cp > * { width: 100%; max-width: 920px; justify-self: center; }
+  .cp > .cp-quadro-sec { max-width: none; min-width: 0; }
+  .cp-quadro { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min(240px, 80vw), 1fr); gap: var(--cds-gap-md);
+               overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--cds-gap-sm); }
+  .cp-col { display: grid; align-content: start; gap: var(--cds-gap-sm); min-width: 0; scroll-snap-align: start;
+            padding: var(--cds-pad-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .cp-col-h { display: flex; align-items: center; gap: 7px; margin: 0; font-size: var(--cds-font-size-caption);
+              font-weight: var(--cds-font-weight-medium); text-transform: uppercase; letter-spacing: .04em; }
+  .cp-col-n { margin-left: auto; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+  .cp-col-vazio { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .cp-cards { display: grid; gap: var(--cds-gap-sm); min-height: 2.4em; }
+  .cp-card { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--color-border-line); border-radius: 8px;
+             background: var(--color-bg, transparent); min-width: 0; font-size: var(--cds-font-size-caption); }
+  .cp-card-t { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); line-height: 1.3; overflow-wrap: anywhere; }
+  .cp-card .cp-espera, .cp-card .cp-texto { font-size: var(--cds-font-size-caption); }
+  .cp-card .cp-link { padding: 3px 9px; font-size: var(--cds-font-size-caption); justify-self: start; }
+  .cp-card-ativo { border-color: var(--color-ok); }
+  .cp-mais-cards { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
 </style>
 
 <div class="cp">
@@ -76,6 +96,38 @@
     <p class="cp-lede" id="recado-validar" hidden>Há coisas esperando você: trabalho pronto para aprovar ou pergunta para responder. O loop para quando três tarefas se acumulam na validação.</p>
     <p class="cp-lede" id="recado-livre" hidden>Nada espera você agora. Os agentes seguem pela fila, uma tarefa por vez.</p>
   </header>
+
+  <section class="cp-sec cp-quadro-sec" id="quadro">
+    <h2 class="cp-h2" id="quadro-titulo">Quadro</h2>
+    <p class="cp-sub" id="quadro-sub">Cada tarefa numa coluna, da fila até o que você já aprovou. No celular, deslize para o lado. O detalhe de cada uma está nas seções abaixo.</p>
+    <div class="cp-quadro" role="list">
+      <div class="cp-col" role="listitem" aria-labelledby="col-fila-h">
+        <h3 class="cp-col-h" id="col-fila-h"><i class="cp-dot cp-fila"></i>Fila<span class="cp-col-n" data-draw="n-col-fila" data-source="tarefas">—</span></h3>
+        <p class="cp-col-vazio" id="col-fila-vazio" hidden>Fila vazia.</p>
+        <div class="cp-cards dash-skeleton" data-draw="col-fila" data-source="tarefas"></div>
+      </div>
+      <div class="cp-col" role="listitem" aria-labelledby="col-fazendo-h">
+        <h3 class="cp-col-h" id="col-fazendo-h"><i class="cp-dot cp-ok"></i>Fazendo<span class="cp-col-n" data-draw="n-col-fazendo" data-source="agora">—</span></h3>
+        <p class="cp-col-vazio" id="col-fazendo-vazio" hidden>Nenhum agente trabalhando numa tarefa agora.</p>
+        <div class="cp-cards dash-skeleton" data-draw="col-fazendo" data-source="agora"></div>
+      </div>
+      <div class="cp-col" role="listitem" aria-labelledby="col-aprovar-h">
+        <h3 class="cp-col-h" id="col-aprovar-h"><i class="cp-dot cp-warn"></i>Você aprova<span class="cp-col-n" data-draw="n-col-aprovar" data-source="pendencias">—</span></h3>
+        <p class="cp-col-vazio" id="col-aprovar-vazio" hidden>Nada esperando você.</p>
+        <div class="cp-cards dash-skeleton" data-draw="col-aprovar" data-source="pendencias"></div>
+      </div>
+      <div class="cp-col" role="listitem" aria-labelledby="col-travada-h">
+        <h3 class="cp-col-h" id="col-travada-h"><i class="cp-dot cp-bad"></i>Travada<span class="cp-col-n" data-draw="n-col-travada" data-source="tarefas">—</span></h3>
+        <p class="cp-col-vazio" id="col-travada-vazio" hidden>Nada travado.</p>
+        <div class="cp-cards dash-skeleton" data-draw="col-travada" data-source="tarefas"></div>
+      </div>
+      <div class="cp-col" role="listitem" aria-labelledby="col-feito-h">
+        <h3 class="cp-col-h" id="col-feito-h"><i class="cp-dot cp-codex"></i>Feito<span class="cp-col-n" data-draw="n-col-feito" data-source="entregas">—</span></h3>
+        <p class="cp-col-vazio" id="col-feito-vazio" hidden>Nada aprovado ainda.</p>
+        <div class="cp-cards dash-skeleton" data-draw="col-feito" data-source="entregas"></div>
+      </div>
+    </div>
+  </section>
 
   <section class="cp-sec" id="agora">
     <h2 class="cp-h2" id="agora-titulo">Agora</h2>
@@ -259,11 +311,107 @@
     mostra('#proximas-lista', proximas !== 0);
     mostra('#entregas-vazio', !!entregas && entregas.length === 0);
     mostra('#entregas-lista', !entregas || entregas.length > 0);
+    // quadro: coluna sem cartão mostra a frase de vazio
+    const vazia = (sel, n) => mostra(sel, n === 0);
+    vazia('#col-fila-vazio', tarefas ? naFila(tarefas).length : null);
+    vazia('#col-fazendo-vazio', agora.status === 'missing' ? 0 : linhasDe('agora') ? fazendoAgora().length : null);
+    vazia('#col-aprovar-vazio', esperando);
+    vazia('#col-travada-vazio', tarefas ? travadas(tarefas).length : null);
+    // Fila e Travada dependem também de agora e de pendencias: redesenha quando qualquer fonte chega
+    ['col-fila', 'n-col-fila', 'col-travada', 'n-col-travada', 'n-col-fazendo'].forEach((n) => dash.draw(n));
+    vazia('#col-feito-vazio', entregas ? entregas.length : null);
   });
+
+  const SEM_SINAL_MIN = 45;   // sem aviso há mais tempo que isto, a sessão pode ter parado
+  /* ---- quadro: as mesmas tarefas, separadas por etapa ---- */
+  // Fazendo: o último aviso de cada agente que está numa tarefa (o Claude "trabalhando", o Codex "em andamento").
+  const fazendoAgora = () => (linhasDe('agora') || []).filter((x) => x.tarefa && (x.situacao === 'trabalhando' || x.situacao === 'em andamento'));
+  const idsPendentes = () => new Set((linhasDe('pendencias') || []).map((x) => x.id));
+  // Fila: o que está por fazer, sem o que já está sendo feito, esperando você ou travado.
+  const naFila = (tarefas) => {
+    const ocupadas = new Set(fazendoAgora().map((x) => x.tarefa)), pend = idsPendentes();
+    return tarefas.filter((t) => porFazer(t) && !t.aberto && !ocupadas.has(t.id) && !pend.has(t.id)).sort(naOrdem);
+  };
+  // Travada: parada por algum motivo, sem o que já aparece em Fazendo ou em Você aprova (a pergunta de um item bloqueado).
+  const travadas = (tarefas) => {
+    const ocupadas = new Set(fazendoAgora().map((x) => x.tarefa)), pend = idsPendentes();
+    return tarefas.filter((t) => t.aberto && !ocupadas.has(t.id) && !pend.has(t.id)).sort(naOrdem);
+  };
+  const LIMITE_FEITO = 8;
+  const contagem = (fn) => (e) => { const n = fn(); e.classList.toggle('dash-skeleton', n == null); e.textContent = n == null ? '—' : String(n); };
+  dash.draw('n-col-fila', contagem(() => { const t = linhasDe('tarefas'); return t ? naFila(t).length : null; }));
+  dash.draw('n-col-fazendo', contagem(() => dash.data('agora').status === 'missing' ? 0 : linhasDe('agora') ? fazendoAgora().length : null));
+  dash.draw('n-col-aprovar', contagem(() => { const p = linhasDe('pendencias'); return p ? p.length : null; }));
+  dash.draw('n-col-travada', contagem(() => { const t = linhasDe('tarefas'); return t ? travadas(t).length : null; }));
+  dash.draw('n-col-feito', contagem(() => { const e = linhasDe('entregas'); return e ? e.length : null; }));
+
+  const cartao = (id, titulo, quem, fonte, onde, campos) => {
+    const c = cria('article', 'cp-card');
+    const topo = cria('div', 'cp-topo');
+    if (id) topo.append(marca(cria('span', 'cp-id', id), fonte, campos.id || 'id', onde));
+    if (quem) topo.append(marca(cria('span', 'cp-quem', quem), fonte, campos.quem || 'quem', onde));
+    c.append(topo);
+    if (titulo) c.append(marca(cria('p', 'cp-card-t', titulo), fonte, campos.titulo || 'titulo', onde));
+    return c;
+  };
+
+  dash.draw('col-fila', (box) => lista(box, 'tarefas', 'Não consegui carregar a fila.', (tarefas) => naFila(tarefas).map((t) => {
+    const onde = 'chave=' + cod(t.chave);
+    const c = cartao(t.id, t.titulo, t.quem, 'tarefas', onde, {});
+    if (t.espera) c.append(marca(cria('p', 'cp-espera', t.espera), 'tarefas', 'espera', onde));
+    if (t.porte) { const m = cria('div', 'cp-meta'); const s = cria('span', null, 'porte '); s.append(marca(cria('b', null, String(t.porte)), 'tarefas', 'porte', onde)); m.append(s); c.append(m); }
+    return c;
+  })));
+
+  dash.draw('col-fazendo', (box) => lista(box, 'agora', 'Não consegui carregar o que os agentes estão fazendo.', () => fazendoAgora().map((x) => {
+    const onde = 'id=' + cod(x.id);
+    const c = cartao(x.tarefa, x.titulo, x.agente, 'agora', onde, { id: 'tarefa', quem: 'agente' });
+    // borda de destaque só com aviso recente; aviso velho ou sem hora fica como os outros cartões
+    const sinal = new Date(String(x.sinal || ''));
+    if (x.situacao === 'trabalhando' && !isNaN(sinal) && (Date.now() - sinal) / 60000 <= SEM_SINAL_MIN) c.classList.add('cp-card-ativo');
+    const passo = Number(x.passo), passos = Number(x.passos);
+    if (Number.isInteger(passo) && Number.isInteger(passos) && passo >= 1 && passos >= passo) {
+      const p = cria('p', 'cp-espera');
+      p.append('Passo ', marca(cria('b', null, String(x.passo)), 'agora', 'passo', onde), ' de ', marca(cria('b', null, String(x.passos)), 'agora', 'passos', onde));
+      if (x.passo_nome) p.append(': ', marca(cria('span', null, x.passo_nome), 'agora', 'passo_nome', onde));
+      c.append(p);
+    } else if (x.motivo) c.append(marca(cria('p', 'cp-espera', x.motivo), 'agora', 'motivo', onde));
+    return c;
+  })));
+
+  dash.draw('col-aprovar', (box) => lista(box, 'pendencias', 'Não consegui carregar o que espera você.', (pendencias) => pendencias.map((x) => {
+    const onde = 'chave=' + cod(x.chave);
+    const c = cartao(x.id, x.titulo, x.tipo, 'pendencias', onde, { quem: 'tipo' });
+    if (x.feito_por) { const m = cria('div', 'cp-meta'); const s = cria('span', null, 'feito por '); s.append(marca(cria('b', null, x.feito_por), 'pendencias', 'feito_por', onde)); m.append(s); c.append(m); }
+    if (x.link) c.append(ligacao(x.link, 'Abrir', 'pendencias', onde));
+    return c;
+  })));
+
+  dash.draw('col-travada', (box) => lista(box, 'tarefas', 'Não consegui carregar o que está travado.', (tarefas) => travadas(tarefas).map((t) => {
+    const onde = 'chave=' + cod(t.chave);
+    const c = cartao(t.id, t.titulo, t.quem, 'tarefas', onde, {});
+    c.append(marca(cria('p', 'cp-espera', t.aberto), 'tarefas', 'aberto', onde));
+    return c;
+  })));
+
+  dash.draw('col-feito', (box) => lista(box, 'entregas', 'Não consegui carregar as entregas.', (entregas) => {
+    // a ordem do arquivo já é a da aprovação, da mais recente para a mais antiga
+    const recentes = entregas.slice(0, LIMITE_FEITO);
+    const cards = recentes.map((x) => {
+      const onde = 'chave=' + cod(x.chave);
+      const c = cartao(x.id, x.titulo, null, 'entregas', onde, {});
+      const m = cria('div', 'cp-meta');
+      if (x.aprovada_em) m.append(marca(cria('span', null, dia(x.aprovada_em)), 'entregas', 'aprovada_em', onde));
+      if (x.feito_por) m.append(marca(cria('span', null, x.feito_por), 'entregas', 'feito_por', onde));
+      if (m.childNodes.length) c.append(m);
+      return c;
+    });
+    if (entregas.length > LIMITE_FEITO) cards.push(cria('p', 'cp-mais-cards', 'As outras estão em "Já aprovado por você", mais abaixo.'));
+    return cards;
+  }));
 
   /* ---- agora: o que cada agente está fazendo, pelo último aviso dele ---- */
   const fmtHora = d3.timeFormat('%d/%m %H:%M');
-  const SEM_SINAL_MIN = 45;   // sem aviso há mais tempo que isto, a sessão pode ter parado
   dash.draw('agora', (box) => lista(box, 'agora', 'Não consegui carregar o que os agentes estão fazendo.', (linhas) => linhas
     .slice().sort((a, b) => String(a.agente).localeCompare(String(b.agente)) || String(a.id).localeCompare(String(b.id)))
     .map((x) => {
