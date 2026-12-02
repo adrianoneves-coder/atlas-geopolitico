@@ -25,17 +25,15 @@ _(máximo de 3 itens)_
 - **Como testar:** em 375 px, tocar num país, abrir o perfil e trocar as abas; abrir `#pais=BR&aba=energia&tela=pais`; escolher outro país e ver que volta ao Resumo. Pode dar conflito com os PRs 39 e 41 (mesmas funções); resolver depois do merge deles.
 - **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
 
-## Prontas
-
 ### A-22 · Celular: ranking em tela inteira
 - **Porte:** P · **Modelo:** Sonnet 5.5
-O ranking passa a usar a tela toda, com linhas que dá para tocar (pontos D3 e D8).
-- [ ] Na tela Ranking, o cabeçalho com o nome da camada, a fonte e a contagem de países fica fixo ao rolar.
-- [ ] Cada linha tem pelo menos 48 px de altura e mostra posição, nome, barra e valor. Nenhum nome de país aparece cortado com reticências em 375 px: nome longo quebra em duas linhas.
-- [ ] O botão "Ver todos" aparece sem rolar em 375 × 812. Com a lista completa aberta, "Ver só os primeiros" fica no cabeçalho fixo.
-- [ ] Nas camadas de dois lados, as duas colunas continuam, com linhas de pelo menos 48 px.
-- [ ] Tocar numa linha abre a página do país, e o voltar devolve ao ranking na mesma posição de rolagem.
-- [ ] Depende de C-09.
+- **Branch:** `loop/a-22-ranking-tela`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/43
+- **O que faz:** no celular, a tela Ranking usa a tela toda: cabeçalho fixo com camada, fonte e contagem, linhas de 48 px sem nome cortado e o voltar devolve a rolagem.
+- **Como testar:** em 375 px, tocar em Ranking, abrir "Ver todos", rolar, tocar num país e voltar; trocar para Balança comercial. Pode dar conflito com os PRs 41 e 42 (renderRight e CSS móvel).
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
+
+## Prontas
 
 ### A-23 · Celular: comparador em tabela
 - **Porte:** P · **Modelo:** Sonnet 5.5
