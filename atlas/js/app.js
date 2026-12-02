@@ -349,10 +349,12 @@
       if (p && opts.fly !== false && globe) { stopSpin(); globe.pointOfView({ lat: p.lat, lng: p.lng, altitude: alt(1.9, 2.7) }, 900); }
     }
     repaint(); updateArcs();
-    if (feat) setMenu(false);
-    setSheet(!!feat);   // no celular: país aberto expande a folha; fechar recolhe e devolve a tela ao globo
+    const abrirPais = mobile.matches && !restaurando && !ap && !!feat;
+    if (abrirPais) mostrarTela('pais');
+    else if (mobile.matches && !restaurando && !ap && tela === 'pais') mostrarTela('globo');
     renderRight();
-    syncHash();
+    syncHash(opts.substituir);
+    if (abrirPais) $('#right [data-mobile-voltar]').focus({ preventScroll: true });
   }
   const selectA2 = a2 => { const p = byA2.get(a2); if (p) select(featById.get(p.id) || { id: p.id, properties: { name: p.nome } }); };
 
@@ -394,6 +396,7 @@
       html += `<span class="lg-sep"></span><div class="lg-block"><span class="lg-item">exporta
         <i style="width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgb(${FLOW_OUT}),rgb(${FLOW_IN}))"></i>importa</span></div>`;
     }
+    if (mobile.matches) html += '<button type="button" class="mobile-legenda-botao">Trocar camada ›</button>';
     $('#legend').innerHTML = html;
   }
 
@@ -497,7 +500,7 @@
   const headHTML = (nome, a2, sub) => `<div class="p-head">
       ${a2 ? `<img src="https://flagcdn.com/w80/${a2.toLowerCase()}.png" alt="" onerror="this.remove()">` : ''}
       <div><h2>${esc(nome)}</h2><div class="sub">${esc(sub)}</div></div>
-      <button type="button" class="p-close" data-close title="Fechar (Esc)" aria-label="Fechar">✕</button></div>`;
+      ${mobile.matches ? '' : '<button type="button" class="p-close" data-close title="Fechar (Esc)" aria-label="Fechar">✕</button>'}</div>`;
 
   const semDado = (nome, extra = '') => `<div class="meter"><div class="meter-top"><span class="name">${esc(nome)}${extra}</span><span class="val muted">sem dado</span></div></div>`;
   const meterDiv = (nome, valTxt, v, polos, ano, extra = '') => v == null ? semDado(nome, extra) : `<div class="meter">
@@ -710,44 +713,141 @@
   }
   function renderRight() {
     const box = $('#right');
-    // a alça só aparece no celular (CSS); recolhe e expande a folha inferior
-    box.innerHTML = `<button type="button" class="sheet-handle" data-sheet aria-expanded="${sheetOpen}" aria-label="${sheetOpen ? 'Recolher painel' : 'Expandir painel'}"></button>` + rightHTML();
+    if (!mobile.matches) box.innerHTML = rightHTML();
+    else if (tela === 'ranking') box.innerHTML = `<section id="mobile-ranking" aria-label="Ranking">${blocoHTML()}${rankingHTML()}</section>`;
+    else if (tela === 'pais' && state.sel) box.innerHTML = `<section id="mobile-pais" aria-label="Perfil do país">${voltarHTML}${rightHTML()}</section>`;
+    else box.replaceChildren();
     if (state.sel && state.sel.p) box.scrollTop = 0;
     layoutGlobe();
   }
 
   /* ------------------------------------------------- celular (até 900 px) */
   const mobile = matchMedia('(max-width: 900px)');
-  let sheetOpen = false, offsetY = 0;
-  document.body.classList.add('sheet-min');
+  const abasCelular = [
+    ['globo', 'Globo', '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>'],
+    ['camadas', 'Camadas', '<path d="m3 9 9-5 9 5-9 5zM3 13l9 5 9-5M3 17l9 5 9-5"/>'],
+    ['ranking', 'Ranking', '<path d="M4 20h16M6 16v-5m6 5V4m6 12V8"/>'],
+    ['buscar', 'Buscar', '<circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/>'],
+    ['mais', 'Mais', '<path d="M5 6h14M5 12h14M5 18h14"/>'],
+  ];
+  const telasPrincipais = new Set(abasCelular.map(([id]) => id));
+  const voltarHTML = '<header class="mobile-voltar"><button type="button" class="chip-btn" data-mobile-voltar>← Voltar</button></header>';
+  const viewport = $('meta[name="viewport"]'), viewportPadrao = viewport.content;
+  let tela = 'globo', abaAtual = 'globo', offsetY = 0, fontesDesktopAbertas = false;
+  let globoPausado = false;
 
-  function setSheet(open) {
-    sheetOpen = open;
-    document.body.classList.toggle('sheet-min', !open);
-    const h = $('.sheet-handle');
-    if (h) { h.setAttribute('aria-expanded', String(open)); h.setAttribute('aria-label', open ? 'Recolher painel' : 'Expandir painel'); }
+  function prepararCelular() {
+    if (!$('#mobile-nav')) {
+      document.body.insertAdjacentHTML('beforeend',
+        `<section id="mobile-buscar" class="panel" aria-labelledby="mobile-buscar-titulo">
+          <h2 id="mobile-buscar-titulo">Buscar país</h2>
+        </section>
+        <nav id="mobile-nav" aria-label="Telas do Atlas">${abasCelular.map(([id, nome, icone]) =>
+          `<button type="button" data-mobile-tela="${id}">
+            <svg viewBox="0 0 24 24" aria-hidden="true">${icone}</svg>${nome}
+          </button>`).join('')}</nav>`);
+      $('#left').insertAdjacentHTML('afterbegin', '<h2 class="mobile-titulo">Camadas</h2>');
+      $('#topbar').insertAdjacentHTML('afterbegin', '<h2 class="mobile-titulo">Mais</h2>');
+      const observarGlobo = new ResizeObserver(layoutGlobe);
+      observarGlobo.observe($('#legend'));
+      observarGlobo.observe($('#mobile-nav'));
+    }
+    fontesDesktopAbertas = !$('#fontes').hidden;
+    $('#btn-fontes').removeAttribute('aria-pressed');
+    viewport.content = viewportPadrao + ', viewport-fit=cover';
+    $('#mobile-buscar').append(campo.closest('.search'), lista);
+    lista.removeAttribute('style');
+  }
+
+  function ajustarLargura() {
+    if (mobile.matches) prepararCelular();
+    else {
+      $('#left .brand').after(campo.closest('.search'));
+      $('#left').after(lista);
+      viewport.content = viewportPadrao;
+      delete document.body.dataset.tela;
+      $('#fontes').hidden = !fontesDesktopAbertas;
+      $('#btn-fontes').setAttribute('aria-pressed', String(fontesDesktopAbertas));
+    }
+    fecharLista();
+    renderFontes();
+    if (!ap) applyHash();
+    else if (mobile.matches) {
+      const q = new URLSearchParams(location.hash.slice(1));
+      mostrarTela(telaDoLink(q, !!ap.antes.sel?.p), history.state?.atlasVolta?.tela || 'globo');
+    }
     layoutGlobe();
   }
-  function setMenu(open) {
-    document.body.classList.toggle('menu-open', open);
-    $('#btn-menu').setAttribute('aria-expanded', String(open));
+
+  function mostrarTela(destino, origem = abaAtual) {
+    if (tela === 'buscar' && destino !== tela) { fecharLista(); campo.blur(); }
+    tela = destino;
+    abaAtual = telasPrincipais.has(destino) ? destino : destino === 'fontes' ? 'mais' : origem;
+    document.body.dataset.tela = tela;
+    $('#fontes').hidden = tela !== 'fontes';
+    $('#mobile-nav').querySelectorAll('button').forEach(b => {
+      if (b.dataset.mobileTela === abaAtual) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
   }
-  // Centraliza o globo na faixa livre entre a legenda (em cima) e a folha (embaixo).
+
+  function irTela(destino, substituir = false) {
+    if (destino === tela) return;
+    mostrarTela(destino);
+    if (state.sel) select(null, { substituir });
+    else { renderRight(); syncHash(substituir); }
+    if (destino === 'fontes') $('#fontes [data-mobile-voltar]').focus({ preventScroll: true });
+  }
+
+  function voltarTela() {
+    const volta = history.state?.atlasVolta;
+    const focarAba = () => $('#mobile-nav [aria-current]')?.focus({ preventScroll: true });
+    if (volta) {
+      addEventListener('popstate', focarAba, { once: true });
+      history.go(-volta.passos);
+    } else {
+      irTela(abaAtual, true);   // link direto: a entrada anterior pode ser outro site
+      focarAba();
+    }
+  }
+
+  function telaDoLink(q, pais) {
+    const pedido = q.get('tela');
+    if (telasPrincipais.has(pedido) || pedido === 'fontes') return pedido;
+    return pais || q.has('territorio') ? 'pais' : 'globo';
+  }
+
+  function dadosDaTela() {
+    if (telasPrincipais.has(tela)) return null;
+    const q = new URLSearchParams(location.hash.slice(1));
+    const anterior = telaDoLink(q, byA2.has((q.get('pais') || '').toUpperCase()));
+    const volta = history.state?.atlasVolta;
+    if (anterior === tela && !volta) return null;   // um link direto segue sem origem
+    return { atlasVolta: { tela: abaAtual, passos: anterior === tela ? volta.passos + 1 : 1 } };
+  }
+
+  // Centraliza o globo na faixa livre entre a legenda e a barra, ou acima da apresentação.
   function layoutGlobe() {
-    if (!globe || typeof globe.globeOffset !== 'function') return;
+    if (!globe) return;
+    // Painéis em tela cheia cobrem o mapa. Poupa renderização até voltar ou apresentar.
+    if (mobile.matches && tela !== 'globo' && !ap) {
+      if (!globoPausado) { globe.pauseAnimation(); globoPausado = true; }
+      return;
+    }
     let y = 0;
-    if (ap) y = Math.round($('#apres').getBoundingClientRect().top / 2 - innerHeight / 2);   // apresentação: área livre acima da faixa
+    if (ap) y = Math.round($('#apres').getBoundingClientRect().top / 2 - innerHeight / 2);
     else if (mobile.matches) {
-      const topo = Math.max($('#legend').getBoundingClientRect().bottom, $('#topbar').getBoundingClientRect().bottom);
-      const base = $('#right').getBoundingClientRect().top;
+      const topo = $('#legend').getBoundingClientRect().bottom;
+      const base = $('#mobile-nav').getBoundingClientRect().top;
       y = Math.round((topo + base) / 2 - innerHeight / 2);
     }
     if (y !== offsetY) { offsetY = y; globe.globeOffset([0, y]); }
+    if (globoPausado) { globe.resumeAnimation(); globoPausado = false; }
   }
 
   /* ----------------------------------------------------------------- fontes */
   function renderFontes() {
-    $('#fontes').innerHTML = `<h2>Fontes dos dados</h2>
+    $('#fontes').innerHTML = `${mobile.matches ? voltarHTML : ''}<h2>Fontes dos dados</h2>
       <p class="sub">Coletados em ${esc(D.meta.geradoEm.split('-').reverse().join('/'))}. Conflitos: ${esc(D.meta.conflitosPeriodo)}.</p>
       <ul>${D.meta.fontes.map(f => `<li><b>${esc(f.o)}</b><span>${f.u ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.f)}</a>` : esc(f.f)}</span></li>`).join('')}</ul>`;
   }
@@ -1009,7 +1109,7 @@
   const LAYER_PADRAO = 'gdp';
   let restaurando = false;
 
-  function hashNow() {
+  function hashNow(telaDoDesktop = null, territorioDesktop = null) {
     const q = [], p = state.sel && state.sel.p;
     if (p) q.push('pais=' + p.a2);
     if (state.layer !== LAYER_PADRAO) q.push('camada=' + state.layer);
@@ -1017,38 +1117,60 @@
     if (p && state.tab === 'comparar') { q.push('aba=comparar'); if (state.cmp) q.push('vs=' + state.cmp); }
     const sem = OVERLAYS.filter(o => !state.show[o.id]).map(o => o.id);
     if (sem.length) q.push('sem=' + sem.join(','));
+    const rota = mobile.matches ? tela : telaDoDesktop;
+    if (rota && rota !== 'globo') q.push('tela=' + rota);
+    const territorio = mobile.matches ? state.sel && !p && state.sel.nome : territorioDesktop;
+    if (rota === 'pais' && territorio) q.push('territorio=' + encodeURIComponent(territorio));
     return q.length ? '#' + q.join('&') : '';
   }
   const urlDe = h => h || location.pathname + location.search;
   // Cada mudança vira uma entrada no histórico: voltar/avançar do navegador desfazem e refazem.
-  function syncHash() {
-    if (restaurando || ap) return;   // ap: modo apresentação (os passos não entram no link nem no histórico)
+  function syncHash(substituir = false) {
+    if (restaurando || ap) return;   // os passos da apresentação não entram no link nem no histórico
     const h = hashNow();
-    if (h !== location.hash) history.pushState(null, '', urlDe(h));
+    if (h === location.hash) return;
+    if (substituir) history.replaceState(null, '', urlDe(h));
+    else history.pushState(mobile.matches ? dadosDaTela() : null, '', urlDe(h));
   }
   // Lê o hash e põe a tela nesse estado. Valor desconhecido é ignorado (cai no padrão).
   function applyHash() {
     const q = new URLSearchParams(location.hash.slice(1));
-    const p = byA2.get((q.get('pais') || '').toUpperCase());
+    const pais = byA2.get((q.get('pais') || '').toUpperCase());
+    const territorio = mobile.matches && q.get('territorio');
+    // O polígono de um território sem dados só pode ser encontrado depois de carregar o mapa.
+    const aguardaMapa = territorio && !features.length && !$('#loading')?.classList.contains('err');
+    const featTerritorio = territorio && features.find(f => !byId.has(f.id) && f.properties.name === territorio);
+    const destino = telaDoLink(q, !!pais);
+    const abrirPais = !mobile.matches || destino === 'pais';
+    const p = abrirPais ? pais : null;
     const vs = (q.get('vs') || '').toUpperCase();
+    const camada = q.get('camada');
     const sem = (q.get('sem') || '').split(',');
     restaurando = true;
     try {
-      state.layer = layerById[q.get('camada')] ? q.get('camada') : LAYER_PADRAO;
+      state.layer = Object.hasOwn(layerById, camada) ? camada : LAYER_PADRAO;
       state.bloco = blocoById.has(q.get('bloco')) ? q.get('bloco') : null;
       $('#bloco').value = state.bloco || '';
       OVERLAYS.forEach(o => { state.show[o.id] = !sem.includes(o.id); });
       state.tab = p && q.get('aba') === 'comparar' ? 'comparar' : 'perfil';
+      if (mobile.matches) {
+        const rota = destino === 'pais' && !p && !featTerritorio && !aguardaMapa ? 'globo' : destino;
+        mostrarTela(rota, history.state?.atlasVolta?.tela || 'globo');
+      }
       if (p) {
         // seleciona de novo também quando o globo acabou de carregar e a seleção ainda não aponta para o polígono real
         const feat = featById.get(p.id);
         if (!state.sel || state.sel.p !== p || (feat && state.sel.feat !== feat)) selectA2(p.a2);
         state.cmp = byA2.has(vs) && vs !== p.a2 ? vs : null;
-      } else if (state.sel) select(null);
+      } else if (abrirPais && featTerritorio) select(featTerritorio);
+      else if (state.sel) select(null);
       renderLeft(); renderLegend(); renderRight(); repaint(); updateOverlays();
     } finally { restaurando = false; }
-    const h = hashNow();   // tira da URL o que era inválido, sem criar entrada no histórico
-    if (h !== location.hash) history.replaceState(null, '', urlDe(h));
+    if (aguardaMapa) return;
+    // No computador, preserva a rota recebida de um celular, sem aplicá-la aos painéis.
+    const rotaDesktop = q.has('tela') ? destino : null;
+    const h = hashNow(rotaDesktop, q.get('territorio'));
+    if (h !== location.hash) history.replaceState(history.state, '', urlDe(h));
   }
 
   /* ---------------------------------------------------------------- eventos */
@@ -1069,26 +1191,32 @@
   }
   $('#bloco').innerHTML = '<option value="">Nenhum</option>' + BLOCOS.map(b => `<option value="${esc(b.id)}">${esc(b.nome)}</option>`).join('');
   $('#bloco').addEventListener('change', e => {
+    if (mobile.matches) mostrarTela('globo');
     setBloco(e.target.value, true);
-    setMenu(false);   // celular: fecha a lista para ver o globo
   });
 
   $('#left').addEventListener('click', e => {
     const b = e.target.closest('[data-layer],[data-overlay]');
     if (!b) return;
-    if (b.dataset.layer) { setLayer(b.dataset.layer); setMenu(false); }   // escolheu a camada: fecha a lista para ver o globo
-    else {
+    if (b.dataset.layer) {
+      if (mobile.matches) mostrarTela('globo');
+      setLayer(b.dataset.layer);
+    } else {
       state.show[b.dataset.overlay] = !state.show[b.dataset.overlay];
       renderLeft(); renderLegend(); updateOverlays();
       syncHash();
     }
   });
-  $('#btn-menu').addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
-  $('#legend').addEventListener('click', () => { $('#legend').classList.toggle('open'); layoutGlobe(); });
+  $('#legend').addEventListener('click', () => {
+    if (mobile.matches) irTela('camadas');
+  });
+  document.addEventListener('click', e => {
+    if (!mobile.matches) return;
+    const aba = e.target.closest('[data-mobile-tela]');
+    if (aba) irTela(aba.dataset.mobileTela);
+    else if (e.target.closest('[data-mobile-voltar]')) voltarTela();
+  });
   $('#right').addEventListener('click', e => {
-    if (e.target.closest('[data-sheet]')) { setSheet(!sheetOpen); return; }
-    // folha recolhida: o primeiro toque em qualquer ponto dela só expande
-    if (mobile.matches && !sheetOpen && !e.target.closest('[data-close]')) { setSheet(true); return; }
     const b = e.target.closest('[data-sel],[data-tab],[data-close],[data-rk-todos],[data-cartao],[data-bloco-limpar]');
     if (!b) return;
     if (b.hasAttribute('data-bloco-limpar')) setBloco(null);
@@ -1138,13 +1266,13 @@
   let sugs = [], ativa = -1;
 
   function posLista() {
-    // celular: a lista ocupa a largura da barra do topo; computador: segue o campo
-    const r = (mobile.matches ? $('#left') : campo).getBoundingClientRect();
+    if (mobile.matches) return;   // as sugestões fazem parte da rolagem da tela Buscar
+    const r = campo.getBoundingClientRect();
     const top = r.bottom + 6;
     const vv = window.visualViewport, alto = vv ? vv.offsetTop + vv.height : innerHeight;
     Object.assign(lista.style, {
       top: top + 'px', left: r.left + 'px',
-      width: (mobile.matches ? r.width : Math.max(r.width, 300)) + 'px',
+      width: Math.max(r.width, 300) + 'px',
       maxHeight: Math.max(120, alto - top - 10) + 'px',
     });
   }
@@ -1162,7 +1290,6 @@
   }
   function abrirLista() {
     if (!campo.value.trim()) { fecharLista(); return; }
-    setMenu(false);
     sugs = sugerir(campo.value); ativa = -1;
     lista.innerHTML = sugs.length ? sugs.map(s =>
       `<li role="option" id="sug-${s.p.a2}" aria-selected="false" data-a2="${s.p.a2}">
@@ -1183,7 +1310,6 @@
   }
 
   campo.addEventListener('input', abrirLista);
-  campo.addEventListener('focus', () => setMenu(false));
   campo.addEventListener('blur', fecharLista);
   campo.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -1217,15 +1343,23 @@
   if (window.visualViewport) visualViewport.addEventListener('resize', reposLista);
 
   $('#btn-spin').addEventListener('click', () => setSpin(!state.spin));
-  $('#btn-reset').addEventListener('click', () => { select(null); if (globe) globe.pointOfView(home(), 900); });
+  $('#btn-reset').addEventListener('click', () => {
+    if (mobile.matches) mostrarTela('globo');
+    select(null);
+    if (globe) globe.pointOfView(home(), 900);
+  });
   $('#btn-fontes').addEventListener('click', e => {
+    if (mobile.matches) { irTela('fontes'); return; }
     const box = $('#fontes'); box.hidden = !box.hidden;
     e.currentTarget.setAttribute('aria-pressed', String(!box.hidden));
   });
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (document.body.classList.contains('menu-open')) setMenu(false);
-    else if (!$('#fontes').hidden) { $('#fontes').hidden = true; $('#btn-fontes').setAttribute('aria-pressed', 'false'); }
+    if (mobile.matches) {
+      if (tela === 'pais' || tela === 'fontes') voltarTela();
+      return;
+    }
+    if (!$('#fontes').hidden) { $('#fontes').hidden = true; $('#btn-fontes').setAttribute('aria-pressed', 'false'); }
     else if (state.sel) select(null);
   });
 
@@ -1360,8 +1494,8 @@
 
     // como estava antes, para voltar igual ao sair
     const antes = { bloco: state.bloco, layer: state.layer, sel: state.sel, tab: state.tab, cmp: state.cmp, show: { ...state.show }, spin: state.spin,
-      rkTodos: state.rkTodos, sheet: sheetOpen, pov: globe.pointOfView(), hash: location.hash, foco: document.activeElement };
-    fecharLista(); campo.blur(); setMenu(false); apMsg.hidden = true;
+      rkTodos: state.rkTodos, pov: globe.pointOfView(), hash: location.hash, foco: document.activeElement };
+    fecharLista(); campo.blur(); apMsg.hidden = true;
     if (!apBox.firstChild) {
       apBox.innerHTML = `<div class="ap-texto" aria-live="polite"></div>
         <div class="ap-linha"><div class="ap-camada"></div>
@@ -1396,12 +1530,11 @@
         select(a.sel ? a.sel.feat : null, { fly: false });
         state.tab = a.tab; state.cmp = a.cmp;
         renderLeft(); renderLegend(); renderRight(); repaint(); updateOverlays();
-        setSheet(a.sheet);
         globe.pointOfView(a.pov, 900);
       }
       setSpin(a.spin);
     } finally { restaurando = false; }
-    if (restaurar && location.hash !== a.hash) history.replaceState(null, '', urlDe(a.hash));
+    if (restaurar && location.hash !== a.hash) history.replaceState(history.state, '', urlDe(a.hash));
     layoutGlobe();
     if (a.foco && a.foco.isConnected && a.foco !== document.body) a.foco.focus();
   }
@@ -1464,8 +1597,6 @@
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-q]');
     if (b) {
-      // folha recolhida no celular: o primeiro toque só expande a folha, como no resto do painel
-      if (mobile.matches && !sheetOpen && b.closest('#right')) return;
       e.stopPropagation(); e.preventDefault();
       abrirConceito(b.dataset.q, b);
     } else if (!$('#conceito').hidden && (e.target.closest('[data-fecha-conceito]') || !e.target.closest('#conceito'))) {
@@ -1484,8 +1615,10 @@
   }, true);
 
   /* ------------------------------------------------------------------- boot */
-  applyHash();   // camada, marcadores e país do link já valem para a primeira pintura
+  if (mobile.matches) prepararCelular();
   renderFontes();
+  applyHash();   // camada, marcadores, país e tela do link já valem para a primeira pintura
+  mobile.addEventListener('change', ajustarLargura);
   $('#btn-spin').setAttribute('aria-pressed', String(state.spin));
   initGlobe().catch(err => {
     console.error(err);

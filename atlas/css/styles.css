@@ -378,79 +378,101 @@ body.apresentando #globe { pointer-events: none; }
 }
 #apres-msg[hidden] { display: none; }
 
-/* controles que só existem no celular */
-#btn-menu, .sheet-handle { display: none; }
+/* ---------- celular e telas estreitas ---------- */
+#btn-menu, #mobile-nav, #mobile-buscar, .mobile-titulo { display: none; }
 
-/* ---------- celular e telas estreitas ----------
-   Topo: marca + busca + botão "Camadas" numa linha; a lista de camadas abre por baixo.
-   Embaixo: o painel do país vira uma folha que recolhe e expande.
-   O globo fica com a faixa do meio. */
 @media (max-width: 900px) {
-  :root { --gap: 10px; --top-h: 60px; --chip-h: 35px; }
-
-  #left {
-    z-index: 7;   /* a lista aberta cobre legenda, botões e folha */
-    right: var(--gap); width: auto; min-height: var(--top-h); padding: 9px 10px;
-    max-height: calc(100vh - 2 * var(--gap)); max-height: calc(100dvh - 2 * var(--gap));
-    display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 9px;
+  :root {
+    --gap: 10px;
+    --mobile-topo: env(safe-area-inset-top, 0px);
+    --mobile-base: env(safe-area-inset-bottom, 0px);
+    --mobile-esq: env(safe-area-inset-left, 0px);
+    --mobile-dir: env(safe-area-inset-right, 0px);
+    --mobile-nav-altura: calc(64px + var(--mobile-base));
   }
-  #left .brand { padding: 0; }
-  #left .brand > div:not(.brand-mark) { display: none; }
-  .search input { font-size: 16px; padding: 7px 10px; }   /* 16 px: o iPhone não dá zoom ao focar */
-  #btn-menu { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; color: var(--text); }
-  #btn-menu::after { content: '▾'; font-size: 10px; color: var(--muted); }
-  body.menu-open #btn-menu { border-color: var(--accent); }
-  body.menu-open #btn-menu::after { content: '▴'; }
-  #layers, #overlays, #left > .group-title, #bloco-box { grid-column: 1 / -1; display: none; }
-  body.menu-open #layers, body.menu-open #overlays, body.menu-open #left > .group-title, body.menu-open #bloco-box { display: block; }
-  #bloco { min-height: 44px; font-size: 16px; }   /* alvo de toque; 16 px: o iPhone não dá zoom ao focar */
+
+  #mobile-nav {
+    position: fixed; z-index: 10; inset: auto 0 0; height: var(--mobile-nav-altura);
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 0 var(--mobile-dir) var(--mobile-base) var(--mobile-esq);
+    border-top: 1px solid var(--border); background: var(--panel-solid);
+  }
+  #mobile-nav button {
+    position: relative; display: grid; align-content: center; justify-items: center; gap: 3px;
+    min-height: 48px; padding: 0 2px; border: 0; background: none;
+    color: var(--text-2); font-size: 12px; cursor: pointer;
+  }
+  #mobile-nav svg {
+    width: 22px; height: 22px; fill: none; stroke: currentColor;
+    stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  }
+  #mobile-nav button[aria-current] { color: var(--text); font-weight: 650; }
+  #mobile-nav button[aria-current] svg { color: var(--accent); }
+  #mobile-nav button[aria-current]::before {
+    content: ''; position: absolute; inset: 0 28% auto; height: 2px; background: var(--accent); border-radius: 0 0 2px 2px;
+  }
+  #mobile-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+
+  #left, #right, #topbar, #fontes, #mobile-buscar {
+    position: fixed; z-index: 5; inset: 0 0 var(--mobile-nav-altura);
+    display: none; width: auto; max-height: none; overflow-y: auto; overscroll-behavior: contain;
+    padding: calc(16px + var(--mobile-topo)) calc(16px + var(--mobile-dir)) 20px calc(16px + var(--mobile-esq));
+    border: 0; border-radius: 0; background: var(--panel-solid); box-shadow: none; backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  body[data-tela="camadas"] #left,
+  body:is([data-tela="ranking"], [data-tela="pais"]) #right,
+  body[data-tela="buscar"] #mobile-buscar,
+  body[data-tela="mais"] #topbar,
+  body[data-tela="fontes"] #fontes:not([hidden]) { display: block; }
+  body.apresentando #mobile-nav, body.apresentando #mobile-buscar { display: none; }
+  body[data-tela]:not([data-tela="globo"], .apresentando) #globe { visibility: hidden; }
+
+  .mobile-titulo, #mobile-buscar h2, #fontes h2 {
+    display: block; margin-bottom: 12px; font-size: 20px; font-weight: 650;
+  }
+  #left .brand { display: none; }
+  #bloco { min-height: 44px; font-size: 16px; }   /* 16 px evita o zoom ao focar no iPhone */
   .bloco-card .chips button { min-height: 40px; padding: 6px 12px; font-size: 13px; }
-  .row-opt { padding: 10px 8px; }   /* alvo de toque maior */
+  .row-opt { min-height: 44px; padding: 10px 8px; }
+
+  #mobile-buscar .search { display: block; }
+  .search input { min-height: 48px; font-size: 16px; padding: 7px 10px; }
+  #mobile-buscar #search-list {
+    position: static; margin-top: 8px; border: 0; box-shadow: none; backdrop-filter: none; background: none;
+  }
   #search-list li { min-height: 44px; font-size: 15px; }
 
-  #topbar { display: flex; top: calc(var(--gap) + var(--top-h) + 8px); left: var(--gap); right: var(--gap); }
-  .chip-btn { padding: 7px 12px; }
+  #topbar .chip-btn {
+    display: block; width: 100%; min-height: 48px; margin-bottom: 8px; padding: 8px 12px;
+    border-radius: 10px; text-align: left;
+  }
+  .mobile-voltar {
+    position: sticky; z-index: 2; top: var(--mobile-topo); margin: 0 0 12px; padding-bottom: 4px; background: var(--panel-solid);
+  }
+  .mobile-voltar button { min-height: 44px; padding-inline: 14px; }
+  #right .rk button.rk-row, #right .rk-toggle { min-height: 44px; }
+  #right .rk .nm { white-space: normal; overflow-wrap: anywhere; }
 
-  /* legenda compacta: só a escala da camada; tocar mostra a dos marcadores */
+  /* Na primeira linha, o nome e o atalho. Na segunda, a escala da camada. */
   #legend {
-    top: calc(var(--gap) + var(--top-h) + var(--chip-h) + 16px); bottom: auto; left: var(--gap); right: var(--gap); transform: none;
-    min-width: 0; max-width: none; padding: 7px 10px; gap: 6px 12px; justify-content: flex-start;
+    top: calc(var(--gap) + var(--mobile-topo)); bottom: auto;
+    left: calc(var(--gap) + var(--mobile-esq)); right: calc(var(--gap) + var(--mobile-dir));
+    display: none; transform: none; min-width: 0; max-width: none; max-height: 80px;
+    padding: 7px 10px; cursor: pointer;
   }
-  /* linha 1: nome da camada; linha 2: escala (ocupa o que sobrar) + "sem dados" */
-  #legend .lg-block { flex-wrap: wrap; gap: 4px 12px; }
-  #legend > .lg-block:first-child { flex: 1 1 100%; }
-  #legend .lg-title { flex: 1 1 100%; white-space: normal; padding-right: 92px; }
+  body[data-tela="globo"] #legend { display: flex; }
+  #legend > .lg-block:first-child { flex: 1 1 100%; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+  #legend .lg-title { flex: 1 1 100%; min-width: 0; white-space: normal; padding-right: 96px; }
   #legend .lg-scale, #legend .lg-cats { flex: 1 1 0; min-width: 0; }
+  #legend .lg-cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
   #legend .lg-bar { width: 100%; }
-  #legend .lg-ticks { gap: 8px; }
+  #legend .lg-ticks { gap: 6px; }
   #legend > .lg-sep, #legend > .lg-block ~ .lg-block { display: none; }
-  #legend.open > .lg-block ~ .lg-block { display: flex; flex-basis: 100%; }
-  #legend.open > .lg-block ~ .lg-block .lg-item { white-space: normal; }
-  #legend:has(> .lg-block ~ .lg-block) { cursor: pointer; }
-  #legend:has(> .lg-block ~ .lg-block)::after {
-    content: 'marcadores ▾'; position: absolute; top: 8px; right: 10px;
-    font-size: 10.5px; color: var(--muted); white-space: nowrap;
+  .mobile-legenda-botao {
+    position: absolute; inset: 4px 6px auto auto; padding: 3px 4px;
+    border: 0; border-radius: 5px; background: none; color: var(--text-2); font-size: 12px; cursor: pointer;
   }
-  #legend.open:has(> .lg-block ~ .lg-block)::after { content: 'menos ▴'; }
-
-  #fontes { top: calc(var(--gap) + var(--top-h) + var(--chip-h) + 16px); left: var(--gap); right: var(--gap); width: auto; max-height: 62vh; }
-
-  /* folha inferior */
-  #right {
-    top: auto; right: 0; bottom: 0; left: 0; width: auto; padding: 0 14px 16px;
-    max-height: 46vh; max-height: 46dvh;
-    border-radius: 18px 18px 0 0; border-bottom: 0; background: rgba(13, 17, 26, 0.95);
-  }
-  body.sheet-min #right { max-height: 78px; overflow: hidden; }
-  .sheet-handle {
-    display: block; position: sticky; top: 0; z-index: 2; width: calc(100% + 28px); height: 26px; margin: 0 -14px 2px;
-    border: 0; border-radius: 18px 18px 0 0; background: var(--panel-solid); cursor: pointer;
-  }
-  .sheet-handle::before { content: ''; display: block; width: 40px; height: 4px; margin: 0 auto; border-radius: 2px; background: rgba(255, 255, 255, .3); }
-  body.sheet-min #right .rk-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  /* quatro botões no topo cabem em 375 px */
-  #topbar .chip-btn { padding: 7px 10px; }
 
   /* apresentação: faixa na largura da tela, régua ocupa a linha toda, botões centralizados embaixo */
   #apres { padding: 14px 14px 0; padding-bottom: env(safe-area-inset-bottom); gap: 12px; }
