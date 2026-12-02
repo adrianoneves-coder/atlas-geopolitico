@@ -25,18 +25,15 @@ _(máximo de 3 itens)_
 - **Como testar:** abrir o Atlas em 375 px, tocar em Camadas: Economia e Energia aparecem sem rolar; tocar numa camada troca o globo; no fim da tela, ligar e desligar os marcadores.
 - **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
 
-## Prontas
-
 ### A-20 · Celular: cartão do país sobre o globo
 - **Porte:** M · **Modelo:** Opus 5.5
-Tocar num país mostra primeiro um resumo curto, sem tirar o globo da tela; o perfil completo fica a um toque (pontos D7 e D12).
-- [ ] Tocar num país na tela Globo mostra um cartão logo acima da barra, sem sair da tela: bandeira, nome, a posição e o valor do país na camada em uso, a população, um botão "Ver o perfil completo" e um botão de fechar, os dois com pelo menos 44 px.
-- [ ] O cartão tem no máximo 240 px de altura em 375 × 812, e o globo se reposiciona para o país ficar visível entre a legenda e o cartão.
-- [ ] "Ver o perfil completo" abre a página do país. Tocar em outro país troca o conteúdo do cartão.
-- [ ] Fechar o cartão desfaz a seleção e devolve o globo à visão geral.
-- [ ] Território sem dados mostra o cartão com o nome e o aviso de que não há dados, sem o botão do perfil.
-- [ ] Vindo do ranking ou da busca, o país abre direto na página do perfil.
-- [ ] Depende de C-09.
+- **Branch:** `loop/a-20-cartao-pais` (parte da branch da A-27: mesclar depois do PR 38)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/40
+- **O que faz:** no celular, tocar num país mostra um cartão curto acima da barra, sem tirar o globo da tela; o perfil completo fica em "Ver o perfil completo".
+- **Como testar:** em 375 px, tocar no Brasil, trocar de país, abrir o perfil completo e voltar, fechar o cartão; tocar num território sem dados (Kosovo, Somaliland).
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
+
+## Prontas
 
 ### A-21 · Celular: página do país com abas
 - **Porte:** M · **Modelo:** Opus 5.5
@@ -132,6 +129,7 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Risco de tensão política na escala oficial: hoje o Atlas converte por conta própria a estimativa do Banco Mundial (de −2,5 a +2,5); o Banco já publica uma nota de 0 a 100, a mesma usada em corrupção e Estado de direito. Trocar muda os números e as faixas do risco. (surgiu na A-13)
 - Explicação própria para as camadas "Produção de petróleo" e "Produção de gás natural", que ficaram sem "?" na legenda. (surgiu na A-16)
 - Os textos das explicações citam números de exemplo (Brasil 2025, Ucrânia 11/2025 a 10/2026) que envelhecem a cada coleta nova: o verificador poderia avisar quando um exemplo deixa de bater com o `data.js`. (surgiu na A-16)
+- Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
 
