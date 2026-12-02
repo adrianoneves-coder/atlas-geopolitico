@@ -55,7 +55,8 @@ Quando o pedido for "siga o modo loop", você trabalha sozinho, em voltas seguid
 5. **Pegue a primeira tarefa livre**, na ordem da tabela de `codex/README.md`. Veja o que existe com `git ls-tree --name-only origin/main codex/ codex/entregas/`. Uma tarefa `C-NN` está livre quando as três coisas valem:
    - o arquivo `codex/C-NN-*.md` existe em `origin/main`;
    - não existe `codex/entregas/C-NN-relatorio.md` em `origin/main`;
-   - `git ls-remote --heads origin "*/c-NN-*"` não devolve nada: ninguém começou, nem você (`codex/`) nem o Claude (`loop/`).
+   - `git ls-remote --heads origin "*/c-NN-*"` não devolve nada: ninguém começou, nem você (`codex/`) nem o Claude (`loop/`);
+   - a coluna "Depende de" da tabela de `codex/README.md` está vazia ou só cita tarefas que já estão mescladas na `main` (`gh pr list --state merged`).
    Se não houver tarefa livre, termine a volta.
 6. **Faça a tarefa** como o arquivo dela manda, na sua cópia de trabalho, na branch `codex/c-NN-slug`. Depois do primeiro commit, envie a branch e abra o pull request como rascunho: é o sinal de que a tarefa está em andamento.
    ```
