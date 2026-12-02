@@ -732,7 +732,6 @@
   ];
   const telasPrincipais = new Set(abasCelular.map(([id]) => id));
   const voltarHTML = '<header class="mobile-voltar"><button type="button" class="chip-btn" data-mobile-voltar>← Voltar</button></header>';
-  const viewport = $('meta[name="viewport"]'), viewportPadrao = viewport.content;
   let tela = 'globo', abaAtual = 'globo', offsetY = 0, fontesDesktopAbertas = false;
   let globoPausado = false;
 
@@ -754,7 +753,6 @@
     }
     fontesDesktopAbertas = !$('#fontes').hidden;
     $('#btn-fontes').removeAttribute('aria-pressed');
-    viewport.content = viewportPadrao + ', viewport-fit=cover';
     $('#mobile-buscar').append(campo.closest('.search'), lista);
     lista.removeAttribute('style');
   }
@@ -764,7 +762,6 @@
     else {
       $('#left .brand').after(campo.closest('.search'));
       $('#left').after(lista);
-      viewport.content = viewportPadrao;
       delete document.body.dataset.tela;
       $('#fontes').hidden = !fontesDesktopAbertas;
       $('#btn-fontes').setAttribute('aria-pressed', String(fontesDesktopAbertas));
@@ -838,7 +835,7 @@
     if (ap) y = Math.round($('#apres').getBoundingClientRect().top / 2 - innerHeight / 2);
     else if (mobile.matches) {
       const topo = $('#legend').getBoundingClientRect().bottom;
-      const base = $('#mobile-nav').getBoundingClientRect().top;
+      const base = $('#mobile-nav')?.getBoundingClientRect().top ?? innerHeight;
       y = Math.round((topo + base) / 2 - innerHeight / 2);
     }
     if (y !== offsetY) { offsetY = y; globe.globeOffset([0, y]); }

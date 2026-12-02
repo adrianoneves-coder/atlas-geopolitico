@@ -29,10 +29,15 @@ A barra `#mobile-nav` reserva a área segura inferior. `layoutGlobe` centraliza 
 
 [Diagnóstico e proposta B](../../propostas/celular/LEIAME.md)
 
+## Observações para as próximas tarefas
+
+- A legenda dos marcadores de comércio e conflito fica oculta no celular. A tela Globo mostra só a legenda da camada. A apresentação dos marcadores fica para a A-19 ou a A-26.
+- O título principal (`h1`) da marca fica oculto no celular. Os títulos das telas usam `h2`.
+
 ## Conferência
 
 - `node --check atlas/js/app.js` e `node atlas/tools/check-data.mjs` passaram. O verificador contou a cobertura e avisou que faltava o cache para comparar o total com a última coleta.
 - Em Chromium local com servidor estático Node, a emulação em 375 × 812 conferiu os alvos da barra e de Voltar, os limites da legenda nas 18 camadas, os marcadores, ranking, comparação, sugestões, perfis abertos pelo mapa, ranking e busca, histórico, links antigos e diretos, Fontes, giro, Visão geral e apresentação. A reserva da área segura foi conferida com valores CSS simulados.
 - Em 1280 × 800, comparei com a `main` a posição, o tamanho e o conteúdo dos painéis na tela inicial e no link do comparador. Conferi busca no painel esquerdo e Fontes no painel flutuante. A travessia do ponto de quebra também foi testada.
 - A verificação em aparelho físico, com leitor de tela e teclado virtual, fica pendente. A folha nativa de compartilhamento do cartão também ficou sem teste.
-- A confirmação visual independente do Claude em 375 × 812 e 1280 × 800 é condição para enviar o PR à aprovação do dono.
+- Claude conferiu o fluxo em 375 × 812 e comparou a disposição dos painéis com a `main` em 1280 × 800. A partir dessa revisão, `layoutGlobe` passou a usar a altura da janela enquanto a barra móvel ainda não existe. A declaração `viewport-fit=cover` passou para o HTML inicial, e o botão antigo de Camadas foi removido com a regra de CSS associada.

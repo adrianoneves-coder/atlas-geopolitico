@@ -379,7 +379,7 @@ body.apresentando #globe { pointer-events: none; }
 #apres-msg[hidden] { display: none; }
 
 /* ---------- celular e telas estreitas ---------- */
-#btn-menu, #mobile-nav, #mobile-buscar, .mobile-titulo { display: none; }
+#mobile-nav, #mobile-buscar, .mobile-titulo { display: none; }
 
 @media (max-width: 900px) {
   :root {
