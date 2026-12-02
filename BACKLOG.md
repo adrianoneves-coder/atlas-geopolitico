@@ -17,17 +17,15 @@ _(máximo de 3 itens)_
 - **Como testar:** abrir o Atlas e clicar direto na Nova Zelândia, no Uruguai e no Sri Lanka, sem passar o mouse antes; arrastar o globo não abre país.
 - **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
 
-## Prontas
-
 ### A-19 · Celular: tela de camadas em cartões
 - **Porte:** M · **Modelo:** Opus 5.5
-A lista de 18 linhas vira uma grade que mostra mais camadas por tela e a cor de cada escala (ponto D4 do diagnóstico).
-- [ ] Na tela Camadas, cada grupo (Economia, Energia, Sociedade e política) tem título e uma grade de duas colunas. Cada camada é um cartão de pelo menos 64 px de altura, com o nome inteiro (sem reticências) e uma faixa com as cores da escala daquela camada, tiradas das paletas de `app.js`.
-- [ ] A camada em uso fica destacada e marcada com `aria-checked`.
-- [ ] Escolher uma camada troca as cores do globo e volta para a tela Globo.
-- [ ] Os marcadores (zonas de conflito, rotas de comércio, gargalos marítimos) ficam num grupo próprio no fim, cada um com chave de ligar e desligar de pelo menos 44 px. Ligar ou desligar não sai da tela.
-- [ ] Em 375 × 812, os grupos Economia e Energia aparecem inteiros sem rolar.
-- [ ] Depende de C-09.
+- **Branch:** `loop/a-19-camadas-cartoes`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/39
+- **O que faz:** no celular, a tela Camadas vira cartões em duas colunas com a faixa de cores da escala de cada camada, e os marcadores ganham chaves de ligar e desligar.
+- **Como testar:** abrir o Atlas em 375 px, tocar em Camadas: Economia e Energia aparecem sem rolar; tocar numa camada troca o globo; no fim da tela, ligar e desligar os marcadores.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão e conferência no navegador)
+
+## Prontas
 
 ### A-20 · Celular: cartão do país sobre o globo
 - **Porte:** M · **Modelo:** Opus 5.5
