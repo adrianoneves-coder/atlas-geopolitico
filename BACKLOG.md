@@ -9,6 +9,14 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
+### A-17 · Ícone e imagem de compartilhamento
+- **Porte:** P · **Modelo:** Sonnet 5.5
+- **Branch:** `loop/a-17-icone-compartilhar`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/36
+- **O que faz:** o Atlas ganha ícone na aba e na tela inicial, o link colado em redes mostra uma imagem com o título (aplicado por código) e o cartão de país usa o fundo novo.
+- **Como testar:** abrir o Atlas e ver o ícone na aba; gerar o cartão de um país; ver `atlas/img/compartilhar-og.png`. A imagem nas redes só aparece depois do deploy.
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Sonnet 5.5 (conferência no navegador)
+
 ## Prontas
 
 ### A-27 · Toque no país abre na primeira vez
@@ -20,15 +28,6 @@ Pedido do dono em 2026-12-02: abrir um país pelo globo demora e, na Nova Zelân
 - [ ] Do toque até o perfil começar a aparecer, menos de 300 ms, medido no navegador; o voo da câmera pode continuar depois.
 - [ ] No celular, tocar ou passar o dedo não recalcula a altura de todos os países. Acima de 900 px, o realce ao passar o mouse continua.
 - [ ] Sugestão de caminho, sem obrigação: tratar o toque no próprio Atlas, com a posição do `pointerdown` e do `pointerup`, `globe.toGlobeCoords(x, y)` e um teste de ponto dentro do polígono nas `features` (cuidado com país que cruza a linha de 180°). Sem dependência nova e sem mexer em `atlas/vendor/`.
-
-### A-17 · Ícone e imagem de compartilhamento
-- **Porte:** P · **Modelo:** Sonnet 5.5
-O site não tem ícone, e o link colado em rede social aparece sem imagem.
-- [ ] `atlas/index.html` aponta para os ícones de `atlas/img/` e tem as marcações de compartilhamento (título, descrição e imagem).
-- [ ] O título é aplicado por código sobre `atlas/img/compartilhar.png`, sem texto gerado por IA.
-- [ ] O cartão de país usa `atlas/img/fundo-cartao.png` como fundo, mantendo o texto legível.
-- [ ] Depende de A-08.
-- [ ] Depende de C-04.
 
 ### A-19 · Celular: tela de camadas em cartões
 - **Porte:** M · **Modelo:** Opus 5.5
