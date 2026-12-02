@@ -470,11 +470,22 @@
   const selectA2 = a2 => { const p = byA2.get(a2); if (p) select(featById.get(p.id) || { id: p.id, properties: { name: p.nome } }); };
 
   /* ------------------------------------------------------- painel esquerdo */
+  // Cores da escala de cada camada, as mesmas da legenda: degradê nas numéricas, blocos nas categóricas.
+  const DIV_STOPS = [...DIV_NEG].reverse().concat(DIV_POS.slice(1));
+  const catsUsadas = lay => lay.cats.filter(c => D.paises.some(p => lay.get(p) === c));
+  const fundoEscala = lay => {
+    if (lay.tipo === 'seq') return `linear-gradient(90deg,${lay.stops.join(',')})`;
+    if (lay.tipo === 'div') return `linear-gradient(90deg,${DIV_STOPS.join(',')})`;
+    const cs = catsUsadas(lay), w = 100 / Math.max(1, cs.length);
+    return `linear-gradient(90deg,${cs.map((c, i) => `${lay.cores[c]} ${(i * w).toFixed(2)}% ${((i + 1) * w).toFixed(2)}%`).join(',')})`;
+  };
+
   function renderLeft() {
     let html = '', grupo = '';
     for (const lay of LAYERS) {
       if (lay.grupo !== grupo) { grupo = lay.grupo; html += `<h2 class="group-title">${esc(grupo)}</h2>`; }
-      html += `<button type="button" class="row-opt" role="radio" aria-checked="${lay.id === state.layer}" data-layer="${lay.id}"><i class="dot"></i>${esc(lay.nome)}</button>`;
+      // a faixa de cores só aparece no celular (cartões); o nome continua sendo o texto do botão
+      html += `<button type="button" class="row-opt" role="radio" aria-checked="${lay.id === state.layer}" data-layer="${lay.id}"><i class="dot"></i><span class="nome">${esc(lay.nome)}</span><i class="faixa" aria-hidden="true" style="background:${fundoEscala(lay)}"></i></button>`;
     }
     $('#layers').innerHTML = html;
     $('#overlays').innerHTML = OVERLAYS.map(o =>
@@ -486,14 +497,13 @@
     const lay = L();
     let scale;
     if (lay.tipo === 'seq') {
-      scale = `<div class="lg-scale"><div class="lg-bar" style="background:linear-gradient(90deg,${lay.stops.join(',')})"></div>
+      scale = `<div class="lg-scale"><div class="lg-bar" style="background:${fundoEscala(lay)}"></div>
         <div class="lg-ticks">${lay.ticks.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>`;
     } else if (lay.tipo === 'div') {
-      const stops = [...DIV_NEG].reverse().concat(DIV_POS.slice(1));
-      scale = `<div class="lg-scale"><div class="lg-bar" style="background:linear-gradient(90deg,${stops.join(',')})"></div>
+      scale = `<div class="lg-scale"><div class="lg-bar" style="background:${fundoEscala(lay)}"></div>
         <div class="lg-ticks">${lay.polos.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>`;
     } else {
-      const usadas = lay.cats.filter(c => D.paises.some(p => lay.get(p) === c));
+      const usadas = catsUsadas(lay);
       scale = `<div class="lg-cats">${usadas.map(c => `<span class="lg-item"><i style="background:${lay.cores[c]}"></i>${esc(c)}</span>`).join('')}</div>`;
     }
     const log = lay.log ? ' <small style="font-weight:400;color:var(--muted)">(escala log)</small>' : '';
