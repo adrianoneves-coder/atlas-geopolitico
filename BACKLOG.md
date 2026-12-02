@@ -21,15 +21,6 @@ Pedido do dono em 2026-12-02: abrir um país pelo globo demora e, na Nova Zelân
 - [ ] No celular, tocar ou passar o dedo não recalcula a altura de todos os países. Acima de 900 px, o realce ao passar o mouse continua.
 - [ ] Sugestão de caminho, sem obrigação: tratar o toque no próprio Atlas, com a posição do `pointerdown` e do `pointerup`, `globe.toGlobeCoords(x, y)` e um teste de ponto dentro do polígono nas `features` (cuidado com país que cruza a linha de 180°). Sem dependência nova e sem mexer em `atlas/vendor/`.
 
-### A-17 · Ícone e imagem de compartilhamento
-- **Porte:** P · **Modelo:** Sonnet 5.5
-O site não tem ícone, e o link colado em rede social aparece sem imagem.
-- [ ] `atlas/index.html` aponta para os ícones de `atlas/img/` e tem as marcações de compartilhamento (título, descrição e imagem).
-- [ ] O título é aplicado por código sobre `atlas/img/compartilhar.png`, sem texto gerado por IA.
-- [ ] O cartão de país usa `atlas/img/fundo-cartao.png` como fundo, mantendo o texto legível.
-- [ ] Depende de A-08.
-- [ ] Depende de C-04.
-
 ### A-19 · Celular: tela de camadas em cartões
 - **Porte:** M · **Modelo:** Opus 5.5
 A lista de 18 linhas vira uma grade que mostra mais camadas por tela e a cor de cada escala (ponto D4 do diagnóstico).
