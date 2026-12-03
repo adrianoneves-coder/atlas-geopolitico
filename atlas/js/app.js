@@ -692,9 +692,11 @@
   }
 
   // Por que um país não tem posição no espectro político, e de quando é a base usada quando tem.
-  const semEspectro = p => !p.gov || !p.gov.chefe ? 'O Wikidata não informa quem governa o país.'
-    : !p.gov.partido ? `O Wikidata não registra partido para ${p.gov.chefe}.`
+  const semEspectro = p => !p.gov?.chefe ? 'Chefe de governo não confirmado no Atlas.'
+    : p.gov.semPartido ? 'O governante não tem filiação partidária.'
+    : !p.gov.partido ? 'Filiação partidária do governante não confirmada no Atlas.'
     : `O partido (${p.gov.partido}) não tem posição nas bases usadas.`;
+  const fonteGovernoHTML = f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a> · lida em ${esc(f.lidaEm.split('-').reverse().join('/'))}`;
   // o Global Party Survey já traz o ano no nome; nas outras bases a idade do dado é dita ao lado
   const idadeBase = base => /^Wikidata/.test(base || '') ? (D.meta.wikidataEm ? ` · classificação que constava no Wikidata em ${D.meta.wikidataEm.split('-').reverse().join('/')}` : '')
     : base === 'ParlGov' ? ' · posição única por partido, sem ano na base' : '';
@@ -706,9 +708,15 @@
 
     let pol = '';
     if (p.gov && (p.gov.chefe || p.gov.partido)) {
-      const obs = p.gov.partidoManual ? 'partido de sustentação (curadoria manual)' : p.gov.exPartido ? 'partido anterior do governante' : '';
-      pol += `<div class="gov">${esc(p.gov.chefe || p.gov.partido)}${p.gov.chefe && p.gov.partido ? ` <small>· ${esc(p.gov.partido)}</small>` : ''}${q('gov')}
-        <small class="cargo">${esc(p.gov.cargo || '')}${obs ? ` · ${obs}` : ''}</small></div>`;
+      const g = p.gov;
+      const obs = g.partidoManual ? 'partido de sustentação (curadoria manual)' : g.exPartido ? 'partido anterior do governante' : '';
+      const partido = g.partido || (g.semPartido ? 'sem partido' : '');
+      pol += `<div class="gov">${esc(g.chefe || g.partido)}${g.chefe && partido ? ` <small>· ${esc(partido)}</small>` : ''}${q('gov')}
+        <small class="cargo">${esc(g.cargo || '')}${obs ? ` · ${obs}` : ''}</small>
+        ${g.fonte ? `<small class="cargo">${fonteGovernoHTML(g.fonte)}</small>` : ''}
+        ${g.fontePartido ? `<small class="cargo">Filiação · ${fonteGovernoHTML(g.fontePartido)}</small>` : ''}
+        ${g.poderDeFato ? `<small class="poder">Poder de fato · ${esc(g.poderDeFato.descricao)}</small>
+          <small class="cargo">${fonteGovernoHTML(g.poderDeFato.fonte)}</small>` : ''}</div>`;
     }
     if (!p.regime) pol += semDado('Regime político', q('regime'));
     else pol += `<div class="kv regime"><i style="background:${REGIME_COR[p.regime]}"></i><span>Regime político: <b>${esc(p.regime)}</b> ${yr(p, 'regime')}${q('regime')}</span></div>`;

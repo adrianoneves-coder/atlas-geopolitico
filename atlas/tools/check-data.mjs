@@ -60,6 +60,16 @@ const coord = (onde, o) => {
   faixa(onde, 'lng', o.lng, -180, 180);
 };
 
+function fonteGovernoValida(f) {
+  if (!f || typeof f.nome !== 'string' || !f.nome.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(f.lidaEm || '')) return false;
+  const dia = new Date(f.lidaEm + 'T00:00:00Z');
+  if (Number.isNaN(dia.getTime()) || dia.toISOString().slice(0, 10) !== f.lidaEm) return false;
+  try {
+    const url = new URL(f.url);
+    return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password;
+  } catch { return false; }
+}
+
 /* ------------------------------------------------------------------ países */
 const vistos = { id: new Map(), a2: new Map(), a3: new Map() };
 for (const p of D.paises) {
@@ -88,7 +98,15 @@ for (const p of D.paises) {
   for (const k of ['regime', 'dem', 'corr', 'lei', 'efic']) if (p[k] != null && !(p.ano && p.ano[k])) erro(`${onde}: "${k}" sem o ano do dado`);
 
   if (p.voto) { pct(onde, 'voto.eua', p.voto.eua); pct(onde, 'voto.china', p.voto.china); }
-  if (p.gov) { faixa(onde, 'gov.eco', p.gov.eco, -1, 1); faixa(onde, 'gov.soc', p.gov.soc, -1, 1); naoNeg(onde, 'gov.n', p.gov.n); }
+  if (p.gov) {
+    const g = p.gov;
+    faixa(onde, 'gov.eco', g.eco, -1, 1); faixa(onde, 'gov.soc', g.soc, -1, 1); naoNeg(onde, 'gov.n', g.n);
+    const manual = ['fonte', 'fontePartido', 'semPartido', 'poderDeFato'].some(k => Object.hasOwn(g, k));
+    if (manual && (typeof g.chefe !== 'string' || !g.chefe.trim() || typeof g.cargo !== 'string' || !g.cargo.trim() || !fonteGovernoValida(g.fonte))) erro(`${onde}: governo conferido sem chefe, cargo ou fonte válida (com endereço e data)`);
+    if (Object.hasOwn(g, 'fontePartido') && (!fonteGovernoValida(g.fontePartido) || !(g.partido || g.semPartido))) erro(`${onde}: fonte de filiação inválida ou sem filiação associada`);
+    if (Object.hasOwn(g, 'semPartido') && (g.semPartido !== true || g.partido != null || p.pol != null)) erro(`${onde}: governante sem partido com filiação ou espectro político`);
+    if (Object.hasOwn(g, 'poderDeFato') && (typeof g.poderDeFato?.descricao !== 'string' || !g.poderDeFato.descricao.trim() || !fonteGovernoValida(g.poderDeFato.fonte))) erro(`${onde}: poder de fato sem descrição ou fonte válida`);
+  }
   if (p.conf) { naoNeg(onde, 'conf.mortes', p.conf.mortes); naoNeg(onde, 'conf.eventos', p.conf.eventos); }
   if (p.ano && typeof p.ano === 'object') for (const [k, v] of Object.entries(p.ano)) ano(onde, `ano.${k}`, v);
 

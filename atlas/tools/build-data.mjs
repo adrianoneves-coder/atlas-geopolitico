@@ -418,13 +418,14 @@ function partidosDoChefe(c) {
   if (!sel.length && anterior) { sel = [anterior]; ex = true; }
   return { sel, ex, anterior };
 }
-function avaliaChefe(c, pf, gps, pg, redir, governista) {
+function avaliaChefe(c, pf, gps, pg, redir, governista, partidoConferido) {
   let { sel, ex, anterior } = partidosDoChefe(c), manual = false;
   // chefe formalmente sem partido, mas com partido de sustentação indicado na curadoria manual
-  if (!sel.length && governista) { sel = [{ nome: governista.nome, enwiki: governista.enwiki, align: [], ideo: [] }]; manual = true; ex = false; }
+  if (partidoConferido !== undefined) { sel = partidoConferido ? [partidoConferido] : []; ex = false; }
+  else if (!sel.length && governista) { sel = [{ nome: governista.nome, enwiki: governista.enwiki, align: [], ideo: [] }]; manual = true; ex = false; }
   let sc = sel.map(x => ({ x, s: partyScore(x, pf, gps, pg, redir) })).filter(y => y.s);
   // partido atual sem nenhuma nota (ex.: recém-fundado por fusão): vale o partido anterior, marcado como tal
-  if (!sc.length && !ex && !manual && anterior) {
+  if (partidoConferido === undefined && !sc.length && !ex && !manual && anterior) {
     const s = partyScore(anterior, pf, gps, pg, redir);
     if (s) { sel = [anterior]; sc = [{ x: anterior, s }]; ex = true; }
   }
@@ -624,19 +625,49 @@ async function main() {
   log(`V-Dem: regime em ${paises.filter(p => p.regime).length} países, índice de democracia em ${paises.filter(p => p.dem != null).length}`);
 
   /* --- governo e espectro político (Wikidata + Global Party Survey + ParlGov) */
+  const manual = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'manual.json'), 'utf8'));
+  const governistas = manual.partidoGovernista || {}, governo = manual.governo || {};
+  const foraDoAtlas = Object.keys(governo).filter(a2 => !paises.some(p => p.a2 === a2));
+  if (foraDoAtlas.length) throw new Error(`manual.json: governo sem país no Atlas (${foraDoAtlas.join(', ')})`);
   const wd = await loadWikidata();
   const [pf, gps, pg] = [await loadPartyFacts(), await loadGPS(), await loadParlGov()];
-  const governistas = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'manual.json'), 'utf8')).partidoGovernista || {};
   const redir = await loadRedirects([
     ...Object.values(wd).flatMap(w => Object.values(w.chefes).flatMap(c => Object.values(c.partidos).map(x => x.enwiki))),
     ...Object.values(governistas).map(g => g.enwiki)].filter(Boolean));
+  const igual = (a, b) => (a || '').localeCompare(b, 'pt', { sensitivity: 'base' }) === 0;
   for (const p of paises) {
-    const w = wd[p.a2]; if (!w) continue;
-    // chefe de governo primeiro; se o partido dele não tiver posição conhecida, tenta o chefe de Estado
-    const chefes = Object.values(w.chefes).sort((a, b) => (a.cargo === 'g' ? 0 : 1) - (b.cargo === 'g' ? 0 : 1));
-    if (!chefes.length) continue;
-    const av = chefes.map(c => avaliaChefe(c, pf, gps, pg, redir, governistas[p.a2])), e = av.find(x => x.v != null) || av[0];
-    p.gov = { chefe: /^Q\d+$/.test(e.c.nome || '') ? null : e.c.nome, cargo: e.c.cargo === 'g' ? 'chefe de governo' : 'chefe de Estado', partido: e.nomes.join(' / ') || null };
+    const chefes = Object.values(wd[p.a2]?.chefes || {}), ajuste = governo[p.a2];
+    let e;
+    if (ajuste) {
+      if (!ajuste.chefe?.trim() || !ajuste.cargo?.trim() || !ajuste.fonte) throw new Error(`manual.json: governo de ${p.a2} sem chefe, cargo ou fonte`);
+      // Reaproveita a filiação do cache só quando se trata da mesma pessoa.
+      const mesmo = chefes.find(c => c.cargo === 'g' && igual(c.nome, ajuste.chefe))
+        || chefes.find(c => igual(c.nome, ajuste.chefe));
+      const c = mesmo || { nome: ajuste.chefe, partidos: {} };
+      let partido;
+      if (Object.hasOwn(ajuste, 'partido')) {
+        const mesmosPartidos = chefes.flatMap(chefe => Object.values(chefe.partidos));
+        const conhecido = ajuste.partido && mesmosPartidos.find(x => igual(x.nome, ajuste.partido));
+        partido = ajuste.partido ? { align: [], ideo: [], ...conhecido, nome: ajuste.partido } : null;
+      }
+      e = avaliaChefe(c, pf, gps, pg, redir, mesmo ? governistas[p.a2] : null, partido);
+    } else {
+      const chefesGoverno = chefes.filter(c => c.cargo === 'g');
+      const candidatos = chefesGoverno.length ? chefesGoverno : chefes;
+      const av = candidatos.map(c => avaliaChefe(c, pf, gps, pg, redir, governistas[p.a2]));
+      e = av.find(x => x.v != null) || av[0];
+      if (!e) continue;
+    }
+    const nome = ajuste?.chefe ?? e.c.nome;
+    p.gov = { chefe: /^Q\d+$/.test(nome || '') ? null : nome,
+      cargo: ajuste?.cargo ?? (e.c.cargo === 'g' ? 'chefe de governo' : 'chefe de Estado'),
+      partido: e.nomes.join(' / ') || null };
+    if (ajuste) {
+      p.gov.fonte = ajuste.fonte;
+      if (ajuste.fontePartido) p.gov.fontePartido = ajuste.fontePartido;
+      if (ajuste.partido === null) p.gov.semPartido = true;
+      if (ajuste.poderDeFato) p.gov.poderDeFato = ajuste.poderDeFato;
+    }
     if (e.ex && p.gov.partido) p.gov.exPartido = true;   // sem filiação atual no Wikidata: vale o último partido conhecido
     if (e.manual && p.gov.partido) p.gov.partidoManual = true;   // partido de sustentação indicado em manual.json
     if (e.v != null) {
@@ -705,7 +736,6 @@ async function main() {
 
 
   /* --- curadoria manual */
-  const manual = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'manual.json'), 'utf8'));
   for (const p of paises) if (manual.empresas[p.a2]) p.emp = manual.empresas[p.a2];
   for (const t of manual.tensoes) conflitos.push({ ...t, tipo: 'tensao', manual: true });
 
@@ -807,6 +837,7 @@ async function main() {
       { o: 'Regime político e índice de democracia eleitoral', f: 'V-Dem (Varieties of Democracy), via Our World in Data', u: 'https://ourworldindata.org/grapher/political-regime' },
       { o: 'Religião predominante', f: 'Pew Research Center, via Our World in Data', u: 'https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation' },
       { o: 'Chefe de governo e partido', f: 'Wikidata', u: 'https://www.wikidata.org/' },
+      { o: 'Chefes de governo, partidos e poder de fato conferidos', f: 'Curadoria por país, com fontes e datas no perfil', u: null },
       { o: 'Espectro político (posição dos partidos)', f: 'Global Party Survey 2019 e ParlGov, ligados pelo Party Facts; Wikidata onde faltam', u: 'https://www.globalpartysurvey.org/' },
       { o: 'Produção e consumo de petróleo, gás e carvão', f: 'Energy Institute — Statistical Review of World Energy, via Our World in Data', u: 'https://ourworldindata.org/energy' },
       { o: 'Eletricidade por fonte e parcela de baixo carbono', f: 'Ember — Yearly Electricity Data, via Our World in Data', u: 'https://ember-energy.org/data/' },
