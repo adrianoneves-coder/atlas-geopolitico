@@ -19,18 +19,15 @@ _(máximo de 3 itens)_
 - **Como testar:** em 375 px, abrir um país e passar pelas abas, tocar nos "?" e em "Trocar camada", abrir Mais → Fontes; a 1280 px, conferir que nada mudou.
 - **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Opus 5.5 (conferência no navegador)
 
-## Prontas
-
 ### A-28 · Indicadores macro
 - **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.0
-Quatro camadas novas no grupo Economia, com o valor também no perfil do país: inflação (% ao ano), juros, dívida pública (% do PIB) e desemprego (% da força de trabalho).
-- [ ] Fonte pública registrada em `meta.fontes`. Ponto de partida: FMI (World Economic Outlook, pelo DataMapper) para inflação, dívida e desemprego, e Banco Mundial (WDI) para juros. Se outra fonte pública cobrir mais países, o PR diz qual e por quê.
-- [ ] Só anos com dado realizado: projeção do FMI fica de fora. Cada valor mostra fonte e ano.
-- [ ] País sem dado aparece sem cor, nunca com zero.
-- [ ] A escala de inflação e de juros não deixa os extremos (hiperinflação) apagarem a diferença entre os outros países.
-- [ ] Explicação "?" de cada camada, no padrão das que já existem.
-- [ ] `check-data.mjs` confere as quatro: faixa plausível e cobertura mínima.
-- [ ] Funciona em 375 e 1280 px.
+- **Branch:** `loop/a-28-indicadores-macro`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/48
+- **O que faz:** quatro camadas novas no grupo Economia (inflação, taxa básica de juros, dívida pública e desemprego), com seção "Macroeconomia" no perfil, linhas no comparador e "?" de cada uma; FMI WEO só com ano realizado, juros do BIS/BCE/FMI.
+- **Como testar:** Camadas → Inflação, Juros, Dívida e Desemprego; abrir Brasil, Alemanha e Venezuela e ver a seção Macroeconomia; aba Comparar. O PR traz três decisões para o dono (desemprego da OIT, juros do mês mais recente, limites das faixas).
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência no navegador); revisão do Codex pedida pela caixa (P-0005)
+
+## Prontas
 
 ### A-30 · Histórias guiadas
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.0
