@@ -46,10 +46,12 @@ Protótipo estático: sem backend, sem build, sem framework, sem dependências i
 
 A fila de trabalho é o `BACKLOG.md`. Cada volta do loop faz **uma** tarefa.
 
+O loop trabalha para a meta atual, escrita no topo do `BACKLOG.md` (hoje a versão 1.0, decidida pelo dono em 2026-12-02). Os itens da meta levam `**Meta:** 1.0` na linha do porte, e o rótulo continua no item quando ele vai para "Feito". Quando todos os itens da meta estiverem em "Feito", o loop para (`parado`, motivo "meta 1.0 concluída") e avisa o dono: o projeto fica em manutenção até ele definir a próxima meta. Item fora da meta só entra se o dono mover para "Prontas".
+
 ### Cada volta
 
 1. Conferir quantos itens estão em "Aguardando validação". Se forem 3, parar e avisar.
-2. Pegar o primeiro item de "Prontas" cujas dependências já estejam na `main`.
+2. Pegar o primeiro item de "Prontas" cujas dependências já estejam na `main`. Se todos os itens da meta estiverem em "Feito", parar e avisar (ver acima).
 3. Criar a branch `loop/<id>-<slug>` a partir da `main`.
 4. Implementar só o que o item pede, com o modelo do porte do item (ver "Equipe e modelos").
 5. Revisar com outro modelo e corrigir o que a revisão achar.
@@ -80,11 +82,14 @@ Quem implementa e quem revisa depende do porte anotado no item do backlog:
 
 | Porte | O que é | Implementa | Revisa |
 |---|---|---|---|
-| P | Mudança localizada, critérios objetivos | Sonnet 5.5 (`dev-p`) | Opus 5.5 (`revisor`) |
-| M | Funcionalidade com várias partes de interface | Opus 5.5 (`dev-m`) | Fable 5.2 (orquestradora) |
-| G | Dados de fonte nova, várias áreas ou decisão de arquitetura | Fable 5.2 (orquestradora) | Opus 5.5 (`revisor`) |
+| P | Mudança localizada, critérios objetivos | Sonnet 5.5 (`dev-p`) | Opus 5.5 (`revisor`, no modelo dele) |
+| M | Funcionalidade com várias partes de interface | Opus 5.5 (`dev-m`) | Sonnet 5.5 (`revisor`, com o modelo trocado) |
+| G | Dados de fonte nova, várias áreas ou decisão de arquitetura | Opus 5.5 (`dev-m`) | Sonnet 5.5 (`revisor`, com o modelo trocado) e Codex |
 | — | Só localizar código ou levantar fontes | Haiku 5.5 | — |
 
+- Divisão decidida pelo dono em 2026-12-02: o Opus faz as funcionalidades (M e G), o Sonnet só os ajustes pequenos (P) e o Codex a pesquisa de dados e fontes novas, além da segunda revisão dos PRs de porte G. O Fable só entra quando o dono pedir.
+- Pesquisa de dado novo (país por país, fonte que o Atlas ainda não usa) vira tarefa `C-xx` do Codex; a integração na interface é um item `A-xx` com "Depende de C-NN".
+- O `revisor` roda em Opus por padrão. Nos portes M e G ele é chamado com o modelo trocado para Sonnet, porque quem implementou foi o Opus e a revisão tem de ser de outro modelo.
 - Os agentes ficam em `.claude/agents/`. Se um deles não estiver disponível na sessão, usar a ferramenta de agentes com o modelo da tabela e o mesmo pedido.
 - O pedido para quem implementa leva: o texto do item, os critérios de aceite, os arquivos envolvidos e as convenções deste arquivo. Quem implementa não faz commit, não troca de branch e não mexe no `BACKLOG.md`.
 - Quem revisa recebe o diff e os critérios, não a conclusão de quem implementou.
@@ -129,6 +134,7 @@ O usuário também usa o Codex, outro agente de código. Ele faz as tarefas `C-x
 - O loop não executa tarefa `C-xx` e não mexe em `codex/entregas/`. Tarefa nova para o Codex: um arquivo `codex/C-NN-slug.md` completo (contexto, o que fazer, arquivos permitidos, formato da entrega, "pronto quando"), mais a linha na tabela de `codex/README.md` e em "Com o Codex" no `BACKLOG.md`. Arquivo de tarefa novo entra na `main` por PR, como código.
 - Tarefa do Codex só cria arquivos novos ou mexe em arquivos que o loop não toca. A integração com a interface é sempre um item `A-xx` com "Depende de C-NN", que só entra no loop quando o PR do Codex estiver na `main`. Exceção decidida pelo dono em 02/12/2026: C-07, C-08 e C-09 (antes A-14, A-15 e A-18, porte G) mexem no aplicativo, e as duas primeiras também na coleta de dados, com os arquivos liberados por escrito no arquivo da tarefa. Nesses PRs a orquestradora confere no navegador (1280 px e 375 px) antes de levar ao dono.
 - O que o Codex entrega é material a conferir, não dado pronto: antes de ir para `manual.json`, `conceitos.json` ou a interface, conferir as fontes por amostragem e registrar o que foi conferido.
+- O Codex roda por uma tarefa agendada no aplicativo dele (decisão do dono em 2026-12-02), com o texto de `codex/README.md`. Assim, pedido feito pela caixa e tarefa nova em `codex/` chegam até ele sem o dono copiar e colar nada. A orquestradora não precisa pedir ao dono para "rodar o Codex".
 - O Codex avisa pela caixa quando uma tarefa está pronta (pedido do tipo entrega, com a vez no Claude). A orquestradora revisa o PR contra o "pronto quando" do arquivo da tarefa e responde no próprio pedido: achados, ou "sem achados" com `--fechar`. A aprovação continua sendo do usuário.
 - PR do Codex em rascunho é tarefa em andamento: não entra em "Você está aprovando" até ele tirar do rascunho.
 - A linha da tarefa em "Com o Codex", no `BACKLOG.md`, acompanha o andamento, porque o painel lê dali: ao ver o PR em rascunho, trocar para "em andamento, PR N em rascunho"; ao receber o pedido de entrega, para "PR N aberto"; depois do merge, para "PR N mesclado em AAAA-MM-DD". O Codex não mexe no `BACKLOG.md`.
@@ -157,7 +163,7 @@ Vale para tarefa que levanta dados de muitos países na web, dividida entre vár
 - "Fonte oficial" é só o site do próprio governo, parlamento ou órgão eleitoral do país. Fonte de governo estrangeiro (como o diretório World Leaders da CIA) não conta como oficial, e o relatório diz quantos países dependem dela.
 - Site oficial que não abre para leitura automática se confere pelo navegador. Verificação anti-robô não se contorna: registrar e tentar outra fonte oficial.
 - Ordem: juntar os lotes, revisar os dados com outro modelo, corrigir, e só então escrever o relatório. As listas e as contagens do relatório saem do arquivo final por script, que também confere os números citados no texto.
-- Modelos: redação do relatório em Sonnet 5.5; revisão dos dados e do relatório em Opus 5.5, com segunda passada quando a primeira mudar os dados; conferência no navegador pela orquestradora.
+- Modelos: redação do relatório em Sonnet 5.5; revisão dos dados e do relatório em Sonnet 5.5 (`revisor`, com o modelo trocado), com segunda passada quando a primeira mudar os dados; conferência no navegador pela orquestradora.
 - A conferência antes de integrar (ver "Codex") é feita pelo navegador e começa pelos países em que o dado novo contradiz o que o Atlas mostra.
 
 ### Sessões em paralelo

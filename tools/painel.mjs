@@ -270,7 +270,7 @@ for (const proj of PROJETOS) {
     tarefas.push({
       chave, projeto: proj.nome, id: it.id, titulo: it.titulo, situacao: it.situacao,
       ordem: it.situacao === 'Na fila' ? it.ordem : null,
-      porte: c['Porte'] || null, modelo: c['Modelo'] || implementador(c['Feito por']),
+      porte: c['Porte'] || null, modelo: c['Modelo'] || implementador(c['Feito por']), meta: c['Meta'] || null,
       depende: it.deps.join(', ') || null, criterios: it.criterios || null, resumo, link: pr,
       quem: 'Claude',
       espera: it.situacao !== 'Na fila' ? null : faltam(it).length ? `espera ${lista(faltam(it))}` : 'pronta para começar',
@@ -349,12 +349,15 @@ for (const proj of PROJETOS) {
 
   // tarefas do outro agente (Codex): entram na contagem do projeto, fora da fila do loop.
   // A que já teve o PR mesclado conta como entregue; as outras seguem "Com o Codex".
+  // tarefa do Codex de que depende um item da meta entra na meta também (ex.: a C-10, da A-31)
+  const metaDe = new Map();
+  for (const it of itens) if (it.campos['Meta']) for (const d of it.deps) if (!metaDe.has(d)) metaDe.set(d, it.campos['Meta']);
   for (const x of codex) {
     const a = cdx.get(x.id), chave = `${proj.nome} · ${x.id}`, feita = a.andamento === 'feita';
     tarefas.push({
       chave, projeto: proj.nome, id: x.id, titulo: x.titulo, situacao: feita ? 'Entregue' : SECAO_CODEX, ordem: feita ? null : x.ordem,
       // em "Quem faz o quê", a tarefa do Codex que o Claude fez não conta para o Codex nem se mistura com os modelos das A-xx
-      porte: null, modelo: a.feito_por === 'Claude' ? 'Claude, em tarefa do Codex' : 'Codex', depende: null, criterios: null, resumo: x.situacao,
+      porte: null, modelo: a.feito_por === 'Claude' ? 'Claude, em tarefa do Codex' : 'Codex', meta: metaDe.get(x.id) || null, depende: null, criterios: null, resumo: x.situacao,
       link: repo ? `${repo}/blob/main/${x.arquivo}` : null,
       quem: 'Codex', espera: feita ? null : x.situacao,
       aberto: a.andamento === 'parada' ? x.situacao.replace(/^parada:\s*/i, 'Parada: ').replace(/\.?$/, '.') : null,
