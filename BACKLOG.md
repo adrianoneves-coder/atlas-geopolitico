@@ -11,19 +11,15 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-## Prontas
-
 ### A-24 · Celular: letra e toque mínimos
 - **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** 1.0
-Passada final de medidas, depois que as telas novas existirem (pontos D3 e D9).
-- [ ] Abaixo de 900 px, nenhum texto visível tem menos de 12 px (no diagnóstico havia 40 trechos entre 10 e 11,5 px) e o texto corrido tem pelo menos 15 px.
-- [ ] Nenhum botão, aba, linha de lista ou campo tem menos de 44 px de altura. O "?" mantém o desenho pequeno, com área de toque de pelo menos 44 px.
-- [ ] A conferência é feita por medição no navegador em 375 × 812, nas telas Globo, Camadas, Ranking, Buscar e Mais e em todas as abas do país, e o resultado da medição vai no PR.
-- [ ] Acima de 900 px os tamanhos não mudam.
-- [ ] Depende de A-19.
-- [ ] Depende de A-20.
-- [ ] Depende de A-22.
-- [ ] Depende de A-23.
+- **Branch:** `loop/a-24-letra-toque`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/47
+- **O que faz:** no celular, nenhum texto fica abaixo de 12 px, as explicações ficam em 15 px e todo botão, aba e link de fonte tem área de toque de 44 px; no computador nada muda.
+- **Como testar:** em 375 px, abrir um país e passar pelas abas, tocar nos "?" e em "Trocar camada", abrir Mais → Fontes; a 1280 px, conferir que nada mudou.
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Opus 5.5 (conferência no navegador)
+
+## Prontas
 
 ### A-28 · Indicadores macro
 - **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.0
