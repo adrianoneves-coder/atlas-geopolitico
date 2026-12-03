@@ -1006,7 +1006,9 @@
   ];
   const telasPrincipais = new Set(abasCelular.map(([id]) => id));
   const voltarHTML = '<header class="mobile-voltar"><button type="button" class="chip-btn" data-mobile-voltar>← Voltar</button></header>';
-  let tela = 'globo', abaAtual = 'globo', offsetY = 0, fontesDesktopAbertas = false;
+  let tela = 'globo', abaAtual = 'globo', offsetY = 0, fontesDesktopAbertas = false, historiasDesktopAbertas = false;
+  // telas que abrem a partir de Mais, com botão de voltar
+  const telasDeMais = new Set(['fontes', 'historias']);
   let globoPausado = false;
 
   function prepararCelular() {
@@ -1032,7 +1034,9 @@
       observarGlobo.observe($('#mobile-cartao'));
     }
     fontesDesktopAbertas = !$('#fontes').hidden;
+    historiasDesktopAbertas = !$('#historias').hidden;
     $('#btn-fontes').removeAttribute('aria-pressed');
+    $('#btn-historias').removeAttribute('aria-pressed');
     $('#mobile-buscar').append(campo.closest('.search'), lista);
     lista.removeAttribute('style');
   }
@@ -1045,9 +1049,12 @@
       delete document.body.dataset.tela;
       $('#fontes').hidden = !fontesDesktopAbertas;
       $('#btn-fontes').setAttribute('aria-pressed', String(fontesDesktopAbertas));
+      $('#historias').hidden = !historiasDesktopAbertas;
+      $('#btn-historias').setAttribute('aria-pressed', String(historiasDesktopAbertas));
     }
     fecharLista();
     renderFontes();
+    renderHistorias();
     if (!ap) applyHash();
     else if (mobile.matches) {
       const q = new URLSearchParams(location.hash.slice(1));
@@ -1060,9 +1067,11 @@
     if (tela === 'buscar' && destino !== tela) { fecharLista(); campo.blur(); }
     if (destino === 'pais' && tela !== 'pais' && !restaurando) state.tab = 'perfil';   // a página do país abre no Resumo
     tela = destino;
-    abaAtual = telasPrincipais.has(destino) ? destino : destino === 'fontes' ? 'mais' : origem;
+    abaAtual = telasPrincipais.has(destino) ? destino : telasDeMais.has(destino) ? 'mais' : origem;
     document.body.dataset.tela = tela;
     $('#fontes').hidden = tela !== 'fontes';
+    $('#historias').hidden = tela !== 'historias';
+    if (tela === 'historias') prepararHistorias();
     $('#mobile-nav').querySelectorAll('button').forEach(b => {
       if (b.dataset.mobileTela === abaAtual) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
@@ -1074,7 +1083,7 @@
     mostrarTela(destino);
     if (state.sel) select(null, { substituir });
     else { renderRight(); syncHash(substituir); }
-    if (destino === 'fontes') $('#fontes [data-mobile-voltar]').focus({ preventScroll: true });
+    if (telasDeMais.has(destino)) $(`#${destino} [data-mobile-voltar]`).focus({ preventScroll: true });
   }
 
   function voltarTela() {
@@ -1091,7 +1100,7 @@
 
   function telaDoLink(q, pais) {
     const pedido = q.get('tela');
-    if (telasPrincipais.has(pedido) || pedido === 'fontes') return pedido;
+    if (telasPrincipais.has(pedido) || telasDeMais.has(pedido)) return pedido;
     return pais || q.has('territorio') ? 'pais' : 'globo';
   }
 
@@ -1566,6 +1575,8 @@
     // Com "sem" no link (mesmo "nenhum"), vale ao pé da letra em qualquer largura; sem ele, vale o padrão da largura.
     const sem = q.has('sem') ? q.get('sem').split(',') : null;
     const padrao = marcadoresPadrao();
+    // história do link: abre por cima do estado acima quando o globo estiver pronto
+    const historia = NOME_ROTEIRO.test(q.get('historia') || '') ? q.get('historia') : null;
     restaurando = true;
     cmpEscolhendo = null;
     try {
@@ -1593,8 +1604,15 @@
     if (aguardaMapa) return;
     // No computador, preserva a rota recebida de um celular, sem aplicá-la aos painéis.
     const rotaDesktop = q.has('tela') ? destino : null;
-    const h = hashNow(rotaDesktop, q.get('territorio'));
+    let h = hashNow(rotaDesktop, q.get('territorio'));
+    if (historia) h = comHistoria(h, historia);
     if (h !== location.hash) history.replaceState(history.state, '', urlDe(h));
+    if (historia && globe && !ap && !apCarregando) {
+      apresentar(historia).then(ok => {
+        // história que não abriu (nome errado, arquivo faltando): sai do link
+        if (!ok && !ap && !apCarregando && /(^#|&)historia=/.test(location.hash)) history.replaceState(history.state, '', urlDe(semHistoria(location.hash)));
+      });
+    }
   }
 
   /* ---------------------------------------------------------------- eventos */
@@ -1776,24 +1794,31 @@
     if (mobile.matches) { irTela('fontes'); return; }
     const box = $('#fontes'); box.hidden = !box.hidden;
     e.currentTarget.setAttribute('aria-pressed', String(!box.hidden));
+    if (!box.hidden) alternarHistorias(false);   // as duas listas abrem no mesmo lugar
   });
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (mobile.matches) {
-      if (tela === 'pais' || tela === 'fontes') voltarTela();
+      if (tela === 'pais' || telasDeMais.has(tela)) voltarTela();
       else if (cartaoAberto()) fecharCartao();
       return;
     }
-    if (!$('#fontes').hidden) { $('#fontes').hidden = true; $('#btn-fontes').setAttribute('aria-pressed', 'false'); }
+    if (!$('#historias').hidden) alternarHistorias(false);
+    else if (!$('#fontes').hidden) { $('#fontes').hidden = true; $('#btn-fontes').setAttribute('aria-pressed', 'false'); }
     else if (state.sel) select(null);
   });
 
   /* ------------------------------------------------------- modo apresentação
-     Roteiro em data/roteiros/<nome>.json: { titulo, passos: [{ pais, camada, texto, duracao }] }.
-     pais: código de duas letras ou null (visão geral). texto aceita {pais} e {valor}, trocados pelos dados do Atlas:
-     o roteiro nunca traz número escrito à mão. Os passos não mexem no link nem no histórico. */
-  let ap = null;            // apresentação em curso: { passos, i, antes, timer, inicio, restante, pausado, fim }
+     Roteiro (história) em data/roteiros/<nome>.json: { titulo, resumo, passos: [{ pais, camada, texto, duracao, marcadores }] }.
+     pais: código de duas letras ou null (visão geral). texto aceita {pais} e {valor} (do país do passo) e {pais:XX} e {valor:XX}
+     (de outro país, na camada do passo), trocados pelos dados do Atlas: o roteiro nunca traz número escrito à mão.
+     marcadores (opcional): lista dos marcadores ligados a partir desse passo (ex.: ["garg"]); sem ela, valem os de antes da história.
+     A lista de histórias, na ordem em que aparecem, fica em data/roteiros/index.json: { historias: [nomes] }.
+     Só a abertura da história entra no link (#...&historia=<nome>); os passos não mexem no link nem no histórico. */
+  let ap = null;            // apresentação em curso: { nome, passos, i, antes, timer, inicio, restante, pausado, fim }
   let apCarregando = false;
+  const NOME_ROTEIRO = /^[\w-]+$/;
+  const roteiros = new Map();   // nome -> roteiro já baixado
   // ano do dado de cada camada (só as que guardam o ano por país em p.ano)
   const ANO_CAMADA = { gdp: 'gdp', gdppc: 'gdppc', mcap: 'mcap', saldo: 'exp', comb: 'comb', rel: 'rel', alin: 'alin', risco: 'risco', mil: 'mil', milpib: 'milPct', regime: 'regime', dem: 'dem', corr: 'corr' };
   const apBox = $('#apres'), apMsg = $('#apres-msg');
@@ -1805,27 +1830,39 @@
     apMsgTimer = setTimeout(() => { apMsg.hidden = true; }, 6000);
   }
 
-  // Confere o roteiro. Passo com país ou camada desconhecidos é pulado com aviso no console.
-  function apPassos(rot) {
+  // Confere o roteiro. Passo com país ou camada desconhecidos é pulado com aviso no console (quieto: sem aviso, para a lista).
+  const MARCA = /\{(pais|valor)(?::([A-Za-z]{2}))?\}/g;
+  function apPassos(rot, quieto = false) {
     if (!rot || typeof rot !== 'object' || !Array.isArray(rot.passos)) return null;
+    const avisar = m => { if (!quieto) console.warn(m); };
     const ok = [];
+    let marcadores = null;   // valem do passo em que aparecem em diante
     rot.passos.forEach((s, n) => {
       const pais = s && s.pais != null ? String(s.pais).toUpperCase() : null;
-      if (!s || typeof s !== 'object') { console.warn(`Roteiro: passo ${n + 1} inválido, pulado.`); return; }
-      if (pais && !byA2.has(pais)) { console.warn(`Roteiro: passo ${n + 1} tem país desconhecido (${s.pais}), pulado.`); return; }
-      if (!layerById[s.camada]) { console.warn(`Roteiro: passo ${n + 1} tem camada desconhecida (${s.camada}), pulado.`); return; }
+      if (!s || typeof s !== 'object') { avisar(`Roteiro: passo ${n + 1} inválido, pulado.`); return; }
+      if (Array.isArray(s.marcadores)) {
+        marcadores = s.marcadores.filter(id => OVERLAYS.some(o => o.id === id));
+        if (marcadores.length !== s.marcadores.length) avisar(`Roteiro: passo ${n + 1} tem marcador desconhecido, ignorado.`);
+      }
+      if (pais && !byA2.has(pais)) { avisar(`Roteiro: passo ${n + 1} tem país desconhecido (${s.pais}), pulado.`); return; }
+      if (!layerById[s.camada]) { avisar(`Roteiro: passo ${n + 1} tem camada desconhecida (${s.camada}), pulado.`); return; }
+      const texto = typeof s.texto === 'string' ? s.texto : '';
+      for (const [, , cod] of texto.matchAll(MARCA)) if (cod && !byA2.has(cod.toUpperCase())) avisar(`Roteiro: passo ${n + 1} cita país desconhecido (${cod}).`);
       const d = Number(s.duracao);
-      ok.push({ pais, camada: s.camada, texto: typeof s.texto === 'string' ? s.texto : '', duracao: Math.max(2, Number.isFinite(d) ? d : 6) });
+      ok.push({ pais, camada: s.camada, texto, duracao: Math.max(2, Number.isFinite(d) ? d : 6), marcadores });
     });
     return ok.length ? ok : null;
   }
 
   function apTexto(s) {
-    const p = s.pais ? byA2.get(s.pais) : null, lay = layerById[s.camada];
-    const v = p ? lay.get(p) : null;
-    return s.texto
-      .replace(/\{pais\}/g, p ? p.nome : '')
-      .replace(/\{valor\}/g, !p ? '' : v == null || Number.isNaN(v) ? 'sem dado' : lay.fmt(v, p));
+    const lay = layerById[s.camada];
+    return s.texto.replace(MARCA, (_, campo, cod) => {
+      const p = cod ? byA2.get(cod.toUpperCase()) : s.pais ? byA2.get(s.pais) : null;
+      if (!p) return '';
+      if (campo === 'pais') return p.nome;
+      const v = lay.get(p);
+      return v == null || Number.isNaN(v) ? 'sem dado' : lay.fmt(v, p);
+    });
   }
 
   // régua de cores da camada, com os rótulos das pontas (a mesma escala da legenda)
@@ -1880,6 +1917,9 @@
     const s = ap.passos[ap.i];
     ap.restante = s.duracao * 1000;
     state.layer = s.camada; state.tab = 'perfil';
+    // marcadores do passo (os de antes da história, se o roteiro não disser)
+    state.show = s.marcadores ? Object.fromEntries(OVERLAYS.map(o => [o.id, s.marcadores.includes(o.id)])) : { ...ap.antes.show };
+    updateOverlays();
     if (s.pais) selectA2(s.pais);   // select já para a rotação e voa até o país
     else { select(null); globe.pointOfView(home(), 900); }
     apRender();
@@ -1899,27 +1939,37 @@
     $('.ap-estado', apBox).textContent = ap.pausado ? 'Pausado' : '';
   }
 
-  async function apresentar(nome = 'exemplo') {
+  // Baixa o roteiro uma vez (a lista de histórias e a apresentação usam o mesmo).
+  async function lerRoteiro(nome) {
+    if (roteiros.has(nome)) return roteiros.get(nome);
+    const r = await fetch(`data/roteiros/${nome}.json`, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const rot = await r.json();
+    roteiros.set(nome, rot);
+    return rot;
+  }
+
+  // O link da história é o link de antes com historia=<nome> no fim.
+  const semHistoria = h => { const q = h.replace(/^#/, '').split('&').filter(x => x && !x.startsWith('historia=')); return q.length ? '#' + q.join('&') : ''; };
+  const comHistoria = (h, nome) => { const b = semHistoria(h); return `${b || '#'}${b ? '&' : ''}historia=${nome}`; };
+
+  async function apresentar(nome) {
     if (ap || apCarregando) return false;
     if (!globe) { apAviso('O globo ainda não carregou. Tente de novo em instantes.'); return false; }
-    if (!/^[\w-]+$/.test(String(nome))) { apAviso('Nome de roteiro inválido.'); return false; }
+    if (!NOME_ROTEIRO.test(String(nome))) { apAviso('Nome de história inválido.'); return false; }
     apCarregando = true;
     let rot;
-    try {
-      const r = await fetch(`data/roteiros/${nome}.json`, { cache: 'no-cache' });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      rot = await r.json();
-    } catch (err) {
-      console.error('Roteiro de apresentação:', err);
-      apAviso('Não consegui carregar o roteiro da apresentação.');
+    try { rot = await lerRoteiro(nome); } catch (err) {
+      console.error('História:', err);
+      apAviso('Não consegui carregar esta história.');
       return false;
     } finally { apCarregando = false; }
     const passos = apPassos(rot);
-    if (!passos) { apAviso('O roteiro da apresentação é inválido ou não tem passos válidos.'); return false; }
+    if (!passos) { apAviso('A história é inválida ou não tem passos válidos.'); return false; }
 
     // como estava antes, para voltar igual ao sair
     const antes = { bloco: state.bloco, layer: state.layer, sel: state.sel, tab: state.tab, cmp: state.cmp, show: { ...state.show }, spin: state.spin,
-      rkTodos: state.rkTodos, pov: globe.pointOfView(), hash: location.hash, foco: document.activeElement };
+      rkTodos: state.rkTodos, pov: globe.pointOfView(), hash: semHistoria(location.hash), foco: document.activeElement };
     fecharLista(); campo.blur(); apMsg.hidden = true;
     if (!apBox.firstChild) {
       apBox.innerHTML = `<div class="ap-texto" aria-live="polite"></div>
@@ -1931,12 +1981,17 @@
             <button type="button" class="ap-btn" data-ap="sair" aria-label="Sair da apresentação (Esc)">✕</button></div></div>
         <div class="ap-prog" aria-hidden="true"><i></i></div>`;
     }
-    ap = { titulo: typeof rot.titulo === 'string' ? rot.titulo : '', passos, i: 0, antes, timer: 0, inicio: 0, restante: 0, pausado: false, fim: false };
+    const titulo = typeof rot.titulo === 'string' ? rot.titulo : '';
+    ap = { nome, titulo, passos, i: 0, antes, timer: 0, inicio: 0, restante: 0, pausado: false, fim: false };
+    apBox.setAttribute('aria-label', titulo ? `História: ${titulo}` : 'Apresentação');
     apBox.hidden = false;
     document.body.classList.add('apresentando');
     state.bloco = null;   // o roteiro mostra a camada sem destaque de bloco (volta ao sair)
     setSpin(false);
     apIr(0);
+    // a abertura da história entra no link sem criar entrada no histórico (voltar do navegador sai dela, como antes)
+    const h = comHistoria(antes.hash, nome);
+    if (location.hash !== h) history.replaceState(history.state, '', urlDe(h));
     return true;
   }
 
@@ -1964,7 +2019,6 @@
     if (a.foco && a.foco.isConnected && a.foco !== document.body) a.foco.focus();
   }
 
-  $('#btn-apres').addEventListener('click', () => apresentar('exemplo'));
   apBox.addEventListener('mousedown', e => { if (e.target.closest('[data-ap]')) e.preventDefault(); });   // clique não deixa foco no botão
   apBox.addEventListener('click', e => {
     const b = e.target.closest('[data-ap]');
@@ -1977,7 +2031,9 @@
   addEventListener('keydown', e => {
     if (!ap) {
       if ((e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !emCampo(e.target) && $('#conceito').hidden) {
-        e.preventDefault(); apresentar('exemplo');
+        e.preventDefault();
+        if (mobile.matches) irTela('historias');
+        else alternarHistorias($('#historias').hidden, true);
       }
       return;
     }
@@ -1990,8 +2046,85 @@
     else if (!e.repeat) apPausa();
   }, true);
   addEventListener('keyup', e => { if (ap && (e.key === ' ' || e.key === 'Spacebar')) { e.preventDefault(); e.stopPropagation(); } }, true);
-  // voltar/avançar do navegador durante a apresentação: sai dela e deixa o link novo valer
-  addEventListener('popstate', () => { if (ap) apSair(false); });
+  // voltar/avançar do navegador durante a apresentação: sai dela e deixa o link novo valer.
+  // Roda antes do applyHash: uma entrada do histórico que guardou historia= (avançar depois de voltar) não reabre a história sozinha;
+  // só o link aberto ao carregar a página abre a história.
+  addEventListener('popstate', () => {
+    if (ap) apSair(false);
+    if (/(^#|&)historia=/.test(location.hash)) history.replaceState(history.state, '', urlDe(semHistoria(location.hash)));
+  });
+
+  /* -------------------------------------------------------------- histórias
+     Lista das histórias guiadas: no computador abre sob a barra de cima (como as Fontes); no celular, como tela a partir de Mais.
+     Título e resumo vêm de cada roteiro; a ordem, do índice. Escolher uma história abre o modo apresentação nela. */
+  let hiLista = null, hiErro = false, hiCarga = null;   // hiLista: [{ nome, titulo, resumo, passos, segundos }]
+
+  function carregarHistorias() {
+    if (hiLista) return Promise.resolve();
+    if (!hiCarga) {
+      hiErro = false;
+      hiCarga = (async () => {
+        const r = await fetch('data/roteiros/index.json', { cache: 'no-cache' });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const idx = await r.json();
+        const nomes = (Array.isArray(idx && idx.historias) ? idx.historias : []).filter(n => typeof n === 'string' && NOME_ROTEIRO.test(n));
+        const itens = await Promise.all(nomes.map(async nome => {
+          try {
+            const rot = await lerRoteiro(nome), passos = apPassos(rot, true);
+            if (!passos) { console.warn(`História "${nome}" sem passos válidos, fora da lista.`); return null; }
+            return { nome, titulo: typeof rot.titulo === 'string' && rot.titulo ? rot.titulo : nome, resumo: typeof rot.resumo === 'string' ? rot.resumo : '',
+              passos: passos.length, segundos: passos.reduce((t, s) => t + s.duracao, 0) };
+          } catch (err) { console.warn(`História "${nome}" não carregou:`, err); return null; }
+        }));
+        hiLista = itens.filter(Boolean);
+      })().catch(err => { console.error('Lista de histórias:', err); hiErro = true; }).finally(() => { hiCarga = null; });
+    }
+    return hiCarga;
+  }
+
+  function hiCorpoHTML() {
+    if (hiErro) return '<p class="hint">Não consegui carregar a lista de histórias. Tente abrir de novo em instantes.</p>';
+    if (!hiLista) return '<p class="hi-carregando">Carregando…</p>';
+    if (!hiLista.length) return '<p class="hint">Nenhuma história disponível.</p>';
+    return `<ul class="hi-lista">${hiLista.map(h => `<li><button type="button" class="hi-item" data-historia="${esc(h.nome)}">
+        <b>${esc(h.titulo)}</b>${h.resumo ? `<span>${esc(h.resumo)}</span>` : ''}
+        <small>${h.passos} passos · cerca de ${Math.max(1, Math.round(h.segundos / 60))} min</small></button></li>`).join('')}</ul>`;
+  }
+  function renderHistorias() {
+    const ajuda = mobile.matches ? 'Os botões da faixa de baixo voltam, avançam e saem.' : 'As setas voltam e avançam, o espaço pausa e o Esc sai.';
+    $('#historias').innerHTML = `${mobile.matches ? voltarHTML : ''}<h2 id="historias-t">Histórias</h2>
+      <p class="sub">O globo anda sozinho, passo a passo, com os números do Atlas. ${ajuda}</p>
+      <div class="hi-corpo">${hiCorpoHTML()}</div>`;
+  }
+  // Carrega a lista (uma vez) e a mostra; focar: põe o foco na primeira história (aberta pela tecla P).
+  function prepararHistorias(focar = false) {
+    const carga = carregarHistorias(), corpo = $('#historias .hi-corpo');
+    if (corpo && !hiLista) corpo.innerHTML = hiCorpoHTML();   // "Carregando…" até a resposta
+    carga.then(() => {
+      const c = $('#historias .hi-corpo');
+      if (c) c.innerHTML = hiCorpoHTML();
+      if (focar && !$('#historias').hidden) $('#historias [data-historia]')?.focus();
+    });
+  }
+  // Computador: abre ou fecha a lista sob a barra de cima (fecha as Fontes, que abrem no mesmo lugar).
+  function alternarHistorias(abrir, focar = false) {
+    const box = $('#historias');
+    if (!abrir && box.contains(document.activeElement)) $('#btn-historias').focus();   // o foco não some com a lista
+    box.hidden = !abrir;
+    $('#btn-historias').setAttribute('aria-pressed', String(abrir));
+    if (abrir) {
+      $('#fontes').hidden = true; $('#btn-fontes').setAttribute('aria-pressed', 'false');
+      prepararHistorias(focar);
+    }
+  }
+  $('#btn-historias').addEventListener('click', () => {
+    if (mobile.matches) irTela('historias');
+    else alternarHistorias($('#historias').hidden);
+  });
+  $('#historias').addEventListener('click', e => {
+    const b = e.target.closest('[data-historia]');
+    if (b) apresentar(b.dataset.historia);
+  });
 
   /* ----------------------------------------------- explicação dos indicadores */
   /* O "?" abre um diálogo com o que o indicador mede, como ler, os limites e a fonte.
@@ -2042,6 +2175,7 @@
   /* ------------------------------------------------------------------- boot */
   if (mobile.matches) prepararCelular();
   renderFontes();
+  renderHistorias();
   applyHash();   // camada, marcadores, país e tela do link já valem para a primeira pintura
   mobile.addEventListener('change', ajustarLargura);
   $('#btn-spin').setAttribute('aria-pressed', String(state.spin));

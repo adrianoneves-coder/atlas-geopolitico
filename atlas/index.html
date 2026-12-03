@@ -71,9 +71,11 @@
     <button id="btn-spin" class="chip-btn" type="button" aria-pressed="true">Girar</button>
     <button id="btn-reset" class="chip-btn" type="button">Visão geral</button>
     <button id="btn-fontes" class="chip-btn" type="button" aria-pressed="false">Fontes</button>
-    <button id="btn-apres" class="chip-btn" type="button" title="Apresentar (tecla P)">Apresentar</button>
+    <button id="btn-historias" class="chip-btn" type="button" aria-pressed="false" aria-controls="historias" title="Histórias guiadas (tecla P)">Histórias</button>
   </div>
   <section id="fontes" class="panel" hidden></section>
+  <!-- lista de histórias guiadas (o conteúdo vem de data/roteiros/ pelo app.js) -->
+  <section id="historias" class="panel" aria-labelledby="historias-t" hidden></section>
   <!-- explicação de um indicador, aberta pelo botão "?" -->
   <div id="conceito-fundo" hidden></div>
   <section id="conceito" class="panel" role="dialog" aria-modal="true" aria-labelledby="conceito-t" hidden></section>
