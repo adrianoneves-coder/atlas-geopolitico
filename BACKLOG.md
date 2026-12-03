@@ -27,15 +27,15 @@ _(máximo de 3 itens)_
 - **Como testar:** Camadas → Inflação, Juros, Dívida e Desemprego; abrir Brasil, Alemanha e Venezuela e ver a seção Macroeconomia; aba Comparar. O PR traz três decisões para o dono (desemprego da OIT, juros do mês mais recente, limites das faixas).
 - **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência no navegador); revisão do Codex pedida pela caixa (P-0005)
 
-## Prontas
-
 ### A-30 · Histórias guiadas
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.0
-Uma lista de histórias que move o globo passo a passo, usando o modo apresentação que já existe.
-- [ ] Um botão "Histórias" (no computador, na barra de cima; no celular, em Mais) abre a lista com título e uma linha de resumo de cada roteiro de `atlas/data/roteiros/`.
-- [ ] Pelo menos três histórias prontas, sobre temas que o Atlas já mostra (por exemplo, gargalos de petróleo, gasto militar, democracia). Nenhum número escrito à mão: os valores vêm do `data.js`, como no modo apresentação.
-- [ ] O link compartilhável abre direto numa história.
-- [ ] Funciona em 375 e 1280 px.
+- **Branch:** `loop/a-30-historias`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/49
+- **O que faz:** botão "Histórias" (barra de cima no computador, Mais no celular) com três histórias guiadas (gargalos do petróleo, gasto militar, democracia), valores do data.js e link `#historia=<nome>`.
+- **Como testar:** Mais → Histórias no celular, ou o botão/tecla P no computador; escolher uma, usar ‹ › e sair; abrir `#historia=gargalos-petroleo`.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência no navegador)
+
+## Prontas
 
 ### A-29 · Série histórica no perfil
 - **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.0
