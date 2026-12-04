@@ -299,9 +299,9 @@
   },
   "divida": {
     "titulo": "Dívida pública",
-    "oQueMede": "Tudo o que o governo geral (governo central, estados, municípios e previdência pública) deve, em percentual do PIB: títulos, empréstimos e outras obrigações. É a dívida bruta, sem descontar o que o governo tem a receber.",
+    "oQueMede": "Quanto o governo deve, em percentual do PIB: títulos, empréstimos e outras obrigações, sem descontar o que ele tem a receber. O FMI mira o governo geral (governo central, estados, municípios e previdência), mas em muitos países só tem o governo central.",
     "comoLer": "Quanto maior, mais a dívida pesa em relação ao tamanho da economia. O Brasil devia 93% do PIB em 2025; o Japão, 214% em 2024. O mapa usa faixas; a última é acima de 150% do PIB.",
-    "limites": "Dívida alta não quer dizer risco alto: pesam também os juros, o prazo, a moeda e quem é o credor. O que entra em \"governo geral\" varia um pouco entre países. Só entram anos que o FMI marca como dado realizado; as projeções ficam de fora.",
+    "limites": "Dívida alta não quer dizer risco alto: pesam juros, prazo, moeda e credor. A abrangência varia: em cerca de 4 de cada 10 países do mapa o FMI só tem o governo central, e em outros entram estatais ou dívida garantida. A comparação é aproximada. Projeções ficam de fora.",
     "fonte": {
       "nome": "FMI — World Economic Outlook, outubro de 2026 (GGXWDG_NGDP)",
       "url": "https://data.imf.org/en/datasets/IMF.RES:WEO"

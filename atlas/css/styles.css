@@ -333,6 +333,8 @@ button, input, select { font: inherit; color: inherit; }
 .cmp-line .bar.a { background: var(--series-a); }
 .cmp-line .bar.b { background: var(--series-b); }
 .cmp-line .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+/* ano e fonte de cada valor (indicadores macro): linha miúda embaixo do número */
+.cmp-nota { display: block; white-space: normal; font-size: 11px; font-weight: 400; line-height: 1.25; color: var(--text-2); }
 
 /* tooltip do globo */
 .tip { font: 12px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); max-width: 250px; }
@@ -568,6 +570,7 @@ body.apresentando #globe { pointer-events: none; }
   .cmp-line .num { grid-row: 1; font-size: 14px; font-weight: 650; }
   .cmp-line.a .num { grid-column: 1; text-align: left; color: var(--series-a); }
   .cmp-line.b .num { grid-column: 3; text-align: right; color: var(--series-b); }
+  .cmp-nota { font-size: 12px; }   /* mínimo de letra no celular */
 
   /* Busca do segundo país, embutida na aba */
   #mobile-pais .cmp-busca-top { display: flex; gap: 8px; align-items: center; }

@@ -862,8 +862,11 @@
     const metr = [
       ['PIB nominal', p => p.gdp, usd], ['PIB per capita', p => p.gdppc, usdPc], ['Valor da bolsa', p => p.mcap, usd],
       ['População', p => p.pop, popFmt], ['Exportações', p => p.exp, usd], ['Importações', p => p.imp, usd],
-      ['Inflação', p => p.infl, pct1], ['Taxa básica de juros', p => p.juros, v => `${nf(v, 2)}%`],
-      ['Dívida pública (% do PIB)', p => p.divida, pct1], ['Desemprego', p => p.desemp, desempFmt],
+      // indicadores macro: cada valor leva o ano e a fonte, porque os países podem estar em anos diferentes
+      ['Inflação', p => p.infl, pct1, p => `${p.ano.infl} · FMI`],
+      ['Taxa básica de juros', p => p.juros, v => `${nf(v, 2)}%`, p => `${p.ano.juros} · ${p.jurosF}`],
+      ['Dívida pública (% do PIB)', p => p.divida, pct1, p => `${p.ano.divida} · FMI`],
+      ['Desemprego', p => p.desemp, desempFmt, p => `${p.ano.desemp} · FMI`],
       ['Índice de democracia eleitoral', p => p.dem, v => nf(v, 2)],
       ['Risco de tensão política', p => p.risco, v => `${v}/100`],
       ...GOV_Q.map(([k, nome]) => [nome, p => p[k], v => `${v}/100`]),
@@ -872,10 +875,10 @@
       ['Combustíveis nas exportações', p => p.comb ? p.comb.xPct : null, v => `${nf(v, v < 10 ? 1 : 0)}%`],
       ['Eletricidade de baixo carbono', limpaDe, v => `${v}%`],
     ];
-    const line = (cls, v, max, fmt) => `<div class="cmp-line ${cls}"><span>${v == null ? '' : `<span class="bar ${cls}" style="display:block;width:${Math.max(0, v / max * 100).toFixed(1)}%"></span>`}</span><span class="num">${v == null ? '—' : esc(fmt(v))}</span></div>`;
-    const rows = metr.map(([nome, get, fmt]) => {
+    const line = (cls, v, max, fmt, nota) => `<div class="cmp-line ${cls}"><span>${v == null ? '' : `<span class="bar ${cls}" style="display:block;width:${Math.max(0, v / max * 100).toFixed(1)}%"></span>`}</span><span class="num">${v == null ? '—' : esc(fmt(v))}${v != null && nota ? `<small class="cmp-nota">${esc(nota)}</small>` : ''}</span></div>`;
+    const rows = metr.map(([nome, get, fmt, nota]) => {
       const va = get(a), vb = get(b), max = Math.max(va || 0, vb || 0) || 1;
-      return `<div class="cmp-row"><div class="lbl">${esc(nome)}</div>${line('a', va, max, fmt)}${line('b', vb, max, fmt)}</div>`;
+      return `<div class="cmp-row"><div class="lbl">${esc(nome)}</div>${line('a', va, max, fmt, nota && va != null && nota(a))}${line('b', vb, max, fmt, nota && vb != null && nota(b))}</div>`;
     }).join('');
     const mark = (cls, v) => v == null ? '' : `<span class="mark ${cls}" style="left:${((v + 1) / 2 * 100).toFixed(1)}%"></span>`;
     const duo = (nome, key, polos, lab) => `<div class="meter">
