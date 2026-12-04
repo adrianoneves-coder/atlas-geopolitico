@@ -56,6 +56,37 @@ Leva para o Atlas o levantamento da C-10: quem produz e quem refina cada mineral
 - [ ] Funciona em 375 e 1280 px.
 - [ ] Depende de C-10.
 
+Os três itens abaixo ficam fora da meta 1.0. Eles vieram da proposta "Atlas Geopolítico: direção do produto", que o dono mandou seguir no chat em 2026-12-03. O loop os pega enquanto a A-31 espera a C-10. Se a 1.0 fechar antes, eles esperam o dono mandar seguir.
+
+### A-32 · Ranking: escolher o indicador dentro da aba
+- **Porte:** M · **Modelo:** Opus 5.5
+Hoje, para trocar de ranking no celular, é preciso sair da aba, mudar a camada e voltar. Com este item, a escolha passa a ser feita na própria aba Ranking.
+- [ ] No topo da aba Ranking há um seletor visível com os indicadores que têm ranking. Ele abre na camada atual quando ela tem ranking.
+- [ ] Religião e Regime político não aparecem como ranking. Quando a aba é aberta numa dessas camadas, o seletor pede uma escolha em vez de mostrar uma lista vazia.
+- [ ] Alternando, por exemplo, entre PIB per capita e Produção de petróleo, o título, a unidade, a fonte e a lista acompanham a escolha.
+- [ ] Trocar o ranking não repinta o globo: a camada do globo continua a mesma. Se isso confundir algum ponto da navegação (por exemplo a linha "Xº de N" no perfil do país aberto pelo ranking), o PR explica a escolha feita.
+- [ ] Ao trocar de aba e voltar na mesma sessão, a escolha continua lá.
+- [ ] O cálculo e a ordenação continuam os de hoje, e não entra indicador novo.
+- [ ] No computador o fluxo atual continua igual. Funciona em 375 e 1280 px.
+
+### A-33 · Cores: teste de paleta em Controle da corrupção e no oceano
+- **Porte:** M · **Modelo:** Opus 5.5
+É um experimento visual curto: duas propostas de cor para uma camada, antes de mexer no globo inteiro. Substitui a ideia "Cores das camadas" de 2026-11-30.
+- [ ] Duas propostas de paleta e de legenda para Controle da corrupção, com os mesmos dados. Nenhuma usa o azul que hoje compete com o oceano e com a atmosfera.
+- [ ] A legenda diz o que é alto, o que é baixo e o que é sem dado. A escala é sequencial, porque a nota vai de 0 a 100 e não tem centro com significado.
+- [ ] Duas opções de fundo do globo (o preto de hoje e um azul-escuro para o oceano), com contorno de costa e terra bem distintos das cores do indicador.
+- [ ] As cores passam na conferência para daltonismo (as faixas se distinguem com deuteranopia e protanopia simuladas) e dá para ler a faixa numa captura de tela do celular.
+- [ ] O PR traz capturas de antes e depois em 375 e 1280 px, com rotas ligadas e desligadas. O dono escolhe a proposta, e só a escolhida fica no código.
+- [ ] As outras camadas não mudam neste item. Aplicar ao resto vira item próprio depois da escolha.
+
+### A-34 · Rotas: auditoria da África e o que cada seta significa
+- **Porte:** P · **Modelo:** Sonnet 5.5
+É só diagnóstico, sem mudar o desenho das rotas. Uma primeira leitura do `data.js` já mostra o motivo principal: sem país selecionado, o globo desenha só os 60 maiores fluxos bilaterais do mundo. O menor deles é de US$ 62,8 bi, e a maior exportação bilateral de um país africano é de US$ 18,4 bi, então a África nunca aparece nessa visão. Com um país selecionado, os 50 países africanos têm parceiros; 13 deles só pelo que os parceiros declaram (espelho).
+- [ ] Para 6 países africanos (pelo menos 2 deles com espelho), comparar o dado bruto do WITS em cache, os parceiros no `data.js` e o que o globo desenha. Separar ausência de dado, corte de cobertura, limiar de visualização e erro de desenho.
+- [ ] Registrar o resultado numa nota em `docs/` dentro do PR: fonte, filtros (seis maiores parceiros por sentido, os 70 maiores fluxos do mundo e 60 deles desenhados) e anos.
+- [ ] Propor de uma a três opções para a visão geral (por exemplo, os maiores fluxos de cada região), com o efeito no número de setas. Nenhuma é implementada aqui.
+- [ ] Dizer o que um toque na rota pode mostrar com o dado que existe: origem → destino, sentido, valor, ano e fonte. Produto ou setor só com dado bilateral que sustente a associação. Seta ausente nunca vira "não exporta".
+
 ## Bloqueadas
 
 _(nenhum item)_
@@ -75,7 +106,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-07 · Corrigir chefes de governo e partidos (era a A-14, porte G) — `codex/C-07-chefes-de-governo.md` — PR 37 mesclado em 2026-12-02
 - C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — na fila, depois da C-07
 - C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 mesclado em 2026-12-02
-- C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — na fila, pode rodar junto com a C-07
+- C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 aberto
 
 ## Ideias
 
@@ -83,7 +114,10 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 
 - Comparar mais de dois países.
 - Gargalos marítimos com a fatia do comércio mundial que passa por cada um.
-- Cores das camadas: hoje quase tudo é vermelho ou azul, e isso confunde quando se troca de camada ou se olha um marcador. Estudar paletas diferentes por camada, sem perder a leitura para daltônicos. (pedido em 2026-11-30)
+- Rotas: ao tocar numa seta, mostrar origem → destino, sentido, valor, ano e fonte. O conteúdo sai do que a A-34 concluir. (proposta de 2026-12-03)
+- Rotas: animação desligada por padrão no computador, ou ligada só no modo Comércio, com pausa. É hipótese, a comparar no celular; no celular as rotas já começam desligadas desde a A-26. (proposta de 2026-12-03)
+- Ilhas, estreitos e pontos marítimos estratégicos: primeiro revisar os gargalos que já existem, depois fazer uma lista curta de lacunas com justificativa, fonte e situação territorial. Fica para depois da 1.0. (proposta de 2026-12-03)
+- Lacunas de dados: para cada pergunta que o Atlas ainda não responde, levantar indicador, unidade, fonte, ano, cobertura e limitações antes de implementar. É pesquisa para o Codex (C-xx), quando o dono listar as perguntas. (proposta de 2026-12-03)
 - Ranking das camadas de dois lados (ex.: saldo comercial de combustíveis): poder abrir "ver todos" só de um lado, só importadores ou só exportadores. A visão inicial com as duas colunas continua; o detalhe é que hoje, para ver quem vem depois dos primeiros de um lado, é preciso rolar a lista inteira. (pedido em 2026-11-30)
 - "O que mudou": comparar cada coleta com a anterior e listar as maiores mudanças por país. Rende conteúdo a cada atualização.
 - Linha do tempo dos conflitos: mortes por mês em cada zona, já que o UCDP vem mensal.
