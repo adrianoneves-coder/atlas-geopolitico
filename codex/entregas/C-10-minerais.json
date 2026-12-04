@@ -1,0 +1,694 @@
+{
+  "minerais": {
+    "litio": {
+      "nome": "Lítio",
+      "unidade": "toneladas de conteúdo de lítio",
+      "mineracao": {
+        "ano": 2025,
+        "mundo": 302000,
+        "paises": [
+          {
+            "a2": "AU",
+            "valor": 104000,
+            "participacao": 0.344371
+          },
+          {
+            "a2": "CN",
+            "valor": 70000,
+            "participacao": 0.231788
+          },
+          {
+            "a2": "CL",
+            "valor": 52000,
+            "participacao": 0.172185
+          },
+          {
+            "a2": "ZW",
+            "valor": 28000,
+            "participacao": 0.092715
+          },
+          {
+            "a2": "AR",
+            "valor": 19000,
+            "participacao": 0.062914
+          }
+        ],
+        "fontes": [
+          {
+            "url": "https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf#page=351",
+            "lidaEm": "2026-12-03",
+            "tipo": "agência internacional"
+          }
+        ]
+      },
+      "refino": {
+        "ano": 2025,
+        "unidade": "toneladas de conteúdo de lítio",
+        "recorte": "Primeira produção de carbonato, hidróxido, sulfatos e cloretos de lítio. Exclui reprocessamento.",
+        "mundo": 319000,
+        "paises": [
+          {
+            "a2": "CN",
+            "valor": 235000,
+            "participacao": 0.736677
+          },
+          {
+            "a2": "CL",
+            "valor": 52000,
+            "participacao": 0.163009
+          },
+          {
+            "a2": "AR",
+            "valor": 16000,
+            "participacao": 0.050157
+          }
+        ],
+        "fontes": [
+          {
+            "url": "https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf#page=351",
+            "lidaEm": "2026-12-03",
+            "tipo": "agência internacional"
+          }
+        ]
+      },
+      "observacao": "O USGS retém o volume dos Estados Unidos e exclui esse país do total. A IEA publica um total mundial histórico que inclui a produção agregada dos demais países.",
+      "fontesComplementares": [
+        {
+          "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=123",
+          "lidaEm": "2026-12-03",
+          "tipo": "governo estrangeiro"
+        }
+      ]
+    },
+    "cobalto": {
+      "nome": "Cobalto",
+      "unidade": "toneladas de conteúdo de cobalto",
+      "mineracao": {
+        "ano": 2025,
+        "mundo": 310000,
+        "paises": [
+          {
+            "a2": "CD",
+            "valor": 230000,
+            "participacao": 0.741935
+          },
+          {
+            "a2": "ID",
+            "valor": 44000,
+            "participacao": 0.141935
+          },
+          {
+            "a2": "RU",
+            "valor": 7700,
+            "participacao": 0.024839
+          }
+        ],
+        "fontes": [
+          {
+            "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=75",
+            "lidaEm": "2026-12-03",
+            "tipo": "governo estrangeiro"
+          }
+        ],
+        "observacao": "Estimativa histórica preliminar do USGS para 2025, ano já encerrado."
+      },
+      "refino": {
+        "ano": 2025,
+        "unidade": "toneladas de conteúdo de cobalto",
+        "recorte": "Produção de cobalto refinado. Japão, Indonésia e Canadá têm o mesmo volume publicado.",
+        "mundo": 238000,
+        "paises": [
+          {
+            "a2": "CN",
+            "valor": 180000,
+            "participacao": 0.756303
+          },
+          {
+            "a2": "FI",
+            "valor": 20000,
+            "participacao": 0.084034
+          },
+          {
+            "a2": "JP",
+            "valor": 6000,
+            "participacao": 0.02521
+          },
+          {
+            "a2": "ID",
+            "valor": 6000,
+            "participacao": 0.02521
+          },
+          {
+            "a2": "CA",
+            "valor": 6000,
+            "participacao": 0.02521
+          }
+        ],
+        "fontes": [
+          {
+            "url": "https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf#page=357",
+            "lidaEm": "2026-12-03",
+            "tipo": "agência internacional"
+          }
+        ]
+      }
+    },
+    "niquel": {
+      "nome": "Níquel",
+      "unidade": "toneladas de conteúdo de níquel",
+      "mineracao": {
+        "ano": 2025,
+        "mundo": 3900000,
+        "paises": [
+          {
+            "a2": "ID",
+            "valor": 2600000,
+            "participacao": 0.666667
+          },
+          {
+            "a2": "PH",
+            "valor": 270000,
+            "participacao": 0.069231
+          },
+          {
+            "a2": "RU",
+            "valor": 200000,
+            "participacao": 0.051282
+          },
+          {
+            "a2": "CA",
+            "valor": 140000,
+            "participacao": 0.035897
+          },
+          {
+            "a2": "NC",
+            "valor": 140000,
+            "participacao": 0.035897
+          },
+          {
+            "a2": "CN",
+            "valor": 120000,
+            "participacao": 0.030769
+          },
+          {
+            "a2": "BR",
+            "valor": 70000,
+            "participacao": 0.017949
+          }
+        ],
+        "fontes": [
+          {
+            "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=137",
+            "lidaEm": "2026-12-03",
+            "tipo": "governo estrangeiro"
+          }
+        ],
+        "observacao": "Estimativa histórica preliminar do USGS para 2025, ano já encerrado. O Atlas tem código próprio para a Nova Caledônia (NC)."
+      },
+      "refino": {
+        "ano": 2025,
+        "unidade": "toneladas de conteúdo de níquel",
+        "recorte": "Metal, óxido, ferro-níquel, níquel-gusa ou sulfato. Exclui intermediários.",
+        "mundo": 3729000,
+        "paises": [
+          {
+            "a2": "ID",
+            "valor": 1681000,
+            "participacao": 0.450791
+          },
+          {
+            "a2": "CN",
+            "valor": 1160000,
+            "participacao": 0.311075
+          },
+          {
+            "a2": "CA",
+            "valor": 125000,
+            "participacao": 0.033521
+          },
+          {
+            "a2": "RU",
+            "valor": 123000,
+            "participacao": 0.032985
+          },
+          {
+            "a2": "JP",
+            "valor": 108000,
+            "participacao": 0.028962
+          },
+          {
+            "a2": "NO",
+            "valor": 100000,
+            "participacao": 0.026817
+          },
+          {
+            "a2": "BR",
+            "valor": 64000,
+            "participacao": 0.017163
+          }
+        ],
+        "fontes": [
+          {
+            "url": "https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf#page=354",
+            "lidaEm": "2026-12-03",
+            "tipo": "agência internacional"
+          }
+        ]
+      }
+    },
+    "cobre": {
+      "nome": "Cobre",
+      "unidade": "toneladas de conteúdo de cobre",
+      "mineracao": {
+        "ano": 2025,
+        "mundo": 23000000,
+        "paises": [
+          {
+            "a2": "CL",
+            "valor": 5300000,
+            "participacao": 0.230435
+          },
+          {
+            "a2": "CD",
+            "valor": 3200000,
+            "participacao": 0.13913
+          },
+          {
+            "a2": "PE",
+            "valor": 2700000,
+            "participacao": 0.117391
+          },
+          {
+            "a2": "CN",
+            "valor": 1800000,
+            "participacao": 0.078261
+          },
+          {
+            "a2": "RU",
+            "valor": 1300000,
+            "participacao": 0.056522
+          },
+          {
+            "a2": "US",
+            "valor": 1000000,
+            "participacao": 0.043478
+          },
+          {
+            "a2": "ZM",
+            "valor": 940000,
+            "participacao": 0.04087
+          },
+          {
+            "a2": "AU",
+            "valor": 730000,
+            "participacao": 0.031739
+          },
+          {
+            "a2": "ID",
+            "valor": 710000,
+            "participacao": 0.03087
+          },
+          {
+            "a2": "KZ",
+            "valor": 710000,
+            "participacao": 0.03087
+          }
+        ],
+        "fontes": [
+          {
+            "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=77",
+            "lidaEm": "2026-12-03",
+            "tipo": "governo estrangeiro",
+            "a2": [
+              "CL",
+              "CD",
+              "PE",
+              "CN",
+              "RU",
+              "ZM",
+              "AU",
+              "ID",
+              "KZ"
+            ]
+          },
+          {
+            "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=77",
+            "lidaEm": "2026-12-03",
+            "tipo": "oficial",
+            "a2": [
+              "US"
+            ]
+          }
+        ],
+        "observacao": "Estimativa histórica preliminar do USGS para 2025, ano já encerrado. A tabela agrega parte da produção em outros países."
+      },
+      "refino": {
+        "ano": 2025,
+        "unidade": "toneladas de conteúdo de cobre",
+        "recorte": "Produção de refinarias segundo o USGS.",
+        "mundo": 29000000,
+        "paises": [
+          {
+            "a2": "CN",
+            "valor": 14000000,
+            "participacao": 0.482759
+          },
+          {
+            "a2": "CD",
+            "valor": 2800000,
+            "participacao": 0.096552
+          },
+          {
+            "a2": "CL",
+            "valor": 1700000,
+            "participacao": 0.058621
+          },
+          {
+            "a2": "JP",
+            "valor": 1400000,
+            "participacao": 0.048276
+          },
+          {
+            "a2": "RU",
+            "valor": 950000,
+            "participacao": 0.032759
+          },
+          {
+            "a2": "US",
+            "valor": 850000,
+            "participacao": 0.02931
+          },
+          {
+            "a2": "IN",
+            "valor": 620000,
+            "participacao": 0.021379
+          },
+          {
+            "a2": "DE",
+            "valor": 610000,
+            "participacao": 0.021034
+          },
+          {
+            "a2": "KR",
+            "valor": 610000,
+            "participacao": 0.021034
+          },
+          {
+            "a2": "PL",
+            "valor": 560000,
+            "participacao": 0.01931
+          }
+        ],
+        "fontes": [
+          {
+            "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=77",
+            "lidaEm": "2026-12-03",
+            "tipo": "governo estrangeiro",
+            "a2": [
+              "CN",
+              "CD",
+              "CL",
+              "JP",
+              "RU",
+              "IN",
+              "DE",
+              "KR",
+              "PL"
+            ]
+          },
+          {
+            "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=77",
+            "lidaEm": "2026-12-03",
+            "tipo": "oficial",
+            "a2": [
+              "US"
+            ]
+          }
+        ],
+        "observacao": "Estimativa histórica preliminar do USGS para 2025, ano já encerrado. A tabela agrega parte da produção em outros países."
+      },
+      "observacao": "O USGS identifica individualmente mais refinadores do que o anexo da IEA. As duas fontes confirmam a ordem dos três primeiros no refino e publicam totais diferentes.",
+      "fontesComplementares": [
+        {
+          "url": "https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf#page=348",
+          "lidaEm": "2026-12-03",
+          "tipo": "agência internacional"
+        }
+      ]
+    },
+    "grafitaNatural": {
+      "nome": "Grafita natural",
+      "unidade": "toneladas de grafita natural",
+      "mineracao": {
+        "ano": 2025,
+        "mundo": 1800000,
+        "paises": [
+          {
+            "a2": "CN",
+            "valor": 1400000,
+            "participacao": 0.777778
+          },
+          {
+            "a2": "MG",
+            "valor": 80000,
+            "participacao": 0.044444
+          },
+          {
+            "a2": "TZ",
+            "valor": 75000,
+            "participacao": 0.041667
+          },
+          {
+            "a2": "BR",
+            "valor": 65000,
+            "participacao": 0.036111
+          }
+        ],
+        "fontes": [
+          {
+            "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=97",
+            "lidaEm": "2026-12-03",
+            "tipo": "governo estrangeiro"
+          }
+        ],
+        "observacao": "Estimativa histórica preliminar do USGS para 2025, ano já encerrado. A participação é calculada com o total publicado na tabela."
+      },
+      "refino": null,
+      "observacao": "Não confirmado o volume de processamento exclusivo de grafita natural por país. A IEA separa a etapa, mas o quadro por país soma grafita esférica natural e grafita sintética para ânodos. A série mede outro produto.",
+      "fontesComplementares": [
+        {
+          "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=96",
+          "lidaEm": "2026-12-03",
+          "tipo": "governo estrangeiro"
+        },
+        {
+          "url": "https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf#page=360",
+          "lidaEm": "2026-12-03",
+          "tipo": "agência internacional"
+        },
+        {
+          "url": "https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf#page=164",
+          "lidaEm": "2026-12-03",
+          "tipo": "agência internacional"
+        }
+      ]
+    },
+    "terrasRaras": {
+      "nome": "Terras raras",
+      "unidade": "toneladas equivalentes de óxidos de terras raras",
+      "mineracao": {
+        "ano": 2025,
+        "mundo": 390000,
+        "paises": [
+          {
+            "a2": "CN",
+            "valor": 270000,
+            "participacao": 0.692308
+          },
+          {
+            "a2": "US",
+            "valor": 51000,
+            "participacao": 0.130769
+          },
+          {
+            "a2": "AU",
+            "valor": 29000,
+            "participacao": 0.074359
+          },
+          {
+            "a2": "MM",
+            "valor": 22000,
+            "participacao": 0.05641
+          }
+        ],
+        "fontes": [
+          {
+            "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=157",
+            "lidaEm": "2026-12-03",
+            "tipo": "governo estrangeiro",
+            "a2": [
+              "CN",
+              "AU",
+              "MM"
+            ]
+          },
+          {
+            "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=157",
+            "lidaEm": "2026-12-03",
+            "tipo": "oficial",
+            "a2": [
+              "US"
+            ]
+          }
+        ],
+        "observacao": "Estimativa histórica preliminar do USGS para 2025, ano já encerrado. A fonte identifica o valor dos EUA como reportado."
+      },
+      "refino": {
+        "ano": 2025,
+        "unidade": "toneladas de conteúdo de terras raras para ímãs",
+        "recorte": "Somente neodímio, praseodímio, disprósio e térbio, em massa do elemento.",
+        "mundo": 89000,
+        "paises": [
+          {
+            "a2": "CN",
+            "valor": 75000,
+            "participacao": 0.842697
+          },
+          {
+            "a2": "US",
+            "valor": 5000,
+            "participacao": 0.05618
+          },
+          {
+            "a2": "MY",
+            "valor": 5000,
+            "participacao": 0.05618
+          }
+        ],
+        "fontes": [
+          {
+            "url": "https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf#page=363",
+            "lidaEm": "2026-12-03",
+            "tipo": "agência internacional"
+          }
+        ]
+      },
+      "observacao": "O refino tem recorte mais estreito e unidade diferente da mineração. As duas etapas não servem para calcular um balanço físico."
+    },
+    "galio": {
+      "nome": "Gálio",
+      "unidade": "quilogramas de conteúdo de gálio",
+      "mineracao": null,
+      "refino": {
+        "ano": 2024,
+        "unidade": "quilogramas de conteúdo de gálio",
+        "recorte": "Recuperação primária de gálio de baixa pureza.",
+        "mundo": 848000,
+        "paises": [
+          {
+            "a2": "CN",
+            "valor": 839000,
+            "participacao": 0.989387
+          }
+        ],
+        "fontes": [
+          {
+            "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=87",
+            "lidaEm": "2026-12-03",
+            "tipo": "governo estrangeiro"
+          }
+        ]
+      },
+      "observacao": "O gálio é recuperado como subproduto do processamento de outros minérios. A fonte não publica mineração independente. A coluna preliminar de 2025 arredonda o total mundial para o mesmo valor divulgado para a China, embora liste produtores adicionais. A coluna de 2024 permite calcular a fração."
+    },
+    "germanio": {
+      "nome": "Germânio",
+      "unidade": "quilogramas de conteúdo de germânio",
+      "mineracao": null,
+      "refino": null,
+      "observacao": "Não confirmados os volumes de mineração ou de refino por país e o total mundial. O USGS descreve depósitos e países onde houve refino ou reciclagem, com produção pouco divulgada.",
+      "fontesComplementares": [
+        {
+          "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=93",
+          "lidaEm": "2026-12-03",
+          "tipo": "governo estrangeiro"
+        }
+      ]
+    }
+  },
+  "chips": {
+    "fabricacao": {
+      "ano": 2025,
+      "medida": "Participação na capacidade mundial de fabricação de wafers em operação, em partidas de wafers por mês equivalentes a 200 mm.",
+      "paises": [
+        {
+          "a2": "CN",
+          "participacao": 0.33
+        },
+        {
+          "a2": "TW",
+          "participacao": 0.16
+        },
+        {
+          "a2": "KR",
+          "participacao": 0.15
+        },
+        {
+          "a2": "JP",
+          "participacao": 0.14
+        },
+        {
+          "a2": "US",
+          "participacao": 0.09
+        },
+        {
+          "a2": "DE",
+          "participacao": 0.02
+        },
+        {
+          "a2": "MY",
+          "participacao": 0.01
+        }
+      ],
+      "observacao": "Retrato de setembro de 2025. Frações aproximadas a partir da altura das barras em operação da Figura 3 e arredondadas a pontos percentuais inteiros. O denominador inclui o agregado Resto do mundo, que fica fora da lista de códigos individuais. A soma das parcelas arredondadas pode diferir do total. Singapura aparece individualmente no gráfico com cerca de 4%, mas não tem código no Atlas. Sua capacidade permanece no denominador mundial.",
+      "fontes": [
+        {
+          "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/the-chip-landscape_27ef5d87/02dbd028-en.pdf#page=17",
+          "lidaEm": "2026-12-03",
+          "tipo": "relatório do setor"
+        },
+        {
+          "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/the-chip-landscape_27ef5d87/02dbd028-en.pdf#page=14",
+          "lidaEm": "2026-12-03",
+          "tipo": "relatório do setor"
+        }
+      ],
+      "avancados": {
+        "ano": 2022,
+        "medida": "Participação na capacidade mundial de fabricação de wafers para chips de lógica abaixo de 10 nm.",
+        "paises": [
+          {
+            "a2": "TW",
+            "participacao": 0.69
+          },
+          {
+            "a2": "KR",
+            "participacao": 0.31
+          },
+          {
+            "a2": "US",
+            "participacao": 0
+          }
+        ],
+        "observacao": "Exhibit 6, dado histórico. A metodologia usa instalações industriais acima de cinco mil partidas de wafers por mês, de oito polegadas ou mais, e exclui instalações de pesquisa. O recorte é mais antigo e diferente do total da OCDE.",
+        "fontes": [
+          {
+            "url": "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf#page=14",
+            "lidaEm": "2026-12-03",
+            "tipo": "relatório do setor"
+          }
+        ]
+      }
+    }
+  }
+}
