@@ -14,6 +14,7 @@
      Global Party Survey 2019 · ParlGov · Party Facts
      Wikidata · Our World in Data / Pew · world-countries · world-atlas
      Energia: Energy Institute + Ember, via Our World in Data
+     Macro: FMI (WEO e MFS, pela API SDMX do FMI) · BIS (taxas básicas de juros)
    ========================================================================== */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -566,6 +567,80 @@ async function loadEnergy() {
   });
 }
 
+/* ---------------------------------- 10. indicadores macro: inflação, dívida, desemprego, juros */
+/* Inflação, dívida pública e desemprego: FMI, World Economic Outlook, pela API SDMX do próprio FMI (api.imf.org).
+   A API do DataMapper recusa clientes automáticos e não diz quais anos são projeção; a SDMX diz: cada par
+   país × indicador traz o atributo LATEST_ACTUAL_ANNUAL_DATA (último ano com dado realizado). Só entram anos
+   até essa marca, e nunca o ano corrente (ano ainda aberto). Sem a marca, o país fica sem dado.
+   Ano fiscal ("FY2024/25"): a coluna do WEO depende da convenção que o FMI anota em METHODOLOGY_NOTES.
+   Com "FY(t-1/t) = CY(t)" (Egito, por exemplo), o exercício 2024/25 está na coluna 2025: vale o ano de fim.
+   Nos demais ("FY(t/t+1) = CY(t)", como a Índia, média de dois exercícios, ou sem nota), vale o ano de início,
+   que nunca deixa passar projeção. (O que entra na dívida varia muito entre países: ver o "?" da dívida.) */
+const WEO_MACRO = { infl: 'PCPIPCH', divida: 'GGXWDG_NGDP', desemp: 'LUR' };
+const ANO_FECHADO = new Date().getFullYear() - 1;   // último ano já encerrado
+const xmlAttr = (tag, k) => (tag.match(new RegExp(`\\s${k}="([^"]*)"`)) || [])[1];
+async function loadWEOMacro() {
+  return cached('imf-weo-macro-v2.json', async () => {   // v2: guarda também a convenção do ano fiscal
+    const xml = await get(`https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.${Object.values(WEO_MACRO).join('+')}.A?startPeriod=${ANO_MIN}`, { as: 'text', timeout: 300000 });
+    const publicado = (xmlAttr(xml.match(/<message:DataSet [^>]*>/)?.[0] || '', 'PUBLICATION_DATE') || '').slice(0, 10);
+    const real = {}, fimFY = {};
+    for (const [g] of xml.matchAll(/<Group [^>]*GROUP_COUNTRY__INDICATOR[^>]*>/g)) {
+      const k = xmlAttr(g, 'INDICATOR') + ':' + xmlAttr(g, 'COUNTRY'), notas = xmlAttr(g, 'METHODOLOGY_NOTES') || '';
+      real[k] = xmlAttr(g, 'LATEST_ACTUAL_ANNUAL_DATA') || null;
+      // só a convenção FY(t-1/t) = CY(t) pura; média ponderada de dois exercícios (África do Sul) fica no ano de início
+      if (/FY\(t-1\/t\)\s*=\s*CY\(t\)/i.test(notas) && !/FY\(t\/t\+1\)/i.test(notas)) fimFY[k] = true;
+    }
+    const ind = {};
+    for (const [, cab, corpo] of xml.matchAll(/<Series ([^>]*)>([\s\S]*?)<\/Series>/g)) {
+      const c = xmlAttr(' ' + cab, 'COUNTRY'), i = xmlAttr(' ' + cab, 'INDICATOR');
+      const obs = [...corpo.matchAll(/<Obs ([^>]*)\/>/g)].map(([, o]) => [Number(xmlAttr(' ' + o, 'TIME_PERIOD')), Number(xmlAttr(' ' + o, 'OBS_VALUE'))])
+        .filter(([y, v]) => y > 0 && Number.isFinite(v)).sort((a, b) => a[0] - b[0]);
+      const k = i + ':' + c;
+      if (c && i && obs.length) (ind[i] ||= {})[c] = { real: real[k] ?? null, ...(fimFY[k] ? { fimFY: true } : {}), obs };
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(publicado) || !Object.keys(ind).length) throw new Error('WEO (SDMX): resposta sem data de publicação ou sem séries');
+    return { publicado, ind };
+  });
+}
+// "2025" → 2025; "FY2024/25" → 2024 (ano de início) ou 2025 (ano de fim, na convenção FY(t-1/t) = CY(t)); sem marca → null
+const anoRealizado = s => { const m = /^(FY)?(\d{4})\b/.exec(s.real || ''); return m ? Number(m[2]) + (m[1] && s.fimFY ? 1 : 0) : null; };
+
+/* Taxa básica de juros (taxa de política monetária do banco central) no fim do ano: valor de dezembro.
+   Fonte principal: BIS (Banco de Compensações Internacionais), série mensal de fim de período.
+   Onde o BIS não cobre: FMI, Monetary and Financial Statistics (indicador MFS166, taxa de política monetária,
+   valor anual de fim de período). Nos países que as duas fontes cobrem, os valores de 2024 e 2025 batem, menos na
+   Turquia (BIS 47,5 e 38; FMI 46 e 36,5): o FMI usa outra taxa do banco central turco, e ali vale a do BIS.
+   Países da zona do euro não têm taxa própria: vale a do Banco Central Europeu (série "XM" do BIS),
+   a partir do ano de entrada no euro (lista do BCE: https://www.ecb.europa.eu/euro/intro/html/index.en.html). */
+const EURO_DESDE = { AUT: 1999, BEL: 1999, DEU: 1999, ESP: 1999, FIN: 1999, FRA: 1999, IRL: 1999, ITA: 1999, LUX: 1999, NLD: 1999, PRT: 1999,
+  GRC: 2001, SVN: 2007, CYP: 2008, MLT: 2008, SVK: 2009, EST: 2011, LVA: 2014, LTU: 2015, HRV: 2023, BGR: 2026 };
+async function loadBISJuros() {
+  return cached('bis-cbpol.json', async () => {
+    const txt = await get(`https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.?startPeriod=${ANO_MIN}-01&format=csv`, { as: 'text', timeout: 300000 });
+    const dez = {};   // área (código de 2 letras do BIS; XM = zona do euro) → { ano: taxa em dezembro }
+    for (const r of parseCSV(txt)) {
+      const m = /^(\d{4})-12$/.exec(r.TIME_PERIOD || ''), v = Number(r.OBS_VALUE);
+      if (m && r.REF_AREA && r.OBS_VALUE !== '' && Number.isFinite(v)) (dez[r.REF_AREA] ||= {})[m[1]] = v;
+    }
+    if (!dez.US || !dez.XM) throw new Error('BIS: resposta sem as séries esperadas');
+    return { atualizado: HOJE, dez };
+  });
+}
+async function loadIMFJuros() {
+  return cached('imf-mfs-juros.json', async () => {
+    const xml = await get(`https://api.imf.org/external/sdmx/2.1/data/IMF.STA,MFS_IR/.MFS166_RT_PT_A_PT.A?startPeriod=${ANO_MIN}`, { as: 'text', timeout: 300000 });
+    const out = {};   // ISO3 → [[ano, taxa no fim do ano]]
+    for (const [, cab, corpo] of xml.matchAll(/<Series ([^>]*)>([\s\S]*?)<\/Series>/g)) {
+      const c = xmlAttr(' ' + cab, 'COUNTRY');
+      const obs = [...corpo.matchAll(/<Obs ([^>]*)\/>/g)].map(([, o]) => [Number(xmlAttr(' ' + o, 'TIME_PERIOD')), Number(xmlAttr(' ' + o, 'OBS_VALUE'))])
+        .filter(([y, v]) => y > 0 && Number.isFinite(v)).sort((a, b) => a[0] - b[0]);
+      if (c && obs.length) out[c] = obs;
+    }
+    if (!out.BRA) throw new Error('FMI (MFS): resposta sem as séries esperadas');
+    return { atualizado: HOJE, taxas: out };
+  });
+}
+
 
 /* ==================================================================== main */
 async function main() {
@@ -784,11 +859,47 @@ async function main() {
   }
   log(`Energia: ${paises.filter(p => p.en).length} países; produção recente de petróleo em ${paises.filter(p => p.en?.oil?.p != null && !p.en.oil.pVelho).length}, autossuficiência em ${paises.filter(p => p.en?.og != null).length}, eletricidade em ${paises.filter(p => p.en?.elec).length}; saldo de combustíveis em ${paises.filter(p => p.comb?.saldo != null).length}`);
 
+  /* --- inflação, dívida pública e desemprego (FMI/WEO): só anos com dado realizado */
+  const weo = await loadWEOMacro();
+  const semMarca = {};
+  for (const [k, ind] of Object.entries(WEO_MACRO)) for (const [a3, s] of Object.entries(weo.ind[ind] || {})) {
+    const p = byA3.get(a3); if (!p) continue;
+    const real = anoRealizado(s);
+    if (real == null) { (semMarca[k] ||= []).push(p.a2); continue; }
+    const o = s.obs.filter(([y]) => y <= Math.min(real, ANO_FECHADO)).at(-1);
+    if (!o || o[0] < ANO_MIN) continue;
+    p[k] = o[1]; p.ano[k] = o[0];
+  }
+  /* --- taxa básica de juros no fim do ano: BIS (zona do euro: BCE); onde faltar, FMI. Vale o ano mais recente; empate, BIS */
+  const [bis, mfs] = [await loadBISJuros(), await loadIMFJuros()];
+  const ultimoDez = (serie, desde = ANO_MIN) => {
+    const anos = Object.keys(serie || {}).map(Number).filter(y => y >= desde && y <= ANO_FECHADO);
+    return anos.length ? [Math.max(...anos), serie[Math.max(...anos)]] : null;
+  };
+  for (const p of paises) {
+    const cands = [];
+    const b = ultimoDez(bis.dez[p.a2]); if (b) cands.push([...b, 'BIS']);
+    if (EURO_DESDE[p.a3]) { const e = ultimoDez(bis.dez.XM, Math.max(ANO_MIN, EURO_DESDE[p.a3])); if (e) cands.push([...e, 'BCE']); }
+    const f = (mfs.taxas[p.a3] || []).filter(([y]) => y >= ANO_MIN && y <= ANO_FECHADO).at(-1); if (f) cands.push([...f, 'FMI']);
+    const best = cands.sort((x, y) => y[0] - x[0])[0];   // sort estável: no empate fica a ordem BIS, BCE, FMI
+    if (best) { p.juros = best[1]; p.ano.juros = best[0]; p.jurosF = best[2]; }
+  }
+  {
+    const anos = k => { const a = {}; for (const p of paises) if (p[k] != null) a[p.ano[k]] = (a[p.ano[k]] || 0) + 1; return JSON.stringify(a); };
+    const porF = {}; for (const p of paises) if (p.juros != null) porF[p.jurosF] = (porF[p.jurosF] || 0) + 1;
+    log(`FMI WEO (publicado em ${weo.publicado}): inflação em ${paises.filter(p => p.infl != null).length} países ${anos('infl')}, dívida em ${paises.filter(p => p.divida != null).length} ${anos('divida')}, desemprego em ${paises.filter(p => p.desemp != null).length} ${anos('desemp')}`);
+    log(`  ano fiscal contado pelo ano de fim: ${Object.entries(WEO_MACRO).map(([k, i]) => `${k} ${Object.entries(weo.ind[i] || {}).filter(([, s]) => s.fimFY && /^FY/.test(s.real || '')).map(([c]) => c).join(' ') || '—'}`).join('; ')}`);
+    for (const [k, l] of Object.entries(semMarca)) log(`  ${k}: sem marca de último ano realizado (ficam sem dado): ${l.join(' ')}`);
+    log(`Juros: ${paises.filter(p => p.juros != null).length} países ${anos('juros')} → ${JSON.stringify(porF)}`);
+  }
+
   /* --- saída */
   const lista = paises.map(p => {
     const o = { id: p.id, a2: p.a2, a3: p.a3, nome: p.nome, lat: p.lat, lng: p.lng, regiao: p.regiao };
     for (const k of ['pop', 'gdp', 'mcap', 'exp', 'imp', 'mil']) if (p[k] != null) o[k] = sig(p[k], 4);
     if (p.milPct != null) o.milPct = round(p.milPct, 2);
+    for (const k of ['infl', 'divida', 'desemp']) if (p[k] != null) o[k] = round(p[k], 1);
+    if (p.juros != null) { o.juros = round(p.juros, 2); o.jurosF = p.jurosF; }
     if (p.gdppc != null) o.gdppc = Math.round(p.gdppc);
     for (const k of ['corr', 'lei', 'efic']) if (p[k] != null) o[k] = Math.round(p[k]);
     for (const k of ['risco', 'wgi', 'alin', 'voto', 'pol', 'gov', 'regime', 'dem', 'rel', 'relPct', 'relDet', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb']) if (p[k] != null) o[k] = k === 'wgi' ? round(p[k], 2) : p[k];
@@ -822,10 +933,12 @@ async function main() {
 
   const diaDoCache = async nome => { const d = (await fs.stat(path.join(CACHE, nome))).mtime; return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 
+  const weoEdicao = new Date(weo.publicado + 'T12:00:00Z').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });   // ex.: "outubro de 2026"
   const meta = {
     geradoEm: HOJE,
     conflitosPeriodo: ucdp.periodo,
     onu: { ano: unga.ano, escala: ALIN_ESCALA },
+    weo: { publicado: weo.publicado, edicao: weoEdicao },
     wikidataEm: await diaDoCache('wikidata-governo-v3.json'),   // sem --refresh o cache é reaproveitado: esta é a data real da consulta
     fontes: [
       { o: 'PIB, PIB per capita, população, valor da bolsa, exportações e importações', f: 'Banco Mundial — World Development Indicators', u: 'https://data.worldbank.org/' },
@@ -843,6 +956,8 @@ async function main() {
       { o: 'Eletricidade por fonte e parcela de baixo carbono', f: 'Ember — Yearly Electricity Data, via Our World in Data', u: 'https://ember-energy.org/data/' },
       { o: 'Gasto militar, em dólares e em % do PIB', f: 'SIPRI — Military Expenditure Database, via Banco Mundial (WDI)', u: 'https://data.worldbank.org/indicator/MS.MIL.XPND.CD' },
       { o: 'Combustíveis nas exportações e importações', f: 'Banco Mundial (WDI), a partir do UN Comtrade', u: 'https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN' },
+      { o: 'Inflação, dívida pública e desemprego', f: `FMI — World Economic Outlook (${weoEdicao}), só anos com dado realizado`, u: 'https://data.imf.org/en/datasets/IMF.RES:WEO' },
+      { o: 'Taxa básica de juros (fim do ano)', f: 'BIS — Central bank policy rates (zona do euro: taxa do BCE); FMI — Monetary and Financial Statistics onde o BIS não cobre', u: 'https://data.bis.org/topics/CBPOL' },
       { o: 'PIB de Taiwan e outras lacunas', f: 'FMI — World Economic Outlook, via DBnomics', u: 'https://db.nomics.world/IMF' },
       { o: 'Empresas, tensões sem combate e gargalos marítimos', f: 'Curadoria manual (não é dado de API)', u: null },
       { o: 'Blocos e alianças (membros)', f: `Sites oficiais de cada bloco, lidos à mão (curadoria manual); fonte e data de cada um no painel do bloco: ${blocos.map(b => b.nome).join(', ')}`, u: null },
@@ -853,8 +968,8 @@ async function main() {
 
   const cob = k => lista.filter(p => p[k] != null).length;
   log('--- cobertura (de ' + lista.length + ' países) ---');
-  for (const k of ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem', 'corr', 'lei', 'efic']) log(`  ${k.padEnd(8)} ${cob(k)}`);
-  await fs.writeFile(path.join(CACHE, 'cobertura.json'), JSON.stringify(Object.fromEntries(['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem', 'corr', 'lei', 'efic'].map(k => [k, cob(k)])), null, 1));
+  for (const k of ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem', 'corr', 'lei', 'efic', 'infl', 'juros', 'divida', 'desemp']) log(`  ${k.padEnd(8)} ${cob(k)}`);
+  await fs.writeFile(path.join(CACHE, 'cobertura.json'), JSON.stringify(Object.fromEntries(['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem', 'corr', 'lei', 'efic', 'infl', 'juros', 'divida', 'desemp'].map(k => [k, cob(k)])), null, 1));
   log('OK → atlas/js/data.js');
 }
 main().catch(e => { console.error('FALHOU:', e); process.exit(1); });

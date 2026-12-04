@@ -95,6 +95,21 @@
   const pibPct = v => `${nf(v, v < 10 ? 1 : 0)}% do PIB`;
   const demFmt = v => `${nf(v, 2)} de 1`;
 
+  /* Macro (inflação, juros, dívida, desemprego) */
+  const pct1 = v => `${nf(v, Math.abs(v) < 10 ? 1 : 0)}%`;
+  const inflFmt = v => `${pct1(v)} ao ano`;
+  const jurosFmt = v => `${nf(v, 2)}% ao ano`;
+  const desempFmt = v => `${nf(v, 1)}%`;   // % da força de trabalho (dito na nota do ranking e no "?")
+  /* Escala em faixas (degraus de cor), para indicadores em que poucos países extremos (hiperinflação, juros de crise)
+     achatariam uma escala contínua. Cada faixa pega um degrau da paleta: a primeira é "até X" e a última "acima de X".
+     O t devolve a posição do degrau (0 a 1), então a cor sai da mesma rampa das outras camadas. */
+  const faixas = (lims, un) => {
+    const n = lims.length + 1, f = v => `${nf(v)}${un}`;
+    const rotulos = [`até ${f(lims[0])}`, ...lims.slice(1).map((l, i) => `${nf(lims[i])} a ${f(l)}`), `acima de ${f(lims[n - 2])}`];
+    return { faixas: lims, rotulos, t: v => lims.filter(l => v > l).length / (n - 1), ticks: [rotulos[0], rotulos[n - 1]] };
+  };
+  const corFaixa = (lay, i) => lay.ramp(i / (lay.rotulos.length - 1));
+
   const LAYERS = [
     { id: 'gdp', grupo: 'Economia', nome: 'PIB nominal', tipo: 'seq', stops: SEQ_BLUE, get: p => p.gdp, fmt: usd, ...logScale(p => p.gdp, usdShort),
       log: true, nota: 'Banco Mundial' },
@@ -104,6 +119,15 @@
       log: true, nota: 'valor de mercado das empresas listadas no país · Banco Mundial' },
     { id: 'saldo', grupo: 'Economia', nome: 'Balança comercial', tipo: 'div', get: p => p.saldo, t: symlog(maxAbs(p => p.saldo)), fmt: signedUsd,
       polos: ['Déficit', 'Equilíbrio', 'Superávit'], rk: ['Maiores déficits', 'Maiores superávits'], nota: 'exportações − importações de bens · Banco Mundial' },
+    // Macro: escala em faixas. Inflação e juros têm poucos países muito acima do resto; a última faixa os reúne.
+    { id: 'infl', grupo: 'Economia', nome: 'Inflação', tipo: 'seq', stops: SEQ_BLUE, get: p => p.infl, fmt: inflFmt, ...faixas([1, 2, 3, 5, 10, 20], '%'),
+      nota: 'alta média dos preços ao consumidor no ano, só dado realizado · FMI (WEO)' },
+    { id: 'juros', grupo: 'Economia', nome: 'Taxa básica de juros', tipo: 'seq', stops: SEQ_BLUE, get: p => p.juros, fmt: jurosFmt, ...faixas([2, 4, 6, 10, 15, 25], '%'),
+      nota: 'taxa do banco central no fim do ano · BIS e FMI' },
+    { id: 'divida', grupo: 'Economia', nome: 'Dívida pública (% do PIB)', tipo: 'seq', stops: SEQ_BLUE, get: p => p.divida, fmt: pibPct, ...faixas([20, 40, 60, 80, 100, 150], '%'),
+      nota: 'dívida bruta do governo geral, só dado realizado · FMI (WEO)' },
+    { id: 'desemp', grupo: 'Economia', nome: 'Desemprego', tipo: 'seq', stops: SEQ_BLUE, get: p => p.desemp, fmt: desempFmt, ...faixas([3, 4, 5, 7, 10, 15], '%'),
+      nota: 'parcela da força de trabalho sem emprego, só dado realizado · FMI (WEO)' },
     { id: 'og', grupo: 'Energia', nome: 'Autossuficiência em petróleo e gás', tipo: 'div', get: p => p.en ? p.en.og : null,
       t: v => clamp(Math.log2(Math.max(v, 0.01)) / 2, -1, 1), fmt: autoFmt,   // extremos da escala: produz ¼ ou 4× do que consome
       // empate (vários países importam quase tudo): o maior consumidor aparece primeiro
@@ -492,10 +516,12 @@
   const selectA2 = (a2, opts) => { const p = byA2.get(a2); if (p) select(featById.get(p.id) || { id: p.id, properties: { name: p.nome } }, opts); };
 
   /* ------------------------------------------------------- painel esquerdo */
-  // Cores da escala de cada camada, as mesmas da legenda: degradê nas numéricas, blocos nas categóricas.
+  // Cores da escala de cada camada, as mesmas da legenda: degradê nas numéricas, blocos nas categóricas e nas de faixas.
   const DIV_STOPS = [...DIV_NEG].reverse().concat(DIV_POS.slice(1));
   const catsUsadas = lay => lay.cats.filter(c => D.paises.some(p => lay.get(p) === c));
+  const degraus = cores => { const w = 100 / Math.max(1, cores.length); return `linear-gradient(90deg,${cores.map((c, i) => `${c} ${(i * w).toFixed(2)}% ${((i + 1) * w).toFixed(2)}%`).join(',')})`; };
   const fundoEscala = lay => {
+    if (lay.faixas) return degraus(lay.rotulos.map((_, i) => corFaixa(lay, i)));   // faixas: degraus separados, não degradê
     if (lay.tipo === 'seq') return `linear-gradient(90deg,${lay.stops.join(',')})`;
     if (lay.tipo === 'div') return `linear-gradient(90deg,${DIV_STOPS.join(',')})`;
     const cs = catsUsadas(lay), w = 100 / Math.max(1, cs.length);
@@ -518,7 +544,10 @@
   function renderLegend() {
     const lay = L();
     let scale;
-    if (lay.tipo === 'seq') {
+    if (lay.faixas) {
+      // faixas: um quadrado por degrau, com o intervalo escrito (a última é "acima de X")
+      scale = `<div class="lg-cats">${lay.rotulos.map((r, i) => `<span class="lg-item"><i style="background:${corFaixa(lay, i)}"></i>${esc(r)}</span>`).join('')}</div>`;
+    } else if (lay.tipo === 'seq') {
       scale = `<div class="lg-scale"><div class="lg-bar" style="background:${fundoEscala(lay)}"></div>
         <div class="lg-ticks">${lay.ticks.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>`;
     } else if (lay.tipo === 'div') {
@@ -576,7 +605,7 @@
       if (todos) topo = rkToggle(true, list.length, true);
       body = `<div class="rk rk-seq${todos ? ' rk-all' : ''}">${top.map((p, i) => `<button type="button" class="rk-row" data-sel="${p.a2}">
         <span class="pos">${i + 1}</span><span class="nm">${esc(p.nome)}</span>
-        <span><span class="bar" style="display:block;width:${(lay.get(p) / max * 100).toFixed(1)}%;background:${cor}"></span></span>
+        <span><span class="bar" style="display:block;width:${Math.max(0, lay.get(p) / max * 100).toFixed(1)}%;background:${cor}"></span></span>
         <span class="num">${esc(lay.fmt(lay.get(p), p))}</span></button>`).join('')}</div>` + rkToggle(todos, list.length);
     } else if (lay.tipo === 'div') {
       const sorted = ordemRanking();
@@ -791,14 +820,26 @@
         ${tile('PIB nominal', usd(p.gdp), 'gdp')}${tile('PIB per capita', usdPc(p.gdppc), 'gdppc')}
         ${tile('Valor da bolsa', usd(p.mcap), 'mcap')}${tile('População', popFmt(p.pop), 'pop')}
       </div>`;
+    // Inflação, juros, dívida e desemprego: mesmos cartões dos números acima, com a fonte de cada um logo abaixo
+    const macroV = (k, fmt) => p[k] == null ? '—' : esc(fmt(p[k]));
+    const fonteJuros = { BIS: 'Juros: taxa no fim do ano, do BIS (Banco de Compensações Internacionais).', BCE: 'Juros: taxa do Banco Central Europeu no fim do ano, que vale para toda a zona do euro (via BIS).',
+      FMI: 'Juros: taxa no fim do ano, do FMI (Monetary and Financial Statistics).' }[p.jurosF];
+    const fontesMacro = [
+      ['infl', 'divida', 'desemp'].some(k => p[k] != null) ? `Inflação, dívida e desemprego: FMI, World Economic Outlook${D.meta.weo ? ` (${esc(D.meta.weo.edicao)})` : ''}, só anos com dado realizado.` : '',
+      p.juros != null && fonteJuros ? esc(fonteJuros) : ''].filter(Boolean);
+    const macro = `<div class="sec"><h3>Macroeconomia</h3><div class="tiles">
+        ${tile('Inflação', macroV('infl', inflFmt), 'infl')}${tile('Taxa básica de juros', macroV('juros', jurosFmt), 'juros')}
+        ${tile('Dívida pública', macroV('divida', pibPct), 'divida')}${tile('Desemprego', macroV('desemp', desempFmt), 'desemp')}
+      </div><div class="sub2">${fontesMacro.join(' ') || 'As fontes do Atlas não trazem estes indicadores para este país.'}</div></div>`;
     const politica = `<div class="sec"><h3>Política</h3>${pol}</div>`, energia = energiaHTML(p);
     const exporta = parceiros('Para onde exporta', p.parcExp, 'out', '→', p), importa = parceiros('De onde importa', p.parcImp, 'in', '←', p);
     const nota = `<p class="note">Dados públicos, coletados em ${esc(D.meta.geradoEm.split('-').reverse().join('/'))}. O ano de cada número aparece ao lado. Veja "Fontes".</p>`;
     // celular: as mesmas seções, soltas, para a página do país distribuir pelas abas (paisCelularHTML)
-    if (porAba) return { numeros, blocos, emp, politica, conf, mil, energia, rel, trade, prod, exporta, importa, nota };
+    if (porAba) return { numeros, macro, blocos, emp, politica, conf, mil, energia, rel, trade, prod, exporta, importa, nota };
 
     return `
       ${numeros}
+      ${macro}
       ${blocos}
       ${politica}
       ${conf}${mil}${energia}${rel}${emp}${trade}${prod}
@@ -821,6 +862,11 @@
     const metr = [
       ['PIB nominal', p => p.gdp, usd], ['PIB per capita', p => p.gdppc, usdPc], ['Valor da bolsa', p => p.mcap, usd],
       ['População', p => p.pop, popFmt], ['Exportações', p => p.exp, usd], ['Importações', p => p.imp, usd],
+      // indicadores macro: cada valor leva o ano e a fonte, porque os países podem estar em anos diferentes
+      ['Inflação', p => p.infl, pct1, p => `${p.ano.infl} · FMI`],
+      ['Taxa básica de juros', p => p.juros, v => `${nf(v, 2)}%`, p => `${p.ano.juros} · ${p.jurosF}`],
+      ['Dívida pública (% do PIB)', p => p.divida, pct1, p => `${p.ano.divida} · FMI`],
+      ['Desemprego', p => p.desemp, desempFmt, p => `${p.ano.desemp} · FMI`],
       ['Índice de democracia eleitoral', p => p.dem, v => nf(v, 2)],
       ['Risco de tensão política', p => p.risco, v => `${v}/100`],
       ...GOV_Q.map(([k, nome]) => [nome, p => p[k], v => `${v}/100`]),
@@ -829,10 +875,10 @@
       ['Combustíveis nas exportações', p => p.comb ? p.comb.xPct : null, v => `${nf(v, v < 10 ? 1 : 0)}%`],
       ['Eletricidade de baixo carbono', limpaDe, v => `${v}%`],
     ];
-    const line = (cls, v, max, fmt) => `<div class="cmp-line ${cls}"><span>${v == null ? '' : `<span class="bar ${cls}" style="display:block;width:${(v / max * 100).toFixed(1)}%"></span>`}</span><span class="num">${v == null ? '—' : esc(fmt(v))}</span></div>`;
-    const rows = metr.map(([nome, get, fmt]) => {
+    const line = (cls, v, max, fmt, nota) => `<div class="cmp-line ${cls}"><span>${v == null ? '' : `<span class="bar ${cls}" style="display:block;width:${Math.max(0, v / max * 100).toFixed(1)}%"></span>`}</span><span class="num">${v == null ? '—' : esc(fmt(v))}${v != null && nota ? `<small class="cmp-nota">${esc(nota)}</small>` : ''}</span></div>`;
+    const rows = metr.map(([nome, get, fmt, nota]) => {
       const va = get(a), vb = get(b), max = Math.max(va || 0, vb || 0) || 1;
-      return `<div class="cmp-row"><div class="lbl">${esc(nome)}</div>${line('a', va, max, fmt)}${line('b', vb, max, fmt)}</div>`;
+      return `<div class="cmp-row"><div class="lbl">${esc(nome)}</div>${line('a', va, max, fmt, nota && va != null && nota(a))}${line('b', vb, max, fmt, nota && vb != null && nota(b))}</div>`;
     }).join('');
     const mark = (cls, v) => v == null ? '' : `<span class="mark ${cls}" style="left:${((v + 1) / 2 * 100).toFixed(1)}%"></span>`;
     const duo = (nome, key, polos, lab) => `<div class="meter">
@@ -1425,7 +1471,7 @@
     let corpo;
     if (aba === 'comparar') corpo = compararHTML(p);
     else if (aba === 'perfil') {
-      corpo = `${s.numeros}
+      corpo = `${s.numeros}${s.macro}
         <div class="mp-acoes">
           <button type="button" class="btn" data-mp-aba="comparar">Comparar</button>
           <button type="button" class="btn" data-cartao>Cartão</button>
@@ -1820,7 +1866,8 @@
   const NOME_ROTEIRO = /^[\w-]+$/;
   const roteiros = new Map();   // nome -> roteiro já baixado
   // ano do dado de cada camada (só as que guardam o ano por país em p.ano)
-  const ANO_CAMADA = { gdp: 'gdp', gdppc: 'gdppc', mcap: 'mcap', saldo: 'exp', comb: 'comb', rel: 'rel', alin: 'alin', risco: 'risco', mil: 'mil', milpib: 'milPct', regime: 'regime', dem: 'dem', corr: 'corr' };
+  const ANO_CAMADA = { gdp: 'gdp', gdppc: 'gdppc', mcap: 'mcap', saldo: 'exp', comb: 'comb', rel: 'rel', alin: 'alin', risco: 'risco', mil: 'mil', milpib: 'milPct', regime: 'regime', dem: 'dem', corr: 'corr',
+    infl: 'infl', juros: 'juros', divida: 'divida', desemp: 'desemp' };
   const apBox = $('#apres'), apMsg = $('#apres-msg');
   let apMsgTimer = 0;
 
@@ -1871,9 +1918,8 @@
       const usadas = lay.cats.filter(c => D.paises.some(p => lay.get(p) === c));
       return `<div class="ap-cats">${usadas.map(c => `<span><i style="background:${lay.cores[c]}"></i>${esc(c)}</span>`).join('')}</div>`;
     }
-    const stops = lay.tipo === 'seq' ? lay.stops : [...DIV_NEG].reverse().concat(DIV_POS.slice(1));
     const pontas = lay.tipo === 'seq' ? [lay.ticks[0], lay.ticks[lay.ticks.length - 1]] : [lay.polos[0], lay.polos[2]];
-    return `<div class="ap-escala"><div class="ap-bar" style="background:linear-gradient(90deg,${stops.join(',')})"></div>
+    return `<div class="ap-escala"><div class="ap-bar" style="background:${fundoEscala(lay)}"></div>
       <div class="ap-ticks"><span>${esc(pontas[0])}</span><span>${esc(pontas[1])}</span></div></div>`;
   }
 

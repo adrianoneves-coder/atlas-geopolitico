@@ -44,6 +44,14 @@ if (erros.length) finish();
 /* -------------------------------------------------------------- utilitários */
 const num = v => typeof v === 'number' && Number.isFinite(v);
 const ANO_MAX = new Date().getFullYear() + 1;
+const ANO_CORRENTE = new Date().getFullYear();
+// Faixas plausíveis dos indicadores macro (% ao ano, % do PIB, % da força de trabalho). Fora delas é erro de coleta
+// ou caso extremo que merece conferência antes de publicar (ex.: hiperinflação acima de 2.000% ao ano).
+const MACRO_FAIXA = { infl: [-30, 2000], juros: [-5, 150], divida: [0, 400], desemp: [0, 50] };
+const JUROS_FONTES = ['BIS', 'BCE', 'FMI'];
+// Cobertura mínima (países com o dado). Abaixo disso a coleta provavelmente falhou (a fonte mudou de formato, a marca
+// de ano realizado sumiu etc.). Na coleta de 03/12/2026: inflação 164, dívida 161, desemprego 97, juros 95.
+const COB_MIN = { infl: 140, divida: 140, desemp: 80, juros: 80 };
 
 // Confere um número opcional: se existir, tem de ser finito e estar em [min, max].
 function faixa(onde, nome, v, min, max) {
@@ -96,6 +104,15 @@ for (const p of D.paises) {
     if (p[k] != null && !Number.isInteger(p[k])) erro(`${onde}: "${k}" deveria ser um inteiro de 0 a 100 (${p[k]})`);
   }
   for (const k of ['regime', 'dem', 'corr', 'lei', 'efic']) if (p[k] != null && !(p.ano && p.ano[k])) erro(`${onde}: "${k}" sem o ano do dado`);
+  // macro: faixa plausível; ano obrigatório e nunca o ano corrente (inflação, dívida e desemprego só com dado realizado)
+  for (const [k, [min, max]] of Object.entries(MACRO_FAIXA)) {
+    faixa(onde, k, p[k], min, max);
+    if (p[k] == null) continue;
+    if (!(p.ano && p.ano[k])) erro(`${onde}: "${k}" sem o ano do dado`);
+    else if (p.ano[k] >= ANO_CORRENTE) erro(`${onde}: "${k}" do ano ${p.ano[k]}, que ainda não terminou (projeção?)`);
+  }
+  if (p.juros != null && !JUROS_FONTES.includes(p.jurosF)) erro(`${onde}: juros sem fonte conhecida (jurosF = ${JSON.stringify(p.jurosF)})`);
+  if (p.jurosF != null && p.juros == null) erro(`${onde}: fonte de juros sem o valor`);
 
   if (p.voto) { pct(onde, 'voto.eua', p.voto.eua); pct(onde, 'voto.china', p.voto.china); }
   if (p.gov) {
@@ -193,6 +210,9 @@ const meta = D.meta || {};
 if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.geradoEm || '')) erro(`meta.geradoEm inválido (${meta.geradoEm})`);
 if (!Array.isArray(meta.fontes) || !meta.fontes.length) erro('meta.fontes está vazio');
 else meta.fontes.forEach((f, i) => { if (!f.o || !f.f) erro(`meta.fontes[${i}]: falta o indicador ou o nome da fonte`); });
+if (!meta.weo || !/^\d{4}-\d{2}-\d{2}$/.test(meta.weo.publicado || '') || !meta.weo.edicao) erro('meta.weo: falta a data de publicação ou a edição do World Economic Outlook');
+if (!(meta.fontes || []).some(f => /World Economic Outlook/.test(f.f || '') && /Inflação/.test(f.o || ''))) erro('meta.fontes: falta a fonte da inflação, dívida e desemprego (FMI/WEO)');
+if (!(meta.fontes || []).some(f => /juros/i.test(f.o || ''))) erro('meta.fontes: falta a fonte da taxa básica de juros');
 
 /* -------------------------------------------------------- blocos e alianças */
 if (!Array.isArray(D.blocos) || !D.blocos.length) erro('ATLAS.blocos deveria ser uma lista com os blocos e alianças');
@@ -219,7 +239,8 @@ const TEXTO_MAX = 320;
 if (meta.wikidataEm != null && !/^\d{4}-\d{2}-\d{2}$/.test(meta.wikidataEm)) erro(`meta.wikidataEm inválido (${meta.wikidataEm})`);
 if (!D.conceitos) aviso('sem "conceitos": o botão "?" não terá explicações');
 else for (const k of ['gov', 'pol', 'dim', 'alin', 'risco', 'regime', 'dem', 'corr', 'lei', 'efic',
-  'gdp', 'gdppc', 'pop', 'mcap', 'comercio', 'parceiros', 'prod', 'og', 'fosseis', 'comb', 'elec', 'pc', 'conf', 'rel', 'mil']) if (!D.conceitos[k]) erro(`conceitos: falta a explicação "${k}", usada na interface`);
+  'gdp', 'gdppc', 'pop', 'mcap', 'comercio', 'parceiros', 'prod', 'og', 'fosseis', 'comb', 'elec', 'pc', 'conf', 'rel', 'mil',
+  'infl', 'juros', 'divida', 'desemp']) if (!D.conceitos[k]) erro(`conceitos: falta a explicação "${k}", usada na interface`);
 if (D.conceitos) for (const [k, c] of Object.entries(D.conceitos)) {
   const onde = `conceitos.${k}`;
   if (!c.titulo) erro(`${onde}: sem título`);
@@ -233,7 +254,7 @@ if (D.conceitos) for (const [k, c] of Object.entries(D.conceitos)) {
 
 /* --------------------------------------------------------------- cobertura */
 const tem = v => v != null && !(Array.isArray(v) && !v.length);
-const CAMPOS = ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem', 'corr', 'lei', 'efic'];
+const CAMPOS = ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem', 'corr', 'lei', 'efic', 'infl', 'juros', 'divida', 'desemp'];
 const cobertura = Object.fromEntries(CAMPOS.map(k => [k, D.paises.filter(p => tem(p[k])).length]));
 
 let base = null;
@@ -243,6 +264,7 @@ catch { aviso('sem data/cache/cobertura.json: a cobertura foi contada, mas não 
 const linhas = CAMPOS.map(k => {
   const n = cobertura[k], antes = base ? base[k] : undefined;
   let nota = '';
+  if (COB_MIN[k] != null && n < COB_MIN[k]) erro(`cobertura de "${k}": ${n} países, abaixo do mínimo de ${COB_MIN[k]}`);
   if (antes != null) {
     if (n < antes * (1 - QUEDA_MAX)) { erro(`cobertura de "${k}" caiu de ${antes} para ${n} países (mais de ${QUEDA_MAX * 100}%)`); nota = `  ← era ${antes}`; }
     else if (n !== antes) nota = `  (era ${antes})`;

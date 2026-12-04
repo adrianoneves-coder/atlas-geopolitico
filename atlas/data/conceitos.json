@@ -274,5 +274,49 @@
       "url": "https://www.sipri.org/databases/milex/sources-and-methods"
     },
     "conferidoEm": "2026-11-30"
+  },
+  "infl": {
+    "titulo": "Inflação",
+    "oQueMede": "Quanto os preços ao consumidor subiram no ano, na média, em relação à média do ano anterior. É a variação do índice oficial de preços ao consumidor de cada país.",
+    "comoLer": "Positiva: os preços subiram; negativa (deflação): caíram. O Brasil teve inflação média de 5% em 2025. O mapa usa faixas, e a última reúne os países acima de 20% ao ano (Venezuela, Sudão, Argentina e outros), para eles não apagarem a diferença entre os demais.",
+    "limites": "É a média do ano, não o acumulado de dezembro a dezembro. Só entram anos que o FMI marca como dado realizado: as projeções do World Economic Outlook ficam de fora. Onde há controle de preços ou estatística frágil, o índice oficial pode subestimar a alta.",
+    "fonte": {
+      "nome": "FMI — World Economic Outlook, outubro de 2026 (PCPIPCH)",
+      "url": "https://data.imf.org/en/datasets/IMF.RES:WEO"
+    },
+    "conferidoEm": "2026-12-03"
+  },
+  "juros": {
+    "titulo": "Taxa básica de juros",
+    "oQueMede": "A taxa que o banco central usa para conduzir a política monetária (no Brasil, a Selic), no fim do ano. Ela serve de referência para os outros juros da economia.",
+    "comoLer": "Juros altos encarecem o crédito e costumam acompanhar inflação alta. O Brasil terminou 2025 com 15% ao ano. Na zona do euro todos os países seguem a taxa do Banco Central Europeu. O mapa usa faixas; a última é acima de 25% ao ano.",
+    "limites": "Cada banco central define a sua taxa de um jeito (prazo, tipo de operação), então a comparação é aproximada. É a taxa nominal, sem descontar a inflação. Os EUA aparecem pelo meio da faixa-alvo. País sem taxa básica própria, como os dolarizados, fica sem dado.",
+    "fonte": {
+      "nome": "BIS — Central bank policy rates; FMI — Monetary and Financial Statistics onde o BIS não cobre",
+      "url": "https://data.bis.org/topics/CBPOL"
+    },
+    "conferidoEm": "2026-12-03"
+  },
+  "divida": {
+    "titulo": "Dívida pública",
+    "oQueMede": "Quanto o governo deve, em percentual do PIB: títulos, empréstimos e outras obrigações, sem descontar o que ele tem a receber. O FMI mira o governo geral (governo central, estados, municípios e previdência), mas em muitos países só tem o governo central.",
+    "comoLer": "Quanto maior, mais a dívida pesa em relação ao tamanho da economia. O Brasil devia 93% do PIB em 2025; o Japão, 214% em 2024. O mapa usa faixas; a última é acima de 150% do PIB.",
+    "limites": "Dívida alta não quer dizer risco alto: pesam juros, prazo, moeda e credor. A abrangência varia: em cerca de 4 de cada 10 países do mapa o FMI só tem o governo central, e em outros entram estatais ou dívida garantida. A comparação é aproximada. Projeções ficam de fora.",
+    "fonte": {
+      "nome": "FMI — World Economic Outlook, outubro de 2026 (GGXWDG_NGDP)",
+      "url": "https://data.imf.org/en/datasets/IMF.RES:WEO"
+    },
+    "conferidoEm": "2026-12-03"
+  },
+  "desemp": {
+    "titulo": "Desemprego",
+    "oQueMede": "A parcela da força de trabalho (quem trabalha ou procura trabalho) que está sem emprego e procurando, na média do ano.",
+    "comoLer": "O Brasil teve desemprego de 6% em 2025; a África do Sul, de 32,4%, o mais alto entre os países com dado. O mapa usa faixas; a última é acima de 15%.",
+    "limites": "Cada país mede do seu jeito (pesquisa nos domicílios ou registro de desempregados), e onde a informalidade é grande o número diz pouco sobre o subemprego. O FMI publica o dado para pouco mais da metade dos países. Só entram anos que ele marca como realizados.",
+    "fonte": {
+      "nome": "FMI — World Economic Outlook, outubro de 2026 (LUR)",
+      "url": "https://data.imf.org/en/datasets/IMF.RES:WEO"
+    },
+    "conferidoEm": "2026-12-03"
   }
 }
