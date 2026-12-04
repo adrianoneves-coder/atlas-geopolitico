@@ -14,7 +14,7 @@ Um globo 3D interativo que mostra indicadores públicos de cada país (economia,
 - Abrir o painel "Fontes", que lista as fontes e a data da coleta.
 - Tocar no botão "?" ao lado de alguns indicadores para ler o que ele significa.
 - Gerar um cartão em imagem (PNG) do país selecionado, para compartilhar.
-- Iniciar uma apresentação guiada (botão "Apresentar" ou tecla P), que percorre um roteiro de países e camadas. Hoje existe um roteiro, sobre gasto militar.
+- Assistir a uma história guiada (botão "Histórias" ou tecla P), que percorre sozinha um roteiro de países e camadas, com os números do Atlas. Hoje há três: gargalos do petróleo, gasto militar e democracia. O link pode abrir direto numa delas (`#historia=<nome>`). Os roteiros ficam em `atlas/data/roteiros/`, listados em `index.json`.
 - Compartilhar o estado da tela pelo link: a camada, o país, a comparação e os marcadores ficam no endereço, e os botões voltar e avançar do navegador funcionam.
 - Usar no celular: o layout muda em telas de até 900 px de largura.
 

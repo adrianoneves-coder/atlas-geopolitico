@@ -1,0 +1,14 @@
+{
+  "titulo": "Gasto militar: em dólares ou em parte do PIB?",
+  "resumo": "Quem gasta mais com defesa muda conforme a régua: o valor em dólares ou o peso na economia.",
+  "passos": [
+    { "pais": null, "camada": "mil", "texto": "Quem gasta mais com defesa? Depende da régua: em dólares ou em parte da economia.", "duracao": 8 },
+    { "pais": "US", "camada": "mil", "texto": "{pais}: {valor} em defesa no ano.", "duracao": 7 },
+    { "pais": "CN", "camada": "mil", "texto": "Agora a {pais}: {valor}. Para comparar, os Estados Unidos: {valor:US}.", "duracao": 8 },
+    { "pais": null, "camada": "milpib", "texto": "A outra régua: quanto do PIB cada país põe na defesa. Veja como o mapa muda.", "duracao": 8 },
+    { "pais": "UA", "camada": "milpib", "texto": "A Ucrânia, invadida pela Rússia, gasta o equivalente a {valor} com defesa. Nos Estados Unidos: {valor:US}.", "duracao": 9 },
+    { "pais": "RU", "camada": "milpib", "texto": "E a Rússia, que invadiu o vizinho: {valor}.", "duracao": 7 },
+    { "pais": "BR", "camada": "milpib", "texto": "E o Brasil? Gasto militar equivalente a {valor}.", "duracao": 7 },
+    { "pais": null, "camada": "milpib", "texto": "Cuidado com as duas réguas: em dólares, o mesmo valor compra coisas diferentes em cada país; em parte do PIB, uma economia pequena parece gastar muito. E há gasto com defesa fora do orçamento oficial.", "duracao": 12 }
+  ]
+}

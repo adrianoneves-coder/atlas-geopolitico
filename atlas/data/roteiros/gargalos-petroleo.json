@@ -1,0 +1,12 @@
+{
+  "titulo": "Os gargalos do petróleo",
+  "resumo": "Quem vende, quem compra e os estreitos por onde o petróleo e o gás precisam passar.",
+  "passos": [
+    { "pais": null, "camada": "og", "marcadores": ["garg"], "texto": "Por onde passa o petróleo do mundo? Os nomes no globo marcam os estreitos, canais e cabos por onde as rotas dos navios precisam passar.", "duracao": 9 },
+    { "pais": "QA", "camada": "og", "texto": "{pais} {valor} em petróleo e gás. O excedente sai pelo Golfo, que só tem uma saída: o Estreito de Ormuz.", "duracao": 9 },
+    { "pais": "JP", "camada": "og", "texto": "Na outra ponta, quem compra. {pais} {valor}; o Catar {valor:QA}.", "duracao": 8 },
+    { "pais": "CN", "camada": "comb", "texto": "{pais}: {valor} no saldo de combustíveis. Muito do que compra no Golfo e na África chega pelo Estreito de Malaca.", "duracao": 9 },
+    { "pais": "EG", "camada": "og", "texto": "{pais}, onde fica o Canal de Suez, {valor}. Quando o Mar Vermelho fica arriscado, navios contornam a África.", "duracao": 9 },
+    { "pais": null, "camada": "og", "texto": "Uma ressalva: o mapa mostra quem produz e quem consome, não o caminho de cada carga. Contratos, oleodutos e guerras mudam as rotas.", "duracao": 10 }
+  ]
+}

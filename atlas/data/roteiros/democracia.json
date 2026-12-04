@@ -1,0 +1,13 @@
+{
+  "titulo": "Ter eleição basta para ser democracia?",
+  "resumo": "Como o V-Dem classifica os regimes e dá nota às eleições, da Índia à Hungria e ao Brasil.",
+  "passos": [
+    { "pais": null, "camada": "regime", "texto": "Ter eleição basta para ser democracia? O mapa separa os regimes, do mais fechado ao mais aberto.", "duracao": 9 },
+    { "pais": "IN", "camada": "regime", "texto": "A Índia tem o maior eleitorado do mundo. Na classificação do V-Dem: {valor}.", "duracao": 9 },
+    { "pais": "HU", "camada": "regime", "texto": "A Hungria faz parte da União Europeia. Na classificação do V-Dem: {valor}.", "duracao": 8 },
+    { "pais": null, "camada": "dem", "texto": "Ao lado da classificação, uma nota junta eleições limpas, voto amplo e liberdade de expressão e de associação.", "duracao": 9 },
+    { "pais": "NO", "camada": "dem", "texto": "Na Noruega, {valor}. Na Índia, {valor:IN}.", "duracao": 8 },
+    { "pais": "BR", "camada": "dem", "texto": "E o Brasil? {valor}. Os Estados Unidos: {valor:US}.", "duracao": 8 },
+    { "pais": null, "camada": "dem", "texto": "Uma ressalva: a nota resume avaliações de especialistas. Ajuda a comparar países, mas não é uma medição exata.", "duracao": 10 }
+  ]
+}
