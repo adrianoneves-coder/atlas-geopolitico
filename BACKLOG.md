@@ -11,29 +11,7 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-### A-24 · Celular: letra e toque mínimos
-- **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** 1.0
-- **Branch:** `loop/a-24-letra-toque`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/47
-- **O que faz:** no celular, nenhum texto fica abaixo de 12 px, as explicações ficam em 15 px e todo botão, aba e link de fonte tem área de toque de 44 px; no computador nada muda.
-- **Como testar:** em 375 px, abrir um país e passar pelas abas, tocar nos "?" e em "Trocar camada", abrir Mais → Fontes; a 1280 px, conferir que nada mudou.
-- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Opus 5.5 (conferência no navegador)
-
-### A-28 · Indicadores macro
-- **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.0
-- **Branch:** `loop/a-28-indicadores-macro`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/48
-- **O que faz:** quatro camadas novas no grupo Economia (inflação, taxa básica de juros, dívida pública e desemprego), com seção "Macroeconomia" no perfil, linhas no comparador e "?" de cada uma; FMI WEO só com ano realizado, juros do BIS/BCE/FMI.
-- **Como testar:** Camadas → Inflação, Juros, Dívida e Desemprego; abrir Brasil, Alemanha e Venezuela e ver a seção Macroeconomia; aba Comparar. O PR traz três decisões para o dono (desemprego da OIT, juros do mês mais recente, limites das faixas).
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência no navegador), Codex (segunda revisão: três achados, corrigidos no PR)
-
-### A-30 · Histórias guiadas
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.0
-- **Branch:** `loop/a-30-historias`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/49
-- **O que faz:** botão "Histórias" (barra de cima no computador, Mais no celular) com três histórias guiadas (gargalos do petróleo, gasto militar, democracia), valores do data.js e link `#historia=<nome>`.
-- **Como testar:** Mais → Histórias no celular, ou o botão/tecla P no computador; escolher uma, usar ‹ › e sair; abrir `#historia=gargalos-petroleo`.
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência no navegador)
+_(nenhum item)_
 
 ## Prontas
 
@@ -106,7 +84,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-07 · Corrigir chefes de governo e partidos (era a A-14, porte G) — `codex/C-07-chefes-de-governo.md` — PR 37 mesclado em 2026-12-02
 - C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — na fila, depois da C-07
 - C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 mesclado em 2026-12-02
-- C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 aberto
+- C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 mesclado em 2026-12-03
 
 ## Ideias
 
@@ -133,6 +111,27 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-28 · Indicadores macro
+- **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.0
+- **Aprovada em:** 2026-12-03
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência no navegador), Codex (segunda revisão: três achados, corrigidos no PR)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/48
+- **O que faz:** quatro camadas novas no grupo Economia (inflação, taxa básica de juros, dívida pública e desemprego), com seção "Macroeconomia" no perfil, linhas no comparador e "?" de cada uma; FMI WEO só com ano realizado, juros do BIS/BCE/FMI. As três decisões do PR (desemprego do FMI, juros de dezembro, limites das faixas) ficaram como propostas.
+
+### A-30 · Histórias guiadas
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.0
+- **Aprovada em:** 2026-12-03
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/49
+- **O que faz:** botão "Histórias" (barra de cima no computador, Mais no celular) com três histórias guiadas (gargalos do petróleo, gasto militar, democracia), valores do data.js e link `#historia=<nome>`.
+
+### A-24 · Celular: letra e toque mínimos
+- **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** 1.0
+- **Aprovada em:** 2026-12-03
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão), Opus 5.5 (conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/47
+- **O que faz:** no celular, nenhum texto fica abaixo de 12 px, as explicações ficam em 15 px e todo botão, aba e link de fonte tem área de toque de 44 px; no computador nada muda.
 
 ### A-26 · Celular: marcadores no globo pequeno
 - **Aprovada em:** 2026-12-02
