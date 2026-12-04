@@ -643,4 +643,30 @@ body.apresentando #globe { pointer-events: none; }
   .ap-estado { font-size: 15px; }
   .ap-prog { margin: 0 -14px; }
   #apres-msg { left: var(--gap); right: var(--gap); transform: none; }
+
+  /* A-24 · medidas mínimas no celular: texto de 12 px, texto corrido de 15 px, toque de 44 px */
+  /* texto miúdo: nenhum abaixo de 12 px */
+  #legend small, #legend .lg-ticks, #legend .q, .q,
+  .group-title, #search-list small, .tile .k, .yr, .sec > h3, .poles,
+  .gov small, .gov .cargo, .cmp-pick .vs, .rk-end, .rk-cols h4, .p-head .sub, #right small, #mobile-cartao small, #conceito h3 { font-size: 12px; }
+  /* texto corrido: pelo menos 15 px */
+  .note, .sub2, .hint, .saldo, .bl-sem, .bl-nota, .porque, .voto, .cartao-msg, .mc-linha,
+  #conceito p, #conceito .c-fonte, #fontes .sub, #fontes li, #fontes li b, #fontes li span, #apres-msg { font-size: 15px; }
+  .note, .sub2, .hint, #conceito p, #fontes li { line-height: 1.45; }
+  /* "?": desenho de 17 px, área de toque de 45 px (o ::after não ocupa espaço no layout) */
+  .q::after { inset: -14px; }
+  /* botões e links que ficavam abaixo de 44 px */
+  /* botão da legenda: desenho como antes; só a área de toque cresce (≥44 px de altura) */
+  #legend .mobile-legenda-botao::after { content: ""; position: absolute; inset: -4px -6px -18px -10px; }
+  #legend .lg-title { padding-right: 106px; }
+  .gov .q::after { inset: -21px -14px -7px; }   /* área para cima: não cobre o link da fonte logo abaixo */
+  #fontes li { min-height: 44px; }
+  #fontes li a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  #legend { max-height: 96px; }
+  .lnk { display: inline-flex; align-items: center; min-height: 44px; }
+  .p-close { width: 44px; height: 44px; }
+  .bloco-card .chips button { min-height: 44px; }
+  .btn { min-height: 44px; }
+  .cmp-pick select { min-height: 44px; }
+  .rk-toggle { min-height: 44px; }
 }
