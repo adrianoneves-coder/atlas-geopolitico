@@ -1,0 +1,1078 @@
+{
+  "lidoEm": "2026-12-05",
+  "paises": {
+    "BR": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "BR.juros",
+        "observacao": "Em 2026-12-04, meta de 13.75% e Selic efetiva anualizada de 13.65% (SGS 1178).",
+        "valor": 13.75,
+        "periodo": "2026-11-04",
+        "lidoEm": "2026-12-05"
+      },
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "BR.infl",
+        "observacao": "",
+        "valor": 4.63,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "trimestre móvel",
+        "fonte": "BR.desemp",
+        "observacao": "Trimestre móvel encerrado no mês indicado.",
+        "valor": 5.1,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "BR.pib",
+        "observacao": "",
+        "valor": 1.1,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "mês",
+        "fonte": "BR.divida",
+        "observacao": "",
+        "valor": 83.7,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "AT": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 3.1,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 6.6,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 0.6,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 83.6,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "BE": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 5.1,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 6.6,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 0.8,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 110.2,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "BG": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 6,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 3.4,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 2.2,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 28.7,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "HR": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 3.8,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 4.4,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 2.9,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 56.2,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "CY": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 4.6,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 4,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 3.1,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 48.5,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "CZ": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "",
+        "valor": 2.1,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 3,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 1,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 43.8,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "DK": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "",
+        "valor": 2.1,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 6.6,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 3.3,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 27.1,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "EE": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 4.3,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 8.2,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 3.2,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 26.1,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "FI": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 3.1,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 10.6,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 1.4,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 90.2,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "FR": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 3.2,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 8.3,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 0,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 119.1,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "DE": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 2.7,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 4.1,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 1.2,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 63.4,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "GR": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 4.5,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 7.7,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 1.8,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 140.8,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "HU": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "",
+        "valor": 2.4,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 4.4,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 1.5,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 75.6,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "IE": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 4,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 4.8,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 4.7,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 35.3,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "IT": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 5.6,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 6.5,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 1.2,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 139.9,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "LV": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 3.2,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 6.8,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 2.2,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 48,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "LT": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 6.1,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 6.6,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 2,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 43.8,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "LU": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 3.7,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 7.4,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 1.2,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 28.2,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "MT": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 2.5,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 3.4,
+        "periodo": "2026-09",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 5,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 47,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "NL": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 3,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 4,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 2.1,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 43.7,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "PL": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "",
+        "valor": 3.7,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 3.6,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 3.7,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 64.5,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "PT": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 3.4,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 5.7,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 2.3,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 92.5,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "RO": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "",
+        "valor": 7,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 6.3,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 0.5,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 59.4,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "SK": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 2.2,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 5.7,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 0.3,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 60.6,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "SI": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "",
+        "valor": 3.7,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 3.9,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 3.7,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 64.7,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "ES": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 4.1,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 10.3,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 2.6,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 101.4,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "SE": {
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "",
+        "valor": 0.6,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 8.2,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.pib",
+        "observacao": "",
+        "valor": 2.8,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 35.3,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    }
+  }
+}
