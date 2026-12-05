@@ -1036,7 +1036,9 @@
   }
 
   function perfilHTML(p, porAba = false) {
-    const tile = (k, v, key) => `<div class="tile"><div class="k">${k} ${yr(p, key)}${q(key)}</div><div class="v">${v}</div></div>`;
+    const tile = (k, v, key, rec) => rec
+      ? `<div class="tile"><div class="k">${k} <span class="k-sel"><span class="yr">${esc(rec.selo)}</span>${q('rec')}</span></div><div class="v">${v}${rec.marca ? ` <span class="rec-marca">${esc(rec.marca)}</span>` : ''}</div>${rec.fechado ? `<div class="fech">${esc(rec.fechado)}</div>` : ''}</div>`
+      : `<div class="tile"><div class="k">${k} ${yr(p, key)}${q(key)}</div><div class="v">${v}</div></div>`;
     const maxT = Math.max(p.exp || 0, p.imp || 0) || 1;
     const hbar = (lbl, v, cor) => v == null ? '' : `<div class="hbar"><span class="lbl">${lbl}</span><span><span class="bar" style="display:block;width:${(v / maxT * 100).toFixed(1)}%;background:${cor}"></span></span><span class="num">${usd(v)}</span></div>`;
 
@@ -1126,15 +1128,31 @@
         ${tile('Valor da bolsa', usd(p.mcap), 'mcap')}${tile('População', popFmt(p.pop), 'pop')}
       </div>`;
     // Inflação, juros, dívida e desemprego: mesmos cartões dos números acima, com a fonte de cada um logo abaixo
-    const macroV = (k, fmt) => p[k] == null ? '—' : esc(fmt(p[k]));
+    // A-36: com dado recente do mesmo recorte (sem `rotulo`), o cartão mostra o último dado divulgado e, menor, o ano fechado
+    let trocou = false;
+    const macroT = (nome, k, fmt) => {
+      const r = p.rec && p.rec[k];
+      if (!r || r.rotulo) return tile(nome, p[k] == null ? '—' : esc(fmt(p[k])), k);
+      trocou = true;
+      // selo curto: trimestre ("3º tri/2026"), trimestre móvel da PNAD ("ago–out/2026") ou mês
+      const m = Number(r.periodo.slice(5, 7));
+      const selo = r.tipoPeriodo === 'trimestre' ? `${recTri(r.periodo)}/${r.periodo.slice(0, 4)}`
+        : r.tipoPeriodo === 'trimestre móvel' ? `${MES_ABR[(m + 9) % 12]}–${recMes(r.periodo)}` : recMes(r.periodo);
+      // a inflação recente é acumulada em 12 meses, não a do mês do selo
+      const marca = [k === 'infl' ? 'em 12 meses' : '', recMarca(k, r.marca)].filter(Boolean).join(' ');
+      return tile(nome, esc(REC[k].fmt(r)), k, { selo, marca,
+        fechado: p[k] != null && p.ano[k] ? `${p.ano[k]}: ${fmt(p[k])}` : '' });
+    };
     const fonteJuros = { BIS: 'Juros: taxa no fim do ano, do BIS (Banco de Compensações Internacionais).', BCE: 'Juros: taxa do Banco Central Europeu no fim do ano, que vale para toda a zona do euro (via BIS).',
       FMI: 'Juros: taxa no fim do ano, do FMI (Monetary and Financial Statistics).' }[p.jurosF];
     const fontesMacro = [
       ['infl', 'divida', 'desemp'].some(k => p[k] != null) ? `Inflação, dívida e desemprego: FMI, World Economic Outlook${D.meta.weo ? ` (${esc(D.meta.weo.edicao)})` : ''}, só anos com dado realizado.` : '',
       p.juros != null && fonteJuros ? esc(fonteJuros) : ''].filter(Boolean);
+    const tilesMacro = [macroT('Inflação', 'infl', inflFmt), macroT('Taxa básica de juros', 'juros', jurosFmt),
+      macroT('Dívida pública', 'divida', pibPct), macroT('Desemprego', 'desemp', desempFmt)].join('');
+    if (trocou) fontesMacro.push('Nos cartões com mês ou trimestre no selo, o número grande é o último dado divulgado (fontes em "Mais recente"); a linha menor, com o ano, é o ano fechado das fontes acima, o mesmo do mapa, do ranking e do comparador.');
     const macro = `<div class="sec"><h3>Macroeconomia</h3><div class="tiles">
-        ${tile('Inflação', macroV('infl', inflFmt), 'infl')}${tile('Taxa básica de juros', macroV('juros', jurosFmt), 'juros')}
-        ${tile('Dívida pública', macroV('divida', pibPct), 'divida')}${tile('Desemprego', macroV('desemp', desempFmt), 'desemp')}
+        ${tilesMacro}
       </div><div class="sub2">${fontesMacro.join(' ') || 'As fontes do Atlas não trazem estes indicadores para este país.'}</div>${recenteHTML(p)}</div>`;
     const series = seriesHTML(p);   // evolução desde 2000 dos números acima
     const politica = `<div class="sec"><h3>Política</h3>${pol}</div>`, energia = energiaHTML(p), minerais = mineraisHTML(p);
