@@ -1,53 +1,79 @@
-# C-13 · Conflitos em detalhe: série, partes e focos
+# C-13 · Conflitos em detalhe: série, partes e manchas
 
 **Tipo:** pesquisa de fonte e coleta por script. Não altera o aplicativo.
 **Branch:** `codex/c-13-conflitos-detalhe`
-**Depois desta:** a A-41, do Claude, leva o resultado para o painel do conflito. Ela só começa com este PR mesclado.
+**Depois desta:** a A-41, do Claude, leva o resultado para o painel do conflito e para o globo. Ela só começa com este PR mesclado.
 
 ## Contexto
 
-O Atlas marca no globo as zonas de violência organizada com os eventos candidatos do UCDP (`conflitos` em `atlas/js/data.js`). A coleta está em `atlas/tools/build-data.mjs`, seção "7. conflitos (UCDP)". Hoje cada zona tem:
-- um ponto só (`lat`, `lng`);
+O Atlas marca no globo as zonas de violência organizada com os eventos candidatos do UCDP (`conflitos` em `atlas/js/data.js`). A coleta está em `atlas/tools/build-data.mjs`, seção "7. conflitos (UCDP)". Hoje cada zona é um país e tem:
+- um ponto só;
 - o tipo, a intensidade e as mortes dos últimos 12 meses;
-- até três díades em inglês (`principais`).
+- até três díades em inglês.
 
-Há também quatro tensões sem combate aberto, de curadoria manual (`atlas/data/manual.json`).
+O dono achou a parte de conflitos simples demais e pediu, em 2026-12-05, mais dados sobre eles. Numa sessão de curadoria, ele aprovou:
+- as fontes: UCDP e ACNUR, os dois CC BY 4.0 e sem chave;
+- uma lista de **20 conflitos** (16 armados e 4 tensões), cada conflito armado ligado a um ou mais códigos `conflict_new_id` do UCDP.
 
-O dono achou a parte de conflitos simples demais e pediu, em 2026-12-05, mais dados e informação sobre eles. Esta tarefa levanta os dados públicos e estruturados. O contexto histórico, tirado de livros, está sendo preparado numa sessão separada do Claude e não faz parte desta tarefa. Ela faz parte da meta 1.2 (ver o topo do `BACKLOG.md`).
+Esta tarefa coleta os números desses conflitos. Os textos de contexto (causa, raízes, situação) vêm de livros e são escritos pelo Claude em outro item. Esta tarefa faz parte da meta 1.2 (ver o topo do `BACKLOG.md`).
+
+## A lista aprovada
+
+Os códigos abaixo foram tirados dos eventos de janeiro a outubro de 2026 (versões candidatas 26.01.26.09 e 26.0.10). São o **ponto de partida**: confira cada um no GED anual v26.1 e no UCDP/PRIO Armed Conflict Dataset antes de usar. Código que não bater fica registrado em `observacao`, com o que você achou.
+
+| id | Conflito | Códigos do UCDP |
+|---|---|---|
+| russia-ucrania | Rússia × Ucrânia | 13243 |
+| israel-palestina | Israel × Palestina | 234 |
+| israel-libano | Israel × Hezbollah (Líbano) | 426 |
+| ira-israel-eua | Irã × Israel e EUA | 16905 (ver caso de fronteira) |
+| sudao | Sudão (Exército × RSF) | 309, 16712, 480 |
+| iemen | Iêmen | 230, 14623 |
+| sahel | Sahel central (Mali, Burkina Faso, Níger) | 360, 11347, 16038, 14113, 13639, 430, 14864, 13968 |
+| nigeria-lago-chade | Nigéria e Lago Chade | 13641, 297, 1850, 13884, 506 (parte), 119, 4378 |
+| etiopia | Etiópia (Amhara e Oromia) | 16069, 267, 413, 474 |
+| rdc-leste | RD Congo (leste) | 283, 14692, 16179, 16101, 14745, 506 (parte) |
+| somalia | Somália (al-Shabaab) | 337 |
+| mianmar | Mianmar | 222, 223, 221, 488 |
+| paquistao-afeganistao | Paquistão (Baluchistão, TTP) e Afeganistão | 404, 325, 11639, 333 |
+| siria | Síria | 4409, 150 e os demais ativos na Síria (liste quais) |
+| haiti | Haiti (gangues) | 381, 70, 16265 |
+| crime-america-latina | Crime organizado na América Latina | México: 107, 16799, 14532, 13737. Colômbia: 35, 289, 16082, 4294, 16339. Equador: 49. Brasil: 22, 13972 |
+| caxemira | Caxemira (Índia × Paquistão) | procurar "India: Kashmir" no GED; se houver, usar |
+
+Taiwan, Mar do Sul da China e Península Coreana são tensões sem combate: ficam fora desta tarefa.
 
 ## O que fazer
 
-Para cada zona de conflito que o Atlas mostra hoje (as entradas de `conflitos` sem `manual`) e para cada país com 100 mortes ou mais nos últimos 12 meses:
+Para cada conflito da lista:
 
-1. **Série de mortes:**
-   - por mês, nos últimos 36 meses: eventos candidatos do UCDP para o período recente e o GED final para o que já foi fechado;
-   - por ano, desde 1989, pelo GED final.
-   Registre de qual base saiu cada trecho.
-2. **Tendência:** mortes dos últimos 12 meses contra os 12 anteriores, em %.
-3. **Conflitos e partes:** para cada conflito ativo na zona, pelo UCDP/PRIO Armed Conflict Dataset e pelas bases de conflitos não estatais e de violência unilateral:
-   - o tipo (estatal, não estatal, unilateral);
-   - o objeto da disputa (governo, território ou os dois);
-   - o ano de início;
-   - os lados A e B;
-   - a intensidade.
-   Nome das partes em português quando houver nome consagrado (por exemplo, "Governo da Rússia"); sigla de grupo armado fica como a fonte escreve, com o nome por extenso na primeira vez.
-4. **Focos:** até 8 focos por zona, agrupando os eventos dos últimos 12 meses por região administrativa (`adm_1` do UCDP), com o ponto médio, as mortes e o número de eventos. Serve para o mapa mostrar onde se luta, em vez de um ponto só no meio do país.
-5. **Deslocados (opcional, se sobrar tempo):** refugiados com origem no país e deslocados internos, pelo Refugee Data Finder do ACNUR (API aberta). Com o ano.
+1. **Mortes nos últimos 12 meses** (`mortes12m`), com o período, e as mortes de civis (`civis12m`, campo `deaths_civilians`). Fonte: eventos candidatos do UCDP. Some `best` dos eventos cujos `conflict_new_id` estão na lista do conflito.
+2. **Série anual** de 1989 a 2025, pelo GED v26.1. O ano corrente entra pelos eventos candidatos, marcado como preliminar.
+3. **Série mensal** dos últimos 36 meses (GED para o que já foi fechado, candidatos para o recente), com a base de cada mês.
+4. **Pelo Armed Conflict Dataset**, para os códigos que forem conflitos estatais:
+   - partes (`side_a`, `side_b` e os apoios `side_a_2nd`, `side_b_2nd`);
+   - início (`start_date`, `start_date2`);
+   - o que se disputa (`incompatibility` e `territory_name`);
+   - o tipo (`type_of_conflict`).
+   Confira os nomes dos campos no codebook v26.1, porque eles não foram conferidos na curadoria. Para os códigos não estatais e de violência unilateral, use as bases próprias do UCDP (Non-State e One-sided) e diga o que cada uma traz.
+5. **Manchas** dos últimos 12 meses: os eventos agrupados numa grade de 1 grau (`lat`, `lng` do centro da célula), só as células com 10 mortes ou mais, no máximo 40 por conflito. Serve para o globo mostrar onde se luta, em vez de um ponto só no meio do país.
+6. **Refugiados e deslocados internos** de cada país do conflito, pela API do ACNUR (`api.unhcr.org/population/v1/population/?coo=<ISO3>&cf_type=ISO`, campos `refugees` e `idps`), com o ano. Em conflito com vários países, um valor por país, sem somar.
+7. **Conferência com o Atlas:** para cada conflito, compare `mortes12m` com as mortes que o Atlas mostra hoje para o país principal. Diferença maior que 20% vai para `observacao`, com a causa provável (outro recorte de códigos, outros países, outro período).
 
 ## Fontes aceitas
 
-- **UCDP:** os arquivos para baixar (GED, eventos candidatos, Armed Conflict Dataset, Non-State, One-sided), com a versão e a licença registradas. A API do UCDP pede chave de acesso: não use. Se algum arquivo só sair pela API, registre o bloqueio.
-- **ACNUR:** a API do Refugee Data Finder, que não pede chave.
-- **Sem chave de API, cadastro ou serviço pago.** O ACLED pede cadastro e fica fora.
-- **Memória do modelo não é fonte.** Ano de início, partes e objeto saem da base, não do conhecimento do modelo. Divergência entre a base e o que você sabe vai para `observacao`, sem trocar o valor.
+- **UCDP:** só os arquivos para baixar (candidatos mensais, GED, Armed Conflict Dataset, Non-State, One-sided), com a versão e a citação pedida por cada base. A API do UCDP pede token por e-mail: não use.
+- **ACNUR:** a API de estatísticas de refugiados, que não pede chave.
+- **Sem chave de API, cadastro ou serviço pago.** ACLED, GDELT, Correlates of War e PRIO Battle Deaths ficam fora (termos, ruído ou cobertura), por decisão do dono.
+- **Memória do modelo não é fonte.** Partes, início e o que se disputa saem das bases. Divergência entre a base e o que você sabe vai para `observacao`, sem trocar o valor.
 
 ## Casos de fronteira
 
-- **Zona com vários conflitos** (por exemplo, Sudão com guerra entre Exército e RSF e violência contra civis): liste cada conflito com as suas partes. As mortes da zona são o total; as mortes por conflito, quando a base separar.
-- **Evento sem `adm_1`:** entra no total, fica fora dos focos, e o relatório diz quantos foram.
-- **Mortes:** use a estimativa central (`best`) do UCDP e guarde a baixa e a alta. Nunca some as três.
-- **Mês corrente incompleto:** fica fora da série e o último mês incluído aparece em `ate`.
-- **Tensões manuais** (Estreito de Taiwan e as outras três): fora desta tarefa.
+- **Irã:** o UCDP registra violência unilateral do governo do Irã contra civis (código 709). Ela **não** entra no conflito `ira-israel-eua`. Colete em separado, em `extras.ira-violencia-unilateral`, com as mesmas medidas, para o dono decidir onde mostrar.
+- **Código partilhado** (506 aparece em Nigéria e RD Congo): divida os eventos pelo país do evento (`country_id`), e diga como fez.
+- **Ator não identificado** ("XXX" no UCDP): os eventos entram quando o código está na lista do conflito, como no crime organizado e na Nigéria.
+- **Mortes:** use `best` e guarde `low` e `high` no total de 12 meses. Nunca some as três.
+- **Mês corrente incompleto:** fica fora da série mensal; o último mês incluído aparece em `ate`.
 
 ## Arquivos que você pode criar ou alterar
 
@@ -56,39 +82,39 @@ Para cada zona de conflito que o Atlas mostra hoje (as entradas de `conflitos` s
 - `codex/entregas/C-13-validar.mjs`
 - `codex/entregas/C-13-relatorio.md`
 
-Nada fora de `codex/entregas/`. O cache fica em `atlas/data/cache/conflitos/`, fora do git.
+Nada fora de `codex/entregas/`. O cache fica em `atlas/data/cache/conflitos/`, fora do git. O GED anual é grande: agregue no script e guarde no cache só o resultado agregado, não o arquivo inteiro descompactado.
 
 ## Formato de `C-13-conflitos.json`
 
 ```json
 {
   "lidoEm": "AAAA-MM-DD",
-  "fontes": { "ged": { "nome": "...", "versao": "...", "url": "https://..." } },
-  "zonas": {
-    "UA": {
-      "nome": "Ucrânia",
+  "fontes": { "ged": { "nome": "...", "versao": "...", "url": "https://...", "citacao": "..." } },
+  "conflitos": {
+    "russia-ucrania": {
+      "ucdp": [0],
       "ate": "AAAA-MM",
+      "mortes12m": { "best": 0, "low": 0, "high": 0, "periodo": "AAAA-MM a AAAA-MM" },
+      "civis12m": 0,
+      "anual": [ { "ano": 0, "mortes": 0, "preliminar": false } ],
       "mensal": [ { "mes": "AAAA-MM", "mortes": 0, "base": "candidato" } ],
-      "anual": [ { "ano": 0, "mortes": 0 } ],
-      "tendencia": { "ultimos12": 0, "anteriores12": 0, "pct": 0 },
-      "conflitos": [
-        { "id": "id do UCDP", "tipo": "estatal", "objeto": "território", "inicio": 0,
-          "ladoA": ["..."], "ladoB": ["..."], "intensidade": "guerra", "mortes12": 0, "observacao": "" }
-      ],
-      "focos": [ { "regiao": "...", "lat": 0, "lng": 0, "mortes": 0, "eventos": 0 } ],
-      "deslocados": { "refugiados": 0, "internos": 0, "ano": 0, "fonte": "..." },
+      "acd": [ { "id": 0, "tipo": 0, "incompatibilidade": "território", "territorio": "...", "inicio": "AAAA-MM-DD",
+                 "ladoA": ["..."], "ladoB": ["..."], "apoioA": [], "apoioB": [] } ],
+      "manchas": [ { "lat": 0, "lng": 0, "mortes": 0, "eventos": 0 } ],
+      "deslocados": [ { "pais": "UA", "refugiados": 0, "internos": 0, "ano": 0 } ],
       "observacao": ""
     }
-  }
+  },
+  "extras": { "ira-violencia-unilateral": {} }
 }
 ```
 
-- A chave da zona é o `a2` do Atlas.
+- Os códigos de país são o `a2` do Atlas.
 - O exemplo só mostra o formato. Não copie nenhum valor dele.
 
 ## O script de coleta
 
-- Roda com `node codex/entregas/C-13-coletar.mjs`. Usa só Node, sem dependência instalada; se um arquivo vier compactado, use o que o Node já traz (`zlib`) ou registre o bloqueio.
+- Roda com `node codex/entregas/C-13-coletar.mjs`. Usa só Node, sem dependência instalada; arquivo compactado se abre com o que o Node já traz (`zlib`), ou o bloqueio fica registrado.
 - Roda de novo a partir do cache, sem internet; `--refresh` baixa de novo.
 - Uma fonte que falhar não derruba as outras.
 - Diga no relatório quanto tempo a coleta do zero levou e o tamanho dos arquivos baixados, porque ela vai entrar na atualização mensal automática (A-37).
@@ -96,32 +122,35 @@ Nada fora de `codex/entregas/`. O cache fica em `atlas/data/cache/conflitos/`, f
 ## Validador
 
 `C-13-validar.mjs` falha quando:
-- falta uma zona que o Atlas mostra, sem `null` justificado;
-- a soma de `mensal` dos últimos 12 meses difere de `tendencia.ultimos12`;
-- `mortes` dos últimos 12 meses da zona difere em mais de 5% do que o Atlas mostra hoje, sem `observacao`;
-- um foco está a mais de 15 graus do ponto da zona;
-- um conflito não tem `tipo`, `objeto` ou `inicio`, sem `observacao`;
-- o `a2` não existe no Atlas (lista tirada do `atlas/js/data.js` por expressão regular sobre `"a2":"XX"`).
+- falta um dos 17 conflitos da lista, sem `null` justificado;
+- a soma de `mensal` dos últimos 12 meses difere de `mortes12m.best`;
+- uma mancha está fora dos países do conflito, com 2 graus de tolerância;
+- um código da lista não aparece em nenhuma base, sem `observacao`;
+- um número não tem ano ou período;
+- um `a2` não existe no Atlas (lista tirada do `atlas/js/data.js` por expressão regular sobre `"a2":"XX"`).
 
 ## Ordem do trabalho
 
-1. Baixar as bases e testar em 4 zonas: Ucrânia, Sudão, Myanmar e México.
-2. Coletar todas as zonas e rodar o validador.
-3. Pedir a revisão a outro modelo. Se não houver, faça uma segunda passada abrindo as bases de novo nas 4 zonas do teste e em mais 4 sorteadas.
-4. Corrigir o que a revisão apontar.
-5. Só então escrever o relatório. As contagens saem do JSON final por script.
+1. Baixar as bases e conferir os códigos da lista.
+2. Testar em 4 conflitos: Rússia × Ucrânia, Sudão, Mianmar e crime organizado na América Latina.
+3. Coletar todos e rodar o validador.
+4. Pedir a revisão a outro modelo. Se não houver, faça uma segunda passada abrindo as bases de novo nos 4 do teste e em mais 4 sorteados.
+5. Corrigir o que a revisão apontar.
+6. Só então escrever o relatório. As contagens saem do JSON final por script.
 
 ## O que entregar no relatório
 
-- As bases usadas, com versão, licença e o que cada uma cobre.
-- A tabela das 4 zonas do teste: mortes nos últimos 12 meses, tendência, conflitos com partes e início, e os três maiores focos.
-- Quantas zonas têm cada parte do resultado, e quais ficaram sem.
+- As bases usadas, com versão, licença e citação.
+- Os códigos que mudaram em relação à lista, e por quê.
+- A tabela dos 4 conflitos do teste: mortes em 12 meses, civis, início, o que se disputa, partes, refugiados e as três maiores manchas.
+- Quantos conflitos têm cada parte do resultado, e quais ficaram sem.
 - As divergências com o que o Atlas mostra hoje.
+- O caso do Irã, com os números.
 - O tempo e o tamanho da coleta do zero.
 
 ## Pronto quando
 
-- Todas as zonas têm série mensal, série anual, tendência, conflitos e focos, ou `null` com o motivo.
+- Os 17 conflitos têm mortes em 12 meses, série anual e mensal, manchas e deslocados; os estatais também têm partes, início e o que se disputa. Ou `null` com o motivo.
 - `node codex/entregas/C-13-coletar.mjs` roda a partir do cache, e `node codex/entregas/C-13-validar.mjs` passa.
 - Os dados foram revisados antes do relatório, e o relatório diz quem revisou.
-- O PR, com o título `C-13 · Conflitos em detalhe: série, partes e focos`, foi aberto para a `main`, e o Claude foi avisado pela caixa com um pedido do tipo entrega.
+- O PR, com o título `C-13 · Conflitos em detalhe: série, partes e manchas`, foi aberto para a `main`, e o Claude foi avisado pela caixa com um pedido do tipo entrega.
