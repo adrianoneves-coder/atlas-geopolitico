@@ -15,21 +15,6 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-### A-37 · Atualização automática mensal dos dados
-- **Porte:** G · **Modelo:** Opus 5.5
-Pedido do dono em 2026-12-05 ("segue com a atualização automática mensal dos dados"), saído da ideia de 2026-12-05. Uma vez por mês, uma tarefa do GitHub roda a coleta completa e abre um PR com os números novos para o dono aprovar. Nada entra na `main` sem o merge dele.
-- [x] Tarefa do GitHub (`.github/workflows/`) agendada uma vez por mês e também disparável à mão; roda `build-data.mjs --refresh` com o cache guardado entre execuções.
-- [x] Antes de abrir o PR, a própria tarefa roda a sintaxe e o `check-data.mjs`; com falha, não abre PR e o erro fica no log.
-- [x] Sem mudança nos dados, não abre PR.
-- [x] O PR traz, em português e sem termo de código, o que mudou: quantos valores mudaram por indicador, os do Brasil, EUA, China e Alemanha, os períodos novos do "Mais recente" e as fontes que falharam e ficaram com o dado anterior.
-- [x] Nunca grava na `main`, nunca mescla sozinha e não abre um segundo PR de dados enquanto houver um aberto.
-- [x] Sem chave de API, sem serviço pago e sem dependência nova; permissões mínimas no arquivo da tarefa.
-- [x] Se o GitHub não deixar a tarefa abrir PR (configuração do repositório), ela abre uma issue com o link da comparação e o PR explica o ajuste que o dono precisa ligar.
-- **Branch:** `loop/a-37-atualizacao-mensal` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/58
-- **Resumo:** tarefa do GitHub que, todo dia 23, roda a coleta completa, confere e abre um PR com o resumo do que mudou; nunca grava na main nem mescla. Precisa do dono ligar "Allow GitHub Actions to create and approve pull requests" para abrir PR em vez de issue.
-- **Como testar:** depois do merge, Actions → Atualizar dados → Run workflow, e ver o PR (ou a issue) aberto.
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Codex (segunda revisão pedida em P-0011)
-
 ## Prontas
 
 Os itens abaixo ficam fora da meta. Eles vieram da proposta "Atlas Geopolítico: direção do produto", que o dono mandou seguir no chat em 2026-12-03, e esperam o dono mandar seguir.
@@ -100,6 +85,21 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-37 · Atualização automática mensal dos dados
+- **Porte:** G · **Modelo:** Opus 5.5
+Pedido do dono em 2026-12-05 ("segue com a atualização automática mensal dos dados"), saído da ideia de 2026-12-05. Uma vez por mês, uma tarefa do GitHub roda a coleta completa e abre um PR com os números novos para o dono aprovar. Nada entra na `main` sem o merge dele.
+- [x] Tarefa do GitHub (`.github/workflows/`) agendada uma vez por mês e também disparável à mão; roda `build-data.mjs --refresh` com o cache guardado entre execuções.
+- [x] Antes de abrir o PR, a própria tarefa roda a sintaxe e o `check-data.mjs`; com falha, não abre PR e o erro fica no log.
+- [x] Sem mudança nos dados, não abre PR.
+- [x] O PR traz, em português e sem termo de código, o que mudou: quantos valores mudaram por indicador, os do Brasil, EUA, China e Alemanha, os períodos novos do "Mais recente" e as fontes que falharam e ficaram com o dado anterior.
+- [x] Nunca grava na `main`, nunca mescla sozinha e não abre um segundo PR de dados enquanto houver um aberto.
+- [x] Sem chave de API, sem serviço pago e sem dependência nova; permissões mínimas no arquivo da tarefa.
+- [x] Se o GitHub não deixar a tarefa abrir PR (configuração do repositório), ela abre uma issue com o link da comparação e o PR explica o ajuste que o dono precisa ligar.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/58
+- **Resumo:** tarefa do GitHub que, todo dia 23, roda a coleta completa, confere e abre um PR com o resumo do que mudou; nunca grava na main nem mescla. Precisa do dono ligar "Allow GitHub Actions to create and approve pull requests" para abrir PR em vez de issue.
+- **Como testar:** depois do merge, Actions → Atualizar dados → Run workflow, e ver o PR (ou a issue) aberto.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Codex (segunda revisão pedida em P-0011)
 
 ### A-36 · Perfil: o dado mais recente no cartão principal
 - **Porte:** P · **Modelo:** Sonnet 5.5
