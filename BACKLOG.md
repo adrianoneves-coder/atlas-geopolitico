@@ -66,7 +66,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — na fila, depois da C-07
 - C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 mesclado em 2026-12-02
 - C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 mesclado em 2026-12-03
-- C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — PR 55 aberto em 2026-12-05 (conferido pelo Claude sem achados, P-0009); arquivo da tarefa no PR 53
+- C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — PR 55 mesclado em 2026-12-05 (conferido pelo Claude sem achados, P-0009)
 
 ## Ideias
 
