@@ -424,7 +424,13 @@ function entradas(cat) {
 
 const CASAS = { juros: 2, infl: 2, desemp: 1, pib: 2, divida: 1 };
 // rótulo próprio quando o recorte difere do indicador do mapa (o perfil usa no lugar do rótulo padrão)
-const ROTULO = { 'US.divida': 'Dívida federal bruta', 'CN.divida': 'Crédito ao governo geral', 'CN.desemp': 'Desemprego urbano' };
+// A chave é a fonte do catálogo ou o país e o indicador (para uma série do Eurostat que só num país mede de outro jeito que o FMI).
+const ROTULO = { 'US.divida': 'Dívida federal bruta', 'CN.divida': 'Crédito ao governo geral', 'CN.desemp': 'Desemprego urbano',
+  'BR.divida': 'Dívida bruta (metodologia do BC)', 'DK.desemp': 'Desemprego (pesquisa do Eurostat)' };
+const OBS_PAIS = {
+  'BR.divida': 'Pela metodologia do Banco Central, sem os títulos do Tesouro na carteira do próprio BC; o FMI, usado no mapa, conta esses títulos e chega a um número maior.',
+  'DK.desemp': 'Pesquisa da força de trabalho do Eurostat; o número do FMI usado no mapa segue a medida nacional de desemprego registrado, bem mais baixa.',
+};
 const arred = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
 
 /* Coleta tudo. temA2: códigos de país do Atlas (país fora dele é ignorado, como Malta).
@@ -453,13 +459,14 @@ export async function coletarRecentes({ refresh = false, temA2 } = {}) {
     const marcaFonte = o.marcaFonte || '';
     const marca = [...new Set(marcaFonte)].filter(c => RECENTES_MARCAS.includes(c)).join('');
     const outras = [...new Set(marcaFonte)].filter(c => !RECENTES_MARCAS.includes(c)).join('');
-    const obs = [observacao(ref, k, o), outras ? `Marca do Eurostat: ${outras}.` : ''].filter(Boolean).join(' ');
+    const chaveP = `${a2}.${k}`, rotulo = ROTULO[ref] || ROTULO[chaveP];
+    const obs = [observacao(ref, k, o), OBS_PAIS[chaveP] || '', outras ? `Marca do Eurostat: ${outras}.` : ''].filter(Boolean).join(' ');
     const r = {
       valor: arred(o.valor, CASAS[k]),
       ...(o.min != null ? { min: arred(o.min, CASAS[k]) } : {}),
       unidade: f.unidade, periodo: o.periodo, tipoPeriodo: f.tipoPeriodo,
       orgao: f.sigla, fonte: `${f.orgao} — ${f.serie}`, url: o.documento || f.pagina, lidoEm: o.lidoEm,
-      ...(ROTULO[ref] ? { rotulo: ROTULO[ref] } : {}), ...(marca ? { marca } : {}), ...(obs ? { obs } : {}),
+      ...(rotulo ? { rotulo } : {}), ...(marca ? { marca } : {}), ...(obs ? { obs } : {}),
     };
     // mesmas regras do verificador: valor fora da faixa, período futuro ou velho demais fica de fora (e vai para o log)
     const problemas = problemasRecente(k, r);
