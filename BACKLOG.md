@@ -66,7 +66,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — na fila, depois da C-07
 - C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 mesclado em 2026-12-02
 - C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 mesclado em 2026-12-03
-- C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — arquivo da tarefa mesclado (PR 53) em 2026-12-05; autorizada no prompt do Codex a partir de 2026-12-05
+- C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — PR 55 aberto em 2026-12-05 (conferido pelo Claude sem achados, P-0009); arquivo da tarefa no PR 53
 
 ## Ideias
 
@@ -91,6 +91,7 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Explicação própria para as camadas "Produção de petróleo" e "Produção de gás natural", que ficaram sem "?" na legenda. (surgiu na A-16)
 - Os textos das explicações citam números de exemplo (Brasil 2025, Ucrânia 11/2025 a 10/2026) que envelhecem a cada coleta nova: o verificador poderia avisar quando um exemplo deixa de bater com o `data.js`. (surgiu na A-16)
 - Atualização automática dos dados: uma vez por mês, uma tarefa do GitHub roda a coleta e abre um PR com os números novos para o dono aprovar. Depende da A-35. (proposta de 2026-12-05)
+- Correção da série histórica (achados do Codex na revisão do PR 51, A-29, já mesclado): Taiwan fica sem a série de PIB per capita porque o cartão é calculado por PIB e população, e o WEO publica a série própria (NGDPDPC); no Iêmen, o PIB de 2024 pode ser estimativa do FMI, porque o corte usa o ano e não o último ano realizado do metadado do WEO. A conferir antes de corrigir. (surgiu no P-0007, 2026-12-05)
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
