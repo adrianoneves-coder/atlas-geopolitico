@@ -149,6 +149,31 @@ async function loadWorldBank() {
   return out;
 }
 
+/* Séries históricas do perfil (de 2000 até o último ano fechado), nos mesmos indicadores do Banco Mundial.
+   Cache à parte (wb-serie-*): o valor mais recente que o Atlas mostra continua saindo do cache acima (mrnev=1). */
+const SERIE_INI = 2000;
+const SERIE_MIN = 3;   // menos anos com dado que isso não vira gráfico
+const WB_SERIE = { gdp: 'NY.GDP.MKTP.CD', gdppc: 'NY.GDP.PCAP.CD', milPct: 'MS.MIL.XPND.GD.ZS' };
+async function loadWorldBankSeries() {
+  const out = {};
+  for (const [key, ind] of Object.entries(WB_SERIE)) {
+    // o último ano fechado vai no nome: virando o ano, a série é baixada de novo em vez de parar no ano anterior
+    out[key] = await cached(`wb-serie-${ind}-ate${ANO_FECHADO}.json`, async () => {
+      const rows = [];
+      for (let page = 1; ; page++) {
+        const j = await get(`https://api.worldbank.org/v2/country/all/indicator/${ind}?format=json&date=${SERIE_INI}:${ANO_FECHADO}&per_page=10000&page=${page}`);
+        if (!Array.isArray(j) || !j[1]) break;
+        for (const r of j[1]) if (r.value != null && r.countryiso3code) rows.push([r.countryiso3code, Number(r.date), r.value]);
+        if (page >= j[0].pages) break;
+      }
+      if (!rows.length) throw new Error(`Banco Mundial ${ind}: série vazia`);
+      return { atualizado: HOJE, rows };
+    });
+    log(`Banco Mundial ${ind} (série ${SERIE_INI}–${ANO_FECHADO}): ${out[key].rows.length} valores`);
+  }
+  return out;
+}
+
 /* ------------------------------------------- 3. FMI/WEO via DBnomics (lacunas) */
 const WEO = 'WEO:2025-04', WEO_ANO = 2024;
 async function weoSeries(a3, code) {
@@ -161,6 +186,18 @@ async function weoSeries(a3, code) {
       const v = i >= 0 ? s.value[i] : null;
       return { v: typeof v === 'number' ? v : null };
     } catch { return { v: null }; }
+  });
+}
+// A série inteira do mesmo arquivo (mesma edição do WEO), de 2000 até WEO_ANO: o ano que o Atlas já usa no valor atual.
+async function weoSerie(a3, code) {
+  return cached(`weo-serie-${a3}-${code}.json`, async () => {
+    let j;
+    // série inexistente fica vazia; falha de rede derruba a coleta (não grava um cache vazio por engano)
+    try { j = await get(`https://api.db.nomics.world/v22/series/IMF/${WEO}/${a3}.${code}?observations=1`, { tries: 3 }); }
+    catch (e) { if (e.status === 404) return { obs: [] }; throw e; }
+    const s = j.series && j.series.docs && j.series.docs[0];
+    if (!s) return { obs: [] };
+    return { obs: s.period.map((y, i) => [Number(y), s.value[i]]).filter(([y, v]) => y >= SERIE_INI && y <= WEO_ANO && typeof v === 'number') };
   });
 }
 
@@ -581,27 +618,32 @@ const WEO_MACRO = { infl: 'PCPIPCH', divida: 'GGXWDG_NGDP', desemp: 'LUR' };
 const ANO_FECHADO = new Date().getFullYear() - 1;   // último ano já encerrado
 const xmlAttr = (tag, k) => (tag.match(new RegExp(`\\s${k}="([^"]*)"`)) || [])[1];
 async function loadWEOMacro() {
-  return cached('imf-weo-macro-v2.json', async () => {   // v2: guarda também a convenção do ano fiscal
-    const xml = await get(`https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.${Object.values(WEO_MACRO).join('+')}.A?startPeriod=${ANO_MIN}`, { as: 'text', timeout: 300000 });
-    const publicado = (xmlAttr(xml.match(/<message:DataSet [^>]*>/)?.[0] || '', 'PUBLICATION_DATE') || '').slice(0, 10);
-    const real = {}, fimFY = {};
-    for (const [g] of xml.matchAll(/<Group [^>]*GROUP_COUNTRY__INDICATOR[^>]*>/g)) {
-      const k = xmlAttr(g, 'INDICATOR') + ':' + xmlAttr(g, 'COUNTRY'), notas = xmlAttr(g, 'METHODOLOGY_NOTES') || '';
-      real[k] = xmlAttr(g, 'LATEST_ACTUAL_ANNUAL_DATA') || null;
-      // só a convenção FY(t-1/t) = CY(t) pura; média ponderada de dois exercícios (África do Sul) fica no ano de início
-      if (/FY\(t-1\/t\)\s*=\s*CY\(t\)/i.test(notas) && !/FY\(t\/t\+1\)/i.test(notas)) fimFY[k] = true;
-    }
-    const ind = {};
-    for (const [, cab, corpo] of xml.matchAll(/<Series ([^>]*)>([\s\S]*?)<\/Series>/g)) {
-      const c = xmlAttr(' ' + cab, 'COUNTRY'), i = xmlAttr(' ' + cab, 'INDICATOR');
-      const obs = [...corpo.matchAll(/<Obs ([^>]*)\/>/g)].map(([, o]) => [Number(xmlAttr(' ' + o, 'TIME_PERIOD')), Number(xmlAttr(' ' + o, 'OBS_VALUE'))])
-        .filter(([y, v]) => y > 0 && Number.isFinite(v)).sort((a, b) => a[0] - b[0]);
-      const k = i + ':' + c;
-      if (c && i && obs.length) (ind[i] ||= {})[c] = { real: real[k] ?? null, ...(fimFY[k] ? { fimFY: true } : {}), obs };
-    }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(publicado) || !Object.keys(ind).length) throw new Error('WEO (SDMX): resposta sem data de publicação ou sem séries');
-    return { publicado, ind };
-  });
+  return cached('imf-weo-macro-v2.json', () => weoSDMX(ANO_MIN));   // v2: guarda também a convenção do ano fiscal
+}
+// Série histórica do perfil: a mesma consulta, desde 2000, num cache à parte (o valor atual continua saindo do cache acima)
+async function loadWEOMacroSerie() {
+  return cached('imf-weo-macro-serie.json', () => weoSDMX(SERIE_INI));
+}
+async function weoSDMX(inicio) {
+  const xml = await get(`https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.${Object.values(WEO_MACRO).join('+')}.A?startPeriod=${inicio}`, { as: 'text', timeout: 300000 });
+  const publicado = (xmlAttr(xml.match(/<message:DataSet [^>]*>/)?.[0] || '', 'PUBLICATION_DATE') || '').slice(0, 10);
+  const real = {}, fimFY = {};
+  for (const [g] of xml.matchAll(/<Group [^>]*GROUP_COUNTRY__INDICATOR[^>]*>/g)) {
+    const k = xmlAttr(g, 'INDICATOR') + ':' + xmlAttr(g, 'COUNTRY'), notas = xmlAttr(g, 'METHODOLOGY_NOTES') || '';
+    real[k] = xmlAttr(g, 'LATEST_ACTUAL_ANNUAL_DATA') || null;
+    // só a convenção FY(t-1/t) = CY(t) pura; média ponderada de dois exercícios (África do Sul) fica no ano de início
+    if (/FY\(t-1\/t\)\s*=\s*CY\(t\)/i.test(notas) && !/FY\(t\/t\+1\)/i.test(notas)) fimFY[k] = true;
+  }
+  const ind = {};
+  for (const [, cab, corpo] of xml.matchAll(/<Series ([^>]*)>([\s\S]*?)<\/Series>/g)) {
+    const c = xmlAttr(' ' + cab, 'COUNTRY'), i = xmlAttr(' ' + cab, 'INDICATOR');
+    const obs = [...corpo.matchAll(/<Obs ([^>]*)\/>/g)].map(([, o]) => [Number(xmlAttr(' ' + o, 'TIME_PERIOD')), Number(xmlAttr(' ' + o, 'OBS_VALUE'))])
+      .filter(([y, v]) => y > 0 && Number.isFinite(v)).sort((a, b) => a[0] - b[0]);
+    const k = i + ':' + c;
+    if (c && i && obs.length) (ind[i] ||= {})[c] = { real: real[k] ?? null, ...(fimFY[k] ? { fimFY: true } : {}), obs };
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(publicado) || !Object.keys(ind).length) throw new Error('WEO (SDMX): resposta sem data de publicação ou sem séries');
+  return { publicado, ind };
 }
 // "2025" → 2025; "FY2024/25" → 2024 (ano de início) ou 2025 (ano de fim, na convenção FY(t-1/t) = CY(t)); sem marca → null
 const anoRealizado = s => { const m = /^(FY)?(\d{4})\b/.exec(s.real || ''); return m ? Number(m[2]) + (m[1] && s.fimFY ? 1 : 0) : null; };
@@ -715,9 +757,9 @@ async function main() {
   }
   /* --- lacunas de PIB/população: FMI WEO (via DBnomics) */
   for (const p of paises.filter(p => p.gdp == null || p.pop == null)) {
-    if (p.gdp == null) { const s = await weoSeries(p.a3, 'NGDPD.us_dollars'); if (s.v != null) { p.gdp = s.v; p.ano.gdp = WEO_ANO; p.fmi = true; } }
+    if (p.gdp == null) { const s = await weoSeries(p.a3, 'NGDPD.us_dollars'); if (s.v != null) { p.gdp = s.v; p.ano.gdp = WEO_ANO; p.fmi = true; p.gdpFmi = true; } }
     if (p.pop == null) { const s = await weoSeries(p.a3, 'LP.persons'); if (s.v != null) { p.pop = s.v; p.ano.pop = WEO_ANO; p.fmi = true; } }
-    if (p.gdppc == null && p.gdp != null && p.pop) { p.gdppc = p.gdp * 1000 / p.pop; p.ano.gdppc = p.ano.gdp; }
+    if (p.gdppc == null && p.gdp != null && p.pop) { p.gdppc = p.gdp * 1000 / p.pop; p.ano.gdppc = p.ano.gdp; p.gdppcConta = true; }   // conta, não dado da fonte: fica sem série
   }
   log('PIB via FMI/WEO para:', paises.filter(p => p.fmi).map(p => p.a2).join(' ') || '(nenhum)');
 
@@ -951,6 +993,45 @@ async function main() {
     log(`Juros: ${paises.filter(p => p.juros != null).length} países ${anos('juros')} → ${JSON.stringify(porF)}`);
   }
 
+  /* --- séries históricas do perfil (A-29): de 2000 até o ano do valor que o perfil mostra, ano a ano.
+         Mesmas fontes e mesmas regras do valor atual: Banco Mundial (PIB, PIB per capita, gasto militar % do PIB),
+         FMI/WEO via DBnomics onde o PIB atual veio de lá, FMI/WEO pela SDMX para inflação, dívida e desemprego
+         (só anos realizados, nunca o ano corrente). Só há série onde o perfil mostra o valor atual, e ela termina
+         no ano dele, com o mesmo número: o último ponto do gráfico é sempre o do cartão. Ano sem dado = null (lacuna). */
+  const wbS = await loadWorldBankSeries(), weoS = await loadWEOMacroSerie();
+  // edições diferentes misturariam dois WEO no mesmo gráfico, com a fonte dizendo uma só: melhor parar
+  if (weoS.publicado !== weo.publicado) throw new Error(`série do WEO publicada em ${weoS.publicado}, valor atual em ${weo.publicado}: rode com --refresh para baixar as duas da mesma edição`);
+  const RODA = { gdp: v => sig(v, 4), gdppc: v => Math.round(v), milPct: v => round(v, 2), infl: v => round(v, 1), divida: v => round(v, 1), desemp: v => round(v, 1) };
+  const brutas = {};   // chave → a3 → Map(ano → valor já convertido)
+  for (const [k, conv] of [['gdp', v => v / 1e9], ['gdppc', v => v], ['milPct', v => v]]) {
+    for (const [a3, y, v] of wbS[k].rows) ((brutas[k] ||= {})[a3] ||= new Map()).set(y, conv(v));
+  }
+  for (const p of paises.filter(p => p.gdpFmi)) {
+    // PIB que já vem do FMI (Taiwan, Iêmen, Sudão do Sul): a série vem do mesmo arquivo; a do Banco Mundial, se houver, não se mistura
+    const s = await weoSerie(p.a3, 'NGDPD.us_dollars');
+    (brutas.gdp ||= {})[p.a3] = new Map(s.obs);
+  }
+  for (const [k, ind] of Object.entries(WEO_MACRO)) for (const [a3, s] of Object.entries(weoS.ind[ind] || {})) {
+    const real = anoRealizado(s); if (real == null) continue;
+    (brutas[k] ||= {})[a3] = new Map(s.obs.filter(([y]) => y >= SERIE_INI && y <= Math.min(real, ANO_FECHADO)));
+  }
+  const ajustes = {};
+  for (const p of paises) for (const k of Object.keys(RODA)) {
+    if (p[k] == null || !p.ano[k] || (k === 'gdppc' && p.gdppcConta)) continue;
+    const m = brutas[k]?.[p.a3]; if (!m) continue;
+    const fim = p.ano[k], atual = RODA[k](p[k]);
+    const v = [];
+    for (let y = SERIE_INI; y <= fim; y++) v.push(m.has(y) ? RODA[k](m.get(y)) : null);
+    // o último ponto é o número do cartão; se a série baixada à parte trouxer outro (revisão da fonte entre as duas coletas), vale o do cartão
+    if (v.at(-1) !== atual) (ajustes[k] ||= []).push(`${p.a2} ${fim}: ${v.at(-1)} → ${atual}`);
+    v[v.length - 1] = atual;
+    const ini = v.findIndex(x => x != null);
+    if (v.filter(x => x != null).length < SERIE_MIN) continue;
+    (p.serie ||= {})[k] = { ini: SERIE_INI + ini, v: v.slice(ini), ...(k === 'gdp' && p.gdpFmi ? { fmi: true } : {}) };   // fmi: PIB do FMI/WEO, não do Banco Mundial
+  }
+  log(`Séries históricas: ${Object.keys(RODA).map(k => `${k} ${paises.filter(p => p.serie?.[k]).length}`).join(', ')} países`);
+  for (const [k, l] of Object.entries(ajustes)) log(`  ${k}: último ponto trocado pelo valor do cartão em ${l.length} país(es): ${l.slice(0, 12).join('; ')}${l.length > 12 ? '…' : ''}`);
+
   /* --- saída */
   const lista = paises.map(p => {
     const o = { id: p.id, a2: p.a2, a3: p.a3, nome: p.nome, lat: p.lat, lng: p.lng, regiao: p.regiao };
@@ -962,6 +1043,7 @@ async function main() {
     for (const k of ['corr', 'lei', 'efic']) if (p[k] != null) o[k] = Math.round(p[k]);
     for (const k of ['risco', 'wgi', 'alin', 'voto', 'pol', 'gov', 'regime', 'dem', 'rel', 'relPct', 'relDet', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb']) if (p[k] != null) o[k] = k === 'wgi' ? round(p[k], 2) : p[k];
     if (p.fmi) o.fmi = true;
+    if (p.serie) o.serie = p.serie;
     if (p.expEspelho) o.espelho = true;
     o.ano = p.ano; for (const k of ['wgi', 'fuelx', 'fuelm']) delete o.ano[k];
     return o;
@@ -1001,6 +1083,7 @@ async function main() {
     conflitosPeriodo: ucdp.periodo,
     onu: { ano: unga.ano, escala: ALIN_ESCALA },
     weo: { publicado: weo.publicado, edicao: weoEdicao },
+    serie: { ini: SERIE_INI, weoPublicado: weoS.publicado, ajustes: Object.entries(ajustes).flatMap(([k, l]) => l.map(x => `${k} ${x}`)) },
     wikidataEm: await diaDoCache('wikidata-governo-v3.json'),   // sem --refresh o cache é reaproveitado: esta é a data real da consulta
     fontes: [
       { o: 'PIB, PIB per capita, população, valor da bolsa, exportações e importações', f: 'Banco Mundial — World Development Indicators', u: 'https://data.worldbank.org/' },
@@ -1020,6 +1103,7 @@ async function main() {
       { o: 'Combustíveis nas exportações e importações', f: 'Banco Mundial (WDI), a partir do UN Comtrade', u: 'https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN' },
       { o: 'Inflação, dívida pública e desemprego', f: `FMI — World Economic Outlook (${weoEdicao}), só anos com dado realizado`, u: 'https://data.imf.org/en/datasets/IMF.RES:WEO' },
       { o: 'Taxa básica de juros (fim do ano)', f: 'BIS — Central bank policy rates (zona do euro: taxa do BCE); FMI — Monetary and Financial Statistics onde o BIS não cobre', u: 'https://data.bis.org/topics/CBPOL' },
+      { o: 'Séries históricas do perfil (desde 2000)', f: 'As mesmas fontes do valor atual de cada indicador: Banco Mundial (WDI) para PIB e PIB per capita; SIPRI, via Banco Mundial, para o gasto militar (% do PIB); FMI — World Economic Outlook para inflação, dívida e desemprego, só anos realizados; FMI/WEO via DBnomics para o PIB de Taiwan e das outras lacunas', u: 'https://data.worldbank.org/' },
       { o: 'PIB de Taiwan e outras lacunas', f: 'FMI — World Economic Outlook, via DBnomics', u: 'https://db.nomics.world/IMF' },
       { o: 'Empresas, tensões sem combate e gargalos marítimos', f: 'Curadoria manual (não é dado de API)', u: null },
       { o: 'Blocos e alianças (membros)', f: `Sites oficiais de cada bloco, lidos à mão (curadoria manual); fonte e data de cada um no painel do bloco: ${blocos.map(b => b.nome).join(', ')}`, u: null },

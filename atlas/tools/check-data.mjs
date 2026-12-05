@@ -156,6 +156,61 @@ for (const p of D.paises) {
   }
 }
 
+/* ------------------------------------------------ séries históricas (perfil) */
+/* p.serie[k] = { ini, v }: v[i] é o valor do ano ini + i (null = ano sem dado, nunca zero inventado).
+   Anos de 2000 até o último ano fechado; o último ponto é o mesmo ano e o mesmo número do valor atual do país. */
+const SERIE_INI = 2000, ANO_FECHADO = ANO_CORRENTE - 1;
+// PIB e PIB per capita: faixa aberta em zero (PIB zero seria lacuna disfarçada)
+const SERIE_FAIXA = { gdp: [1e-6, Infinity], gdppc: [1e-6, Infinity], milPct: [0, 100], infl: MACRO_FAIXA.infl, divida: MACRO_FAIXA.divida, desemp: MACRO_FAIXA.desemp };   // juros não tem série
+// Episódios históricos conhecidos fora das faixas de MACRO_FAIXA, como vêm no próprio WEO (coleta de 05/12/2026:
+// Zimbábue 2008 = 231.150.889%, Venezuela 2018 = 65.374%, Libéria 2003 = 600% do PIB). Qualquer outro valor fora
+// da faixa é erro: pode ser falha de coleta e merece conferência antes de entrar nesta lista.
+const SERIE_EXTREMOS = new Set([
+  'ZW:infl:2007', 'ZW:infl:2008',                     // hiperinflação do Zimbábue
+  'VE:infl:2018', 'VE:infl:2019', 'VE:infl:2020',     // hiperinflação da Venezuela
+  'LR:divida:2000', 'LR:divida:2001', 'LR:divida:2002', 'LR:divida:2003', 'LR:divida:2004', 'LR:divida:2005', 'LR:divida:2006',   // Libéria antes do perdão da dívida (HIPC)
+]);
+// Cobertura mínima das séries (países com gráfico). Na coleta de 05/12/2026: PIB 168, PIB per capita 165,
+// gasto militar 149, inflação 164, dívida 161, desemprego 97.
+const SERIE_COB_MIN = { gdp: 150, gdppc: 150, milPct: 130, infl: 140, divida: 140, desemp: 80 };
+const serieCob = Object.fromEntries(Object.keys(SERIE_FAIXA).map(k => [k, 0]));
+for (const p of D.paises) {
+  if (p.serie == null) continue;
+  const onde = p.nome || p.a2;
+  if (typeof p.serie !== 'object' || Array.isArray(p.serie)) { erro(`${onde}: "serie" deveria ser um objeto`); continue; }
+  for (const [k, s] of Object.entries(p.serie)) {
+    const o = `${onde}: série "${k}"`;
+    if (!SERIE_FAIXA[k]) { erro(`${o}: indicador desconhecido`); continue; }
+    if (!s || !Number.isInteger(s.ini) || !Array.isArray(s.v) || !s.v.length) { erro(`${o}: formato inválido (esperado { ini, v: [...] })`); continue; }
+    const fim = s.ini + s.v.length - 1;
+    if (s.ini < SERIE_INI || fim > ANO_FECHADO) erro(`${o}: anos de ${s.ini} a ${fim}, fora de ${SERIE_INI} a ${ANO_FECHADO} (ano corrente ou projeção?)`);
+    if (s.v[0] == null || s.v.at(-1) == null) erro(`${o}: começa ou termina sem dado (a série deveria ser aparada)`);
+    const [min, max] = SERIE_FAIXA[k];
+    let n = 0;
+    s.v.forEach((v, i) => {
+      if (v == null) return;
+      n++;
+      if (!num(v)) return erro(`${o}: valor de ${s.ini + i} não é um número (${JSON.stringify(v)})`);
+      if ((v < min || v > max) && !SERIE_EXTREMOS.has(`${p.a2}:${k}:${s.ini + i}`)) erro(`${o}: ${s.ini + i} = ${v}, fora de ${min} a ${max}`);
+    });
+    if (n < 3) erro(`${o}: só ${n} ano(s) com dado`);
+    // ponto final solto depois de lacuna: costuma ser cache da série mais velho que o valor do cartão
+    if (s.v.length > 1 && s.v.at(-2) == null) aviso(`${o}: o último ano (${fim}) vem depois de um ano sem dado`);
+    // último ponto = valor do cartão, no mesmo ano
+    if (p[k] == null) erro(`${o}: há série, mas o perfil não mostra o valor atual`);
+    else if (p.ano?.[k] !== fim || s.v.at(-1) !== p[k]) erro(`${o}: termina em ${fim} com ${s.v.at(-1)}, mas o perfil mostra ${p[k]} (${p.ano?.[k]})`);
+    if (s.fmi != null && (s.fmi !== true || k !== 'gdp' || !p.fmi)) erro(`${o}: marca "fmi" fora do PIB vindo do FMI`);
+    serieCob[k]++;
+  }
+}
+for (const [k, n] of Object.entries(serieCob)) if (n < SERIE_COB_MIN[k]) erro(`cobertura da série "${k}": ${n} países, abaixo do mínimo de ${SERIE_COB_MIN[k]}`);
+if (!(D.meta?.fontes || []).some(f => /^Séries históricas/.test(f.o || ''))) erro('meta.fontes: falta a fonte das séries históricas');
+// a série do WEO e o valor atual têm de vir da mesma edição (a fonte embaixo do gráfico cita uma só)
+if (D.paises.some(p => p.serie?.infl || p.serie?.divida || p.serie?.desemp) && D.meta?.serie?.weoPublicado !== D.meta?.weo?.publicado)
+  erro(`meta.serie: série do WEO de ${D.meta?.serie?.weoPublicado}, valor atual de ${D.meta?.weo?.publicado} (edições diferentes)`);
+// último ponto trocado pelo número do cartão: a série baixada à parte discordava (revisão da fonte entre as coletas)
+if (D.meta?.serie?.ajustes?.length) aviso(`séries: último ponto ajustado ao valor do cartão em ${D.meta.serie.ajustes.length} caso(s): ${D.meta.serie.ajustes.slice(0, 8).join('; ')}`);
+
 /* ------------------------------------------------- referências entre países */
 const a2 = vistos.a2;
 const orfaos = new Map();   // código que não existe -> quantas vezes foi citado
@@ -337,6 +392,7 @@ function finish(linhasCobertura) {
     console.log(`${total} países · ${D.fluxos.length} fluxos · ${D.conflitos.length} conflitos · ${D.gargalos.length} gargalos`);
   }
   if (linhasCobertura) console.log(`\nCobertura (países com o dado, de ${total}):\n${linhasCobertura.join('\n')}`);
+  if (linhasCobertura) console.log(`\nSéries históricas (países com gráfico):\n${Object.entries(serieCob).map(([k, n]) => `  ${k.padEnd(8)} ${String(n).padStart(4)}`).join('\n')}`);
   if (avisos.length) console.log(`\n${avisos.map(a => `AVISO ${a}`).join('\n')}`);
   if (erros.length) {
     console.error(`\n${erros.map(e => `ERRO  ${e}`).join('\n')}`);
