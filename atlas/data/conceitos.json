@@ -319,6 +319,17 @@
     },
     "conferidoEm": "2026-12-03"
   },
+  "rec": {
+    "titulo": "Mais recente",
+    "oQueMede": "O último número já divulgado de cada indicador (juros, inflação em 12 meses, desemprego, crescimento do PIB e dívida), com o mês, o trimestre ou a data da decisão e o órgão que o publicou. Por enquanto, só Brasil, EUA, China e países da União Europeia.",
+    "comoLer": "O mapa, o ranking e o comparador usam o último ano fechado, para comparar todos os países no mesmo período. Este bloco traz o dado mais novo, com a data em que foi lido. O PIB aqui é o crescimento real sobre o mesmo trimestre do ano anterior, não o tamanho da economia.",
+    "limites": "Projeção nunca entra: só dado já realizado ou decisão de juros já tomada. Prévia, estimativa e dado provisório vêm marcados e podem ser revistos. Os países divulgam em datas diferentes, e alguns números têm outro recorte, dito em letra pequena abaixo deles.",
+    "fonte": {
+      "nome": "Órgão indicado ao lado de cada número (bancos centrais, institutos de estatística, Eurostat e BIS); lista completa em \"Fontes\"",
+      "url": "https://ec.europa.eu/eurostat/web/main/news/euro-indicators/release-calendar"
+    },
+    "conferidoEm": "2026-12-05"
+  },
   "minerais": {
     "titulo": "Minerais críticos",
     "oQueMede": "A parte de cada país no total mundial de um mineral, em duas etapas: a mineração (o minério extraído) e o refino (o metal ou composto processado). A fonte só lista os maiores: a lista para ao chegar a 90% do mundo ou a 10 países.",
