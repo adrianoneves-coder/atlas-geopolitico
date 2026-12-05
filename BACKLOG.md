@@ -15,19 +15,22 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-## Prontas
-
 ### A-37 · Atualização automática mensal dos dados
 - **Porte:** G · **Modelo:** Opus 5.5
 Pedido do dono em 2026-12-05 ("segue com a atualização automática mensal dos dados"), saído da ideia de 2026-12-05. Uma vez por mês, uma tarefa do GitHub roda a coleta completa e abre um PR com os números novos para o dono aprovar. Nada entra na `main` sem o merge dele.
-- [ ] Tarefa do GitHub (`.github/workflows/`) agendada uma vez por mês e também disparável à mão; roda `build-data.mjs --refresh` com o cache guardado entre execuções.
-- [ ] Antes de abrir o PR, a própria tarefa roda a sintaxe e o `check-data.mjs`; com falha, não abre PR e o erro fica no log.
-- [ ] Sem mudança nos dados, não abre PR.
-- [ ] O PR traz, em português e sem termo de código, o que mudou: quantos valores mudaram por indicador, os do Brasil, EUA, China e Alemanha, os períodos novos do "Mais recente" e as fontes que falharam e ficaram com o dado anterior.
-- [ ] Nunca grava na `main`, nunca mescla sozinha e não abre um segundo PR de dados enquanto houver um aberto.
-- [ ] Sem chave de API, sem serviço pago e sem dependência nova; permissões mínimas no arquivo da tarefa.
-- [ ] Se o GitHub não deixar a tarefa abrir PR (configuração do repositório), ela abre uma issue com o link da comparação e o PR explica o ajuste que o dono precisa ligar.
+- [x] Tarefa do GitHub (`.github/workflows/`) agendada uma vez por mês e também disparável à mão; roda `build-data.mjs --refresh` com o cache guardado entre execuções.
+- [x] Antes de abrir o PR, a própria tarefa roda a sintaxe e o `check-data.mjs`; com falha, não abre PR e o erro fica no log.
+- [x] Sem mudança nos dados, não abre PR.
+- [x] O PR traz, em português e sem termo de código, o que mudou: quantos valores mudaram por indicador, os do Brasil, EUA, China e Alemanha, os períodos novos do "Mais recente" e as fontes que falharam e ficaram com o dado anterior.
+- [x] Nunca grava na `main`, nunca mescla sozinha e não abre um segundo PR de dados enquanto houver um aberto.
+- [x] Sem chave de API, sem serviço pago e sem dependência nova; permissões mínimas no arquivo da tarefa.
+- [x] Se o GitHub não deixar a tarefa abrir PR (configuração do repositório), ela abre uma issue com o link da comparação e o PR explica o ajuste que o dono precisa ligar.
+- **Branch:** `loop/a-37-atualizacao-mensal` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/58
+- **Resumo:** tarefa do GitHub que, todo dia 23, roda a coleta completa, confere e abre um PR com o resumo do que mudou; nunca grava na main nem mescla. Precisa do dono ligar "Allow GitHub Actions to create and approve pull requests" para abrir PR em vez de issue.
+- **Como testar:** depois do merge, Actions → Atualizar dados → Run workflow, e ver o PR (ou a issue) aberto.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Codex (segunda revisão pedida em P-0011)
 
+## Prontas
 
 Os itens abaixo ficam fora da meta. Eles vieram da proposta "Atlas Geopolítico: direção do produto", que o dono mandou seguir no chat em 2026-12-03, e esperam o dono mandar seguir.
 
@@ -93,7 +96,6 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Risco de tensão política na escala oficial: hoje o Atlas converte por conta própria a estimativa do Banco Mundial (de −2,5 a +2,5); o Banco já publica uma nota de 0 a 100, a mesma usada em corrupção e Estado de direito. Trocar muda os números e as faixas do risco. (surgiu na A-13)
 - Explicação própria para as camadas "Produção de petróleo" e "Produção de gás natural", que ficaram sem "?" na legenda. (surgiu na A-16)
 - Os textos das explicações citam números de exemplo (Brasil 2025, Ucrânia 11/2025 a 10/2026) que envelhecem a cada coleta nova: o verificador poderia avisar quando um exemplo deixa de bater com o `data.js`. (surgiu na A-16)
-- Atualização automática dos dados: uma vez por mês, uma tarefa do GitHub roda a coleta e abre um PR com os números novos para o dono aprovar. Depende da A-35. (proposta de 2026-12-05)
 - Correção da série histórica (achados do Codex na revisão do PR 51, A-29, já mesclado): Taiwan fica sem a série de PIB per capita porque o cartão é calculado por PIB e população, e o WEO publica a série própria (NGDPDPC); no Iêmen, o PIB de 2024 pode ser estimativa do FMI, porque o corte usa o ano e não o último ano realizado do metadado do WEO. A conferir antes de corrigir. (surgiu no P-0007, 2026-12-05)
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
