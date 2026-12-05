@@ -318,5 +318,27 @@
       "url": "https://data.imf.org/en/datasets/IMF.RES:WEO"
     },
     "conferidoEm": "2026-12-03"
+  },
+  "minerais": {
+    "titulo": "Minerais críticos",
+    "oQueMede": "A parte de cada país no total mundial de um mineral, em duas etapas: a mineração (o minério extraído) e o refino (o metal ou composto processado). A fonte só lista os maiores: a lista para ao chegar a 90% do mundo ou a 10 países.",
+    "comoLer": "Quanto mais claro, maior a fatia. Em 2025 a Austrália teve 34,4% da mineração de lítio, e a China, 73,7% do refino. Em cinza, país fora da lista dos maiores: a fonte não detalha a produção dele, o que não quer dizer zero. Empate divide a posição.",
+    "limites": "Dados de 2025 (gálio, 2024), do USGS ou da IEA, conforme a série. A grafita natural não tem refino, porque a fonte mistura natural e sintética. O germânio não tem série comparável. Em terras raras, o refino mede só neodímio, praseodímio, disprósio e térbio, em outra unidade.",
+    "fonte": {
+      "nome": "USGS — Mineral Commodity Summaries 2026; IEA — Global Critical Minerals Outlook 2026",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf"
+    },
+    "conferidoEm": "2026-12-03"
+  },
+  "chips": {
+    "titulo": "Fabricação de chips",
+    "oQueMede": "A parte de cada economia na capacidade mundial de fabricar wafers, as lâminas de silício em que os chips são gravados. Conta só fábricas em operação, pelo local da fábrica, em wafers por mês equivalentes a 200 mm. Retrato de setembro de 2025.",
+    "comoLer": "Em 2025 a China tinha cerca de 33% da capacidade, e Taiwan, 16%. A lógica abaixo de 10 nm, os chips mais avançados, é outra série, de 2022, que aparece à parte no perfil: Taiwan com 69% e Coreia do Sul com 31%. As duas não se somam nem se comparam.",
+    "limites": "As parcelas são aproximadas, lidas de um gráfico da OCDE e arredondadas. Singapura, com cerca de 4%, não tem código no Atlas, mas continua no total mundial, assim como o resto do mundo. Capacidade não é produção: mede quanto as fábricas conseguem processar.",
+    "fonte": {
+      "nome": "OCDE — The Chip Landscape (2025)",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/the-chip-landscape_27ef5d87/02dbd028-en.pdf"
+    },
+    "conferidoEm": "2026-12-03"
   }
 }

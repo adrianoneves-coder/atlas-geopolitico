@@ -15,6 +15,7 @@
      Wikidata · Our World in Data / Pew · world-countries · world-atlas
      Energia: Energy Institute + Ember, via Our World in Data
      Macro: FMI (WEO e MFS, pela API SDMX do FMI) · BIS (taxas básicas de juros)
+     Minerais e chips: USGS, IEA, OCDE e SIA/BCG, levantados na C-10 (cópia em data/minerais.json)
    ========================================================================== */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -642,6 +643,63 @@ async function loadIMFJuros() {
 }
 
 
+/* --- Minerais críticos e chips (C-10). A fonte só lista os maiores: a lista para ao chegar a 90% do mundo ou a 10
+   países. Quem não está nela fica "fora dos maiores listados" (nunca zero). Os valores vêm da cópia em data/minerais.json
+   sem mudança; daqui saem só o id da camada, o nome de cada fonte (pelo endereço) e as etapas sem série. */
+const ETAPAS_MN = [['mineracao', 'min'], ['refino', 'ref']];
+async function loadMinerais(temA2) {
+  const bruto = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'minerais.json'), 'utf8'));
+  const cur = bruto.atlas || {};
+  const kebab = s => s.replace(/[A-Z]/g, c => '-' + c.toLowerCase());   // grafitaNatural -> grafita-natural
+  const fonte = (f, onde) => {
+    const o = (cur.fontes || {})[new URL(f.url).host];
+    if (!o) throw new Error(`minerais.json, ${onde}: fonte sem nome em "atlas.fontes" (${f.url})`);
+    return { sigla: o.sigla, nome: o.nome, url: f.url, lidaEm: f.lidaEm };
+  };
+  // uma fonte por sigla (o cobre cita a mesma página do USGS duas vezes: para os EUA e para os demais)
+  const fontes = (lista, onde) => { const vistas = new Set(); return lista.map(f => fonte(f, onde)).filter(f => !vistas.has(f.sigla) && vistas.add(f.sigla)); };
+  const paises = (lista, onde) => lista.map(x => {
+    if (!temA2.has(x.a2)) throw new Error(`minerais.json, ${onde}: código que não está no Atlas (${x.a2})`);
+    return { a2: x.a2, part: x.participacao };
+  });
+  const series = [], semSerie = [];
+  for (const [chave, m] of Object.entries(bruto.minerais)) {
+    const mineral = kebab(chave);
+    for (const [etapa, pre] of ETAPAS_MN) {
+      const e = m[etapa], onde = `minerais.${chave}.${etapa}`;
+      if (!e) {
+        semSerie.push({ mineral, nome: m.nome, etapa, motivo: (cur.semSerie || {})[`${chave}.${etapa}`] || (cur.semSerie || {})[chave] || null });
+        continue;
+      }
+      const s = { id: `${pre}-${mineral}`, mineral, nome: m.nome, etapa, ano: e.ano, unidade: e.unidade || m.unidade };
+      if (e.recorte) s.recorte = e.recorte;
+      s.obs = [e.observacao, m.observacao].filter(Boolean);
+      s.fontes = fontes(e.fontes, onde);
+      s.paises = paises(e.paises, onde);
+      series.push(s);
+    }
+  }
+  const chip = (c, onde) => ({ ano: c.ano, medida: c.medida, obs: c.observacao ? [c.observacao] : [], fontes: fontes(c.fontes, onde), paises: paises(c.paises, onde) });
+  const fab = bruto.chips.fabricacao;
+  return { series, semSerie, chips: { fabricacao: chip(fab, 'chips.fabricacao'), avancados: chip(fab.avancados, 'chips.fabricacao.avancados') } };
+}
+// Linhas da lista "Fontes": uma por fonte, dizendo quais minerais e etapas vêm dela.
+function fontesMinerais(mn) {
+  const juntar = l => new Intl.ListFormat('pt-BR', { type: 'conjunction' }).format(l);
+  const semAncora = u => u.replace(/#.*$/, '');
+  const todas = mn.series.flatMap(s => s.fontes);
+  const linhas = [...new Set(todas.map(f => f.sigla))].map(sig => {
+    const etapas = ETAPAS_MN.map(([e]) => [e, mn.series.filter(s => s.etapa === e && s.fontes.some(f => f.sigla === sig)).map(s => s.nome.toLowerCase())]).filter(([, l]) => l.length);
+    const f = todas.find(x => x.sigla === sig);
+    return { o: `Minerais críticos (participação dos maiores listados pela fonte): ${etapas.map(([e, l]) => `${e === 'refino' ? 'refino' : 'mineração'} de ${juntar(l)}`).join('; ')}`, f: f.nome, u: semAncora(f.url) };
+  });
+  const { fabricacao: fab, avancados: av } = mn.chips;
+  return [...linhas,
+    { o: `Fabricação de chips: capacidade de wafers em operação (${fab.ano}, participação aproximada)`, f: fab.fontes.map(x => x.nome).join('; '), u: semAncora(fab.fontes[0].url) },
+    { o: `Fabricação de chips de lógica abaixo de 10 nm (${av.ano}, série à parte)`, f: av.fontes.map(x => x.nome).join('; '), u: semAncora(av.fontes[0].url) }];
+}
+
+
 /* ==================================================================== main */
 async function main() {
   await fs.mkdir(CACHE, { recursive: true });
@@ -931,6 +989,10 @@ async function main() {
   if (new Set(blocos.map(b => b.id)).size !== blocos.length) throw new Error('manual.json: id de bloco repetido');
   log(`Blocos: ${blocos.map(b => `${b.nome} (${b.membros.length}${b.foraDoAtlas ? ` + ${b.foraDoAtlas.length} fora do Atlas` : ''})`).join(', ')}`);
 
+  /* --- minerais críticos e chips: levantamento da C-10, cópia curada em data/minerais.json */
+  const minerais = await loadMinerais(temA2);
+  log(`Minerais: ${minerais.series.length} séries (${minerais.series.map(s => s.id).join(' ')}); sem série: ${minerais.semSerie.map(x => `${x.mineral}/${x.etapa}`).join(' ')}; chips: ${minerais.chips.fabricacao.paises.length} economias (${minerais.chips.fabricacao.ano}), lógica < 10 nm: ${minerais.chips.avancados.paises.length} (${minerais.chips.avancados.ano})`);
+
   const diaDoCache = async nome => { const d = (await fs.stat(path.join(CACHE, nome))).mtime; return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 
   const weoEdicao = new Date(weo.publicado + 'T12:00:00Z').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });   // ex.: "outubro de 2026"
@@ -961,9 +1023,10 @@ async function main() {
       { o: 'PIB de Taiwan e outras lacunas', f: 'FMI — World Economic Outlook, via DBnomics', u: 'https://db.nomics.world/IMF' },
       { o: 'Empresas, tensões sem combate e gargalos marítimos', f: 'Curadoria manual (não é dado de API)', u: null },
       { o: 'Blocos e alianças (membros)', f: `Sites oficiais de cada bloco, lidos à mão (curadoria manual); fonte e data de cada um no painel do bloco: ${blocos.map(b => b.nome).join(', ')}`, u: null },
+      ...fontesMinerais(minerais),
     ],
   };
-  const js = `/* GERADO por atlas/tools/build-data.mjs em ${HOJE} — não edite à mão.\n   Para atualizar: node atlas/tools/build-data.mjs --refresh\n   Curadoria manual fica em atlas/data/manual.json e atlas/data/conceitos.json. */\nwindow.ATLAS = {\n  meta: ${JSON.stringify(meta)},\n  categoriasRel: ${JSON.stringify(Object.values(REL_MAP))},\n  categoriasRegime: ${JSON.stringify(Object.values(REGIME_MAP))},\n  paises: [\n${lista.map(p => '    ' + JSON.stringify(p)).join(',\n')}\n  ],\n  fluxos: ${JSON.stringify(fluxos)},\n  conflitos: [\n${conflitos.map(c => '    ' + JSON.stringify(c)).join(',\n')}\n  ],\n  gargalos: ${JSON.stringify(manual.gargalos)},\n  conceitos: ${JSON.stringify(conceitos)},\n  blocos: [\n${blocos.map(b => '    ' + JSON.stringify(b)).join(',\n')}\n  ]\n};\n`;
+  const js = `/* GERADO por atlas/tools/build-data.mjs em ${HOJE} — não edite à mão.\n   Para atualizar: node atlas/tools/build-data.mjs --refresh\n   Curadoria manual fica em atlas/data/manual.json, atlas/data/conceitos.json e atlas/data/minerais.json. */\nwindow.ATLAS = {\n  meta: ${JSON.stringify(meta)},\n  categoriasRel: ${JSON.stringify(Object.values(REL_MAP))},\n  categoriasRegime: ${JSON.stringify(Object.values(REGIME_MAP))},\n  paises: [\n${lista.map(p => '    ' + JSON.stringify(p)).join(',\n')}\n  ],\n  fluxos: ${JSON.stringify(fluxos)},\n  conflitos: [\n${conflitos.map(c => '    ' + JSON.stringify(c)).join(',\n')}\n  ],\n  gargalos: ${JSON.stringify(manual.gargalos)},\n  conceitos: ${JSON.stringify(conceitos)},\n  blocos: [\n${blocos.map(b => '    ' + JSON.stringify(b)).join(',\n')}\n  ],\n  minerais: ${JSON.stringify(minerais)}\n};\n`;
   await fs.writeFile(path.join(ROOT, 'js', 'data.js'), js);
 
   const cob = k => lista.filter(p => p[k] != null).length;
