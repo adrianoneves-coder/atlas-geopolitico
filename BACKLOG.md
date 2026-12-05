@@ -97,8 +97,8 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 mesclado em 2026-12-02
 - C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 mesclado em 2026-12-03
 - C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — PR 55 mesclado em 2026-12-05 (conferido pelo Claude sem achados, P-0009)
-- C-12 · O que passa em cada rota de comércio (pesquisa para a A-40, meta 1.2) — `codex/C-12-produtos-nas-rotas.md` — arquivo da tarefa no PR 61
-- C-13 · Conflitos em detalhe: série, partes e focos (pesquisa para a A-41, meta 1.2) — `codex/C-13-conflitos-detalhe.md` — arquivo da tarefa no PR 61
+- C-12 · O que passa em cada rota de comércio (pesquisa para a A-40, meta 1.2) — `codex/C-12-produtos-nas-rotas.md` — na fila (arquivo na main desde 2026-12-05, PR 61)
+- C-13 · Conflitos em detalhe: série, partes e focos (pesquisa para a A-41, meta 1.2) — `codex/C-13-conflitos-detalhe.md` — na fila (arquivo na main desde 2026-12-05, PR 61)
 
 ## Ideias
 
