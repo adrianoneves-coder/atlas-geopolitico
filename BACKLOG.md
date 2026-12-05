@@ -14,15 +14,19 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-## Prontas
-
 ### A-34 · Rotas: auditoria da África e o que cada seta significa
 - **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** 1.2
 É só diagnóstico, sem mudar o desenho das rotas. Uma primeira leitura do `data.js` já mostra o motivo principal: sem país selecionado, o globo desenha só os 60 maiores fluxos bilaterais do mundo. O menor deles é de US$ 62,8 bi, e a maior exportação bilateral de um país africano é de US$ 18,4 bi, então a África nunca aparece nessa visão. Com um país selecionado, os 50 países africanos têm parceiros; 13 deles só pelo que os parceiros declaram (espelho).
-- [ ] Para 6 países africanos (pelo menos 2 deles com espelho), comparar o dado bruto do WITS em cache, os parceiros no `data.js` e o que o globo desenha. Separar ausência de dado, corte de cobertura, limiar de visualização e erro de desenho.
-- [ ] Registrar o resultado numa nota em `docs/` dentro do PR: fonte, filtros (seis maiores parceiros por sentido, os 70 maiores fluxos do mundo e 60 deles desenhados) e anos.
-- [ ] Propor de uma a três opções para a visão geral (por exemplo, os maiores fluxos de cada região), com o efeito no número de setas. Nenhuma é implementada aqui.
-- [ ] Dizer o que um toque na rota pode mostrar com o dado que existe: origem → destino, sentido, valor, ano e fonte. Produto ou setor só com dado bilateral que sustente a associação. Seta ausente nunca vira "não exporta".
+- [x] Para 6 países africanos (pelo menos 2 deles com espelho), comparar o dado bruto do WITS em cache, os parceiros no `data.js` e o que o globo desenha. Separar ausência de dado, corte de cobertura, limiar de visualização e erro de desenho.
+- [x] Registrar o resultado numa nota em `docs/` dentro do PR: fonte, filtros (seis maiores parceiros por sentido, os 70 maiores fluxos do mundo e 60 deles desenhados) e anos.
+- [x] Propor de uma a três opções para a visão geral (por exemplo, os maiores fluxos de cada região), com o efeito no número de setas. Nenhuma é implementada aqui.
+- [x] Dizer o que um toque na rota pode mostrar com o dado que existe: origem → destino, sentido, valor, ano e fonte. Produto ou setor só com dado bilateral que sustente a associação. Seta ausente nunca vira "não exporta".
+- **Branch:** `loop/a-34-auditoria-rotas` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/62
+- **Resumo:** nota em `docs/rotas-auditoria.md`: a África some da visão geral por limiar (o 60º fluxo é de US$ 62,8 bi e o maior africano, de US$ 18,4 bi), quatro falhas de informação na seta e três opções para a visão geral.
+- **Como testar:** ler a nota; o resumo do topo tem as conclusões.
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão)
+
+## Prontas
 
 ### A-33 · Cores: opções para o globo, lado a lado
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
