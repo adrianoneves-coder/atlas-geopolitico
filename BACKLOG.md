@@ -11,19 +11,15 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 _(máximo de 3 itens)_
 
-_(nenhum item)_
-
-## Prontas
-
 ### A-29 · Série histórica no perfil
 - **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.0
-No perfil do país, um gráfico pequeno com a evolução de cada indicador principal ao longo dos anos.
-- [ ] Indicadores: PIB, PIB per capita, inflação, dívida pública, desemprego e gasto militar (% do PIB), os que tiverem série na fonte.
-- [ ] Período: de 2000 até o último ano realizado, ano a ano.
-- [ ] O `data.js` não passa de 1 MB (hoje tem 0,35 MB). Se passar, as séries vão num arquivo à parte, carregado só ao abrir o perfil.
-- [ ] Gráfico em SVG feito no próprio Atlas, sem biblioteca nova, com ano e valor ao passar o dedo ou o mouse e a fonte embaixo.
-- [ ] Funciona em 375 px (aba do país) e 1280 px, no tema escuro.
-- [ ] Depende de A-28.
+- **Branch:** `loop/a-29-serie-historica`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/51
+- **O que faz:** seção "Evolução desde 2000" no perfil, com gráficos pequenos de PIB, PIB per capita, inflação, dívida, desemprego e gasto militar (% do PIB); ano e valor no mouse, no dedo e no teclado; só anos realizados, último ponto igual ao cartão.
+- **Como testar:** abrir o Brasil e passar o mouse ou o dedo pelos gráficos; Argentina ou Venezuela para a inflação em escala logarítmica; no celular, aba Resumo até o fim. O PR traz duas decisões para o dono (escala logarítmica, números no eixo).
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência no navegador); revisão do Codex pedida pela caixa (P-0007)
+
+## Prontas
 
 ### A-31 · Minerais críticos e semicondutores
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.0
