@@ -19,18 +19,17 @@ _(máximo de 3 itens)_
 - **Como testar:** abrir o Brasil e passar o mouse ou o dedo pelos gráficos; Argentina ou Venezuela para a inflação em escala logarítmica; no celular, aba Resumo até o fim. O PR traz duas decisões para o dono (escala logarítmica, números no eixo).
 - **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência no navegador); revisão do Codex pedida pela caixa (P-0007)
 
-## Prontas
-
 ### A-31 · Minerais críticos e semicondutores
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.0
-Leva para o Atlas o levantamento da C-10: quem produz e quem refina cada mineral crítico, e onde estão as fábricas de chips.
-- [ ] Uma camada por mineral escolhido na C-10 (ou uma camada com seletor), com fonte e ano.
-- [ ] O perfil do país lista os minerais em que ele está entre os maiores produtores ou refinadores.
-- [ ] Antes de entrar, os dados da C-10 são conferidos por amostragem, e o PR diz o que foi conferido.
-- [ ] Funciona em 375 e 1280 px.
-- [ ] Depende de C-10.
+- **Branch:** `loop/a-31-minerais-chips`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/52
+- **O que faz:** grupo "Minerais críticos e chips" nas camadas (lítio, cobalto, níquel, cobre, grafita, terras raras e gálio, com seletor Mineração/Refino, mais fabricação de chips), país fora da lista da fonte em cinza próprio, e seção no perfil com as etapas em que o país está entre os maiores. Dados da C-10 conferidos por amostragem (tabela no PR).
+- **Como testar:** Camadas → Minerais críticos e chips → Lítio, alternando Mineração e Refino; abrir China, Chile, Congo e EUA; "Fabricação de chips" e Taiwan; no celular, perfil → aba Comércio. O PR traz três decisões para o dono.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência das fontes e no navegador)
 
-Os três itens abaixo ficam fora da meta 1.0. Eles vieram da proposta "Atlas Geopolítico: direção do produto", que o dono mandou seguir no chat em 2026-12-03. O loop os pega enquanto a A-31 espera a C-10. Se a 1.0 fechar antes, eles esperam o dono mandar seguir.
+## Prontas
+
+Os três itens abaixo ficam fora da meta 1.0. Eles vieram da proposta "Atlas Geopolítico: direção do produto", que o dono mandou seguir no chat em 2026-12-03. Com a A-29 e a A-31 em validação, a 1.0 fecha quando as duas forem aprovadas; estes itens esperam o dono mandar seguir.
 
 ### A-32 · Ranking: escolher o indicador dentro da aba
 - **Porte:** M · **Modelo:** Opus 5.5
