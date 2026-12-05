@@ -14,6 +14,19 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
+### A-33 · Cores: opções para o globo, lado a lado
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
+Pedido do dono em 2026-12-05: "vamos pensar em possibilidades antes de tomar decisões... talvez o verde padrão dos mapas seria o ideal mesmo". É um experimento para ele escolher, não a mudança final. Substitui a versão anterior da A-33 (paleta só em Controle da corrupção).
+- [x] Três ou quatro opções completas de aparência do globo, cada uma com terra, oceano, contorno de costa e fundo. Uma delas é o verde clássico dos mapas (terra verde, oceano azul). As outras exploram cores por continente e um visual mais neutro, para o indicador aparecer melhor.
+- [x] Para cada opção, como fica uma camada sequencial (Controle da corrupção) e uma divergente (saldo comercial), com a legenda. A cor do indicador não pode se confundir com a do oceano nem com a da terra sem dado.
+- [x] As opções ficam atrás de um parâmetro de endereço (por exemplo, `?visual=2`), para o dono abrir cada uma no navegador e no celular. Sem o parâmetro, o Atlas continua como hoje.
+- [x] Cada opção passa na conferência de daltonismo (deuteranopia e protanopia simuladas) e dá para ler a faixa numa captura de tela do celular.
+- [x] O PR traz capturas de cada opção em 1280 e 375 px, com rotas e conflitos ligados, e uma tabela curta de prós e contras. O dono escolhe; aplicar a escolhida e apagar as outras vira item próprio.
+- **Branch:** `loop/a-33-opcoes-de-cor` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/63
+- **Resumo:** quatro visuais do globo atrás de `?visual=1` a `4` (verde clássico, continentes, neutro e verde com o céu de hoje) e o modo "Mapa (sem indicador)"; sem o parâmetro nada muda.
+- **Como testar:** abrir `?visual=N#camada=mapa&sem=nenhum` e `?visual=N#camada=corr&sem=nenhum` para N de 1 a 4, no computador e no celular.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão)
+
 ### A-34 · Rotas: auditoria da África e o que cada seta significa
 - **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** 1.2
 É só diagnóstico, sem mudar o desenho das rotas. Uma primeira leitura do `data.js` já mostra o motivo principal: sem país selecionado, o globo desenha só os 60 maiores fluxos bilaterais do mundo. O menor deles é de US$ 62,8 bi, e a maior exportação bilateral de um país africano é de US$ 18,4 bi, então a África nunca aparece nessa visão. Com um país selecionado, os 50 países africanos têm parceiros; 13 deles só pelo que os parceiros declaram (espelho).
@@ -27,15 +40,6 @@ _(máximo de 3 itens)_
 - **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão)
 
 ## Prontas
-
-### A-33 · Cores: opções para o globo, lado a lado
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
-Pedido do dono em 2026-12-05: "vamos pensar em possibilidades antes de tomar decisões... talvez o verde padrão dos mapas seria o ideal mesmo". É um experimento para ele escolher, não a mudança final. Substitui a versão anterior da A-33 (paleta só em Controle da corrupção).
-- [ ] Três ou quatro opções completas de aparência do globo, cada uma com terra, oceano, contorno de costa e fundo. Uma delas é o verde clássico dos mapas (terra verde, oceano azul). As outras exploram cores por continente e um visual mais neutro, para o indicador aparecer melhor.
-- [ ] Para cada opção, como fica uma camada sequencial (Controle da corrupção) e uma divergente (saldo comercial), com a legenda. A cor do indicador não pode se confundir com a do oceano nem com a da terra sem dado.
-- [ ] As opções ficam atrás de um parâmetro de endereço (por exemplo, `?visual=2`), para o dono abrir cada uma no navegador e no celular. Sem o parâmetro, o Atlas continua como hoje.
-- [ ] Cada opção passa na conferência de daltonismo (deuteranopia e protanopia simuladas) e dá para ler a faixa numa captura de tela do celular.
-- [ ] O PR traz capturas de cada opção em 1280 e 375 px, com rotas e conflitos ligados, e uma tabela curta de prós e contras. O dono escolhe; aplicar a escolhida e apagar as outras vira item próprio.
 
 ### A-39 · Conflitos: marcador, animação e painel do conflito
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
