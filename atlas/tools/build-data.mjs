@@ -7,6 +7,14 @@
    Saída: atlas/js/data.js   (lido pelo app)
           atlas/data/cache/  (respostas resumidas de cada fonte)
    Sem dependências: só Node 18+ (fetch nativo). Nenhuma chave de API.
+   Registro: data/cache/ultima-coleta.json lista as fontes que falharam num --refresh e ficaram com o dado
+          da coleta anterior, mais as falhas do bloco "Mais recente" (lido por tools/resumo-dados.mjs).
+          Fonte que falha sem coleta anterior no cache (primeira execução) para o build, com o motivo.
+
+   Atualização mensal: a tarefa do GitHub .github/workflows/atualizar-dados.yml roda este script com
+   --refresh uma vez por mês e abre um pull request (branch dados/AAAA-MM-DD) com o resumo do que mudou,
+   escrito por tools/resumo-dados.mjs. A orquestradora revisa esse PR por amostragem (números contra as
+   fontes e o Atlas no navegador); quem mescla é o dono. Nada entra na main sem o merge dele.
 
    Fontes (detalhes no documento "Atlas Geopolítico — fontes de dados"):
      Banco Mundial (WDI + WGI) · FMI/WEO via DBnomics · WITS (dados do UN Comtrade)
@@ -53,6 +61,7 @@ async function get(url, { as = 'json', headers = {}, tries = 5, timeout = 120000
   }
   throw last;
 }
+const quedas = [];   // fontes que falharam num --refresh e ficaram com o cache anterior (vão para cache/ultima-coleta.json)
 async function cached(name, fn) {
   const f = path.join(CACHE, name);
   if (!REFRESH) { try { return JSON.parse(await fs.readFile(f, 'utf8')); } catch { /* sem cache */ } }
@@ -60,8 +69,17 @@ async function cached(name, fn) {
   try { v = await fn(); }
   catch (e) {
     // fonte fora do ar durante um --refresh: melhor o dado antigo do que nenhum
-    try { const old = JSON.parse(await fs.readFile(f, 'utf8')); log(`  AVISO: ${name} não atualizou (${e.message}); usando o cache anterior`); return old; }
-    catch { throw e; }
+    let old;
+    try { old = JSON.parse(await fs.readFile(f, 'utf8')); }
+    catch {
+      // sem coleta anterior (primeira execução, cache apagado): para aqui em vez de gerar os dados com um buraco
+      const erro = new Error(`a fonte de ${name} falhou (${e.message}) e não há coleta anterior no cache para pôr no lugar; data.js não foi gerado`);
+      erro.status = e.status; erro.cause = e;
+      throw erro;
+    }
+    log(`  AVISO: ${name} não atualizou (${e.message}); usando o cache anterior`);
+    quedas.push({ arquivo: name, erro: e.message });
+    return old;
   }
   await fs.mkdir(path.dirname(f), { recursive: true });
   await fs.writeFile(f, JSON.stringify(v));
@@ -1143,6 +1161,9 @@ async function main() {
   log('--- cobertura (de ' + lista.length + ' países) ---');
   for (const k of ['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem', 'corr', 'lei', 'efic', 'infl', 'juros', 'divida', 'desemp']) log(`  ${k.padEnd(8)} ${cob(k)}`);
   await fs.writeFile(path.join(CACHE, 'cobertura.json'), JSON.stringify(Object.fromEntries(['gdp', 'gdppc', 'pop', 'mcap', 'exp', 'imp', 'risco', 'alin', 'pol', 'gov', 'rel', 'conf', 'prod', 'parcExp', 'parcImp', 'emp', 'en', 'comb', 'mil', 'milPct', 'regime', 'dem', 'corr', 'lei', 'efic', 'infl', 'juros', 'divida', 'desemp'].map(k => [k, cob(k)])), null, 1));
+  // registro da coleta: fontes que ficaram com o dado anterior e falhas do "Mais recente" (lido por tools/resumo-dados.mjs)
+  await fs.writeFile(path.join(CACHE, 'ultima-coleta.json'), JSON.stringify({ em: HOJE, refresh: REFRESH, quedas, recentes: rec.falhas, recentesAnteriores: rec.conta.quedas }, null, 1));
+  if (quedas.length) log(`${quedas.length} fonte(s) ficaram com o dado da coleta anterior: ${quedas.map(q => q.arquivo).join(' ')}`);
   log('OK → atlas/js/data.js');
 }
 main().catch(e => { console.error('FALHOU:', e); process.exit(1); });

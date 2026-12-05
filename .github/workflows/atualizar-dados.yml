@@ -1,0 +1,214 @@
+# Atualização mensal dos dados do Atlas (A-37).
+# Roda a coleta completa das fontes públicas, confere e abre um pull request com o resumo do que mudou.
+# Nunca grava na main e nunca mescla: quem aprova é o dono, com o merge do pedido. Sem chave de API.
+#
+# Agenda (horário UTC):
+#   - dia 23 de cada mês, 07:17 (04:17 em Brasília): a coleta. Depois do dia 10 (IPCA, CPI dos EUA,
+#     inflação da China), da inflação final da zona do euro (por volta do dia 18) e das edições do WEO
+#     do FMI, que saem em abril e outubro entre os dias 10 e 22. Copom e Fed não têm dia fixo: entra a
+#     última decisão tomada até a coleta. O minuto quebrado evita a fila do GitHub na hora cheia.
+#   - segundas e quintas, 07:47: só abre o cache das fontes. O GitHub apaga cache sem uso por 7 dias,
+#     e sem isso cada coleta mensal começaria sem o dado anterior para pôr no lugar de uma fonte que falhe.
+#
+# A tarefa pode ser disparada à mão (Actions > Atualizar dados > Run workflow).
+name: Atualizar dados
+
+on:
+  schedule:
+    - cron: '17 7 23 * *'
+    - cron: '47 7 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manter-cache:
+    if: github.event_name == 'schedule' && github.event.schedule == '47 7 * * 1,4'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abre o cache das fontes (só para ele não expirar)
+        uses: actions/cache/restore@v6
+        with:
+          path: atlas/data/cache
+          key: dados-cache-manter-${{ github.run_id }}
+          restore-keys: dados-cache-
+
+  atualizar:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 7 23 * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60   # a coleta completa levou 12 min do zero (medida em 2026-12-05)
+    permissions:
+      contents: write        # enviar a branch dados/AAAA-MM-DD
+      pull-requests: write   # abrir o pull request
+      issues: write          # abrir a issue, se o GitHub não deixar abrir o pull request
+    concurrency:
+      group: atualizar-dados
+      cancel-in-progress: false
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false   # o token não fica no .git/config enquanto os scripts rodam; entra só no push
+
+      - name: Já há um pedido de dados aberto?
+        id: aberto
+        run: |
+          prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json url,headRefName,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository == false and (.headRefName | startswith("dados/"))) | .url] | join(" ")')
+          # só conta issue aberta pela própria tarefa: num repositório público, qualquer pessoa pode abrir uma com o mesmo título
+          issues=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json url,title,author \
+            --jq '[.[] | select(.author.is_bot == true and (.author.login | test("github-actions")) and (.title | startswith("Dados novos prontos para revisão"))) | .url] | join(" ")')
+          if [ -n "$prs$issues" ]; then
+            echo "pular=sim" >> "$GITHUB_OUTPUT"
+            {
+              echo "## Atualização dos dados: nada feito"
+              echo
+              echo "Já existe um pedido de dados aberto, esperando revisão: $prs $issues"
+              echo
+              echo "A tarefa não abre um segundo. Depois que esse for mesclado ou fechado, a próxima execução coleta de novo."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "Pedido de dados já aberto ($prs $issues): nada a fazer."
+          fi
+
+      - name: Guarda os dados atuais da main
+        if: steps.aberto.outputs.pular != 'sim'
+        run: cp atlas/js/data.js "$RUNNER_TEMP/data-antigo.js"
+
+      - name: Cache das fontes (coleta anterior)
+        if: steps.aberto.outputs.pular != 'sim'
+        uses: actions/cache@v6
+        with:
+          path: atlas/data/cache
+          key: dados-cache-${{ github.run_id }}
+          restore-keys: dados-cache-
+
+      - name: Coleta completa das fontes
+        if: steps.aberto.outputs.pular != 'sim'
+        run: |
+          if [ -f atlas/data/cache/cobertura.json ]; then
+            cp atlas/data/cache/cobertura.json "$RUNNER_TEMP/cobertura-antes.json"
+          else
+            echo "::notice::Sem cache anterior (primeira coleta ou cache expirado): fonte que falhar agora para a tarefa, porque não há dado antigo para pôr no lugar."
+          fi
+          node atlas/tools/build-data.mjs --refresh
+
+      - name: Sintaxe do JavaScript
+        if: steps.aberto.outputs.pular != 'sim'
+        run: |
+          node --check atlas/js/app.js
+          node --check atlas/tools/build-data.mjs
+          node --check atlas/tools/check-data.mjs
+          node --check tools/painel.mjs
+          node --check atlas/tools/recentes.mjs
+          node --check atlas/tools/resumo-dados.mjs
+
+      - name: Verificador dos dados
+        if: steps.aberto.outputs.pular != 'sim'
+        run: |
+          # a cobertura é comparada com a da coleta anterior, não com a que a coleta acabou de gravar
+          if [ -f "$RUNNER_TEMP/cobertura-antes.json" ]; then
+            cp atlas/data/cache/cobertura.json "$RUNNER_TEMP/cobertura-nova.json"
+            cp "$RUNNER_TEMP/cobertura-antes.json" atlas/data/cache/cobertura.json
+          fi
+          node atlas/tools/check-data.mjs
+          if [ -f "$RUNNER_TEMP/cobertura-nova.json" ]; then
+            cp "$RUNNER_TEMP/cobertura-nova.json" atlas/data/cache/cobertura.json
+          fi
+
+      - name: Algum dado mudou?
+        id: mudou
+        if: steps.aberto.outputs.pular != 'sim'
+        run: |
+          r=$(node atlas/tools/resumo-dados.mjs --mudou "$RUNNER_TEMP/data-antigo.js" atlas/js/data.js)
+          echo "mudou=$r" >> "$GITHUB_OUTPUT"
+          if [ "$r" != "sim" ]; then
+            {
+              echo "## Atualização dos dados: sem mudança"
+              echo
+              echo "A coleta de $(date -u +%d/%m/%Y) não mudou nenhum número (só as datas de geração e de leitura). Nenhum pedido aberto."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "Nenhum dado mudou: nada a abrir."
+          fi
+
+      - name: Resumo das mudanças
+        if: steps.aberto.outputs.pular != 'sim' && steps.mudou.outputs.mudou == 'sim'
+        run: |
+          node atlas/tools/resumo-dados.mjs "$RUNNER_TEMP/data-antigo.js" atlas/js/data.js \
+            --execucao "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$RUNNER_TEMP/corpo.md"
+          cat "$RUNNER_TEMP/corpo.md"
+
+      - name: Branch, commit e pull request
+        if: steps.aberto.outputs.pular != 'sim' && steps.mudou.outputs.mudou == 'sim'
+        run: |
+          dia=$(date -u +%Y-%m-%d)
+          branch="dados/$dia"
+          n=2
+          # segunda execução no mesmo dia (pedido anterior fechado sem merge): branch com sufixo
+          while git ls-remote --exit-code --heads origin "$branch" > /dev/null; do branch="dados/$dia-$n"; n=$((n + 1)); done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add atlas/js/data.js
+          git commit -m "Dados: atualização mensal de $dia" \
+            -m "Coleta completa das fontes públicas pela tarefa Atualizar dados. O resumo do que mudou está no pedido de revisão."
+          remoto="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push "$remoto" "$branch"
+
+          if url=$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+              --title "Dados novos para revisão ($dia)" --body-file "$RUNNER_TEMP/corpo.md" 2> "$RUNNER_TEMP/erro-pr.txt"); then
+            {
+              echo "## Atualização dos dados: pedido aberto"
+              echo
+              echo "$url"
+              echo
+              cat "$RUNNER_TEMP/corpo.md"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "Pedido aberto: $url"
+            exit 0
+          fi
+
+          # O GitHub não deixou abrir o pull request (repositório com "Allow GitHub Actions to create and
+          # approve pull requests" desligado, por exemplo): abre uma issue com o link de comparação.
+          echo "::warning::O GitHub não deixou a tarefa abrir o pull request ($(tr '\n' ' ' < "$RUNNER_TEMP/erro-pr.txt")). Abrindo uma issue no lugar."
+          comparar="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch"
+          {
+            echo "A atualização mensal coletou dados novos e os deixou na branch \`$branch\`, mas o GitHub não deixou a tarefa abrir o pull request."
+            echo
+            echo "Comparar e abrir o pull request: $comparar"
+            echo
+            echo "O texto abaixo é o corpo que o pull request teria. Ao abrir o pedido pelo link, copiar este texto para a descrição."
+            echo
+            echo "---"
+            echo
+            cat "$RUNNER_TEMP/corpo.md"
+          } > "$RUNNER_TEMP/issue.md"
+          if ! issue=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "Dados novos prontos para revisão ($dia)" --body-file "$RUNNER_TEMP/issue.md"); then
+            # sem pull request e sem issue, a branch ficaria solta: apaga e termina vermelha
+            git push "$remoto" --delete "$branch" || true
+            echo "::error::Não deu para abrir nem o pull request nem a issue. A branch $branch foi apagada."
+            exit 1
+          fi
+          {
+            echo "## Atualização dos dados: issue aberta no lugar do pull request"
+            echo
+            echo "O GitHub não deixou a tarefa abrir o pull request. Issue: $issue"
+            echo
+            echo "Comparação da branch: $comparar"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Issue aberta: $issue"
+
+      - name: Aviso de falha
+        if: failure()
+        run: |
+          {
+            echo "## Atualização dos dados: falhou"
+            echo
+            echo "Nenhum pedido foi aberto. O motivo está no registro do passo que ficou vermelho (coleta, sintaxe ou verificador)."
+            echo "Nada foi gravado na main."
+          } >> "$GITHUB_STEP_SUMMARY"

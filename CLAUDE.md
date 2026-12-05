@@ -33,6 +33,7 @@ Protótipo estático: sem backend, sem build, sem framework, sem dependências i
 - `--refresh` baixa tudo de novo. É lento e depende de serviços externos: só rodar quando a tarefa pedir.
 - Nenhum dado inventado. Todo número vem de fonte pública ou de `manual.json`, e a interface mostra a fonte e o ano.
 - Campo novo em `data.js` entra por `build-data.mjs`, com a fonte registrada em `meta.fontes`.
+- Atualização mensal: a tarefa do GitHub `atualizar-dados.yml` roda a coleta completa todo dia 23 e abre um PR da branch `dados/AAAA-MM-DD` com o resumo do que mudou. A orquestradora revisa por amostragem (números contra as fontes e o Atlas no navegador, 1280 px e 375 px) e o dono mescla; ninguém mais mescla esse PR.
 
 ## Convenções
 
