@@ -5,7 +5,9 @@ O formato dos itens é lido por `tools/painel.mjs` para alimentar a Central de P
 A ordem dentro de "Prontas" é a prioridade: o loop sempre pega o primeiro item.
 Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias".
 
-**Meta atual: versão 1.0** (decidida pelo dono em 2026-12-02), **concluída em 2026-12-05**: o projeto fica em manutenção até o dono definir a próxima meta. Entram nela os itens marcados com `**Meta:** 1.0`. Quando todos estiverem em "Feito", o loop para e avisa: item fora da meta só entra se o dono mover para "Prontas".
+**Meta atual: versão 1.1, dados mais recentes** (decidida pelo dono em 2026-12-05). Entram nela os itens marcados com `**Meta:** 1.1`: a A-32 primeiro, depois a pesquisa C-11 (Codex) e a integração A-35. O mapa continua com o último ano fechado, para os países ficarem comparáveis; o dado mais recente possível de Brasil, EUA, China e Europa entra no perfil, com o mês ou o trimestre e a fonte. Quando todos os itens da meta estiverem em "Feito", o loop para e avisa: item fora da meta só entra se o dono mover para "Prontas".
+
+A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 ## Aguardando validação
 
@@ -13,18 +15,29 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-Os três itens abaixo ficam fora da meta 1.0. Eles vieram da proposta "Atlas Geopolítico: direção do produto", que o dono mandou seguir no chat em 2026-12-03. A meta 1.0 foi concluída em 2026-12-05: estes itens esperam o dono mandar seguir.
-
-### A-32 · Ranking: escolher o indicador dentro da aba
-- **Porte:** M · **Modelo:** Opus 5.5
-Hoje, para trocar de ranking no celular, é preciso sair da aba, mudar a camada e voltar. Com este item, a escolha passa a ser feita na própria aba Ranking.
-- [ ] No topo da aba Ranking há um seletor visível com os indicadores que têm ranking. Ele abre na camada atual quando ela tem ranking.
-- [ ] Religião e Regime político não aparecem como ranking. Quando a aba é aberta numa dessas camadas, o seletor pede uma escolha em vez de mostrar uma lista vazia.
+### A-32 · Ranking: escolher o indicador no próprio ranking
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.1
+Hoje o ranking sempre segue a camada do globo: para ver outro ranking é preciso ir às camadas, trocar e voltar. O dono pediu em 2026-12-05 que a escolha seja feita no próprio ranking, no celular e no computador.
+- [ ] No topo do ranking (aba Ranking no celular, painel da direita no computador) há um seletor visível com os indicadores que têm ranking. Ele abre na camada atual quando ela tem ranking.
+- [ ] Religião e Regime político não aparecem como ranking. Quando o ranking é aberto numa dessas camadas, o seletor pede uma escolha em vez de mostrar uma lista vazia.
 - [ ] Alternando, por exemplo, entre PIB per capita e Produção de petróleo, o título, a unidade, a fonte e a lista acompanham a escolha.
-- [ ] Trocar o ranking não repinta o globo: a camada do globo continua a mesma. Se isso confundir algum ponto da navegação (por exemplo a linha "Xº de N" no perfil do país aberto pelo ranking), o PR explica a escolha feita.
+- [ ] Trocar o ranking não repinta o globo: a camada do globo continua a mesma. Trocar a camada do globo pelo menu de camadas leva o ranking junto, como hoje. Se isso confundir algum ponto da navegação (por exemplo a linha "Xº de N" no perfil do país aberto pelo ranking), o PR explica a escolha feita.
 - [ ] Ao trocar de aba e voltar na mesma sessão, a escolha continua lá.
 - [ ] O cálculo e a ordenação continuam os de hoje, e não entra indicador novo.
-- [ ] No computador o fluxo atual continua igual. Funciona em 375 e 1280 px.
+- [ ] Funciona em 375 e 1280 px; no celular, seletor com texto de 12 px ou mais e alvo de toque de 44 px.
+
+### A-35 · Dados mais recentes no perfil (Brasil, EUA, China e Europa)
+- **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.1
+Leva para o perfil do país a coleta da C-11: o número mais recente de cada indicador, com o mês ou o trimestre e a fonte, ao lado do número do ano fechado que o mapa usa.
+- [ ] No perfil de Brasil, EUA, China e dos países da Europa cobertos pela C-11, cada indicador coletado mostra uma linha "Mais recente" com valor, período (mês, trimestre ou data da decisão) e fonte.
+- [ ] O mapa, o ranking e o comparador continuam com o último ano fechado; o dado mais recente não entra neles.
+- [ ] Projeção não entra: só dado realizado ou decisão já tomada (juros).
+- [ ] A coleta roda dentro do `build-data.mjs` (com cache) e o verificador confere período, fonte e faixa de cada valor.
+- [ ] Antes de entrar, os dados da C-11 são conferidos por amostragem no navegador, começando pelo Brasil, e o PR diz o que foi conferido.
+- [ ] Funciona em 375 e 1280 px.
+- [ ] Depende de C-11.
+
+Os itens abaixo ficam fora da meta. Eles vieram da proposta "Atlas Geopolítico: direção do produto", que o dono mandou seguir no chat em 2026-12-03, e esperam o dono mandar seguir.
 
 ### A-33 · Cores: teste de paleta em Controle da corrupção e no oceano
 - **Porte:** M · **Modelo:** Opus 5.5
@@ -64,6 +77,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — na fila, depois da C-07
 - C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 mesclado em 2026-12-02
 - C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 mesclado em 2026-12-03
+- C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — arquivo da tarefa em PR; o dono precisa incluir a C-11 na lista de tarefas autorizadas do prompt do Codex
 
 ## Ideias
 
@@ -87,6 +101,7 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Risco de tensão política na escala oficial: hoje o Atlas converte por conta própria a estimativa do Banco Mundial (de −2,5 a +2,5); o Banco já publica uma nota de 0 a 100, a mesma usada em corrupção e Estado de direito. Trocar muda os números e as faixas do risco. (surgiu na A-13)
 - Explicação própria para as camadas "Produção de petróleo" e "Produção de gás natural", que ficaram sem "?" na legenda. (surgiu na A-16)
 - Os textos das explicações citam números de exemplo (Brasil 2025, Ucrânia 11/2025 a 10/2026) que envelhecem a cada coleta nova: o verificador poderia avisar quando um exemplo deixa de bater com o `data.js`. (surgiu na A-16)
+- Atualização automática dos dados: uma vez por mês, uma tarefa do GitHub roda a coleta e abre um PR com os números novos para o dono aprovar. Depende da A-35. (proposta de 2026-12-05)
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
