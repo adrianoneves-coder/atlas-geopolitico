@@ -86,7 +86,7 @@ const hoje = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Pau
 
 function rede({ refresh }) {
   const consultas = new Map();
-  const conta = { cache: 0, rede: 0 };
+  const conta = { cache: 0, rede: 0, quedas: [] };
   async function gravar(destino, dados) {
     const temporario = new URL(destino.href + '.' + randomUUID());
     await writeFile(temporario, JSON.stringify(dados, null, 2) + '\n');
@@ -107,6 +107,11 @@ function rede({ refresh }) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       resposta = { url, lidoEm: hoje(), corpo: texto ? await r.text() : await r.json() };
     } catch (erro) {
+      // fonte fora do ar num --refresh: fica a última resposta boa do cache (com a data em que foi lida), como no resto do build
+      try {
+        const salvo = JSON.parse(await readFile(caminho, 'utf8'));
+        if (!salvo.erro) { conta.quedas.push({ url, erro: erro.message, lidoEm: salvo.lidoEm }); return salvo; }
+      } catch { /* sem resposta anterior */ }
       resposta = { url, lidoEm: hoje(), erro: 'Falha na fonte (' + erro.message + ').' };
     }
     await gravar(caminho, resposta);
