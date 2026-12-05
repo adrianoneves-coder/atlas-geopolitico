@@ -229,18 +229,23 @@
     show: marcadoresPadrao(),
     spin: !reduceMotion,
     rkTodos: false,     // ranking expandido (não entra no link)
+    rk: null,           // indicador escolhido no próprio ranking; null = o ranking segue a camada do globo (link: ranking=)
   };
   const L = () => layerById[state.layer];
+  // Religião e regime (categorias) não têm ranking: só distribuição.
+  const rankeavel = lay => lay.tipo !== 'cat';
+  // Camada do ranking: a escolhida nele ou, sem escolha, a do globo.
+  const RK = () => layerById[state.rk] || L();
 
-  const colorOfPais = p => {
-    const lay = L();
+  const colorOfPais = p => corNaCamada(L(), p);
+  function corNaCamada(lay, p) {
     if (!p) return NO_DATA;
     const v = lay.get(p);
     if (v == null || Number.isNaN(v)) return lay.lista ? FORA_LISTA : NO_DATA;   // camada de lista: o país está no Atlas, só fora da lista
     if (lay.tipo === 'seq') return lay.ramp(lay.t(v));
     if (lay.tipo === 'div') return div(clamp(lay.t(v), -1, 1));
     return (lay.cores && lay.cores[v]) || NO_DATA;
-  };
+  }
   const fmtLayer = p => {
     const lay = L(), v = lay.get(p);
     return v == null ? (lay.lista ? foraTexto(lay) : 'sem dado') : lay.fmt(v, p);
@@ -640,38 +645,58 @@
   }
 
   /* ---------------------------------------------------------- painel direito */
-  const comDado = () => D.paises.filter(p => L().get(p) != null);
+  const comDado = lay => D.paises.filter(p => lay.get(p) != null);
 
-  /* Ordem única da camada atual (só 'seq' e 'div'): a lista expandida e a posição no perfil usam esta mesma. */
-  function ordemRanking() {
-    const lay = L(), list = comDado();
+  /* Ordem única de uma camada (só 'seq' e 'div'): a lista expandida e a posição no perfil usam esta mesma. */
+  function ordemRanking(lay) {
+    const list = comDado(lay);
     if (lay.tipo === 'seq') return [...list].sort((a, b) => lay.get(b) - lay.get(a));
     if (lay.tipo === 'div') { const key = lay.rkGet || lay.get; return [...list].sort((a, b) => key(a) - key(b)); }
     return [];
   }
-  // Texto (já escapado) da posição do país na camada atual; vazio nas camadas de categoria.
+  // Texto (já escapado) da posição do país numa camada; vazio nas camadas de categoria.
   // Camada de lista (minerais, chips): posição entre os listados, com empate; quem não está nela fica "fora da lista".
   const posNaLista = (lay, a2) => lay.lista.paises.length === 1 ? `${lay.os === 'as' ? 'a' : 'o'} único ${lay.um.replace(/^maior /, '')}`
     : `${lay.pos.get(a2)}º${lay.empate.has(a2) ? ' (empate)' : ''} entre ${lay.os} ${lay.lista.paises.length} ${lay.maiores}`;
-  function posicaoTexto(p) {
-    const lay = L();
+  function posicaoTexto(p, lay) {
     if (lay.lista) return lay.get(p) == null ? `${esc(foraTexto(lay))} em ${esc(lay.nome)}` : `${esc(posNaLista(lay, p.a2))} em ${esc(lay.nome)}`;
     if (lay.tipo === 'cat') return '';
-    const ord = ordemRanking(), i = ord.indexOf(p);
+    const ord = ordemRanking(lay), i = ord.indexOf(p);
     if (i < 0) return `sem dado em ${esc(lay.nome)}`;
     const txt = `${i + 1}º de ${ord.length} em ${esc(lay.nome)}`;
     return lay.tipo === 'div' ? `${txt}, contando de «${esc(lay.rk[0])}»` : txt;
   }
-  const posicaoHTML = p => { const txt = posicaoTexto(p); return txt ? `<div class="p-pos">${txt}</div>` : ''; };
+  // Perfil: a posição na camada do globo, como sempre. Com outro indicador escolhido no ranking, a posição nele vem na linha de baixo.
+  const posicaoHTML = p => {
+    const linhas = [posicaoTexto(p, L())];
+    if (RK() !== L()) linhas.push(posicaoTexto(p, RK()));
+    const txt = linhas.filter(Boolean).join('<br>');
+    return txt ? `<div class="p-pos">${txt}</div>` : '';
+  };
   const rkToggle = (todos, n, topo) => `<button type="button" class="rk-toggle${topo ? ' topo' : ''}" data-rk-todos aria-expanded="${todos}">${todos ? 'Ver só os primeiros' : `Ver todos (${n})`}</button>`;
 
+  /* Seletor do ranking: os indicadores com ranking, na ordem e nos grupos do menu de camadas (cada etapa de mineral é uma opção).
+     Aberto numa camada de categoria (religião, regime), pede uma escolha. */
+  function rkSeletorHTML(lay) {
+    const grupos = [];
+    for (const l of LAYERS) {
+      if (!rankeavel(l)) continue;
+      if (!grupos.length || grupos[grupos.length - 1].nome !== l.grupo) grupos.push({ nome: l.grupo, ops: [] });
+      grupos[grupos.length - 1].ops.push(`<option value="${esc(l.id)}"${l === lay ? ' selected' : ''}>${esc(l.nome)}</option>`);
+    }
+    const pedir = rankeavel(lay) ? '' : '<option value="" selected disabled>Escolha um indicador</option>';
+    return `<div class="rk-escolha"><label for="rk-escolha">Ranking de</label>
+      <select id="rk-escolha">${pedir}${grupos.map(g => `<optgroup label="${esc(g.nome)}">${g.ops.join('')}</optgroup>`).join('')}</select></div>`;
+  }
+
   function rankingHTML() {
-    const lay = L(), list = comDado(), todos = state.rkTodos;
+    const lay = RK(), list = comDado(lay), todos = state.rkTodos;
+    const cor = p => corNaCamada(lay, p);
     let body, topo = '';   // topo: botão "Ver só os primeiros", que fica no cabeçalho (fixo no celular)
     if (!list.length) body = '<div class="hint">Sem dados para esta camada.</div>';
     else if (lay.lista) {
       // lista curta (só os maiores): todos de uma vez, posição com empate e, no fim, o que a lista não diz
-      const ord = ordemRanking(), max = lay.get(ord[0]), s = lay.lista;
+      const ord = ordemRanking(lay), max = lay.get(ord[0]), s = lay.lista;
       const soma = s.paises.reduce((t, x) => t + x.part, 0) * 100;
       const dataBR = iso => iso.split('-').reverse().join('/');
       const fontes = s.fontes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a> · lida em ${esc(dataBR(f.lidaEm))}`).join('<br>');
@@ -686,25 +711,25 @@
         <div class="sub2 rk-fonte">Fonte: ${fontes}</div>`;
     }
     else if (lay.tipo === 'seq') {
-      const ord = ordemRanking(), top = todos ? ord : ord.slice(0, 10);
+      const ord = ordemRanking(lay), top = todos ? ord : ord.slice(0, 10);
       const max = lay.get(ord[0]);
-      const cor = lay.stops[3];
+      const corBarra = lay.stops[3];
       if (todos) topo = rkToggle(true, list.length, true);
       body = `<div class="rk rk-seq${todos ? ' rk-all' : ''}">${top.map((p, i) => `<button type="button" class="rk-row" data-sel="${p.a2}">
         <span class="pos">${i + 1}</span><span class="nm">${esc(p.nome)}</span>
-        <span><span class="bar" style="display:block;width:${Math.max(0, lay.get(p) / max * 100).toFixed(1)}%;background:${cor}"></span></span>
+        <span><span class="bar" style="display:block;width:${Math.max(0, lay.get(p) / max * 100).toFixed(1)}%;background:${corBarra}"></span></span>
         <span class="num">${esc(lay.fmt(lay.get(p), p))}</span></button>`).join('')}</div>` + rkToggle(todos, list.length);
     } else if (lay.tipo === 'div') {
-      const sorted = ordemRanking();
+      const sorted = ordemRanking(lay);
       const fmt = p => lay.rkFmt ? lay.rkFmt(p) : lay.fmt(lay.get(p), p);
       if (todos) {
         topo = rkToggle(true, list.length, true);
         body = `<div class="rk-end">▲ ${esc(lay.rk[0])} (posição 1)</div><div class="rk rk-all">${sorted.map((p, i) => `<button type="button" class="rk-row" data-sel="${p.a2}">
-          <span class="pos">${i + 1}</span><i class="sw" style="background:${colorOfPais(p)}"></i><span class="nm">${esc(p.nome)}<small>${esc(fmt(p))}</small></span></button>`).join('')}</div>
+          <span class="pos">${i + 1}</span><i class="sw" style="background:${cor(p)}"></i><span class="nm">${esc(p.nome)}<small>${esc(fmt(p))}</small></span></button>`).join('')}</div>
           <div class="rk-end">▼ ${esc(lay.rk[1])} (posição ${sorted.length})</div>` + rkToggle(true, list.length);
       } else {
         const col = (titulo, arr) => `<div><h4>${esc(titulo)}</h4><div class="rk">${arr.map(p => `<button type="button" class="rk-row" data-sel="${p.a2}">
-          <i class="sw" style="background:${colorOfPais(p)}"></i><span class="nm">${esc(p.nome)}<small>${esc(fmt(p))}</small></span></button>`).join('')}</div></div>`;
+          <i class="sw" style="background:${cor(p)}"></i><span class="nm">${esc(p.nome)}<small>${esc(fmt(p))}</small></span></button>`).join('')}</div></div>`;
         body = `<div class="rk-cols">${col(lay.rk[0], sorted.slice(0, 6))}${col(lay.rk[1], sorted.slice(-6).reverse())}</div>` + rkToggle(false, list.length);
       }
     } else {
@@ -715,10 +740,20 @@
         <span><span class="bar" style="display:block;width:${(n / max * 100).toFixed(1)}%;background:${lay.cores[c]}"></span></span>
         <span class="num">${n} ${n === 1 ? 'país' : 'países'}</span></div>`).join('')}</div>`;
     }
-    return `<div class="rk-cab"><div class="rk-title">${lay.tipo === 'cat' ? 'Distribuição' : 'Ranking'} — ${esc(lay.nome)}</div>
-      <div class="rk-sub">${esc(lay.nota)} · ${lay.lista ? (list.length === 1 ? `1 ${esc(lay.um.replace(/^maior /, ""))} pela fonte` : `${list.length} ${esc(lay.maiores)} pela fonte`) : `${list.length} de ${D.paises.length} países`}</div>${topo}</div>
-      ${body}
-      <div class="hint">Clique num país do globo (ou da lista) para abrir o perfil e comparar com outro.</div>`;
+    const titulo = `${lay.tipo === 'cat' ? 'Distribuição' : 'Ranking'} — ${esc(lay.nome)}`;
+    const sub = `${esc(lay.nota)} · ${lay.lista ? (list.length === 1 ? `1 ${esc(lay.um.replace(/^maior /, ""))} pela fonte` : `${list.length} ${esc(lay.maiores)} pela fonte`) : `${list.length} de ${D.paises.length} países`}`;
+    const dica = '<div class="hint">Clique num país do globo (ou da lista) para abrir o perfil e comparar com outro.</div>';
+    // Camada de categoria no globo: o cabeçalho só pede a escolha; a distribuição de hoje fica abaixo, sem posição.
+    if (!rankeavel(lay)) {
+      return `<div class="rk-cab">${rkSeletorHTML(lay)}
+        <div class="rk-pede">${esc(lay.nome)} é uma classificação por categoria, sem ranking. Escolha acima um indicador para ver o ranking.</div></div>
+        <div class="rk-title">${titulo}</div><div class="rk-sub">${sub}</div>${body}${dica}`;
+    }
+    // Ranking diferente da camada do globo: o aviso diz que o mapa não mudou.
+    const globo = lay !== L() ? `<div class="rk-globo">O globo continua mostrando ${esc(L().nome)}.</div>` : '';
+    return `<div class="rk-cab">${rkSeletorHTML(lay)}<div class="rk-title">${titulo}</div>
+      <div class="rk-sub">${sub}</div>${globo}${topo}</div>
+      ${body}${dica}`;
   }
 
   /* Painel do bloco: soma de PIB e população dos membros e a fatia do total dos países do Atlas com dado. */
@@ -1242,7 +1277,7 @@
         <p class="mc-linha">Este território não tem código ISO próprio no mapa, então as fontes não trazem dados para ele.</p>`;
     }
     const lay = L(), v = lay.get(p), k = ANO_CAMADA[lay.id];
-    const pos = posicaoTexto(p);
+    const pos = posicaoTexto(p, lay);   // o cartão fica sobre o globo: posição na camada do globo
     const ano = lay.lista ? `<span class="yr">${lay.lista.ano}</span>` : k ? yr(p, k) : '';
     const valor = v == null || Number.isNaN(v) ? `<span class="muted">${lay.lista ? pos : `sem dado em ${esc(lay.nome)}`}</span>`
       : `<b>${esc(lay.fmt(v, p))}</b>${ano} · ${pos || esc(lay.nome)}`;
@@ -1815,6 +1850,7 @@
     const q = [], p = state.sel && state.sel.p;
     if (p) q.push('pais=' + p.a2);
     if (state.layer !== LAYER_PADRAO) q.push('camada=' + state.layer);
+    if (state.rk) q.push('ranking=' + state.rk);   // só quando o ranking foi trocado nele mesmo (difere da camada)
     if (state.bloco) q.push('bloco=' + state.bloco);
     if (p && state.tab !== 'perfil' && (mobile.matches || state.tab === 'comparar')) { q.push('aba=' + state.tab); if (state.tab === 'comparar' && state.cmp) q.push('vs=' + state.cmp); }
     const sem = OVERLAYS.filter(o => !state.show[o.id]).map(o => o.id);
@@ -1834,7 +1870,7 @@
     if (restaurando || ap) return;   // os passos da apresentação não entram no link nem no histórico
     const h = hashNow();
     if (h === location.hash) return;
-    if (substituir) history.replaceState(null, '', urlDe(h));
+    if (substituir) history.replaceState(history.state, '', urlDe(h));   // mantém os dados da tela do celular
     else history.pushState(mobile.matches ? dadosDaTela() : null, '', urlDe(h));
   }
   // Lê o hash e põe a tela nesse estado. Valor desconhecido é ignorado (cai no padrão).
@@ -1861,6 +1897,7 @@
     cmpEscolhendo = null;
     try {
       state.layer = Object.hasOwn(layerById, camada) ? camada : LAYER_PADRAO;
+      state.rk = rkValido(q.get('ranking'));
       state.bloco = blocoById.has(q.get('bloco')) ? q.get('bloco') : null;
       $('#bloco').value = state.bloco || '';
       OVERLAYS.forEach(o => { state.show[o.id] = sem ? !sem.includes(o.id) : padrao[o.id]; });
@@ -1898,8 +1935,21 @@
   /* ---------------------------------------------------------------- eventos */
   function setLayer(id) {
     state.layer = id;
+    state.rk = null;   // trocar a camada do globo leva o ranking junto
     renderLeft(); renderLegend(); renderRight(); repaint();
     syncHash();
+  }
+
+  /* Ranking escolhido no próprio ranking: não repinta o globo nem mexe nas camadas. Igual à camada do globo vira null
+     (segue o globo). Só indicadores com ranking; o que não for vira null. */
+  function rkValido(id) { return Object.hasOwn(layerById, id) && rankeavel(layerById[id]) && id !== state.layer ? id : null; }
+  function setRanking(id) {
+    if (!Object.hasOwn(layerById, id) || !rankeavel(layerById[id])) return;
+    state.rk = rkValido(id);
+    renderRight();
+    $('#right').scrollTop = 0;   // lista nova começa do primeiro
+    $('#rk-escolha')?.focus({ preventScroll: true });   // o painel foi redesenhado: o foco volta ao seletor
+    syncHash(true);   // substitui: as setas no seletor fechado não viram uma entrada do histórico por tecla
   }
 
   // Bloco em destaque (null = nenhum): pinta o globo de novo e mostra a soma no painel direito
@@ -1966,6 +2016,7 @@
   });
   $('#right').addEventListener('change', e => {
     if (e.target.id === 'cmp-b') { state.cmp = e.target.value; renderRight(); syncHash(); }
+    else if (e.target.id === 'rk-escolha') setRanking(e.target.value);
   });
 
   /* ------------------------------------------------------------------ busca */
@@ -2208,7 +2259,7 @@
     ap.fim = false;
     const s = ap.passos[ap.i];
     ap.restante = s.duracao * 1000;
-    state.layer = s.camada; state.tab = 'perfil';
+    state.layer = s.camada; state.rk = null; state.tab = 'perfil';   // na história o ranking segue a camada do passo
     // marcadores do passo (os de antes da história, se o roteiro não disser)
     state.show = s.marcadores ? Object.fromEntries(OVERLAYS.map(o => [o.id, s.marcadores.includes(o.id)])) : { ...ap.antes.show };
     updateOverlays();
@@ -2261,7 +2312,7 @@
 
     // como estava antes, para voltar igual ao sair
     const antes = { bloco: state.bloco, layer: state.layer, sel: state.sel, tab: state.tab, cmp: state.cmp, show: { ...state.show }, spin: state.spin,
-      rkTodos: state.rkTodos, pov: globe.pointOfView(), hash: semHistoria(location.hash), foco: document.activeElement };
+      rkTodos: state.rkTodos, rk: state.rk, pov: globe.pointOfView(), hash: semHistoria(location.hash), foco: document.activeElement };
     fecharLista(); campo.blur(); apMsg.hidden = true;
     if (!apBox.firstChild) {
       apBox.innerHTML = `<div class="ap-texto" aria-live="polite"></div>
@@ -2298,7 +2349,7 @@
     ap = null;
     try {
       if (restaurar) {
-        state.layer = a.layer; state.show = a.show; state.rkTodos = a.rkTodos; state.bloco = a.bloco;
+        state.layer = a.layer; state.rk = a.rk; state.show = a.show; state.rkTodos = a.rkTodos; state.bloco = a.bloco;
         select(a.sel ? a.sel.feat : null, { fly: false });
         state.tab = a.tab; state.cmp = a.cmp;
         renderLeft(); renderLegend(); renderRight(); repaint(); updateOverlays();
@@ -2482,5 +2533,5 @@
   }).then(applyHash);   // com o globo pronto: destaca o país do link e voa até ele
   addEventListener('popstate', applyHash);
 
-  window.__atlas = { state, select: selectA2, setLayer, apresentar, cartao, entregarCartao, paisNoPonto, paisEm };   // atalho para depurar no console
+  window.__atlas = { state, select: selectA2, setLayer, setRanking, apresentar, cartao, entregarCartao, paisNoPonto, paisEm };   // atalho para depurar no console
 })();

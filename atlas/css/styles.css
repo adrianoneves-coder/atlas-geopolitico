@@ -339,6 +339,17 @@ button, input, select { font: inherit; color: inherit; }
 .regime { margin: 0 0 12px; }
 
 /* ranking */
+/* A-32 · seletor do indicador do ranking (não mexe na camada do globo) */
+.rk-escolha { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.rk-escolha label { flex: none; color: var(--text-2); font-size: 12px; }
+.rk-escolha select {
+  flex: 1; min-width: 0; padding: 7px 10px; border-radius: 9px; cursor: pointer;
+  background: var(--panel-solid); border: 1px solid var(--hair);
+}
+.rk-escolha select:hover { border-color: rgba(255,255,255,.25); }
+.rk-escolha select:focus-visible { border-color: var(--accent); outline: 2px solid rgba(57,135,229,.45); outline-offset: 1px; }
+.rk-pede { margin: 0 0 14px; color: var(--text-2); font-size: 12px; line-height: 1.4; }
+.rk-globo { margin: -8px 0 12px; color: var(--text-2); font-size: 11.5px; }
 .rk-title { font-size: 15px; font-weight: 650; }
 .rk-sub { color: var(--muted); font-size: 11.5px; margin-bottom: 12px; }
 .rk { display: grid; gap: 2px; }
@@ -578,6 +589,15 @@ body.apresentando #globe { pointer-events: none; }
   }
   #mobile-ranking .rk-title { font-size: 17px; }
   #mobile-ranking .rk-sub { margin-bottom: 0; font-size: 12px; }
+  /* seletor do ranking: alvo de 44 px e letra de 16 px (evita o zoom ao focar no iPhone) */
+  #mobile-ranking .rk-escolha { margin-bottom: 8px; }
+  #mobile-ranking .rk-escolha label { font-size: 13px; }
+  #mobile-ranking .rk-escolha select { min-height: 44px; font-size: 16px; }
+  #mobile-ranking .rk-globo { margin: 4px 0 0; font-size: 12px; }
+  #mobile-ranking .rk-pede { margin: 0; font-size: 15px; }
+  /* camada de categoria: a distribuição fica abaixo do cabeçalho fixo */
+  #mobile-ranking .rk-cab + .rk-title { margin-top: 12px; }
+  #mobile-ranking .rk-cab + .rk-title + .rk-sub { margin-bottom: 12px; }
   #mobile-ranking .rk-toggle.topo { margin: 8px 0 0; }
   /* com a lista toda aberta, o botão fixo do cabeçalho basta */
   #mobile-ranking .rk-toggle:not(.topo)[aria-expanded="true"] { display: none; }
