@@ -70,14 +70,26 @@ Leva o resultado da C-12 para o painel da rota da A-38.
 - [ ] Par sem produto mostra o motivo, sem esconder o valor total.
 - [ ] O verificador dos dados confere que a soma dos grupos bate com o total do par.
 
-### A-41 · Conflitos: série, partes e focos no painel
+### A-41 · Conflitos: série, partes e manchas no painel
 - **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.2
-Leva o resultado da C-13 para o painel do conflito da A-39.
+Leva o resultado da C-13 para o painel do conflito da A-39 e para o globo. A unidade passa a ser a lista de 20 conflitos aprovada pelo dono na sessão de curadoria (16 com combate e 4 tensões), não mais um conflito por país.
 - [ ] Depende de C-13 (PR mesclado na main).
 - [ ] Depende de A-39 (PR mesclado na main).
-- [ ] A coleta da C-13 entra em `build-data.mjs`, com as fontes em `meta.fontes`, e roda na atualização mensal (A-37).
-- [ ] O painel mostra a série de mortes por mês (36 meses), a tendência dos últimos 12 meses, e cada conflito com tipo, objeto da disputa, ano de início e partes.
-- [ ] O globo mostra os focos de cada zona (onde se luta) em vez de um ponto só, sem poluir a visão geral.
+- [ ] A coleta da C-13 entra em `build-data.mjs`, com as fontes (UCDP e ACNUR) e as citações em `meta.fontes`, e roda na atualização mensal (A-37) sem passar do tempo da tarefa.
+- [ ] O painel mostra mortes e mortes de civis em 12 meses, a série por ano (com o ano corrente como preliminar), o início, o que se disputa, as partes com os apoios, e refugiados e deslocados por país, cada número com ano e fonte.
+- [ ] O globo mostra as manchas de cada conflito (onde se luta) no lugar do ponto único, sem poluir a visão geral, com a animação escolhida na A-39.
+- [ ] Uma lista "Conflitos", ordenada por mortes, abre o painel de cada um.
+- [ ] Funciona em 1280 e 375 px, sem erro no console.
+
+### A-42 · Conflitos: contexto dos livros no painel
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
+O dono aprovou, na sessão de curadoria de 2026-12-05, as fontes, a lista de 20 conflitos e os campos de cada ficha. As notas tiradas de 9 livros estão no vault do Obsidian dele (`Geopolitica/Conflitos`), fora do repositório; 13 dos 20 conflitos têm nota. A proposta de formato está na pasta de notas compartilhadas das sessões (`conflitos-formato.md`, seção 4.1).
+- [ ] Depende de A-39 (PR mesclado na main).
+- [ ] Arquivo novo `atlas/data/conflitos.json`, editado à mão como o `conceitos.json`, com uma ficha por conflito da lista: nome, tipo, países, códigos do UCDP, partes, raízes (com "desde"), causa, situação com data, recursos, gargalos e minerais ligados (pelos nomes que o Atlas já usa) e leituras (autor, título, ano e capítulo).
+- [ ] Os textos de causa, raízes e situação são paráfrase própria, de duas ou três frases, a partir das notas do vault. Nenhum trecho de livro entra no repositório. Conflito sem nota fica com o texto vazio e a marca "contexto em preparação", sem preencher de memória.
+- [ ] `build-data.mjs` leva as fichas para o `data.js` e o verificador confere os campos obrigatórios e os nomes de gargalos e minerais.
+- [ ] O painel do conflito mostra o contexto, as leituras e os links para os gargalos e minerais ligados.
+- [ ] Antes do PR, um revisor de outro modelo confere por amostragem as fichas contra as notas do vault.
 - [ ] Funciona em 1280 e 375 px, sem erro no console.
 
 ## Bloqueadas
@@ -102,13 +114,13 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 mesclado em 2026-12-03
 - C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — PR 55 mesclado em 2026-12-05 (conferido pelo Claude sem achados, P-0009)
 - C-12 · O que passa em cada rota de comércio (pesquisa para a A-40, meta 1.2) — `codex/C-12-produtos-nas-rotas.md` — na fila (arquivo na main desde 2026-12-05, PR 61)
-- C-13 · Conflitos em detalhe: série, partes e focos (pesquisa para a A-41, meta 1.2) — `codex/C-13-conflitos-detalhe.md` — na fila (arquivo na main desde 2026-12-05, PR 61)
+- C-13 · Conflitos em detalhe: série, partes e manchas (pesquisa para a A-41, meta 1.2; ajuste para a lista aprovada no PR 64) — `codex/C-13-conflitos-detalhe.md` — na fila (arquivo na main desde 2026-12-05, PR 61)
 
 ## Ideias
 
 Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até você mover para "Prontas".
 
-- Conflitos: contexto histórico dos principais conflitos, a partir das notas de livros e das fontes que a sessão separada definir com o dono. Vira item da meta quando as notas e o formato estiverem prontos. (pedido de 2026-12-05)
+- Conflitos: onde mostrar a violência do governo do Irã contra civis (o UCDP registra 19.895 mortes em 2026), que não faz parte do conflito Irã × Israel e EUA. Decisão do dono; a C-13 coleta em separado. (surgiu na curadoria de 2026-12-05)
 - Comparar mais de dois países.
 - Gargalos marítimos com a fatia do comércio mundial que passa por cada um.
 - Rotas: animação desligada por padrão no computador, ou ligada só no modo Comércio, com pausa. É hipótese, a comparar no celular; no celular as rotas já começam desligadas desde a A-26. (proposta de 2026-12-03)
