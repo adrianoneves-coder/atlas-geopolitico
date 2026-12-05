@@ -15,20 +15,6 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-### A-36 · Perfil: o dado mais recente no cartão principal
-- **Porte:** P · **Modelo:** Sonnet 5.5
-Pedido do dono em 2026-12-05, depois de ver a A-35 no ar: na aba Resumo, o cartão "Taxa básica de juros" do Brasil continuava em 15% (2025) e o 13,75% ficava só no bloco de baixo. Ele escolheu "destacar o recente". O mapa, o ranking e o comparador continuam no ano fechado.
-- [x] Nos países com dado recente, os cartões de Macroeconomia (inflação, juros, dívida, desemprego) mostram em destaque o valor mais recente, com o período no selo (ex.: "out/2026" ou "nov/2026") no lugar do ano.
-- [x] Cada cartão trocado mostra, menor, o valor do ano fechado (ex.: "2025: 15%"), para o leitor ver a relação com o mapa.
-- [x] Quando o recorte do dado recente é outro (dívida federal dos EUA, crédito ao governo geral da China), o cartão continua com o ano fechado; o dado recente fica só no bloco "Mais recente".
-- [x] País sem dado recente: cartões iguais aos de hoje.
-- [x] O bloco "Mais recente" continua com período, fonte e observações; o texto da fonte embaixo dos cartões diz o que é recente e o que é do ano fechado.
-- [x] Funciona em 375 e 1280 px.
-- **Branch:** `loop/a-36-cartao-recente` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/57
-- **Resumo:** os cartões de inflação, juros, dívida e desemprego mostram o último dado divulgado (mês no selo) e, menor, o ano fechado; dívida do Brasil e desemprego da Dinamarca ficam no ano fechado por serem de outra metodologia.
-- **Como testar:** abrir o Brasil → cartão de juros em 13,75% (nov/2026) com "2025: 15% ao ano" embaixo; no celular, aba Resumo.
-- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão e correções)
-
 ## Prontas
 
 Os itens abaixo ficam fora da meta. Eles vieram da proposta "Atlas Geopolítico: direção do produto", que o dono mandou seguir no chat em 2026-12-03, e esperam o dono mandar seguir.
@@ -100,6 +86,13 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-36 · Perfil: o dado mais recente no cartão principal
+- **Porte:** P · **Modelo:** Sonnet 5.5
+- **Aprovada em:** 2026-12-05
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão, correções e conferência no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/57
+- **O que faz:** os cartões de inflação, juros, dívida e desemprego mostram o último dado divulgado, com o mês no selo, e o ano fechado embaixo; dívida do Brasil e desemprego da Dinamarca ficam no ano fechado por serem de outra metodologia.
 
 ### A-35 · Dados mais recentes no perfil (Brasil, EUA, China e Europa)
 - **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.1
