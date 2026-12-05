@@ -17,6 +17,18 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
+### A-37 · Atualização automática mensal dos dados
+- **Porte:** G · **Modelo:** Opus 5.5
+Pedido do dono em 2026-12-05 ("segue com a atualização automática mensal dos dados"), saído da ideia de 2026-12-05. Uma vez por mês, uma tarefa do GitHub roda a coleta completa e abre um PR com os números novos para o dono aprovar. Nada entra na `main` sem o merge dele.
+- [ ] Tarefa do GitHub (`.github/workflows/`) agendada uma vez por mês e também disparável à mão; roda `build-data.mjs --refresh` com o cache guardado entre execuções.
+- [ ] Antes de abrir o PR, a própria tarefa roda a sintaxe e o `check-data.mjs`; com falha, não abre PR e o erro fica no log.
+- [ ] Sem mudança nos dados, não abre PR.
+- [ ] O PR traz, em português e sem termo de código, o que mudou: quantos valores mudaram por indicador, os do Brasil, EUA, China e Alemanha, os períodos novos do "Mais recente" e as fontes que falharam e ficaram com o dado anterior.
+- [ ] Nunca grava na `main`, nunca mescla sozinha e não abre um segundo PR de dados enquanto houver um aberto.
+- [ ] Sem chave de API, sem serviço pago e sem dependência nova; permissões mínimas no arquivo da tarefa.
+- [ ] Se o GitHub não deixar a tarefa abrir PR (configuração do repositório), ela abre uma issue com o link da comparação e o PR explica o ajuste que o dono precisa ligar.
+
+
 Os itens abaixo ficam fora da meta. Eles vieram da proposta "Atlas Geopolítico: direção do produto", que o dono mandou seguir no chat em 2026-12-03, e esperam o dono mandar seguir.
 
 ### A-33 · Cores: teste de paleta em Controle da corrupção e no oceano
