@@ -48,7 +48,115 @@
         "lidoEm": "2026-12-05"
       }
     },
+    "US": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "US.juros",
+        "observacao": "Faixa-alvo de 3.75% a 4%.",
+        "periodo": "2026-10-28",
+        "valor": 4,
+        "documento": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+        "lidoEm": "2026-12-05"
+      },
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "US.infl",
+        "observacao": "O índice mais recente (2026-10) não tem base observada no mesmo mês do ano anterior.",
+        "valor": 3.74,
+        "periodo": "2026-09",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "US.desemp",
+        "observacao": "",
+        "valor": 4,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "US.pib",
+        "observacao": "",
+        "valor": 2.29,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "US.divida",
+        "observacao": "Dívida federal bruta dos EUA, incluindo títulos em contas do próprio governo. O mapa usa dívida do governo geral do FMI.",
+        "valor": 121.18773,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    },
+    "CN": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "CN.juros",
+        "observacao": "LPR de um ano, instrumento da série CN do BIS. Desde 02/11/2026 a recompra reversa de sete dias é leiloada a múltiplos preços e deixou de ter taxa fixa única. O relatório do banco central registra 1,25% na operação de um dia na mudança de regime.",
+        "valor": 3,
+        "periodo": "2026-11-20",
+        "lidoEm": "2026-12-05"
+      },
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "CN.infl",
+        "observacao": "",
+        "documento": "https://www.stats.gov.cn/english/PressRelease/202611/t20261111_1965808.html",
+        "lidoEm": "2026-12-05",
+        "periodo": "2026-10",
+        "valor": 0.7
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho urbana",
+        "tipoPeriodo": "mês",
+        "fonte": "CN.desemp",
+        "observacao": "Pesquisa urbana nacional. Exclui áreas rurais e difere da taxa nacional de toda a força de trabalho de outros países.",
+        "documento": "https://www.stats.gov.cn/english/PressRelease/202611/t20261116_1965843.html",
+        "lidoEm": "2026-12-05",
+        "periodo": "2026-10",
+        "valor": 5.1
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "CN.pib",
+        "observacao": "",
+        "documento": "https://www.stats.gov.cn/english/PressRelease/202610/t20261021_1965671.html",
+        "lidoEm": "2026-12-05",
+        "periodo": "2026-Q3",
+        "valor": 4.5
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "CN.divida",
+        "observacao": "Crédito de todos os setores ao governo geral, a valor nominal e ajustado para quebras. A medida do BIS tem cobertura própria. A tabela do Ministério das Finanças consultada só cobre o governo central.",
+        "valor": 101.1,
+        "periodo": "2026-Q1",
+        "lidoEm": "2026-12-05"
+      }
+    },
     "AT": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -87,6 +195,16 @@
       }
     },
     "BE": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -125,6 +243,16 @@
       }
     },
     "BG": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -163,6 +291,16 @@
       }
     },
     "HR": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -201,6 +339,16 @@
       }
     },
     "CY": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -239,6 +387,15 @@
       }
     },
     "CZ": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.CZ",
+        "observacao": "",
+        "periodo": "2026-11-05",
+        "valor": 4,
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -277,6 +434,16 @@
       }
     },
     "DK": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.DK",
+        "observacao": "",
+        "valor": 2.1,
+        "periodo": "2026-09-10",
+        "documento": "https://www.nationalbanken.dk/en/news-and-knowledge/press/archive/2026/interest-rate-increase-10-09-2026",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -315,6 +482,16 @@
       }
     },
     "EE": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -353,6 +530,16 @@
       }
     },
     "FI": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -391,6 +578,16 @@
       }
     },
     "FR": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -429,6 +626,16 @@
       }
     },
     "DE": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -467,6 +674,16 @@
       }
     },
     "GR": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -505,6 +722,16 @@
       }
     },
     "HU": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.HU",
+        "observacao": "",
+        "periodo": "2026-11-17",
+        "valor": 5.5,
+        "documento": "https://www.mnb.hu/en/monetary-policy/the-monetary-council/press-releases/2026/press-release-on-the-monetary-council-meeting-of-17-november-2026",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -543,6 +770,16 @@
       }
     },
     "IE": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -581,6 +818,16 @@
       }
     },
     "IT": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -619,6 +866,16 @@
       }
     },
     "LV": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -657,6 +914,16 @@
       }
     },
     "LT": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -695,6 +962,16 @@
       }
     },
     "LU": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -733,6 +1010,16 @@
       }
     },
     "MT": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -771,6 +1058,16 @@
       }
     },
     "NL": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -809,6 +1106,15 @@
       }
     },
     "PL": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.PL",
+        "observacao": "O portal do NBP apresentou proteção anti-robô. A série diária do BIS não identifica o dia da decisão.",
+        "valor": null,
+        "periodo": null,
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -847,6 +1153,16 @@
       }
     },
     "PT": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -885,6 +1201,16 @@
       }
     },
     "RO": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.RO",
+        "observacao": "",
+        "valor": 6.5,
+        "periodo": "2026-11-12",
+        "documento": "https://www.bnr.ro/26132-2026-11-12-hotarari-ale-ca-al-bnr-pe-probleme-de-politica-monetara",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -923,6 +1249,16 @@
       }
     },
     "SK": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -961,6 +1297,16 @@
       }
     },
     "SI": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -999,6 +1345,16 @@
       }
     },
     "ES": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -1037,6 +1393,16 @@
       }
     },
     "SE": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.SE",
+        "observacao": "",
+        "periodo": "2026-11-03",
+        "valor": 2,
+        "documento": "https://www.riksbank.se/en-gb/monetary-policy/monetary-policy-report/2026/monetary-policy-decision-november-2026/",
+        "lidoEm": "2026-12-05"
+      },
       "infl": {
         "unidade": "% em 12 meses",
         "tipoPeriodo": "mês",
@@ -1070,6 +1436,56 @@
         "fonte": "UE.indicadores.divida",
         "observacao": "Marca do Eurostat: p.",
         "valor": 35.3,
+        "periodo": "2026-Q2",
+        "lidoEm": "2026-12-05"
+      }
+    }
+  },
+  "agregados": {
+    "zonaEuro": {
+      "juros": {
+        "unidade": "% ao ano",
+        "tipoPeriodo": "decisão",
+        "fonte": "UE.juros.euro",
+        "observacao": "Facilidade de depósito do BCE (2.50%), a taxa usada na série XM do BIS.",
+        "periodo": "2026-10-29",
+        "valor": 2.5,
+        "documento": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "lidoEm": "2026-12-05"
+      },
+      "infl": {
+        "unidade": "% em 12 meses",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.infl",
+        "observacao": "Marca do Eurostat: e.",
+        "valor": 3.7,
+        "periodo": "2026-11",
+        "lidoEm": "2026-12-05"
+      },
+      "desemp": {
+        "unidade": "% da força de trabalho",
+        "tipoPeriodo": "mês",
+        "fonte": "UE.indicadores.desemp",
+        "observacao": "",
+        "valor": 6.6,
+        "periodo": "2026-10",
+        "lidoEm": "2026-12-05"
+      },
+      "pib": {
+        "unidade": "% sobre o mesmo trimestre do ano anterior",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.pibZonaEuro",
+        "observacao": "",
+        "valor": 1.3,
+        "periodo": "2026-Q3",
+        "lidoEm": "2026-12-05"
+      },
+      "divida": {
+        "unidade": "% do PIB",
+        "tipoPeriodo": "trimestre",
+        "fonte": "UE.indicadores.divida",
+        "observacao": "Marca do Eurostat: p.",
+        "valor": 88.8,
         "periodo": "2026-Q2",
         "lidoEm": "2026-12-05"
       }
