@@ -13,18 +13,15 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-## Prontas
-
 ### A-32 · Ranking: escolher o indicador no próprio ranking
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.1
-Hoje o ranking sempre segue a camada do globo: para ver outro ranking é preciso ir às camadas, trocar e voltar. O dono pediu em 2026-12-05 que a escolha seja feita no próprio ranking, no celular e no computador.
-- [ ] No topo do ranking (aba Ranking no celular, painel da direita no computador) há um seletor visível com os indicadores que têm ranking. Ele abre na camada atual quando ela tem ranking.
-- [ ] Religião e Regime político não aparecem como ranking. Quando o ranking é aberto numa dessas camadas, o seletor pede uma escolha em vez de mostrar uma lista vazia.
-- [ ] Alternando, por exemplo, entre PIB per capita e Produção de petróleo, o título, a unidade, a fonte e a lista acompanham a escolha.
-- [ ] Trocar o ranking não repinta o globo: a camada do globo continua a mesma. Trocar a camada do globo pelo menu de camadas leva o ranking junto, como hoje. Se isso confundir algum ponto da navegação (por exemplo a linha "Xº de N" no perfil do país aberto pelo ranking), o PR explica a escolha feita.
-- [ ] Ao trocar de aba e voltar na mesma sessão, a escolha continua lá.
-- [ ] O cálculo e a ordenação continuam os de hoje, e não entra indicador novo.
-- [ ] Funciona em 375 e 1280 px; no celular, seletor com texto de 12 px ou mais e alvo de toque de 44 px.
+- **Branch:** `loop/a-32-ranking-no-ranking`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/54
+- **O que faz:** seletor "Ranking de" no topo do ranking (aba Ranking no celular, painel da direita no computador); trocar o ranking não repinta o globo, trocar a camada leva o ranking junto; Religião e Regime pedem uma escolha; a escolha fica no link e sobrevive à troca de aba.
+- **Como testar:** no computador, globo em PIB per capita e "Ranking de" → Produção de petróleo; no celular, aba Ranking → outro indicador → Globo → Ranking de novo. O PR traz uma decisão para o dono (contagem por categoria em Religião e Regime).
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência no navegador)
+
+## Prontas
 
 ### A-35 · Dados mais recentes no perfil (Brasil, EUA, China e Europa)
 - **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.1
@@ -77,7 +74,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — na fila, depois da C-07
 - C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 mesclado em 2026-12-02
 - C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 mesclado em 2026-12-03
-- C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — arquivo da tarefa em PR; o dono precisa incluir a C-11 na lista de tarefas autorizadas do prompt do Codex
+- C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — arquivo da tarefa no PR 53, a mesclar; o dono precisa incluir a C-11 na lista de tarefas autorizadas do prompt do Codex
 
 ## Ideias
 
