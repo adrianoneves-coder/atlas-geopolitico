@@ -5,10 +5,9 @@ O formato dos itens é lido por `tools/painel.mjs` para alimentar a Central de P
 A ordem dentro de "Prontas" é a prioridade: o loop sempre pega o primeiro item.
 Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias".
 
-**Meta atual: versão 1.1, dados mais recentes** (decidida pelo dono em 2026-12-05). Entram nela os itens marcados com `**Meta:** 1.1`: a A-32 primeiro, depois a pesquisa C-11 (Codex) e a integração A-35. O mapa continua com o último ano fechado, para os países ficarem comparáveis; o dado mais recente possível de Brasil, EUA, China e Europa entra no perfil, com o mês ou o trimestre e a fonte. Quando todos os itens da meta estiverem em "Feito", o loop para e avisa: item fora da meta só entra se o dono mover para "Prontas".
+**Meta atual: versão 1.2, globo mais claro: cores, rotas e conflitos** (decidida pelo dono em 2026-12-05). Entram nela os itens marcados com `**Meta:** 1.2` e as pesquisas C-12 e C-13 do Codex. O dono quer escolher as cores do globo vendo opções lado a lado (o verde clássico dos mapas é um dos candidatos), tocar numa seta de comércio e entender o que passa por ela, e ver os conflitos com mais dado e uma animação melhor. O contexto histórico dos conflitos, tirado de livros, está numa sessão separada e entra depois, como item próprio. Quando todos os itens da meta estiverem em "Feito", o loop para e avisa: item fora da meta só entra se o dono mover para "Prontas".
 
-Meta 1.1 concluída em 2026-12-05. O loop está parado e o projeto fica em manutenção até o dono definir a próxima meta.
-
+A meta 1.1 (dados mais recentes, decidida em 2026-12-05) foi concluída em 2026-12-05.
 A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 ## Aguardando validação
@@ -17,25 +16,61 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-Os itens abaixo ficam fora da meta. Eles vieram da proposta "Atlas Geopolítico: direção do produto", que o dono mandou seguir no chat em 2026-12-03, e esperam o dono mandar seguir.
-
-### A-33 · Cores: teste de paleta em Controle da corrupção e no oceano
-- **Porte:** M · **Modelo:** Opus 5.5
-É um experimento visual curto: duas propostas de cor para uma camada, antes de mexer no globo inteiro. Substitui a ideia "Cores das camadas" de 2026-11-30.
-- [ ] Duas propostas de paleta e de legenda para Controle da corrupção, com os mesmos dados. Nenhuma usa o azul que hoje compete com o oceano e com a atmosfera.
-- [ ] A legenda diz o que é alto, o que é baixo e o que é sem dado. A escala é sequencial, porque a nota vai de 0 a 100 e não tem centro com significado.
-- [ ] Duas opções de fundo do globo (o preto de hoje e um azul-escuro para o oceano), com contorno de costa e terra bem distintos das cores do indicador.
-- [ ] As cores passam na conferência para daltonismo (as faixas se distinguem com deuteranopia e protanopia simuladas) e dá para ler a faixa numa captura de tela do celular.
-- [ ] O PR traz capturas de antes e depois em 375 e 1280 px, com rotas ligadas e desligadas. O dono escolhe a proposta, e só a escolhida fica no código.
-- [ ] As outras camadas não mudam neste item. Aplicar ao resto vira item próprio depois da escolha.
-
 ### A-34 · Rotas: auditoria da África e o que cada seta significa
-- **Porte:** P · **Modelo:** Sonnet 5.5
+- **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** 1.2
 É só diagnóstico, sem mudar o desenho das rotas. Uma primeira leitura do `data.js` já mostra o motivo principal: sem país selecionado, o globo desenha só os 60 maiores fluxos bilaterais do mundo. O menor deles é de US$ 62,8 bi, e a maior exportação bilateral de um país africano é de US$ 18,4 bi, então a África nunca aparece nessa visão. Com um país selecionado, os 50 países africanos têm parceiros; 13 deles só pelo que os parceiros declaram (espelho).
 - [ ] Para 6 países africanos (pelo menos 2 deles com espelho), comparar o dado bruto do WITS em cache, os parceiros no `data.js` e o que o globo desenha. Separar ausência de dado, corte de cobertura, limiar de visualização e erro de desenho.
 - [ ] Registrar o resultado numa nota em `docs/` dentro do PR: fonte, filtros (seis maiores parceiros por sentido, os 70 maiores fluxos do mundo e 60 deles desenhados) e anos.
 - [ ] Propor de uma a três opções para a visão geral (por exemplo, os maiores fluxos de cada região), com o efeito no número de setas. Nenhuma é implementada aqui.
 - [ ] Dizer o que um toque na rota pode mostrar com o dado que existe: origem → destino, sentido, valor, ano e fonte. Produto ou setor só com dado bilateral que sustente a associação. Seta ausente nunca vira "não exporta".
+
+### A-33 · Cores: opções para o globo, lado a lado
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
+Pedido do dono em 2026-12-05: "vamos pensar em possibilidades antes de tomar decisões... talvez o verde padrão dos mapas seria o ideal mesmo". É um experimento para ele escolher, não a mudança final. Substitui a versão anterior da A-33 (paleta só em Controle da corrupção).
+- [ ] Três ou quatro opções completas de aparência do globo, cada uma com terra, oceano, contorno de costa e fundo. Uma delas é o verde clássico dos mapas (terra verde, oceano azul). As outras exploram cores por continente e um visual mais neutro, para o indicador aparecer melhor.
+- [ ] Para cada opção, como fica uma camada sequencial (Controle da corrupção) e uma divergente (saldo comercial), com a legenda. A cor do indicador não pode se confundir com a do oceano nem com a da terra sem dado.
+- [ ] As opções ficam atrás de um parâmetro de endereço (por exemplo, `?visual=2`), para o dono abrir cada uma no navegador e no celular. Sem o parâmetro, o Atlas continua como hoje.
+- [ ] Cada opção passa na conferência de daltonismo (deuteranopia e protanopia simuladas) e dá para ler a faixa numa captura de tela do celular.
+- [ ] O PR traz capturas de cada opção em 1280 e 375 px, com rotas e conflitos ligados, e uma tabela curta de prós e contras. O dono escolhe; aplicar a escolhida e apagar as outras vira item próprio.
+
+### A-39 · Conflitos: marcador, animação e painel do conflito
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
+Pedido do dono em 2026-12-05: os conflitos estão "muito simples" e "a animação está ruim". Este item usa só o dado que o Atlas já tem (UCDP: tipo, mortes e eventos em 12 meses, díades); a série e os focos vêm na A-41.
+- [ ] Duas propostas de marcador e animação para as zonas de conflito, no lugar dos anéis que pulsam hoje. A intensidade continua legível, o movimento é calmo e respeita "reduzir movimento". O PR mostra as duas e o dono escolhe; só a escolhida fica no código.
+- [ ] Tocar ou clicar numa zona abre um painel do conflito, separado do perfil do país: nome, tipo de violência, mortes e eventos em 12 meses com o período e a fonte, e as partes em português.
+- [ ] As tensões sem combate aberto (curadoria manual) abrem o mesmo painel, com o texto delas e a marca de curadoria.
+- [ ] O painel leva ao perfil do país e volta para o globo; no celular ele segue o padrão de cartão das outras telas.
+- [ ] Funciona em 1280 e 375 px, sem erro no console.
+
+### A-38 · Rotas: tocar na seta e entender o fluxo
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
+Pedido do dono em 2026-12-05: as setas de comércio "podem ser melhor exploradas, melhor explicadas", e ele quer clicar numa seta e entender o que está sendo exportado ou importado. Este item usa o dado que já existe; os produtos entram na A-40.
+- [ ] Depende de A-34 (PR mesclado na main).
+- [ ] Tocar ou clicar numa seta abre um painel da rota: origem → destino, sentido, valor em bens, ano, fonte e a parte que esse fluxo tem nas exportações do país de origem. Valor de espelho aparece marcado.
+- [ ] A legenda explica o que é a seta (cor de saída e de chegada, espessura proporcional ao valor) e o critério de quais setas aparecem, com base no que a A-34 concluir.
+- [ ] Seta ausente nunca é apresentada como "não exporta".
+- [ ] No celular dá para acertar a seta com o dedo; se não der, há uma lista das rotas do país no perfil que abre o mesmo painel.
+- [ ] Funciona em 1280 e 375 px, sem erro no console.
+
+### A-40 · Rotas: o que passa em cada seta
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
+Leva o resultado da C-12 para o painel da rota da A-38.
+- [ ] Depende de C-12 (PR mesclado na main).
+- [ ] Depende de A-38 (PR mesclado na main).
+- [ ] A coleta da C-12 entra em `build-data.mjs`, com a fonte em `meta.fontes`, e roda na atualização mensal (A-37) sem passar do tempo da tarefa.
+- [ ] O painel da rota mostra os cinco maiores grupos de produtos com valor e parte do total, mais "outros", com o ano e a fonte.
+- [ ] Par sem produto mostra o motivo, sem esconder o valor total.
+- [ ] O verificador dos dados confere que a soma dos grupos bate com o total do par.
+
+### A-41 · Conflitos: série, partes e focos no painel
+- **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.2
+Leva o resultado da C-13 para o painel do conflito da A-39.
+- [ ] Depende de C-13 (PR mesclado na main).
+- [ ] Depende de A-39 (PR mesclado na main).
+- [ ] A coleta da C-13 entra em `build-data.mjs`, com as fontes em `meta.fontes`, e roda na atualização mensal (A-37).
+- [ ] O painel mostra a série de mortes por mês (36 meses), a tendência dos últimos 12 meses, e cada conflito com tipo, objeto da disputa, ano de início e partes.
+- [ ] O globo mostra os focos de cada zona (onde se luta) em vez de um ponto só, sem poluir a visão geral.
+- [ ] Funciona em 1280 e 375 px, sem erro no console.
 
 ## Bloqueadas
 
@@ -58,20 +93,21 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 mesclado em 2026-12-02
 - C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 mesclado em 2026-12-03
 - C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — PR 55 mesclado em 2026-12-05 (conferido pelo Claude sem achados, P-0009)
+- C-12 · O que passa em cada rota de comércio (pesquisa para a A-40, meta 1.2) — `codex/C-12-produtos-nas-rotas.md` — arquivo da tarefa no PR 61
+- C-13 · Conflitos em detalhe: série, partes e focos (pesquisa para a A-41, meta 1.2) — `codex/C-13-conflitos-detalhe.md` — arquivo da tarefa no PR 61
 
 ## Ideias
 
 Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até você mover para "Prontas".
 
+- Conflitos: contexto histórico dos principais conflitos, a partir das notas de livros e das fontes que a sessão separada definir com o dono. Vira item da meta quando as notas e o formato estiverem prontos. (pedido de 2026-12-05)
 - Comparar mais de dois países.
 - Gargalos marítimos com a fatia do comércio mundial que passa por cada um.
-- Rotas: ao tocar numa seta, mostrar origem → destino, sentido, valor, ano e fonte. O conteúdo sai do que a A-34 concluir. (proposta de 2026-12-03)
 - Rotas: animação desligada por padrão no computador, ou ligada só no modo Comércio, com pausa. É hipótese, a comparar no celular; no celular as rotas já começam desligadas desde a A-26. (proposta de 2026-12-03)
 - Ilhas, estreitos e pontos marítimos estratégicos: primeiro revisar os gargalos que já existem, depois fazer uma lista curta de lacunas com justificativa, fonte e situação territorial. Fica para depois da 1.0. (proposta de 2026-12-03)
 - Lacunas de dados: para cada pergunta que o Atlas ainda não responde, levantar indicador, unidade, fonte, ano, cobertura e limitações antes de implementar. É pesquisa para o Codex (C-xx), quando o dono listar as perguntas. (proposta de 2026-12-03)
 - Ranking das camadas de dois lados (ex.: saldo comercial de combustíveis): poder abrir "ver todos" só de um lado, só importadores ou só exportadores. A visão inicial com as duas colunas continua; o detalhe é que hoje, para ver quem vem depois dos primeiros de um lado, é preciso rolar a lista inteira. (pedido em 2026-11-30)
 - "O que mudou": comparar cada coleta com a anterior e listar as maiores mudanças por país. Rende conteúdo a cada atualização.
-- Linha do tempo dos conflitos: mortes por mês em cada zona, já que o UCDP vem mensal.
 - Demografia: idade mediana, urbanização e crescimento da população.
 - Comparar o país com a média da região ou do bloco.
 - Baixar os dados da camada atual em CSV.
