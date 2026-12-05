@@ -730,6 +730,131 @@
   const idadeBase = base => /^Wikidata/.test(base || '') ? (D.meta.wikidataEm ? ` · classificação que constava no Wikidata em ${D.meta.wikidataEm.split('-').reverse().join('/')}` : '')
     : base === 'ParlGov' ? ' · posição única por partido, sem ano na base' : '';
 
+  /* --------------------------------------------- séries históricas (perfil)
+     Um gráfico de linha pequeno por indicador, em SVG escrito aqui (sem biblioteca), de 2000 até o ano do cartão.
+     O último ponto é o mesmo número do cartão. Ano sem dado fica em branco na linha (nunca zero). O eixo vertical
+     começa no zero, para não exagerar a variação. Inflação acima de 100% ao ano em algum ano: escala logarítmica,
+     senão a hiperinflação (Zimbábue 2008, Venezuela 2018) achata todos os outros anos. */
+  const SERIES = [
+    { k: 'gdp', nome: 'PIB nominal', un: 'US$ correntes', fmt: usd, fonte: s => s.fmi ? 'FMI, WEO (via DBnomics)' : 'Banco Mundial (WDI)' },
+    { k: 'gdppc', nome: 'PIB per capita', un: 'US$ correntes por pessoa', fmt: usdPc, fonte: () => 'Banco Mundial (WDI)' },
+    { k: 'infl', nome: 'Inflação', un: '% ao ano', fmt: pct1, log: 100, fonte: () => fonteWEO() },
+    { k: 'divida', nome: 'Dívida pública', un: '% do PIB', fmt: pct1, fonte: () => fonteWEO() },
+    { k: 'desemp', nome: 'Desemprego', un: '% da força de trabalho', fmt: desempFmt, fonte: () => fonteWEO() },
+    { k: 'milPct', nome: 'Gasto militar', un: '% do PIB', fmt: pct1, fonte: () => 'SIPRI, via Banco Mundial' },
+  ];
+  const SERIE_DEF = Object.fromEntries(SERIES.map(d => [d.k, d]));
+  // a regra "só anos realizados" já está dita na fonte da seção Macroeconomia; aqui, só a edição
+  const fonteWEO = () => `FMI, WEO${D.meta.weo ? ` (${D.meta.weo.edicao})` : ''}`;
+  const SV_W = 100, SV_H = 40, SV_PAD = 3;   // caixa do SVG (esticada na largura do cartão; a linha não engrossa)
+  // Posição de cada ponto na caixa do SVG (x de 0 a 100, y de cima para baixo); null nos anos sem dado.
+  function serieGeo(s, d) {
+    const vals = s.v.filter(v => v != null);
+    const log = d.log != null && Math.max(...vals) > d.log;
+    const t = v => log ? Math.sign(v) * Math.log10(1 + Math.abs(v)) : v;
+    const lo = Math.min(0, ...vals.map(t)), hi = Math.max(0, ...vals.map(t)), span = hi - lo || 1;
+    const n = s.v.length;
+    const y = v => SV_PAD + (hi - t(v)) / span * (SV_H - 2 * SV_PAD);
+    return { log, zero: y(0), pts: s.v.map((v, i) => v == null ? null : [n > 1 ? i / (n - 1) * SV_W : SV_W / 2, y(v)]) };
+  }
+  function serieHTML(p, d) {
+    const s = p.serie && p.serie[d.k];
+    if (!s) return '';
+    const g = serieGeo(s, d), fim = s.ini + s.v.length - 1;
+    let linha = '', solto = '';   // linha contínua por trechos; ano com dado entre dois sem dado vira um ponto
+    g.pts.forEach((pt, i) => {
+      if (!pt) return;
+      const xy = `${pt[0].toFixed(2)} ${pt[1].toFixed(2)}`;
+      const antes = g.pts[i - 1], depois = g.pts[i + 1];
+      if (!antes && !depois) solto += `M${xy}h0.01`;
+      else linha += `${antes ? 'L' : 'M'}${xy}`;
+    });
+    const temLacuna = s.v.includes(null);
+    const rotulo = `${d.nome} de ${s.ini} a ${fim}: de ${d.fmt(s.v[0])} em ${s.ini} a ${d.fmt(s.v.at(-1))} em ${fim}${temLacuna ? ', com anos sem dado' : ''}${g.log ? ', em escala logarítmica' : ''}.`;
+    const [ux, uy] = g.pts.at(-1);
+    return `<figure class="serie" data-serie="${d.k}">
+        <div class="serie-nome">${esc(d.nome)}</div>
+        <div class="serie-un">${esc(d.un)}${g.log ? ' · escala logarítmica' : ''}</div>
+        <div class="serie-val"><b>${esc(d.fmt(s.v.at(-1)))}</b> <span class="yr">${fim}</span></div>
+        <div class="serie-plot" tabindex="0" role="img" aria-label="${esc(rotulo)}">
+          <svg viewBox="0 0 ${SV_W} ${SV_H}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="serie-zero" d="M0 ${g.zero.toFixed(2)}H${SV_W}" vector-effect="non-scaling-stroke"/>
+            ${linha ? `<path class="serie-linha" d="${linha}" vector-effect="non-scaling-stroke"/>` : ''}
+            ${solto ? `<path class="serie-solto" d="${solto}" vector-effect="non-scaling-stroke"/>` : ''}
+          </svg>
+          <span class="serie-guia" hidden></span>
+          <span class="serie-ponto" style="left:${ux.toFixed(2)}%;top:${(uy / SV_H * 100).toFixed(2)}%"></span>
+        </div>
+        <div class="serie-anos" aria-hidden="true"><span>${s.ini}</span><span>${fim}</span></div>
+        <figcaption class="serie-fonte">${esc(d.fonte(s))}</figcaption>
+      </figure>`;
+  }
+  function seriesHTML(p) {
+    const graficos = SERIES.map(d => serieHTML(p, d)).join('');
+    if (!graficos) return '';
+    const dica = mobile.matches ? 'Toque no gráfico ou arraste o dedo de lado para ver cada ano.' : 'Passe o mouse sobre o gráfico (ou use as setas do teclado) para ver cada ano.';
+    return `<div class="sec series-sec"><h3>Evolução desde 2000</h3>
+        <div class="series">${graficos}</div><div class="sr-only serie-aviso" aria-live="polite"></div>
+        <div class="sub2">${dica} Só anos já encerrados, sem projeção; ano sem dado fica em branco na linha. O último ponto é o mesmo valor mostrado no perfil.</div></div>`;
+  }
+  // Mostra o ano i do gráfico (null = volta ao padrão: o último ano, sem a linha-guia).
+  // aviso: só no teclado a leitura é anunciada; no arraste ela mudaria a cada pixel
+  function serieMostrar(plot, i, aviso = false) {
+    const fig = plot.closest('.serie'), d = fig && SERIE_DEF[fig.dataset.serie], p = state.sel && state.sel.p;
+    const s = d && p && p.serie && p.serie[d.k];
+    if (!s) return;
+    const g = serieGeo(s, d), ult = s.v.length - 1, ativo = i != null;
+    if (!ativo) i = ult;
+    if (String(i) === plot.dataset.i && ativo === (plot.dataset.ativo === '1')) return;
+    plot.dataset.i = i; plot.dataset.ativo = ativo ? '1' : '';
+    const [x, y] = g.pts[i];
+    const guia = plot.querySelector('.serie-guia'), ponto = plot.querySelector('.serie-ponto');
+    guia.hidden = !ativo; guia.style.left = `${x.toFixed(2)}%`;
+    ponto.style.left = `${x.toFixed(2)}%`; ponto.style.top = `${(y / SV_H * 100).toFixed(2)}%`;
+    const val = fig.querySelector('.serie-val');
+    // teclado: uma região só para leitor de tela anuncia o ano escolhido
+    const avisoEl = aviso && fig.closest('.sec') && fig.closest('.sec').querySelector('.serie-aviso');
+    if (avisoEl) avisoEl.textContent = `${d.nome || ''} ${s.ini + i}: ${d.fmt(s.v[i])}`;
+    val.innerHTML = `<b>${esc(d.fmt(s.v[i]))}</b> <span class="yr">${s.ini + i}</span>`;
+  }
+  // Ano com dado mais perto da posição x (fração da largura, de 0 a 1).
+  function serieIndice(plot, fx) {
+    const fig = plot.closest('.serie'), p = state.sel && state.sel.p, s = p && p.serie && p.serie[fig.dataset.serie];
+    if (!s) return null;
+    const n = s.v.length, alvo = Math.round(clamp(fx, 0, 1) * (n - 1));
+    for (let dist = 0; dist < n; dist++) for (const j of [alvo - dist, alvo + dist]) if (j >= 0 && j < n && s.v[j] != null) return j;
+    return null;
+  }
+  const seriePlot = e => e.target.closest && e.target.closest('#right .serie-plot');
+  const serieNoPonteiro = e => {
+    const plot = seriePlot(e); if (!plot) return;
+    const r = plot.getBoundingClientRect();
+    const i = serieIndice(plot, (e.clientX - r.left) / r.width);
+    if (i != null) serieMostrar(plot, i);
+  };
+  // O toque só arrasta na horizontal (touch-action: pan-y no CSS): a rolagem vertical continua com o navegador.
+  $('#right').addEventListener('pointerdown', serieNoPonteiro);
+  $('#right').addEventListener('pointermove', serieNoPonteiro);
+  // Mouse que sai do gráfico, ou toque que virou rolagem: volta ao último ano. Toque que termina deixa o ano à vista.
+  $('#right').addEventListener('pointerout', e => {
+    const plot = seriePlot(e);
+    if (plot && e.pointerType === 'mouse' && !plot.contains(e.relatedTarget)) serieMostrar(plot, null);
+  });
+  $('#right').addEventListener('pointercancel', e => { const plot = seriePlot(e); if (plot) serieMostrar(plot, null); });
+  $('#right').addEventListener('focusout', e => { const plot = seriePlot(e); if (plot) serieMostrar(plot, null); });
+  // Teclado: setas andam entre os anos com dado; Home e End vão ao primeiro e ao último.
+  $('#right').addEventListener('keydown', e => {
+    const plot = seriePlot(e);
+    if (!plot || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    const p = state.sel && state.sel.p, s = p && p.serie && p.serie[plot.closest('.serie').dataset.serie];
+    if (!s) return;
+    e.preventDefault();
+    const n = s.v.length, passo = e.key === 'ArrowLeft' || e.key === 'End' ? -1 : 1;
+    let i = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : Number(plot.dataset.i ?? n - 1) + passo;
+    while (i >= 0 && i < n && s.v[i] == null) i += e.key === 'Home' ? 1 : passo;
+    if (i >= 0 && i < n) serieMostrar(plot, i, true);
+  });
+
   function perfilHTML(p, porAba = false) {
     const tile = (k, v, key) => `<div class="tile"><div class="k">${k} ${yr(p, key)}${q(key)}</div><div class="v">${v}</div></div>`;
     const maxT = Math.max(p.exp || 0, p.imp || 0) || 1;
@@ -831,15 +956,17 @@
         ${tile('Inflação', macroV('infl', inflFmt), 'infl')}${tile('Taxa básica de juros', macroV('juros', jurosFmt), 'juros')}
         ${tile('Dívida pública', macroV('divida', pibPct), 'divida')}${tile('Desemprego', macroV('desemp', desempFmt), 'desemp')}
       </div><div class="sub2">${fontesMacro.join(' ') || 'As fontes do Atlas não trazem estes indicadores para este país.'}</div></div>`;
+    const series = seriesHTML(p);   // evolução desde 2000 dos números acima
     const politica = `<div class="sec"><h3>Política</h3>${pol}</div>`, energia = energiaHTML(p);
     const exporta = parceiros('Para onde exporta', p.parcExp, 'out', '→', p), importa = parceiros('De onde importa', p.parcImp, 'in', '←', p);
     const nota = `<p class="note">Dados públicos, coletados em ${esc(D.meta.geradoEm.split('-').reverse().join('/'))}. O ano de cada número aparece ao lado. Veja "Fontes".</p>`;
     // celular: as mesmas seções, soltas, para a página do país distribuir pelas abas (paisCelularHTML)
-    if (porAba) return { numeros, macro, blocos, emp, politica, conf, mil, energia, rel, trade, prod, exporta, importa, nota };
+    if (porAba) return { numeros, macro, series, blocos, emp, politica, conf, mil, energia, rel, trade, prod, exporta, importa, nota };
 
     return `
       ${numeros}
       ${macro}
+      ${series}
       ${blocos}
       ${politica}
       ${conf}${mil}${energia}${rel}${emp}${trade}${prod}
@@ -1478,7 +1605,7 @@
           <button type="button" class="btn" data-enviar>Enviar</button>
           <p class="cartao-msg" data-cartao-msg role="status" hidden></p>
           <p class="cartao-msg envio-msg" data-enviar-msg role="status" hidden></p>
-        </div>${s.blocos}${s.emp}${s.nota}`;
+        </div>${s.series}${s.blocos}${s.emp}${s.nota}`;
     } else {
       const secoes = {
         politica: s.politica,
