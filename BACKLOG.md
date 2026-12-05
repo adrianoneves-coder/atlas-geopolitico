@@ -13,18 +13,22 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-## Prontas
-
 ### A-35 · Dados mais recentes no perfil (Brasil, EUA, China e Europa)
 - **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.1
 Leva para o perfil do país a coleta da C-11: o número mais recente de cada indicador, com o mês ou o trimestre e a fonte, ao lado do número do ano fechado que o mapa usa.
-- [ ] No perfil de Brasil, EUA, China e dos países da Europa cobertos pela C-11, cada indicador coletado mostra uma linha "Mais recente" com valor, período (mês, trimestre ou data da decisão) e fonte.
-- [ ] O mapa, o ranking e o comparador continuam com o último ano fechado; o dado mais recente não entra neles.
-- [ ] Projeção não entra: só dado realizado ou decisão já tomada (juros).
-- [ ] A coleta roda dentro do `build-data.mjs` (com cache) e o verificador confere período, fonte e faixa de cada valor.
-- [ ] Antes de entrar, os dados da C-11 são conferidos por amostragem no navegador, começando pelo Brasil, e o PR diz o que foi conferido.
-- [ ] Funciona em 375 e 1280 px.
-- [ ] Depende de C-11.
+- [x] No perfil de Brasil, EUA, China e dos países da Europa cobertos pela C-11, cada indicador coletado mostra uma linha "Mais recente" com valor, período (mês, trimestre ou data da decisão) e fonte.
+- [x] O mapa, o ranking e o comparador continuam com o último ano fechado; o dado mais recente não entra neles.
+- [x] Projeção não entra: só dado realizado ou decisão já tomada (juros).
+- [x] A coleta roda dentro do `build-data.mjs` (com cache) e o verificador confere período, fonte e faixa de cada valor.
+- [x] Antes de entrar, os dados da C-11 são conferidos por amostragem no navegador, começando pelo Brasil, e o PR diz o que foi conferido.
+- [x] Funciona em 375 e 1280 px.
+- [x] Depende de C-11.
+- **Branch:** `loop/a-35-dados-recentes` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/56
+- **Resumo:** bloco "Mais recente" no perfil de 29 países (Brasil, EUA, China e 26 da UE) com juros, inflação, desemprego, PIB e dívida, cada um com período e fonte; mapa, ranking e comparador seguem no ano fechado.
+- **Como testar:** abrir Brasil, EUA, China e Alemanha → Macroeconomia → "Mais recente"; no celular, aba Resumo.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Codex (segunda revisão pedida em P-0010)
+
+## Prontas
 
 Os itens abaixo ficam fora da meta. Eles vieram da proposta "Atlas Geopolítico: direção do produto", que o dono mandou seguir no chat em 2026-12-03, e esperam o dono mandar seguir.
 
