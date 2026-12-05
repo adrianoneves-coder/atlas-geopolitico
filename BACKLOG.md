@@ -5,31 +5,15 @@ O formato dos itens é lido por `tools/painel.mjs` para alimentar a Central de P
 A ordem dentro de "Prontas" é a prioridade: o loop sempre pega o primeiro item.
 Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias".
 
-**Meta atual: versão 1.0** (decidida pelo dono em 2026-12-02). Entram nela os itens marcados com `**Meta:** 1.0`. Quando todos estiverem em "Feito", o loop para e avisa: item fora da meta só entra se o dono mover para "Prontas".
+**Meta atual: versão 1.0** (decidida pelo dono em 2026-12-02), **concluída em 2026-12-05**: o projeto fica em manutenção até o dono definir a próxima meta. Entram nela os itens marcados com `**Meta:** 1.0`. Quando todos estiverem em "Feito", o loop para e avisa: item fora da meta só entra se o dono mover para "Prontas".
 
 ## Aguardando validação
 
 _(máximo de 3 itens)_
 
-### A-29 · Série histórica no perfil
-- **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.0
-- **Branch:** `loop/a-29-serie-historica`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/51
-- **O que faz:** seção "Evolução desde 2000" no perfil, com gráficos pequenos de PIB, PIB per capita, inflação, dívida, desemprego e gasto militar (% do PIB); ano e valor no mouse, no dedo e no teclado; só anos realizados, último ponto igual ao cartão.
-- **Como testar:** abrir o Brasil e passar o mouse ou o dedo pelos gráficos; Argentina ou Venezuela para a inflação em escala logarítmica; no celular, aba Resumo até o fim. O PR traz duas decisões para o dono (escala logarítmica, números no eixo).
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência no navegador); revisão do Codex pedida pela caixa (P-0007)
-
-### A-31 · Minerais críticos e semicondutores
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.0
-- **Branch:** `loop/a-31-minerais-chips`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/52
-- **O que faz:** grupo "Minerais críticos e chips" nas camadas (lítio, cobalto, níquel, cobre, grafita, terras raras e gálio, com seletor Mineração/Refino, mais fabricação de chips), país fora da lista da fonte em cinza próprio, e seção no perfil com as etapas em que o país está entre os maiores. Dados da C-10 conferidos por amostragem (tabela no PR).
-- **Como testar:** Camadas → Minerais críticos e chips → Lítio, alternando Mineração e Refino; abrir China, Chile, Congo e EUA; "Fabricação de chips" e Taiwan; no celular, perfil → aba Comércio. O PR traz três decisões para o dono.
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência das fontes e no navegador)
-
 ## Prontas
 
-Os três itens abaixo ficam fora da meta 1.0. Eles vieram da proposta "Atlas Geopolítico: direção do produto", que o dono mandou seguir no chat em 2026-12-03. Com a A-29 e a A-31 em validação, a 1.0 fecha quando as duas forem aprovadas; estes itens esperam o dono mandar seguir.
+Os três itens abaixo ficam fora da meta 1.0. Eles vieram da proposta "Atlas Geopolítico: direção do produto", que o dono mandou seguir no chat em 2026-12-03. A meta 1.0 foi concluída em 2026-12-05: estes itens esperam o dono mandar seguir.
 
 ### A-32 · Ranking: escolher o indicador dentro da aba
 - **Porte:** M · **Modelo:** Opus 5.5
@@ -106,6 +90,20 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-31 · Minerais críticos e semicondutores
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.0
+- **Aprovada em:** 2026-12-05
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência das fontes e no navegador)
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/52
+- **O que faz:** grupo "Minerais críticos e chips" nas camadas (lítio, cobalto, níquel, cobre, grafita, terras raras e gálio, com seletor Mineração/Refino, mais fabricação de chips), país fora da lista da fonte em cinza próprio, e seção no perfil com as etapas em que o país está entre os maiores. Dados da C-10 conferidos por amostragem (tabela no PR).
+
+### A-29 · Série histórica no perfil
+- **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.0
+- **Aprovada em:** 2026-12-05
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), Opus 5.5 (conferência no navegador); revisão do Codex pedida pela caixa (P-0007), sem resposta até o merge: o que proceder vai para Ideias
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/51
+- **O que faz:** seção "Evolução desde 2000" no perfil, com gráficos pequenos de PIB, PIB per capita, inflação, dívida, desemprego e gasto militar (% do PIB); ano e valor no mouse, no dedo e no teclado; só anos realizados, último ponto igual ao cartão.
 
 ### A-28 · Indicadores macro
 - **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.0
