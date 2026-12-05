@@ -289,13 +289,68 @@ else {
   });
 }
 
+/* ------------------------------------------- minerais críticos e chips (C-10) */
+/* Cada série é a lista dos maiores (a fonte para ao chegar a 90% do mundo ou a 10 países). A participação fica em
+   fração do total mundial (0 a 1). País fora da lista não entra: o app mostra "fora da lista", nunca zero. */
+const MN_ETAPAS = { mineracao: 'min', refino: 'ref' };
+const MN_SIGLAS = ['USGS', 'IEA'], CHIPS_SIGLAS = { fabricacao: ['OCDE'], avancados: ['SIA e BCG'] };
+/* As duas séries de chips são de fontes, anos e critérios diferentes e não se misturam. O ano esperado fica aqui:
+   ao trocar a edição de uma fonte em minerais.json, trocar também o ano abaixo. */
+const CHIPS_ANOS = { fabricacao: 2025, avancados: 2022 };
+const MN_OBRIGATORIAS = ['min-litio', 'min-cobalto', 'min-niquel', 'min-cobre', 'min-grafita-natural', 'min-terras-raras'];
+function serieLista(s, onde, siglas) {
+  if (!s || typeof s !== 'object') return erro(`${onde}: série ausente`);
+  if (!Number.isInteger(s.ano)) erro(`${onde}: sem o ano do dado`); else ano(onde, 'ano', s.ano);
+  if (!Array.isArray(s.fontes) || !s.fontes.length) erro(`${onde}: sem fonte`);
+  else s.fontes.forEach((f, i) => {
+    if (!siglas.includes(f.sigla)) erro(`${onde}: fonte desconhecida (${JSON.stringify(f.sigla)}; esperado ${siglas.join(' ou ')})`);
+    if (!fonteGovernoValida(f)) erro(`${onde}: fontes[${i}] sem nome, endereço ou data de leitura válida`);
+  });
+  if (!Array.isArray(s.paises) || !s.paises.length) return erro(`${onde}: lista de países vazia (falta ao menos o líder)`);
+  const vistosAqui = new Set();
+  let soma = 0;
+  s.paises.forEach((x, i) => {
+    if (!a2.has(x.a2)) erro(`${onde}: código "${x.a2}" não está em paises`);
+    if (vistosAqui.has(x.a2)) erro(`${onde}: "${x.a2}" repetido`); else vistosAqui.add(x.a2);
+    if (!num(x.part) || x.part < 0 || x.part > 1) erro(`${onde}: participação de ${x.a2} fora de 0 a 1 (${JSON.stringify(x.part)})`);
+    else soma += x.part;
+    const ant = s.paises[i - 1];
+    if (ant && num(ant.part) && num(x.part) && x.part > ant.part) erro(`${onde}: ${x.a2} fora da ordem decrescente`);
+  });
+  if (soma > 1 + 1e-6) erro(`${onde}: participações somam ${(soma * 100).toFixed(1)}%, mais de 100%`);
+  if (!(num(s.paises[0].part) && s.paises[0].part > 0)) erro(`${onde}: o líder da lista não tem participação positiva`);
+}
+const MNd = D.minerais;
+if (!MNd || !Array.isArray(MNd.series)) erro('ATLAS.minerais.series deveria ser uma lista (minerais críticos, C-10)');
+else {
+  const ids = new Set();
+  MNd.series.forEach((s, i) => {
+    const onde = `minerais "${s.id || i + 1}"`;
+    if (!s.id || !s.nome || !s.mineral) erro(`${onde}: sem id, nome ou mineral`);
+    if (ids.has(s.id)) erro(`${onde}: id repetido`); else ids.add(s.id);
+    if (!MN_ETAPAS[s.etapa]) erro(`${onde}: etapa "${s.etapa}" desconhecida`);
+    else if (s.id !== `${MN_ETAPAS[s.etapa]}-${s.mineral}`) erro(`${onde}: id não corresponde à etapa e ao mineral`);
+    if (typeof s.unidade !== 'string' || !s.unidade.trim()) erro(`${onde}: sem unidade`);
+    if (!Array.isArray(s.obs)) erro(`${onde}: "obs" deveria ser uma lista`);
+    serieLista(s, onde, MN_SIGLAS);
+  });
+  for (const id of MN_OBRIGATORIAS) if (!ids.has(id)) erro(`minerais: falta a série "${id}"`);
+  for (const x of MNd.semSerie || []) if (ids.has(`${MN_ETAPAS[x.etapa]}-${x.mineral}`)) erro(`minerais: "${x.mineral}/${x.etapa}" aparece como sem série e também como série`);
+  const c = MNd.chips || {};
+  for (const k of ['fabricacao', 'avancados']) {
+    serieLista(c[k], `chips.${k}`, CHIPS_SIGLAS[k]);
+    if (c[k] && c[k].ano !== CHIPS_ANOS[k]) erro(`chips.${k}: ano ${c[k].ano}, esperado ${CHIPS_ANOS[k]} (séries de chips não se misturam)`);
+    if (c[k] && (typeof c[k].medida !== 'string' || !c[k].medida.trim())) erro(`chips.${k}: falta a medida`);
+  }
+}
+
 /* -------------------------------------------- explicações dos indicadores */
 const TEXTO_MAX = 320;
 if (meta.wikidataEm != null && !/^\d{4}-\d{2}-\d{2}$/.test(meta.wikidataEm)) erro(`meta.wikidataEm inválido (${meta.wikidataEm})`);
 if (!D.conceitos) aviso('sem "conceitos": o botão "?" não terá explicações');
 else for (const k of ['gov', 'pol', 'dim', 'alin', 'risco', 'regime', 'dem', 'corr', 'lei', 'efic',
   'gdp', 'gdppc', 'pop', 'mcap', 'comercio', 'parceiros', 'prod', 'og', 'fosseis', 'comb', 'elec', 'pc', 'conf', 'rel', 'mil',
-  'infl', 'juros', 'divida', 'desemp']) if (!D.conceitos[k]) erro(`conceitos: falta a explicação "${k}", usada na interface`);
+  'infl', 'juros', 'divida', 'desemp', 'minerais', 'chips']) if (!D.conceitos[k]) erro(`conceitos: falta a explicação "${k}", usada na interface`);
 if (D.conceitos) for (const [k, c] of Object.entries(D.conceitos)) {
   const onde = `conceitos.${k}`;
   if (!c.titulo) erro(`${onde}: sem título`);

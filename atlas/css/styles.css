@@ -126,6 +126,18 @@ button, input, select { font: inherit; color: inherit; }
 .row-opt .swatch.line { width: 18px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--flow-out), var(--flow-in)); }
 .row-opt .swatch.ring { background: none; border: 1.5px solid var(--text-2); }
 .row-opt .faixa { display: none; }   /* faixa de cores da escala: só nos cartões do celular */
+.row-opt .so-etapa { font-size: 11px; color: var(--muted); font-weight: 400; }
+/* minerais: seletor de etapa (mineração ou refino) acima dos botões dos minerais */
+.etapa-sel { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 6px 6px; }
+.etapa-rot { margin-right: 4px; font-size: 11px; color: var(--muted); }
+.etapa-sel button {
+  padding: 3px 10px; border: 1px solid var(--hair); border-radius: 999px; background: rgba(255,255,255,.05);
+  color: var(--text-2); font-size: 12px; cursor: pointer;
+}
+.etapa-sel button:hover:not(:disabled) { background: rgba(255,255,255,.1); color: var(--text); }
+.etapa-sel button[aria-checked="true"] { border-color: var(--accent); background: rgba(57,135,229,.2); color: var(--text); font-weight: 600; }
+.etapa-sel button:disabled { opacity: .45; cursor: not-allowed; }
+.etapa-nota { flex: 1 1 100%; margin-top: 2px; font-size: 11px; color: var(--muted); }
 
 /* ---------- blocos e alianças ---------- */
 #bloco-box .group-title { display: block; }
@@ -157,6 +169,8 @@ button, input, select { font: inherit; color: inherit; }
 .lg-item i.round { border-radius: 50%; }
 .lg-cats { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .lg-sep { width: 1px; align-self: stretch; background: var(--hair); }
+.lg-lista { flex-wrap: wrap; gap: 4px 12px; }
+.lg-lista .lg-title { flex: 1 1 100%; }
 
 /* ---------- painel direito ---------- */
 .p-head { display: flex; align-items: center; gap: 12px; }
@@ -354,6 +368,17 @@ button, input, select { font: inherit; color: inherit; }
 .rk-toggle.topo { margin: 0 0 10px; }
 .rk-toggle:hover { background: rgba(255,255,255,.09); }
 .p-pos { margin: 2px 0 12px; color: var(--muted); font-size: 11.5px; }
+/* camadas de lista (minerais, chips): o que a lista não diz, logo abaixo dela */
+.rk-fora { display: flex; gap: 8px; align-items: flex-start; margin: 10px 6px 4px; color: var(--text-2); font-size: 12px; }
+.rk-fora .sw { flex: none; width: 10px; height: 10px; margin-top: 4px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+.rk-fonte { color: var(--muted); }
+.rk-fonte a { color: #9ec5f4; }
+.mn-linha { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; padding: 5px 0; border-bottom: 1px solid var(--hair); }
+.mn-linha .mn-nome { color: var(--text-2); }
+.mn-linha .mn-v { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.mn-linha .mn-v b { color: var(--text); }
+.mn-linha small { grid-column: 1 / -1; color: var(--muted); font-size: 11px; }
+.mn-chips { margin-top: 10px; }
 .hint { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.045); color: var(--text-2); }
 
 /* comparador */
@@ -492,6 +517,9 @@ body.apresentando #globe { pointer-events: none; }
   #layers .row-opt .dot { display: none; }
   #layers .row-opt .nome { white-space: normal; overflow-wrap: anywhere; }
   #layers .row-opt .faixa { display: block; height: 8px; border-radius: 3px; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+  #layers .etapa-sel { grid-column: 1 / -1; gap: 8px; margin: 0 2px; }
+  #layers .etapa-sel button { flex: 1 1 0; min-height: 44px; border-radius: 10px; font-size: 14px; }
+  #layers .row-opt .so-etapa { display: block; margin-top: 2px; }
   #layers .row-opt[aria-checked="true"] {
     border: 2px solid var(--accent); padding: 9px; background: rgba(57,135,229,.18);
     color: var(--text); font-weight: 650;
@@ -699,9 +727,10 @@ body.apresentando #globe { pointer-events: none; }
   /* texto miúdo: nenhum abaixo de 12 px */
   #legend small, #legend .lg-ticks, #legend .q, .q,
   .group-title, #search-list small, .tile .k, .yr, .sec > h3, .poles,
-  .gov small, .gov .cargo, .cmp-pick .vs, .rk-end, .rk-cols h4, .p-head .sub, #right small, #mobile-cartao small, #conceito h3 { font-size: 12px; }
+  .gov small, .gov .cargo, .cmp-pick .vs, .rk-end, .rk-cols h4, .p-head .sub, #right small, #mobile-cartao small, #conceito h3,
+  .etapa-rot, .row-opt .so-etapa, .mn-linha small { font-size: 12px; }
   /* texto corrido: pelo menos 15 px */
-  .note, .sub2, .hint, .saldo, .bl-sem, .bl-nota, .porque, .voto, .cartao-msg, .mc-linha,
+  .note, .sub2, .hint, .saldo, .bl-sem, .bl-nota, .porque, .voto, .cartao-msg, .mc-linha, .rk-fora, .etapa-nota,
   #conceito p, #conceito .c-fonte, #fontes .sub, #fontes li, #fontes li b, #fontes li span, #apres-msg { font-size: 15px; }
   .note, .sub2, .hint, #conceito p, #fontes li { line-height: 1.45; }
   /* "?": desenho de 17 px, área de toque de 45 px (o ::after não ocupa espaço no layout) */
@@ -712,7 +741,7 @@ body.apresentando #globe { pointer-events: none; }
   #legend .lg-title { padding-right: 106px; }
   .gov .q::after { inset: -21px -14px -7px; }   /* área para cima: não cobre o link da fonte logo abaixo */
   #fontes li { min-height: 44px; }
-  #fontes li a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  #fontes li a, .rk-fonte a { display: inline-block; padding: 12px 0; margin: -12px 0; }
   #legend { max-height: 96px; }
   .lnk { display: inline-flex; align-items: center; min-height: 44px; }
   .p-close { width: 44px; height: 44px; }

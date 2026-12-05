@@ -164,6 +164,42 @@
     { id: 'milpib', grupo: 'Sociedade e política', nome: 'Gasto militar (% do PIB)', tipo: 'seq', stops: SEQ_BLUE, get: p => p.milPct, t: v => v / 6,
       fmt: pibPct, ticks: ['0%', '3%', '6% ou mais'], nota: 'gasto com defesa como parte da economia · SIPRI, via Banco Mundial' },
   ];
+
+  /* Minerais críticos e chips (levantamento da C-10). A fonte só lista os maiores: a lista para ao chegar a 90% do mundo
+     ou a 10 países. País fora dela não tem "zero" nem "sem dado": fica "fora da lista", com cor própria (FORA_LISTA).
+     Uma camada por mineral e etapa (o link guarda camada=ref-litio); no painel, um botão por mineral e o seletor de etapa. */
+  const MN = D.minerais || { series: [], semSerie: [], chips: null };
+  const GRUPO_MN = 'Minerais críticos e chips';
+  const ETAPA = { mineracao: 'mineração', refino: 'refino' };
+  const FORA_LISTA = DIV_NEG[0];            // cinza neutro da paleta divergente: distinto do "sem dados" e da rampa azul
+  const SEQ_LISTA = SEQ_BLUE.slice(2);      // sem os dois azuis mais escuros: o menor da lista não se confunde com o cinza
+  const siglas = s => s.fontes.map(f => f.sigla).join(' e ');
+  const camadaLista = s => {
+    const pct = new Map(s.paises.map(x => [x.a2, x.part * 100]));
+    // posição com empate: quem tem a mesma participação divide a posição (3º, 3º, 3º)
+    const pos = new Map(s.paises.map(x => [x.a2, 1 + s.paises.filter(y => y.part > x.part).length]));
+    const empate = new Set(s.paises.filter(x => s.paises.some(y => y !== x && y.part === x.part)).map(x => x.a2));
+    return { tipo: 'seq', stops: SEQ_LISTA, get: p => pct.has(p.a2) ? pct.get(p.a2) : null, ...faixas([5, 10, 25, 50], '%'), lista: s, pos, empate };
+  };
+  const MN_LAYERS = MN.series.map(s => ({
+    id: s.id, grupo: GRUPO_MN, nome: `${s.nome} · ${ETAPA[s.etapa]}`, mineral: s.mineral, mineralNome: s.nome, etapa: s.etapa,
+    os: 'os', maiores: s.etapa === 'refino' ? 'maiores refinadores listados' : 'maiores produtores listados',
+    um: s.etapa === 'refino' ? 'maior refinador listado' : 'maior produtor listado', oQue: 'a produção',
+    fmt: v => `${nf(v, 1)}%`, conceito: 'minerais',
+    nota: `participação ${s.etapa === 'refino' ? 'no refino' : 'na mineração'} mundial em ${s.ano} · ${siglas(s)}`, ...camadaLista(s),
+  }));
+  if (MN.chips && MN.chips.fabricacao) {
+    const f = MN.chips.fabricacao;
+    MN_LAYERS.push({ id: 'chips', grupo: GRUPO_MN, nome: 'Fabricação de chips', os: 'as', maiores: 'maiores economias listadas', um: 'maior economia listada', oQue: 'a capacidade',
+      fmt: v => `${nf(v)}%`, conceito: 'chips', aprox: true,
+      nota: `participação aproximada na capacidade mundial de fabricar wafers em ${f.ano} · ${siglas(f)}`, ...camadaLista(f) });
+  }
+  // o grupo entra depois de Energia
+  LAYERS.splice(LAYERS.findIndex(l => l.grupo === 'Sociedade e política'), 0, ...MN_LAYERS);
+  const camadaMineral = (mineral, etapa) => LAYERS.find(l => l.mineral === mineral && l.etapa === etapa);
+  // texto de quem não está na lista: nunca "sem dado" nem 0%
+  const foraTexto = lay => `fora d${lay.os} ${lay.maiores}`;
+
   LAYERS.forEach(L => { if (L.stops) L.ramp = ramp(L.stops); });
   const layerById = Object.fromEntries(LAYERS.map(L => [L.id, L]));
 
@@ -200,14 +236,14 @@
     const lay = L();
     if (!p) return NO_DATA;
     const v = lay.get(p);
-    if (v == null || Number.isNaN(v)) return NO_DATA;
+    if (v == null || Number.isNaN(v)) return lay.lista ? FORA_LISTA : NO_DATA;   // camada de lista: o país está no Atlas, só fora da lista
     if (lay.tipo === 'seq') return lay.ramp(lay.t(v));
     if (lay.tipo === 'div') return div(clamp(lay.t(v), -1, 1));
     return (lay.cores && lay.cores[v]) || NO_DATA;
   };
   const fmtLayer = p => {
     const lay = L(), v = lay.get(p);
-    return v == null ? 'sem dado' : lay.fmt(v, p);
+    return v == null ? (lay.lista ? foraTexto(lay) : 'sem dado') : lay.fmt(v, p);
   };
   const REGIAO = { 'South America': 'América do Sul', 'North America': 'América do Norte', 'Central America': 'América Central', 'Caribbean': 'Caribe',
     'Western Europe': 'Europa Ocidental', 'Northern Europe': 'Europa do Norte', 'Southern Europe': 'Europa do Sul', 'Eastern Europe': 'Europa Oriental',
@@ -528,12 +564,38 @@
     return `linear-gradient(90deg,${cs.map((c, i) => `${lay.cores[c]} ${(i * w).toFixed(2)}% ${((i + 1) * w).toFixed(2)}%`).join(',')})`;
   };
 
+  /* Minerais: um botão por mineral e um seletor de etapa (mineração ou refino) acima deles. A etapa escolhida vale para o
+     próximo mineral; com um mineral no mapa, trocar a etapa troca a camada. Ela acompanha a camada aberta (link, história). */
+  let etapaPref = 'mineracao';
+  function etapaHTML() {
+    const atual = L(), etapa = atual.mineral ? atual.etapa : etapaPref;
+    const falta = atual.mineral ? Object.keys(ETAPA).find(e => !camadaMineral(atual.mineral, e)) : null;
+    const motivo = falta && (MN.semSerie.find(x => x.mineral === atual.mineral && x.etapa === falta) || {}).motivo;
+    return `<div class="etapa-sel" role="radiogroup" aria-label="Etapa dos minerais"><span class="etapa-rot" aria-hidden="true">Etapa</span>${Object.entries(ETAPA).map(([e, nome]) =>
+      `<button type="button" role="radio" aria-checked="${e === etapa}" data-etapa="${e}"${e === falta ? ' disabled' : ''}>${nome[0].toUpperCase()}${nome.slice(1)}</button>`).join('')}
+      ${falta ? `<p class="etapa-nota">${esc(atual.mineralNome)}: sem série de ${ETAPA[falta]}${motivo ? ` (${esc(motivo)})` : ''}.</p>` : ''}</div>`;
+  }
+
   function renderLeft() {
     let html = '', grupo = '';
+    const atual = L(), mineraisVistos = new Set();
+    if (atual.mineral) etapaPref = atual.etapa;
     for (const lay of LAYERS) {
-      if (lay.grupo !== grupo) { grupo = lay.grupo; html += `<h2 class="group-title">${esc(grupo)}</h2>`; }
+      if (lay.grupo !== grupo) {
+        grupo = lay.grupo; html += `<h2 class="group-title">${esc(grupo)}</h2>`;
+        if (grupo === GRUPO_MN) html += etapaHTML();
+      }
       // a faixa de cores só aparece no celular (cartões); o nome continua sendo o texto do botão
-      html += `<button type="button" class="row-opt" role="radio" aria-checked="${lay.id === state.layer}" data-layer="${lay.id}"><i class="dot"></i><span class="nome">${esc(lay.nome)}</span><i class="faixa" aria-hidden="true" style="background:${fundoEscala(lay)}"></i></button>`;
+      const faixa = `<i class="faixa" aria-hidden="true" style="background:${fundoEscala(lay)}"></i>`;
+      if (lay.mineral) {
+        if (mineraisVistos.has(lay.mineral)) continue;
+        mineraisVistos.add(lay.mineral);
+        const etapas = LAYERS.filter(l => l.mineral === lay.mineral);
+        const so = etapas.length === 1 ? ` <small class="so-etapa">só ${ETAPA[etapas[0].etapa]}</small>` : '';
+        html += `<button type="button" class="row-opt" role="radio" aria-checked="${atual.mineral === lay.mineral}" data-mineral="${lay.mineral}"><i class="dot"></i><span class="nome">${esc(lay.mineralNome)}${so}</span>${faixa}</button>`;
+        continue;
+      }
+      html += `<button type="button" class="row-opt" role="radio" aria-checked="${lay.id === state.layer}" data-layer="${lay.id}"><i class="dot"></i><span class="nome">${esc(lay.nome)}</span>${faixa}</button>`;
     }
     $('#layers').innerHTML = html;
     $('#overlays').innerHTML = OVERLAYS.map(o =>
@@ -544,7 +606,11 @@
   function renderLegend() {
     const lay = L();
     let scale;
-    if (lay.faixas) {
+    if (lay.lista) {
+      // faixas da lista e, à parte, a cor de quem está fora dela (não é 0% nem "sem dados")
+      scale = `<div class="lg-cats">${lay.rotulos.map((r, i) => `<span class="lg-item"><i style="background:${corFaixa(lay, i)}"></i>${esc(r)}</span>`).join('')}</div>
+        <span class="lg-item"><i style="background:${FORA_LISTA}"></i>${esc(mobile.matches ? 'fora da lista' : foraTexto(lay))}</span>`;
+    } else if (lay.faixas) {
       // faixas: um quadrado por degrau, com o intervalo escrito (a última é "acima de X")
       scale = `<div class="lg-cats">${lay.rotulos.map((r, i) => `<span class="lg-item"><i style="background:${corFaixa(lay, i)}"></i>${esc(r)}</span>`).join('')}</div>`;
     } else if (lay.tipo === 'seq') {
@@ -557,8 +623,9 @@
       const usadas = catsUsadas(lay);
       scale = `<div class="lg-cats">${usadas.map(c => `<span class="lg-item"><i style="background:${lay.cores[c]}"></i>${esc(c)}</span>`).join('')}</div>`;
     }
-    const log = lay.log ? ' <small style="font-weight:400;color:var(--muted)">(escala log)</small>' : '';
-    let html = `<div class="lg-block"><span class="lg-title">${esc(lay.nome)}${log}${q(CONCEITO_CAMADA[lay.id] || lay.id)}</span>${scale}
+    const log = lay.log ? ' <small style="font-weight:400;color:var(--muted)">(escala log)</small>'
+      : lay.lista ? ` <small style="font-weight:400;color:var(--muted)">% do mundo${lay.aprox ? ' (aprox.)' : ''} · ${lay.lista.ano} · ${esc(siglas(lay.lista))}</small>` : '';
+    let html = `<div class="lg-block${lay.lista ? ' lg-lista' : ''}"><span class="lg-title">${esc(lay.nome)}${log}${q(lay.conceito || CONCEITO_CAMADA[lay.id] || lay.id)}</span>${scale}
       <span class="lg-item"><i style="background:${NO_DATA};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>sem dados</span></div>`;
     if (state.show.conf) {
       html += `<span class="lg-sep"></span><div class="lg-block">${Object.values(CONF).map(c =>
@@ -583,8 +650,12 @@
     return [];
   }
   // Texto (já escapado) da posição do país na camada atual; vazio nas camadas de categoria.
+  // Camada de lista (minerais, chips): posição entre os listados, com empate; quem não está nela fica "fora da lista".
+  const posNaLista = (lay, a2) => lay.lista.paises.length === 1 ? `${lay.os === 'as' ? 'a' : 'o'} único ${lay.um.replace(/^maior /, '')}`
+    : `${lay.pos.get(a2)}º${lay.empate.has(a2) ? ' (empate)' : ''} entre ${lay.os} ${lay.lista.paises.length} ${lay.maiores}`;
   function posicaoTexto(p) {
     const lay = L();
+    if (lay.lista) return lay.get(p) == null ? `${esc(foraTexto(lay))} em ${esc(lay.nome)}` : `${esc(posNaLista(lay, p.a2))} em ${esc(lay.nome)}`;
     if (lay.tipo === 'cat') return '';
     const ord = ordemRanking(), i = ord.indexOf(p);
     if (i < 0) return `sem dado em ${esc(lay.nome)}`;
@@ -598,6 +669,22 @@
     const lay = L(), list = comDado(), todos = state.rkTodos;
     let body, topo = '';   // topo: botão "Ver só os primeiros", que fica no cabeçalho (fixo no celular)
     if (!list.length) body = '<div class="hint">Sem dados para esta camada.</div>';
+    else if (lay.lista) {
+      // lista curta (só os maiores): todos de uma vez, posição com empate e, no fim, o que a lista não diz
+      const ord = ordemRanking(), max = lay.get(ord[0]), s = lay.lista;
+      const soma = s.paises.reduce((t, x) => t + x.part, 0) * 100;
+      const dataBR = iso => iso.split('-').reverse().join('/');
+      const fontes = s.fontes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a> · lida em ${esc(dataBR(f.lidaEm))}`).join('<br>');
+      const notas = [s.medida || `Medida: ${s.unidade}.`, s.recorte, ...s.obs].filter(Boolean);
+      body = `<div class="rk rk-seq">${ord.map(p => `<button type="button" class="rk-row" data-sel="${p.a2}">
+        <span class="pos">${lay.pos.get(p.a2)}</span><span class="nm">${esc(p.nome)}</span>
+        <span><span class="bar" style="display:block;width:${Math.max(0, lay.get(p) / max * 100).toFixed(1)}%;background:${SEQ_BLUE[3]}"></span></span>
+        <span class="num">${esc(lay.fmt(lay.get(p), p))}</span></button>`).join('')}</div>
+        <div class="rk-fora"><i class="sw" style="background:${FORA_LISTA}"></i><span>${s.paises.length === 1 ? 'O único listado tem' : `${lay.os === 'as' ? 'As' : 'Os'} ${s.paises.length} ${lay.os === 'as' ? 'listadas somam' : 'listados somam'}`} ${lay.aprox ? 'cerca de ' : ''}${nf(soma, lay.aprox ? 0 : 1)}% do mundo.
+          Os demais países ficam fora da lista: a fonte não detalha ${lay.oQue} deles, o que não quer dizer zero.${lay.empate.size ? ' Participações iguais dividem a posição.' : ''}</span></div>
+        ${notas.map(t => `<div class="sub2">${esc(t)}</div>`).join('')}
+        <div class="sub2 rk-fonte">Fonte: ${fontes}</div>`;
+    }
     else if (lay.tipo === 'seq') {
       const ord = ordemRanking(), top = todos ? ord : ord.slice(0, 10);
       const max = lay.get(ord[0]);
@@ -629,7 +716,7 @@
         <span class="num">${n} ${n === 1 ? 'país' : 'países'}</span></div>`).join('')}</div>`;
     }
     return `<div class="rk-cab"><div class="rk-title">${lay.tipo === 'cat' ? 'Distribuição' : 'Ranking'} — ${esc(lay.nome)}</div>
-      <div class="rk-sub">${esc(lay.nota)} · ${list.length} de ${D.paises.length} países</div>${topo}</div>
+      <div class="rk-sub">${esc(lay.nota)} · ${lay.lista ? (list.length === 1 ? `1 ${esc(lay.um.replace(/^maior /, ""))} pela fonte` : `${list.length} ${esc(lay.maiores)} pela fonte`) : `${list.length} de ${D.paises.length} países`}</div>${topo}</div>
       ${body}
       <div class="hint">Clique num país do globo (ou da lista) para abrir o perfil e comparar com outro.</div>`;
   }
@@ -718,6 +805,24 @@
         <div class="saldo">Baixo carbono (nuclear + renováveis): <b>${e.elec.limpa}%</b></div></div>`;
     }
     return h;
+  }
+
+  /* Minerais críticos e chips: só as etapas em que o país está na lista dos maiores, com posição, participação, ano e fonte.
+     A lógica abaixo de 10 nm é outra série (outro ano e outro recorte) e fica separada. País fora de tudo fica sem a seção. */
+  function mineraisHTML(p) {
+    const linha = (nome, valor, det, s) => `<div class="mn-linha"><span class="mn-nome">${nome}</span><span class="mn-v">${valor}</span>
+      <small>${det}<span class="yr">${s.ano}</span> ${esc(siglas(s))}</small></div>`;
+    const naLista = LAYERS.filter(l => l.lista && l.get(p) != null);
+    const mins = naLista.filter(l => l.mineral).map(l => linha(esc(l.nome), `<b>${esc(l.fmt(l.get(p)))}</b> do mundo`, `${esc(posNaLista(l, p.a2))} · `, l.lista)).join('');
+    const fab = naLista.find(l => l.id === 'chips');
+    const av = MN.chips && MN.chips.avancados, xa = av && av.paises.find(x => x.a2 === p.a2);
+    if (!mins && !fab && !xa) return '';
+    let chips = '';
+    if (fab) chips += linha(`Fabricação de chips${q('chips')}`, `<b>cerca de ${esc(fab.fmt(fab.get(p)))}</b> da capacidade`, `${esc(posNaLista(fab, p.a2))} · `, fab.lista);
+    // a fonte registra zero para os EUA nesta série: aqui o 0% é dado, não ausência
+    if (xa) chips += linha(`Lógica abaixo de 10 nm${fab ? '' : q('chips')}`, `<b>${nf(xa.part * 100)}%</b> da capacidade`, `série à parte, só de chips avançados${xa.part === 0 ? ' · a fonte registra zero' : ''} · `, av);
+    return `<div class="sec mn"><h3>Minerais críticos e chips${q('minerais')}</h3>${mins}${chips ? `<div class="mn-chips">${chips}</div>` : ''}
+      <div class="sub2">Só aparecem as etapas em que o país está entre os maiores listados pela fonte. Fora delas, a fonte não detalha o país, o que não quer dizer zero.</div></div>`;
   }
 
   // Por que um país não tem posição no espectro político, e de quando é a base usada quando tem.
@@ -957,11 +1062,11 @@
         ${tile('Dívida pública', macroV('divida', pibPct), 'divida')}${tile('Desemprego', macroV('desemp', desempFmt), 'desemp')}
       </div><div class="sub2">${fontesMacro.join(' ') || 'As fontes do Atlas não trazem estes indicadores para este país.'}</div></div>`;
     const series = seriesHTML(p);   // evolução desde 2000 dos números acima
-    const politica = `<div class="sec"><h3>Política</h3>${pol}</div>`, energia = energiaHTML(p);
+    const politica = `<div class="sec"><h3>Política</h3>${pol}</div>`, energia = energiaHTML(p), minerais = mineraisHTML(p);
     const exporta = parceiros('Para onde exporta', p.parcExp, 'out', '→', p), importa = parceiros('De onde importa', p.parcImp, 'in', '←', p);
     const nota = `<p class="note">Dados públicos, coletados em ${esc(D.meta.geradoEm.split('-').reverse().join('/'))}. O ano de cada número aparece ao lado. Veja "Fontes".</p>`;
     // celular: as mesmas seções, soltas, para a página do país distribuir pelas abas (paisCelularHTML)
-    if (porAba) return { numeros, macro, series, blocos, emp, politica, conf, mil, energia, rel, trade, prod, exporta, importa, nota };
+    if (porAba) return { numeros, macro, series, blocos, emp, politica, conf, mil, energia, rel, trade, prod, minerais, exporta, importa, nota };
 
     return `
       ${numeros}
@@ -969,7 +1074,7 @@
       ${series}
       ${blocos}
       ${politica}
-      ${conf}${mil}${energia}${rel}${emp}${trade}${prod}
+      ${conf}${mil}${energia}${rel}${emp}${trade}${prod}${minerais}
       ${exporta}
       ${importa}
       <div class="acoes">
@@ -1138,8 +1243,9 @@
     }
     const lay = L(), v = lay.get(p), k = ANO_CAMADA[lay.id];
     const pos = posicaoTexto(p);
-    const valor = v == null || Number.isNaN(v) ? `<span class="muted">sem dado em ${esc(lay.nome)}</span>`
-      : `<b>${esc(lay.fmt(v, p))}</b>${k ? yr(p, k) : ''} · ${pos || esc(lay.nome)}`;
+    const ano = lay.lista ? `<span class="yr">${lay.lista.ano}</span>` : k ? yr(p, k) : '';
+    const valor = v == null || Number.isNaN(v) ? `<span class="muted">${lay.lista ? pos : `sem dado em ${esc(lay.nome)}`}</span>`
+      : `<b>${esc(lay.fmt(v, p))}</b>${ano} · ${pos || esc(lay.nome)}`;
     return `<div class="mc-head">
         <img src="https://flagcdn.com/w80/${p.a2.toLowerCase()}.png" alt="" onerror="this.remove()">
         <div class="mc-nome"><h2>${esc(nome)}</h2><div class="sub">${esc(REGIAO[p.regiao] || p.regiao || '')}</div></div>${fechar}</div>
@@ -1610,7 +1716,8 @@
       const secoes = {
         politica: s.politica,
         energia: s.energia || vazioAba('As fontes do Atlas não trazem dados de energia para este país.'),
-        comercio: s.trade + s.prod + s.exporta + s.importa || vazioAba('As fontes do Atlas não trazem dados de comércio exterior para este país.'),
+        // minerais e chips ficam no Comércio: falam da posição do país nas cadeias de suprimento, ao lado do que ele exporta
+        comercio: s.trade + s.prod + s.minerais + s.exporta + s.importa || vazioAba('As fontes do Atlas não trazem dados de comércio exterior para este país.'),
         sociedade: s.rel + s.conf + s.mil || vazioAba('Sem dados de religião, violência organizada ou gasto militar para este país.'),
       };
       corpo = secoes[aba] + s.nota;
@@ -1811,11 +1918,23 @@
   });
 
   $('#left').addEventListener('click', e => {
-    const b = e.target.closest('[data-layer],[data-overlay]');
-    if (!b) return;
-    if (b.dataset.layer) {
+    const b = e.target.closest('[data-layer],[data-overlay],[data-mineral],[data-etapa]');
+    if (!b || b.disabled) return;
+    // mineral: a camada da etapa escolhida (ou a única que ele tem)
+    const alvo = b.dataset.mineral ? (camadaMineral(b.dataset.mineral, etapaPref) || LAYERS.find(l => l.mineral === b.dataset.mineral)).id
+      : b.dataset.layer;
+    if (alvo) {
       if (mobile.matches) mostrarTela('globo');
-      setLayer(b.dataset.layer);
+      setLayer(alvo);
+    } else if (b.dataset.etapa) {
+      // com um mineral no mapa, a etapa troca a camada; sem ele, só fica guardada para o próximo mineral
+      etapaPref = b.dataset.etapa;
+      const outra = L().mineral && camadaMineral(L().mineral, etapaPref);
+      if (outra && outra.id !== state.layer) {
+        if (mobile.matches) mostrarTela('globo');
+        setLayer(outra.id);
+      } else renderLeft();
+      if (!mobile.matches) $(`#left [data-etapa="${etapaPref}"]`)?.focus();   // o painel foi redesenhado: o foco volta ao botão
     } else {
       state.show[b.dataset.overlay] = !state.show[b.dataset.overlay];
       renderLeft(); renderLegend(); updateOverlays();
@@ -2035,7 +2154,7 @@
       if (!p) return '';
       if (campo === 'pais') return p.nome;
       const v = lay.get(p);
-      return v == null || Number.isNaN(v) ? 'sem dado' : lay.fmt(v, p);
+      return v == null || Number.isNaN(v) ? (lay.lista ? foraTexto(lay) : 'sem dado') : lay.fmt(v, p);
     });
   }
 
@@ -2052,7 +2171,7 @@
 
   function apRender() {
     const s = ap.passos[ap.i], lay = layerById[s.camada], p = s.pais ? byA2.get(s.pais) : null;
-    const k = ANO_CAMADA[lay.id], ano = p && k && p.ano[k] ? ` · ${p.ano[k]}` : '';
+    const k = ANO_CAMADA[lay.id], ano = lay.lista ? ` · ${lay.lista.ano}` : p && k && p.ano[k] ? ` · ${p.ano[k]}` : '';
     $('.ap-texto', apBox).textContent = apTexto(s);
     $('.ap-camada', apBox).innerHTML = `<div class="ap-nome">${esc(lay.nome)}<small>${esc(lay.nota.split(' · ').pop())}${ano}</small></div>${apEscala(lay)}`;
     $('.ap-cont', apBox).textContent = `${ap.i + 1} / ${ap.passos.length}`;
