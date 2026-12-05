@@ -39,16 +39,20 @@ Pedido do dono em 2026-12-05: "vamos pensar em possibilidades antes de tomar dec
 - **Como testar:** ler a nota; o resumo do topo tem as conclusões.
 - **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão)
 
-## Prontas
-
 ### A-39 · Conflitos: marcador, animação e painel do conflito
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
 Pedido do dono em 2026-12-05: os conflitos estão "muito simples" e "a animação está ruim". Este item usa só o dado que o Atlas já tem (UCDP: tipo, mortes e eventos em 12 meses, díades); a série e os focos vêm na A-41.
-- [ ] Duas propostas de marcador e animação para as zonas de conflito, no lugar dos anéis que pulsam hoje. A intensidade continua legível, o movimento é calmo e respeita "reduzir movimento". O PR mostra as duas e o dono escolhe; só a escolhida fica no código.
-- [ ] Tocar ou clicar numa zona abre um painel do conflito, separado do perfil do país: nome, tipo de violência, mortes e eventos em 12 meses com o período e a fonte, e as partes em português.
-- [ ] As tensões sem combate aberto (curadoria manual) abrem o mesmo painel, com o texto delas e a marca de curadoria.
-- [ ] O painel leva ao perfil do país e volta para o globo; no celular ele segue o padrão de cartão das outras telas.
-- [ ] Funciona em 1280 e 375 px, sem erro no console.
+- [x] Duas propostas de marcador e animação para as zonas de conflito, no lugar dos anéis que pulsam hoje. A intensidade continua legível, o movimento é calmo e respeita "reduzir movimento". O PR mostra as duas e o dono escolhe; só a escolhida fica no código.
+- [x] Tocar ou clicar numa zona abre um painel do conflito, separado do perfil do país: nome, tipo de violência, mortes e eventos em 12 meses com o período e a fonte, e as partes em português.
+- [x] As tensões sem combate aberto (curadoria manual) abrem o mesmo painel, com o texto delas e a marca de curadoria.
+- [x] O painel leva ao perfil do país e volta para o globo; no celular ele segue o padrão de cartão das outras telas.
+- [x] Funciona em 1280 e 375 px, sem erro no console.
+- **Branch:** `loop/a-39-painel-conflito` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/65
+- **Resumo:** painel próprio do conflito (mortes e eventos em 12 meses, partes em português, fonte; tensões com a marca de curadoria) e duas propostas de marcador, `?conflito=1` (disco com anel lento nas guerras) e `?conflito=2` (brilho que respira).
+- **Como testar:** clicar na Ucrânia, no Sudão e no Estreito de Taiwan, ou abrir `#conflito=UA`, `#conflito=estreito-de-taiwan`; repetir com `?conflito=2`; no celular, o cartão leva ao perfil e volta.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão)
+
+## Prontas
 
 ### A-38 · Rotas: tocar na seta e entender o fluxo
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
