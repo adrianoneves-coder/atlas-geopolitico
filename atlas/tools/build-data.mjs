@@ -15,11 +15,14 @@
      Wikidata · Our World in Data / Pew · world-countries · world-atlas
      Energia: Energy Institute + Ember, via Our World in Data
      Macro: FMI (WEO e MFS, pela API SDMX do FMI) · BIS (taxas básicas de juros)
+     Mais recente no perfil (A-35): bancos centrais e institutos de estatística de Brasil, EUA, China e UE
+       (catálogo em data/recentes-fontes.json, coleta em tools/recentes.mjs, cache em data/cache/recentes/)
      Minerais e chips: USGS, IEA, OCDE e SIA/BCG, levantados na C-10 (cópia em data/minerais.json)
    ========================================================================== */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { coletarRecentes, RECENTES_ORDEM } from './recentes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(ROOT, 'data', 'cache');
@@ -1075,6 +1078,27 @@ async function main() {
   const minerais = await loadMinerais(temA2);
   log(`Minerais: ${minerais.series.length} séries (${minerais.series.map(s => s.id).join(' ')}); sem série: ${minerais.semSerie.map(x => `${x.mineral}/${x.etapa}`).join(' ')}; chips: ${minerais.chips.fabricacao.paises.length} economias (${minerais.chips.fabricacao.ano}), lógica < 10 nm: ${minerais.chips.avancados.paises.length} (${minerais.chips.avancados.ano})`);
 
+  /* --- dado mais recente de cada indicador (A-35), só para o perfil: Brasil, EUA, China e União Europeia.
+         Fica em p.rec, separado de p.infl, p.juros etc.: o mapa, o ranking e o comparador continuam com o ano fechado.
+         Catálogo em data/recentes-fontes.json; coleta e regras em tools/recentes.mjs. Fonte que falha não derruba o build. */
+  const rec = await coletarRecentes({ refresh: REFRESH, temA2 });
+  for (const o of lista) if (rec.porPais[o.a2]) o.rec = rec.porPais[o.a2];
+  {
+    const n = k => lista.filter(o => o.rec?.[k]).length;
+    log(`Mais recente (perfil): ${Object.keys(rec.porPais).length} países, lido em ${rec.lidoEm}; ${RECENTES_ORDEM.map(k => `${k} ${n(k)}`).join(', ')} (respostas: ${rec.conta.cache} do cache, ${rec.conta.rede} da rede)`);
+    if (rec.ignorados.length) log(`  fora do Atlas, ignorados: ${rec.ignorados.join(' ')}`);
+    for (const f of rec.falhas) log(`  sem valor: ${f}`);
+  }
+  // Linhas da lista "Fontes": uma por grupo do catálogo, com os órgãos de onde veio algum número
+  const GRUPO_REC = { BR: 'Brasil', US: 'EUA', CN: 'China', UE: 'União Europeia' };
+  const fontesRec = Object.entries(GRUPO_REC).map(([g, nome]) => {
+    const refs = [...rec.usadas].filter(([ref]) => ref.startsWith(g + '.'));
+    if (!refs.length) return null;
+    const orgaos = [...new Set(refs.map(([, f]) => f.orgao))];
+    const pag = (refs.find(([ref]) => ref.endsWith('.infl')) || refs[0])[1].pagina;
+    return { o: `Mais recente no perfil (${nome})`, f: `${orgaos.join('; ')}. Lido em ${rec.lidoEm.split('-').reverse().join('/')}; só dado realizado ou decisão já tomada, sem projeção`, u: pag };
+  }).filter(Boolean);
+
   const diaDoCache = async nome => { const d = (await fs.stat(path.join(CACHE, nome))).mtime; return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 
   const weoEdicao = new Date(weo.publicado + 'T12:00:00Z').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });   // ex.: "outubro de 2026"
@@ -1085,6 +1109,7 @@ async function main() {
     weo: { publicado: weo.publicado, edicao: weoEdicao },
     serie: { ini: SERIE_INI, weoPublicado: weoS.publicado, ajustes: Object.entries(ajustes).flatMap(([k, l]) => l.map(x => `${k} ${x}`)) },
     wikidataEm: await diaDoCache('wikidata-governo-v3.json'),   // sem --refresh o cache é reaproveitado: esta é a data real da consulta
+    ...(rec.lidoEm ? { recentes: { lidoEm: rec.lidoEm } } : {}),   // data da leitura do bloco "Mais recente" do perfil
     fontes: [
       { o: 'PIB, PIB per capita, população, valor da bolsa, exportações e importações', f: 'Banco Mundial — World Development Indicators', u: 'https://data.worldbank.org/' },
       { o: 'Risco de tensão política', f: 'Banco Mundial — Worldwide Governance Indicators (estabilidade política)', u: 'https://www.worldbank.org/en/publication/worldwide-governance-indicators' },
@@ -1108,6 +1133,7 @@ async function main() {
       { o: 'Empresas, tensões sem combate e gargalos marítimos', f: 'Curadoria manual (não é dado de API)', u: null },
       { o: 'Blocos e alianças (membros)', f: `Sites oficiais de cada bloco, lidos à mão (curadoria manual); fonte e data de cada um no painel do bloco: ${blocos.map(b => b.nome).join(', ')}`, u: null },
       ...fontesMinerais(minerais),
+      ...fontesRec,
     ],
   };
   const js = `/* GERADO por atlas/tools/build-data.mjs em ${HOJE} — não edite à mão.\n   Para atualizar: node atlas/tools/build-data.mjs --refresh\n   Curadoria manual fica em atlas/data/manual.json, atlas/data/conceitos.json e atlas/data/minerais.json. */\nwindow.ATLAS = {\n  meta: ${JSON.stringify(meta)},\n  categoriasRel: ${JSON.stringify(Object.values(REL_MAP))},\n  categoriasRegime: ${JSON.stringify(Object.values(REGIME_MAP))},\n  paises: [\n${lista.map(p => '    ' + JSON.stringify(p)).join(',\n')}\n  ],\n  fluxos: ${JSON.stringify(fluxos)},\n  conflitos: [\n${conflitos.map(c => '    ' + JSON.stringify(c)).join(',\n')}\n  ],\n  gargalos: ${JSON.stringify(manual.gargalos)},\n  conceitos: ${JSON.stringify(conceitos)},\n  blocos: [\n${blocos.map(b => '    ' + JSON.stringify(b)).join(',\n')}\n  ],\n  minerais: ${JSON.stringify(minerais)}\n};\n`;

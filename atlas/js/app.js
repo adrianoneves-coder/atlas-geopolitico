@@ -995,6 +995,46 @@
     if (i >= 0 && i < n) serieMostrar(plot, i, true);
   });
 
+  /* ------------------------------------------------ mais recente (A-35)
+     O último dado divulgado de cada indicador, só no perfil (p.rec, hoje Brasil, EUA, China e União Europeia).
+     O mapa, o ranking e o comparador continuam com o ano fechado (p.infl, p.juros etc.) e nunca leem p.rec.
+     Uma linha por indicador: rótulo e valor; período e órgão (link para a página da fonte); recorte, se houver. */
+  const MES_ABR = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const recMes = s => `${MES_ABR[Number(s.slice(5, 7)) - 1]}/${s.slice(0, 4)}`;
+  const recTri = s => `${s.slice(-1)}º tri`;
+  const recPeriodo = r => r.tipoPeriodo === 'decisão' ? `decisão de ${r.periodo.split('-').reverse().join('/')}`
+    : r.tipoPeriodo === 'trimestre' ? `${recTri(r.periodo)}/${r.periodo.slice(0, 4)}`
+    : r.tipoPeriodo === 'trimestre móvel' ? `trimestre até ${recMes(r.periodo)}`
+    : recMes(r.periodo);
+  const REC = {
+    juros: { nome: () => 'Juros básicos', fmt: r => r.min != null ? `${nf(r.min, 2)}% a ${nf(r.valor, 2)}% ao ano` : `${nf(r.valor, 2)}% ao ano` },
+    infl: { nome: () => 'Inflação em 12 meses', fmt: r => `${nf(r.valor, 2)}%` },
+    desemp: { nome: () => 'Desemprego', fmt: r => `${nf(r.valor, 1)}%` },
+    // o PIB recente é crescimento real, não o PIB nominal do cartão: o rótulo diz a base da comparação
+    pib: { nome: r => `PIB: crescimento real sobre o ${recTri(r.periodo)} de ${Number(r.periodo.slice(0, 4)) - 1}`, fmt: r => `${nf(r.valor, 2)}%` },
+    divida: { nome: () => 'Dívida pública', fmt: r => `${nf(r.valor, 1)}% do PIB` },
+  };
+  // marca da fonte: e = prévia (inflação do Eurostat no fim do mês) ou estimativa; p = provisório
+  const recMarca = (k, m) => [...(m || '')].map(c => c === 'e' ? (k === 'infl' ? 'prévia' : 'estimativa') : c === 'p' ? 'provisório' : '').filter(Boolean).map(t => `(${t})`).join(' ');
+  function recenteHTML(p) {
+    const ks = Object.keys(REC).filter(k => p.rec && p.rec[k]);
+    if (!ks.length) return '';
+    const lido = D.meta.recentes && D.meta.recentes.lidoEm;
+    const linhas = ks.map(k => {
+      const r = p.rec[k], marca = recMarca(k, r.marca);
+      return `<li class="rec-linha">
+          <div class="rec-top"><span class="rec-rot">${esc(r.rotulo || REC[k].nome(r))}</span>
+            <span class="rec-val"><b>${esc(REC[k].fmt(r))}</b>${marca ? ` <span class="rec-marca">${esc(marca)}</span>` : ''}</span></div>
+          <div class="rec-meta">${esc(recPeriodo(r))} · <a href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.fonte)}">${esc(r.orgao)}</a></div>
+          ${r.obs ? `<small class="rec-obs">${esc(r.obs)}</small>` : ''}
+        </li>`;
+    }).join('');
+    return `<div class="rec">
+        <h4 class="rec-tit">Mais recente${q('rec')}</h4>
+        <div class="rec-sub">Último dado divulgado${lido ? `, lido em ${esc(lido.split('-').reverse().join('/'))}` : ''}. O mapa e o ranking usam o ano fechado.</div>
+        <ul class="rec-lista">${linhas}</ul></div>`;
+  }
+
   function perfilHTML(p, porAba = false) {
     const tile = (k, v, key) => `<div class="tile"><div class="k">${k} ${yr(p, key)}${q(key)}</div><div class="v">${v}</div></div>`;
     const maxT = Math.max(p.exp || 0, p.imp || 0) || 1;
@@ -1095,7 +1135,7 @@
     const macro = `<div class="sec"><h3>Macroeconomia</h3><div class="tiles">
         ${tile('Inflação', macroV('infl', inflFmt), 'infl')}${tile('Taxa básica de juros', macroV('juros', jurosFmt), 'juros')}
         ${tile('Dívida pública', macroV('divida', pibPct), 'divida')}${tile('Desemprego', macroV('desemp', desempFmt), 'desemp')}
-      </div><div class="sub2">${fontesMacro.join(' ') || 'As fontes do Atlas não trazem estes indicadores para este país.'}</div></div>`;
+      </div><div class="sub2">${fontesMacro.join(' ') || 'As fontes do Atlas não trazem estes indicadores para este país.'}</div>${recenteHTML(p)}</div>`;
     const series = seriesHTML(p);   // evolução desde 2000 dos números acima
     const politica = `<div class="sec"><h3>Política</h3>${pol}</div>`, energia = energiaHTML(p), minerais = mineraisHTML(p);
     const exporta = parceiros('Para onde exporta', p.parcExp, 'out', '→', p), importa = parceiros('De onde importa', p.parcImp, 'in', '←', p);

@@ -14,6 +14,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { RECENTES_ORDEM, problemasRecente } from './recentes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, 'js', 'data.js');   // outro arquivo, para testar o verificador
@@ -211,6 +212,32 @@ if (D.paises.some(p => p.serie?.infl || p.serie?.divida || p.serie?.desemp) && D
 // último ponto trocado pelo número do cartão: a série baixada à parte discordava (revisão da fonte entre as coletas)
 if (D.meta?.serie?.ajustes?.length) aviso(`séries: último ponto ajustado ao valor do cartão em ${D.meta.serie.ajustes.length} caso(s): ${D.meta.serie.ajustes.slice(0, 8).join('; ')}`);
 
+/* ------------------------------------- dado mais recente no perfil (A-35) */
+/* p.rec[k] = { valor, unidade, periodo, tipoPeriodo, orgao, fonte, url, lidoEm, marca?, obs?, min? }. Só aparece no perfil:
+   o mapa, o ranking e o comparador leem p.infl, p.juros etc. As regras (faixa, tipo de período, janela de 12 meses,
+   ou 9 nas séries trimestrais) são as da C-11 e ficam em recentes.mjs, que o build também usa. */
+const recLido = D.meta?.recentes?.lidoEm;
+let recN = 0;
+for (const p of D.paises) {
+  if (p.rec == null) continue;
+  const onde = `${p.nome || p.a2}: mais recente`;
+  if (typeof p.rec !== 'object' || Array.isArray(p.rec) || !Object.keys(p.rec).length) { erro(`${onde}: "rec" deveria ser um objeto com ao menos um indicador`); continue; }
+  for (const [k, r] of Object.entries(p.rec)) {
+    if (!RECENTES_ORDEM.includes(k)) { erro(`${onde}: indicador desconhecido "${k}"`); continue; }
+    for (const m of problemasRecente(k, r)) erro(`${onde} "${k}": ${m}`);
+    if (r && /^\d{4}-\d{2}-\d{2}$/.test(r.lidoEm || '')) {
+      if (!recLido || r.lidoEm > recLido) erro(`${onde} "${k}": lido em ${r.lidoEm}, depois da data registrada em meta.recentes (${recLido})`);
+      if (D.meta?.geradoEm && r.lidoEm > D.meta.geradoEm) erro(`${onde} "${k}": lido em ${r.lidoEm}, depois da geração dos dados (${D.meta.geradoEm})`);
+    }
+    recN++;
+  }
+}
+if (recN) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(recLido || '')) erro(`meta.recentes.lidoEm ausente ou inválido (${JSON.stringify(recLido)})`);
+  if (!(D.meta?.fontes || []).some(f => /^Mais recente/.test(f.o || '') && /^https:\/\//.test(f.u || ''))) erro('meta.fontes: falta a fonte do bloco "Mais recente" do perfil');
+  if (!D.conceitos?.rec) erro('conceitos: falta a explicação "rec", usada no bloco "Mais recente" do perfil');
+}
+
 /* ------------------------------------------------- referências entre países */
 const a2 = vistos.a2;
 const orfaos = new Map();   // código que não existe -> quantas vezes foi citado
@@ -393,6 +420,7 @@ function finish(linhasCobertura) {
   }
   if (linhasCobertura) console.log(`\nCobertura (países com o dado, de ${total}):\n${linhasCobertura.join('\n')}`);
   if (linhasCobertura) console.log(`\nSéries históricas (países com gráfico):\n${Object.entries(serieCob).map(([k, n]) => `  ${k.padEnd(8)} ${String(n).padStart(4)}`).join('\n')}`);
+  if (linhasCobertura) console.log(`\nMais recente no perfil (lido em ${D.meta?.recentes?.lidoEm || '—'}): ${D.paises.filter(p => p.rec).length} países, ${recN} valores`);
   if (avisos.length) console.log(`\n${avisos.map(a => `AVISO ${a}`).join('\n')}`);
   if (erros.length) {
     console.error(`\n${erros.map(e => `ERRO  ${e}`).join('\n')}`);
