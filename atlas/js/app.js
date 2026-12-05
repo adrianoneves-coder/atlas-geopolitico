@@ -54,7 +54,51 @@
   const DIV_POS = ['#383835', '#1f559c', '#3987e5', '#9ec5f4'];
   const divNeg = ramp(DIV_NEG), divPos = ramp(DIV_POS);
   const div = t => t < 0 ? divNeg(-t) : divPos(t);
-  const NO_DATA = '#1b2030';
+
+  /* Visual do globo (experimento da A-33): ?visual=1 a 4 no endereço troca o fundo, a atmosfera, o oceano, os contornos
+     e a cor da terra sem dado, para o dono comparar as opções. Sem o parâmetro (ou com valor desconhecido) vale o visual de
+     hoje. As paletas dos indicadores não mudam. O parâmetro fica na parte de busca do endereço, que o #hash do link não toca.
+     Cores escolhidas pela distância (ΔE 2000, com deuteranopia e protanopia simuladas) ao oceano, à terra e aos degraus
+     das camadas de Controle da corrupção e de Balança comercial. */
+  const VISUAL_ATUAL = { fundo: '#05070c', ceu: 'vendor/night-sky.png', atmosfera: '#4c8fe0', atmosferaAltura: 0.17,
+    oceano: '#0a1220', oceanoBrilho: '#0b1a33', contorno: '#0a1220', lado: 'rgba(10,18,32,0.75)', semDado: '#1b2030', esmaecerPara: 'oceano' };
+  // Continentes: tons apagados, para não competir com a escala do indicador. Juntam as sub-regiões do campo regiao.
+  const CONTINENTES = {
+    americaN: { nome: 'América do Norte e Central', cor: '#876e87' },
+    americaS: { nome: 'América do Sul', cor: '#6b7e67' },
+    europa:   { nome: 'Europa', cor: '#91869c' },
+    africa:   { nome: 'África', cor: '#6e5c58' },
+    oriente:  { nome: 'Oriente Médio', cor: '#7e7a67' },
+    asia:     { nome: 'Ásia', cor: '#4b6c67' },
+    oceania:  { nome: 'Oceania', cor: '#5f8395' },
+  };
+  const CONTINENTE_DA_REGIAO = {
+    'North America': 'americaN', 'Central America': 'americaN', 'Caribbean': 'americaN', 'South America': 'americaS',
+    'Western Europe': 'europa', 'Northern Europe': 'europa', 'Southern Europe': 'europa', 'Eastern Europe': 'europa',
+    'Southeast Europe': 'europa', 'Central Europe': 'europa',
+    'Northern Africa': 'africa', 'Western Africa': 'africa', 'Middle Africa': 'africa', 'Eastern Africa': 'africa', 'Southern Africa': 'africa',
+    'Western Asia': 'oriente', 'Central Asia': 'asia', 'Southern Asia': 'asia', 'South-Eastern Asia': 'asia', 'Eastern Asia': 'asia',
+    'Australia and New Zealand': 'oceania', 'Melanesia': 'oceania', 'Polynesia': 'oceania', 'Micronesia': 'oceania',
+  };
+  // polígonos do contorno que não são países do Atlas (não têm regiao)
+  const CONTINENTE_DO_TERRITORIO = { 'N. Cyprus': 'europa', 'Somaliland': 'africa', 'Kosovo': 'europa' };
+  // terra verde e oceano azul, comuns às opções 1 e 4
+  const VERDE = { oceano: '#2f6c86', oceanoBrilho: null, contorno: '#1b3a48', lado: 'rgba(27,58,72,0.8)', semDado: '#5a8062', esmaecerPara: 'terra' };
+  const VISUAIS = {
+    1: { ...VERDE, nome: 'Verde clássico', fundo: '#0b1117', ceu: null, atmosfera: '#9cc9ec', atmosferaAltura: 0.17 },
+    // só a terra muda: céu, atmosfera, oceano e contornos são os de hoje
+    2: { ...VISUAL_ATUAL, nome: 'Continentes', semDado: '#8d8b98', continentes: true, esmaecerPara: 'terra' },
+    3: { nome: 'Neutro', fundo: '#060607', ceu: null, atmosfera: '#8d8c88', atmosferaAltura: 0.12,
+      oceano: '#0f1012', oceanoBrilho: null, contorno: '#2e2f33', lado: 'rgba(15,16,18,0.8)', semDado: '#8d8b98', esmaecerPara: 'oceano' },
+    // a 1 com o céu estrelado e a atmosfera de hoje, para comparar o verde com e sem o "clima de espaço"
+    4: { ...VISUAL_ATUAL, ...VERDE, nome: 'Verde clássico com o céu de hoje' },
+  };
+  const visualNum = new URLSearchParams(location.search).get('visual');
+  const VISUAL = Object.hasOwn(VISUAIS, visualNum) ? VISUAIS[visualNum] : VISUAL_ATUAL;
+  if (VISUAL !== VISUAL_ATUAL) document.documentElement.style.setProperty('--bg', VISUAL.fundo);   // fundo da página enquanto o globo carrega
+  const NO_DATA = VISUAL.semDado;   // no visual dos continentes, só para o que não tem continente (ilhas do sul)
+  const continenteDe = (f, p) => CONTINENTES[p ? CONTINENTE_DA_REGIAO[p.regiao] : CONTINENTE_DO_TERRITORIO[f.properties && f.properties.name]];
+  const terraSemDado = (f, p) => VISUAL.continentes ? (continenteDe(f, p) || { cor: NO_DATA }).cor : NO_DATA;
   // Categórico (validado para daltonismo: 3 matizes + 2 tons claros + neutros).
   const REL_COR = {
     'Cristianismo': '#3987e5', 'Islã': '#199e70', 'Hinduísmo': '#d95926',
@@ -200,6 +244,18 @@
   // texto de quem não está na lista: nunca "sem dado" nem 0%
   const foraTexto = lay => `fora d${lay.os} ${lay.maiores}`;
 
+  /* Experimento de visual (A-33): com ?visual=, uma camada sem indicador no topo, para ver a cor de terra da opção no globo
+     inteiro (verde, tom do continente ou cinza). Entra no link como camada=mapa; sem ?visual= ela não existe e o link cai
+     na camada padrão. É uma camada de categoria: sem ranking, e o painel do ranking pede um indicador. */
+  if (VISUAL !== VISUAL_ATUAL) {
+    const porContinente = !!VISUAL.continentes, conts = Object.values(CONTINENTES);
+    LAYERS.unshift({ id: 'mapa', grupo: 'Mapa', nome: 'Mapa (sem indicador)', tipo: 'cat', mapa: true,
+      cats: porContinente ? conts.map(c => c.nome) : ['terra'],
+      cores: porContinente ? Object.fromEntries(conts.map(c => [c.nome, c.cor])) : { terra: NO_DATA },
+      get: porContinente ? p => (CONTINENTES[CONTINENTE_DA_REGIAO[p.regiao]] || {}).nome : () => 'terra',
+      fmt: (v, p) => porContinente ? v : (p && (REGIAO[p.regiao] || p.regiao)) || v,
+      nota: porContinente ? 'continentes montados com as sub-regiões do campo regiao' : 'só a terra e o mar, sem indicador' });
+  }
   LAYERS.forEach(L => { if (L.stops) L.ramp = ramp(L.stops); });
   const layerById = Object.fromEntries(LAYERS.map(L => [L.id, L]));
 
@@ -271,15 +327,20 @@
   const alt = (normal, celular) => mobile.matches ? celular : normal;
   const home = () => ({ ...HOME, altitude: alt(HOME.altitude, 3.9) });
 
-  // Bloco em destaque: o país de fora mantém um resto da cor da camada, misturada com o azul do oceano do globo.
-  const OCEANO = hex2rgb('#0a1220');
-  const esmaecer = c => {
+  // Bloco em destaque: o país de fora mantém um resto da cor da camada, misturada com o azul do oceano do globo
+  // (nos visuais 1 e 2 do experimento, misturada com a cor da terra sem dado, para não parecer mar).
+  const OCEANO = hex2rgb(VISUAL.oceano);
+  const esmaecer = (c, base = OCEANO) => {
     const rgb = c[0] === '#' ? hex2rgb(c) : c.match(/\d+/g).map(Number);
-    return `rgb(${rgb.map((v, k) => Math.round(v * 0.28 + OCEANO[k] * 0.72)).join(',')})`;
+    return `rgb(${rgb.map((v, k) => Math.round(v * 0.28 + base[k] * 0.72)).join(',')})`;
   };
   const capColor = f => {
-    const p = byId.get(f.id), c = colorOfPais(p), b = state.bloco && blocoById.get(state.bloco);
-    return b && !(p && b.set.has(p.a2)) ? esmaecer(c) : c;
+    const p = byId.get(f.id), b = state.bloco && blocoById.get(state.bloco);
+    let c = colorOfPais(p);
+    if (VISUAL.continentes && c === NO_DATA) c = terraSemDado(f, p);
+    if (!(b && !(p && b.set.has(p.a2)))) return c;
+    // na camada sem indicador a terra já é a cor de base: o país de fora do bloco escurece para o oceano, senão o bloco some
+    return esmaecer(c, VISUAL.esmaecerPara === 'terra' && !L().mapa ? hex2rgb(terraSemDado(f, p)) : OCEANO);
   };
   const altitude = f => state.sel && state.sel.feat === f ? 0.035 : state.hover === f ? 0.018 : 0.006;
 
@@ -313,15 +374,15 @@
     features.forEach(f => { if (f.id != null) featById.set(f.id, f); });
 
     globe = new Globe($('#globe'))
-      .backgroundColor('#05070c')
-      .backgroundImageUrl('vendor/night-sky.png')
-      .showAtmosphere(true).atmosphereColor('#4c8fe0').atmosphereAltitude(0.17)
+      .backgroundColor(VISUAL.fundo)
+      .backgroundImageUrl(VISUAL.ceu)
+      .showAtmosphere(true).atmosphereColor(VISUAL.atmosfera).atmosphereAltitude(VISUAL.atmosferaAltura)
       .width(innerWidth).height(innerHeight)
       // países
       .polygonsData(features)
       .polygonCapColor(capColor)
-      .polygonSideColor(() => 'rgba(10,18,32,0.75)')
-      .polygonStrokeColor(() => '#0a1220')
+      .polygonSideColor(() => VISUAL.lado)
+      .polygonStrokeColor(() => VISUAL.contorno)
       .polygonAltitude(altitude)
       .polygonsTransitionDuration(220)
       .polygonLabel(f => {
@@ -367,8 +428,9 @@
       .labelLabel(g => tip('Gargalo marítimo', g.desc));
 
     const mat = globe.globeMaterial();
-    mat.color.set('#0a1220');
-    if (mat.emissive) { mat.emissive.set('#0b1a33'); mat.emissiveIntensity = 0.55; }
+    mat.color.set(VISUAL.oceano);
+    // o brilho próprio clareia o oceano escuro de hoje; nos visuais do experimento o oceano fica só com a luz da cena
+    if (mat.emissive && VISUAL.oceanoBrilho) { mat.emissive.set(VISUAL.oceanoBrilho); mat.emissiveIntensity = 0.55; }
     if ('shininess' in mat) mat.shininess = 6;
 
     const ctl = globe.controls();
@@ -630,8 +692,12 @@
     }
     const log = lay.log ? ' <small style="font-weight:400;color:var(--muted)">(escala log)</small>'
       : lay.lista ? ` <small style="font-weight:400;color:var(--muted)">% do mundo${lay.aprox ? ' (aprox.)' : ''} · ${lay.lista.ano} · ${esc(siglas(lay.lista))}</small>` : '';
+    // visual dos continentes (experimento): a terra sem dado leva o tom do continente, e a amostra mostra os tons
+    const semDados = VISUAL.continentes
+      ? `<span class="lg-item" title="${esc(Object.values(CONTINENTES).map(c => c.nome).join(', '))}"><i style="width:22px;background:${degraus(Object.values(CONTINENTES).map(c => c.cor))};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>${mobile.matches ? 'sem dados' : 'sem dados (tom do continente)'}</span>`
+      : `<span class="lg-item"><i style="background:${NO_DATA};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>sem dados</span>`;
     let html = `<div class="lg-block${lay.lista ? ' lg-lista' : ''}"><span class="lg-title">${esc(lay.nome)}${log}${q(lay.conceito || CONCEITO_CAMADA[lay.id] || lay.id)}</span>${scale}
-      <span class="lg-item"><i style="background:${NO_DATA};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>sem dados</span></div>`;
+      ${L().mapa ? (VISUAL.continentes ? `<span class="lg-item"><i style="background:${NO_DATA};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>sem continente (Antártida e ilhas do sul)</span>` : '') : semDados}</div>`;
     if (state.show.conf) {
       html += `<span class="lg-sep"></span><div class="lg-block">${Object.values(CONF).map(c =>
         `<span class="lg-item"><i class="round" style="background:${c.cor}"></i>${c.leg}</span>`).join('')}${q('conf')}</div>`;
@@ -640,6 +706,8 @@
       html += `<span class="lg-sep"></span><div class="lg-block"><span class="lg-item">exporta
         <i style="width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgb(${FLOW_OUT}),rgb(${FLOW_IN}))"></i>importa</span></div>`;
     }
+    // experimento de visual: diz qual opção está aberta (no celular a legenda mostra só o primeiro bloco)
+    if (VISUAL !== VISUAL_ATUAL) html += `<span class="lg-sep"></span><div class="lg-block"><span class="lg-item">Visual ${esc(visualNum)} · ${esc(VISUAL.nome)}</span></div>`;
     if (mobile.matches) html += '<button type="button" class="mobile-legenda-botao">Trocar camada ›</button>';
     $('#legend').innerHTML = html;
   }
@@ -691,6 +759,9 @@
 
   function rankingHTML() {
     const lay = RK(), list = comDado(lay), todos = state.rkTodos;
+    // camada sem indicador (experimento de visual): nada a ordenar nem distribuir, só o pedido de um indicador
+    if (lay.mapa) return `<div class="rk-cab">${rkSeletorHTML(lay)}
+      <div class="rk-pede">O globo está só com o mapa, sem indicador. Escolha acima um indicador para ver o ranking.</div></div>`;
     const cor = p => corNaCamada(lay, p);
     let body, topo = '';   // topo: botão "Ver só os primeiros", que fica no cabeçalho (fixo no celular)
     if (!list.length) body = '<div class="hint">Sem dados para esta camada.</div>';
