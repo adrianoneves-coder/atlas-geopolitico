@@ -524,6 +524,7 @@ export async function coletar({ refresh = false, offline = false, amostra = fals
     candidatos(obter, limite),
   ]);
   const ate = [...cand.porMes.keys()].filter(m => m <= limite).sort().at(-1) ?? null;
+  if (!ged.dados && !ate) throw new Error('Nenhuma fonte de eventos do UCDP disponível. Rode com --refresh para preencher o cache.');
   const ultimos = ate ? janela(ate, 12) : [];
   const basesRecentes = [...new Set([...cand.porMes.values()].map(v => v.dados))];
   const fontesMeta = [ged.dados, ...basesRecentes];
