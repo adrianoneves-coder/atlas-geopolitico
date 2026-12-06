@@ -507,27 +507,16 @@ body.apresentando #globe { pointer-events: none; }
 .ag { display: block; width: min(460px, 100%); height: auto; overflow: visible; font-size: 13px; font-variant-numeric: tabular-nums; }
 .ag text { fill: var(--text-2); }
 .ag .ag-val { fill: var(--text); }
-.ag .ag-ano { fill: var(--muted); }
-.ag .ag-forte, .ag-dest .ag-nome, .ag-dest .ag-val, .ag-linhas .ag-val.a { fill: var(--text); font-weight: 650; }
+.ag-dest .ag-nome, .ag-dest .ag-val { fill: var(--text); font-weight: 650; }
 .ag-barra { stroke: rgba(255,255,255,.22); stroke-width: 1; }
 .ag-dest .ag-barra { stroke: var(--text); stroke-width: 1.5; }
 .ag-eixo { fill: none; stroke: rgba(255,255,255,.3); stroke-width: 1; }
-.ag-linha { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
-.ag-solto { fill: none; stroke-width: 5; stroke-linecap: round; }
-.ag-linha.a, .ag-solto.a { stroke: var(--series-a); }
-.ag-linha.b, .ag-solto.b { stroke: var(--series-b); }
-.ag-ponto.a, .ag-leg.a { fill: var(--series-a); }
-.ag-ponto.b, .ag-leg.b { fill: var(--series-b); }
 /* entrada animada só para quem não pediu "reduzir movimento" */
 @media (prefers-reduced-motion: no-preference) {
   .ag-barra { transform-box: fill-box; transform-origin: left center; animation: ag-cresce .5s ease-out both; }
   .ag-barra.neg { transform-origin: right center; }
-  .ag-linha { stroke-dasharray: 1; animation: ag-traca .9s ease-out both; }
-  .ag-ponto, .ag-linhas .ag-val { animation: ag-surge .3s ease-out .8s both; }
 }
 @keyframes ag-cresce { from { transform: scaleX(0); } }
-@keyframes ag-traca { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes ag-surge { from { opacity: 0; } }
 .ap-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
 .ap-camada { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; min-width: 0; }
 .ap-nome { font-size: 21px; font-weight: 600; }
