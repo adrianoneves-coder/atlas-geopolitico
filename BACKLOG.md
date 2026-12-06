@@ -14,29 +14,6 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-### A-44 · Aparência: fácil de achar no celular
-- **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** 1.2
-Em 2026-12-06 o dono não achou o seletor de cores (A-33): no celular ele só aparece dentro da aba "Mais".
-- [x] No celular, o seletor "Aparência" aparece também no topo da tela "Camadas", onde ficam as escolhas do que o mapa mostra. Continua na tela "Mais".
-- [x] No computador nada muda (menu da esquerda, abaixo de "Blocos e alianças").
-- [x] Funciona em 375 px, sem erro no console.
-- **Branch:** `loop/a-44-aparencia-celular` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/70
-- **Resumo:** no celular, o seletor "Aparência" (Escuro / Verde clássico) aparece também no topo da tela Camadas, em sincronia com o da tela Mais; no computador nada muda.
-- **Como testar:** no celular, aba Camadas, tocar em "Verde clássico" e conferir o globo e a aba Mais.
-- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão)
-
-### A-43 · Histórias: texto fluido e gráficos
-- **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.2
-Pedido do dono em 2026-12-06: as histórias guiadas (A-30) estão ruins. O texto cita a fonte no meio da frase ("Na classificação do V-Dem: …"), está cheio de ressalvas e não flui; ele quer algo informativo e fluido, "talvez gráficos ou algo do tipo". Hoje são três roteiros em `atlas/data/roteiros/` (gargalos do petróleo, gasto militar, democracia).
-- [x] Duas propostas de passo da história, lado a lado no PR, para o dono escolher: o texto e um gráfico pequeno feito com o dado do próprio Atlas (por exemplo, barras comparando os países citados, ou a série histórica da A-29 de um país). Gráfico em SVG puro, com as paletas de `app.js`, sem biblioteca nova. Só a escolhida fica no código.
-- [x] Os três roteiros reescritos: frases curtas e encadeadas, que contam um fato por passo e puxam o próximo. Nome da fonte e ano saem da frase e ficam numa linha discreta do passo (ou no fim da história). No máximo uma ressalva por história, curta, no último passo, e só se mudar a leitura do dado.
-- [x] Todo número continua vindo do `data.js` (os marcadores `{valor}`), com fonte e ano visíveis. Nenhum dado inventado; texto sem número solto que não venha do Atlas.
-- [x] Funciona em 1280 e 375 px, com "reduzir movimento" respeitado, e o controle (voltar, pausar, avançar) continua igual.
-- **Branch:** `loop/a-43-historias-graficos` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/71
-- **Resumo:** três histórias reescritas em frases curtas, com fonte e ano numa linha discreta e uma ressalva só no fim; cada passo ganhou um gráfico pequeno com os países citados. Gráfico de barras, escolhido pelo dono em 2026-12-06 (a linha no tempo saiu no commit 9c1439c). Revisão do Codex pedida (P-0014).
-- **Como testar:** `#historia=gasto-militar`, `#historia=democracia` e `#historia=gargalos-petroleo`, ou pelo botão Histórias.
-- **Feito por:** Fable 5.2 (implementação), Opus 5.5 (revisão), Codex (segunda revisão, pedida)
-
 ## Prontas
 
 ### A-40 · Rotas: o que passa em cada seta
@@ -124,6 +101,31 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-43 · Histórias: texto fluido e gráficos
+- **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.2
+Pedido do dono em 2026-12-06: as histórias guiadas (A-30) estão ruins. O texto cita a fonte no meio da frase ("Na classificação do V-Dem: …"), está cheio de ressalvas e não flui; ele quer algo informativo e fluido, "talvez gráficos ou algo do tipo". Hoje são três roteiros em `atlas/data/roteiros/` (gargalos do petróleo, gasto militar, democracia).
+- [x] Duas propostas de passo da história, lado a lado no PR, para o dono escolher: o texto e um gráfico pequeno feito com o dado do próprio Atlas (por exemplo, barras comparando os países citados, ou a série histórica da A-29 de um país). Gráfico em SVG puro, com as paletas de `app.js`, sem biblioteca nova. Só a escolhida fica no código.
+- [x] Os três roteiros reescritos: frases curtas e encadeadas, que contam um fato por passo e puxam o próximo. Nome da fonte e ano saem da frase e ficam numa linha discreta do passo (ou no fim da história). No máximo uma ressalva por história, curta, no último passo, e só se mudar a leitura do dado.
+- [x] Todo número continua vindo do `data.js` (os marcadores `{valor}`), com fonte e ano visíveis. Nenhum dado inventado; texto sem número solto que não venha do Atlas.
+- [x] Funciona em 1280 e 375 px, com "reduzir movimento" respeitado, e o controle (voltar, pausar, avançar) continua igual.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/71
+- **Resumo:** três histórias reescritas em frases curtas, com fonte e ano numa linha discreta e uma ressalva só no fim; cada passo ganhou um gráfico pequeno com os países citados. Gráfico de barras, escolhido pelo dono em 2026-12-06 (a linha no tempo saiu no commit 9c1439c). Revisão do Codex pedida (P-0014).
+- **Como testar:** `#historia=gasto-militar`, `#historia=democracia` e `#historia=gargalos-petroleo`, ou pelo botão Histórias.
+- **Feito por:** Fable 5.2 (implementação), Opus 5.5 (revisão), Codex (segunda revisão, pedida)
+- **Aprovado:** PR 71 mesclado em 2026-12-06
+
+### A-44 · Aparência: fácil de achar no celular
+- **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** 1.2
+Em 2026-12-06 o dono não achou o seletor de cores (A-33): no celular ele só aparece dentro da aba "Mais".
+- [x] No celular, o seletor "Aparência" aparece também no topo da tela "Camadas", onde ficam as escolhas do que o mapa mostra. Continua na tela "Mais".
+- [x] No computador nada muda (menu da esquerda, abaixo de "Blocos e alianças").
+- [x] Funciona em 375 px, sem erro no console.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/70
+- **Resumo:** no celular, o seletor "Aparência" (Escuro / Verde clássico) aparece também no topo da tela Camadas, em sincronia com o da tela Mais; no computador nada muda.
+- **Como testar:** no celular, aba Camadas, tocar em "Verde clássico" e conferir o globo e a aba Mais.
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão)
+- **Aprovado:** PR 70 mesclado em 2026-12-06
 
 ### A-38 · Rotas: tocar na seta e entender o fluxo
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
