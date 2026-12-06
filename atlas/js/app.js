@@ -137,7 +137,31 @@
   const DIV_POS = ['#383835', '#1f559c', '#3987e5', '#9ec5f4'];
   const divNeg = ramp(DIV_NEG), divPos = ramp(DIV_POS);
   const div = t => t < 0 ? divNeg(-t) : divPos(t);
-  const NO_DATA = '#1b2030';
+
+  /* Aparência do globo, escolhida por quem usa (seção "Aparência" do menu; no celular, tela Mais) e guardada no aparelho.
+     Troca o fundo, o céu, a atmosfera, o oceano, os contornos, a terra sem dado e a terra da camada Mapa.
+     As paletas dos indicadores não mudam. As cores do Verde foram escolhidas pela distância (ΔE 2000, com deuteranopia e
+     protanopia simuladas) aos degraus das camadas de Controle da corrupção e de Balança comercial.
+     terra: cor da camada Mapa. No Escuro, cinza pedra quente (contraste de 2,6:1 com o oceano e 2,8:1 com o fundo,
+     além da diferença de matiz com o azul-marinho do mar). */
+  const ESCURO = { nome: 'Escuro', fundo: '#05070c', ceu: 'vendor/night-sky.png', atmosfera: '#4c8fe0', atmosferaAltura: 0.17,
+    oceano: '#0a1220', oceanoBrilho: '#0b1a33', contorno: '#0a1220', lado: 'rgba(10,18,32,0.75)', semDado: '#1b2030',
+    terra: '#5a5850', esmaecerPara: 'oceano' };
+  const APARENCIAS = {
+    escuro: ESCURO,
+    // terra verde e oceano azul, com o céu estrelado e a atmosfera do Escuro
+    verde: { ...ESCURO, nome: 'Verde clássico', oceano: '#2f6c86', oceanoBrilho: null, contorno: '#1b3a48', lado: 'rgba(27,58,72,0.8)',
+      semDado: '#5a8062', terra: '#5a8062', esmaecerPara: 'terra' },
+  };
+  const CHAVE_APARENCIA = 'atlas.aparencia';
+  let aparenciaId = 'escuro';   // padrão de quem nunca escolheu
+  try {
+    const salva = localStorage.getItem(CHAVE_APARENCIA);
+    if (Object.hasOwn(APARENCIAS, salva)) aparenciaId = salva;
+  } catch { /* sem acesso ao armazenamento: vale o padrão */ }
+  let aparencia = APARENCIAS[aparenciaId];
+  document.documentElement.style.setProperty('--bg', aparencia.fundo);   // fundo da página enquanto o globo carrega
+  const corSemDado = () => aparencia.semDado;
   // Categórico (validado para daltonismo: 3 matizes + 2 tons claros + neutros).
   const REL_COR = {
     'Cristianismo': '#3987e5', 'Islã': '#199e70', 'Hinduísmo': '#d95926',
@@ -292,6 +316,13 @@
   // texto de quem não está na lista: nunca "sem dado" nem 0%
   const foraTexto = lay => `fora d${lay.os} ${lay.maiores}`;
 
+  /* Mapa sem indicador, no topo do menu: só a terra e o mar, na cor de terra da aparência escolhida.
+     Entra no link como camada=mapa. É uma camada de categoria: sem ranking, e o painel do ranking pede um indicador. */
+  LAYERS.unshift({ id: 'mapa', grupo: 'Mapa', nome: 'Mapa (sem indicador)', tipo: 'cat', mapa: true, cats: ['terra'],
+    get cores() { return { terra: aparencia.terra }; },
+    get: () => 'terra',
+    fmt: (v, p) => (p && (REGIAO[p.regiao] || p.regiao)) || v,
+    nota: 'só a terra e o mar, sem indicador' });
   LAYERS.forEach(L => { if (L.stops) L.ramp = ramp(L.stops); });
   const layerById = Object.fromEntries(LAYERS.map(L => [L.id, L]));
 
@@ -332,12 +363,12 @@
 
   const colorOfPais = p => corNaCamada(L(), p);
   function corNaCamada(lay, p) {
-    if (!p) return NO_DATA;
+    if (!p) return corSemDado();
     const v = lay.get(p);
-    if (v == null || Number.isNaN(v)) return lay.lista ? FORA_LISTA : NO_DATA;   // camada de lista: o país está no Atlas, só fora da lista
+    if (v == null || Number.isNaN(v)) return lay.lista ? FORA_LISTA : corSemDado();   // camada de lista: o país está no Atlas, só fora da lista
     if (lay.tipo === 'seq') return lay.ramp(lay.t(v));
     if (lay.tipo === 'div') return div(clamp(lay.t(v), -1, 1));
-    return (lay.cores && lay.cores[v]) || NO_DATA;
+    return (lay.cores && lay.cores[v]) || corSemDado();
   }
   const fmtLayer = p => {
     const lay = L(), v = lay.get(p);
@@ -364,18 +395,24 @@
   const alt = (normal, celular) => mobile.matches ? celular : normal;
   const home = () => ({ ...HOME, altitude: alt(HOME.altitude, 3.9) });
 
-  // Bloco em destaque: o país de fora mantém um resto da cor da camada, misturada com o azul do oceano do globo.
-  const OCEANO = hex2rgb('#0a1220');
-  const esmaecer = c => {
+  // Bloco em destaque: o país de fora mantém um resto da cor da camada, misturada com o oceano do globo
+  // (no Verde, misturada com a cor da terra sem dado, para não parecer mar).
+  const esmaecer = (c, base) => {
     const rgb = c[0] === '#' ? hex2rgb(c) : c.match(/\d+/g).map(Number);
-    return `rgb(${rgb.map((v, k) => Math.round(v * 0.28 + OCEANO[k] * 0.72)).join(',')})`;
+    return `rgb(${rgb.map((v, k) => Math.round(v * 0.28 + base[k] * 0.72)).join(',')})`;
   };
   const capColor = f => {
     if (zonaDe(f)) return capZona(zonaDe(f));
-    const p = byId.get(f.id), c = colorOfPais(p), b = state.bloco && blocoById.get(state.bloco);
-    return b && !(p && b.set.has(p.a2)) ? esmaecer(c) : c;
+    const p = byId.get(f.id), b = state.bloco && blocoById.get(state.bloco);
+    // no Mapa, o território que não é país do Atlas (Kosovo, Somalilândia) também é terra
+    const c = L().mapa ? aparencia.terra : colorOfPais(p);
+    if (!(b && !(p && b.set.has(p.a2)))) return c;
+    // na camada sem indicador a terra já é a cor de base: o país de fora do bloco escurece para o oceano, senão o bloco some
+    return esmaecer(c, hex2rgb(aparencia.esmaecerPara === 'terra' && !L().mapa ? aparencia.semDado : aparencia.oceano));
   };
-  const strokeColor = f => zonaDe(f) ? contornoZona(zonaDe(f)) : '#0a1220';
+  // disco de zona de conflito: sem parede, só o tampo translúcido e o contorno da zona; o país segue a aparência
+  const sideColor = f => zonaDe(f) ? null : aparencia.lado;
+  const strokeColor = f => zonaDe(f) ? contornoZona(zonaDe(f)) : aparencia.contorno;
   const altitude = f => zonaDe(f) ? altZona(f) : state.sel && state.sel.feat === f ? 0.035 : state.hover === f ? 0.018 : 0.006;
 
   /* Sem país selecionado: os maiores fluxos do mundo. Com país: os parceiros dele. */
@@ -447,15 +484,14 @@
     features.forEach(f => { if (f.id != null) featById.set(f.id, f); });
 
     globe = new Globe($('#globe'))
-      .backgroundColor('#05070c')
-      .backgroundImageUrl('vendor/night-sky.png')
-      .showAtmosphere(true).atmosphereColor('#4c8fe0').atmosphereAltitude(0.17)
+      .backgroundColor(aparencia.fundo)
+      .backgroundImageUrl(aparencia.ceu)
+      .showAtmosphere(true).atmosphereColor(aparencia.atmosfera).atmosphereAltitude(aparencia.atmosferaAltura)
       .width(innerWidth).height(innerHeight)
-      // países
+      // países (a cor do lado e do contorno é trocada em aparenciaNoGlobo)
       .polygonsData(features)
       .polygonCapColor(capColor)
-      // disco de zona de conflito: sem parede, só o tampo translúcido e o contorno
-      .polygonSideColor(f => zonaDe(f) ? null : 'rgba(10,18,32,0.75)')
+      .polygonSideColor(sideColor)
       .polygonStrokeColor(strokeColor)
       .polygonAltitude(altitude)
       .polygonsTransitionDuration(220)
@@ -497,9 +533,8 @@
       .labelColor(() => 'rgba(240,239,236,0.9)')
       .labelLabel(g => tip('Gargalo marítimo', g.desc));
 
+    materialDoOceano();
     const mat = globe.globeMaterial();
-    mat.color.set('#0a1220');
-    if (mat.emissive) { mat.emissive.set('#0b1a33'); mat.emissiveIntensity = 0.55; }
     if ('shininess' in mat) mat.shininess = 6;
 
     const ctl = globe.controls();
@@ -708,6 +743,41 @@
     if (!globe) return;
     globe.polygonCapColor(capColor).polygonAltitude(altitude).polygonStrokeColor(strokeColor);
   }
+
+  /* ---------------------------------------------------------------- aparência */
+  // Cor e brilho próprio do oceano. O brilho clareia o oceano do Escuro; no Verde o oceano fica só com a luz da cena.
+  function materialDoOceano() {
+    const mat = globe.globeMaterial();
+    mat.color.set(aparencia.oceano);
+    if (mat.emissive) { mat.emissive.set(aparencia.oceanoBrilho || '#000000'); mat.emissiveIntensity = aparencia.oceanoBrilho ? 0.55 : 1; }
+  }
+  // Leva a aparência ao globo já criado. Tudo aqui o globe.gl troca ao vivo; o céu e a atmosfera só são mexidos
+  // quando mudam, porque trocar recarrega a imagem do céu e refaz a atmosfera.
+  function aparenciaNoGlobo(antes) {
+    const a = aparencia;
+    if (a.fundo !== antes.fundo) globe.backgroundColor(a.fundo);
+    if (a.ceu !== antes.ceu) globe.backgroundImageUrl(a.ceu);
+    if (a.atmosfera !== antes.atmosfera || a.atmosferaAltura !== antes.atmosferaAltura) globe.atmosphereColor(a.atmosfera).atmosphereAltitude(a.atmosferaAltura);
+    globe.polygonSideColor(f => sideColor(f)).polygonStrokeColor(f => strokeColor(f));   // função nova: o globe.gl repinta os polígonos
+    materialDoOceano();
+  }
+  // Botões da seção Aparência: só o aria-pressed muda, para o foco ficar no botão
+  function renderAparencia() {
+    const box = $('#aparencia');
+    if (!box.children.length) box.innerHTML = Object.entries(APARENCIAS).map(([id, a]) =>
+      `<button type="button" data-aparencia="${id}" aria-pressed="false">${esc(a.nome)}</button>`).join('');
+    box.querySelectorAll('[data-aparencia]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.aparencia === aparenciaId)));
+  }
+  // Troca na hora e guarda no aparelho. Não entra no link.
+  function setAparencia(id) {
+    if (!Object.hasOwn(APARENCIAS, id) || id === aparenciaId) return;
+    const antes = aparencia;
+    aparenciaId = id; aparencia = APARENCIAS[id];
+    try { localStorage.setItem(CHAVE_APARENCIA, id); } catch { /* armazenamento bloqueado: vale só nesta visita */ }
+    document.documentElement.style.setProperty('--bg', aparencia.fundo);
+    if (globe) aparenciaNoGlobo(antes);
+    renderAparencia(); renderLeft(); renderLegend(); repaint();
+  }
   function stopSpin() { if (state.spin) setSpin(false); }
   function setSpin(v) {
     state.spin = v;
@@ -816,8 +886,11 @@
     }
     const log = lay.log ? ' <small style="font-weight:400;color:var(--muted)">(escala log)</small>'
       : lay.lista ? ` <small style="font-weight:400;color:var(--muted)">% do mundo${lay.aprox ? ' (aprox.)' : ''} · ${lay.lista.ano} · ${esc(siglas(lay.lista))}</small>` : '';
+    // "sem dados" na cor da aparência escolhida; o Mapa não tem indicador, então não tem "sem dados"
+    const semDados = lay.mapa ? ''
+      : `<span class="lg-item"><i style="background:${corSemDado()};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>sem dados</span>`;
     let html = `<div class="lg-block${lay.lista ? ' lg-lista' : ''}"><span class="lg-title">${esc(lay.nome)}${log}${q(lay.conceito || CONCEITO_CAMADA[lay.id] || lay.id)}</span>${scale}
-      <span class="lg-item"><i style="background:${NO_DATA};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>sem dados</span></div>`;
+      ${semDados}</div>`;
     if (state.show.conf) {
       html += `<span class="lg-sep"></span><div class="lg-block">${Object.keys(CONF).map(k =>
         `<span class="lg-item">${swZona(k)}${CONF[k].leg}</span>`).join('')}${q('conf')}</div>`;
@@ -877,6 +950,9 @@
 
   function rankingHTML() {
     const lay = RK(), list = comDado(lay), todos = state.rkTodos;
+    // camada Mapa, sem indicador: nada a ordenar nem distribuir, só o pedido de um indicador
+    if (lay.mapa) return `<div class="rk-cab">${rkSeletorHTML(lay)}
+      <div class="rk-pede">O globo está só com o mapa, sem indicador. Escolha acima um indicador para ver o ranking.</div></div>`;
     const cor = p => corNaCamada(lay, p);
     let body, topo = '';   // topo: botão "Ver só os primeiros", que fica no cabeçalho (fixo no celular)
     if (!list.length) body = '<div class="hint">Sem dados para esta camada.</div>';
@@ -1653,6 +1729,8 @@
     $('#btn-historias').removeAttribute('aria-pressed');
     $('#mobile-buscar').append(campo.closest('.search'), lista);
     lista.removeAttribute('style');
+    // Aparência: no celular fica na tela Mais, com as outras preferências de exibição (Girar)
+    $('#topbar').append($('#aparencia-box'));
   }
 
   function ajustarLargura() {
@@ -1660,6 +1738,7 @@
     else {
       $('#left .brand').after(campo.closest('.search'));
       $('#left').after(lista);
+      $('#bloco-box').after($('#aparencia-box'));
       delete document.body.dataset.tela;
       $('#fontes').hidden = !fontesDesktopAbertas;
       $('#btn-fontes').setAttribute('aria-pressed', String(fontesDesktopAbertas));
@@ -2440,6 +2519,10 @@
   if (window.visualViewport) visualViewport.addEventListener('resize', reposLista);
 
   $('#btn-spin').addEventListener('click', () => setSpin(!state.spin));
+  $('#aparencia').addEventListener('click', e => {
+    const b = e.target.closest('[data-aparencia]');
+    if (b) setAparencia(b.dataset.aparencia);
+  });
   $('#btn-reset').addEventListener('click', () => {
     if (mobile.matches) mostrarTela('globo');
     select(null);
@@ -2829,6 +2912,7 @@
   }, true);
 
   /* ------------------------------------------------------------------- boot */
+  renderAparencia();
   if (mobile.matches) prepararCelular();
   renderFontes();
   renderHistorias();
