@@ -106,13 +106,15 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 mesclado em 2026-12-02
 - C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 mesclado em 2026-12-03
 - C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — PR 55 mesclado em 2026-12-05 (conferido pelo Claude sem achados, P-0009)
-- C-12 · O que passa em cada rota de comércio (pesquisa para a A-40, meta 1.2) — `codex/C-12-produtos-nas-rotas.md` — na fila (arquivo na main desde 2026-12-05, PR 61)
+- C-12 · O que passa em cada rota de comércio (pesquisa para a A-40, meta 1.2) — `codex/C-12-produtos-nas-rotas.md` — PR 66 aberto (entrega em 2026-12-06, P-0012)
 - C-13 · Conflitos em detalhe: série, partes e manchas (pesquisa para a A-41, meta 1.2) — `codex/C-13-conflitos-detalhe.md` — na fila (arquivo na main desde 2026-12-05, PR 61; ajustado à lista aprovada no PR 64, mesclado em 2026-12-05)
 
 ## Ideias
 
 Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até você mover para "Prontas".
 
+- Correção (revisão do Codex no PR 58, P-0011, depois do merge): em `atlas/tools/recentes.mjs`, o cache só volta ao anterior quando a requisição falha. Uma resposta 200 com página de indisponibilidade (HTML no lugar do CSV) substitui o cache bom e tira o indicador do perfil. Só gravar no cache depois de validar o formato. Importa para a coleta mensal do dia 23. (2026-12-06)
+- Correção (mesma revisão): a tarefa mensal (`atualizar-dados.yml`) só olha os 100 PRs e issues abertos mais recentes para não abrir um segundo PR de dados. Filtrar no servidor pela branch `dados/` ou paginar. (2026-12-06)
 - Correção (revisão do Codex no PR 56, P-0010, depois do merge): em `atlas/tools/recentes.mjs`, uma data bem formada mas inexistente (mês 13) lança RangeError e derruba o verificador sem dizer o país e o indicador; na coleta, pode derrubar o bloco todo. Conferir se a data existe antes de converter, como faz o validador da C-11. (2026-12-05)
 - Correção (mesma revisão): a idade do "Mais recente" é medida pela data em que a resposta entrou no cache. Um valor lido há dois anos pode passar ao lado de outro lido hoje, com o cabeçalho anunciando a leitura nova para os dois. Medir a idade pela data da geração e guardar a data de leitura por indicador. (2026-12-05)
 - Conflitos: onde mostrar a violência do governo do Irã contra civis (o UCDP registra 19.895 mortes em 2026), que não faz parte do conflito Irã × Israel e EUA. Decisão do dono; a C-13 coleta em separado. (surgiu na curadoria de 2026-12-05)
