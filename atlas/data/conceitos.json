@@ -168,7 +168,7 @@
   "parceiros": {
     "titulo": "Para onde exporta e de onde importa",
     "oQueMede": "Os países que mais compram do país e os que mais vendem para ele, em valor de bens no ano. Os dados são informados pelos países à ONU e reunidos na base UN Comtrade, que o Atlas lê pelo WITS, do Banco Mundial.",
-    "comoLer": "O perfil mostra os cinco maiores de cada lado. Em 2023, a China foi o maior destino das exportações do Brasil (US$ 104 bi) e a maior origem das importações (US$ 56 bi). As rotas no globo ligam o país a esses parceiros.",
+    "comoLer": "O perfil mostra os seis maiores de cada lado. Em 2023, a China foi o maior destino das exportações do Brasil (US$ 104 bi) e a maior origem das importações (US$ 56 bi). As rotas no globo ligam o país a esses parceiros.",
     "limites": "O Atlas usa o ano mais recente entre 2021 e 2024, que varia por país. Quando o país não informa seu comércio, o Atlas usa o que os parceiros dizem ter vendido a ele ou comprado dele, com o aviso \"declarado pelos parceiros\". Conta só bens.",
     "fonte": {
       "nome": "UN Comtrade, via WITS (Banco Mundial)",

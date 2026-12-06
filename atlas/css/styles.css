@@ -453,6 +453,36 @@ button, input, select { font: inherit; color: inherit; }
 .btn-sec { background: none; border-color: var(--border); color: var(--text-2); }
 .btn-sec:hover { background: rgba(255,255,255,.06); color: var(--text); }
 
+/* ---------- rotas de comércio (A-38) ---------- */
+/* amostra da ponta da seta: cor de saída (exporta) e de chegada (importa); "linha" é a seta inteira */
+.rota-sw { display: inline-block; flex: none; width: 14px; height: 3px; border-radius: 2px; margin: 0 3px; vertical-align: middle; }
+.rota-sw.out { background: var(--flow-out); }
+.rota-sw.in { background: var(--flow-in); }
+.rota-sw.linha { width: 18px; margin: 0 6px 0 0; background: linear-gradient(90deg, var(--flow-out), var(--flow-in)); }
+.rota-sub { display: flex; align-items: center; flex-wrap: wrap; }
+/* painel da rota (no computador, no painel da direita) */
+.rota-pontas { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; margin-top: 14px; }
+.rota-ponta { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rota-ponta img { width: 32px; height: 22px; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px var(--border); flex: none; }
+.rota-ponta small { display: flex; align-items: center; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.rota-ponta small .rota-sw { margin: 0 5px 0 0; }
+.rota-ponta b { display: block; line-height: 1.2; overflow-wrap: anywhere; }
+.rota-seta { color: var(--muted); font-size: 18px; }
+.rota-frase { margin-top: 10px; color: var(--text-2); font-size: 13px; line-height: 1.45; }
+.rota-valor { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 22px; }
+.rota-valor b { font-weight: 650; font-variant-numeric: tabular-nums; }
+/* valor de espelho: o país não declara, vale o que o parceiro declara */
+.rota-marca { padding: 2px 8px; border-radius: 999px; border: 1px dashed var(--warning); color: var(--warning); font-size: 11px; font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.rota-motivos { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: var(--text-2); }
+.rota-perfis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rota-perfis .btn { margin-top: 0; }
+/* lista de parceiros do perfil: o valor abre a rota */
+.rota-lnk { justify-self: end; text-align: right; white-space: nowrap; }
+.rota-lnk span { color: var(--muted); }
+.rotas-nota { margin-top: 10px; }
+.lg-rotas .lg-nota { color: var(--muted); }
+.ov-ajuda { display: flex; align-items: center; gap: 6px; margin: 8px 8px 0; color: var(--text-2); font-size: 13px; }
+
 /* dica da zona (o disco não recebe o mouse): no lugar da dica do país que está embaixo */
 .zona-dica { position: fixed; z-index: 4; pointer-events: none; padding: 6px 9px; border-radius: 6px; background: rgba(13, 17, 26, .92); border: 1px solid var(--border); }
 .zona-dica[hidden], body.sobre-zona .float-tooltip-kap { display: none !important; }
@@ -780,6 +810,12 @@ body.apresentando #globe { pointer-events: none; }
   #mobile-cartao .zona-curadoria { margin-top: 0; }
   .zona-tipo > span, .zona-fonte, .zona-curadoria, .zona-marca { font-size: 12px; }
   .zona-desc, .zona-partes li { font-size: 15px; }
+  /* rota no cartão: os dois perfis lado a lado, com 44 px de altura */
+  #mobile-cartao .rota-perfis .mc-perfil { margin-top: 0; font-size: 14px; }
+  #mobile-cartao .rota-sub .q { margin-left: 6px; }
+  .rota-ponta small, .rota-marca { font-size: 12px; }
+  .rota-frase, .rota-motivos li { font-size: 15px; }
+  .ov-ajuda { min-height: 44px; margin: 4px 8px 0; font-size: 15px; }
 
   /* apresentação: faixa na largura da tela, régua ocupa a linha toda, botões centralizados embaixo */
   #apres { padding: 14px 14px 0; padding-bottom: env(safe-area-inset-bottom); gap: 12px; }

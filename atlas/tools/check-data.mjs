@@ -243,6 +243,25 @@ const a2 = vistos.a2;
 const orfaos = new Map();   // código que não existe -> quantas vezes foi citado
 const cita = cod => orfaos.set(cod, (orfaos.get(cod) || 0) + 1);
 
+/* Rotas (A-38): cada valor traz o ano de quem declarou (ano) e, quando é a declaração do exportador, a parte dele nas
+   exportações do exportador (pct, de 0 a 100, mesmo arquivo e mesmo ano). Valor do importador não leva pct (misturaria
+   declarantes); a declaração do exportador do mesmo par, quando existe, vem em x. */
+const semPct = [];   // rotas declaradas pelo exportador sem a participação
+function rota(onde, r, doExportador) {
+  if (r.ano == null) erro(`${onde}: sem o ano de quem declarou`);
+  else ano(onde, 'ano', r.ano);
+  pct(onde, 'pct', r.pct);
+  if (doExportador) {
+    if (r.pct == null) semPct.push(onde);
+    if (r.x) erro(`${onde}: valor do exportador não deveria trazer x`);
+  } else if (r.pct != null) erro(`${onde}: pct num valor declarado pelo importador (mistura declarantes)`);
+  if (r.x) {
+    if (!num(r.x.v) || r.x.v <= 0) erro(`${onde}: x.v inválido (${r.x.v})`);
+    if (r.x.ano == null) erro(`${onde}: x sem ano`);
+    else ano(onde, 'x.ano', r.x.ano);
+    pct(onde, 'x.pct', r.x.pct);
+  }
+}
 for (const p of D.paises) {
   for (const k of ['parcExp', 'parcImp']) {
     for (const x of p[k] || []) {
@@ -250,6 +269,8 @@ for (const p of D.paises) {
       if (x.a2 === p.a2) erro(`${p.nome}: aparece como parceiro de si mesmo em ${k}`);
       if (!a2.has(x.a2)) cita(x.a2);
       naoNeg(p.nome, `${k} → ${x.a2}`, x.v);
+      // exportações de quem declara e importações de quem não declara (espelho) são valores do exportador
+      rota(`${p.nome}: ${k} → ${x.a2}`, x, (k === 'parcExp') !== !!x.espelho);
     }
   }
 }
@@ -258,8 +279,10 @@ D.fluxos.forEach((f, i) => {
   for (const cod of [f.de, f.para]) { if (!cod) erro(`${onde}: sem origem ou destino`); else if (!a2.has(cod)) cita(cod); }
   if (f.de && f.de === f.para) erro(`${onde}: origem igual ao destino`);
   if (!num(f.v) || f.v <= 0) erro(`${onde}: valor inválido (${f.v})`);
-  ano(onde, 'ano', f.ano);
+  rota(onde, f, !f.espelho);
 });
+if (semPct.length) aviso(`${semPct.length} rota(s) declarada(s) pelo exportador sem a parte nas exportações (falta o total do mundo no WITS?): ${semPct.slice(0, 5).join('; ')}${semPct.length > 5 ? '…' : ''}`);
+if (!(D.meta?.fontes || []).some(f => /^Rotas de comércio: parte/.test(f.o || ''))) erro('meta.fontes: falta a fonte da parte de cada rota nas exportações da origem');
 if (orfaos.size) {
   // O app ignora esses registros em silêncio (não há país para ligar a rota): a rota some sem ninguém ver.
   const lista = [...orfaos].sort((a, b) => b[1] - a[1]).map(([c, n]) => `${c} (${n}x)`).join(', ');

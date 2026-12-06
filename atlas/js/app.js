@@ -347,6 +347,7 @@
     layer: 'gdp',
     sel: null,          // { feat, p, nome }
     conflito: null,     // zona de conflito aberta no painel (zonaId); nunca junto com sel (link: conflito=)
+    rota: null,         // rota de comércio aberta no painel: { de, para, setas }; nunca junto com sel nem conflito (link: rota=, setas=)
     hover: null,
     tab: 'perfil',
     cmp: null,          // a2 do país B
@@ -386,7 +387,36 @@
   // camada da legenda -> explicação, quando o id da camada não é a chave.
   // As camadas de produção de petróleo e de gás ficam sem "?": o texto que existe ("fosseis") descreve as barras do perfil, não a camada.
   const CONCEITO_CAMADA = { saldo: 'comercio', limpa: 'elec', milpib: 'mil' };
-  const q = k => CONCEITOS[k] ? `<button type="button" class="q" data-q="${k}" aria-haspopup="dialog" aria-label="O que é: ${esc(CONCEITOS[k].titulo)}">?</button>` : '';
+  /* Ajudas sobre o desenho do próprio Atlas, no mesmo diálogo do "?" (não são indicador de fonte, então não ficam em
+     data/conceitos.json): como ler as setas das rotas de comércio. Os números (60 rotas, 6 parceiros) saem do código e
+     dos dados. */
+  const AJUDA = {
+    rotas: {
+      titulo: 'Como ler as setas das rotas de comércio',
+      corpo: () => {
+        const f = fonteDe('Rotas de comércio, parceiros e setores exportados');
+        return `<h3>A seta</h3>
+          <p>Cada seta é o comércio de bens de um país para outro, num ano. A cor muda ao longo dela: sai na cor de quem exporta
+            <i class="rota-sw out" aria-hidden="true"></i> e chega na cor de quem importa <i class="rota-sw in" aria-hidden="true"></i>.
+            A espessura é proporcional ao valor, comparada só com as outras setas que estão no globo naquele momento.</p>
+          <h3>Quais setas aparecem</h3>
+          <p>Sem país selecionado, só as ${ROTAS_MUNDO} maiores rotas do mundo. Com um país selecionado, os ${PARC_MAX} maiores destinos
+            das exportações dele e as ${PARC_MAX} maiores origens das importações.</p>
+          <h3>Seta ausente</h3>
+          <p>A falta de seta não quer dizer que um país não exporta para o outro. Quer dizer que o fluxo ficou abaixo do corte ou não foi
+            declarado. Territórios que não são países do Atlas também ficam de fora.</p>
+          <h3>Ao clicar ou tocar numa seta</h3>
+          <p>Abre a rota: origem e destino, valor, ano, quem declarou e a parte da rota nas exportações da origem. Quando um país não
+            declara seu comércio, vale o que o parceiro declara, com a marca "Espelho". No perfil do país, o valor de cada parceiro abre
+            a mesma rota. A seta liga o centro aproximado de cada país: não é o trajeto de navio ou avião.</p>
+          <p class="c-fonte">Fonte: ${f ? fonteLink(f) : 'UN Comtrade, via WITS (Banco Mundial)'} · só bens</p>`;
+      },
+    },
+  };
+  const q = k => {
+    const c = CONCEITOS[k] || AJUDA[k];
+    return c ? `<button type="button" class="q" data-q="${k}" aria-haspopup="dialog" aria-label="${AJUDA[k] && !CONCEITOS[k] ? '' : 'O que é: '}${esc(c.titulo)}">?</button>` : '';
+  };
 
   /* ------------------------------------------------------------------ globo */
   let globe, features = [], featById = new Map(), arcMax = 1;
@@ -415,22 +445,131 @@
   const strokeColor = f => zonaDe(f) ? contornoZona(zonaDe(f)) : aparencia.contorno;
   const altitude = f => zonaDe(f) ? altZona(f) : state.sel && state.sel.feat === f ? 0.035 : state.hover === f ? 0.018 : 0.006;
 
-  /* Sem país selecionado: os maiores fluxos do mundo. Com país: os parceiros dele. */
-  function arcsNow() {
-    if (!state.show.flux) return [];
-    const p = state.sel && state.sel.p;
-    if (p && (p.parcExp || p.parcImp)) {
-      const ok = x => byA2.has(x.a2);
-      return [
-        ...(p.parcExp || []).filter(ok).map(x => ({ de: p.a2, para: x.a2, v: x.v, ano: p.ano.parc, espelho: x.espelho })),
-        ...(p.parcImp || []).filter(ok).map(x => ({ de: x.a2, para: p.a2, v: x.v, espelho: x.espelho })),
-      ];
-    }
-    return D.fluxos.filter(f => byA2.has(f.de) && byA2.has(f.para)).slice(0, 60);
+  /* Sem país selecionado: os maiores fluxos do mundo. Com país: os parceiros dele.
+     Com uma rota aberta, as setas continuam as do país de onde ela foi aberta (state.rota.setas), e a própria rota
+     sempre aparece, mesmo com as rotas desligadas nos marcadores. */
+  const ROTAS_MUNDO = 60;   // setas da visão geral
+  const PARC_MAX = Math.max(1, ...D.paises.map(p => Math.max((p.parcExp || []).length, (p.parcImp || []).length)));   // parceiros por sentido
+  function paisDasSetas() {
+    const p = state.sel ? state.sel.p : state.rota && state.rota.setas ? byA2.get(state.rota.setas) : null;
+    return p && (p.parcExp || p.parcImp) ? p : null;
   }
+  function arcsNow() {
+    const r = rotaAberta();
+    let arcs = [];
+    if (state.show.flux) {
+      const p = paisDasSetas(), ok = x => byA2.has(x.a2);
+      arcs = p ? [
+        ...(p.parcExp || []).filter(ok).map(x => ({ de: p.a2, para: x.a2, v: x.v, ano: x.ano, espelho: x.espelho })),
+        ...(p.parcImp || []).filter(ok).map(x => ({ de: x.a2, para: p.a2, v: x.v, ano: x.ano, espelho: x.espelho })),
+      ] : D.fluxos.filter(f => byA2.has(f.de) && byA2.has(f.para)).slice(0, ROTAS_MUNDO);
+    }
+    if (r && !arcs.some(a => mesmoArco(a, r))) arcs.push({ de: r.de, para: r.para, v: r.v, ano: r.ano, espelho: r.espelho });
+    return arcs;
+  }
+  const mesmoArco = (a, b) => !!a && !!b && a.de === b.de && a.para === b.para;
+  // ida e volta não se sobrepõem: a altura do arco muda com o sentido
+  const escalaArco = f => f.de < f.para ? 0.3 : 0.18;
+
+  /* Rota de comércio (A-38). state.rota = { de, para, setas }: setas é o país cujas setas estavam no globo quando a rota
+     foi aberta (o valor da seta é o da lista dele); null na visão geral. Cada valor guarda o ano de quem declarou e,
+     quando é a declaração do exportador, a parte da rota nas exportações dele (pct). Valor do importador traz em x a
+     declaração do exportador para o mesmo par, quando ela existe: a parte sai sempre da declaração do exportador. */
+  function rotaDados(de, para, setas = null) {
+    const o = byA2.get(de), d = byA2.get(para);
+    if (!o || !d || de === para) return null;
+    const naExp = (o.parcExp || []).find(x => x.a2 === para);   // nas exportações da origem (espelho: valor do destino)
+    const naImp = (d.parcImp || []).find(x => x.a2 === de);     // nas importações do destino (espelho: valor da origem)
+    const iMundo = D.fluxos.findIndex(f => f.de === de && f.para === para);
+    const noMundo = iMundo >= 0 ? D.fluxos[iMundo] : null;
+    const dec = (r, doExportador) => r && { v: r.v, ano: r.ano, pct: r.pct, espelho: !!r.espelho, doExportador };
+    const listas = { exp: dec(naExp, naExp && !naExp.espelho), imp: dec(naImp, naImp && !!naImp.espelho), mundo: dec(noMundo, noMundo && !noMundo.espelho) };
+    const ordem = setas === de ? ['exp', 'imp', 'mundo'] : setas === para ? ['imp', 'exp', 'mundo'] : ['mundo', 'exp', 'imp'];
+    const seta = ordem.map(k => listas[k]).find(Boolean);
+    if (!seta) return null;
+    // a declaração de cada lado: a da seta, quando é desse lado; senão a de outra lista (ou x, a do exportador guardada
+    // junto da declaração do importador)
+    const todas = [seta, ...Object.values(listas)].filter(Boolean);
+    const doExp = todas.find(c => c.doExportador)
+      || (naImp && naImp.x ? { v: naImp.x.v, ano: naImp.x.ano, pct: naImp.x.pct, espelho: false, doExportador: true } : null);
+    const doImp = todas.find(c => !c.doExportador) || null;
+    // posição entre as setas da visão geral (as que têm os dois países no Atlas)
+    const desenhados = D.fluxos.filter(f => byA2.has(f.de) && byA2.has(f.para)).slice(0, ROTAS_MUNDO);
+    const posMundo = desenhados.indexOf(noMundo) + 1;
+    return { de, para, o, d, setas: setas === de || setas === para ? setas : null, seta, doExp, doImp,
+      v: seta.v, ano: seta.ano, espelho: seta.espelho, naExp: !!naExp, naImp: !!naImp, posMundo };
+  }
+  const rotaAberta = () => state.rota ? rotaDados(state.rota.de, state.rota.para, state.rota.setas) : null;
+  const idRota = r => r ? `${r.de}-${r.para}${r.setas ? '.' + r.setas : ''}` : null;
+
+  /* Seta sob o ponto (x, y da tela, a partir do canto do globo), ou null. A curva é a mesma que o globe.gl desenha
+     (three-globe): uma cúbica de Bézier entre as duas pontas, no chão, com os pontos de controle a 25% e 75% do arco de
+     círculo máximo, na altura 1,5 × (distância ÷ 2 × escala). As pontas ficam de fora (até 12% de cada lado): ali a seta
+     está sobre o país de origem ou de destino, e o clique continua sendo do país. O que está atrás do globo não conta. */
+  const PONTA_ARCO = 0.12, AMOSTRAS_ARCO = 32;
+  const vetorGeo = (lat, lng) => { const r = Math.PI / 180; return [Math.cos(lat * r) * Math.cos(lng * r), Math.cos(lat * r) * Math.sin(lng * r), Math.sin(lat * r)]; };
+  function interpGeo(a, b, t) {
+    const va = vetorGeo(a.lat, a.lng), vb = vetorGeo(b.lat, b.lng);
+    const w = Math.acos(clamp(va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2], -1, 1));
+    if (w < 1e-9) return { lat: a.lat, lng: a.lng };
+    const s1 = Math.sin((1 - t) * w) / Math.sin(w), s2 = Math.sin(t * w) / Math.sin(w), v = va.map((x, i) => x * s1 + vb[i] * s2);
+    return { lat: Math.asin(clamp(v[2], -1, 1)) * 180 / Math.PI, lng: Math.atan2(v[1], v[0]) * 180 / Math.PI };
+  }
+  function pontosDoArco(f) {
+    const o = byA2.get(f.de), d = byA2.get(f.para);
+    const h = grausEntre(o.lat, o.lng, d.lat, d.lng) * Math.PI / 180 / 2 * escalaArco(f) * 1.5;
+    const ctl = [interpGeo(o, d, 0.25), interpGeo(o, d, 0.75)];
+    const P = [globe.getCoords(o.lat, o.lng, 0), globe.getCoords(ctl[0].lat, ctl[0].lng, h), globe.getCoords(ctl[1].lat, ctl[1].lng, h), globe.getCoords(d.lat, d.lng, 0)];
+    const cam = globe.camera().position, R = globe.getGlobeRadius();
+    const pts = [];
+    for (let i = 0; i <= AMOSTRAS_ARCO; i++) {
+      const t = PONTA_ARCO + (1 - 2 * PONTA_ARCO) * i / AMOSTRAS_ARCO, u = 1 - t;
+      const k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+      const B = { x: 0, y: 0, z: 0 };
+      for (const c of ['x', 'y', 'z']) B[c] = k[0] * P[0][c] + k[1] * P[1][c] + k[2] * P[2][c] + k[3] * P[3][c];
+      // escondido se a linha da câmera até o ponto passa por dentro da esfera antes de chegar nele
+      const D3 = { x: B.x - cam.x, y: B.y - cam.y, z: B.z - cam.z };
+      const dd = D3.x * D3.x + D3.y * D3.y + D3.z * D3.z, s = -(cam.x * D3.x + cam.y * D3.y + cam.z * D3.z) / dd;
+      const perto = s > 0 && s < 1 && Math.hypot(cam.x + s * D3.x, cam.y + s * D3.y, cam.z + s * D3.z) < R * 0.999;
+      if (perto) { pts.push(null); continue; }
+      const g = globe.toGeoCoords(B);
+      pts.push(globe.getScreenCoords(g.lat, g.lng, g.altitude));
+    }
+    return pts;
+  }
+  const distSegmento = (p, a, b) => {
+    const dx = b.x - a.x, dy = b.y - a.y, l = dx * dx + dy * dy;
+    const t = l ? clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / l, 0, 1) : 0;
+    return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+  };
+  // Folga em px em volta do traço: o dedo precisa de mais que o mouse. O desenho da seta não muda.
+  const FOLGA_ARCO = { mouse: 6, toque: 14 };
+  function arcoNoPonto(x, y, toque) {
+    if (!globe) return null;
+    const arcs = globe.arcsData() || [], p = { x, y }, folga = toque ? FOLGA_ARCO.toque : FOLGA_ARCO.mouse;
+    let melhor = null, menor = Infinity;
+    for (const f of arcs) {
+      const pts = pontosDoArco(f);
+      for (let i = 1; i < pts.length; i++) {
+        if (!pts[i - 1] || !pts[i]) continue;
+        const dist = distSegmento(p, pts[i - 1], pts[i]);
+        if (dist <= folga && dist < menor) { melhor = f; menor = dist; }
+      }
+    }
+    return melhor;
+  }
+  // Seta em destaque: a que está sob o mouse ou, sem ela, a da rota aberta. As outras ficam mais apagadas.
+  let arcoSob = null;
+  const corArco = f => {
+    const foco = arcoSob || state.rota, a = !foco ? 0.9 : mesmoArco(f, foco) ? 1 : 0.28;
+    return [`rgba(${FLOW_OUT},${a})`, `rgba(${FLOW_IN},${a})`];
+  };
+  function pintarArcos() { if (globe) globe.arcColor(f => corArco(f)); }   // função nova: o globe.gl refaz as cores
 
   const tip = (titulo, linha, extra) =>
     `<div class="tip"><b>${esc(titulo)}</b>${linha ? `<span>${esc(linha)}</span>` : ''}${extra ? `<em>${esc(extra)}</em>` : ''}</div>`;
+  const tipArco = f => tip(`${byA2.get(f.de).nome} → ${byA2.get(f.para).nome}`, `${usd(f.v)} em bens${f.ano ? ` (${f.ano})` : ''}`,
+    `${f.espelho ? 'Valor de espelho, declarado pelo parceiro. ' : ''}Clique para ver a rota.`);
   const tipConf = c => c.manual
     ? tip(c.nome, 'Tensão sem combate aberto (curadoria manual)', c.desc)
     : tip(`${CONF[c.tipo].nome} — ${c.nome}`, `${nf(c.mortes)} mortes em 12 meses (UCDP)`, c.principais.map(x => nomeUCDP(x)).join(' · '));
@@ -507,17 +646,16 @@
         document.body.style.cursor = f ? 'pointer' : '';
       })
       // O clique em país é tratado em ouvirToqueNoGlobo(): o do globe.gl usa o último país do "mouse por cima".
-      // rotas de comércio
+      // rotas de comércio. O clique, a dica e o destaque da seta sob o mouse saem do Atlas (arcoNoPonto), com folga em
+      // volta do traço: a seta fica fora do "mouse por cima" do globe.gl (pointerEventsFilter, abaixo).
       .arcStartLat(f => byA2.get(f.de).lat).arcStartLng(f => byA2.get(f.de).lng)
       .arcEndLat(f => byA2.get(f.para).lat).arcEndLng(f => byA2.get(f.para).lng)
-      .arcColor(() => [`rgba(${FLOW_OUT},0.9)`, `rgba(${FLOW_IN},0.9)`])
+      .arcColor(corArco)
       .arcStroke(f => 0.16 + Math.sqrt(f.v / arcMax) * 0.75)
-      .arcAltitudeAutoScale(f => f.de < f.para ? 0.3 : 0.18)   // ida e volta não se sobrepõem
+      .arcAltitudeAutoScale(escalaArco)
       .arcDashLength(0.55).arcDashGap(0.18)
       .arcDashAnimateTime(reduceMotion ? 0 : 3200)
       .arcsTransitionDuration(0)
-      .arcLabel(f => tip(`${byA2.get(f.de).nome} → ${byA2.get(f.para).nome}`,
-        `${usd(f.v)} em bens${f.ano ? ` (${f.ano})` : ''}`, f.espelho ? 'valor declarado pelo parceiro (espelho)' : 'UN Comtrade via WITS'))
       // zonas de conflito. O clique nelas é tratado em ouvirToqueNoGlobo().
       // O anel das guerras sai do disco, abre em ~3,5 s e some; o próximo só vem uns 6 s depois.
       .ringLat('lat').ringLng('lng')
@@ -543,9 +681,9 @@
     ctl.addEventListener('start', stopSpin);
 
     globe.pointOfView(home(), 0);
-    // A dica e a mãozinha das zonas saem de ouvirDicaZona(), com a mesma regra do clique; o disco
-    // fica fora do "mouse por cima" do globe.gl, que assim continua vendo o país que está embaixo dele.
-    globe.pointerEventsFilter((obj, d) => !zonaDe(d));
+    // A dica e a mãozinha das zonas e das setas saem de ouvirDicaZona(), com a mesma regra do clique; o disco e a seta
+    // ficam fora do "mouse por cima" do globe.gl, que assim continua vendo o país que está embaixo deles.
+    globe.pointerEventsFilter((obj, d) => !zonaDe(d) && obj.__globeObjType !== 'arc');
     ouvirDicaZona();
     ouvirToqueNoGlobo();
     addEventListener('resize', () => { globe.width(innerWidth).height(innerHeight); layoutGlobe(); });
@@ -649,13 +787,39 @@
   function abrirConflito(c, opts = {}) {
     cmpEscolhendo = null;
     state.sel = null;
+    state.rota = null; rotaVoada = null;
     state.conflito = zonaId(c);
     if (mobile.matches && !ap && tela !== 'globo') mostrarTela('globo');
     voarZona(c);
     repaint(); updateArcs(); renderRight();
     syncHash(opts.substituir);
   }
-  // "Ver o perfil do país": no celular abre a página do país, e o "voltar" dela devolve o cartão da zona.
+  /* Painel da rota de comércio: separado do perfil do país e nunca junto com o da zona (no computador, no painel da
+     direita; no celular, no cartão sobre o globo). Fica no link como #rota=BR-CN (e &setas=BR quando as setas no globo
+     eram as do Brasil). opts.voar: a câmera vai até a rota (aberta pela lista do perfil ou pelo link); quem tocou na seta
+     já está olhando para ela. */
+  let rotaVoada = null;   // rota para onde a câmera já foi ou que foi aberta no próprio globo (o link aplicado de novo não refaz o voo)
+  function voarRota(r) {
+    if (!globe || !r) return;
+    rotaVoada = idRota(r);
+    stopSpin();
+    const m = interpGeo(r.o, r.d, 0.5), dist = grausEntre(r.o.lat, r.o.lng, r.d.lat, r.d.lng);
+    globe.pointOfView({ lat: m.lat, lng: m.lng, altitude: alt(clamp(1.1 + dist / 50, 1.6, 3), clamp(1.9 + dist / 40, 2.7, 4.2)) }, 900);
+  }
+  function abrirRota(de, para, setas, opts = {}) {
+    const r = rotaDados(de, para, setas);
+    if (!r) return;
+    cmpEscolhendo = null;
+    state.sel = null;
+    state.conflito = null; zonaVoada = null;
+    state.rota = { de, para, setas: r.setas };
+    rotaVoada = idRota(state.rota);
+    if (mobile.matches && !ap && tela !== 'globo') mostrarTela('globo');
+    if (opts.voar) voarRota(r);
+    repaint(); updateArcs(); renderRight();
+    syncHash(opts.substituir);
+  }
+  // "Ver o perfil do país": no celular abre a página do país, e o "voltar" dela devolve o cartão da zona (ou da rota).
   function abrirPaisDaZona(a2) {
     const p = byA2.get(a2);
     if (!p) return;
@@ -692,19 +856,24 @@
       // histórico: o "voltar" do navegador fecha o cartão em vez de passar por cada país tocado.
       const opts = { cartao: true, substituir: cartaoAberto() };
       if (conf) { abrirConflito(conf, opts); return; }
+      // a seta vem depois da zona e antes do país: só conta perto do traço e longe das pontas (arcoNoPonto)
+      const arco = arcoNoPonto(x, y, e.pointerType === 'touch');
+      if (arco) { const p = paisDasSetas(); abrirRota(arco.de, arco.para, p && p.a2, opts); return; }
       if (f) select(f, opts);
     };
     document.addEventListener('pointerup', soltar);
     document.addEventListener('pointercancel', soltar);
   }
-  // Dica e mãozinha das zonas (só com mouse): o disco não recebe o mouse, que vai ao país embaixo.
-  // A regra é a do clique (conflitoNoPonto com o país sob o ponteiro). Com a dica da zona aberta, a do país some (classe sobre-zona).
+  // Dica e mãozinha das zonas e das setas (só com mouse): o disco e a seta não recebem o mouse, que vai ao país embaixo.
+  // A regra é a do clique (zona, depois seta). Com a dica da zona ou da seta aberta, a do país some (classe sobre-zona).
+  // A seta sob o mouse fica em destaque (as outras apagam um pouco).
   function ouvirDicaZona() {
     const el = $('#globe'), dica = document.createElement('div');
     dica.className = 'zona-dica'; dica.hidden = true;
     document.body.appendChild(dica);
     let quadro = 0, ultimo = null, atual = null;
-    const esconder = () => { dica.hidden = true; atual = null; document.body.classList.remove('sobre-zona'); };
+    const destacar = a => { if (!mesmoArco(a, arcoSob) && (a || arcoSob)) { arcoSob = a || null; pintarArcos(); } };
+    const esconder = () => { dica.hidden = true; atual = null; document.body.classList.remove('sobre-zona'); destacar(null); };
     el.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
       ultimo = e;
@@ -712,9 +881,13 @@
       quadro = requestAnimationFrame(() => {
         quadro = 0;
         const r = el.getBoundingClientRect(), x = ultimo.clientX - r.left, y = ultimo.clientY - r.top;
-        const z = !ap && !ultimo.buttons && conflitoNoPonto(x, y, false, paisNoPonto(x, y));
-        if (!z) { esconder(); return; }
-        if (z !== atual) { dica.innerHTML = tipConf(z); atual = z; }
+        const livre = !ap && !ultimo.buttons;
+        const z = livre && conflitoNoPonto(x, y, false, paisNoPonto(x, y));
+        const a = livre && !z && arcoNoPonto(x, y, false);
+        destacar(a);
+        if (!z && !a) { esconder(); return; }
+        const alvo = z || a;
+        if (alvo !== atual) { dica.innerHTML = z ? tipConf(z) : tipArco(a); atual = alvo; }
         dica.hidden = false;
         document.body.classList.add('sobre-zona');
         dica.style.left = Math.min(ultimo.clientX + 14, innerWidth - dica.offsetWidth - 8) + 'px';
@@ -791,6 +964,7 @@
     const cartao = mobile.matches && !!opts.cartao;
     cmpEscolhendo = null;
     state.conflito = null; zonaVoada = null;   // país novo (ou nenhum) fecha o painel da zona
+    state.rota = null; rotaVoada = null;       // e o da rota
     if (!feat) { state.sel = null; }
     else {
       const p = byId.get(feat.id);
@@ -859,8 +1033,10 @@
       html += `<button type="button" class="row-opt" role="radio" aria-checked="${lay.id === state.layer}" data-layer="${lay.id}"><i class="dot"></i><span class="nome">${esc(lay.nome)}</span>${faixa}</button>`;
     }
     $('#layers').innerHTML = html;
+    // No celular a legenda sobre o globo só mostra a camada: a explicação das setas fica aqui, junto do botão que liga as rotas.
     $('#overlays').innerHTML = OVERLAYS.map(o =>
-      `<button type="button" class="row-opt" role="checkbox" aria-checked="${state.show[o.id]}" data-overlay="${o.id}"><i class="box">✓</i>${esc(o.nome)}${o.sw}</button>`).join('');
+      `<button type="button" class="row-opt" role="checkbox" aria-checked="${state.show[o.id]}" data-overlay="${o.id}"><i class="box">✓</i>${esc(o.nome)}${o.sw}</button>`).join('')
+      + (mobile.matches ? `<p class="ov-ajuda">Como ler as setas das rotas${q('rotas')}</p>` : '');
   }
 
   /* ---------------------------------------------------------------- legenda */
@@ -896,8 +1072,10 @@
         `<span class="lg-item">${swZona(k)}${CONF[k].leg}</span>`).join('')}${q('conf')}</div>`;
     }
     if (state.show.flux) {
-      html += `<span class="lg-sep"></span><div class="lg-block"><span class="lg-item">exporta
-        <i style="width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgb(${FLOW_OUT}),rgb(${FLOW_IN}))"></i>importa</span></div>`;
+      // o "?" explica a cor de cada ponta, a espessura, quais setas aparecem e que seta ausente não é "não exporta"
+      html += `<span class="lg-sep"></span><div class="lg-block lg-rotas"><span class="lg-item">exporta
+        <i style="width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgb(${FLOW_OUT}),rgb(${FLOW_IN}))"></i>importa</span>
+        <span class="lg-item lg-nota">${mobile.matches ? 'toque' : 'clique'} numa seta</span>${q('rotas')}</div>`;
     }
     if (mobile.matches) html += '<button type="button" class="mobile-legenda-botao">Trocar camada ›</button>';
     $('#legend').innerHTML = html;
@@ -1064,10 +1242,15 @@
       <div class="track div"><span class="mark" style="left:${((v + 1) / 2 * 100).toFixed(1)}%"></span></div>
       <div class="poles"><span>${esc(polos[0])}</span><span>${esc(polos[1])}</span></div></div>`;
 
-  const parceiros = (titulo, arr, cls, seta, p) => !arr || !arr.length ? '' : `<div class="sec"><h3>${esc(titulo)} ${arr[0].espelho ? '<span class="yr">declarado pelos parceiros</span>' : yr(p, 'parc')}${q('parceiros')}</h3><ul class="flows">${arr.slice(0, 5).map(x => {
+  /* Parceiros: os mesmos das setas do país no globo (todos os que o data.js guarda por sentido). O nome abre o país;
+     o valor abre a rota (o mesmo painel do toque na seta). */
+  const parceiros = (titulo, arr, cls, seta, p) => !arr || !arr.length ? '' : `<div class="sec"><h3>${esc(titulo)} ${arr[0].espelho ? '<span class="yr">declarado pelos parceiros</span>' : yr(p, 'parc')}${q('parceiros')}</h3><ul class="flows">${arr.slice(0, PARC_MAX).map(x => {
       const o = byA2.get(x.a2); if (!o) return '';
-      return `<li><span class="dir ${cls}">${seta}</span><button type="button" class="lnk" data-sel="${o.a2}">${esc(o.nome)}</button><span class="num">${usd(x.v)}</span></li>`;
+      const [de, para] = cls === 'out' ? [p, o] : [o, p];
+      return `<li><span class="dir ${cls}">${seta}</span><button type="button" class="lnk" data-sel="${o.a2}">${esc(o.nome)}</button><button type="button" class="lnk num rota-lnk" data-rota="${de.a2}-${para.a2}" data-setas="${p.a2}" title="Ver a rota" aria-label="Ver a rota ${esc(de.nome)} para ${esc(para.nome)}: ${usd(x.v)}">${usd(x.v)} <span aria-hidden="true">›</span></button></li>`;
     }).join('')}</ul></div>`;
+  const rotasNota = p => !(p.parcExp || p.parcImp) ? ''
+    : `<p class="sub2 rotas-nota">${mobile.matches ? 'Toque' : 'Clique'} no valor para abrir a rota: quem declarou, o ano e a parte nas exportações da origem. As mesmas rotas aparecem como setas no globo.${q('rotas')}</p>`;
 
   const FOSSEIS = [['oil', 'Petróleo'], ['gas', 'Gás natural'], ['coal', 'Carvão']];
   function energiaHTML(p) {
@@ -1418,7 +1601,7 @@
       </div><div class="sub2">${fontesMacro.join(' ') || 'As fontes do Atlas não trazem estes indicadores para este país.'}</div>${recenteHTML(p)}</div>`;
     const series = seriesHTML(p);   // evolução desde 2000 dos números acima
     const politica = `<div class="sec"><h3>Política</h3>${pol}</div>`, energia = energiaHTML(p), minerais = mineraisHTML(p);
-    const exporta = parceiros('Para onde exporta', p.parcExp, 'out', '→', p), importa = parceiros('De onde importa', p.parcImp, 'in', '←', p);
+    const exporta = parceiros('Para onde exporta', p.parcExp, 'out', '→', p), importa = parceiros('De onde importa', p.parcImp, 'in', '←', p) + rotasNota(p);
     const nota = `<p class="note">Dados públicos, coletados em ${esc(D.meta.geradoEm.split('-').reverse().join('/'))}. O ano de cada número aparece ao lado. Veja "Fontes".</p>`;
     // celular: as mesmas seções, soltas, para a página do país distribuir pelas abas (paisCelularHTML)
     if (porAba) return { numeros, macro, series, blocos, emp, politica, conf, mil, energia, rel, trade, prod, minerais, exporta, importa, nota };
@@ -1601,9 +1784,96 @@
     return head + corpo + acoes;
   }
 
+  /* Conteúdo do painel da rota. cartao: versão curta, no cartão do celular. Só o que está no data.js: valor em bens, ano
+     e quem declarou (exportador, importador ou espelho), a parte nas exportações da origem (sempre pela declaração do
+     exportador, no ano dela) e por que a seta aparece. Produto da rota fica para a A-40. */
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const oPais = n => { const a = { do: 'o', da: 'a', dos: 'os', das: 'as' }[prepDe(n)]; return a ? `${a} ${n}` : n; };   // "o Brasil", "Angola"
+  const doPais = n => `${prepDe(n)} ${n}`;                                                                                  // "do Brasil", "de Angola"
+  const peloPais = n => `${{ do: 'pelo', da: 'pela', dos: 'pelos', das: 'pelas' }[prepDe(n)] || 'por'} ${n}`;            // "pelo Brasil", "por Angola"
+  const pctTxt = v => v < 0.1 ? 'menos de 0,1%' : `${nf(v, v < 10 ? 1 : 0)}%`;
+  // verbo no plural para "os Estados Unidos", "as Filipinas": vb(n, 'declara') -> 'declaram'
+  const vb = (n, verbo) => ['dos', 'das'].includes(prepDe(n)) ? verbo + 'm' : verbo;
+  const flagImg = a2 => `<img src="https://flagcdn.com/w80/${a2.toLowerCase()}.png" alt="" onerror="this.remove()">`;
+  function rotaTextos(r) {
+    const o = r.o.nome, d = r.d.nome, ex = r.doExp;
+    const quem = r.seta.doExportador ? `declarado ${peloPais(o)}, que ${vb(o, 'exporta')}` : `declarado ${peloPais(d)}, que ${vb(d, 'importa')}`;
+    // espelho: o país da lista não declara, e o valor é o do parceiro
+    const espelho = !r.espelho ? '' : r.seta.doExportador
+      ? `Valor de espelho: ${oPais(d)} não ${vb(d, 'declara')} seu comércio ao WITS, então vale o que ${oPais(o)} ${vb(o, 'declara')} ter vendido.`
+      : `Valor de espelho: ${oPais(o)} não ${vb(o, 'declara')} seu comércio ao WITS, então vale o que ${oPais(d)} ${vb(d, 'declara')} ter comprado.`;
+    // a parte nas exportações da origem sai da declaração do exportador, com o total dele no mesmo arquivo e no mesmo ano
+    let parte = null, nota = '', semParte = '', semParteCurto = '';
+    if (ex && ex.pct != null) {
+      parte = ex.pct;
+      nota = ex === r.seta
+        ? `O valor desta rota dividido pelo total que ${oPais(o)} ${vb(o, 'declara')} ter exportado para o mundo em ${ex.ano}.`
+        : `Pela declaração ${doPais(o)}, que dá ${usd(ex.v)} para esta rota em ${ex.ano}, dividida pelo total que ${oPais(o)} ${vb(o, 'declara')} ter exportado para o mundo no mesmo ano.`;
+    } else if (!r.o.ano.parc) {
+      semParte = `${cap(oPais(o))} não ${vb(o, 'declara')} seu comércio ao WITS nos anos que o Atlas consulta. Sem o total das exportações ${doPais(o)} na mesma fonte e no mesmo ano, a parte não é calculada.`;
+      semParteCurto = `${o} não ${vb(o, 'declara')} ao WITS`;
+    } else if (!ex) {
+      semParte = `A declaração ${doPais(o)} ao WITS não traz exportações para ${oPais(d)}. Sem ela, a parte não é calculada.`;
+      semParteCurto = `${o} não ${vb(o, 'declara')} esta rota`;
+    } else {
+      semParte = `O total das exportações ${doPais(o)} não está no arquivo do WITS. Sem ele, a parte não é calculada.`;
+      semParteCurto = 'falta o total na fonte';
+    }
+    // a outra declaração do mesmo par, quando existe: cada país registra o seu lado, com regras e prazos próprios.
+    // Com a seta do importador, a do exportador já aparece na nota da parte (quando há parte).
+    const outra = r.seta.doExportador ? r.doImp : ex && ex.pct == null ? ex : null;
+    const outraTxt = !outra || outra === r.seta ? ''
+      : outra.doExportador ? `${cap(oPais(o))} ${vb(o, 'declara')} ${usd(outra.v)} (${outra.ano}) para a mesma rota.`
+      : `${cap(oPais(d))} ${vb(d, 'declara')} ${usd(outra.v)} (${outra.ano}) para a mesma rota.`;
+    return { quem, espelho, parte, nota, semParte, semParteCurto, outraTxt };
+  }
+  function rotaHTML(r, cartao) {
+    const o = r.o.nome, d = r.d.nome, t = rotaTextos(r), f = fonteDe('Rotas de comércio, parceiros e setores exportados');
+    const marca = r.espelho ? ' <span class="rota-marca">Espelho</span>' : '';
+    const sub = `<i class="rota-sw linha" aria-hidden="true"></i>Rota de comércio · só bens`;
+    if (cartao) {
+      const exAno = r.doExp && r.doExp !== r.seta ? ` (declaração ${doPais(o)}, ${r.doExp.ano})` : '';
+      return `<div class="mc-head"><div class="mc-nome"><h2>${esc(o)} → ${esc(d)}</h2><div class="sub rota-sub">${sub}${q('rotas')}</div></div>
+          <button type="button" class="mc-fechar" data-mc-fechar title="Fechar (Esc)" aria-label="Fechar a rota: ${esc(o)} para ${esc(d)}">✕</button></div>
+        <p class="mc-linha"><b>${usd(r.v)}</b> <span class="yr">${r.ano}</span>${marca} · ${esc(t.quem)}</p>
+        <p class="mc-linha">${t.parte != null ? `<b>${pctTxt(t.parte)}</b> das exportações ${esc(doPais(o))}${esc(exAno)}`
+          : `Parte nas exportações ${esc(doPais(o))}: <span class="muted">sem número (${esc(t.semParteCurto)})</span>`}</p>
+        ${t.espelho ? `<p class="zona-fonte">${esc(t.espelho)}</p>` : ''}
+        <p class="zona-fonte">${f ? esc(f.f) : 'UN Comtrade, via WITS (Banco Mundial)'}</p>
+        <div class="rota-perfis">${[r.o, r.d].map(p => `<button type="button" class="btn mc-perfil" data-rota-pais="${p.a2}" aria-label="Ver o perfil do país: ${esc(p.nome)}">Perfil: ${esc(p.nome)}</button>`).join('')}</div>`;
+    }
+    const ponta = (p, cls, papel) => `<div class="rota-ponta">${flagImg(p.a2)}<span><small><i class="rota-sw ${cls}" aria-hidden="true"></i>${papel}</small><b>${esc(p.nome)}</b></span></div>`;
+    const motivos = [
+      r.naExp ? `Entre os ${PARC_MAX} maiores destinos das exportações ${doPais(o)}.` : '',
+      r.naImp ? `Entre as ${PARC_MAX} maiores origens das importações ${doPais(d)}.` : '',
+      r.posMundo ? `${r.posMundo}ª das ${ROTAS_MUNDO} maiores rotas do mundo, que aparecem sem país selecionado.` : '',
+    ].filter(Boolean);
+    const parte = t.parte != null
+      ? `<div class="meter"><div class="meter-top"><span class="name">de tudo o que ${esc(oPais(o))} ${vb(o, 'exporta')} em bens</span><span class="val">${pctTxt(t.parte)}</span></div>
+          <div class="track"><span class="fill" style="width:${Math.max(0.6, t.parte).toFixed(1)}%;background:var(--flow-out)"></span></div></div>
+          <div class="sub2">${esc(t.nota)}</div>`
+      : `<p class="sub2"><span class="muted">Sem número.</span> ${esc(t.semParte)}</p>`;
+    return `<div class="p-head"><div><h2>${esc(o)} → ${esc(d)}</h2><div class="sub rota-sub">${sub}</div></div>
+        <button type="button" class="p-close" data-close title="Fechar (Esc)" aria-label="Fechar">✕</button></div>
+      <div class="rota-pontas">${ponta(r.o, 'out', 'Origem · exporta')}<span class="rota-seta" aria-hidden="true">→</span>${ponta(r.d, 'in', 'Destino · importa')}</div>
+      <p class="rota-frase">Bens que ${esc(oPais(o))} ${vb(o, 'vende')} ${esc('para ' + oPais(d))}: exportação ${esc(doPais(o))} e importação ${esc(doPais(d))}.</p>
+      <div class="sec"><h3>Valor em bens <span class="yr">${r.ano}</span>${q('rotas')}</h3>
+        <div class="rota-valor"><b>${usd(r.v)}</b>${marca}</div>
+        <div class="sub2">${esc(cap(t.quem))}.</div>
+        ${t.espelho ? `<div class="sub2">${esc(t.espelho)}</div>` : ''}
+        ${t.outraTxt ? `<div class="sub2">${esc(t.outraTxt)} Cada país registra o comércio do seu lado, com regras e prazos próprios, e os dois valores podem diferir.</div>` : ''}</div>
+      <div class="sec"><h3>Parte nas exportações ${esc(doPais(o))}${t.parte != null ? ` <span class="yr">${r.doExp.ano}</span>` : ''}</h3>${parte}</div>
+      ${motivos.length ? `<div class="sec"><h3>Por que esta seta aparece</h3><ul class="rota-motivos">${motivos.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
+      <p class="zona-fonte">Fonte: ${f ? fonteLink(f) : 'UN Comtrade, via WITS (Banco Mundial)'}. Só bens, sem serviços. A seta liga o centro aproximado de cada país: não é o trajeto de navio ou avião.</p>
+      <div class="zona-acoes">${[r.o, r.d].map(p => `<button type="button" class="btn" data-rota-pais="${p.a2}">Ver o perfil do país: ${esc(p.nome)}</button>`).join('')}
+        <button type="button" class="btn btn-sec" data-close>Voltar ao globo</button></div>`;
+  }
+
   function rightHTML() {
     const zona = zonaAberta();
     if (zona) return `<section class="zona-painel" aria-label="Zona de conflito: ${esc(zona.nome)}">${zonaHTML(zona, false)}</section>`;
+    const rota = rotaAberta();
+    if (rota) return `<section class="rota-painel" aria-label="Rota de comércio: ${esc(rota.o.nome)} para ${esc(rota.d.nome)}">${rotaHTML(rota, false)}</section>`;
     if (!state.sel) return blocoHTML() + rankingHTML();
     const { p, nome } = state.sel;
     if (!p) {
@@ -1631,18 +1901,20 @@
       box.innerHTML = paisCelularHTML(); mostrarAbaAtiva();
     }
     else { rkRolagem = null; box.replaceChildren(); }
-    if ((state.sel && state.sel.p) || state.conflito) box.scrollTop = 0;
+    if ((state.sel && state.sel.p) || state.conflito || state.rota) box.scrollTop = 0;
     renderCartao();
     layoutGlobe();
   }
 
   /* Cartão do país (celular): o resultado de tocar num país na tela Globo. Fica logo acima da barra de abas.
      O CSS só o mostra na tela Globo e fora da apresentação; aqui ele só é preenchido ou escondido. */
-  // O cartão mostra o país tocado ou a zona de conflito tocada (as duas coisas nunca ficam abertas juntas).
-  const cartaoAberto = () => mobile.matches && tela === 'globo' && (!!state.sel || !!zonaAberta()) && !ap;
+  // O cartão mostra o país tocado, a zona de conflito tocada ou a rota tocada (nunca duas delas juntas).
+  const cartaoAberto = () => mobile.matches && tela === 'globo' && (!!state.sel || !!zonaAberta() || !!rotaAberta()) && !ap;
   function cartaoHTML() {
     const zona = zonaAberta();
     if (zona) return zonaHTML(zona, true);
+    const rota = rotaAberta();
+    if (rota) return rotaHTML(rota, true);
     const { p, nome } = state.sel;
     const fechar = `<button type="button" class="mc-fechar" data-mc-fechar title="Fechar (Esc)" aria-label="Fechar o resumo de ${esc(nome)}">✕</button>`;
     if (!p) {
@@ -1664,11 +1936,11 @@
   function renderCartao() {
     const box = $('#mobile-cartao');
     if (!box) return;
-    const zona = zonaAberta(), mostrar = mobile.matches && (!!state.sel || !!zona);
+    const zona = zonaAberta(), rota = !zona && rotaAberta(), mostrar = mobile.matches && (!!state.sel || !!zona || !!rota);
     if (mostrar) box.innerHTML = cartaoHTML();
     else box.replaceChildren();
     box.hidden = !mostrar;
-    box.setAttribute('aria-label', zona ? 'Zona de conflito' : 'Resumo do país');
+    box.setAttribute('aria-label', zona ? 'Zona de conflito' : rota ? 'Rota de comércio' : 'Resumo do país');
   }
   // "Ver o perfil completo": a página do país, com o cartão como origem do "voltar".
   function abrirPerfil() {
@@ -1713,8 +1985,8 @@
       $('#left').insertAdjacentHTML('afterbegin', '<h2 class="mobile-titulo">Camadas</h2>');
       $('#topbar').insertAdjacentHTML('afterbegin', '<h2 class="mobile-titulo">Mais</h2>');
       $('#mobile-cartao').addEventListener('click', e => {
-        const zp = e.target.closest('[data-zona-pais]');
-        if (zp) abrirPaisDaZona(zp.dataset.zonaPais);
+        const zp = e.target.closest('[data-zona-pais],[data-rota-pais]');
+        if (zp) abrirPaisDaZona(zp.dataset.zonaPais || zp.dataset.rotaPais);
         else if (e.target.closest('[data-mc-perfil]')) abrirPerfil();
         else if (e.target.closest('[data-mc-fechar]')) fecharCartao();
       });
@@ -1774,7 +2046,7 @@
   function irTela(destino, substituir = false) {
     if (destino === tela) return;
     mostrarTela(destino);
-    if (state.sel || state.conflito) select(null, { substituir });
+    if (state.sel || state.conflito || state.rota) select(null, { substituir });
     else { renderRight(); syncHash(substituir); }
     if (telasDeMais.has(destino)) $(`#${destino} [data-mobile-voltar]`).focus({ preventScroll: true });
   }
@@ -2229,6 +2501,10 @@
     const q = [], p = state.sel && state.sel.p;
     if (p) q.push('pais=' + p.a2);
     else if (state.conflito) q.push('conflito=' + encodeURIComponent(state.conflito));   // painel da zona (no celular, o cartão sobre o globo)
+    else if (state.rota) {   // painel da rota (no celular, o cartão sobre o globo); setas: de que país eram as setas no globo
+      q.push(`rota=${state.rota.de}-${state.rota.para}`);
+      if (state.rota.setas) q.push('setas=' + state.rota.setas);
+    }
     if (state.layer !== LAYER_PADRAO) q.push('camada=' + state.layer);
     if (state.rk) q.push('ranking=' + state.rk);   // só quando o ranking foi trocado nele mesmo (difere da camada)
     if (state.bloco) q.push('bloco=' + state.bloco);
@@ -2253,6 +2529,13 @@
     if (substituir) history.replaceState(history.state, '', urlDe(h));   // mantém os dados da tela do celular
     else history.pushState(mobile.matches ? dadosDaTela() : null, '', urlDe(h));
   }
+  // Rota do link: os dois códigos têm de ser países do Atlas com essa rota nos dados; setas só vale se for uma das pontas.
+  function rotaDoLink(q) {
+    const m = /^([a-z]{2})-([a-z]{2})$/i.exec(q.get('rota') || '');
+    if (!m) return null;
+    const de = m[1].toUpperCase(), para = m[2].toUpperCase(), r = rotaDados(de, para, (q.get('setas') || '').toUpperCase() || null);
+    return r ? { de, para, setas: r.setas } : null;
+  }
   // Lê o hash e põe a tela nesse estado. Valor desconhecido é ignorado (cai no padrão).
   function applyHash() {
     const q = new URLSearchParams(location.hash.slice(1));
@@ -2267,6 +2550,8 @@
     const p = abrirPais ? pais : null;
     // zona de conflito do link: só sem país e, no celular, na tela Globo (é o cartão sobre o globo)
     const zonaPedida = !pais && !territorio && (!mobile.matches || destino === 'globo') ? zonaDoId(q.get('conflito')) : null;
+    // rota do link (#rota=BR-CN, com &setas=BR opcional): mesma regra da zona; com as duas no link, vale a zona
+    const rotaPedida = !pais && !territorio && (!mobile.matches || destino === 'globo') ? rotaDoLink(q) : null;
     const cartaoAntes = cartaoAberto();
     const vs = (q.get('vs') || '').toUpperCase();
     const camada = q.get('camada');
@@ -2300,12 +2585,15 @@
       const zona = zonaPedida && state.show.conf ? zonaPedida : null;
       state.conflito = zona ? zonaId(zona) : null;
       if (!zona) zonaVoada = null;
+      state.rota = !zona && rotaPedida ? rotaPedida : null;
+      if (!state.rota) rotaVoada = null;
       renderLeft(); renderLegend(); renderRight(); repaint(); updateOverlays();
     } finally { restaurando = false; }
     // link com zona (ao carregar, ou voltar e avançar do navegador): a câmera vai até ela uma vez
     if (state.conflito && globe && zonaVoada !== state.conflito) voarZona(zonaAberta());
+    if (state.rota && globe && rotaVoada !== idRota(state.rota)) voarRota(rotaAberta());
     // "Voltar" do navegador a partir do cartão: fecha o cartão como o botão de fechar, na visão geral.
-    if (cartaoAntes && !state.sel && !state.conflito && tela === 'globo' && globe) globe.pointOfView(home(), 900);
+    if (cartaoAntes && !state.sel && !state.conflito && !state.rota && tela === 'globo' && globe) globe.pointOfView(home(), 900);
     if (aguardaMapa) return;
     // No computador, preserva a rota recebida de um celular, sem aplicá-la aos painéis.
     const rotaDesktop = q.has('tela') ? destino : null;
@@ -2345,7 +2633,7 @@
   function setBloco(id, fecharPais = false) {
     state.bloco = blocoById.has(id) ? id : null;
     $('#bloco').value = state.bloco || '';
-    if (fecharPais && state.bloco && (state.sel || state.conflito)) { select(null); return; }   // select repinta, redesenha e grava o link
+    if (fecharPais && state.bloco && (state.sel || state.conflito || state.rota)) { select(null); return; }   // select repinta, redesenha e grava o link
     repaint(); renderRight();
     syncHash();
   }
@@ -2391,9 +2679,10 @@
     else if (e.target.closest('[data-mobile-voltar]')) voltarTela();
   });
   $('#right').addEventListener('click', e => {
-    const b = e.target.closest('[data-sel],[data-tab],[data-close],[data-rk-todos],[data-cartao],[data-bloco-limpar],[data-zona-pais]');
+    const b = e.target.closest('[data-sel],[data-tab],[data-close],[data-rk-todos],[data-cartao],[data-bloco-limpar],[data-zona-pais],[data-rota],[data-rota-pais]');
     if (!b) return;
-    if (b.dataset.zonaPais) abrirPaisDaZona(b.dataset.zonaPais);
+    if (b.dataset.zonaPais || b.dataset.rotaPais) abrirPaisDaZona(b.dataset.zonaPais || b.dataset.rotaPais);
+    else if (b.dataset.rota) { const [de, para] = b.dataset.rota.split('-'); abrirRota(de, para, b.dataset.setas, { voar: true }); }
     else if (b.hasAttribute('data-bloco-limpar')) setBloco(null);
     else if (b.hasAttribute('data-cartao')) baixarCartao(b);
     else if (b.hasAttribute('data-rk-todos')) {
@@ -2543,7 +2832,7 @@
     }
     if (!$('#historias').hidden) alternarHistorias(false);
     else if (!$('#fontes').hidden) { $('#fontes').hidden = true; $('#btn-fontes').setAttribute('aria-pressed', 'false'); }
-    else if (state.sel || state.conflito) select(null);
+    else if (state.sel || state.conflito || state.rota) select(null);
   });
 
   /* ------------------------------------------------------- modo apresentação
@@ -2706,7 +2995,7 @@
     if (!passos) { apAviso('A história é inválida ou não tem passos válidos.'); return false; }
 
     // como estava antes, para voltar igual ao sair
-    const antes = { bloco: state.bloco, layer: state.layer, sel: state.sel, conflito: state.conflito, tab: state.tab, cmp: state.cmp, show: { ...state.show }, spin: state.spin,
+    const antes = { bloco: state.bloco, layer: state.layer, sel: state.sel, conflito: state.conflito, rota: state.rota, tab: state.tab, cmp: state.cmp, show: { ...state.show }, spin: state.spin,
       rkTodos: state.rkTodos, rk: state.rk, pov: globe.pointOfView(), hash: semHistoria(location.hash), foco: document.activeElement };
     fecharLista(); campo.blur(); apMsg.hidden = true;
     if (!apBox.firstChild) {
@@ -2747,6 +3036,7 @@
         state.layer = a.layer; state.rk = a.rk; state.show = a.show; state.rkTodos = a.rkTodos; state.bloco = a.bloco;
         select(a.sel ? a.sel.feat : null, { fly: false });
         state.conflito = a.conflito; zonaVoada = a.conflito;   // a zona aberta antes da história volta, sem voo (a câmera volta abaixo)
+        state.rota = a.rota; rotaVoada = idRota(a.rota);       // a rota também
         state.tab = a.tab; state.cmp = a.cmp;
         renderLeft(); renderLegend(); renderRight(); repaint(); updateOverlays();
         globe.pointOfView(a.pov, 900);
@@ -2871,11 +3161,13 @@
   let quemAbriu = null;
   const dataBR = iso => iso.split('-').reverse().join('/');
   function abrirConceito(k, botao) {
-    const c = CONCEITOS[k]; if (!c) return;
+    const c = CONCEITOS[k], a = !c && AJUDA[k]; if (!c && !a) return;
     quemAbriu = botao || null;
     const box = $('#conceito');
-    box.innerHTML = `<div class="c-head"><h2 id="conceito-t">${esc(c.titulo)}</h2>
-        <button type="button" class="p-close" data-fecha-conceito aria-label="Fechar explicação">✕</button></div>
+    const cabeca = `<div class="c-head"><h2 id="conceito-t">${esc((c || a).titulo)}</h2>
+        <button type="button" class="p-close" data-fecha-conceito aria-label="Fechar explicação">✕</button></div>`;
+    if (a) box.innerHTML = cabeca + a.corpo();
+    else box.innerHTML = `${cabeca}
       <h3>O que mede</h3><p>${esc(c.oQueMede)}</p>
       <h3>Como ler</h3><p>${esc(c.comoLer)}</p>
       <h3>Limites</h3><p>${esc(c.limites)}</p>
@@ -2930,5 +3222,5 @@
   }).then(applyHash);   // com o globo pronto: destaca o país do link e voa até ele
   addEventListener('popstate', applyHash);
 
-  window.__atlas = { state, select: selectA2, setLayer, setRanking, apresentar, cartao, entregarCartao, paisNoPonto, paisEm };   // atalho para depurar no console
+  window.__atlas = { state, select: selectA2, setLayer, setRanking, apresentar, cartao, entregarCartao, paisNoPonto, paisEm, abrirRota, arcoNoPonto };   // atalho para depurar no console
 })();
