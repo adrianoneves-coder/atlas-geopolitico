@@ -237,7 +237,8 @@ button, input, select { font: inherit; color: inherit; }
 .meter-top .val { font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
 .meter-top .val i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .track { position: relative; height: 8px; border-radius: 5px; background: rgba(255,255,255,.08); }
-.track.div { background: linear-gradient(90deg, #f08f8f, #d03b3b 22%, #383835 50%, #3987e5 78%, #9ec5f4); }
+/* régua divergente dos medidores: --escala-div vem da aparência escolhida (app.js); o valor de reserva é a do Escuro */
+.track.div { background: var(--escala-div, linear-gradient(90deg, #f08f8f, #d03b3b 22%, #383835 50%, #3987e5 78%, #9ec5f4)); }
 .track .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; }
 .track .mark {
   position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%;
