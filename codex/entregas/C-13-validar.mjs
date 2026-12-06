@@ -50,8 +50,10 @@ for (const [id, regra] of Object.entries(recortes)) {
   const m12 = c.mortes12m;
   if (m12) {
     contagem.mortes += id !== extras ? 1 : 0;
-    if (![m12.best, m12.low, m12.high, c.civis12m].every(inteiro) || m12.low > m12.best ||
-        m12.best > m12.high || c.civis12m > m12.best) aviso(id, 'mortes, civis ou intervalo inválidos');
+    const faixaInconsistente = m12.low > m12.best || m12.best > m12.high;
+    if (![m12.best, m12.low, m12.high, c.civis12m].every(inteiro)) aviso(id, 'mortes ou civis inválidos');
+    if (faixaInconsistente !== (m12.faixaInconsistente === true) || (faixaInconsistente && !obs)) aviso(id, 'intervalo fora de ordem sem registro');
+    if (c.civis12m > m12.best && !obs) aviso(id, 'civis acima do total sem registro');
     if (!mes(c.ate) || m12.periodo !== deslocarMes(c.ate, -11) + ' a ' + c.ate || m12.base !== 'candidato') aviso(id, 'período móvel de 12 meses inválido');
   } else if (!obs || c.civis12m != null) aviso(id, 'mortes nulas sem motivo ou civis avulsos');
 
@@ -102,12 +104,14 @@ for (const [id, regra] of Object.entries(recortes)) {
     if (!c.acd.length && !obs) aviso(id, 'ausência de partes sem motivo');
   } else if (!obs) aviso(id, 'partes ausentes sem motivo');
 
-  if (!Array.isArray(c.deslocados) || new Set(c.deslocados.map(p => p.pais)).size !== paises.length) {
+  const paisesCuradoria = c.paisesCuradoria || [];
+  if (!paisesCuradoria.length || paisesCuradoria.some(x => !paises.includes(x))) aviso(id, 'países da curadoria ausentes da cobertura');
+  if (!Array.isArray(c.deslocados) || new Set(c.deslocados.map(p => p.pais)).size !== paisesCuradoria.length) {
     aviso(id, 'falta linha do ACNUR por país');
   } else {
     if (c.deslocados.some(p => p.ano != null)) contagem.deslocados += id !== extras ? 1 : 0;
     for (const p of c.deslocados) {
-      if (!paises.includes(p.pais) || !a2.has(p.pais) || !url(p.url) ||
+      if (!paisesCuradoria.includes(p.pais) || !a2.has(p.pais) || !url(p.url) ||
           ((p.refugiados !== null || p.internos !== null) && (!ano(p.ano) || !leitura(p.lidoEm))) ||
           [p.refugiados, p.internos].some(n => n != null && !inteiro(n)) ||
           ([p.refugiados, p.internos].includes(null) && !temObs(p.observacao))) aviso(id, 'linha do ACNUR inválida para ' + p.pais);

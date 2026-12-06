@@ -12,7 +12,7 @@ const UCDP = 'https://ucdp.uu.se/downloads/';
 const ACNUR = 'https://api.unhcr.org/population/v1/population/';
 const LICENCA = 'https://creativecommons.org/licenses/by/4.0/';
 const ARTIGO = 'Davies, S., Pettersson, T. e Öberg, M. (2026). Organized violence 1989–2025, and violent political protests. Journal of Peace Research. https://doi.org/10.1093/jopres/xjag046';
-const CITA_CAND = 'Hegre, H., Croicu, M., Eck, K. e Högbladh, S. (2020). Introducing the UCDP Candidate Events Dataset. Research & Politics. https://doi.org/10.1177/2053168020931304';
+const CITA_CAND = 'Hegre, H., Croicu, M., Eck, K. e Högbladh, S. (2020). Introducing the UCDP Candidate Events Dataset. Research & Politics. https://doi.org/10.1177/2053168020935257';
 const CAND_BOOK = UCDP + 'candidateged/ucdp-candidate-codebook1.5.pdf';
 const fixa = (nome, zip, book, citacao) => ({ nome, url: UCDP + zip, codebook: UCDP + book, versao: '26.1', licenca: LICENCA, citacao: [ARTIGO, citacao] });
 const FONTES = {
@@ -165,16 +165,35 @@ function somar(total, x) {
   for (const k of Object.keys(total)) total[k] += x[k];
 }
 
-function lerEventos(texto, candidato) {
-  const codigos = {}, mensal = {}, malhas = {}, local = {};
+const COLUNAS = ['relid', 'id', 'conflict_new_id', 'type_of_violence', 'deaths_civilians', 'date_start', 'country_id',
+  'best', 'low', 'high', 'country', 'conflict_name', 'conflict_dset_id', 'latitude', 'longitude'];
+
+function* eventosValidos(texto) {
   let linhas = 0;
   for (const r of csv(texto)) {
-    if (!linhas++ && !['conflict_new_id', 'type_of_violence', 'deaths_civilians', 'date_start', 'country_id', 'best', 'low', 'high'].every(k => k in r)) {
-      throw new Error('Colunas de eventos do UCDP ausentes.');
-    }
+    if (!linhas++ && !COLUNAS.every(k => k in r)) throw new Error('Colunas de eventos do UCDP ausentes.');
     const id = inteiro(r.conflict_new_id), cid = inteiro(r.country_id), mes = r.date_start.slice(0, 7);
     if (id == null || cid == null || !/^\d{4}-(0[1-9]|1[0-2])$/.test(mes)) continue;
-    if (!CURADOS.has(id) && cid !== 652 && !CAXEMIRA.test(r.conflict_name)) continue;
+    if (CURADOS.has(id) || cid === 652 || CAXEMIRA.test(r.conflict_name)) yield r;
+  }
+  if (!linhas) throw new Error('Arquivo de eventos vazio.');
+}
+
+function lerCandidatos(texto) {
+  return [...eventosValidos(texto)].map(r => Object.fromEntries(COLUNAS.map(k => {
+    const valor = r[k];
+    if (k === 'date_start') return [k, valor.slice(0, 7)];
+    if ((k === 'latitude' || k === 'longitude') && valor.trim() && Number.isFinite(Number(valor))) {
+      return [k, String(Math.floor(Number(valor)))];
+    }
+    return [k, valor];
+  })));
+}
+
+function lerEventos(linhas, candidato) {
+  const codigos = {}, mensal = {}, malhas = {}, local = {};
+  for (const r of linhas) {
+    const id = Number(r.conflict_new_id), cid = Number(r.country_id), mes = r.date_start.slice(0, 7);
     local[cid] = r.country;
     const tipo = Number(r.type_of_violence);
     const meta = codigos[id] ||= { tipos: {}, paises: [] };
@@ -201,7 +220,6 @@ function lerEventos(texto, candidato) {
     const grade = mapa[celula] ||= { best: 0, eventos: 0 };
     somar(grade, v);
   }
-  if (!linhas) throw new Error('Arquivo de eventos vazio.');
   return { codigos, mensal, malhas, local };
 }
 
@@ -251,16 +269,17 @@ async function candidatos(obter, limite) {
     obter('catalogo-historico', UCDP + 'olddw.html', b => hrefs(b.toString('utf8'))),
   ]);
   const versoes = [...new Map(sites.flatMap(s => s.dados || []).map(v => [v.url, v])).values()];
-  const porMes = new Map(), fontes = [], falhas = [];
+  const porMes = new Map(), fontes = [], falhas = [], lotes = [];
   const fimAno = Number(limite.slice(0, 4));
   const ultimoMes = Number(limite.slice(5));
   async function ler(v) {
-    const r = await obter('cand-' + v.versao, v.url, b => lerEventos(b.toString('utf8'), true));
+    const r = await obter('lote-cand-' + v.versao, v.url, b => lerCandidatos(b.toString('utf8')));
     if (!r.dados) { falhas.push(v.versao + ': ' + r.erro); return false; }
     fontes.push({ versao: v.versao, url: v.url, lidoEm: r.lidoEm, bytes: r.bytes, ...(r.aviso ? { aviso: r.aviso } : {}) });
+    lotes.push({ ...v, eventos: r.dados });
     for (let m = v.acumulado ? 1 : v.mes; m <= v.mes; m++) {
       const mes = v.ano + '-' + String(m).padStart(2, '0');
-      porMes.set(mes, { dados: r.dados, versao: v.versao });
+      porMes.set(mes, { versao: v.versao });
     }
     return true;
   }
@@ -275,6 +294,13 @@ async function candidatos(obter, limite) {
       if (!porMes.has(mes)) await ler(v);
     }
   }
+  const registros = new Map();
+  for (const lote of lotes.sort((a, b) => a.ano - b.ano || a.mes - b.mes)) for (const r of lote.eventos) {
+    const chave = r.relid || r.id;
+    if (chave && porMes.has(r.date_start)) registros.set(chave, r);
+  }
+  const dados = lerEventos(registros.values(), true);
+  for (const mes of porMes.values()) mes.dados = dados;
   return { porMes, fontes, falhas, sites };
 }
 
@@ -338,12 +364,12 @@ export async function mapaContornos(baseAtlas) {
 
 function distanciaAnel(anel, lat, lng) {
   let dentro = false, d2 = Infinity;
-  const local = x => ((x - lng + 540) % 360) - 180;
+  let anterior = ((anel[0][0] - lng + 540) % 360) - 180;
   for (let i = 1; i < anel.length; i++) {
     const a = anel[i - 1], b = anel[i];
-    const x = local(a[0]), y = a[1] - lat;
-    const xb = local(b[0]), yb = b[1] - lat;
-    if (Math.abs(xb - x) > 180) continue;
+    const x = anterior, y = a[1] - lat;
+    anterior += ((b[0] - a[0] + 540) % 360) - 180;
+    const xb = anterior, yb = b[1] - lat;
     const dx = xb - x, dy = yb - y, comprimento = dx * dx + dy * dy;
     const t = comprimento ? Math.max(0, Math.min(1, -(x * dx + y * dy) / comprimento)) : 0;
     d2 = Math.min(d2, (x + t * dx) ** 2 + (y + t * dy) ** 2);
@@ -396,25 +422,29 @@ function montarConflito(chave, regra, ctx) {
   const obs = [];
   const confirmadas = codigosDa(fontesMeta);
   const sib = new Set();
-  const atuais = chave === 'siria' ? [...new Set([...cand.porMes]
-    .filter(([m]) => m >= '2026-01').map(([, v]) => v.dados))] : [];
-  for (const b of atuais) for (const [id, m] of Object.entries(b.codigos)) {
-    if (!CURADOS.has(Number(id)) && m.paises.includes(652)) sib.add(Number(id));
+  if (chave === 'siria') for (const [mes, lote] of cand.porMes) {
+    if (mes < '2026-01') continue;
+    for (const item of Object.keys(lote.dados.mensal[mes] || {})) {
+      const [id, pais] = item.split(':').map(Number);
+      if (pais === 652 && !regra.ucdp.includes(id)) sib.add(id);
+    }
   }
-  if (chave === 'siria' && atuais.some(b => b.codigos[506]?.paises.includes(652))) sib.add(506);
   const cax = chave === 'caxemira' ? [...confirmadas].filter(id => fontesMeta.some(b =>
     Object.values(b?.codigos[id]?.tipos || {}).some(t => t.nomes.some(n => CAXEMIRA.test(n))))) : [];
   const codigos = new Set([...regra.ucdp, ...sib, ...cax].sort(ordem));
   const aceita = (id, cid) => id === 506 && regra.recorte506 ? cid === regra.recorte506 : !sib.has(id) || cid === 652;
   if (!codigos.size) obs.push('Nenhum código confirmado para este recorte nas bases abertas.');
   if (chave === 'caxemira' && cax.length) obs.push('A correspondência buscada foi India: Kashmir no GED. O rótulo da curadoria cita Índia e Paquistão. O recorte não inclui automaticamente outros códigos interestatais.');
-  if (chave === 'siria') obs.push('Códigos adicionais com eventos na Síria no candidato de 2026: ' + [...sib].sort(ordem).join(', ') + '. As parcelas adicionais usam apenas country_id 652. Códigos de outros recortes continuam nos respectivos conflitos.');
+  if (chave === 'siria') obs.push('Códigos adicionais com eventos na Síria no candidato de 2026: ' + [...sib].sort(ordem).join(', ') + '. As parcelas adicionais usam apenas country_id 652. A parcela síria de um código também exibido em outro recorte se sobrepõe ao total daquele conflito.');
   if (regra.recorte506) obs.push('O código 506 usa apenas eventos com country_id ' + regra.recorte506 + '.');
   const seriesValem = [...codigos].some(id => confirmadas.has(id) || tabelas[1]?.dados?.porId?.[id]);
   const mortos = vazio();
   const tem12 = !!(seriesValem && ultimos.length && ultimos.every(m => cand.porMes.has(m)));
   if (tem12) for (const mes of ultimos) somar(mortos, mesTotal(mes, codigos, aceita, cand.porMes.get(mes).dados));
   else if (seriesValem) obs.push('Sem janela completa de 12 meses dos candidatos do UCDP.');
+  const faixaInconsistente = tem12 && (mortos.low > mortos.best || mortos.best > mortos.high);
+  if (faixaInconsistente) obs.push('As estimativas low, best e high agregadas da fonte estão fora de ordem. Os três valores foram preservados.');
+  if (tem12 && mortos.civis > mortos.best) obs.push('A contagem publicada de civis supera o total best agregado. Os dois valores foram preservados.');
   const anos = ged.dados && seriesValem
     ? Array.from({ length: 37 }, (_, i) => {
       const ano = 1989 + i;
@@ -459,15 +489,17 @@ function montarConflito(chave, regra, ctx) {
   const malhas = tem12 ? juntarMalhas(codigos, aceita, ultimos, cand.porMes, a2PorId) : null;
   const dentro = malhas?.filter(c => paises.some(p => perto(formas.get(p), c.lat, c.lng)));
   if (malhas && dentro.length < malhas.length) obs.push((malhas.length - dentro.length) + ' células ficaram fora dos contornos do Atlas com tolerância de 2°.');
-  const deslocados = paises.map(p => porPais.get(p)).filter(Boolean);
+  const deslocados = regra.paises.map(p => porPais.get(p)).filter(Boolean);
   const atual = dadosAtlas.paises.find(p => p.a2 === regra.paises[0])?.conf?.mortes ?? null;
   if (tem12 && atual > 0 && Math.abs(mortos.best - atual) / atual > 0.2) {
     obs.push('O total por códigos difere mais de 20% do Atlas para ' + regra.paises[0] + '. O Atlas reúne todos os conflitos no país e este recorte pode incluir eventos em outros países e usar outra janela.');
   } else if (atual == null) obs.push('O Atlas não exibe total comparável para ' + regra.paises[0] + '.');
   return {
     ucdp: [...codigos], ate, paises, paisesCuradoria: regra.paises,
+    ...(chave === 'siria' ? { sobreposicoes: [...sib].filter(id => CURADOS.has(id)) } : {}),
     mortes12m: tem12 ? { best: mortos.best, low: mortos.low, high: mortos.high,
-      periodo: ultimos[0] + ' a ' + ultimos.at(-1), base: 'candidato' } : null,
+      periodo: ultimos[0] + ' a ' + ultimos.at(-1), base: 'candidato',
+      ...(faixaInconsistente ? { faixaInconsistente: true } : {}) } : null,
     civis12m: tem12 ? mortos.civis : null,
     anual: anos, mensal, acd, manchas: dentro?.slice(0, 40) ?? null, deslocados,
     auditoria: cobertura.map(({ partes, ...c }) => ({ ...c, tabelasPartes: partes.map(p => p.tipoViolencia) })),
@@ -485,7 +517,7 @@ export async function coletar({ refresh = false, offline = false, amostra = fals
   const formas = await mapaContornos(dadosAtlas);
   const limite = deslocarMes(agora().slice(0, 7), -1);
   const [ged, acd, naoEstatal, unilateral, cand] = await Promise.all([
-    obter('ged-261', FONTES.ged.url, b => lerEventos(csvZip(b), false)),
+    obter('ged-261', FONTES.ged.url, b => lerEventos(eventosValidos(csvZip(b)), false)),
     obter('acd-261', FONTES.acd.url, b => lerPartes(csvZip(b), 1)),
     obter('nao-estatal-261', FONTES.naoEstatal.url, b => lerPartes(csvZip(b), 2)),
     obter('unilateral-261', FONTES.unilateral.url, b => lerPartes(csvZip(b), 3)),
@@ -498,10 +530,7 @@ export async function coletar({ refresh = false, offline = false, amostra = fals
   const a2PorId = mapaPaises(dadosAtlas, fontesMeta);
   const conhecidos = new Map(dadosAtlas.paises.map(p => [p.a2, p]));
   const relevantes = new Set(Object.values(CASOS).flatMap(c => c.paises));
-  for (const m of ultimos) for (const id of Object.keys(cand.porMes.get(m)?.dados.mensal[m] || {})) {
-    const a2 = a2PorId[id.split(':')[1]];
-    if (a2 && conhecidos.has(a2)) relevantes.add(a2);
-  }
+
   const porPais = new Map();
   const fila = [...relevantes].sort().map(p => conhecidos.get(p)).filter(Boolean);
   async function lerFila() {
