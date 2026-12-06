@@ -27,18 +27,6 @@ Pedido do dono em 2026-12-05: "vamos pensar em possibilidades antes de tomar dec
 - **Como testar:** abrir `?visual=N#camada=mapa&sem=nenhum` e `?visual=N#camada=corr&sem=nenhum` para N de 1 a 4, no computador e no celular.
 - **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão)
 
-### A-34 · Rotas: auditoria da África e o que cada seta significa
-- **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** 1.2
-É só diagnóstico, sem mudar o desenho das rotas. Uma primeira leitura do `data.js` já mostra o motivo principal: sem país selecionado, o globo desenha só os 60 maiores fluxos bilaterais do mundo. O menor deles é de US$ 62,8 bi, e a maior exportação bilateral de um país africano é de US$ 18,4 bi, então a África nunca aparece nessa visão. Com um país selecionado, os 50 países africanos têm parceiros; 13 deles só pelo que os parceiros declaram (espelho).
-- [x] Para 6 países africanos (pelo menos 2 deles com espelho), comparar o dado bruto do WITS em cache, os parceiros no `data.js` e o que o globo desenha. Separar ausência de dado, corte de cobertura, limiar de visualização e erro de desenho.
-- [x] Registrar o resultado numa nota em `docs/` dentro do PR: fonte, filtros (seis maiores parceiros por sentido, os 70 maiores fluxos do mundo e 60 deles desenhados) e anos.
-- [x] Propor de uma a três opções para a visão geral (por exemplo, os maiores fluxos de cada região), com o efeito no número de setas. Nenhuma é implementada aqui.
-- [x] Dizer o que um toque na rota pode mostrar com o dado que existe: origem → destino, sentido, valor, ano e fonte. Produto ou setor só com dado bilateral que sustente a associação. Seta ausente nunca vira "não exporta".
-- **Branch:** `loop/a-34-auditoria-rotas` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/62
-- **Resumo:** nota em `docs/rotas-auditoria.md`: a África some da visão geral por limiar (o 60º fluxo é de US$ 62,8 bi e o maior africano, de US$ 18,4 bi), quatro falhas de informação na seta e três opções para a visão geral.
-- **Como testar:** ler a nota; o resumo do topo tem as conclusões.
-- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão)
-
 ### A-39 · Conflitos: marcador, animação e painel do conflito
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
 Pedido do dono em 2026-12-05: os conflitos estão "muito simples" e "a animação está ruim". Este item usa só o dado que o Atlas já tem (UCDP: tipo, mortes e eventos em 12 meses, díades); a série e os focos vêm na A-41.
@@ -118,12 +106,14 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 mesclado em 2026-12-03
 - C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — PR 55 mesclado em 2026-12-05 (conferido pelo Claude sem achados, P-0009)
 - C-12 · O que passa em cada rota de comércio (pesquisa para a A-40, meta 1.2) — `codex/C-12-produtos-nas-rotas.md` — na fila (arquivo na main desde 2026-12-05, PR 61)
-- C-13 · Conflitos em detalhe: série, partes e manchas (pesquisa para a A-41, meta 1.2; ajuste para a lista aprovada no PR 64) — `codex/C-13-conflitos-detalhe.md` — na fila (arquivo na main desde 2026-12-05, PR 61)
+- C-13 · Conflitos em detalhe: série, partes e manchas (pesquisa para a A-41, meta 1.2) — `codex/C-13-conflitos-detalhe.md` — na fila (arquivo na main desde 2026-12-05, PR 61; ajustado à lista aprovada no PR 64, mesclado em 2026-12-05)
 
 ## Ideias
 
 Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até você mover para "Prontas".
 
+- Correção (revisão do Codex no PR 56, P-0010, depois do merge): em `atlas/tools/recentes.mjs`, uma data bem formada mas inexistente (mês 13) lança RangeError e derruba o verificador sem dizer o país e o indicador; na coleta, pode derrubar o bloco todo. Conferir se a data existe antes de converter, como faz o validador da C-11. (2026-12-05)
+- Correção (mesma revisão): a idade do "Mais recente" é medida pela data em que a resposta entrou no cache. Um valor lido há dois anos pode passar ao lado de outro lido hoje, com o cabeçalho anunciando a leitura nova para os dois. Medir a idade pela data da geração e guardar a data de leitura por indicador. (2026-12-05)
 - Conflitos: onde mostrar a violência do governo do Irã contra civis (o UCDP registra 19.895 mortes em 2026), que não faz parte do conflito Irã × Israel e EUA. Decisão do dono; a C-13 coleta em separado. (surgiu na curadoria de 2026-12-05)
 - Comparar mais de dois países.
 - Gargalos marítimos com a fatia do comércio mundial que passa por cada um.
@@ -145,6 +135,19 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-34 · Rotas: auditoria da África e o que cada seta significa
+- **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** 1.2
+É só diagnóstico, sem mudar o desenho das rotas. Uma primeira leitura do `data.js` já mostra o motivo principal: sem país selecionado, o globo desenha só os 60 maiores fluxos bilaterais do mundo. O menor deles é de US$ 62,8 bi, e a maior exportação bilateral de um país africano é de US$ 18,4 bi, então a África nunca aparece nessa visão. Com um país selecionado, os 50 países africanos têm parceiros; 13 deles só pelo que os parceiros declaram (espelho).
+- [x] Para 6 países africanos (pelo menos 2 deles com espelho), comparar o dado bruto do WITS em cache, os parceiros no `data.js` e o que o globo desenha. Separar ausência de dado, corte de cobertura, limiar de visualização e erro de desenho.
+- [x] Registrar o resultado numa nota em `docs/` dentro do PR: fonte, filtros (seis maiores parceiros por sentido, os 70 maiores fluxos do mundo e 60 deles desenhados) e anos.
+- [x] Propor de uma a três opções para a visão geral (por exemplo, os maiores fluxos de cada região), com o efeito no número de setas. Nenhuma é implementada aqui.
+- [x] Dizer o que um toque na rota pode mostrar com o dado que existe: origem → destino, sentido, valor, ano e fonte. Produto ou setor só com dado bilateral que sustente a associação. Seta ausente nunca vira "não exporta".
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/62
+- **Resumo:** nota em `docs/rotas-auditoria.md`: a África some da visão geral por limiar (o 60º fluxo é de US$ 62,8 bi e o maior africano, de US$ 18,4 bi), quatro falhas de informação na seta e três opções para a visão geral.
+- **Como testar:** ler a nota; o resumo do topo tem as conclusões.
+- **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão)
+- **Aprovado:** PR 62 mesclado em 2026-12-05
 
 ### A-37 · Atualização automática mensal dos dados
 - **Porte:** G · **Modelo:** Opus 5.5
