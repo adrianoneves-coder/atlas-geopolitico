@@ -55,50 +55,30 @@
   const divNeg = ramp(DIV_NEG), divPos = ramp(DIV_POS);
   const div = t => t < 0 ? divNeg(-t) : divPos(t);
 
-  /* Visual do globo (experimento da A-33): ?visual=1 a 4 no endereço troca o fundo, a atmosfera, o oceano, os contornos
-     e a cor da terra sem dado, para o dono comparar as opções. Sem o parâmetro (ou com valor desconhecido) vale o visual de
-     hoje. As paletas dos indicadores não mudam. O parâmetro fica na parte de busca do endereço, que o #hash do link não toca.
-     Cores escolhidas pela distância (ΔE 2000, com deuteranopia e protanopia simuladas) ao oceano, à terra e aos degraus
-     das camadas de Controle da corrupção e de Balança comercial. */
-  const VISUAL_ATUAL = { fundo: '#05070c', ceu: 'vendor/night-sky.png', atmosfera: '#4c8fe0', atmosferaAltura: 0.17,
-    oceano: '#0a1220', oceanoBrilho: '#0b1a33', contorno: '#0a1220', lado: 'rgba(10,18,32,0.75)', semDado: '#1b2030', esmaecerPara: 'oceano' };
-  // Continentes: tons apagados, para não competir com a escala do indicador. Juntam as sub-regiões do campo regiao.
-  const CONTINENTES = {
-    americaN: { nome: 'América do Norte e Central', cor: '#876e87' },
-    americaS: { nome: 'América do Sul', cor: '#6b7e67' },
-    europa:   { nome: 'Europa', cor: '#91869c' },
-    africa:   { nome: 'África', cor: '#6e5c58' },
-    oriente:  { nome: 'Oriente Médio', cor: '#7e7a67' },
-    asia:     { nome: 'Ásia', cor: '#4b6c67' },
-    oceania:  { nome: 'Oceania', cor: '#5f8395' },
+  /* Aparência do globo, escolhida por quem usa (seção "Aparência" do menu; no celular, tela Mais) e guardada no aparelho.
+     Troca o fundo, o céu, a atmosfera, o oceano, os contornos, a terra sem dado e a terra da camada Mapa.
+     As paletas dos indicadores não mudam. As cores do Verde foram escolhidas pela distância (ΔE 2000, com deuteranopia e
+     protanopia simuladas) aos degraus das camadas de Controle da corrupção e de Balança comercial.
+     terra: cor da camada Mapa. No Escuro, cinza pedra quente (contraste de 2,6:1 com o oceano e 2,8:1 com o fundo,
+     além da diferença de matiz com o azul-marinho do mar). */
+  const ESCURO = { nome: 'Escuro', fundo: '#05070c', ceu: 'vendor/night-sky.png', atmosfera: '#4c8fe0', atmosferaAltura: 0.17,
+    oceano: '#0a1220', oceanoBrilho: '#0b1a33', contorno: '#0a1220', lado: 'rgba(10,18,32,0.75)', semDado: '#1b2030',
+    terra: '#5a5850', esmaecerPara: 'oceano' };
+  const APARENCIAS = {
+    escuro: ESCURO,
+    // terra verde e oceano azul, com o céu estrelado e a atmosfera do Escuro
+    verde: { ...ESCURO, nome: 'Verde clássico', oceano: '#2f6c86', oceanoBrilho: null, contorno: '#1b3a48', lado: 'rgba(27,58,72,0.8)',
+      semDado: '#5a8062', terra: '#5a8062', esmaecerPara: 'terra' },
   };
-  const CONTINENTE_DA_REGIAO = {
-    'North America': 'americaN', 'Central America': 'americaN', 'Caribbean': 'americaN', 'South America': 'americaS',
-    'Western Europe': 'europa', 'Northern Europe': 'europa', 'Southern Europe': 'europa', 'Eastern Europe': 'europa',
-    'Southeast Europe': 'europa', 'Central Europe': 'europa',
-    'Northern Africa': 'africa', 'Western Africa': 'africa', 'Middle Africa': 'africa', 'Eastern Africa': 'africa', 'Southern Africa': 'africa',
-    'Western Asia': 'oriente', 'Central Asia': 'asia', 'Southern Asia': 'asia', 'South-Eastern Asia': 'asia', 'Eastern Asia': 'asia',
-    'Australia and New Zealand': 'oceania', 'Melanesia': 'oceania', 'Polynesia': 'oceania', 'Micronesia': 'oceania',
-  };
-  // polígonos do contorno que não são países do Atlas (não têm regiao)
-  const CONTINENTE_DO_TERRITORIO = { 'N. Cyprus': 'europa', 'Somaliland': 'africa', 'Kosovo': 'europa' };
-  // terra verde e oceano azul, comuns às opções 1 e 4
-  const VERDE = { oceano: '#2f6c86', oceanoBrilho: null, contorno: '#1b3a48', lado: 'rgba(27,58,72,0.8)', semDado: '#5a8062', esmaecerPara: 'terra' };
-  const VISUAIS = {
-    1: { ...VERDE, nome: 'Verde clássico', fundo: '#0b1117', ceu: null, atmosfera: '#9cc9ec', atmosferaAltura: 0.17 },
-    // só a terra muda: céu, atmosfera, oceano e contornos são os de hoje
-    2: { ...VISUAL_ATUAL, nome: 'Continentes', semDado: '#8d8b98', continentes: true, esmaecerPara: 'terra' },
-    3: { nome: 'Neutro', fundo: '#060607', ceu: null, atmosfera: '#8d8c88', atmosferaAltura: 0.12,
-      oceano: '#0f1012', oceanoBrilho: null, contorno: '#2e2f33', lado: 'rgba(15,16,18,0.8)', semDado: '#8d8b98', esmaecerPara: 'oceano' },
-    // a 1 com o céu estrelado e a atmosfera de hoje, para comparar o verde com e sem o "clima de espaço"
-    4: { ...VISUAL_ATUAL, ...VERDE, nome: 'Verde clássico com o céu de hoje' },
-  };
-  const visualNum = new URLSearchParams(location.search).get('visual');
-  const VISUAL = Object.hasOwn(VISUAIS, visualNum) ? VISUAIS[visualNum] : VISUAL_ATUAL;
-  if (VISUAL !== VISUAL_ATUAL) document.documentElement.style.setProperty('--bg', VISUAL.fundo);   // fundo da página enquanto o globo carrega
-  const NO_DATA = VISUAL.semDado;   // no visual dos continentes, só para o que não tem continente (ilhas do sul)
-  const continenteDe = (f, p) => CONTINENTES[p ? CONTINENTE_DA_REGIAO[p.regiao] : CONTINENTE_DO_TERRITORIO[f.properties && f.properties.name]];
-  const terraSemDado = (f, p) => VISUAL.continentes ? (continenteDe(f, p) || { cor: NO_DATA }).cor : NO_DATA;
+  const CHAVE_APARENCIA = 'atlas.aparencia';
+  let aparenciaId = 'escuro';   // padrão de quem nunca escolheu
+  try {
+    const salva = localStorage.getItem(CHAVE_APARENCIA);
+    if (Object.hasOwn(APARENCIAS, salva)) aparenciaId = salva;
+  } catch { /* sem acesso ao armazenamento: vale o padrão */ }
+  let aparencia = APARENCIAS[aparenciaId];
+  document.documentElement.style.setProperty('--bg', aparencia.fundo);   // fundo da página enquanto o globo carrega
+  const corSemDado = () => aparencia.semDado;
   // Categórico (validado para daltonismo: 3 matizes + 2 tons claros + neutros).
   const REL_COR = {
     'Cristianismo': '#3987e5', 'Islã': '#199e70', 'Hinduísmo': '#d95926',
@@ -244,18 +224,13 @@
   // texto de quem não está na lista: nunca "sem dado" nem 0%
   const foraTexto = lay => `fora d${lay.os} ${lay.maiores}`;
 
-  /* Experimento de visual (A-33): com ?visual=, uma camada sem indicador no topo, para ver a cor de terra da opção no globo
-     inteiro (verde, tom do continente ou cinza). Entra no link como camada=mapa; sem ?visual= ela não existe e o link cai
-     na camada padrão. É uma camada de categoria: sem ranking, e o painel do ranking pede um indicador. */
-  if (VISUAL !== VISUAL_ATUAL) {
-    const porContinente = !!VISUAL.continentes, conts = Object.values(CONTINENTES);
-    LAYERS.unshift({ id: 'mapa', grupo: 'Mapa', nome: 'Mapa (sem indicador)', tipo: 'cat', mapa: true,
-      cats: porContinente ? conts.map(c => c.nome) : ['terra'],
-      cores: porContinente ? Object.fromEntries(conts.map(c => [c.nome, c.cor])) : { terra: NO_DATA },
-      get: porContinente ? p => (CONTINENTES[CONTINENTE_DA_REGIAO[p.regiao]] || {}).nome : () => 'terra',
-      fmt: (v, p) => porContinente ? v : (p && (REGIAO[p.regiao] || p.regiao)) || v,
-      nota: porContinente ? 'continentes montados com as sub-regiões do campo regiao' : 'só a terra e o mar, sem indicador' });
-  }
+  /* Mapa sem indicador, no topo do menu: só a terra e o mar, na cor de terra da aparência escolhida.
+     Entra no link como camada=mapa. É uma camada de categoria: sem ranking, e o painel do ranking pede um indicador. */
+  LAYERS.unshift({ id: 'mapa', grupo: 'Mapa', nome: 'Mapa (sem indicador)', tipo: 'cat', mapa: true, cats: ['terra'],
+    get cores() { return { terra: aparencia.terra }; },
+    get: () => 'terra',
+    fmt: (v, p) => (p && (REGIAO[p.regiao] || p.regiao)) || v,
+    nota: 'só a terra e o mar, sem indicador' });
   LAYERS.forEach(L => { if (L.stops) L.ramp = ramp(L.stops); });
   const layerById = Object.fromEntries(LAYERS.map(L => [L.id, L]));
 
@@ -295,12 +270,12 @@
 
   const colorOfPais = p => corNaCamada(L(), p);
   function corNaCamada(lay, p) {
-    if (!p) return NO_DATA;
+    if (!p) return corSemDado();
     const v = lay.get(p);
-    if (v == null || Number.isNaN(v)) return lay.lista ? FORA_LISTA : NO_DATA;   // camada de lista: o país está no Atlas, só fora da lista
+    if (v == null || Number.isNaN(v)) return lay.lista ? FORA_LISTA : corSemDado();   // camada de lista: o país está no Atlas, só fora da lista
     if (lay.tipo === 'seq') return lay.ramp(lay.t(v));
     if (lay.tipo === 'div') return div(clamp(lay.t(v), -1, 1));
-    return (lay.cores && lay.cores[v]) || NO_DATA;
+    return (lay.cores && lay.cores[v]) || corSemDado();
   }
   const fmtLayer = p => {
     const lay = L(), v = lay.get(p);
@@ -327,20 +302,19 @@
   const alt = (normal, celular) => mobile.matches ? celular : normal;
   const home = () => ({ ...HOME, altitude: alt(HOME.altitude, 3.9) });
 
-  // Bloco em destaque: o país de fora mantém um resto da cor da camada, misturada com o azul do oceano do globo
-  // (nos visuais 1 e 2 do experimento, misturada com a cor da terra sem dado, para não parecer mar).
-  const OCEANO = hex2rgb(VISUAL.oceano);
-  const esmaecer = (c, base = OCEANO) => {
+  // Bloco em destaque: o país de fora mantém um resto da cor da camada, misturada com o oceano do globo
+  // (no Verde, misturada com a cor da terra sem dado, para não parecer mar).
+  const esmaecer = (c, base) => {
     const rgb = c[0] === '#' ? hex2rgb(c) : c.match(/\d+/g).map(Number);
     return `rgb(${rgb.map((v, k) => Math.round(v * 0.28 + base[k] * 0.72)).join(',')})`;
   };
   const capColor = f => {
     const p = byId.get(f.id), b = state.bloco && blocoById.get(state.bloco);
-    let c = colorOfPais(p);
-    if (VISUAL.continentes && c === NO_DATA) c = terraSemDado(f, p);
+    // no Mapa, o território que não é país do Atlas (Kosovo, Somalilândia) também é terra
+    const c = L().mapa ? aparencia.terra : colorOfPais(p);
     if (!(b && !(p && b.set.has(p.a2)))) return c;
     // na camada sem indicador a terra já é a cor de base: o país de fora do bloco escurece para o oceano, senão o bloco some
-    return esmaecer(c, VISUAL.esmaecerPara === 'terra' && !L().mapa ? hex2rgb(terraSemDado(f, p)) : OCEANO);
+    return esmaecer(c, hex2rgb(aparencia.esmaecerPara === 'terra' && !L().mapa ? aparencia.semDado : aparencia.oceano));
   };
   const altitude = f => state.sel && state.sel.feat === f ? 0.035 : state.hover === f ? 0.018 : 0.006;
 
@@ -374,15 +348,15 @@
     features.forEach(f => { if (f.id != null) featById.set(f.id, f); });
 
     globe = new Globe($('#globe'))
-      .backgroundColor(VISUAL.fundo)
-      .backgroundImageUrl(VISUAL.ceu)
-      .showAtmosphere(true).atmosphereColor(VISUAL.atmosfera).atmosphereAltitude(VISUAL.atmosferaAltura)
+      .backgroundColor(aparencia.fundo)
+      .backgroundImageUrl(aparencia.ceu)
+      .showAtmosphere(true).atmosphereColor(aparencia.atmosfera).atmosphereAltitude(aparencia.atmosferaAltura)
       .width(innerWidth).height(innerHeight)
-      // países
+      // países (a cor do lado e do contorno é trocada em aparenciaNoGlobo)
       .polygonsData(features)
       .polygonCapColor(capColor)
-      .polygonSideColor(() => VISUAL.lado)
-      .polygonStrokeColor(() => VISUAL.contorno)
+      .polygonSideColor(() => aparencia.lado)
+      .polygonStrokeColor(() => aparencia.contorno)
       .polygonAltitude(altitude)
       .polygonsTransitionDuration(220)
       .polygonLabel(f => {
@@ -427,10 +401,8 @@
       .labelColor(() => 'rgba(240,239,236,0.9)')
       .labelLabel(g => tip('Gargalo marítimo', g.desc));
 
+    materialDoOceano();
     const mat = globe.globeMaterial();
-    mat.color.set(VISUAL.oceano);
-    // o brilho próprio clareia o oceano escuro de hoje; nos visuais do experimento o oceano fica só com a luz da cena
-    if (mat.emissive && VISUAL.oceanoBrilho) { mat.emissive.set(VISUAL.oceanoBrilho); mat.emissiveIntensity = 0.55; }
     if ('shininess' in mat) mat.shininess = 6;
 
     const ctl = globe.controls();
@@ -585,6 +557,41 @@
     if (!globe) return;
     globe.polygonCapColor(capColor).polygonAltitude(altitude);
   }
+
+  /* ---------------------------------------------------------------- aparência */
+  // Cor e brilho próprio do oceano. O brilho clareia o oceano do Escuro; no Verde o oceano fica só com a luz da cena.
+  function materialDoOceano() {
+    const mat = globe.globeMaterial();
+    mat.color.set(aparencia.oceano);
+    if (mat.emissive) { mat.emissive.set(aparencia.oceanoBrilho || '#000000'); mat.emissiveIntensity = aparencia.oceanoBrilho ? 0.55 : 1; }
+  }
+  // Leva a aparência ao globo já criado. Tudo aqui o globe.gl troca ao vivo; o céu e a atmosfera só são mexidos
+  // quando mudam, porque trocar recarrega a imagem do céu e refaz a atmosfera.
+  function aparenciaNoGlobo(antes) {
+    const a = aparencia;
+    if (a.fundo !== antes.fundo) globe.backgroundColor(a.fundo);
+    if (a.ceu !== antes.ceu) globe.backgroundImageUrl(a.ceu);
+    if (a.atmosfera !== antes.atmosfera || a.atmosferaAltura !== antes.atmosferaAltura) globe.atmosphereColor(a.atmosfera).atmosphereAltitude(a.atmosferaAltura);
+    globe.polygonSideColor(() => a.lado).polygonStrokeColor(() => a.contorno);   // função nova: o globe.gl repinta os polígonos
+    materialDoOceano();
+  }
+  // Botões da seção Aparência: só o aria-pressed muda, para o foco ficar no botão
+  function renderAparencia() {
+    const box = $('#aparencia');
+    if (!box.children.length) box.innerHTML = Object.entries(APARENCIAS).map(([id, a]) =>
+      `<button type="button" data-aparencia="${id}" aria-pressed="false">${esc(a.nome)}</button>`).join('');
+    box.querySelectorAll('[data-aparencia]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.aparencia === aparenciaId)));
+  }
+  // Troca na hora e guarda no aparelho. Não entra no link.
+  function setAparencia(id) {
+    if (!Object.hasOwn(APARENCIAS, id) || id === aparenciaId) return;
+    const antes = aparencia;
+    aparenciaId = id; aparencia = APARENCIAS[id];
+    try { localStorage.setItem(CHAVE_APARENCIA, id); } catch { /* armazenamento bloqueado: vale só nesta visita */ }
+    document.documentElement.style.setProperty('--bg', aparencia.fundo);
+    if (globe) aparenciaNoGlobo(antes);
+    renderAparencia(); renderLeft(); renderLegend(); repaint();
+  }
   function stopSpin() { if (state.spin) setSpin(false); }
   function setSpin(v) {
     state.spin = v;
@@ -692,12 +699,11 @@
     }
     const log = lay.log ? ' <small style="font-weight:400;color:var(--muted)">(escala log)</small>'
       : lay.lista ? ` <small style="font-weight:400;color:var(--muted)">% do mundo${lay.aprox ? ' (aprox.)' : ''} · ${lay.lista.ano} · ${esc(siglas(lay.lista))}</small>` : '';
-    // visual dos continentes (experimento): a terra sem dado leva o tom do continente, e a amostra mostra os tons
-    const semDados = VISUAL.continentes
-      ? `<span class="lg-item" title="${esc(Object.values(CONTINENTES).map(c => c.nome).join(', '))}"><i style="width:22px;background:${degraus(Object.values(CONTINENTES).map(c => c.cor))};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>${mobile.matches ? 'sem dados' : 'sem dados (tom do continente)'}</span>`
-      : `<span class="lg-item"><i style="background:${NO_DATA};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>sem dados</span>`;
+    // "sem dados" na cor da aparência escolhida; o Mapa não tem indicador, então não tem "sem dados"
+    const semDados = lay.mapa ? ''
+      : `<span class="lg-item"><i style="background:${corSemDado()};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>sem dados</span>`;
     let html = `<div class="lg-block${lay.lista ? ' lg-lista' : ''}"><span class="lg-title">${esc(lay.nome)}${log}${q(lay.conceito || CONCEITO_CAMADA[lay.id] || lay.id)}</span>${scale}
-      ${L().mapa ? (VISUAL.continentes ? `<span class="lg-item"><i style="background:${NO_DATA};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>sem continente (Antártida e ilhas do sul)</span>` : '') : semDados}</div>`;
+      ${semDados}</div>`;
     if (state.show.conf) {
       html += `<span class="lg-sep"></span><div class="lg-block">${Object.values(CONF).map(c =>
         `<span class="lg-item"><i class="round" style="background:${c.cor}"></i>${c.leg}</span>`).join('')}${q('conf')}</div>`;
@@ -706,8 +712,6 @@
       html += `<span class="lg-sep"></span><div class="lg-block"><span class="lg-item">exporta
         <i style="width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgb(${FLOW_OUT}),rgb(${FLOW_IN}))"></i>importa</span></div>`;
     }
-    // experimento de visual: diz qual opção está aberta (no celular a legenda mostra só o primeiro bloco)
-    if (VISUAL !== VISUAL_ATUAL) html += `<span class="lg-sep"></span><div class="lg-block"><span class="lg-item">Visual ${esc(visualNum)} · ${esc(VISUAL.nome)}</span></div>`;
     if (mobile.matches) html += '<button type="button" class="mobile-legenda-botao">Trocar camada ›</button>';
     $('#legend').innerHTML = html;
   }
@@ -759,7 +763,7 @@
 
   function rankingHTML() {
     const lay = RK(), list = comDado(lay), todos = state.rkTodos;
-    // camada sem indicador (experimento de visual): nada a ordenar nem distribuir, só o pedido de um indicador
+    // camada Mapa, sem indicador: nada a ordenar nem distribuir, só o pedido de um indicador
     if (lay.mapa) return `<div class="rk-cab">${rkSeletorHTML(lay)}
       <div class="rk-pede">O globo está só com o mapa, sem indicador. Escolha acima um indicador para ver o ranking.</div></div>`;
     const cor = p => corNaCamada(lay, p);
@@ -1482,6 +1486,8 @@
     $('#btn-historias').removeAttribute('aria-pressed');
     $('#mobile-buscar').append(campo.closest('.search'), lista);
     lista.removeAttribute('style');
+    // Aparência: no celular fica na tela Mais, com as outras preferências de exibição (Girar)
+    $('#topbar').append($('#aparencia-box'));
   }
 
   function ajustarLargura() {
@@ -1489,6 +1495,7 @@
     else {
       $('#left .brand').after(campo.closest('.search'));
       $('#left').after(lista);
+      $('#bloco-box').after($('#aparencia-box'));
       delete document.body.dataset.tela;
       $('#fontes').hidden = !fontesDesktopAbertas;
       $('#btn-fontes').setAttribute('aria-pressed', String(fontesDesktopAbertas));
@@ -2257,6 +2264,10 @@
   if (window.visualViewport) visualViewport.addEventListener('resize', reposLista);
 
   $('#btn-spin').addEventListener('click', () => setSpin(!state.spin));
+  $('#aparencia').addEventListener('click', e => {
+    const b = e.target.closest('[data-aparencia]');
+    if (b) setAparencia(b.dataset.aparencia);
+  });
   $('#btn-reset').addEventListener('click', () => {
     if (mobile.matches) mostrarTela('globo');
     select(null);
@@ -2645,6 +2656,7 @@
   }, true);
 
   /* ------------------------------------------------------------------- boot */
+  renderAparencia();
   if (mobile.matches) prepararCelular();
   renderFontes();
   renderHistorias();
