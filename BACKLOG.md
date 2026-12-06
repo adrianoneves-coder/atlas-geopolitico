@@ -14,15 +14,19 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-## Prontas
-
 ### A-45 · Verde clássico de verdade: escalas que mudam com a aparência
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
 Em 2026-12-06 o dono viu o Verde clássico (A-33) no ar com o PIB aberto e disse que "não tem nada de verde": só o oceano e a terra sem dado mudam, e os países continuam na escala azul do indicador, azul sobre azul. Ele pediu: "pode mudar as escalas de acordo com a cor que a gente escolher, só tem que ficar no padrão dos mapas clássicos, e mudando de acordo com as camadas... só pra ter uma outra opção de cor".
-- [ ] No Verde clássico, cada tipo de escala ganha uma paleta no padrão dos mapas clássicos (oceano azul, terra em verdes e tons de terra): as sequenciais de um matiz (PIB, PIB per capita, gasto militar e afins) em verdes, do claro ao escuro; as de risco ou intensidade em tons terrosos; as divergentes com dois polos que não sejam azul (por exemplo, marrom ↔ verde-azulado). As categóricas (religião, regime) podem ficar como estão, se tiverem contraste com o oceano novo. O Escuro não muda.
-- [ ] Tudo que usa a cor da camada acompanha a aparência: globo, legenda, ranking, perfil, comparador e os gráficos das Histórias. Trocar a aparência repinta na hora, sem recarregar.
-- [ ] As paletas novas passam pelo mesmo critério das atuais: degraus distinguíveis com deuteranopia e protanopia simuladas, e contraste com o oceano e com a cor de "sem dado".
-- [ ] Funciona em 1280 e 375 px, sem erro no console. O PR traz capturas do Verde com PIB, uma camada divergente (Balança comercial) e uma de risco, ao lado do Escuro.
+- [x] No Verde clássico, cada tipo de escala ganha uma paleta no padrão dos mapas clássicos (oceano azul, terra em verdes e tons de terra): as sequenciais de um matiz (PIB, PIB per capita, gasto militar e afins) em verdes, do claro ao escuro; as de risco ou intensidade em tons terrosos; as divergentes com dois polos que não sejam azul (por exemplo, marrom ↔ verde-azulado). As categóricas (religião, regime) podem ficar como estão, se tiverem contraste com o oceano novo. O Escuro não muda.
+- [x] Tudo que usa a cor da camada acompanha a aparência: globo, legenda, ranking, perfil, comparador e os gráficos das Histórias. Trocar a aparência repinta na hora, sem recarregar.
+- [x] As paletas novas passam pelo mesmo critério das atuais: degraus distinguíveis com deuteranopia e protanopia simuladas, e contraste com o oceano e com a cor de "sem dado".
+- [x] Funciona em 1280 e 375 px, sem erro no console. O PR traz capturas do Verde com PIB, uma camada divergente (Balança comercial) e uma de risco, ao lado do Escuro.
+- **Branch:** `loop/a-45-verde-classico` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/72
+- **Resumo:** no Verde clássico as escalas das camadas passam a verdes (uma cor), tons de terra (risco) e marrom ↔ verde-azulado (dois polos), sobre o oceano azul; "sem dado" virou cinza claro; o Escuro não muda. Validado para daltonismo.
+- **Como testar:** escolher Verde clássico e ver PIB, Balança comercial e Risco; destacar a OTAN; voltar ao Escuro.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão)
+
+## Prontas
 
 ### A-40 · Rotas: o que passa em cada seta
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
