@@ -14,7 +14,7 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-### A-33 · Cores: opções para o globo, lado a lado
+### A-33 · Cores: seletor de aparência (Escuro e Verde clássico)
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
 Pedido do dono em 2026-12-05: "vamos pensar em possibilidades antes de tomar decisões... talvez o verde padrão dos mapas seria o ideal mesmo". É um experimento para ele escolher, não a mudança final. Substitui a versão anterior da A-33 (paleta só em Controle da corrupção).
 - [x] Três ou quatro opções completas de aparência do globo, cada uma com terra, oceano, contorno de costa e fundo. Uma delas é o verde clássico dos mapas (terra verde, oceano azul). As outras exploram cores por continente e um visual mais neutro, para o indicador aparecer melhor.
@@ -22,10 +22,11 @@ Pedido do dono em 2026-12-05: "vamos pensar em possibilidades antes de tomar dec
 - [x] As opções ficam atrás de um parâmetro de endereço (por exemplo, `?visual=2`), para o dono abrir cada uma no navegador e no celular. Sem o parâmetro, o Atlas continua como hoje.
 - [x] Cada opção passa na conferência de daltonismo (deuteranopia e protanopia simuladas) e dá para ler a faixa numa captura de tela do celular.
 - [x] O PR traz capturas de cada opção em 1280 e 375 px, com rotas e conflitos ligados, e uma tabela curta de prós e contras. O dono escolhe; aplicar a escolhida e apagar as outras vira item próprio.
+- [x] Decisão do dono em 2026-12-05: quem usa escolhe a aparência num seletor, entre "Escuro" (a de hoje, padrão) e "Verde clássico" (a opção 4); a escolha fica no aparelho, e as outras opções e o `?visual=` saem. Feito no mesmo PR, no lugar do item próprio.
 - **Branch:** `loop/a-33-opcoes-de-cor` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/63
-- **Resumo:** quatro visuais do globo atrás de `?visual=1` a `4` (verde clássico, continentes, neutro e verde com o céu de hoje) e o modo "Mapa (sem indicador)"; sem o parâmetro nada muda.
-- **Como testar:** abrir `?visual=N#camada=mapa&sem=nenhum` e `?visual=N#camada=corr&sem=nenhum` para N de 1 a 4, no computador e no celular.
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão)
+- **Resumo:** seletor "Aparência" (Escuro, padrão, e Verde clássico), guardado no aparelho, e a camada "Mapa (sem indicador)" sempre disponível.
+- **Como testar:** no menu da esquerda (no celular, aba "Mais"), trocar a aparência e ver o globo mudar na hora; recarregar e ver a escolha mantida; ligar a camada "Mapa (sem indicador)" nas duas.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão), nas duas etapas
 
 ### A-39 · Conflitos: marcador, animação e painel do conflito
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
@@ -36,9 +37,9 @@ Pedido do dono em 2026-12-05: os conflitos estão "muito simples" e "a animaçã
 - [x] O painel leva ao perfil do país e volta para o globo; no celular ele segue o padrão de cartão das outras telas.
 - [x] Funciona em 1280 e 375 px, sem erro no console.
 - **Branch:** `loop/a-39-painel-conflito` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/65
-- **Resumo:** painel próprio do conflito (mortes e eventos em 12 meses, partes em português, fonte; tensões com a marca de curadoria) e duas propostas de marcador, `?conflito=1` (disco com anel lento nas guerras) e `?conflito=2` (brilho que respira).
-- **Como testar:** clicar na Ucrânia, no Sudão e no Estreito de Taiwan, ou abrir `#conflito=UA`, `#conflito=estreito-de-taiwan`; repetir com `?conflito=2`; no celular, o cartão leva ao perfil e volta.
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão)
+- **Resumo:** painel próprio do conflito (mortes e eventos em 12 meses, partes em português, fonte; tensões com a marca de curadoria) e o marcador novo: disco no chão com anel lento só nas guerras (proposta 1, escolhida pelo dono em 2026-12-05; a 2 saiu do código).
+- **Como testar:** clicar na Ucrânia, no Sudão e no Estreito de Taiwan, ou abrir `#conflito=UA`, `#conflito=estreito-de-taiwan`; no celular, o cartão leva ao perfil e volta.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão); remoção da proposta 2 por Sonnet 5.5, revisada pelo Opus 5.5
 
 ## Prontas
 
@@ -105,13 +106,15 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 mesclado em 2026-12-02
 - C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 mesclado em 2026-12-03
 - C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — PR 55 mesclado em 2026-12-05 (conferido pelo Claude sem achados, P-0009)
-- C-12 · O que passa em cada rota de comércio (pesquisa para a A-40, meta 1.2) — `codex/C-12-produtos-nas-rotas.md` — na fila (arquivo na main desde 2026-12-05, PR 61)
+- C-12 · O que passa em cada rota de comércio (pesquisa para a A-40, meta 1.2) — `codex/C-12-produtos-nas-rotas.md` — PR 66 aberto (entrega em 2026-12-06, P-0012)
 - C-13 · Conflitos em detalhe: série, partes e manchas (pesquisa para a A-41, meta 1.2) — `codex/C-13-conflitos-detalhe.md` — na fila (arquivo na main desde 2026-12-05, PR 61; ajustado à lista aprovada no PR 64, mesclado em 2026-12-05)
 
 ## Ideias
 
 Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até você mover para "Prontas".
 
+- Correção (revisão do Codex no PR 58, P-0011, depois do merge): em `atlas/tools/recentes.mjs`, o cache só volta ao anterior quando a requisição falha. Uma resposta 200 com página de indisponibilidade (HTML no lugar do CSV) substitui o cache bom e tira o indicador do perfil. Só gravar no cache depois de validar o formato. Importa para a coleta mensal do dia 23. (2026-12-06)
+- Correção (mesma revisão): a tarefa mensal (`atualizar-dados.yml`) só olha os 100 PRs e issues abertos mais recentes para não abrir um segundo PR de dados. Filtrar no servidor pela branch `dados/` ou paginar. (2026-12-06)
 - Correção (revisão do Codex no PR 56, P-0010, depois do merge): em `atlas/tools/recentes.mjs`, uma data bem formada mas inexistente (mês 13) lança RangeError e derruba o verificador sem dizer o país e o indicador; na coleta, pode derrubar o bloco todo. Conferir se a data existe antes de converter, como faz o validador da C-11. (2026-12-05)
 - Correção (mesma revisão): a idade do "Mais recente" é medida pela data em que a resposta entrou no cache. Um valor lido há dois anos pode passar ao lado de outro lido hoje, com o cabeçalho anunciando a leitura nova para os dois. Medir a idade pela data da geração e guardar a data de leitura por indicador. (2026-12-05)
 - Conflitos: onde mostrar a violência do governo do Irã contra civis (o UCDP registra 19.895 mortes em 2026), que não faz parte do conflito Irã × Israel e EUA. Decisão do dono; a C-13 coleta em separado. (surgiu na curadoria de 2026-12-05)
