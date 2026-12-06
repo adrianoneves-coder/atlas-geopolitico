@@ -897,21 +897,38 @@ async function main() {
   /* --- comércio bilateral (WITS, dados do UN Comtrade) */
   const trade = await loadTrade(paises);
   const isoOf = w => WITS_REV[w] || w;
-  // fx: declarado pelo exportador · fm: declarado pelo importador (US$ bilhões)
+  // fx: declarado pelo exportador · fm: declarado pelo importador (US$ bilhões). ano: o do arquivo de quem declarou.
+  // pct (só em fx): parte do fluxo no total que o exportador declara para o mundo (linha WLD do mesmo arquivo, mesmo
+  // ano). O total do Banco Mundial (exp) é de outro ano e não entra aqui.
   const fx = [], fm = [];
+  const wld = rows => { const r = rows.find(x => x[0] === 'WLD'); return r && r[2] > 0 ? r[2] / 1e6 : null; };
   for (const [a3, t] of trade) {
     const p = byA3.get(a3); p.ano.parc = t.ano;
-    for (const [par, , v] of t.x) { const o = isoOf(par); if (byA3.has(o) && o !== a3 && v > 0) fx.push({ de: a3, para: o, v: v / 1e6, ano: t.ano }); }
-    for (const [par, , v] of t.m) { const o = isoOf(par); if (byA3.has(o) && o !== a3 && v > 0) fm.push({ de: o, para: a3, v: v / 1e6, ano: t.ano }); }
+    const totX = wld(t.x);
+    for (const [par, , v] of t.x) {
+      const o = isoOf(par);
+      if (byA3.has(o) && o !== a3 && v > 0) fx.push({ de: a3, para: o, v: v / 1e6, ano: t.ano, ...(totX ? { pct: v / 1e6 / totX * 100 } : {}) });
+    }
+    for (const [par, , v] of t.m) { const o = isoOf(par); if (byA3.has(o) && o !== a3 && v > 0) fm.push({ de: o, para: a3, v: v / 1e6, ano: t.ano, imp: true }); }
     // total de bens: Banco Mundial; se faltar (Taiwan), o total "mundo" do próprio WITS
-    const wld = rows => { const r = rows.find(x => x[0] === 'WLD'); return r ? r[2] / 1e6 : null; };
     if (p.exp == null && wld(t.x)) { p.exp = wld(t.x); p.ano.exp = t.ano; }
     if (p.imp == null && wld(t.m)) { p.imp = wld(t.m); p.ano.imp = t.ano; }
     // setores exportados
     const set = t.s.filter(r => SETORES[r[1]] && r[2] > 0), tot = set.reduce((a, r) => a + r[2], 0);
     if (tot) p.prod = set.sort((a, b) => b[2] - a[2]).slice(0, 5).map(r => ({ nome: SETORES[r[1]], v: sig(r[2] / 1e6, 3), pct: Math.round(r[2] / tot * 100) }));
   }
-  const top = (arr, key, espelho) => arr.sort((a, b) => b.v - a.v).slice(0, 6).map(f => ({ a2: byA3.get(f[key]).a2, v: sig(f.v, 3), ...(espelho ? { espelho: true } : {}) }));
+  /* Cada rota guarda o ano de quem declarou (inclusive no espelho) e, quando o valor é do exportador, a parte nas
+     exportações dele (pct, em %). Valor declarado pelo importador leva em x a declaração do exportador para o mesmo par,
+     quando ele declara: é dela que sai a participação, sem misturar declarantes nem anos. */
+  const fxPar = new Map(fx.map(f => [f.de + '>' + f.para, f]));
+  const pctDe = f => f.pct != null ? { pct: sig(f.pct, 3) } : {};
+  const rotaDe = f => {
+    const o = { v: sig(f.v, 3), ano: f.ano, ...pctDe(f) };
+    const e = f.imp && fxPar.get(f.de + '>' + f.para);
+    if (e) o.x = { v: sig(e.v, 3), ano: e.ano, ...pctDe(e) };
+    return o;
+  };
+  const top = (arr, key, espelho) => arr.sort((a, b) => b.v - a.v).slice(0, 6).map(f => ({ a2: byA3.get(f[key]).a2, ...rotaDe(f), ...(espelho ? { espelho: true } : {}) }));
   for (const p of paises) {
     const rep = trade.has(p.a3);
     // quem não reporta: "espelho" = o que os parceiros declaram
@@ -925,7 +942,19 @@ async function main() {
     }
   }
   const all = [...fx, ...fm.filter(f => !trade.has(f.de)).map(f => ({ ...f, espelho: true }))];
-  const fluxos = all.sort((a, b) => b.v - a.v).slice(0, 70).map(f => ({ de: byA3.get(f.de).a2, para: byA3.get(f.para).a2, v: sig(f.v, 3), ano: f.ano, ...(f.espelho ? { espelho: true } : {}) }));
+  const fluxos = all.sort((a, b) => b.v - a.v).slice(0, 70).map(f => ({ de: byA3.get(f.de).a2, para: byA3.get(f.para).a2, ...rotaDe(f), ...(f.espelho ? { espelho: true } : {}) }));
+  {
+    // rotas que podem ir para o globo (parceiros de cada país e maiores fluxos) sem a parte nas exportações da origem
+    const reporta = new Set(trade.keys()), sem = { naoDeclara: new Set(), semPar: new Set() };
+    const conta = (de, para, r) => { if (r.pct != null || (r.x && r.x.pct != null)) return; (reporta.has(de) ? sem.semPar : sem.naoDeclara).add(de + '>' + para); };
+    const a3De = new Map(paises.map(p => [p.a2, p.a3]));
+    for (const p of paises) {
+      for (const r of p.parcExp || []) conta(p.a3, a3De.get(r.a2), r);
+      for (const r of p.parcImp || []) conta(a3De.get(r.a2), p.a3, r);
+    }
+    for (const f of fluxos) conta(a3De.get(f.de), a3De.get(f.para), f);
+    log(`WITS: rotas sem participação nas exportações da origem: ${sem.naoDeclara.size} (origem não declara ao WITS), ${sem.semPar.size} (origem declara, mas não este parceiro)`);
+  }
   const anosT = {}; for (const t of trade.values()) anosT[t.ano] = (anosT[t.ano] || 0) + 1;
   log(`WITS: ${trade.size} países reportam; anos ${JSON.stringify(anosT)}; ${all.length} fluxos bilaterais`);
   log('WITS sem dados:', paises.filter(p => !trade.has(p.a3)).map(p => p.a2).join(' '));
@@ -1134,6 +1163,7 @@ async function main() {
       { o: 'Controle da corrupção, Estado de direito e eficácia do governo', f: 'Banco Mundial — Worldwide Governance Indicators (nota de 0 a 100)', u: 'https://www.worldbank.org/en/publication/worldwide-governance-indicators' },
       { o: 'Alinhamento EUA ↔ China', f: 'Bailey, Strezhnev e Voeten — concordância de votos na Assembleia Geral da ONU', u: 'https://doi.org/10.7910/DVN/LEJUQZ' },
       { o: 'Rotas de comércio, parceiros e setores exportados', f: 'UN Comtrade, via WITS (Banco Mundial)', u: 'https://wits.worldbank.org/' },
+      { o: 'Rotas de comércio: parte de cada rota nas exportações da origem', f: 'UN Comtrade, via WITS (Banco Mundial): o valor que o exportador declara para o parceiro dividido pelo total que ele declara para o mundo, no mesmo ano', u: 'https://wits.worldbank.org/' },
       { o: 'Zonas de conflito', f: 'UCDP Candidate Events Dataset (Uppsala)', u: 'https://ucdp.uu.se/downloads/' },
       { o: 'Regime político e índice de democracia eleitoral', f: 'V-Dem (Varieties of Democracy), via Our World in Data', u: 'https://ourworldindata.org/grapher/political-regime' },
       { o: 'Religião predominante', f: 'Pew Research Center, via Our World in Data', u: 'https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation' },
