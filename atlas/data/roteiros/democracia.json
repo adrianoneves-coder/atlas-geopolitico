@@ -1,13 +1,13 @@
 {
   "titulo": "Ter eleição basta para ser democracia?",
-  "resumo": "Como o V-Dem classifica os regimes e dá nota às eleições, da Índia à Hungria e ao Brasil.",
+  "resumo": "Muitos países votam. O que separa democracia de autocracia, da Índia à Hungria e ao Brasil.",
   "passos": [
-    { "pais": null, "camada": "regime", "texto": "Ter eleição basta para ser democracia? O mapa separa os regimes, do mais fechado ao mais aberto.", "duracao": 9 },
-    { "pais": "IN", "camada": "regime", "texto": "A Índia tem o maior eleitorado do mundo. Na classificação do V-Dem: {valor}.", "duracao": 9 },
-    { "pais": "HU", "camada": "regime", "texto": "A Hungria faz parte da União Europeia. Na classificação do V-Dem: {valor}.", "duracao": 8 },
-    { "pais": null, "camada": "dem", "texto": "Ao lado da classificação, uma nota junta eleições limpas, voto amplo e liberdade de expressão e de associação.", "duracao": 9 },
-    { "pais": "NO", "camada": "dem", "texto": "Na Noruega, {valor}. Na Índia, {valor:IN}.", "duracao": 8 },
-    { "pais": "BR", "camada": "dem", "texto": "E o Brasil? {valor}. Os Estados Unidos: {valor:US}.", "duracao": 8 },
-    { "pais": null, "camada": "dem", "texto": "Uma ressalva: a nota resume avaliações de especialistas. Ajuda a comparar países, mas não é uma medição exata.", "duracao": 10 }
+    { "pais": null, "camada": "regime", "texto": "Muitos países fazem eleição. Nem por isso todos são democracias: o mapa separa os regimes, do mais fechado ao mais aberto.", "duracao": 9, "grafico": {} },
+    { "pais": "IN", "camada": "regime", "texto": "A Índia tem o maior eleitorado do mundo. {valor} é a classificação dela.", "duracao": 8, "grafico": {} },
+    { "pais": "HU", "camada": "regime", "texto": "A Hungria vota e faz parte da União Europeia. {valor} é a classificação dela.", "duracao": 8, "grafico": {} },
+    { "pais": null, "camada": "dem", "texto": "O que pesa, então? Uma nota mede a qualidade do voto: eleição limpa, voto amplo e liberdade para falar e se associar.", "duracao": 9, "grafico": { "paises": ["NO", "BR", "US", "HU", "IN"] } },
+    { "pais": "NO", "camada": "dem", "texto": "Na Noruega, a nota é {valor}. Na Índia, {valor:IN}.", "duracao": 8, "grafico": { "paises": ["BR", "US", "HU", "IN"] } },
+    { "pais": "BR", "camada": "dem", "texto": "E por aqui? O Brasil tem {valor}. Os Estados Unidos, {valor:US}.", "duracao": 8, "grafico": { "paises": ["NO", "US", "HU", "IN"] } },
+    { "pais": null, "camada": "dem", "texto": "Uma ressalva: a nota vem da avaliação de especialistas. Serve para comparar países, não como medida exata.", "duracao": 9, "grafico": { "paises": ["NO", "BR", "US", "HU", "IN"] } }
   ]
 }
