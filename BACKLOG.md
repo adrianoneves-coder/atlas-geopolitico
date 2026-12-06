@@ -14,17 +14,21 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-## Prontas
-
 ### A-38 · Rotas: tocar na seta e entender o fluxo
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
 Pedido do dono em 2026-12-05: as setas de comércio "podem ser melhor exploradas, melhor explicadas", e ele quer clicar numa seta e entender o que está sendo exportado ou importado. Este item usa o dado que já existe; os produtos entram na A-40.
-- [ ] Depende de A-34 (PR mesclado na main).
-- [ ] Tocar ou clicar numa seta abre um painel da rota: origem → destino, sentido, valor em bens, ano, fonte e a parte que esse fluxo tem nas exportações do país de origem. Valor de espelho aparece marcado.
-- [ ] A legenda explica o que é a seta (cor de saída e de chegada, espessura proporcional ao valor) e o critério de quais setas aparecem, com base no que a A-34 concluir.
-- [ ] Seta ausente nunca é apresentada como "não exporta".
-- [ ] No celular dá para acertar a seta com o dedo; se não der, há uma lista das rotas do país no perfil que abre o mesmo painel.
-- [ ] Funciona em 1280 e 375 px, sem erro no console.
+- [x] Depende de A-34 (PR mesclado na main).
+- [x] Tocar ou clicar numa seta abre um painel da rota: origem → destino, sentido, valor em bens, ano, fonte e a parte que esse fluxo tem nas exportações do país de origem. Valor de espelho aparece marcado.
+- [x] A legenda explica o que é a seta (cor de saída e de chegada, espessura proporcional ao valor) e o critério de quais setas aparecem, com base no que a A-34 concluir.
+- [x] Seta ausente nunca é apresentada como "não exporta".
+- [x] No celular dá para acertar a seta com o dedo; se não der, há uma lista das rotas do país no perfil que abre o mesmo painel.
+- [x] Funciona em 1280 e 375 px, sem erro no console.
+- **Branch:** `loop/a-38-tocar-na-seta` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/68
+- **Resumo:** tocar na seta abre o painel da rota (valor em bens, ano, quem declarou, parte nas exportações da origem e por que a seta aparece); "?" na legenda explica as setas; valores da lista de parceiros no perfil abrem a rota. Cada rota ganhou ano, participação (sobre o total WLD do mesmo declarante e ano) e a declaração do exportador.
+- **Como testar:** abrir `#rota=CN-US` e `#rota=BR-CN`; parar o giro e clicar numa seta; no celular, aba Comércio do Brasil, tocar no valor de um parceiro.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão)
+
+## Prontas
 
 ### A-40 · Rotas: o que passa em cada seta
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
