@@ -477,6 +477,15 @@ button, input, select { font: inherit; color: inherit; }
 .rota-motivos { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: var(--text-2); }
 .rota-perfis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .rota-perfis .btn { margin-top: 0; }
+/* o que passa na rota (A-40): um medidor curto por grupo de produtos; "Outros" mais apagado */
+.rota-prod .rota-prod-nota { margin: -2px 0 10px; }
+.rota-prod .meter { margin-bottom: 8px; }
+.rota-prod .meter-top { gap: 10px; margin-bottom: 4px; }
+.rota-prod .meter-top .name { min-width: 0; overflow-wrap: anywhere; }
+.rota-prod .meter-top .val { flex: none; font-variant-numeric: tabular-nums; }
+.rota-prod .prod-outros .name { color: var(--muted); }
+.rota-prod .prod-outros .fill { opacity: .45; }
+.rota-prod-tit { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
 /* lista de parceiros do perfil: o valor abre a rota */
 .rota-lnk { justify-self: end; text-align: right; white-space: nowrap; }
 .rota-lnk span { color: var(--muted); }
@@ -832,6 +841,12 @@ body.apresentando #globe { pointer-events: none; }
   /* rota no cartão: os dois perfis lado a lado, com 44 px de altura */
   #mobile-cartao .rota-perfis .mc-perfil { margin-top: 0; font-size: 14px; }
   #mobile-cartao .rota-sub .q { margin-left: 6px; }
+  /* rota com produtos (A-40): o cartão cresce até caber tudo em 375 × 812 sem rolar; em tela mais baixa, os produtos,
+     a nota de espelho e a fonte (mc-bloco) vão para depois dos botões de perfil, que ficam à vista */
+  #mobile-cartao:not([hidden]):has(.rota-prod) { max-height: min(56vh, 460px); }
+  #mobile-cartao .mc-bloco { display: grid; gap: 6px; }
+  #mobile-cartao .rota-prod .meter { margin-bottom: 6px; }
+  #mobile-cartao .rota-prod .meter-top { font-size: 14px; margin-bottom: 3px; }
   .rota-ponta small, .rota-marca { font-size: 12px; }
   .rota-frase, .rota-motivos li { font-size: 15px; }
   .ov-ajuda { min-height: 44px; margin: 4px 8px 0; font-size: 15px; }
@@ -896,4 +911,10 @@ body.apresentando #globe { pointer-events: none; }
   .rec-meta a { display: inline-block; padding: 13px 0; margin: -13px 0; }
   .rec-obs { line-height: 1.4; }
   .rec-linha { padding: 9px 0; }
+}
+
+/* rota com produtos em celular baixo (o cartão de min(56vh, 460px) não cabe o conteúdo de ~440 px): botões de perfil
+   antes dos produtos, para não ficarem escondidos na rolagem */
+@media (max-width: 900px) and (max-height: 785px) {
+  #mobile-cartao .mc-bloco:has(.rota-prod) { order: 1; }
 }

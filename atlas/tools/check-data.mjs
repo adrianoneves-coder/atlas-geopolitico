@@ -247,6 +247,7 @@ const cita = cod => orfaos.set(cod, (orfaos.get(cod) || 0) + 1);
    exportações do exportador (pct, de 0 a 100, mesmo arquivo e mesmo ano). Valor do importador não leva pct (misturaria
    declarantes); a declaração do exportador do mesmo par, quando existe, vem em x. */
 const semPct = [];   // rotas declaradas pelo exportador sem a participação
+let produtosCob = null;   // linha do relatório: declarações das setas com a divisão por produto
 function rota(onde, r, doExportador) {
   if (r.ano == null) erro(`${onde}: sem o ano de quem declarou`);
   else ano(onde, 'ano', r.ano);
@@ -283,6 +284,64 @@ D.fluxos.forEach((f, i) => {
 });
 if (semPct.length) aviso(`${semPct.length} rota(s) declarada(s) pelo exportador sem a parte nas exportações (falta o total do mundo no WITS?): ${semPct.slice(0, 5).join('; ')}${semPct.length > 5 ? '…' : ''}`);
 if (!(D.meta?.fontes || []).some(f => /^Rotas de comércio: parte/.test(f.o || ''))) erro('meta.fontes: falta a fonte da parte de cada rota nas exportações da origem');
+/* O que passa em cada rota (A-40): D.produtos.d["BRCNx"] = [grupo, valor, parte, ... (até 5 grupos), valor de Outros,
+   só quando há], na declaração da seta (x: do exportador; m: do importador), ou o motivo de não haver divisão.
+   Valor em US$ bi; parte em centésimos de ponto; a parte de "Outros" é 100% menos a dos grupos. A soma dos grupos e de
+   "Outros" tem de bater com o valor do par em cada lista que usa essa declaração (tolerância de 2%, a da C-12), e as
+   partes têm de bater com os valores (1 ponto de folga: a base pode ser o total do WITS, a até 1% da soma dos setores).
+   Os produtos são do ano da declaração: as listas que usam a mesma declaração têm de ter o mesmo ano, o da seta. */
+{
+  const P = D.produtos;
+  if (!P || typeof P !== 'object' || !P.d || typeof P.d !== 'object') erro('ATLAS.produtos.d ausente (o que passa em cada rota, A-40)');
+  else {
+    const nG = Array.isArray(P.grupos) ? P.grupos.length : 0;
+    if (nG !== 16 || P.grupos.some(g => typeof g !== 'string' || !g.trim())) erro('produtos.grupos: esperava os 16 setores do WITS com nome');
+    if (!/^https:\/\/wits\.worldbank\.org\//.test(P.link || '') || !['{rep}', '{ano}', '{fluxo}', '{par}'].every(t => P.link.includes(t))) erro('produtos.link: modelo do endereço do WITS inválido');
+    // HK e SG não são países do Atlas hoje: a nota vale para eles se entrarem
+    for (const [a2r, u] of Object.entries(P.reexp || {})) if (!/^https:\/\//.test(u)) erro(`produtos.reexp.${a2r}: sem endereço https`);
+    const usadas = new Map();   // chave -> { vs: valores do par, anos } nas listas que usam essa declaração
+    const usa = (de, para, doExp, r) => {
+      const k = de + para + (doExp ? 'x' : 'm'), u = usadas.get(k) || usadas.set(k, { vs: [], anos: new Set() }).get(k);
+      u.vs.push(r.v); u.anos.add(r.ano);
+    };
+    for (const p of D.paises) {
+      for (const x of p.parcExp || []) usa(p.a2, x.a2, !x.espelho, x);
+      for (const x of p.parcImp || []) usa(x.a2, p.a2, !!x.espelho, x);
+    }
+    for (const f of D.fluxos) usa(f.de, f.para, !f.espelho, f);
+    const motivos = { sem: [], dif: [], falha: [] };
+    let comGrupos = 0;
+    for (const [k, { vs, anos }] of usadas) {
+      const r = P.d[k], onde = `produtos ${k.slice(0, 2)} → ${k.slice(2, 4)} (declarado pelo ${k[4] === 'x' ? 'exportador' : 'importador'})`;
+      if (anos.size > 1) erro(`${onde}: a mesma declaração aparece com anos diferentes (${[...anos].join(', ')}); os produtos têm um ano só`);
+      if (r === undefined) { erro(`${onde}: a seta não tem os produtos nem o motivo da falta`); continue; }
+      if (typeof r === 'string') { if (motivos[r]) motivos[r].push(k); else erro(`${onde}: motivo desconhecido "${r}"`); continue; }
+      if (!Array.isArray(r) || r.length < 3 || r.length > 16 || r.length % 3 === 2 || !r.every(num)) { erro(`${onde}: formato inválido (${JSON.stringify(r)})`); continue; }
+      const grupos = [];
+      for (let i = 0; i + 2 < r.length; i += 3) grupos.push(r.slice(i, i + 3));
+      const outros = r.length % 3 === 1 ? r.at(-1) : null;
+      if (grupos.some(([g]) => !Number.isInteger(g) || g < 0 || g >= nG) || new Set(grupos.map(([g]) => g)).size !== grupos.length) erro(`${onde}: setor inexistente ou repetido`);
+      if (grupos.some(([, v]) => v <= 0) || (outros != null && outros <= 0)) erro(`${onde}: valor de grupo negativo ou zero`);
+      if (grupos.some(([, v], i) => i > 0 && v > grupos[i - 1][1])) erro(`${onde}: grupos fora da ordem de valor`);
+      if (grupos.length < 5 && outros != null) erro(`${onde}: "Outros" com menos de cinco grupos`);
+      const soma = grupos.reduce((n, [, v]) => n + v, 0) + (outros || 0);
+      for (const v of new Set(vs)) if (Math.abs(soma - v) > v * 0.02) erro(`${onde}: a soma dos grupos (US$ ${soma.toFixed(3)} bi) não bate com o total do par (US$ ${v} bi), diferença acima de 2%`);
+      if (grupos.some(([, , p]) => !Number.isInteger(p) || p < 0 || p > 10000)) erro(`${onde}: parte fora de 0 a 10000 centésimos`);
+      const somaP = grupos.reduce((n, [, , p]) => n + p, 0);
+      if (somaP > 10100 || (outros == null && somaP < 9900)) erro(`${onde}: as partes dos grupos somam ${somaP / 100}%, sem fechar 100% (± 1 ponto)`);
+      const partes = [...grupos.map(([, v, p]) => [v, p]), ...(outros != null ? [[outros, 10000 - somaP]] : [])];
+      if (partes.some(([v, p]) => Math.abs(p / 100 - v / soma * 100) > 1)) erro(`${onde}: parte incompatível com o valor do grupo`);
+      comGrupos++;
+    }
+    for (const k of Object.keys(P.d)) if (!usadas.has(k)) aviso(`produtos ${k}: declaração que nenhuma seta usa`);
+    if (motivos.falha.length) aviso(`${motivos.falha.length} rota(s) sem produtos porque a consulta ao WITS falhou: ${motivos.falha.slice(0, 8).join(' ')}${motivos.falha.length > 8 ? '…' : ''}`);
+    if (motivos.dif.length) aviso(`${motivos.dif.length} rota(s) sem produtos porque a soma por setor do WITS difere do total em mais de 2%: ${motivos.dif.slice(0, 8).join(' ')}${motivos.dif.length > 8 ? '…' : ''}`);
+    // a coleta de dezembro de 2026 trouxe a divisão para todas as declarações: abaixo de 90%, a fonte provavelmente mudou
+    if (usadas.size && comGrupos < usadas.size * 0.9) erro(`produtos: só ${comGrupos} de ${usadas.size} declarações das setas têm a divisão por produto (mínimo 90%)`);
+    produtosCob = `${comGrupos} de ${usadas.size} declarações das setas com os grupos (sem dados no WITS: ${motivos.sem.length}, soma fora de 2%: ${motivos.dif.length}, falha: ${motivos.falha.length})`;
+  }
+  if (!(D.meta?.fontes || []).some(f => /^Rotas de comércio: o que passa/.test(f.o || '') && /^https:\/\//.test(f.u || ''))) erro('meta.fontes: falta a fonte dos produtos de cada rota');
+}
 if (orfaos.size) {
   // O app ignora esses registros em silêncio (não há país para ligar a rota): a rota some sem ninguém ver.
   const lista = [...orfaos].sort((a, b) => b[1] - a[1]).map(([c, n]) => `${c} (${n}x)`).join(', ');
@@ -443,6 +502,7 @@ function finish(linhasCobertura) {
   }
   if (linhasCobertura) console.log(`\nCobertura (países com o dado, de ${total}):\n${linhasCobertura.join('\n')}`);
   if (linhasCobertura) console.log(`\nSéries históricas (países com gráfico):\n${Object.entries(serieCob).map(([k, n]) => `  ${k.padEnd(8)} ${String(n).padStart(4)}`).join('\n')}`);
+  if (linhasCobertura && produtosCob) console.log(`\nProdutos das rotas: ${produtosCob}`);
   if (linhasCobertura) console.log(`\nMais recente no perfil (lido em ${D.meta?.recentes?.lidoEm || '—'}): ${D.paises.filter(p => p.rec).length} países, ${recN} valores`);
   if (avisos.length) console.log(`\n${avisos.map(a => `AVISO ${a}`).join('\n')}`);
   if (erros.length) {

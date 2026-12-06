@@ -25,12 +25,15 @@
      Macro: FMI (WEO e MFS, pela API SDMX do FMI) · BIS (taxas básicas de juros)
      Mais recente no perfil (A-35): bancos centrais e institutos de estatística de Brasil, EUA, China e UE
        (catálogo em data/recentes-fontes.json, coleta em tools/recentes.mjs, cache em data/cache/recentes/)
+     O que passa em cada rota (A-40, pesquisa C-12): WITS por declarante, ano e lado, nos 16 setores
+       (coleta em tools/produtos.mjs, cache em data/cache/produtos/)
      Minerais e chips: USGS, IEA, OCDE e SIA/BCG, levantados na C-10 (cópia em data/minerais.json)
    ========================================================================== */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { coletarRecentes, RECENTES_ORDEM } from './recentes.mjs';
+import { coletarProdutos, produtosJS, FONTE_PRODUTOS, WITS_ALIAS } from './produtos.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(ROOT, 'data', 'cache');
@@ -544,7 +547,7 @@ async function loadUCDP(nameIdx) {
 /* O WITS (Banco Mundial) redistribui os dados do UN Comtrade. O endpoint público do próprio
    Comtrade foi testado e descartado: sem chave ele leva 20 s+ por chamada e trava com frequência. */
 const WITS = 'https://wits.worldbank.org/API/V1/SDMX/V21/datasource/tradestats-trade';
-const WITS_ALIAS = { TWN: 'OAS', ROU: 'ROM', COD: 'ZAR', TLS: 'TMP', SRB: 'SER', MNE: 'MNT', SDN: 'SUD' };   // códigos próprios do WITS
+// WITS_ALIAS (códigos próprios do WITS) vem de tools/produtos.mjs, que também consulta o WITS
 const WITS_REV = Object.fromEntries(Object.entries(WITS_ALIAS).map(([iso, w]) => [w, iso]));
 const WITS_ANOS = [2024, 2023, 2022, 2021];
 async function witsCall(rep, year, partner, product, ind) {
@@ -959,6 +962,11 @@ async function main() {
   log(`WITS: ${trade.size} países reportam; anos ${JSON.stringify(anosT)}; ${all.length} fluxos bilaterais`);
   log('WITS sem dados:', paises.filter(p => !trade.has(p.a3)).map(p => p.a2).join(' '));
 
+  /* --- o que passa em cada rota (A-40): os 5 maiores setores de cada declaração usada por uma seta, mais "Outros".
+         Consulta que falha fica com a resposta anterior; sem ela em mais de 2% das consultas, o build para. */
+  const prod = await coletarProdutos({ paises, fluxos, refresh: REFRESH, cacheDir: path.join(CACHE, 'produtos'), log });
+  quedas.push(...prod.quedas);
+
 
   /* --- curadoria manual */
   for (const p of paises) if (manual.empresas[p.a2]) p.emp = manual.empresas[p.a2];
@@ -1164,6 +1172,7 @@ async function main() {
       { o: 'Alinhamento EUA ↔ China', f: 'Bailey, Strezhnev e Voeten — concordância de votos na Assembleia Geral da ONU', u: 'https://doi.org/10.7910/DVN/LEJUQZ' },
       { o: 'Rotas de comércio, parceiros e setores exportados', f: 'UN Comtrade, via WITS (Banco Mundial)', u: 'https://wits.worldbank.org/' },
       { o: 'Rotas de comércio: parte de cada rota nas exportações da origem', f: 'UN Comtrade, via WITS (Banco Mundial): o valor que o exportador declara para o parceiro dividido pelo total que ele declara para o mundo, no mesmo ano', u: 'https://wits.worldbank.org/' },
+      FONTE_PRODUTOS,
       { o: 'Zonas de conflito', f: 'UCDP Candidate Events Dataset (Uppsala)', u: 'https://ucdp.uu.se/downloads/' },
       { o: 'Regime político e índice de democracia eleitoral', f: 'V-Dem (Varieties of Democracy), via Our World in Data', u: 'https://ourworldindata.org/grapher/political-regime' },
       { o: 'Religião predominante', f: 'Pew Research Center, via Our World in Data', u: 'https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation' },
@@ -1184,7 +1193,7 @@ async function main() {
       ...fontesRec,
     ],
   };
-  const js = `/* GERADO por atlas/tools/build-data.mjs em ${HOJE} — não edite à mão.\n   Para atualizar: node atlas/tools/build-data.mjs --refresh\n   Curadoria manual fica em atlas/data/manual.json, atlas/data/conceitos.json e atlas/data/minerais.json. */\nwindow.ATLAS = {\n  meta: ${JSON.stringify(meta)},\n  categoriasRel: ${JSON.stringify(Object.values(REL_MAP))},\n  categoriasRegime: ${JSON.stringify(Object.values(REGIME_MAP))},\n  paises: [\n${lista.map(p => '    ' + JSON.stringify(p)).join(',\n')}\n  ],\n  fluxos: ${JSON.stringify(fluxos)},\n  conflitos: [\n${conflitos.map(c => '    ' + JSON.stringify(c)).join(',\n')}\n  ],\n  gargalos: ${JSON.stringify(manual.gargalos)},\n  conceitos: ${JSON.stringify(conceitos)},\n  blocos: [\n${blocos.map(b => '    ' + JSON.stringify(b)).join(',\n')}\n  ],\n  minerais: ${JSON.stringify(minerais)}\n};\n`;
+  const js = `/* GERADO por atlas/tools/build-data.mjs em ${HOJE} — não edite à mão.\n   Para atualizar: node atlas/tools/build-data.mjs --refresh\n   Curadoria manual fica em atlas/data/manual.json, atlas/data/conceitos.json e atlas/data/minerais.json. */\nwindow.ATLAS = {\n  meta: ${JSON.stringify(meta)},\n  categoriasRel: ${JSON.stringify(Object.values(REL_MAP))},\n  categoriasRegime: ${JSON.stringify(Object.values(REGIME_MAP))},\n  paises: [\n${lista.map(p => '    ' + JSON.stringify(p)).join(',\n')}\n  ],\n  fluxos: ${JSON.stringify(fluxos)},\n  produtos: ${produtosJS(prod.produtos)},\n  conflitos: [\n${conflitos.map(c => '    ' + JSON.stringify(c)).join(',\n')}\n  ],\n  gargalos: ${JSON.stringify(manual.gargalos)},\n  conceitos: ${JSON.stringify(conceitos)},\n  blocos: [\n${blocos.map(b => '    ' + JSON.stringify(b)).join(',\n')}\n  ],\n  minerais: ${JSON.stringify(minerais)}\n};\n`;
   await fs.writeFile(path.join(ROOT, 'js', 'data.js'), js);
 
   const cob = k => lista.filter(p => p[k] != null).length;
