@@ -129,29 +129,63 @@
     const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]);
     return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',')})`;
   };
-  // Sequencial: um matiz só; no fundo escuro o valor baixo "recua" (escuro) e o alto brilha.
+  // Escalas do Escuro. Sequencial: um matiz só; no fundo escuro o valor baixo "recua" (escuro) e o alto brilha.
   const SEQ_BLUE = ['#0d366b', '#184f95', '#256abf', '#3987e5', '#6da7ec', '#9ec5f4', '#cde2fb'];
   const SEQ_RISK = ['#33170d', '#6e2a13', '#a8431c', '#d95926', '#ec835a', '#f5b093', '#fde0d2'];
-  // Divergente: dois polos (vermelho ↔ azul) com meio neutro cinza.
+  // Divergente: dois polos (vermelho ↔ azul) com meio neutro cinza. Cada lista vai do meio para a ponta.
   const DIV_NEG = ['#383835', '#8f3030', '#d03b3b', '#f08f8f'];
   const DIV_POS = ['#383835', '#1f559c', '#3987e5', '#9ec5f4'];
-  const divNeg = ramp(DIV_NEG), divPos = ramp(DIV_POS);
-  const div = t => t < 0 ? divNeg(-t) : divPos(t);
+
+  /* Escalas do Verde clássico, no padrão dos mapas impressos: valor baixo claro e valor alto escuro, terra em verdes e
+     tons de terra, nenhum azul (o azul é do mar). Cada lista vai do valor baixo ao alto (as divergentes, do meio à ponta).
+     Como foram escolhidas: degraus tirados de um caminho em LCh com a mesma distância entre vizinhos, medida em ΔE 2000
+     no pior caso entre visão normal, deuteranopia e protanopia simuladas (Machado et al. 2009, severidade 1, em RGB
+     linear). Os números abaixo são esse pior caso; entre parênteses, o do Escuro, que é a régua das paletas atuais.
+       seq (verdes): degraus 10,2 (8,5) · contra o oceano 31,5 (16,1) · contra "sem dado" 22,5 (13,3)
+       risco (terrosos): degraus 10,1 (9,8) · oceano 31,9 (17,3) · sem dado 18,0 (18,0)
+       divergente (marrom ↔ verde-azulado): degraus 15,9 (9,5) · oceano 13,6 (15,5) · sem dado 12,2 (13,2) ·
+         mesmo degrau dos dois polos 13,6
+       lista dos minerais: contra "fora da lista" 18,9 (31,1); "fora da lista" contra sem dado 19,0 e contra o oceano 18,9
+       regime: entre si 13,6 · oceano 15,8 · sem dado 13,0. Religião fica igual: o pior contra o oceano é o
+         Cristianismo, 16,9; contra o "sem dado", o Judaísmo, 12,1.
+     "Sem dado" deixou de ser verde (confundia com a escala) e virou um cinza claro neutro, escolhido por busca como a cor
+     mais distante de todas as escalas, das categorias e do oceano. O anel das guerras fica branco: é a cor mais visível
+     sobre o oceano (43,3) e sobre quase todos os degraus. */
+  const VERDE_SEQ = ['#f8fac3', '#c2db81', '#82b65a', '#529644', '#397b3a', '#1f5d2d', '#063d1d'];
+  const VERDE_NEG = ['#f3eadc', '#d4ae72', '#a16c39', '#61381f'];
+  const VERDE_POS = ['#f3eadc', '#62b29b', '#1d8375', '#005149'];
+
+  /* Cores dos indicadores, que mudam com a aparência. seq e risco: rampas sequenciais; divNeg e divPos: os dois polos
+     da divergente; lista: rampa das camadas de minerais e chips; fora: quem está fora dessa lista; regime: as quatro
+     categorias de Regime político; anel: o anel lento das guerras. */
+  const ESCALAS_ESCURO = { seq: SEQ_BLUE, risco: SEQ_RISK, divNeg: DIV_NEG, divPos: DIV_POS,
+    lista: SEQ_BLUE.slice(2),   // sem os dois azuis mais escuros: o menor da lista não se confunde com o cinza de "fora"
+    fora: DIV_NEG[0],           // cinza neutro da paleta divergente: distinto do "sem dados" e da rampa azul
+    // Regime político: do mais fechado ao mais aberto, com tons dos dois polos da paleta divergente.
+    regime: { 'Autocracia fechada': DIV_NEG[2], 'Autocracia eleitoral': DIV_NEG[3], 'Democracia eleitoral': DIV_POS[3], 'Democracia liberal': DIV_POS[2] },
+    anel: DIV_NEG[3] };         // o anel é uma linha de 1 px: no vermelho claro ele aparece sobre o azul dos países
+  const ESCALAS_VERDE = { seq: VERDE_SEQ, risco: ['#ffeece', '#f1c891', '#d79b61', '#bb7544', '#9e5b36', '#7a4028', '#4b271a'],
+    divNeg: VERDE_NEG, divPos: VERDE_POS,
+    lista: VERDE_SEQ.slice(2),  // sem os dois verdes mais claros, como no Escuro
+    fora: '#888c8a',
+    // os extremos nas pontas escuras dos polos e os do meio nos tons claros, como no Escuro
+    regime: { 'Autocracia fechada': VERDE_NEG[3], 'Autocracia eleitoral': VERDE_NEG[1], 'Democracia eleitoral': VERDE_POS[1], 'Democracia liberal': VERDE_POS[3] },
+    anel: '#ffffff' };
 
   /* Aparência do globo, escolhida por quem usa (seção "Aparência" do menu; no celular, telas Mais e Camadas) e guardada no aparelho.
-     Troca o fundo, o céu, a atmosfera, o oceano, os contornos, a terra sem dado e a terra da camada Mapa.
-     As paletas dos indicadores não mudam. As cores do Verde foram escolhidas pela distância (ΔE 2000, com deuteranopia e
-     protanopia simuladas) aos degraus das camadas de Controle da corrupção e de Balança comercial.
+     Troca o fundo, o céu, a atmosfera, o oceano, os contornos, a terra sem dado, a terra da camada Mapa e as escalas dos
+     indicadores (globo, legenda, ranking, perfil e gráficos das Histórias). As cores de oceano e contorno do Verde foram
+     escolhidas pela distância (ΔE 2000, com deuteranopia e protanopia simuladas) aos degraus das camadas.
      terra: cor da camada Mapa. No Escuro, cinza pedra quente (contraste de 2,6:1 com o oceano e 2,8:1 com o fundo,
      além da diferença de matiz com o azul-marinho do mar). */
   const ESCURO = { nome: 'Escuro', fundo: '#05070c', ceu: 'vendor/night-sky.png', atmosfera: '#4c8fe0', atmosferaAltura: 0.17,
     oceano: '#0a1220', oceanoBrilho: '#0b1a33', contorno: '#0a1220', lado: 'rgba(10,18,32,0.75)', semDado: '#1b2030',
-    terra: '#5a5850', esmaecerPara: 'oceano' };
+    terra: '#5a5850', esmaecerPara: null, escalas: ESCALAS_ESCURO };   // esmaecerPara: cor-base do destaque de bloco (null = o oceano)
   const APARENCIAS = {
     escuro: ESCURO,
     // terra verde e oceano azul, com o céu estrelado e a atmosfera do Escuro
     verde: { ...ESCURO, nome: 'Verde clássico', oceano: '#2f6c86', oceanoBrilho: null, contorno: '#1b3a48', lado: 'rgba(27,58,72,0.8)',
-      semDado: '#5a8062', terra: '#5a8062', esmaecerPara: 'terra' },
+      semDado: '#cdcbd2', terra: '#5a8062', esmaecerPara: '#18171e', escalas: ESCALAS_VERDE },
   };
   const CHAVE_APARENCIA = 'atlas.aparencia';
   let aparenciaId = 'escuro';   // padrão de quem nunca escolheu
@@ -160,15 +194,26 @@
     if (Object.hasOwn(APARENCIAS, salva)) aparenciaId = salva;
   } catch { /* sem acesso ao armazenamento: vale o padrão */ }
   let aparencia = APARENCIAS[aparenciaId];
-  document.documentElement.style.setProperty('--bg', aparencia.fundo);   // fundo da página enquanto o globo carrega
   const corSemDado = () => aparencia.semDado;
-  // Categórico (validado para daltonismo: 3 matizes + 2 tons claros + neutros).
+  const escalas = () => aparencia.escalas;
+  // Rampa de cada paleta, feita uma vez (a chave é a própria lista de cores).
+  const rampas = new Map();
+  const rampaDe = stops => { let r = rampas.get(stops); if (!r) rampas.set(stops, r = ramp(stops)); return r; };
+  const div = t => t < 0 ? rampaDe(escalas().divNeg)(-t) : rampaDe(escalas().divPos)(t);
+  // Divergente da ponta negativa à positiva, como na legenda.
+  const divStops = (e = escalas()) => [...e.divNeg].reverse().concat(e.divPos.slice(1));
+  // Cores que a página lê do CSS: o fundo (enquanto o globo carrega) e a régua divergente dos medidores do perfil.
+  function aparenciaNaPagina() {
+    const raiz = document.documentElement.style, e = escalas();
+    raiz.setProperty('--bg', aparencia.fundo);
+    raiz.setProperty('--escala-div', `linear-gradient(90deg, ${e.divNeg[3]}, ${e.divNeg[2]} 22%, ${e.divNeg[0]} 50%, ${e.divPos[2]} 78%, ${e.divPos[3]})`);
+  }
+  aparenciaNaPagina();
+  // Categórico (validado para daltonismo: 3 matizes + 2 tons claros + neutros). Igual nas duas aparências.
   const REL_COR = {
     'Cristianismo': '#3987e5', 'Islã': '#199e70', 'Hinduísmo': '#d95926',
     'Budismo': '#f0d98c', 'Judaísmo': '#e3b4f0', 'Sem religião': '#6f6e69', 'Outras religiões': '#a8876a',
   };
-  // Regime político: do mais fechado ao mais aberto, com tons dos dois polos da paleta divergente.
-  const REGIME_COR = { 'Autocracia fechada': DIV_NEG[2], 'Autocracia eleitoral': DIV_NEG[3], 'Democracia eleitoral': DIV_POS[3], 'Democracia liberal': DIV_POS[2] };
   const CONF = {
     guerra:   { nome: 'Guerra', leg: 'Guerra (1.000+ mortes/ano)', cor: STATUS.critical },
     conflito: { nome: 'Violência organizada', leg: 'Violência organizada (100+ mortes/ano)', cor: STATUS.serious },
@@ -227,22 +272,22 @@
   const corFaixa = (lay, i) => lay.ramp(i / (lay.rotulos.length - 1));
 
   const LAYERS = [
-    { id: 'gdp', grupo: 'Economia', nome: 'PIB nominal', tipo: 'seq', stops: SEQ_BLUE, get: p => p.gdp, fmt: usd, ...logScale(p => p.gdp, usdShort),
+    { id: 'gdp', grupo: 'Economia', nome: 'PIB nominal', tipo: 'seq', escala: 'seq', get: p => p.gdp, fmt: usd, ...logScale(p => p.gdp, usdShort),
       log: true, nota: 'Banco Mundial' },
-    { id: 'gdppc', grupo: 'Economia', nome: 'PIB per capita', tipo: 'seq', stops: SEQ_BLUE, get: p => p.gdppc, fmt: usdPc, ...logScale(p => p.gdppc, usdPc),
+    { id: 'gdppc', grupo: 'Economia', nome: 'PIB per capita', tipo: 'seq', escala: 'seq', get: p => p.gdppc, fmt: usdPc, ...logScale(p => p.gdppc, usdPc),
       log: true, nota: 'Banco Mundial' },
-    { id: 'mcap', grupo: 'Economia', nome: 'Valor da bolsa', tipo: 'seq', stops: SEQ_BLUE, get: p => p.mcap, fmt: usd, ...logScale(p => p.mcap, usdShort),
+    { id: 'mcap', grupo: 'Economia', nome: 'Valor da bolsa', tipo: 'seq', escala: 'seq', get: p => p.mcap, fmt: usd, ...logScale(p => p.mcap, usdShort),
       log: true, nota: 'valor de mercado das empresas listadas no país · Banco Mundial' },
     { id: 'saldo', grupo: 'Economia', nome: 'Balança comercial', tipo: 'div', get: p => p.saldo, t: symlog(maxAbs(p => p.saldo)), fmt: signedUsd,
       polos: ['Déficit', 'Equilíbrio', 'Superávit'], rk: ['Maiores déficits', 'Maiores superávits'], nota: 'exportações − importações de bens · Banco Mundial' },
     // Macro: escala em faixas. Inflação e juros têm poucos países muito acima do resto; a última faixa os reúne.
-    { id: 'infl', grupo: 'Economia', nome: 'Inflação', tipo: 'seq', stops: SEQ_BLUE, get: p => p.infl, fmt: inflFmt, ...faixas([1, 2, 3, 5, 10, 20], '%'),
+    { id: 'infl', grupo: 'Economia', nome: 'Inflação', tipo: 'seq', escala: 'seq', get: p => p.infl, fmt: inflFmt, ...faixas([1, 2, 3, 5, 10, 20], '%'),
       nota: 'alta média dos preços ao consumidor no ano, só dado realizado · FMI (WEO)' },
-    { id: 'juros', grupo: 'Economia', nome: 'Taxa básica de juros', tipo: 'seq', stops: SEQ_BLUE, get: p => p.juros, fmt: jurosFmt, ...faixas([2, 4, 6, 10, 15, 25], '%'),
+    { id: 'juros', grupo: 'Economia', nome: 'Taxa básica de juros', tipo: 'seq', escala: 'seq', get: p => p.juros, fmt: jurosFmt, ...faixas([2, 4, 6, 10, 15, 25], '%'),
       nota: 'taxa do banco central no fim do ano · BIS e FMI' },
-    { id: 'divida', grupo: 'Economia', nome: 'Dívida pública (% do PIB)', tipo: 'seq', stops: SEQ_BLUE, get: p => p.divida, fmt: pibPct, ...faixas([20, 40, 60, 80, 100, 150], '%'),
+    { id: 'divida', grupo: 'Economia', nome: 'Dívida pública (% do PIB)', tipo: 'seq', escala: 'seq', get: p => p.divida, fmt: pibPct, ...faixas([20, 40, 60, 80, 100, 150], '%'),
       nota: 'dívida bruta do governo geral, só dado realizado · FMI (WEO)' },
-    { id: 'desemp', grupo: 'Economia', nome: 'Desemprego', tipo: 'seq', stops: SEQ_BLUE, get: p => p.desemp, fmt: desempFmt, ...faixas([3, 4, 5, 7, 10, 15], '%'),
+    { id: 'desemp', grupo: 'Economia', nome: 'Desemprego', tipo: 'seq', escala: 'seq', get: p => p.desemp, fmt: desempFmt, ...faixas([3, 4, 5, 7, 10, 15], '%'),
       nota: 'parcela da força de trabalho sem emprego, só dado realizado · FMI (WEO)' },
     { id: 'og', grupo: 'Energia', nome: 'Autossuficiência em petróleo e gás', tipo: 'div', get: p => p.en ? p.en.og : null,
       t: v => clamp(Math.log2(Math.max(v, 0.01)) / 2, -1, 1), fmt: autoFmt,   // extremos da escala: produz ¼ ou 4× do que consome
@@ -253,11 +298,11 @@
     { id: 'comb', grupo: 'Energia', nome: 'Saldo comercial de combustíveis', tipo: 'div', get: combSaldo, t: symlog(maxAbs(combSaldo)), fmt: signedUsd,
       polos: ['Importador', 'Equilíbrio', 'Exportador'], rk: ['Maiores importadores líquidos', 'Maiores exportadores líquidos'],
       nota: 'exportações − importações de petróleo, gás e carvão (estimativa) · Banco Mundial' },
-    { id: 'oilp', grupo: 'Energia', nome: 'Produção de petróleo', tipo: 'seq', stops: SEQ_BLUE, get: prodDe('oil'), fmt: prodFmt('oil'), ...logScale(prodDe('oil'), mtep),
+    { id: 'oilp', grupo: 'Energia', nome: 'Produção de petróleo', tipo: 'seq', escala: 'seq', get: prodDe('oil'), fmt: prodFmt('oil'), ...logScale(prodDe('oil'), mtep),
       log: true, nota: 'só os produtores listados um a um pelo Energy Institute' },
-    { id: 'gasp', grupo: 'Energia', nome: 'Produção de gás natural', tipo: 'seq', stops: SEQ_BLUE, get: prodDe('gas'), fmt: prodFmt('gas'), ...logScale(prodDe('gas'), mtep),
+    { id: 'gasp', grupo: 'Energia', nome: 'Produção de gás natural', tipo: 'seq', escala: 'seq', get: prodDe('gas'), fmt: prodFmt('gas'), ...logScale(prodDe('gas'), mtep),
       log: true, nota: 'só os produtores listados um a um pelo Energy Institute' },
-    { id: 'limpa', grupo: 'Energia', nome: 'Eletricidade de baixo carbono', tipo: 'seq', stops: SEQ_BLUE, get: limpaDe, t: v => v / 100,
+    { id: 'limpa', grupo: 'Energia', nome: 'Eletricidade de baixo carbono', tipo: 'seq', escala: 'seq', get: limpaDe, t: v => v / 100,
       fmt: v => `${v}%`, ticks: ['0%', '50%', '100%'], nota: 'nuclear + renováveis na geração de eletricidade · Ember' },
     { id: 'rel', grupo: 'Sociedade e política', nome: 'Religião predominante', tipo: 'cat', cats: D.categoriasRel, cores: REL_COR, get: p => p.rel, fmt: (v, p) => p && p.relPct ? `${v} (${nf(p.relPct)}%)` : v,
       nota: 'maior grupo religioso em 2020 · Pew Research' },
@@ -266,36 +311,35 @@
     { id: 'alin', grupo: 'Sociedade e política', nome: 'Alinhamento EUA ↔ China', tipo: 'div', get: p => p.alin, t: v => v, fmt: alinLabel,
       polos: ['China', 'No meio', 'EUA'], rk: ['Votam mais com a China', 'Votam mais com os EUA'],
       rkGet: p => p.voto ? p.voto.eua - p.voto.china : p.alin * 200, rkFmt: p => p.voto ? `EUA ${p.voto.eua}% · China ${p.voto.china}%` : alinLabel(p.alin, p), nota: `com quem o país vota na Assembleia Geral da ONU (${D.meta.onu.ano})` },
-    { id: 'regime', grupo: 'Sociedade e política', nome: 'Regime político', tipo: 'cat', cats: D.categoriasRegime || [], cores: REGIME_COR, get: p => p.regime, fmt: v => v,
+    { id: 'regime', grupo: 'Sociedade e política', nome: 'Regime político', tipo: 'cat', cats: D.categoriasRegime || [], get cores() { return escalas().regime; }, get: p => p.regime, fmt: v => v,
       nota: 'classificação Regimes of the World · V-Dem' },
-    { id: 'dem', grupo: 'Sociedade e política', nome: 'Índice de democracia eleitoral', tipo: 'seq', stops: SEQ_BLUE, get: p => p.dem, t: v => v,
+    { id: 'dem', grupo: 'Sociedade e política', nome: 'Índice de democracia eleitoral', tipo: 'seq', escala: 'seq', get: p => p.dem, t: v => v,
       fmt: demFmt, ticks: ['0 · menos', '0,5', '1 · mais'], nota: 'eleições livres e justas, voto amplo, liberdades de associação e expressão · V-Dem' },
-    { id: 'risco', grupo: 'Sociedade e política', nome: 'Risco de tensão política', tipo: 'seq', stops: SEQ_RISK, get: p => p.risco, t: v => v / 100,
+    { id: 'risco', grupo: 'Sociedade e política', nome: 'Risco de tensão política', tipo: 'seq', escala: 'risco', get: p => p.risco, t: v => v / 100,
       fmt: v => `${v}/100`, ticks: ['0 · estável', '50', '100 · instável'], nota: 'estabilidade política invertida · Banco Mundial (WGI)' },
-    { id: 'corr', grupo: 'Sociedade e política', nome: 'Controle da corrupção', tipo: 'seq', stops: SEQ_BLUE, get: p => p.corr, t: v => v / 100,
+    { id: 'corr', grupo: 'Sociedade e política', nome: 'Controle da corrupção', tipo: 'seq', escala: 'seq', get: p => p.corr, t: v => v / 100,
       fmt: v => `${v}/100`, ticks: ['0 · pior', '50', '100 · melhor'], nota: 'percepção do uso do poder público para ganho privado, nota de 0 a 100 · Banco Mundial (WGI)' },
-    { id: 'mil', grupo: 'Sociedade e política', nome: 'Gasto militar', tipo: 'seq', stops: SEQ_BLUE, get: p => p.mil, fmt: usd, ...logScale(p => p.mil, usdShort),
+    { id: 'mil', grupo: 'Sociedade e política', nome: 'Gasto militar', tipo: 'seq', escala: 'seq', get: p => p.mil, fmt: usd, ...logScale(p => p.mil, usdShort),
       log: true, nota: 'gasto com defesa no ano, em dólares correntes · SIPRI, via Banco Mundial' },
     // a escala para em 6% do PIB: acima disso há poucos países (em guerra ou muito militarizados) e eles achatariam o resto
-    { id: 'milpib', grupo: 'Sociedade e política', nome: 'Gasto militar (% do PIB)', tipo: 'seq', stops: SEQ_BLUE, get: p => p.milPct, t: v => v / 6,
+    { id: 'milpib', grupo: 'Sociedade e política', nome: 'Gasto militar (% do PIB)', tipo: 'seq', escala: 'seq', get: p => p.milPct, t: v => v / 6,
       fmt: pibPct, ticks: ['0%', '3%', '6% ou mais'], nota: 'gasto com defesa como parte da economia · SIPRI, via Banco Mundial' },
   ];
 
   /* Minerais críticos e chips (levantamento da C-10). A fonte só lista os maiores: a lista para ao chegar a 90% do mundo
-     ou a 10 países. País fora dela não tem "zero" nem "sem dado": fica "fora da lista", com cor própria (FORA_LISTA).
+     ou a 10 países. País fora dela não tem "zero" nem "sem dado": fica "fora da lista", com cor própria (foraLista).
      Uma camada por mineral e etapa (o link guarda camada=ref-litio); no painel, um botão por mineral e o seletor de etapa. */
   const MN = D.minerais || { series: [], semSerie: [], chips: null };
   const GRUPO_MN = 'Minerais críticos e chips';
   const ETAPA = { mineracao: 'mineração', refino: 'refino' };
-  const FORA_LISTA = DIV_NEG[0];            // cinza neutro da paleta divergente: distinto do "sem dados" e da rampa azul
-  const SEQ_LISTA = SEQ_BLUE.slice(2);      // sem os dois azuis mais escuros: o menor da lista não se confunde com o cinza
+  const foraLista = () => escalas().fora;   // a cor e a rampa da lista mudam com a aparência (ver ESCALAS_ESCURO)
   const siglas = s => s.fontes.map(f => f.sigla).join(' e ');
   const camadaLista = s => {
     const pct = new Map(s.paises.map(x => [x.a2, x.part * 100]));
     // posição com empate: quem tem a mesma participação divide a posição (3º, 3º, 3º)
     const pos = new Map(s.paises.map(x => [x.a2, 1 + s.paises.filter(y => y.part > x.part).length]));
     const empate = new Set(s.paises.filter(x => s.paises.some(y => y !== x && y.part === x.part)).map(x => x.a2));
-    return { tipo: 'seq', stops: SEQ_LISTA, get: p => pct.has(p.a2) ? pct.get(p.a2) : null, ...faixas([5, 10, 25, 50], '%'), lista: s, pos, empate };
+    return { tipo: 'seq', escala: 'lista', get: p => pct.has(p.a2) ? pct.get(p.a2) : null, ...faixas([5, 10, 25, 50], '%'), lista: s, pos, empate };
   };
   const MN_LAYERS = MN.series.map(s => ({
     id: s.id, grupo: GRUPO_MN, nome: `${s.nome} · ${ETAPA[s.etapa]}`, mineral: s.mineral, mineralNome: s.nome, etapa: s.etapa,
@@ -323,7 +367,11 @@
     get: () => 'terra',
     fmt: (v, p) => (p && (REGIAO[p.regiao] || p.regiao)) || v,
     nota: 'só a terra e o mar, sem indicador' });
-  LAYERS.forEach(L => { if (L.stops) L.ramp = ramp(L.stops); });
+  // As cores da camada vêm da aparência escolhida: trocar a aparência troca stops e ramp de todas, sem refazer as camadas.
+  LAYERS.forEach(L => { if (L.escala) Object.defineProperties(L, {
+    stops: { get: () => escalas()[L.escala] },
+    ramp: { get: () => rampaDe(escalas()[L.escala]) },
+  }); });
   const layerById = Object.fromEntries(LAYERS.map(L => [L.id, L]));
 
   const OVERLAYS = [
@@ -366,7 +414,7 @@
   function corNaCamada(lay, p) {
     if (!p) return corSemDado();
     const v = lay.get(p);
-    if (v == null || Number.isNaN(v)) return lay.lista ? FORA_LISTA : corSemDado();   // camada de lista: o país está no Atlas, só fora da lista
+    if (v == null || Number.isNaN(v)) return lay.lista ? foraLista() : corSemDado();   // camada de lista: o país está no Atlas, só fora da lista
     if (lay.tipo === 'seq') return lay.ramp(lay.t(v));
     if (lay.tipo === 'div') return div(clamp(lay.t(v), -1, 1));
     return (lay.cores && lay.cores[v]) || corSemDado();
@@ -425,8 +473,12 @@
   const alt = (normal, celular) => mobile.matches ? celular : normal;
   const home = () => ({ ...HOME, altitude: alt(HOME.altitude, 3.9) });
 
-  // Bloco em destaque: o país de fora mantém um resto da cor da camada, misturada com o oceano do globo
-  // (no Verde, misturada com a cor da terra sem dado, para não parecer mar).
+  /* Bloco em destaque: o país de fora mantém um resto da cor da camada (28%), misturada com uma cor-base.
+     No Escuro a base é o oceano. No Verde é um quase preto neutro (#18171e): misturar com o oceano faria o país de fora
+     parecer mar, e misturar com o cinza de "sem dado" o faria parecer sem dado. Validado como as escalas (ΔE 2000, pior
+     caso entre normal, deuteranopia e protanopia), com todas as cores das escalas e categorias do Verde esmaecidas:
+     contra "sem dado" 41,1 (era 3,4), contra o oceano 11,3, e o mesmo país dentro e fora do bloco 11,1 (era 8,2).
+     No Escuro, para comparar: 3,3, 3,6 e 10,9. */
   const esmaecer = (c, base) => {
     const rgb = c[0] === '#' ? hex2rgb(c) : c.match(/\d+/g).map(Number);
     return `rgb(${rgb.map((v, k) => Math.round(v * 0.28 + base[k] * 0.72)).join(',')})`;
@@ -438,7 +490,7 @@
     const c = L().mapa ? aparencia.terra : colorOfPais(p);
     if (!(b && !(p && b.set.has(p.a2)))) return c;
     // na camada sem indicador a terra já é a cor de base: o país de fora do bloco escurece para o oceano, senão o bloco some
-    return esmaecer(c, hex2rgb(aparencia.esmaecerPara === 'terra' && !L().mapa ? aparencia.semDado : aparencia.oceano));
+    return esmaecer(c, hex2rgb(!L().mapa && aparencia.esmaecerPara || aparencia.oceano));
   };
   // disco de zona de conflito: sem parede, só o tampo translúcido e o contorno da zona; o país segue a aparência
   const sideColor = f => zonaDe(f) ? null : aparencia.lado;
@@ -660,8 +712,8 @@
       // O anel das guerras sai do disco, abre em ~3,5 s e some; o próximo só vem uns 6 s depois.
       .ringLat('lat').ringLng('lng')
       .ringAltitude(0.032)
-      // o anel é uma linha de 1 px: no vermelho claro da paleta divergente ele aparece sobre o azul dos países
-      .ringColor(() => { const rgb = hex2rgb(DIV_NEG[3]); return t => `rgba(${rgb},${(1 - t * t) * 0.95})`; })   // some só no fim, já longe do disco
+      // o anel é uma linha de 1 px, na cor de anel da aparência (escalas().anel); o globe.gl lê a cor a cada anel novo
+      .ringColor(() => { const rgb = hex2rgb(escalas().anel); return t => `rgba(${rgb},${(1 - t * t) * 0.95})`; })   // some só no fim, já longe do disco
       .ringMaxRadius(c => raioZona(c) * 3.2)
       .ringPropagationSpeed(c => raioZona(c) * 3.2 / 3.5)
       .ringRepeatPeriod(c => 6000 + (D.conflitos.indexOf(c) % 5) * 350)   // períodos um pouco diferentes: os anéis não saem juntos
@@ -943,15 +995,22 @@
       box.querySelectorAll('[data-aparencia]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.aparencia === aparenciaId)));
     });
   }
-  // Troca na hora e guarda no aparelho. Não entra no link.
+  // Troca na hora e guarda no aparelho. Não entra no link (é preferência do aparelho, como antes).
+  // Repinta tudo que usa as cores das camadas: globo, menu (faixas do celular), legenda, painel da direita (ranking,
+  // perfil, comparador) e a faixa da história aberta.
   function setAparencia(id) {
     if (!Object.hasOwn(APARENCIAS, id) || id === aparenciaId) return;
     const antes = aparencia;
     aparenciaId = id; aparencia = APARENCIAS[id];
     try { localStorage.setItem(CHAVE_APARENCIA, id); } catch { /* armazenamento bloqueado: vale só nesta visita */ }
-    document.documentElement.style.setProperty('--bg', aparencia.fundo);
+    aparenciaNaPagina();
     if (globe) aparenciaNoGlobo(antes);
     renderAparencia(); renderLeft(); renderLegend(); repaint();
+    // o painel é redesenhado no mesmo lugar: quem estava lendo o perfil não volta ao topo
+    const box = $('#right'), y = box.scrollTop;
+    renderRight();
+    box.scrollTop = y;
+    if (ap) apRender();
   }
   function stopSpin() { if (state.spin) setSpin(false); }
   function setSpin(v) {
@@ -990,13 +1049,12 @@
 
   /* ------------------------------------------------------- painel esquerdo */
   // Cores da escala de cada camada, as mesmas da legenda: degradê nas numéricas, blocos nas categóricas e nas de faixas.
-  const DIV_STOPS = [...DIV_NEG].reverse().concat(DIV_POS.slice(1));
   const catsUsadas = lay => lay.cats.filter(c => D.paises.some(p => lay.get(p) === c));
   const degraus = cores => { const w = 100 / Math.max(1, cores.length); return `linear-gradient(90deg,${cores.map((c, i) => `${c} ${(i * w).toFixed(2)}% ${((i + 1) * w).toFixed(2)}%`).join(',')})`; };
   const fundoEscala = lay => {
     if (lay.faixas) return degraus(lay.rotulos.map((_, i) => corFaixa(lay, i)));   // faixas: degraus separados, não degradê
     if (lay.tipo === 'seq') return `linear-gradient(90deg,${lay.stops.join(',')})`;
-    if (lay.tipo === 'div') return `linear-gradient(90deg,${DIV_STOPS.join(',')})`;
+    if (lay.tipo === 'div') return `linear-gradient(90deg,${divStops().join(',')})`;
     const cs = catsUsadas(lay), w = 100 / Math.max(1, cs.length);
     return `linear-gradient(90deg,${cs.map((c, i) => `${lay.cores[c]} ${(i * w).toFixed(2)}% ${((i + 1) * w).toFixed(2)}%`).join(',')})`;
   };
@@ -1048,7 +1106,7 @@
     if (lay.lista) {
       // faixas da lista e, à parte, a cor de quem está fora dela (não é 0% nem "sem dados")
       scale = `<div class="lg-cats">${lay.rotulos.map((r, i) => `<span class="lg-item"><i style="background:${corFaixa(lay, i)}"></i>${esc(r)}</span>`).join('')}</div>
-        <span class="lg-item"><i style="background:${FORA_LISTA}"></i>${esc(mobile.matches ? 'fora da lista' : foraTexto(lay))}</span>`;
+        <span class="lg-item"><i style="background:${foraLista()}"></i>${esc(mobile.matches ? 'fora da lista' : foraTexto(lay))}</span>`;
     } else if (lay.faixas) {
       // faixas: um quadrado por degrau, com o intervalo escrito (a última é "acima de X")
       scale = `<div class="lg-cats">${lay.rotulos.map((r, i) => `<span class="lg-item"><i style="background:${corFaixa(lay, i)}"></i>${esc(r)}</span>`).join('')}</div>`;
@@ -1145,9 +1203,9 @@
       const notas = [s.medida || `Medida: ${s.unidade}.`, s.recorte, ...s.obs].filter(Boolean);
       body = `<div class="rk rk-seq">${ord.map(p => `<button type="button" class="rk-row" data-sel="${p.a2}">
         <span class="pos">${lay.pos.get(p.a2)}</span><span class="nm">${esc(p.nome)}</span>
-        <span><span class="bar" style="display:block;width:${Math.max(0, lay.get(p) / max * 100).toFixed(1)}%;background:${SEQ_BLUE[3]}"></span></span>
+        <span><span class="bar" style="display:block;width:${Math.max(0, lay.get(p) / max * 100).toFixed(1)}%;background:${escalas().seq[3]}"></span></span>
         <span class="num">${esc(lay.fmt(lay.get(p), p))}</span></button>`).join('')}</div>
-        <div class="rk-fora"><i class="sw" style="background:${FORA_LISTA}"></i><span>${s.paises.length === 1 ? 'O único listado tem' : `${lay.os === 'as' ? 'As' : 'Os'} ${s.paises.length} ${lay.os === 'as' ? 'listadas somam' : 'listados somam'}`} ${lay.aprox ? 'cerca de ' : ''}${nf(soma, lay.aprox ? 0 : 1)}% do mundo.
+        <div class="rk-fora"><i class="sw" style="background:${foraLista()}"></i><span>${s.paises.length === 1 ? 'O único listado tem' : `${lay.os === 'as' ? 'As' : 'Os'} ${s.paises.length} ${lay.os === 'as' ? 'listadas somam' : 'listados somam'}`} ${lay.aprox ? 'cerca de ' : ''}${nf(soma, lay.aprox ? 0 : 1)}% do mundo.
           Os demais países ficam fora da lista: a fonte não detalha ${lay.oQue} deles, o que não quer dizer zero.${lay.empate.size ? ' Participações iguais dividem a posição.' : ''}</span></div>
         ${notas.map(t => `<div class="sub2">${esc(t)}</div>`).join('')}
         <div class="sub2 rk-fonte">Fonte: ${fontes}</div>`;
@@ -1502,11 +1560,11 @@
           <small class="cargo">${fonteGovernoHTML(g.poderDeFato.fonte)}</small>` : ''}</div>`;
     }
     if (!p.regime) pol += semDado('Regime político', q('regime'));
-    else pol += `<div class="kv regime"><i style="background:${REGIME_COR[p.regime]}"></i><span>Regime político: <b>${esc(p.regime)}</b> ${yr(p, 'regime')}${q('regime')}</span></div>`;
+    else pol += `<div class="kv regime"><i style="background:${escalas().regime[p.regime]}"></i><span>Regime político: <b>${esc(p.regime)}</b> ${yr(p, 'regime')}${q('regime')}</span></div>`;
     if (p.dem == null) pol += semDado('Índice de democracia eleitoral', q('dem'));
     else pol += `<div class="meter"><div class="meter-top"><span class="name">Índice de democracia eleitoral ${yr(p, 'dem')}${q('dem')}</span>
           <span class="val">${esc(demFmt(p.dem))}</span></div>
-        <div class="track"><span class="fill" style="width:${(p.dem * 100).toFixed(0)}%;background:var(--accent)"></span></div></div>`;
+        <div class="track"><span class="fill" style="width:${(p.dem * 100).toFixed(0)}%;background:${escalas().seq[3]}"></span></div></div>`;   // a cor do meio da escala da camada (no Escuro, o mesmo azul de destaque)
     pol += meterDiv('Espectro político', p.pol == null ? '' : polLabel(p.pol), p.pol, ['Esquerda', 'Direita'], '', q('pol'));
     if (p.pol == null) pol += `<div class="sub2 porque">${esc(semEspectro(p))}</div>`;
     if (p.pol != null) {
@@ -2284,7 +2342,7 @@
     tile(x2, y + TILE_H + TILE_GAP, tw, 'População', p.pop, popFmt, p.ano.pop);
     y += tilesH + gap;
 
-    /* --- medidores divergentes (mesma rampa vermelho ↔ azul da legenda) */
+    /* --- medidores divergentes (rampa vermelho ↔ azul da legenda do Escuro: o cartão tem fundo escuro em qualquer aparência) */
     const poloW = Math.max(...['Esquerda', 'Direita', 'China', 'EUA'].map(t => larg(t, 30))) + 24;
     const cabec = (tit, val) => {
       texto(tit, M, y + 6, 32, C.text2);
@@ -2298,7 +2356,7 @@
       texto(polos[1], M + CW, y + 3, 30, C.text2, 400, 'right');
       const x0 = M + poloW, bw = CW - 2 * poloW, by = y + 10, bh = 16;
       const g = ctx.createLinearGradient(x0, 0, x0 + bw, 0);
-      const stops = [...DIV_NEG].reverse().concat(DIV_POS.slice(1));
+      const stops = divStops(ESCALAS_ESCURO);
       stops.forEach((c, i) => g.addColorStop(i / (stops.length - 1), c));
       ctx.globalAlpha = v == null ? 0.3 : 1;   // sem dado: barra apagada e sem marca, para o layout não mudar
       caixa(x0, by, bw, bh, bh / 2); ctx.fillStyle = g; ctx.fill();
