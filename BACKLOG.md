@@ -25,15 +25,19 @@ Em 2026-12-06 o dono não achou o seletor de cores (A-33): no celular ele só ap
 - **Como testar:** no celular, aba Camadas, tocar em "Verde clássico" e conferir o globo e a aba Mais.
 - **Feito por:** Sonnet 5.5 (implementação), Opus 5.5 (revisão)
 
-## Prontas
-
 ### A-43 · Histórias: texto fluido e gráficos
 - **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.2
 Pedido do dono em 2026-12-06: as histórias guiadas (A-30) estão ruins. O texto cita a fonte no meio da frase ("Na classificação do V-Dem: …"), está cheio de ressalvas e não flui; ele quer algo informativo e fluido, "talvez gráficos ou algo do tipo". Hoje são três roteiros em `atlas/data/roteiros/` (gargalos do petróleo, gasto militar, democracia).
-- [ ] Duas propostas de passo da história, lado a lado no PR, para o dono escolher: o texto e um gráfico pequeno feito com o dado do próprio Atlas (por exemplo, barras comparando os países citados, ou a série histórica da A-29 de um país). Gráfico em SVG puro, com as paletas de `app.js`, sem biblioteca nova. Só a escolhida fica no código.
-- [ ] Os três roteiros reescritos: frases curtas e encadeadas, que contam um fato por passo e puxam o próximo. Nome da fonte e ano saem da frase e ficam numa linha discreta do passo (ou no fim da história). No máximo uma ressalva por história, curta, no último passo, e só se mudar a leitura do dado.
-- [ ] Todo número continua vindo do `data.js` (os marcadores `{valor}`), com fonte e ano visíveis. Nenhum dado inventado; texto sem número solto que não venha do Atlas.
-- [ ] Funciona em 1280 e 375 px, com "reduzir movimento" respeitado, e o controle (voltar, pausar, avançar) continua igual.
+- [x] Duas propostas de passo da história, lado a lado no PR, para o dono escolher: o texto e um gráfico pequeno feito com o dado do próprio Atlas (por exemplo, barras comparando os países citados, ou a série histórica da A-29 de um país). Gráfico em SVG puro, com as paletas de `app.js`, sem biblioteca nova. Só a escolhida fica no código.
+- [x] Os três roteiros reescritos: frases curtas e encadeadas, que contam um fato por passo e puxam o próximo. Nome da fonte e ano saem da frase e ficam numa linha discreta do passo (ou no fim da história). No máximo uma ressalva por história, curta, no último passo, e só se mudar a leitura do dado.
+- [x] Todo número continua vindo do `data.js` (os marcadores `{valor}`), com fonte e ano visíveis. Nenhum dado inventado; texto sem número solto que não venha do Atlas.
+- [x] Funciona em 1280 e 375 px, com "reduzir movimento" respeitado, e o controle (voltar, pausar, avançar) continua igual.
+- **Branch:** `loop/a-43-historias-graficos` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/71
+- **Resumo:** três histórias reescritas em frases curtas, com fonte e ano numa linha discreta e uma ressalva só no fim; cada passo ganhou um gráfico pequeno com os países citados. Duas propostas: barras (padrão) e linha no tempo (`&grafico=2`, só onde há série histórica). Revisão do Codex pedida (P-0014).
+- **Como testar:** `#historia=gasto-militar` e `#historia=gasto-militar&grafico=2`, passo 5; as outras duas pelo botão Histórias.
+- **Feito por:** Fable 5.2 (implementação), Opus 5.5 (revisão), Codex (segunda revisão, pedida)
+
+## Prontas
 
 ### A-40 · Rotas: o que passa em cada seta
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
