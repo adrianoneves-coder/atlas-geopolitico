@@ -14,21 +14,22 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-### A-38 · Rotas: tocar na seta e entender o fluxo
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
-Pedido do dono em 2026-12-05: as setas de comércio "podem ser melhor exploradas, melhor explicadas", e ele quer clicar numa seta e entender o que está sendo exportado ou importado. Este item usa o dado que já existe; os produtos entram na A-40.
-- [x] Depende de A-34 (PR mesclado na main).
-- [x] Tocar ou clicar numa seta abre um painel da rota: origem → destino, sentido, valor em bens, ano, fonte e a parte que esse fluxo tem nas exportações do país de origem. Valor de espelho aparece marcado.
-- [x] A legenda explica o que é a seta (cor de saída e de chegada, espessura proporcional ao valor) e o critério de quais setas aparecem, com base no que a A-34 concluir.
-- [x] Seta ausente nunca é apresentada como "não exporta".
-- [x] No celular dá para acertar a seta com o dedo; se não der, há uma lista das rotas do país no perfil que abre o mesmo painel.
-- [x] Funciona em 1280 e 375 px, sem erro no console.
-- **Branch:** `loop/a-38-tocar-na-seta` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/68
-- **Resumo:** tocar na seta abre o painel da rota (valor em bens, ano, quem declarou, parte nas exportações da origem e por que a seta aparece); "?" na legenda explica as setas; valores da lista de parceiros no perfil abrem a rota. Cada rota ganhou ano, participação (sobre o total WLD do mesmo declarante e ano) e a declaração do exportador.
-- **Como testar:** abrir `#rota=CN-US` e `#rota=BR-CN`; parar o giro e clicar numa seta; no celular, aba Comércio do Brasil, tocar no valor de um parceiro.
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão)
-
 ## Prontas
+
+### A-43 · Histórias: texto fluido e gráficos
+- **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.2
+Pedido do dono em 2026-12-06: as histórias guiadas (A-30) estão ruins. O texto cita a fonte no meio da frase ("Na classificação do V-Dem: …"), está cheio de ressalvas e não flui; ele quer algo informativo e fluido, "talvez gráficos ou algo do tipo". Hoje são três roteiros em `atlas/data/roteiros/` (gargalos do petróleo, gasto militar, democracia).
+- [ ] Duas propostas de passo da história, lado a lado no PR, para o dono escolher: o texto e um gráfico pequeno feito com o dado do próprio Atlas (por exemplo, barras comparando os países citados, ou a série histórica da A-29 de um país). Gráfico em SVG puro, com as paletas de `app.js`, sem biblioteca nova. Só a escolhida fica no código.
+- [ ] Os três roteiros reescritos: frases curtas e encadeadas, que contam um fato por passo e puxam o próximo. Nome da fonte e ano saem da frase e ficam numa linha discreta do passo (ou no fim da história). No máximo uma ressalva por história, curta, no último passo, e só se mudar a leitura do dado.
+- [ ] Todo número continua vindo do `data.js` (os marcadores `{valor}`), com fonte e ano visíveis. Nenhum dado inventado; texto sem número solto que não venha do Atlas.
+- [ ] Funciona em 1280 e 375 px, com "reduzir movimento" respeitado, e o controle (voltar, pausar, avançar) continua igual.
+
+### A-44 · Aparência: fácil de achar no celular
+- **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** 1.2
+Em 2026-12-06 o dono não achou o seletor de cores (A-33): no celular ele só aparece dentro da aba "Mais".
+- [ ] No celular, o seletor "Aparência" aparece também no topo da tela "Camadas", onde ficam as escolhas do que o mapa mostra. Continua na tela "Mais".
+- [ ] No computador nada muda (menu da esquerda, abaixo de "Blocos e alianças").
+- [ ] Funciona em 375 px, sem erro no console.
 
 ### A-40 · Rotas: o que passa em cada seta
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
@@ -41,7 +42,7 @@ Leva o resultado da C-12 para o painel da rota da A-38.
 - [ ] O verificador dos dados confere que a soma dos grupos bate com o total do par.
 
 ### A-41 · Conflitos: série, partes e manchas no painel
-- **Porte:** G · **Modelo:** Opus 5.5 · **Meta:** 1.2
+- **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.2
 Leva o resultado da C-13 para o painel do conflito da A-39 e para o globo. A unidade passa a ser a lista de 20 conflitos aprovada pelo dono na sessão de curadoria (16 com combate e 4 tensões), não mais um conflito por país.
 - [ ] Depende de C-13 (PR mesclado na main).
 - [ ] Depende de A-39 (PR mesclado na main).
@@ -115,6 +116,21 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-38 · Rotas: tocar na seta e entender o fluxo
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
+Pedido do dono em 2026-12-05: as setas de comércio "podem ser melhor exploradas, melhor explicadas", e ele quer clicar numa seta e entender o que está sendo exportado ou importado. Este item usa o dado que já existe; os produtos entram na A-40.
+- [x] Depende de A-34 (PR mesclado na main).
+- [x] Tocar ou clicar numa seta abre um painel da rota: origem → destino, sentido, valor em bens, ano, fonte e a parte que esse fluxo tem nas exportações do país de origem. Valor de espelho aparece marcado.
+- [x] A legenda explica o que é a seta (cor de saída e de chegada, espessura proporcional ao valor) e o critério de quais setas aparecem, com base no que a A-34 concluir.
+- [x] Seta ausente nunca é apresentada como "não exporta".
+- [x] No celular dá para acertar a seta com o dedo; se não der, há uma lista das rotas do país no perfil que abre o mesmo painel.
+- [x] Funciona em 1280 e 375 px, sem erro no console.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/68
+- **Resumo:** tocar na seta abre o painel da rota (valor em bens, ano, quem declarou, parte nas exportações da origem e por que a seta aparece); "?" na legenda explica as setas; valores da lista de parceiros no perfil abrem a rota. Cada rota ganhou ano, participação (sobre o total WLD do mesmo declarante e ano) e a declaração do exportador.
+- **Como testar:** abrir `#rota=CN-US` e `#rota=BR-CN`; parar o giro e clicar numa seta; no celular, aba Comércio do Brasil, tocar no valor de um parceiro.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão)
+- **Aprovado:** PR 68 mesclado em 2026-12-06
 
 ### A-39 · Conflitos: marcador, animação e painel do conflito
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
