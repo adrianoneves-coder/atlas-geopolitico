@@ -109,27 +109,29 @@ async function lerLote({ chave, url, variantes }, grupos, modo) {
   try { cache = await json(arq); } catch (erro) {
     if (erro.code !== 'ENOENT' && !(erro instanceof SyntaxError)) throw erro;
   }
-  const completo = cache && variantes.every(v => cache.parceiros.includes(v.parceiroWits));
+  const completo = Array.isArray(cache?.parceiros) && variantes.every(v => cache.parceiros.includes(v.parceiroWits));
   if (!modo.refresh && completo) return cache;
   if (modo.offline) return { erro: 'Sem resposta WITS válida no cache.' };
+  let resposta;
+  try { resposta = await baixar(url, dados => lerSDMX(dados, grupos, variantes)); }
+  catch (erro) { resposta = { erro: erro.message }; }
+  const parceiros = [...new Set(variantes.map(v => v.parceiroWits))].sort();
+  const registro = { ...resposta, parceiros, lidoEm: hoje() };
+  const temp = new URL(arq.href + '.' + randomUUID());
   try {
-    const resposta = await baixar(url, dados => lerSDMX(dados, grupos, variantes));
-    const parceiros = [...new Set(variantes.map(v => v.parceiroWits))].sort();
-    const registro = { ...resposta, parceiros, lidoEm: hoje() };
-    const temp = new URL(arq.href + '.' + randomUUID());
     await writeFile(temp, JSON.stringify(registro));
     await rename(temp, arq);
-    return registro;
   } catch (erro) {
-    return { erro: erro.message };
+    console.error('Não foi possível guardar o lote ' + chave + ': ' + erro.message);
   }
+  return registro;
 }
 
 const bilhoes = v => v / 1e6;
 const pct = (v, soma) => Math.round(v / soma * 1e6) / 1e4;
 const difere = (a, b) => Math.abs(a - b) > b * 0.02;
 
-function resultado(v, leitura, grupos, url) {
+function resultado(v, leitura, { grupos, reexportacoes }, url) {
   const { ano, total, espelho, declarante, lado, visoes } = v;
   const base = { ano, total, espelho, declarante, lado, visoes, ...(url ? { url } : {}) };
   const falta = observacao => ({ ...base, grupos: null, outros: null, observacao });
@@ -143,6 +145,8 @@ function resultado(v, leitura, grupos, url) {
   const soma = setores.reduce((n, [, valor]) => n + valor, 0);
   if (!soma) return falta('O WITS não publicou grupos com valor positivo nesse lado e ano.');
   const aviso = [];
+  const reexportacao = lado === 'exportacao' ? reexportacoes?.[declarante] : null;
+  if (reexportacao) aviso.push('O total de exportações na metodologia do declarante inclui reexportações. A consulta WITS não discrimina essa parcela da rota.');
   const totalWits = valores.Total == null ? null : bilhoes(valores.Total);
   if (difere(bilhoes(soma), total)) {
     if (totalWits == null) aviso.push('A soma dos setores diverge do Atlas. O WITS não retornou o total para esclarecer a diferença.');
@@ -150,10 +154,15 @@ function resultado(v, leitura, grupos, url) {
     else aviso.push('O total do WITS bate com o Atlas, mas a soma dos setores diverge. O WITS não identificou a diferença como um setor separado.');
   }
   const valorOutros = setores.slice(5).reduce((n, [, valor]) => n + valor, 0);
+  const basePct = totalWits > 0 && Math.abs(bilhoes(soma) / totalWits - 1) <= 0.01 ? totalWits : bilhoes(soma);
+  const medida = v => ({
+    v: bilhoes(v), pct: pct(bilhoes(v), basePct),
+    ...(basePct !== totalWits ? { pctTotalAtlas: pct(bilhoes(v), total) } : {}),
+  });
   return {
-    ...base, lidoEm: leitura.lidoEm, totalWits,
-    grupos: setores.slice(0, 5).map(([grupo, v]) => ({ grupo, v: bilhoes(v), pct: pct(v, soma) })),
-    outros: { v: bilhoes(valorOutros), pct: pct(valorOutros, soma) },
+    ...base, lidoEm: leitura.lidoEm, totalWits, basePct, ...(reexportacao ? { reexportacao } : {}),
+    grupos: setores.slice(0, 5).map(([grupo, v]) => ({ grupo, ...medida(v) })),
+    outros: medida(valorOutros),
     observacao: aviso.join(' '),
   };
 }
@@ -161,7 +170,8 @@ function resultado(v, leitura, grupos, url) {
 export async function coletar({ refresh = false, offline = false, amostra = false } = {}) {
   if (refresh && offline) throw new Error('Escolha --refresh ou --offline.');
   const inicio = Date.now();
-  const { grupos } = await json(GRUPOS);
+  const catalogo = await json(GRUPOS);
+  const { grupos } = catalogo;
   const pares = await rotas();
   const amostras = new Set(['BR>CN', 'CN>US', 'DE>FR', 'NG>IN', 'AF>PK']);
   if (amostra) for (const chave of pares.keys()) if (!amostras.has(chave)) pares.delete(chave);
@@ -185,7 +195,7 @@ export async function coletar({ refresh = false, offline = false, amostra = fals
   const itens = Object.fromEntries([...pares].map(([id, variantes]) => {
     const lista = variantes.map(v => {
       const { chave, url } = consulta(v);
-      return resultado(v, leituras.get(chave), grupos, v.ano != null ? url : null);
+      return resultado(v, leituras.get(chave), catalogo, v.ano != null ? url : null);
     });
     return [id, lista.length === 1 ? lista[0] : { declaracoes: lista }];
   }));

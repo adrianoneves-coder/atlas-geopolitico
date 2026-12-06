@@ -43,7 +43,7 @@ for (const [id, variantes] of esperado) {
     total.comGrupos++;
     if (!p.grupos.every(g => g && Object.hasOwn(grupos, g.grupo)) ||
         new Set(p.grupos.map(g => g?.grupo)).size !== p.grupos.length) falta(ref, 'setor inexistente ou repetido');
-    if (![...p.grupos, p.outros].every(g => g && eNumero(g.v) && eNumero(g.pct) && g.pct <= 100)) {
+    if (![...p.grupos, p.outros].every(g => g && eNumero(g.v) && eNumero(g.pct) && g.pct <= 101)) {
       falta(ref, 'valor ou percentual inválido');
       continue;
     }
@@ -54,7 +54,9 @@ for (const [id, variantes] of esperado) {
       if (!temObs) falta(ref, 'soma fora da tolerância de 2% sem explicação');
     }
     if (Math.abs(soma(p, 'pct') - 100) > 1) falta(ref, 'soma percentual fora da tolerância de 1 ponto');
-    if ([...p.grupos, p.outros].some(g => Math.abs(g.pct - g.v / totalSetores * 100) > 0.01)) {
+    const basePct = p.totalWits > 0 && Math.abs(totalSetores / p.totalWits - 1) <= 0.01 ? p.totalWits : totalSetores;
+    if (!eNumero(p.basePct) || Math.abs(p.basePct - basePct) > 1e-9 || basePct === 0) falta(ref, 'base percentual inválida');
+    if ([...p.grupos, p.outros].some(g => Math.abs(g.pct - g.v / basePct * 100) > 0.01)) {
       falta(ref, 'percentual incompatível com o valor do grupo');
     }
   }

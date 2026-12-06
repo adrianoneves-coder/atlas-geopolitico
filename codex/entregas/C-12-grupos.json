@@ -1,7 +1,7 @@
 {
   "lidoEm": "2026-12-05",
-  "fonte": "https://wits.worldbank.org/Help/by-product-help.aspx",
-  "capitulos": "https://unstats.un.org/unsd/classifications/Econ",
+  "fonte": "https://wits.worldbank.org/Product-Metadata.aspx?lang=en",
+  "capitulos": "https://comtradeapi.un.org/files/v1/app/reference/H0.json",
   "grupos": {
     "01-05_Animal": {
       "nome": "Produtos animais",
@@ -64,8 +64,13 @@
       "abrange": "Veículos ferroviários e rodoviários, aeronaves, embarcações e peças."
     },
     "90-99_Miscellan": {
-      "nome": "Outros setores industriais",
+      "nome": "Artigos diversos",
       "abrange": "Instrumentos, relógios, móveis, brinquedos, artigos diversos, arte e códigos especiais abrangidos pelo setor do WITS."
     }
+  },
+  "reexportacoes": {
+    "HK": "https://www.censtatd.gov.hk/en/data/stat_report/product/B8XX0025/att/B8XX00252024XXXXE0100.pdf#page=77",
+    "NL": "https://www.cbs.nl/en-gb/background/2005/47/exports",
+    "SG": "https://www.singstat.gov.sg/find-data/explore-data-themes/trade-investment/merchandise-trade/our-data-explained"
   }
 }
