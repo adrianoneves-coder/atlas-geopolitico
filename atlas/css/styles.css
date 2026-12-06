@@ -530,7 +530,7 @@ body.apresentando #globe { pointer-events: none; }
 #apres-msg[hidden] { display: none; }
 
 /* ---------- celular e telas estreitas ---------- */
-#mobile-nav, #mobile-buscar, #mobile-cartao, .mobile-titulo { display: none; }
+#mobile-nav, #mobile-buscar, #mobile-cartao, .mobile-titulo, #aparencia-camadas-box { display: none; }
 
 @media (max-width: 900px) {
   :root {
@@ -634,10 +634,12 @@ body.apresentando #globe { pointer-events: none; }
     display: block; width: 100%; min-height: 48px; margin-bottom: 8px; padding: 8px 12px;
     border-radius: 10px; text-align: left;
   }
-  /* Aparência, na tela Mais: os dois botões dividem a largura */
-  #aparencia-box .group-title { margin: 16px 2px 8px; }
-  #aparencia { gap: 8px; margin: 0; }
-  #aparencia button { flex: 1 1 0; min-height: 44px; border-radius: 10px; font-size: 14px; }
+  /* Aparência, nas telas Mais e Camadas: os dois botões dividem a largura */
+  #aparencia-camadas-box { display: block; }
+  #aparencia-box .group-title, #aparencia-camadas-box .group-title { margin: 16px 2px 8px; }
+  #aparencia-camadas-box .group-title { margin-top: 8px; }
+  #aparencia, #aparencia-camadas { gap: 8px; margin: 0; }
+  #aparencia button, #aparencia-camadas button { flex: 1 1 0; min-height: 44px; border-radius: 10px; font-size: 14px; }
   .mobile-voltar {
     position: sticky; z-index: 2; top: var(--mobile-topo); margin: 0 0 12px; padding-bottom: 4px; background: var(--panel-solid);
   }

@@ -138,7 +138,7 @@
   const divNeg = ramp(DIV_NEG), divPos = ramp(DIV_POS);
   const div = t => t < 0 ? divNeg(-t) : divPos(t);
 
-  /* Aparência do globo, escolhida por quem usa (seção "Aparência" do menu; no celular, tela Mais) e guardada no aparelho.
+  /* Aparência do globo, escolhida por quem usa (seção "Aparência" do menu; no celular, telas Mais e Camadas) e guardada no aparelho.
      Troca o fundo, o céu, a atmosfera, o oceano, os contornos, a terra sem dado e a terra da camada Mapa.
      As paletas dos indicadores não mudam. As cores do Verde foram escolhidas pela distância (ΔE 2000, com deuteranopia e
      protanopia simuladas) aos degraus das camadas de Controle da corrupção e de Balança comercial.
@@ -936,10 +936,12 @@
   }
   // Botões da seção Aparência: só o aria-pressed muda, para o foco ficar no botão
   function renderAparencia() {
-    const box = $('#aparencia');
-    if (!box.children.length) box.innerHTML = Object.entries(APARENCIAS).map(([id, a]) =>
-      `<button type="button" data-aparencia="${id}" aria-pressed="false">${esc(a.nome)}</button>`).join('');
-    box.querySelectorAll('[data-aparencia]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.aparencia === aparenciaId)));
+    // dois grupos iguais: o do menu (tela Mais no celular) e o do topo de Camadas (só no celular)
+    document.querySelectorAll('#aparencia, #aparencia-camadas').forEach(box => {
+      if (!box.children.length) box.innerHTML = Object.entries(APARENCIAS).map(([id, a]) =>
+        `<button type="button" data-aparencia="${id}" aria-pressed="false">${esc(a.nome)}</button>`).join('');
+      box.querySelectorAll('[data-aparencia]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.aparencia === aparenciaId)));
+    });
   }
   // Troca na hora e guarda no aparelho. Não entra no link.
   function setAparencia(id) {
@@ -1982,7 +1984,12 @@
           `<button type="button" data-mobile-tela="${id}">
             <svg viewBox="0 0 24 24" aria-hidden="true">${icone}</svg>${nome}
           </button>`).join('')}</nav>`);
-      $('#left').insertAdjacentHTML('afterbegin', '<h2 class="mobile-titulo">Camadas</h2>');
+      $('#left').insertAdjacentHTML('afterbegin', `<h2 class="mobile-titulo">Camadas</h2>
+        <div id="aparencia-camadas-box">
+          <h2 id="aparencia-camadas-t" class="group-title">Aparência</h2>
+          <div id="aparencia-camadas" class="etapa-sel" role="group" aria-labelledby="aparencia-camadas-t"></div>
+        </div>`);
+      renderAparencia();
       $('#topbar').insertAdjacentHTML('afterbegin', '<h2 class="mobile-titulo">Mais</h2>');
       $('#mobile-cartao').addEventListener('click', e => {
         const zp = e.target.closest('[data-zona-pais],[data-rota-pais]');
@@ -2001,7 +2008,7 @@
     $('#btn-historias').removeAttribute('aria-pressed');
     $('#mobile-buscar').append(campo.closest('.search'), lista);
     lista.removeAttribute('style');
-    // Aparência: no celular fica na tela Mais, com as outras preferências de exibição (Girar)
+    // Aparência: no celular fica na tela Mais, com as outras preferências de exibição (Girar); a cópia do topo de Camadas é criada acima
     $('#topbar').append($('#aparencia-box'));
   }
 
@@ -2808,7 +2815,8 @@
   if (window.visualViewport) visualViewport.addEventListener('resize', reposLista);
 
   $('#btn-spin').addEventListener('click', () => setSpin(!state.spin));
-  $('#aparencia').addEventListener('click', e => {
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#aparencia, #aparencia-camadas')) return;
     const b = e.target.closest('[data-aparencia]');
     if (b) setAparencia(b.dataset.aparencia);
   });
