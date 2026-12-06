@@ -34,7 +34,7 @@ Dá para rodar ao mesmo tempo as tarefas de pesquisa e redação (C-01 a C-06 e 
 | C-10 | [Minerais críticos e semicondutores](C-10-minerais-criticos.md) | Pesquisa na web (meta 1.0) | — |
 | C-11 | [Dados mais recentes de Brasil, EUA, China e Europa](C-11-dados-recentes.md) | Pesquisa na web e script de coleta (meta 1.1) | — |
 | C-12 | [O que passa em cada rota de comércio](C-12-produtos-nas-rotas.md) | Pesquisa de fonte e script de coleta (meta 1.2) | — |
-| C-13 | [Conflitos em detalhe: série, partes e focos](C-13-conflitos-detalhe.md) | Pesquisa de fonte e script de coleta (meta 1.2) | — |
+| C-13 | [Conflitos em detalhe: série, partes e manchas](C-13-conflitos-detalhe.md) | Pesquisa de fonte e script de coleta (meta 1.2) | — |
 
 A situação de cada tarefa é acompanhada na seção "Com o Codex" do `BACKLOG.md`, que o Claude atualiza quando um PR do Codex é mesclado.
 
