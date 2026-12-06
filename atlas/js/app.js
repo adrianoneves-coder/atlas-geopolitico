@@ -454,9 +454,9 @@
           <p>A falta de seta não quer dizer que um país não exporta para o outro. Quer dizer que o fluxo ficou abaixo do corte ou não foi
             declarado. Territórios que não são países do Atlas também ficam de fora.</p>
           <h3>Ao clicar ou tocar numa seta</h3>
-          <p>Abre a rota: origem e destino, valor, ano, quem declarou e a parte da rota nas exportações da origem. Quando um país não
-            declara seu comércio, vale o que o parceiro declara, com a marca "Espelho". No perfil do país, o valor de cada parceiro abre
-            a mesma rota. A seta liga o centro aproximado de cada país: não é o trajeto de navio ou avião.</p>
+          <p>Abre a rota: origem e destino, valor, ano, quem declarou, a parte da rota nas exportações da origem e o que passa nela
+            (os maiores grupos de produtos, na mesma declaração e no mesmo ano do valor). Quando um país não declara seu comércio,
+            vale o que o parceiro declara, com a marca "Espelho". No perfil do país, o valor de cada parceiro abre a mesma rota. A seta liga o centro aproximado de cada país: não é o trajeto de navio ou avião.</p>
           <p class="c-fonte">Fonte: ${f ? fonteLink(f) : 'UN Comtrade, via WITS (Banco Mundial)'} · só bens</p>`;
       },
     },
@@ -1310,7 +1310,7 @@
       return `<li><span class="dir ${cls}">${seta}</span><button type="button" class="lnk" data-sel="${o.a2}">${esc(o.nome)}</button><button type="button" class="lnk num rota-lnk" data-rota="${de.a2}-${para.a2}" data-setas="${p.a2}" title="Ver a rota" aria-label="Ver a rota ${esc(de.nome)} para ${esc(para.nome)}: ${usd(x.v)}">${usd(x.v)} <span aria-hidden="true">›</span></button></li>`;
     }).join('')}</ul></div>`;
   const rotasNota = p => !(p.parcExp || p.parcImp) ? ''
-    : `<p class="sub2 rotas-nota">${mobile.matches ? 'Toque' : 'Clique'} no valor para abrir a rota: quem declarou, o ano e a parte nas exportações da origem. As mesmas rotas aparecem como setas no globo.${q('rotas')}</p>`;
+    : `<p class="sub2 rotas-nota">${mobile.matches ? 'Toque' : 'Clique'} no valor para abrir a rota: quem declarou, o ano, a parte nas exportações da origem e o que passa nela. As mesmas rotas aparecem como setas no globo.${q('rotas')}</p>`;
 
   const FOSSEIS = [['oil', 'Petróleo'], ['gas', 'Gás natural'], ['coal', 'Carvão']];
   function energiaHTML(p) {
@@ -1846,7 +1846,7 @@
 
   /* Conteúdo do painel da rota. cartao: versão curta, no cartão do celular. Só o que está no data.js: valor em bens, ano
      e quem declarou (exportador, importador ou espelho), a parte nas exportações da origem (sempre pela declaração do
-     exportador, no ano dela) e por que a seta aparece. Produto da rota fica para a A-40. */
+     exportador, no ano dela) e por que a seta aparece. O que passa na rota (os grupos de produtos), em prodHTML. */
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const oPais = n => { const a = { do: 'o', da: 'a', dos: 'os', das: 'as' }[prepDe(n)]; return a ? `${a} ${n}` : n; };   // "o Brasil", "Angola"
   const doPais = n => `${prepDe(n)} ${n}`;                                                                                  // "do Brasil", "de Angola"
@@ -1887,6 +1887,47 @@
       : `${cap(oPais(d))} ${vb(d, 'declara')} ${usd(outra.v)} (${outra.ano}) para a mesma rota.`;
     return { quem, espelho, parte, nota, semParte, semParteCurto, outraTxt };
   }
+  /* O que passa na rota (A-40, pesquisa C-12): os cinco maiores grupos de produtos e "Outros", na mesma declaração e
+     no mesmo ano do valor da seta (no espelho, a do parceiro que declarou). D.produtos.d["BRCNx"] = [grupo, valor, parte,
+     ... (até 5 grupos), valor de Outros, só quando há] (x: declarado pelo exportador; m: pelo importador), ou o motivo de
+     não haver a divisão. Valor em US$ bi; parte em centésimos de ponto (4165 = 41,65%), calculada na coleta
+     (tools/produtos.mjs). */
+  const PROD = D.produtos || null;
+  const PROD_MOTIVO = {
+    sem: ['O WITS não traz a divisão por produto para essa declaração.', 'o WITS não traz a divisão'],
+    dif: ['A soma por produto que o WITS publica para essa declaração difere do valor da rota em mais de 2%, por isso a divisão não aparece.', 'a soma por produto não fecha com o valor'],
+    falha: ['A consulta ao WITS falhou na última atualização dos dados. A divisão por produto volta na próxima.', 'a consulta ao WITS falhou'],
+  };
+  function rotaProdutos(r) {
+    if (!PROD) return null;
+    const doExp = r.seta.doExportador, x = PROD.d[r.de + r.para + (doExp ? 'x' : 'm')];
+    if (!Array.isArray(x)) { const m = PROD_MOTIVO[x] || PROD_MOTIVO.sem; return { motivo: m[0], motivoCurto: m[1] }; }
+    const grupos = [];
+    for (let i = 0; i + 2 < x.length; i += 3) grupos.push({ nome: PROD.grupos[x[i]], v: x[i + 1], pct: x[i + 2] / 100 });
+    // "Outros" (o valor que sobra no fim, só quando existe): a parte é 100% menos a dos grupos
+    if (x.length % 3 === 1) grupos.push({ nome: 'Outros', v: x.at(-1), pct: Math.max(0, 100 - grupos.reduce((n, g) => n + g.pct, 0)), outros: true });
+    const rep = doExp ? r.o : r.d, par = doExp ? r.d : r.o, w = a3 => PROD.wits[a3] || a3;
+    const link = PROD.link.replace('{rep}', w(rep.a3)).replace('{ano}', r.ano).replace('{fluxo}', doExp ? 'Export' : 'Import').replace('{par}', w(par.a3));
+    // reexportação: Hong Kong, Países Baixos e Singapura contam no total exportado os bens que só passam por eles
+    const reexp = doExp && PROD.reexp[r.de] ? { url: PROD.reexp[r.de],
+      txt: `Nas exportações ${doPais(r.o.nome)} entram as reexportações, bens que chegam de outros países e saem de novo. O WITS não separa essa parte.` } : null;
+    return { grupos, link, reexp };
+  }
+  function prodHTML(r, t, cartao) {
+    const pr = rotaProdutos(r);
+    if (!pr) return '';
+    if (pr.motivo) return cartao
+      ? `<p class="mc-linha">O que passa: <span class="muted">sem divisão por produto (${esc(pr.motivoCurto)})</span></p>`
+      : `<div class="sec"><h3>O que passa nesta rota</h3><p class="sub2"><span class="muted">Sem divisão por produto.</span> ${esc(pr.motivo)}</p></div>`;
+    const cor = escalas().seq[3];   // a cor do meio da escala da camada, como no ranking e no perfil
+    const linhas = pr.grupos.map(g => `<div class="meter${g.outros ? ' prod-outros' : ''}"><div class="meter-top"><span class="name">${esc(g.nome)}</span><span class="val">${usd(g.v)}<span class="muted">· ${pctTxt(g.pct)}</span></span></div>
+        <div class="track sm"><span class="fill" style="width:${Math.max(0.6, g.pct).toFixed(1)}%;background:${cor}"></span></div></div>`).join('');
+    const reexp = pr.reexp ? `<p class="zona-fonte">${esc(pr.reexp.txt)} <a href="${esc(pr.reexp.url)}" target="_blank" rel="noopener">Como ${esc(oPais(r.o.nome))} ${vb(r.o.nome, 'mede')}</a></p>` : '';
+    const fonte = `<p class="zona-fonte">${r.ano} · ${esc(t.quem)} · <a href="${esc(pr.link)}" target="_blank" rel="noopener">UN Comtrade, via WITS (Banco Mundial)</a></p>`;
+    if (cartao) return `<div class="rota-prod"><p class="rota-prod-tit">O que passa nesta rota</p>${linhas}</div>${reexp}`;   // no cartão, o ano e quem declarou já estão na primeira linha, e a fonte, no fim
+    return `<div class="sec rota-prod"><h3>O que passa nesta rota <span class="yr">${r.ano}</span></h3>
+        <p class="sub2 rota-prod-nota">Os maiores grupos de produtos, com o valor e a parte de cada um no total da rota.</p>${linhas}${reexp}${fonte}</div>`;
+  }
   function rotaHTML(r, cartao) {
     const o = r.o.nome, d = r.d.nome, t = rotaTextos(r), f = fonteDe('Rotas de comércio, parceiros e setores exportados');
     const marca = r.espelho ? ' <span class="rota-marca">Espelho</span>' : '';
@@ -1898,8 +1939,9 @@
         <p class="mc-linha"><b>${usd(r.v)}</b> <span class="yr">${r.ano}</span>${marca} · ${esc(t.quem)}</p>
         <p class="mc-linha">${t.parte != null ? `<b>${pctTxt(t.parte)}</b> das exportações ${esc(doPais(o))}${esc(exAno)}`
           : `Parte nas exportações ${esc(doPais(o))}: <span class="muted">sem número (${esc(t.semParteCurto)})</span>`}</p>
-        ${t.espelho ? `<p class="zona-fonte">${esc(t.espelho)}</p>` : ''}
-        <p class="zona-fonte">${f ? esc(f.f) : 'UN Comtrade, via WITS (Banco Mundial)'}</p>
+        <div class="mc-bloco">${prodHTML(r, t, true)}
+          ${t.espelho ? `<p class="zona-fonte">${esc(t.espelho)}</p>` : ''}
+          <p class="zona-fonte">${f ? esc(f.f) : 'UN Comtrade, via WITS (Banco Mundial)'}</p></div>
         <div class="rota-perfis">${[r.o, r.d].map(p => `<button type="button" class="btn mc-perfil" data-rota-pais="${p.a2}" aria-label="Ver o perfil do país: ${esc(p.nome)}">Perfil: ${esc(p.nome)}</button>`).join('')}</div>`;
     }
     const ponta = (p, cls, papel) => `<div class="rota-ponta">${flagImg(p.a2)}<span><small><i class="rota-sw ${cls}" aria-hidden="true"></i>${papel}</small><b>${esc(p.nome)}</b></span></div>`;
@@ -1922,6 +1964,7 @@
         <div class="sub2">${esc(cap(t.quem))}.</div>
         ${t.espelho ? `<div class="sub2">${esc(t.espelho)}</div>` : ''}
         ${t.outraTxt ? `<div class="sub2">${esc(t.outraTxt)} Cada país registra o comércio do seu lado, com regras e prazos próprios, e os dois valores podem diferir.</div>` : ''}</div>
+      ${prodHTML(r, t, false)}
       <div class="sec"><h3>Parte nas exportações ${esc(doPais(o))}${t.parte != null ? ` <span class="yr">${r.doExp.ano}</span>` : ''}</h3>${parte}</div>
       ${motivos.length ? `<div class="sec"><h3>Por que esta seta aparece</h3><ul class="rota-motivos">${motivos.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
       <p class="zona-fonte">Fonte: ${f ? fonteLink(f) : 'UN Comtrade, via WITS (Banco Mundial)'}. Só bens, sem serviços. A seta liga o centro aproximado de cada país: não é o trajeto de navio ou avião.</p>

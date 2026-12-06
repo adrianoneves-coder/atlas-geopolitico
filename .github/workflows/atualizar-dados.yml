@@ -37,7 +37,9 @@ jobs:
   atualizar:
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 7 23 * *'
     runs-on: ubuntu-latest
-    timeout-minutes: 60   # a coleta completa levou 12 min do zero (medida em 2026-12-05)
+    # a coleta completa levou 12 min do zero (medida em 2026-12-05); os produtos das rotas (A-40)
+    # somam 6,5 min do zero (medida em 2026-12-06) e param de baixar aos 25 min (tools/produtos.mjs, ORCAMENTO_MS)
+    timeout-minutes: 60
     permissions:
       contents: write        # enviar a branch dados/AAAA-MM-DD
       pull-requests: write   # abrir o pull request
@@ -104,6 +106,7 @@ jobs:
           node --check atlas/js/app.js
           node --check atlas/tools/build-data.mjs
           node --check atlas/tools/check-data.mjs
+          node --check atlas/tools/produtos.mjs
           node --check tools/painel.mjs
           node --check atlas/tools/recentes.mjs
           node --check atlas/tools/resumo-dados.mjs

@@ -125,7 +125,7 @@ const GRUPOS = [
   ...Object.values(REC_NOME).map(n => `Mais recente: ${n}`),
   ...Object.values(SERIE_NOME).map(n => `Série histórica: ${n}`),
   'Identificação do país (nome, região, posição)', 'Outros dados por país',
-  'Rotas de comércio (maiores fluxos)', 'Zonas de conflito', 'Referências e lista de fontes', 'Curadoria manual e categorias',
+  'Rotas de comércio (maiores fluxos)', 'Rotas de comércio: o que passa em cada rota', 'Zonas de conflito', 'Referências e lista de fontes', 'Curadoria manual e categorias',
 ];
 const ordemGrupo = g => { const i = GRUPOS.indexOf(g); return i < 0 ? GRUPOS.length : i; };
 
@@ -206,8 +206,15 @@ function unidadesGerais(A) {
     if (k === 'fontes') for (const f of v || []) add(`fonte.${f.o}`, 'Referências e lista de fontes', f);
     else add(`meta.${k}`, 'Referências e lista de fontes', v);
   }
+  // o que passa em cada rota (A-40): uma unidade por declaração usada por uma seta
+  const P = A.produtos || {};
+  for (const [k, r] of Object.entries(P.d || {})) {
+    const rota = `${nomeDe(k.slice(0, 2))} → ${nomeDe(k.slice(2, 4))} (declarado pelo ${k[4] === 'x' ? 'exportador' : 'importador'})`;
+    add(`produtos.${k}`, 'Rotas de comércio: o que passa em cada rota', r, Array.isArray(r) ? `${rota}: ${(P.grupos || [])[r[0]] || r[0]} ${bi(r[1])}` : `${rota}: sem divisão por produto (${r})`);
+  }
+  for (const [k, v] of Object.entries(P)) if (k !== 'd') add(`produtos.${k}`, 'Referências e lista de fontes', v);
   for (const k of Object.keys(A)) {
-    if (['meta', 'paises', 'fluxos', 'conflitos'].includes(k)) continue;
+    if (['meta', 'paises', 'fluxos', 'conflitos', 'produtos'].includes(k)) continue;
     const v = A[k];
     const itens = Array.isArray(v) ? v.map((x, i) => [x && (x.id || x.nome) || i, x])
       : v && typeof v === 'object' ? Object.entries(v).flatMap(([kk, x]) => Array.isArray(x) ? x.map((y, i) => [`${kk}.${y && (y.id || y.nome) || i}`, y]) : [[kk, x]])

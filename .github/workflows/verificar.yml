@@ -17,6 +17,7 @@ jobs:
           node --check atlas/js/app.js
           node --check atlas/tools/build-data.mjs
           node --check atlas/tools/check-data.mjs
+          node --check atlas/tools/produtos.mjs
           node --check tools/painel.mjs
       - name: Verificador dos dados
         run: node atlas/tools/check-data.mjs
