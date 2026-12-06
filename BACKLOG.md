@@ -14,17 +14,21 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-## Prontas
-
 ### A-40 · Rotas: o que passa em cada seta
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
 Leva o resultado da C-12 para o painel da rota da A-38.
-- [ ] Depende de C-12 (PR mesclado na main).
-- [ ] Depende de A-38 (PR mesclado na main).
-- [ ] A coleta da C-12 entra em `build-data.mjs`, com a fonte em `meta.fontes`, e roda na atualização mensal (A-37) sem passar do tempo da tarefa.
-- [ ] O painel da rota mostra os cinco maiores grupos de produtos com valor e parte do total, mais "outros", com o ano e a fonte.
-- [ ] Par sem produto mostra o motivo, sem esconder o valor total.
-- [ ] O verificador dos dados confere que a soma dos grupos bate com o total do par.
+- [x] Depende de C-12 (PR mesclado na main).
+- [x] Depende de A-38 (PR mesclado na main).
+- [x] A coleta da C-12 entra em `build-data.mjs`, com a fonte em `meta.fontes`, e roda na atualização mensal (A-37) sem passar do tempo da tarefa.
+- [x] O painel da rota mostra os cinco maiores grupos de produtos com valor e parte do total, mais "outros", com o ano e a fonte.
+- [x] Par sem produto mostra o motivo, sem esconder o valor total.
+- [x] O verificador dos dados confere que a soma dos grupos bate com o total do par.
+- **Branch:** `loop/a-40-produtos-nas-rotas` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/73
+- **Resumo:** o painel da rota mostra os cinco maiores grupos de produtos (valor e parte) mais Outros, com ano e fonte (WITS/UN Comtrade); coleta no gerador com teto de 25 min e proteção do cache; o verificador confere a soma.
+- **Como testar:** `#rota=BR-CN` e `#rota=CN-US`; no celular, tocar numa seta.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão)
+
+## Prontas
 
 ### A-41 · Conflitos: série, partes e manchas no painel
 - **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.2
