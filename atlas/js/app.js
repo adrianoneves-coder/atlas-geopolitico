@@ -153,11 +153,8 @@
   // Faixa de intensidade (mortes no período, os mesmos cortes do build-data.mjs). Não é o tipo de violência da UCDP
   // (governo, entre grupos, contra civis), que vem na A-41. A tensão vem da curadoria, sem contagem.
   const CONF_FAIXA = { guerra: '1.000 mortes ou mais no período', conflito: 'de 100 a 999 mortes no período' };
-  /* Marcador das zonas de conflito: duas propostas para o dono escolher, pelo endereço (?conflito=1 ou ?conflito=2).
-     1 (padrão): disco achatado no chão, do tamanho da intensidade, com um anel lento só nas guerras.
-     2: marcador sem anel, com brilho que "respira" devagar e contorno; as tensões manuais com traço tracejado.
-     Com "reduzir movimento", nenhuma das duas se mexe. */
-  const PROPOSTA = new URLSearchParams(location.search).get('conflito') === '2' ? 2 : 1;
+  /* Marcador das zonas de conflito: disco achatado no chão, do tamanho da intensidade, com um anel lento só nas
+     guerras. Com "reduzir movimento", o anel não aparece. */
   // Endereço de cada zona no link (#conflito=UA): o código do país ou, nas tensões sem país, o nome sem acento.
   const zonaId = c => c.a2 || c.nome.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const ZONAS = new Map(D.conflitos.map(c => [zonaId(c), c]));
@@ -401,8 +398,8 @@
     ? tip(c.nome, 'Tensão sem combate aberto (curadoria manual)', c.desc)
     : tip(`${CONF[c.tipo].nome} — ${c.nome}`, `${nf(c.mortes)} mortes em 12 meses (UCDP)`, c.principais.map(x => nomeUCDP(x)).join(' · '));
 
-  /* Zonas de conflito no globo (ver PROPOSTA). */
-  // Proposta 1: raio do disco em graus, pela intensidade. No celular o globo é menor, então o disco cresce um pouco.
+  /* Zonas de conflito no globo. */
+  // Raio do disco em graus, pela intensidade. No celular o globo é menor, então o disco cresce um pouco.
   const raioZona = c => (0.55 + c.int * 0.45) * (mobile.matches ? 1.35 : 1);
   // Contorno do disco: pontos a cada 10° de direção, no sentido horário (o mesmo dos países do world-atlas).
   function circuloGeo(lat, lng, raio) {
@@ -437,31 +434,8 @@
     const c = zonaDe(f), p = state.sel && state.sel.p;
     return p && c.a2 === p.a2 ? 0.04 : 0.02 + (f.properties.ordem % 8) * 0.0012;
   };
-  // Proposta 2: diâmetro do marcador em px na visão inicial; cresce com o zoom (zoomZona) e é menor no celular.
-  const DIAM_ZONA = { 1: 18, 2: 24, 3: 32 };
-  let zoomZona = 1;
-  const diamZona = c => DIAM_ZONA[c.int] * zoomZona * (mobile.matches ? 0.8 : 1);
-  const elZona = new Map();
-  function elementoZona(c) {
-    let el = elZona.get(c);
-    if (!el) {
-      el = document.createElement('div');
-      el.className = `zona z-${c.tipo}`;
-      el.style.setProperty('--d', DIAM_ZONA[c.int] + 'px');
-      el.style.setProperty('--rgb', hex2rgb(CONF[c.tipo].cor).join(','));
-      // cada zona respira no seu tempo, para o globo não piscar todo junto
-      el.style.setProperty('--atraso', `-${((D.conflitos.indexOf(c) * 1.37) % 6).toFixed(2)}s`);
-      // o zoom só escala o miolo (transform), sem recalcular o layout dos marcadores a cada quadro
-      el.innerHTML = '<span class="z-corpo"><i class="z-halo"></i><i class="z-anel"></i><i class="z-nucleo"></i></span>';
-      el.setAttribute('aria-hidden', 'true');
-      elZona.set(c, el);
-    }
-    el.classList.toggle('z-sel', ehZonaAberta(c));
-    return el;
-  }
-  // amostra do marcador (legenda e painel): na proposta 2 a tensão tem contorno tracejado, como no globo
-  const swZona = tipo => `<i class="zona-sw${PROPOSTA === 2 && tipo === 'tensao' ? ' tracejado' : ''}" style="--rgb:${hex2rgb(CONF[tipo].cor).join(',')}" aria-hidden="true"></i>`;
-  const marcarZonas = () => elZona.forEach((el, c) => el.classList.toggle('z-sel', ehZonaAberta(c)));
+  // amostra do marcador (legenda e painel da zona)
+  const swZona = tipo => `<i class="zona-sw" style="--rgb:${hex2rgb(CONF[tipo].cor).join(',')}" aria-hidden="true"></i>`;
 
   async function initGlobe() {
     if (typeof Globe === 'undefined' || typeof topojson === 'undefined') throw new Error('Os arquivos do mapa em vendor/ não carregaram.');
@@ -480,7 +454,7 @@
       // países
       .polygonsData(features)
       .polygonCapColor(capColor)
-      // disco de zona de conflito (proposta 1): sem parede, só o tampo translúcido e o contorno
+      // disco de zona de conflito: sem parede, só o tampo translúcido e o contorno
       .polygonSideColor(f => zonaDe(f) ? null : 'rgba(10,18,32,0.75)')
       .polygonStrokeColor(strokeColor)
       .polygonAltitude(altitude)
@@ -509,7 +483,7 @@
       .arcLabel(f => tip(`${byA2.get(f.de).nome} → ${byA2.get(f.para).nome}`,
         `${usd(f.v)} em bens${f.ano ? ` (${f.ano})` : ''}`, f.espelho ? 'valor declarado pelo parceiro (espelho)' : 'UN Comtrade via WITS'))
       // zonas de conflito. O clique nelas é tratado em ouvirToqueNoGlobo().
-      // Proposta 1: o anel das guerras sai do disco, abre em ~3,5 s e some; o próximo só vem uns 6 s depois.
+      // O anel das guerras sai do disco, abre em ~3,5 s e some; o próximo só vem uns 6 s depois.
       .ringLat('lat').ringLng('lng')
       .ringAltitude(0.032)
       // o anel é uma linha de 1 px: no vermelho claro da paleta divergente ele aparece sobre o azul dos países
@@ -517,10 +491,6 @@
       .ringMaxRadius(c => raioZona(c) * 3.2)
       .ringPropagationSpeed(c => raioZona(c) * 3.2 / 3.5)
       .ringRepeatPeriod(c => 6000 + (D.conflitos.indexOf(c) % 5) * 350)   // períodos um pouco diferentes: os anéis não saem juntos
-      // Proposta 2: marcador em HTML (o desenho e a respiração ficam no CSS); não recebe o ponteiro, que vai ao globo
-      .htmlLat('lat').htmlLng('lng').htmlAltitude(0.012)
-      .htmlElement(elementoZona)
-      .htmlTransitionDuration(0)
       // gargalos marítimos
       .labelLat('lat').labelLng('lng').labelText('nome')
       .labelSize(0.72).labelDotRadius(0.3).labelAltitude(0.045).labelResolution(2)
@@ -538,21 +508,10 @@
     ctl.addEventListener('start', stopSpin);
 
     globe.pointOfView(home(), 0);
-    // A dica e a mãozinha das zonas saem de ouvirDicaZona(), com a mesma regra do clique; o disco da proposta 1
+    // A dica e a mãozinha das zonas saem de ouvirDicaZona(), com a mesma regra do clique; o disco
     // fica fora do "mouse por cima" do globe.gl, que assim continua vendo o país que está embaixo dele.
     globe.pointerEventsFilter((obj, d) => !zonaDe(d));
     ouvirDicaZona();
-    if (PROPOSTA === 2) {
-      // o marcador cresce com o zoom (o globo também cresce na tela); só grava quando muda de verdade
-      const medirZoom = pov => {
-        const z = clamp(home().altitude / pov.altitude, 0.75, 2.4);
-        if (Math.abs(z - zoomZona) < 0.01) return;
-        zoomZona = z;
-        $('#globe').style.setProperty('--zz', z.toFixed(2));
-      };
-      globe.onZoom(medirZoom);
-      medirZoom(globe.pointOfView());
-    }
     ouvirToqueNoGlobo();
     addEventListener('resize', () => { globe.width(innerWidth).height(innerHeight); layoutGlobe(); });
     layoutGlobe();
@@ -625,25 +584,13 @@
      No mar ou no próprio país da zona, vale o marcador inteiro, mais a folga do dedo. Dentro de outro país, o país vence:
      a zona só pega o miolo (o raio dos marcadores antigos), para o disco grande não roubar o clique nem a dica de um
      vizinho pequeno (Palestina, Ruanda, Coreia do Sul) nem de Taiwan sob o Estreito de Taiwan.
-     Proposta 1: o disco tem raio em graus. Proposta 2: o marcador tem tamanho em px na tela. */
+     O disco tem raio em graus. */
   const raioMiolo = c => 0.36 + c.int * 0.1;   // o raio dos cilindros de antes, em graus
   function conflitoNoPonto(x, y, toque, pais) {
     if (!state.show.conf || !globe) return null;
     const p = pais && byId.get(pais.id);
     const proprio = z => !pais || (p && z.a2 && p.a2 === z.a2);
     let melhor = null, menor = Infinity;
-    if (PROPOSTA === 2) {
-      // só as zonas do lado de cá do globo (as de trás ficam escondidas)
-      const pov = globe.pointOfView(), horizonte = Math.acos(1 / (1 + pov.altitude)) * 180 / Math.PI - 1;
-      for (const z of D.conflitos) {
-        if (grausEntre(pov.lat, pov.lng, z.lat, z.lng) > horizonte) continue;
-        const s = globe.getScreenCoords(z.lat, z.lng, 0.012), d = Math.hypot(s.x - x, s.y - y);
-        // em outro país, só o núcleo do marcador (o ponto cheio do meio)
-        const r = proprio(z) ? diamZona(z) / 2 + (toque ? 12 : 3) : diamZona(z) * 0.15;
-        if (d <= r && d < menor) { melhor = z; menor = d; }
-      }
-      return melhor;
-    }
     const c = globe.toGlobeCoords(x, y);
     if (!c) return null;
     for (const z of D.conflitos) {
@@ -715,7 +662,7 @@
     document.addEventListener('pointerup', soltar);
     document.addEventListener('pointercancel', soltar);
   }
-  // Dica e mãozinha das zonas (só com mouse), nas duas propostas: o marcador não recebe o mouse, que vai ao país embaixo.
+  // Dica e mãozinha das zonas (só com mouse): o disco não recebe o mouse, que vai ao país embaixo.
   // A regra é a do clique (conflitoNoPonto com o país sob o ponteiro). Com a dica da zona aberta, a do país some (classe sobre-zona).
   function ouvirDicaZona() {
     const el = $('#globe'), dica = document.createElement('div');
@@ -751,18 +698,15 @@
   function updateOverlays() {
     if (!globe) return;
     const on = state.show;
-    if (PROPOSTA === 1) {
-      globe.polygonsData(on.conf ? features.concat(discosZonas()) : features);
-      // só as guerras ganham o anel lento; com "reduzir movimento", nenhum
-      globe.ringsData(on.conf && !reduceMotion ? D.conflitos.filter(c => c.tipo === 'guerra') : []);
-    } else globe.htmlElementsData(on.conf ? D.conflitos : []);
+    globe.polygonsData(on.conf ? features.concat(discosZonas()) : features);
+    // só as guerras ganham o anel lento; com "reduzir movimento", nenhum
+    globe.ringsData(on.conf && !reduceMotion ? D.conflitos.filter(c => c.tipo === 'guerra') : []);
     globe.labelsData(on.garg ? D.gargalos : []);
     updateArcs();
   }
   function repaint() {
     if (!globe) return;
     globe.polygonCapColor(capColor).polygonAltitude(altitude).polygonStrokeColor(strokeColor);
-    if (PROPOSTA === 2) marcarZonas();
   }
   function stopSpin() { if (state.spin) setSpin(false); }
   function setSpin(v) {

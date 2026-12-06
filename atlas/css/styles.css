@@ -434,10 +434,9 @@ button, input, select { font: inherit; color: inherit; }
 .tip em { font-style: normal; color: var(--muted); display: block; margin-top: 2px; }
 
 /* ---------- zonas de conflito ---------- */
-/* amostra do marcador (legenda e painel da zona): disco translúcido com contorno; tracejado = tensão na proposta 2 */
+/* amostra do marcador (legenda e painel da zona): disco translúcido com contorno */
 .zona-sw { display: inline-block; flex: none; width: 11px; height: 11px; border-radius: 50%; background: rgba(var(--rgb), .55); box-shadow: inset 0 0 0 1.5px rgb(var(--rgb)); }
 .lg-item i.zona-sw { width: 11px; height: 11px; border-radius: 50%; }
-.zona-sw.tracejado { background: rgba(var(--rgb), .1); box-shadow: none; border: 1.5px dashed rgb(var(--rgb)); }
 /* painel da zona (no computador, no painel da direita) */
 .zona-tipo { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
 .zona-tipo > span { flex: 1; min-width: 0; color: var(--muted); }
@@ -454,27 +453,7 @@ button, input, select { font: inherit; color: inherit; }
 .btn-sec { background: none; border-color: var(--border); color: var(--text-2); }
 .btn-sec:hover { background: rgba(255,255,255,.06); color: var(--text); }
 
-/* Proposta 2 (?conflito=2): marcador em HTML sobre o globo. O globe.gl posiciona cada um e esconde os que ficam atrás.
-   O tamanho acompanha o zoom (--zz, gravado pelo app.js) e é menor no celular (--zm); o ponteiro passa direto para o globo. */
-#globe { --zz: 1; --zm: 1; }
-/* o tamanho do elemento é fixo; o zoom só escala o miolo (transform), sem refazer o layout a cada quadro */
-.zona { position: relative; width: calc(var(--d) * var(--zm)); height: calc(var(--d) * var(--zm)); pointer-events: none; }
-.z-corpo { position: absolute; inset: 0; transform: scale(var(--zz)); }
-.zona i { position: absolute; border-radius: 50%; }
-.z-halo {
-  inset: -45%; background: radial-gradient(circle, rgba(var(--rgb), .55) 0%, rgba(var(--rgb), .2) 45%, rgba(var(--rgb), 0) 70%);
-  animation: zona-respira 5s ease-in-out var(--atraso, 0s) infinite alternate;
-}
-.z-anel { inset: 0; background: rgba(var(--rgb), .2); border: 1.5px solid rgba(var(--rgb), .95); }
-.z-nucleo { inset: 36%; background: rgb(var(--rgb)); box-shadow: 0 0 0 1px rgba(5, 7, 12, .55); }
-.z-tensao .z-halo { display: none; }
-.z-tensao .z-anel { background: rgba(var(--rgb), .08); border: 2px dashed rgb(var(--rgb)); }
-.z-tensao .z-nucleo { inset: 40%; }
-.z-sel .z-anel { border: 2px solid #f0efec; }
-.z-tensao.z-sel .z-anel { border-style: dashed; }
-@keyframes zona-respira { from { opacity: .3; transform: scale(.8); } to { opacity: .85; transform: scale(1.08); } }
-@media (prefers-reduced-motion: reduce) { .z-halo { animation: none; opacity: .6; } }
-/* dica da zona (o marcador não recebe o mouse): no lugar da dica do país que está embaixo */
+/* dica da zona (o disco não recebe o mouse): no lugar da dica do país que está embaixo */
 .zona-dica { position: fixed; z-index: 4; pointer-events: none; padding: 6px 9px; border-radius: 6px; background: rgba(13, 17, 26, .92); border: 1px solid var(--border); }
 .zona-dica[hidden], body.sobre-zona .float-tooltip-kap { display: none !important; }
 body.sobre-zona, body.sobre-zona #globe canvas { cursor: pointer !important; }
@@ -797,8 +776,6 @@ body.apresentando #globe { pointer-events: none; }
   #mobile-cartao .zona-curadoria { margin-top: 0; }
   .zona-tipo > span, .zona-fonte, .zona-curadoria, .zona-marca { font-size: 12px; }
   .zona-desc, .zona-partes li { font-size: 15px; }
-  #globe { --zm: .8; }   /* o mesmo fator de diamZona() no app.js */
-  body:not([data-tela="globo"]) .z-halo { animation-play-state: paused; }
 
   /* apresentação: faixa na largura da tela, régua ocupa a linha toda, botões centralizados embaixo */
   #apres { padding: 14px 14px 0; padding-bottom: env(safe-area-inset-bottom); gap: 12px; }
