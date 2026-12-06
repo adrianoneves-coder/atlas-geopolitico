@@ -17,6 +17,89 @@
   const byId = new Map(D.paises.map(p => [p.id, p]));
   const byA2 = new Map(D.paises.map(p => [p.a2, p]));
 
+  /* ------------------------------------------------- nomes dos conflitos da UCDP
+     A UCDP dá cada conflito em inglês, num de três formatos: "País: Government" ou "País: região" (luta armada pelo
+     governo ou por um território), "A - B" (os dois lados) e "Government of País - Civilians" (ataques contra civis).
+     Aqui só se trocam termos conhecidos e nomes de países. Sigla de grupo armado fica como está, e o que a tabela não
+     cobre (nome próprio de grupo, etnia ou região) aparece como na fonte. */
+  // nomes da UCDP que o Intl (inglês) escreve de outro jeito
+  const UCDP_PAIS_ALIAS = { 'DR Congo': 'CD', 'Congo': 'CG', 'Ivory Coast': 'CI', 'United States of America': 'US', 'Palestine': 'PS',
+    'Bosnia-Herzegovina': 'BA', 'Kingdom of eSwatini': 'SZ', 'Turkey': 'TR', 'Czech Republic': 'CZ', 'North Macedonia': 'MK', 'Myanmar': 'MM' };
+  const semParentese = s => s.replace(/\s*\(.*?\)\s*/g, ' ').trim().toLowerCase();   // "Russia (Soviet Union)" -> "russia"
+  const UCDP_PAIS = (() => {
+    const m = new Map();
+    let dn = null;
+    try { dn = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { /* navegador sem Intl.DisplayNames: só a tabela */ }
+    if (dn) for (const p of D.paises) { try { const n = dn.of(p.a2); if (n && n !== p.a2) m.set(semParentese(n), p); } catch (e) { /* código fora do padrão */ } }
+    for (const [n, a2] of Object.entries(UCDP_PAIS_ALIAS)) if (byA2.has(a2)) m.set(semParentese(n), byA2.get(a2));
+    return m;
+  })();
+  const paisUCDP = s => UCDP_PAIS.get(semParentese(s)) || null;
+  // "Governo da Rússia", "do Irã", "dos Estados Unidos", "de Israel"
+  const PREP_DO = new Set(['Afeganistão', 'Azerbaijão', 'Benin', 'Brasil', 'Brunei', 'Burundi', 'Butão', 'Camboja', 'Canadá', 'Catar', 'Cazaquistão',
+    'Chade', 'Chile', 'Chipre', 'Congo', 'Djibuti', 'Egito', 'Equador', 'Gabão', 'Haiti', 'Iêmen', 'Irã', 'Iraque', 'Japão', 'Kuwait', 'Laos', 'Líbano',
+    'Lesoto', 'Luxemburgo', 'Malaui', 'Mali', 'Marrocos', 'México', 'Montenegro', 'Nepal', 'Níger', 'Panamá', 'Paquistão', 'Paraguai', 'Peru',
+    'Quênia', 'Quirguistão', 'Reino Unido', 'Saara Ocidental', 'Senegal', 'Sri Lanka', 'Sudão', 'Sudão do Sul', 'Suriname', 'Tadjiquistão',
+    'Timor-Leste', 'Togo', 'Turcomenistão', 'Uruguai', 'Uzbequistão', 'Vanuatu', 'Vietnã', 'Zimbábue']);
+  const PREP_DOS = new Set(['Estados Unidos', 'Emirados Árabes Unidos', 'Países Baixos', 'Territórios Franceses do Sul']);
+  const PREP_DAS = new Set(['Filipinas', 'Bahamas', 'Ilhas Malvinas', 'Ilhas Salomão']);
+  // sem artigo, embora a primeira palavra termine em "a"
+  const PREP_DE = new Set(['Angola', 'Botsuana', 'Burkina Faso', 'Cuba', 'Gana', 'Omã', 'Ruanda', 'Trinidad e Tobago', 'Uganda'])
+  const prepDe = n => PREP_DO.has(n) ? 'do' : PREP_DOS.has(n) ? 'dos' : PREP_DAS.has(n) ? 'das' : PREP_DE.has(n) ? 'de'
+    : /a$/.test(n.split(/[\s-]/)[0]) || /^(Guiné|RD )/.test(n) ? 'da' : 'de';
+  // atores e termos (um lado de "A - B")
+  const UCDP_TERMO = {
+    'Civilians': 'Civis', 'IS': 'Estado Islâmico', 'Islamic State': 'Estado Islâmico', 'Al-Shabaab': 'Al-Shabaab',
+    'Forces of the Presidential Leadership Council': 'Forças do Conselho de Liderança Presidencial',
+    'Puntland State of Somalia': 'Estado de Puntland (Somália)',
+    'Jalisco Cartel New Generation': 'Cartel de Jalisco Nova Geração', 'Santa Rosa de Lima Cartel': 'Cartel de Santa Rosa de Lima',
+    'Ambazonia insurgents': 'Insurgentes da Ambazônia', 'Farmers': 'Agricultores', 'Herders': 'Pastores',
+    'Operation Dudula': 'Operação Dudula', 'Tren del Llano Band': 'Bando Tren del Llano',
+    'Supporters of BNP': 'Apoiadores do BNP', 'Supporters of Jamaat-e-Islami': 'Apoiadores do Jamaat-e-Islami',
+    'Supporters of Awami League': 'Apoiadores da Liga Awami',
+  };
+  // atores com " - " no próprio nome (protegidos antes de separar os dois lados)
+  const UCDP_COMPOSTO = { 'Sinaloa Cartel - Los Chapitos': 'Cartel de Sinaloa (Los Chapitos)', 'Sinaloa Cartel - Los Mayos': 'Cartel de Sinaloa (Los Mayos)',
+    'SPLM/A - IO': 'SPLM/A-IO' };
+  // o que vem depois de "País:" (governo ou território)
+  const UCDP_REGIAO = { 'Government': 'governo', 'Islamic State': 'Estado Islâmico', 'Balochistan': 'Baluchistão', 'Oromiya': 'Oromia',
+    'Kashmir': 'Caxemira', 'Southern Lebanon': 'Sul do Líbano', 'Rojava Kurdistan': 'Curdistão (Rojava)', 'Kurdistan': 'Curdistão',
+    'Ambazonia': 'Ambazônia', 'West Papua': 'Papua Ocidental', 'Northeastern Province and Coast': 'Província Nordeste e Costa',
+    'Amhara': 'Amhara', 'Arakan': 'Arakan', 'Karen': 'Karen', 'Azawad': 'Azawad', 'Patani': 'Patani', 'Suweida': 'Suweida' };
+  const SIGLA = /^[A-Z0-9][A-Z0-9/-]*$/;
+  // faltou(parte): chamado com cada pedaço que ficou como na fonte (só para conferir a cobertura da tabela).
+  function nomeUCDP(nome, faltou = () => {}) {
+    const n = String(nome).replace(/\s+/g, ' ').trim();
+    const m = n.match(/^([^:]+): (.+)$/);
+    if (m) {
+      const p = paisUCDP(m[1]);
+      if (!p) faltou(m[1]);
+      const alvo = m[2] === 'Government' ? 'disputa pelo governo'
+        : m[2].split('/').map(x => UCDP_REGIAO[x] || (paisUCDP(x) || {}).nome || (faltou(x), x)).join(' / ');
+      return `${p ? p.nome : m[1]}: ${alvo}`;
+    }
+    const lado = s => {
+      if (UCDP_COMPOSTO[s]) return UCDP_COMPOSTO[s];
+      if (UCDP_TERMO[s]) return UCDP_TERMO[s];
+      const p = paisUCDP(s);
+      if (p) return p.nome;
+      let g = s.match(/^Government of (.+)$/);
+      if (g && (g = paisUCDP(g[1]))) return `Governo ${prepDe(g.nome)} ${g.nome}`;
+      const t = s.match(/^(.+) tribe$/);
+      if (t) return `Tribo ${t[1]}`;
+      const pp = s.match(/^(.+?) \((.+)\)$/);   // "Farmers (Chad)"
+      if (pp && UCDP_TERMO[pp[1]] && paisUCDP(pp[2])) return `${UCDP_TERMO[pp[1]]} (${paisUCDP(pp[2]).nome})`;
+      if (!SIGLA.test(s)) faltou(s);
+      return s;
+    };
+    // protege os atores compostos, separa os lados e, em cada lado, a lista "A, B"
+    let s = n;
+    const guardados = [];
+    for (const k of Object.keys(UCDP_COMPOSTO)) if (s.includes(k)) { s = s.split(k).join(`\u0001${guardados.length}\u0001`); guardados.push(k); }
+    const volta = x => x.replace(/\u0001(\d+)\u0001/g, (_, i) => guardados[i]);
+    return s.split(/ - /).map(l => l.split(/, /).map(x => lado(volta(x).trim())).join(', ')).join(' × ');
+  }
+
   /* ------------------------------------------------------------ formatação */
   const nf = (v, d = 0) => v.toLocaleString('pt-BR', { maximumFractionDigits: d });
   const usd = bn => bn == null ? '—'
@@ -67,6 +150,15 @@
     conflito: { nome: 'Violência organizada', leg: 'Violência organizada (100+ mortes/ano)', cor: STATUS.serious },
     tensao:   { nome: 'Tensão', leg: 'Tensão sem combate', cor: STATUS.warning },
   };
+  // Faixa de intensidade (mortes no período, os mesmos cortes do build-data.mjs). Não é o tipo de violência da UCDP
+  // (governo, entre grupos, contra civis), que vem na A-41. A tensão vem da curadoria, sem contagem.
+  const CONF_FAIXA = { guerra: '1.000 mortes ou mais no período', conflito: 'de 100 a 999 mortes no período' };
+  /* Marcador das zonas de conflito: disco achatado no chão, do tamanho da intensidade, com um anel lento só nas
+     guerras. Com "reduzir movimento", o anel não aparece. */
+  // Endereço de cada zona no link (#conflito=UA): o código do país ou, nas tensões sem país, o nome sem acento.
+  const zonaId = c => c.a2 || c.nome.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const ZONAS = new Map(D.conflitos.map(c => [zonaId(c), c]));
+  const zonaDoId = id => id ? ZONAS.get(id) || ZONAS.get(id.toUpperCase()) || null : null;
   const FLOW_OUT = [47, 197, 146], FLOW_IN = [144, 133, 233];
 
   /* ---------------------------------------------------------------- camadas */
@@ -223,6 +315,7 @@
     bloco: null,        // id do bloco em destaque (os não membros ficam esmaecidos)
     layer: 'gdp',
     sel: null,          // { feat, p, nome }
+    conflito: null,     // zona de conflito aberta no painel (zonaId); nunca junto com sel (link: conflito=)
     hover: null,
     tab: 'perfil',
     cmp: null,          // a2 do país B
@@ -278,10 +371,12 @@
     return `rgb(${rgb.map((v, k) => Math.round(v * 0.28 + OCEANO[k] * 0.72)).join(',')})`;
   };
   const capColor = f => {
+    if (zonaDe(f)) return capZona(zonaDe(f));
     const p = byId.get(f.id), c = colorOfPais(p), b = state.bloco && blocoById.get(state.bloco);
     return b && !(p && b.set.has(p.a2)) ? esmaecer(c) : c;
   };
-  const altitude = f => state.sel && state.sel.feat === f ? 0.035 : state.hover === f ? 0.018 : 0.006;
+  const strokeColor = f => zonaDe(f) ? contornoZona(zonaDe(f)) : '#0a1220';
+  const altitude = f => zonaDe(f) ? altZona(f) : state.sel && state.sel.feat === f ? 0.035 : state.hover === f ? 0.018 : 0.006;
 
   /* Sem país selecionado: os maiores fluxos do mundo. Com país: os parceiros dele. */
   function arcsNow() {
@@ -301,7 +396,46 @@
     `<div class="tip"><b>${esc(titulo)}</b>${linha ? `<span>${esc(linha)}</span>` : ''}${extra ? `<em>${esc(extra)}</em>` : ''}</div>`;
   const tipConf = c => c.manual
     ? tip(c.nome, 'Tensão sem combate aberto (curadoria manual)', c.desc)
-    : tip(`${CONF[c.tipo].nome} — ${c.nome}`, `${nf(c.mortes)} mortes em 12 meses (UCDP)`, c.principais.join(' · '));
+    : tip(`${CONF[c.tipo].nome} — ${c.nome}`, `${nf(c.mortes)} mortes em 12 meses (UCDP)`, c.principais.map(x => nomeUCDP(x)).join(' · '));
+
+  /* Zonas de conflito no globo. */
+  // Raio do disco em graus, pela intensidade. No celular o globo é menor, então o disco cresce um pouco.
+  const raioZona = c => (0.55 + c.int * 0.45) * (mobile.matches ? 1.35 : 1);
+  // Contorno do disco: pontos a cada 10° de direção, no sentido horário (o mesmo dos países do world-atlas).
+  function circuloGeo(lat, lng, raio) {
+    const r = Math.PI / 180, f1 = lat * r, l1 = lng * r, d = raio * r, anel = [];
+    for (let b = 0; b <= 360; b += 10) {
+      const t = b * r, f2 = Math.asin(Math.sin(f1) * Math.cos(d) + Math.cos(f1) * Math.sin(d) * Math.cos(t));
+      const l2 = l1 + Math.atan2(Math.sin(t) * Math.sin(d) * Math.cos(f1), Math.cos(d) - Math.sin(f1) * Math.sin(f2));
+      anel.push([l2 / r, f2 / r]);
+    }
+    return anel;
+  }
+  // Os discos entram na camada de países (são polígonos achatados, sem parede); refeitos só quando a largura muda.
+  let discos = null, discosCelular = null;
+  function discosZonas() {
+    if (!discos || discosCelular !== mobile.matches) {
+      discosCelular = mobile.matches;
+      discos = D.conflitos.map((c, i) => ({ type: 'Feature', id: 'zona:' + zonaId(c), properties: { zona: c, ordem: i },
+        geometry: { type: 'Polygon', coordinates: [circuloGeo(c.lat, c.lng, raioZona(c))] } }));
+    }
+    return discos;
+  }
+  const zonaDe = f => f && f.properties && f.properties.zona;
+  const zonaAberta = () => zonaDoId(state.conflito);
+  const ehZonaAberta = c => !!state.conflito && state.conflito === zonaId(c);
+  const corZona = (c, a) => `rgba(${hex2rgb(CONF[c.tipo].cor)},${a})`;
+  // Disco translúcido: o país embaixo continua legível. A zona aberta no painel fica mais forte e com contorno claro.
+  const capZona = c => corZona(c, (c.tipo === 'tensao' ? 0.3 : 0.55) + (ehZonaAberta(c) ? 0.25 : 0));
+  const contornoZona = c => ehZonaAberta(c) ? '#f0efec' : CONF[c.tipo].cor;
+  // Acima do país sob o mouse (0,018); cada disco numa altura um pouco diferente, para os vizinhos não piscarem onde se cruzam.
+  // No país selecionado (0,035), o disco sobe junto.
+  const altZona = f => {
+    const c = zonaDe(f), p = state.sel && state.sel.p;
+    return p && c.a2 === p.a2 ? 0.04 : 0.02 + (f.properties.ordem % 8) * 0.0012;
+  };
+  // amostra do marcador (legenda e painel da zona)
+  const swZona = tipo => `<i class="zona-sw" style="--rgb:${hex2rgb(CONF[tipo].cor).join(',')}" aria-hidden="true"></i>`;
 
   async function initGlobe() {
     if (typeof Globe === 'undefined' || typeof topojson === 'undefined') throw new Error('Os arquivos do mapa em vendor/ não carregaram.');
@@ -320,8 +454,9 @@
       // países
       .polygonsData(features)
       .polygonCapColor(capColor)
-      .polygonSideColor(() => 'rgba(10,18,32,0.75)')
-      .polygonStrokeColor(() => '#0a1220')
+      // disco de zona de conflito: sem parede, só o tampo translúcido e o contorno
+      .polygonSideColor(f => zonaDe(f) ? null : 'rgba(10,18,32,0.75)')
+      .polygonStrokeColor(strokeColor)
       .polygonAltitude(altitude)
       .polygonsTransitionDuration(220)
       .polygonLabel(f => {
@@ -347,19 +482,15 @@
       .arcsTransitionDuration(0)
       .arcLabel(f => tip(`${byA2.get(f.de).nome} → ${byA2.get(f.para).nome}`,
         `${usd(f.v)} em bens${f.ano ? ` (${f.ano})` : ''}`, f.espelho ? 'valor declarado pelo parceiro (espelho)' : 'UN Comtrade via WITS'))
-      // conflitos
-      .pointLat('lat').pointLng('lng')
-      .pointColor(c => CONF[c.tipo].cor)
-      .pointAltitude(0.042).pointRadius(c => 0.36 + c.int * 0.1)
-      .pointLabel(tipConf)
-      // o clique no marcador também é tratado em ouvirToqueNoGlobo(); aqui fica só o cursor de mão
-      .onPointHover(c => { if (!mobile.matches) document.body.style.cursor = c ? 'pointer' : ''; })
+      // zonas de conflito. O clique nelas é tratado em ouvirToqueNoGlobo().
+      // O anel das guerras sai do disco, abre em ~3,5 s e some; o próximo só vem uns 6 s depois.
       .ringLat('lat').ringLng('lng')
-      .ringAltitude(0.04)
-      .ringColor(c => { const rgb = hex2rgb(CONF[c.tipo].cor); return t => `rgba(${rgb},${(1 - t) * 0.9})`; })
-      .ringMaxRadius(c => 1.6 + c.int * 1.4)
-      .ringPropagationSpeed(1.6)
-      .ringRepeatPeriod(c => 1500 - c.int * 250)
+      .ringAltitude(0.032)
+      // o anel é uma linha de 1 px: no vermelho claro da paleta divergente ele aparece sobre o azul dos países
+      .ringColor(() => { const rgb = hex2rgb(DIV_NEG[3]); return t => `rgba(${rgb},${(1 - t * t) * 0.95})`; })   // some só no fim, já longe do disco
+      .ringMaxRadius(c => raioZona(c) * 3.2)
+      .ringPropagationSpeed(c => raioZona(c) * 3.2 / 3.5)
+      .ringRepeatPeriod(c => 6000 + (D.conflitos.indexOf(c) % 5) * 350)   // períodos um pouco diferentes: os anéis não saem juntos
       // gargalos marítimos
       .labelLat('lat').labelLng('lng').labelText('nome')
       .labelSize(0.72).labelDotRadius(0.3).labelAltitude(0.045).labelResolution(2)
@@ -377,6 +508,10 @@
     ctl.addEventListener('start', stopSpin);
 
     globe.pointOfView(home(), 0);
+    // A dica e a mãozinha das zonas saem de ouvirDicaZona(), com a mesma regra do clique; o disco
+    // fica fora do "mouse por cima" do globe.gl, que assim continua vendo o país que está embaixo dele.
+    globe.pointerEventsFilter((obj, d) => !zonaDe(d));
+    ouvirDicaZona();
     ouvirToqueNoGlobo();
     addEventListener('resize', () => { globe.width(innerWidth).height(innerHeight); layoutGlobe(); });
     layoutGlobe();
@@ -445,26 +580,51 @@
     const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lng2 - lng1) * r / 2) ** 2;
     return 2 * Math.asin(Math.min(1, Math.sqrt(a))) / r;
   }
-  // Zona de conflito sob o ponto (fica por cima do país). Dentro do raio desenhado, ela vence. A folga para o dedo
-  // só vale no mar ou no próprio país da zona: assim não rouba o toque de um país pequeno vizinho (Palestina, Ruanda).
-  function conflitoNoPonto(x, y, folga, pais) {
-    const c = state.show.conf && globe && globe.toGlobeCoords(x, y);
-    if (!c) return null;
+  /* Zona de conflito sob o ponto. pais: o país (contorno) sob o mesmo ponto, ou null no mar.
+     No mar ou no próprio país da zona, vale o marcador inteiro, mais a folga do dedo. Dentro de outro país, o país vence:
+     a zona só pega o miolo (o raio dos marcadores antigos), para o disco grande não roubar o clique nem a dica de um
+     vizinho pequeno (Palestina, Ruanda, Coreia do Sul) nem de Taiwan sob o Estreito de Taiwan.
+     O disco tem raio em graus. */
+  const raioMiolo = c => 0.36 + c.int * 0.1;   // o raio dos cilindros de antes, em graus
+  function conflitoNoPonto(x, y, toque, pais) {
+    if (!state.show.conf || !globe) return null;
+    const p = pais && byId.get(pais.id);
+    const proprio = z => !pais || (p && z.a2 && p.a2 === z.a2);
     let melhor = null, menor = Infinity;
+    const c = globe.toGlobeCoords(x, y);
+    if (!c) return null;
     for (const z of D.conflitos) {
-      const d = grausEntre(c.lat, c.lng, z.lat, z.lng), raio = 0.36 + z.int * 0.1;
-      const p = pais && byId.get(pais.id);
-      const folgaOk = !pais || (p && z.a2 && p.a2 === z.a2);
-      if (d <= raio + (folgaOk ? folga : 0) && d < menor) { melhor = z; menor = d; }
+      const d = grausEntre(c.lat, c.lng, z.lat, z.lng);
+      const r = proprio(z) ? raioZona(z) + (toque ? 0.6 : 0.15) : raioMiolo(z);
+      if (d <= r && d < menor) { melhor = z; menor = d; }
     }
     return melhor;
   }
+
+  /* Painel da zona de conflito: separado do perfil do país (no computador, no painel da direita; no celular, no cartão
+     sobre o globo). Fica no link como #conflito=UA (ou o nome da tensão sem país). */
+  let zonaVoada = null;   // zona para onde a câmera já foi (o link aplicado de novo não refaz o voo)
+  function voarZona(c) {
+    if (!globe) return;   // link aberto antes do globo carregar: o applyHash do fim da carga faz o voo
+    zonaVoada = zonaId(c);
+    stopSpin();
+    globe.pointOfView({ lat: c.lat, lng: c.lng, altitude: alt(1.7, 2.6) }, 900);
+  }
+  // opts.substituir: troca a entrada do histórico (toque numa zona com o cartão já aberto)
   function abrirConflito(c, opts = {}) {
-    if (c.a2 && byA2.has(c.a2)) selectA2(c.a2, opts);
-    else {
-      if (opts.cartao && mobile.matches && state.sel) select(null);   // zona sem país: o cartão aberto ficaria fora de vista
-      stopSpin(); globe.pointOfView({ lat: c.lat, lng: c.lng, altitude: alt(1.3, 2.1) }, 900);
-    }
+    cmpEscolhendo = null;
+    state.sel = null;
+    state.conflito = zonaId(c);
+    if (mobile.matches && !ap && tela !== 'globo') mostrarTela('globo');
+    voarZona(c);
+    repaint(); updateArcs(); renderRight();
+    syncHash(opts.substituir);
+  }
+  // "Ver o perfil do país": no celular abre a página do país, e o "voltar" dela devolve o cartão da zona.
+  function abrirPaisDaZona(a2) {
+    const p = byA2.get(a2);
+    if (!p) return;
+    select(featById.get(p.id) || { id: p.id, properties: { name: p.nome } });
   }
   // Centro da caixa do maior pedaço do polígono: para onde a câmera vai num território sem dados (que não tem lat/lng).
   function centroDe(f) {
@@ -492,7 +652,7 @@
       if (!toque || ap) return;
       const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       const f = paisNoPonto(x, y);
-      const conf = conflitoNoPonto(x, y, e.pointerType === 'touch' ? 0.6 : 0.15, f);
+      const conf = conflitoNoPonto(x, y, e.pointerType === 'touch', f);
       // No celular o toque abre o cartão curto. Trocar de país com o cartão aberto não cria entrada nova no
       // histórico: o "voltar" do navegador fecha o cartão em vez de passar por cada país tocado.
       const opts = { cartao: true, substituir: cartaoAberto() };
@@ -501,6 +661,32 @@
     };
     document.addEventListener('pointerup', soltar);
     document.addEventListener('pointercancel', soltar);
+  }
+  // Dica e mãozinha das zonas (só com mouse): o disco não recebe o mouse, que vai ao país embaixo.
+  // A regra é a do clique (conflitoNoPonto com o país sob o ponteiro). Com a dica da zona aberta, a do país some (classe sobre-zona).
+  function ouvirDicaZona() {
+    const el = $('#globe'), dica = document.createElement('div');
+    dica.className = 'zona-dica'; dica.hidden = true;
+    document.body.appendChild(dica);
+    let quadro = 0, ultimo = null, atual = null;
+    const esconder = () => { dica.hidden = true; atual = null; document.body.classList.remove('sobre-zona'); };
+    el.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      ultimo = e;
+      if (quadro) return;
+      quadro = requestAnimationFrame(() => {
+        quadro = 0;
+        const r = el.getBoundingClientRect(), x = ultimo.clientX - r.left, y = ultimo.clientY - r.top;
+        const z = !ap && !ultimo.buttons && conflitoNoPonto(x, y, false, paisNoPonto(x, y));
+        if (!z) { esconder(); return; }
+        if (z !== atual) { dica.innerHTML = tipConf(z); atual = z; }
+        dica.hidden = false;
+        document.body.classList.add('sobre-zona');
+        dica.style.left = Math.min(ultimo.clientX + 14, innerWidth - dica.offsetWidth - 8) + 'px';
+        dica.style.top = Math.min(ultimo.clientY + 14, innerHeight - dica.offsetHeight - 8) + 'px';
+      });
+    });
+    el.addEventListener('pointerleave', esconder);
   }
 
   function updateArcs() {
@@ -512,16 +698,15 @@
   function updateOverlays() {
     if (!globe) return;
     const on = state.show;
-    // só os conflitos de maior intensidade pulsam, para não poluir
-    const rings = D.conflitos.filter(c => c.tipo !== 'conflito' || c.mortes >= 300);
-    globe.pointsData(on.conf ? D.conflitos : []);
-    globe.ringsData(on.conf && !reduceMotion ? rings : []);
+    globe.polygonsData(on.conf ? features.concat(discosZonas()) : features);
+    // só as guerras ganham o anel lento; com "reduzir movimento", nenhum
+    globe.ringsData(on.conf && !reduceMotion ? D.conflitos.filter(c => c.tipo === 'guerra') : []);
     globe.labelsData(on.garg ? D.gargalos : []);
     updateArcs();
   }
   function repaint() {
     if (!globe) return;
-    globe.polygonCapColor(capColor).polygonAltitude(altitude);
+    globe.polygonCapColor(capColor).polygonAltitude(altitude).polygonStrokeColor(strokeColor);
   }
   function stopSpin() { if (state.spin) setSpin(false); }
   function setSpin(v) {
@@ -535,6 +720,7 @@
   function select(feat, opts = {}) {
     const cartao = mobile.matches && !!opts.cartao;
     cmpEscolhendo = null;
+    state.conflito = null; zonaVoada = null;   // país novo (ou nenhum) fecha o painel da zona
     if (!feat) { state.sel = null; }
     else {
       const p = byId.get(feat.id);
@@ -633,8 +819,8 @@
     let html = `<div class="lg-block${lay.lista ? ' lg-lista' : ''}"><span class="lg-title">${esc(lay.nome)}${log}${q(lay.conceito || CONCEITO_CAMADA[lay.id] || lay.id)}</span>${scale}
       <span class="lg-item"><i style="background:${NO_DATA};box-shadow:0 0 0 1px rgba(255,255,255,.18)"></i>sem dados</span></div>`;
     if (state.show.conf) {
-      html += `<span class="lg-sep"></span><div class="lg-block">${Object.values(CONF).map(c =>
-        `<span class="lg-item"><i class="round" style="background:${c.cor}"></i>${c.leg}</span>`).join('')}${q('conf')}</div>`;
+      html += `<span class="lg-sep"></span><div class="lg-block">${Object.keys(CONF).map(k =>
+        `<span class="lg-item">${swZona(k)}${CONF[k].leg}</span>`).join('')}${q('conf')}</div>`;
     }
     if (state.show.flux) {
       html += `<span class="lg-sep"></span><div class="lg-block"><span class="lg-item">exporta
@@ -1090,7 +1276,7 @@
     const conf = p.conf ? `<div class="sec"><h3>Violência organizada <span class="yr">${esc(D.meta.conflitosPeriodo)}</span>${q('conf')}</h3>
         <div class="kv"><i style="background:${p.conf.mortes >= 1000 ? STATUS.critical : STATUS.serious};border-radius:50%"></i>
         <span><b>${nf(p.conf.mortes)}</b> mortes em ${nf(p.conf.eventos)} eventos registrados</span></div>
-        ${p.conf.principais.length ? `<div class="sub2">${p.conf.principais.map(esc).join(' · ')}</div>` : ''}</div>` : '';
+        ${p.conf.principais.length ? `<div class="sub2">${p.conf.principais.map(x => esc(nomeUCDP(x))).join(' · ')}</div>` : ''}</div>` : '';
 
     let mil = '';
     if (p.mil != null || p.milPct != null) {
@@ -1291,7 +1477,57 @@
     }
   });
 
+  /* Conteúdo do painel da zona de conflito. cartao: versão curta, no cartão do celular (o "?" e as notas ficam de fora).
+     Só mostra o que está no data.js: tipo, mortes e eventos (UCDP) ou o texto da curadoria, com período e fonte. */
+  const fonteDe = o => D.meta.fontes.find(f => f.o === o) || null;
+  const fonteLink = f => !f ? '' : f.u ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.f)}</a>` : esc(f.f);
+  function zonaHTML(c, cartao) {
+    const p = c.a2 && byA2.get(c.a2), tipo = CONF[c.tipo];
+    const flag = p ? `<img src="https://flagcdn.com/w80/${p.a2.toLowerCase()}.png" alt="" onerror="this.remove()">` : '';
+    const intensidade = esc(tipo.nome.toLowerCase());
+    let head;
+    if (cartao) {
+      // cartão: o tipo vai na linha de baixo do nome, para caber nos 240 px
+      const sub = `${swZona(c.tipo)}${c.manual ? 'Tensão sem combate aberto' : `Intensidade: ${intensidade}`}`;
+      head = `<div class="mc-head">${flag}<div class="mc-nome"><h2>${esc(c.nome)}</h2><div class="sub zona-tipo">${sub}</div></div>
+        <button type="button" class="mc-fechar" data-mc-fechar title="Fechar (Esc)" aria-label="Fechar a zona de conflito: ${esc(c.nome)}">✕</button></div>`;
+    } else {
+      head = `<div class="p-head">${flag}<div><h2>${esc(c.nome)}</h2><div class="sub">${c.manual ? 'Tensão sem combate aberto' : 'Zona de conflito'}</div></div>
+        <button type="button" class="p-close" data-close title="Fechar (Esc)" aria-label="Fechar">✕</button></div>
+        <p class="zona-tipo">${swZona(c.tipo)}${c.manual ? '<b>Tensão sem combate aberto</b>'
+          : `<span><b>Intensidade: ${intensidade}</b> (${CONF_FAIXA[c.tipo]})</span>`}</p>`;
+    }
+    let corpo;
+    if (c.manual) {
+      const f = fonteDe('Empresas, tensões sem combate e gargalos marítimos');
+      corpo = `<p class="zona-desc">${esc(c.desc)}</p>
+        <p class="zona-curadoria"><span class="zona-marca">Curadoria manual</span><span>Texto da curadoria do Atlas, sem contagem de mortes.${f ? ` Fonte: ${fonteLink(f)}.` : ''}</span></p>`;
+    } else {
+      const eventos = p && p.conf ? p.conf.eventos : null, f = fonteDe('Zonas de conflito');
+      const nomes = (c.principais || []).map(x => ({ ucdp: x, pt: nomeUCDP(x) }));
+      const periodo = `${esc(D.meta.conflitosPeriodo)} (12 meses)`;
+      if (cartao) {
+        corpo = `<p class="mc-linha"><b>${nf(c.mortes)}</b> mortes${eventos != null ? ` em <b>${nf(eventos)}</b> eventos` : ''}</p>
+          <p class="zona-fonte">${periodo} · UCDP (Uppsala), dados preliminares</p>
+          ${nomes.length ? `<p class="mc-linha zona-partes-linha">Partes: ${nomes.map(n => esc(n.pt)).join(' · ')}</p>` : ''}`;
+      } else {
+        corpo = `<div class="sec"><h3>Últimos 12 meses <span class="yr">${esc(D.meta.conflitosPeriodo)}</span>${q('conf')}</h3>
+            <div class="tiles"><div class="tile"><div class="k">Mortes</div><div class="v">${nf(c.mortes)}</div></div>
+              ${eventos != null ? `<div class="tile"><div class="k">Eventos registrados</div><div class="v">${nf(eventos)}</div></div>` : ''}</div>
+            <p class="zona-fonte">Período: ${periodo}. Fonte: ${fonteLink(f)}. Dados preliminares, publicados todo mês.</p></div>
+          ${nomes.length ? `<div class="sec"><h3>Principais partes</h3><ul class="zona-partes">${nomes.map(n => `<li title="Na UCDP: ${esc(n.ucdp)}">${esc(n.pt)}</li>`).join('')}</ul>
+            <p class="note">Os conflitos com mais mortes no período, com os nomes da UCDP em português. Sigla e nome próprio de grupo ficam como na fonte.</p></div>` : ''}`;
+      }
+    }
+    const perfil = p ? `<button type="button" class="btn${cartao ? ' mc-perfil' : ''}" data-zona-pais="${p.a2}">Ver o perfil do país: ${esc(p.nome)}</button>` : '';
+    const acoes = cartao ? perfil
+      : `<div class="zona-acoes">${perfil}<button type="button" class="btn btn-sec" data-close>Voltar ao globo</button></div>`;
+    return head + corpo + acoes;
+  }
+
   function rightHTML() {
+    const zona = zonaAberta();
+    if (zona) return `<section class="zona-painel" aria-label="Zona de conflito: ${esc(zona.nome)}">${zonaHTML(zona, false)}</section>`;
     if (!state.sel) return blocoHTML() + rankingHTML();
     const { p, nome } = state.sel;
     if (!p) {
@@ -1319,15 +1555,18 @@
       box.innerHTML = paisCelularHTML(); mostrarAbaAtiva();
     }
     else { rkRolagem = null; box.replaceChildren(); }
-    if (state.sel && state.sel.p) box.scrollTop = 0;
+    if ((state.sel && state.sel.p) || state.conflito) box.scrollTop = 0;
     renderCartao();
     layoutGlobe();
   }
 
   /* Cartão do país (celular): o resultado de tocar num país na tela Globo. Fica logo acima da barra de abas.
      O CSS só o mostra na tela Globo e fora da apresentação; aqui ele só é preenchido ou escondido. */
-  const cartaoAberto = () => mobile.matches && tela === 'globo' && !!state.sel && !ap;
+  // O cartão mostra o país tocado ou a zona de conflito tocada (as duas coisas nunca ficam abertas juntas).
+  const cartaoAberto = () => mobile.matches && tela === 'globo' && (!!state.sel || !!zonaAberta()) && !ap;
   function cartaoHTML() {
+    const zona = zonaAberta();
+    if (zona) return zonaHTML(zona, true);
     const { p, nome } = state.sel;
     const fechar = `<button type="button" class="mc-fechar" data-mc-fechar title="Fechar (Esc)" aria-label="Fechar o resumo de ${esc(nome)}">✕</button>`;
     if (!p) {
@@ -1349,10 +1588,11 @@
   function renderCartao() {
     const box = $('#mobile-cartao');
     if (!box) return;
-    const mostrar = mobile.matches && !!state.sel;
+    const zona = zonaAberta(), mostrar = mobile.matches && (!!state.sel || !!zona);
     if (mostrar) box.innerHTML = cartaoHTML();
     else box.replaceChildren();
     box.hidden = !mostrar;
+    box.setAttribute('aria-label', zona ? 'Zona de conflito' : 'Resumo do país');
   }
   // "Ver o perfil completo": a página do país, com o cartão como origem do "voltar".
   function abrirPerfil() {
@@ -1397,7 +1637,9 @@
       $('#left').insertAdjacentHTML('afterbegin', '<h2 class="mobile-titulo">Camadas</h2>');
       $('#topbar').insertAdjacentHTML('afterbegin', '<h2 class="mobile-titulo">Mais</h2>');
       $('#mobile-cartao').addEventListener('click', e => {
-        if (e.target.closest('[data-mc-perfil]')) abrirPerfil();
+        const zp = e.target.closest('[data-zona-pais]');
+        if (zp) abrirPaisDaZona(zp.dataset.zonaPais);
+        else if (e.target.closest('[data-mc-perfil]')) abrirPerfil();
         else if (e.target.closest('[data-mc-fechar]')) fecharCartao();
       });
       const observarGlobo = new ResizeObserver(layoutGlobe);
@@ -1453,7 +1695,7 @@
   function irTela(destino, substituir = false) {
     if (destino === tela) return;
     mostrarTela(destino);
-    if (state.sel) select(null, { substituir });
+    if (state.sel || state.conflito) select(null, { substituir });
     else { renderRight(); syncHash(substituir); }
     if (telasDeMais.has(destino)) $(`#${destino} [data-mobile-voltar]`).focus({ preventScroll: true });
   }
@@ -1907,6 +2149,7 @@
   function hashNow(telaDoDesktop = null, territorioDesktop = null) {
     const q = [], p = state.sel && state.sel.p;
     if (p) q.push('pais=' + p.a2);
+    else if (state.conflito) q.push('conflito=' + encodeURIComponent(state.conflito));   // painel da zona (no celular, o cartão sobre o globo)
     if (state.layer !== LAYER_PADRAO) q.push('camada=' + state.layer);
     if (state.rk) q.push('ranking=' + state.rk);   // só quando o ranking foi trocado nele mesmo (difere da camada)
     if (state.bloco) q.push('bloco=' + state.bloco);
@@ -1943,6 +2186,8 @@
     // No celular o país vale na página dele (tela=pais) e no cartão sobre o globo (tela=globo).
     const abrirPais = !mobile.matches || destino === 'pais' || destino === 'globo';
     const p = abrirPais ? pais : null;
+    // zona de conflito do link: só sem país e, no celular, na tela Globo (é o cartão sobre o globo)
+    const zonaPedida = !pais && !territorio && (!mobile.matches || destino === 'globo') ? zonaDoId(q.get('conflito')) : null;
     const cartaoAntes = cartaoAberto();
     const vs = (q.get('vs') || '').toUpperCase();
     const camada = q.get('camada');
@@ -1972,10 +2217,16 @@
         state.cmp = byA2.has(vs) && vs !== p.a2 ? vs : null;
       } else if (abrirPais && featTerritorio) select(featTerritorio);
       else if (state.sel) select(null);
+      // depois do select, que fecha a zona; com as zonas desligadas no link, o painel não abre
+      const zona = zonaPedida && state.show.conf ? zonaPedida : null;
+      state.conflito = zona ? zonaId(zona) : null;
+      if (!zona) zonaVoada = null;
       renderLeft(); renderLegend(); renderRight(); repaint(); updateOverlays();
     } finally { restaurando = false; }
+    // link com zona (ao carregar, ou voltar e avançar do navegador): a câmera vai até ela uma vez
+    if (state.conflito && globe && zonaVoada !== state.conflito) voarZona(zonaAberta());
     // "Voltar" do navegador a partir do cartão: fecha o cartão como o botão de fechar, na visão geral.
-    if (cartaoAntes && !state.sel && tela === 'globo' && globe) globe.pointOfView(home(), 900);
+    if (cartaoAntes && !state.sel && !state.conflito && tela === 'globo' && globe) globe.pointOfView(home(), 900);
     if (aguardaMapa) return;
     // No computador, preserva a rota recebida de um celular, sem aplicá-la aos painéis.
     const rotaDesktop = q.has('tela') ? destino : null;
@@ -2015,7 +2266,7 @@
   function setBloco(id, fecharPais = false) {
     state.bloco = blocoById.has(id) ? id : null;
     $('#bloco').value = state.bloco || '';
-    if (fecharPais && state.bloco && state.sel) { select(null); return; }   // select repinta, redesenha e grava o link
+    if (fecharPais && state.bloco && (state.sel || state.conflito)) { select(null); return; }   // select repinta, redesenha e grava o link
     repaint(); renderRight();
     syncHash();
   }
@@ -2045,6 +2296,8 @@
       if (!mobile.matches) $(`#left [data-etapa="${etapaPref}"]`)?.focus();   // o painel foi redesenhado: o foco volta ao botão
     } else {
       state.show[b.dataset.overlay] = !state.show[b.dataset.overlay];
+      // desligar as zonas fecha o painel da zona aberta
+      if (!state.show.conf && state.conflito) { state.conflito = null; zonaVoada = null; repaint(); renderRight(); }
       renderLeft(); renderLegend(); updateOverlays();
       syncHash();
     }
@@ -2059,9 +2312,10 @@
     else if (e.target.closest('[data-mobile-voltar]')) voltarTela();
   });
   $('#right').addEventListener('click', e => {
-    const b = e.target.closest('[data-sel],[data-tab],[data-close],[data-rk-todos],[data-cartao],[data-bloco-limpar]');
+    const b = e.target.closest('[data-sel],[data-tab],[data-close],[data-rk-todos],[data-cartao],[data-bloco-limpar],[data-zona-pais]');
     if (!b) return;
-    if (b.hasAttribute('data-bloco-limpar')) setBloco(null);
+    if (b.dataset.zonaPais) abrirPaisDaZona(b.dataset.zonaPais);
+    else if (b.hasAttribute('data-bloco-limpar')) setBloco(null);
     else if (b.hasAttribute('data-cartao')) baixarCartao(b);
     else if (b.hasAttribute('data-rk-todos')) {
       // o painel é redesenhado inteiro: devolve o foco ao botão para o teclado e o leitor de tela não se perderem
@@ -2206,7 +2460,7 @@
     }
     if (!$('#historias').hidden) alternarHistorias(false);
     else if (!$('#fontes').hidden) { $('#fontes').hidden = true; $('#btn-fontes').setAttribute('aria-pressed', 'false'); }
-    else if (state.sel) select(null);
+    else if (state.sel || state.conflito) select(null);
   });
 
   /* ------------------------------------------------------- modo apresentação
@@ -2369,7 +2623,7 @@
     if (!passos) { apAviso('A história é inválida ou não tem passos válidos.'); return false; }
 
     // como estava antes, para voltar igual ao sair
-    const antes = { bloco: state.bloco, layer: state.layer, sel: state.sel, tab: state.tab, cmp: state.cmp, show: { ...state.show }, spin: state.spin,
+    const antes = { bloco: state.bloco, layer: state.layer, sel: state.sel, conflito: state.conflito, tab: state.tab, cmp: state.cmp, show: { ...state.show }, spin: state.spin,
       rkTodos: state.rkTodos, rk: state.rk, pov: globe.pointOfView(), hash: semHistoria(location.hash), foco: document.activeElement };
     fecharLista(); campo.blur(); apMsg.hidden = true;
     if (!apBox.firstChild) {
@@ -2409,6 +2663,7 @@
       if (restaurar) {
         state.layer = a.layer; state.rk = a.rk; state.show = a.show; state.rkTodos = a.rkTodos; state.bloco = a.bloco;
         select(a.sel ? a.sel.feat : null, { fly: false });
+        state.conflito = a.conflito; zonaVoada = a.conflito;   // a zona aberta antes da história volta, sem voo (a câmera volta abaixo)
         state.tab = a.tab; state.cmp = a.cmp;
         renderLeft(); renderLegend(); renderRight(); repaint(); updateOverlays();
         globe.pointOfView(a.pov, 900);
