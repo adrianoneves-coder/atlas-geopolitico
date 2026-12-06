@@ -103,15 +103,21 @@ async function baixar(url, interpretar) {
   }
 }
 
-async function lerLote({ chave, url, variantes }, grupos, modo) {
+async function lerCache({ chave, variantes }) {
   const arq = new URL(chave + '.json', CACHE);
   let cache;
   try { cache = await json(arq); } catch (erro) {
     if (erro.code !== 'ENOENT' && !(erro instanceof SyntaxError)) throw erro;
+    return null;
   }
-  const completo = Array.isArray(cache?.parceiros) && variantes.every(v => cache.parceiros.includes(v.parceiroWits));
-  if (!modo.refresh && completo) return cache;
-  if (modo.offline) return { erro: 'Sem resposta WITS válida no cache.' };
+  if (!Array.isArray(cache?.parceiros) || !variantes.every(v => cache.parceiros.includes(v.parceiroWits))) return null;
+  return cache.erro || cache.porParceiro ? cache : null;
+}
+
+async function lerLote({ chave, url, variantes, cache }, grupos, offline) {
+  if (cache) return cache;
+  if (offline) return { erro: 'Sem resposta WITS válida no cache.' };
+  const arq = new URL(chave + '.json', CACHE);
   let resposta;
   try { resposta = await baixar(url, dados => lerSDMX(dados, grupos, variantes)); }
   catch (erro) { resposta = { erro: erro.message }; }
@@ -184,10 +190,18 @@ export async function coletar({ refresh = false, offline = false, amostra = fals
   }
   await mkdir(CACHE, { recursive: true });
   const fila = [...lotes.values()];
+  if (!refresh) {
+    await Promise.all(fila.map(async lote => { lote.cache = await lerCache(lote); }));
+    const faltam = fila.filter(lote => !lote.cache || lote.cache.erro).length;
+    if (faltam > Math.max(1, Math.floor(fila.length * 0.02))) {
+      throw new Error('Cache insuficiente para os produtos WITS (' + faltam + '/' + fila.length +
+        ' lotes sem resposta válida). Rode com --refresh para preencher o cache.');
+    }
+  }
   const leituras = new Map();
   async function lerFila() {
     for (let lote; (lote = fila.shift()); ) {
-      leituras.set(lote.chave, await lerLote(lote, grupos, { refresh, offline }));
+      leituras.set(lote.chave, await lerLote(lote, grupos, offline));
       if (leituras.size % 25 === 0) console.error('WITS: ' + leituras.size + '/' + lotes.size);
     }
   }
