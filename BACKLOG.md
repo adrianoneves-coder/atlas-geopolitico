@@ -33,8 +33,8 @@ Pedido do dono em 2026-12-06: as histórias guiadas (A-30) estão ruins. O texto
 - [x] Todo número continua vindo do `data.js` (os marcadores `{valor}`), com fonte e ano visíveis. Nenhum dado inventado; texto sem número solto que não venha do Atlas.
 - [x] Funciona em 1280 e 375 px, com "reduzir movimento" respeitado, e o controle (voltar, pausar, avançar) continua igual.
 - **Branch:** `loop/a-43-historias-graficos` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/71
-- **Resumo:** três histórias reescritas em frases curtas, com fonte e ano numa linha discreta e uma ressalva só no fim; cada passo ganhou um gráfico pequeno com os países citados. Duas propostas: barras (padrão) e linha no tempo (`&grafico=2`, só onde há série histórica). Revisão do Codex pedida (P-0014).
-- **Como testar:** `#historia=gasto-militar` e `#historia=gasto-militar&grafico=2`, passo 5; as outras duas pelo botão Histórias.
+- **Resumo:** três histórias reescritas em frases curtas, com fonte e ano numa linha discreta e uma ressalva só no fim; cada passo ganhou um gráfico pequeno com os países citados. Gráfico de barras, escolhido pelo dono em 2026-12-06 (a linha no tempo saiu no commit 9c1439c). Revisão do Codex pedida (P-0014).
+- **Como testar:** `#historia=gasto-militar`, `#historia=democracia` e `#historia=gargalos-petroleo`, ou pelo botão Histórias.
 - **Feito por:** Fable 5.2 (implementação), Opus 5.5 (revisão), Codex (segunda revisão, pedida)
 
 ## Prontas
