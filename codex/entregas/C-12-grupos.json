@@ -1,0 +1,76 @@
+{
+  "lidoEm": "2026-12-05",
+  "fonte": "https://wits.worldbank.org/Product-Metadata.aspx?lang=en",
+  "capitulos": "https://comtradeapi.un.org/files/v1/app/reference/H0.json",
+  "grupos": {
+    "01-05_Animal": {
+      "nome": "Produtos animais",
+      "abrange": "Animais vivos, carnes, pescado, laticínios e outros produtos de origem animal."
+    },
+    "06-15_Vegetable": {
+      "nome": "Produtos vegetais",
+      "abrange": "Plantas, frutas, café, cereais, sementes oleaginosas e gorduras e óleos do capítulo 15."
+    },
+    "16-24_FoodProd": {
+      "nome": "Alimentos, bebidas e tabaco",
+      "abrange": "Preparações de alimentos, bebidas, vinagres e tabaco."
+    },
+    "25-26_Minerals": {
+      "nome": "Minerais",
+      "abrange": "Sal, enxofre, pedras, gesso, cal, cimento, minérios, escórias e cinzas."
+    },
+    "27-27_Fuels": {
+      "nome": "Combustíveis minerais",
+      "abrange": "Carvão, petróleo, gás, derivados e outros produtos do capítulo 27."
+    },
+    "28-38_Chemicals": {
+      "nome": "Produtos químicos",
+      "abrange": "Químicos inorgânicos e orgânicos, medicamentos, fertilizantes, tintas, cosméticos e outras indústrias químicas."
+    },
+    "39-40_PlastiRub": {
+      "nome": "Plásticos e borracha",
+      "abrange": "Plásticos, borracha e suas obras."
+    },
+    "41-43_HidesSkin": {
+      "nome": "Couros e peles",
+      "abrange": "Peles em bruto, couros, artigos de couro e peles com pelo."
+    },
+    "44-49_Wood": {
+      "nome": "Madeira e papel",
+      "abrange": "Madeira, cortiça, artigos de cestaria, pasta de celulose, papel e impressos."
+    },
+    "50-63_TextCloth": {
+      "nome": "Têxteis e vestuário",
+      "abrange": "Fibras, fios, tecidos, roupas e outros artigos têxteis."
+    },
+    "64-67_Footwear": {
+      "nome": "Calçados e acessórios",
+      "abrange": "Calçados, chapéus, guarda-chuvas e artigos de penas ou cabelo."
+    },
+    "68-71_StoneGlas": {
+      "nome": "Pedra, vidro e joias",
+      "abrange": "Obras de pedra, cerâmica, vidro, pedras e metais preciosos e joias."
+    },
+    "72-83_Metals": {
+      "nome": "Metais comuns",
+      "abrange": "Ferro, aço, metais comuns e artigos desses metais."
+    },
+    "84-85_MachElec": {
+      "nome": "Máquinas e equipamentos elétricos",
+      "abrange": "Máquinas, equipamentos mecânicos, material elétrico e aparelhos eletrônicos."
+    },
+    "86-89_Transport": {
+      "nome": "Equipamentos de transporte",
+      "abrange": "Veículos ferroviários e rodoviários, aeronaves, embarcações e peças."
+    },
+    "90-99_Miscellan": {
+      "nome": "Artigos diversos",
+      "abrange": "Instrumentos, relógios, móveis, brinquedos, artigos diversos, arte e códigos especiais abrangidos pelo setor do WITS."
+    }
+  },
+  "reexportacoes": {
+    "HK": "https://www.censtatd.gov.hk/en/data/stat_report/product/B8XX0025/att/B8XX00252024XXXXE0100.pdf#page=77",
+    "NL": "https://www.cbs.nl/en-gb/background/2005/47/exports",
+    "SG": "https://www.singstat.gov.sg/find-data/explore-data-themes/trade-investment/merchandise-trade/our-data-explained"
+  }
+}
