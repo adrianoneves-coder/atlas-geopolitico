@@ -501,6 +501,22 @@ body.apresentando #globe { pointer-events: none; }
 }
 #apres[hidden] { display: none; }
 .ap-texto { font-size: 34px; line-height: 1.22; font-weight: 650; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
+/* gráfico do passo: SVG que escala inteiro com a largura (13 unidades de letra viram ~17 px no computador e ~12,5 px em 375 px) */
+.ap-grafico { display: flex; justify-content: center; min-width: 0; }
+.ap-grafico[hidden] { display: none; }
+.ag { display: block; width: min(460px, 100%); height: auto; overflow: visible; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ag text { fill: var(--text-2); }
+.ag .ag-val { fill: var(--text); }
+.ag-dest .ag-nome, .ag-dest .ag-val { fill: var(--text); font-weight: 650; }
+.ag-barra { stroke: rgba(255,255,255,.22); stroke-width: 1; }
+.ag-dest .ag-barra { stroke: var(--text); stroke-width: 1.5; }
+.ag-eixo { fill: none; stroke: rgba(255,255,255,.3); stroke-width: 1; }
+/* entrada animada só para quem não pediu "reduzir movimento" */
+@media (prefers-reduced-motion: no-preference) {
+  .ag-barra { transform-box: fill-box; transform-origin: left center; animation: ag-cresce .5s ease-out both; }
+  .ag-barra.neg { transform-origin: right center; }
+}
+@keyframes ag-cresce { from { transform: scaleX(0); } }
 .ap-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
 .ap-camada { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; min-width: 0; }
 .ap-nome { font-size: 21px; font-weight: 600; }

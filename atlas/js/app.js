@@ -2848,6 +2848,10 @@
      pais: código de duas letras ou null (visão geral). texto aceita {pais} e {valor} (do país do passo) e {pais:XX} e {valor:XX}
      (de outro país, na camada do passo), trocados pelos dados do Atlas: o roteiro nunca traz número escrito à mão.
      marcadores (opcional): lista dos marcadores ligados a partir desse passo (ex.: ["garg"]); sem ela, valem os de antes da história.
+     grafico (opcional): { paises: ["US", "CN", ...] } desenha um gráfico de barras pequeno com o dado da camada do passo (até 6 países; o país
+     do passo fica em destaque). Em camada de categorias (regime, religião) a lista não é usada: o gráfico conta os países de cada
+     categoria, e basta "grafico": {}. País desconhecido na lista é ignorado com aviso. Os valores saem do data.js, nunca do roteiro.
+     A fonte e o ano do dado ficam na linha pequena sob o nome da camada, não na frase.
      A lista de histórias, na ordem em que aparecem, fica em data/roteiros/index.json: { historias: [nomes] }.
      Só a abertura da história entra no link (#...&historia=<nome>); os passos não mexem no link nem no histórico. */
   let ap = null;            // apresentação em curso: { nome, passos, i, antes, timer, inicio, restante, pausado, fim }
@@ -2857,6 +2861,7 @@
   // ano do dado de cada camada (só as que guardam o ano por país em p.ano)
   const ANO_CAMADA = { gdp: 'gdp', gdppc: 'gdppc', mcap: 'mcap', saldo: 'exp', comb: 'comb', rel: 'rel', alin: 'alin', risco: 'risco', mil: 'mil', milpib: 'milPct', regime: 'regime', dem: 'dem', corr: 'corr',
     infl: 'infl', juros: 'juros', divida: 'divida', desemp: 'desemp' };
+  const AG_MAX = 6;   // países por gráfico: mais que isso não cabe na faixa do celular
   const apBox = $('#apres'), apMsg = $('#apres-msg');
   let apMsgTimer = 0;
 
@@ -2885,7 +2890,18 @@
       const texto = typeof s.texto === 'string' ? s.texto : '';
       for (const [, , cod] of texto.matchAll(MARCA)) if (cod && !byA2.has(cod.toUpperCase())) avisar(`Roteiro: passo ${n + 1} cita país desconhecido (${cod}).`);
       const d = Number(s.duracao);
-      ok.push({ pais, camada: s.camada, texto, duracao: Math.max(2, Number.isFinite(d) ? d : 6), marcadores });
+      let grafico = null;
+      if (s.grafico != null) {
+        const g = s.grafico, lista = g && typeof g === 'object' && g.paises != null ? g.paises : [];
+        if (!g || typeof g !== 'object' || Array.isArray(g) || !Array.isArray(lista)) avisar(`Roteiro: passo ${n + 1} tem gráfico inválido, ignorado.`);
+        else {
+          const cods = [...new Set(lista.map(c => String(c).toUpperCase()))], paises = cods.filter(c => byA2.has(c));
+          if (paises.length !== lista.length) avisar(`Roteiro: passo ${n + 1} tem país desconhecido ou repetido no gráfico, ignorado.`);
+          if (paises.length > AG_MAX) avisar(`Roteiro: passo ${n + 1} tem mais de ${AG_MAX} países no gráfico; os últimos ficam de fora.`);
+          grafico = { paises: paises.slice(0, AG_MAX) };
+        }
+      }
+      ok.push({ pais, camada: s.camada, texto, duracao: Math.max(2, Number.isFinite(d) ? d : 6), marcadores, grafico });
     });
     return ok.length ? ok : null;
   }
@@ -2912,11 +2928,87 @@
       <div class="ap-ticks"><span>${esc(pontas[0])}</span><span>${esc(pontas[1])}</span></div></div>`;
   }
 
+  // Ano do dado de um país na camada (null quando a camada não guarda o ano).
+  function apAno(lay, p) {
+    if (lay.lista) return lay.lista.ano;
+    if (!p) return null;
+    if (lay.id === 'og') {   // petróleo e gás somados: o ano mais recente dos dois
+      const anos = [p.en && p.en.oil, p.en && p.en.gas].map(x => x && (x.cAno || x.pAno)).filter(Boolean);
+      return anos.length ? Math.max(...anos) : null;
+    }
+    const k = ANO_CAMADA[lay.id];
+    return (k && p.ano[k]) || null;
+  }
+  const apTemValor = (lay, p) => { const v = lay.get(p); return v != null && !Number.isNaN(v); };
+
+  /* Gráfico do passo, em SVG escrito aqui (sem biblioteca). A caixa tem AG_W unidades de largura e escala inteira com a faixa,
+     então as medidas abaixo estão em unidades da caixa. A largura do texto é estimada (AG_CH por letra): nome comprido é cortado.
+     Cores: as da própria camada (as mesmas do globo). */
+  const AG_W = 360, AG_CH = 7.2, AG_LIN = 20;
+  const agCorta = (t, n) => t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t;
+  const agN = v => v.toFixed(1);
+
+  // Barras horizontais a partir do zero. linhas: [{ nome, v, rot, cor, dest }].
+  function agBarras(linhas, titulo) {
+    const wVal = Math.max(...linhas.map(l => l.rot.length)) * AG_CH + 8;
+    const maxNome = Math.max(8, Math.floor((AG_W - wVal - 64) / AG_CH) - 1);   // sobram pelo menos 64 unidades para as barras
+    linhas = linhas.map(l => ({ ...l, curto: agCorta(l.nome, maxNome) }));
+    const wNome = Math.max(...linhas.map(l => l.curto.length)) * AG_CH + 8;
+    const x0 = wNome, x1 = AG_W - wVal, vs = linhas.map(l => l.v);
+    const lo = Math.min(0, ...vs), hi = Math.max(0, ...vs), span = hi - lo || 1;
+    const X = v => x0 + (v - lo) / span * (x1 - x0), zero = X(0), h = linhas.length * AG_LIN;
+    const corpo = linhas.map((l, i) => {
+      const y = i * AG_LIN, w = Math.max(2, Math.abs(X(l.v) - zero)), x = l.v < 0 ? zero - w : zero;
+      return `<g class="${l.dest ? 'ag-dest' : ''}"><text class="ag-nome" x="${agN(x0 - 8)}" y="${y + 14}" text-anchor="end">${esc(l.curto)}</text>
+        <rect class="ag-barra${l.v < 0 ? ' neg' : ''}" x="${agN(x)}" y="${y + 4}" width="${agN(w)}" height="12" rx="2" fill="${l.cor}"/>
+        <text class="ag-val" x="${AG_W}" y="${y + 14}" text-anchor="end">${esc(l.rot)}</text></g>`;
+    }).join('');
+    const eixo = lo < 0 ? `<path class="ag-eixo" d="M${agN(zero)} 1V${h - 1}"/>` : '';
+    const rotulo = `${titulo}: ${linhas.map(l => `${l.nome}, ${l.rot}`).join('; ')}.`;
+    return `<svg class="ag ag-barras" viewBox="0 0 ${AG_W} ${h}" role="img" aria-label="${esc(rotulo)}">${corpo}${eixo}</svg>`;
+  }
+
+  // Teto de linhas nas categorias: ficam as maiores, e a do país do passo entra sempre; a ordem das categorias não muda.
+  function agTeto(linhas) {
+    if (linhas.length <= AG_MAX) return linhas;
+    const ficam = [...linhas].sort((x, y) => (y.dest - x.dest) || (y.v - x.v)).slice(0, AG_MAX);
+    return linhas.filter(l => ficam.includes(l));
+  }
+
+  // Monta o gráfico do passo: { html, anos (dos dados desenhados), legenda (true quando o gráfico já serve de legenda das cores) } ou null.
+  function apGrafico(s) {
+    if (!s.grafico) return null;
+    const lay = layerById[s.camada], p = s.pais ? byA2.get(s.pais) : null;
+    if (lay.tipo === 'cat') {   // quantos países em cada categoria; em destaque, a do país do passo
+      const com = D.paises.filter(q => apTemValor(lay, q));
+      const linhas = catsUsadas(lay).map(c => { const n = com.filter(q => lay.get(q) === c).length;
+        return { nome: c, v: n, rot: `${nf(n)} ${n === 1 ? 'país' : 'países'}`, cor: lay.cores[c], dest: !!p && lay.get(p) === c }; });
+      if (linhas.length < 2) return null;
+      // com categorias cortadas pelo teto, a régua completa continua na faixa
+      return { html: agBarras(agTeto(linhas), `${lay.nome}, países por categoria`), anos: com.map(q => apAno(lay, q)), legenda: linhas.length <= AG_MAX };
+    }
+    // o país do passo entra mesmo fora da lista; país sem dado na camada fica de fora
+    const cods = p && !s.grafico.paises.includes(p.a2) ? [p.a2, ...s.grafico.paises].slice(0, AG_MAX) : s.grafico.paises;
+    const paises = cods.map(c => byA2.get(c)).filter(q => apTemValor(lay, q));
+    if (paises.length < 2) return null;
+    const linhas = paises.map(q => ({ nome: q.nome, v: lay.get(q), rot: lay.fmt(lay.get(q), q), cor: corNaCamada(lay, q), dest: q === p }))
+      .sort((x, y) => y.v - x.v);
+    return { html: agBarras(linhas, lay.nome), anos: paises.map(q => apAno(lay, q)), legenda: false };
+  }
+
   function apRender() {
     const s = ap.passos[ap.i], lay = layerById[s.camada], p = s.pais ? byA2.get(s.pais) : null;
-    const k = ANO_CAMADA[lay.id], ano = lay.lista ? ` · ${lay.lista.ano}` : p && k && p.ano[k] ? ` · ${p.ano[k]}` : '';
+    const g = apGrafico(s);
+    // ano(s) do que está na tela: o país do passo, os citados no texto com {valor:XX} e os do gráfico
+    const citados = [...s.texto.matchAll(MARCA)].filter(m => m[1] === 'valor' && m[2]).map(m => byA2.get(m[2].toUpperCase())).filter(Boolean);
+    const anos = [p, ...citados].filter(q => q && apTemValor(lay, q)).map(q => apAno(lay, q)).concat(g ? g.anos : []).filter(Boolean);
+    const de = Math.min(...anos), ate = Math.max(...anos);
+    const ano = lay.lista ? ` · ${lay.lista.ano}` : anos.length ? ` · ${de === ate ? ate : `${de}–${ate}`}` : '';
     $('.ap-texto', apBox).textContent = apTexto(s);
-    $('.ap-camada', apBox).innerHTML = `<div class="ap-nome">${esc(lay.nome)}<small>${esc(lay.nota.split(' · ').pop())}${ano}</small></div>${apEscala(lay)}`;
+    const gBox = $('.ap-grafico', apBox);
+    gBox.innerHTML = g ? g.html : '';
+    gBox.hidden = !g;
+    $('.ap-camada', apBox).innerHTML = `<div class="ap-nome">${esc(lay.nome)}<small>${esc(lay.nota.split(' · ').pop())}${ano}</small></div>${g && g.legenda ? '' : apEscala(lay)}`;
     $('.ap-cont', apBox).textContent = `${ap.i + 1} / ${ap.passos.length}`;
     $('.ap-estado', apBox).textContent = ap.pausado ? 'Pausado' : '';
     $('[data-ap="prev"]', apBox).disabled = ap.i === 0;
@@ -3008,6 +3100,7 @@
     fecharLista(); campo.blur(); apMsg.hidden = true;
     if (!apBox.firstChild) {
       apBox.innerHTML = `<div class="ap-texto" aria-live="polite"></div>
+        <div class="ap-grafico" hidden></div>
         <div class="ap-linha"><div class="ap-camada"></div>
           <div class="ap-ctl"><span class="ap-estado"></span>
             <button type="button" class="ap-btn" data-ap="prev" aria-label="Passo anterior">‹</button>
