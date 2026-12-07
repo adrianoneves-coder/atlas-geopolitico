@@ -1,0 +1,574 @@
+{
+  "_nota": "Fichas de contexto dos 20 conflitos da lista aprovada (A-42), editadas à mão. Os textos são paráfrase própria, de duas ou três frases, feita a partir das notas de leitura do dono, que ficam fora do repositório; nenhum trecho de livro entra aqui. Números NÃO entram aqui: mortes, série, partes da UCDP e deslocados vêm do UCDP e do ACNUR pelo build-data.mjs. Campos: id (o mesmo de ATLAS.conflitos), nome, tipo, paises (códigos de 2 letras), ucdp (códigos da lista aprovada; vazio nas tensões), partes (nome e papel, segundo as leituras), raizes (desde: ano ou década só quando a leitura diz; texto), causa, situacao (lista; cada item com texto, data (ano da leitura), fonte (autor) e, se a ficha cobre vários países, pais), recursos, gargalos (nomes de manual.json), minerais (chaves de minerais.json), leituras (autor, titulo, ano, capitulo; url só em relatório público), lacuna (o que as leituras não cobrem, opcional) e emPreparacao (true quando ainda não há leitura: textos vazios).",
+  "conferidoEm": "2026-12-07",
+  "conflitos": [
+    {
+      "id": "russia-ucrania",
+      "nome": "Rússia × Ucrânia",
+      "tipo": "guerra entre Estados",
+      "paises": ["UA", "RU"],
+      "ucdp": [13243],
+      "partes": [
+        { "nome": "Rússia", "papel": "Quer manter a Ucrânia na sua esfera de influência e recuperar o peso de grande potência." },
+        { "nome": "Ucrânia", "papel": "Defende a independência e buscou se aproximar da União Europeia e da OTAN." },
+        { "nome": "Estados Unidos e Reino Unido, com Polônia e bálticos", "papel": "Os apoiadores mais engajados de Kyiv, com armas e sanções." },
+        { "nome": "China", "papel": "A sócia mais forte da Rússia, compradora da energia que deixou de ir para a Europa." }
+      ],
+      "raizes": {
+        "desde": "1991",
+        "texto": "Rússia e Ucrânia reivindicam a Rus de Kiev como origem comum, mas Moscou fala em um só povo e Kiev em identidades separadas. Independente em 1991, a Ucrânia passou a oscilar entre a órbita de Moscou e a aproximação com a União Europeia e a OTAN. O gás russo vendido à Europa pelos dutos ucranianos ligava os dois países e também alimentava as brigas."
+      },
+      "causa": "Para Plokhy, a invasão de 2022 é uma guerra imperial, movida pela ideia de que russos e ucranianos formam uma só nação. A OTAN aparece mais como pretexto e gatilho do que como causa única. A guerra começou em 2014, com a tomada da Crimeia e os combates no Donbas.",
+      "situacao": [
+        { "texto": "A ofensiva russa sobre Kyiv parou em março de 2022, e as tropas deixaram o norte entre abril e maio. Em julho, um acordo com a Turquia como garantidora reabriu a exportação de grãos pelos portos de Odesa. O Ocidente ampliou as sanções e a ajuda militar, e a Rússia voltou suas vendas de energia para a China.", "data": "2023", "fonte": "Serhii Plokhy" }
+      ],
+      "recursos": ["gás natural e os dutos para a Europa", "petróleo", "grãos exportados pelos portos de Odesa", "base naval de Sebastopol, na Crimeia", "indústria do Donbas"],
+      "gargalos": [],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Daniel Yergin", "titulo": "The New Map", "ano": 2020, "capitulo": "cap. 10, 12 e 14" },
+        { "autor": "Serhii Plokhy", "titulo": "The Russo-Ukrainian War: The Return of History", "ano": 2023, "capitulo": "prefácio e cap. 7 a 10, 12 e 13" }
+      ],
+      "lacuna": "A leitura vai até o começo de 2023 e não trata do que veio depois."
+    },
+    {
+      "id": "nigeria-lago-chade",
+      "nome": "Nigéria e Lago Chade",
+      "tipo": "insurgência jihadista",
+      "paises": ["NG", "TD", "CM", "NE"],
+      "ucdp": [13641, 297, 1850, 13884, 506, 119, 4378],
+      "partes": [
+        { "nome": "Boko Haram, sob Shekau", "papel": "Rejeita a democracia, a escola ocidental e o Estado laico e ataca também civis muçulmanos." },
+        { "nome": "Facção reconhecida pelo Estado Islâmico", "papel": "Rompeu com Shekau em 2016, com o aval do Estado Islâmico." },
+        { "nome": "Governo da Nigéria e a milícia civil CJTF", "papel": "Estado de emergência e força militar; a milícia ajudou a expulsar o grupo de Maiduguri em 2013." },
+        { "nome": "Chade, Níger e Camarões", "papel": "Entraram na guerra em 2015 para retomar cidades de fronteira." },
+        { "nome": "Estados Unidos e França", "papel": "Apoio aéreo, drones e forças especiais." }
+      ],
+      "raizes": {
+        "desde": "",
+        "texto": "O nordeste da Nigéria era pobre e isolado, e a migração rápida para Maiduguri enfraqueceu a autoridade dos emires e dos líderes religiosos tradicionais. Os fundadores do Boko Haram cresceram entre golpes, corrupção e violência religiosa que ficava impune. Um suposto acordo eleitoral entre o governador de Borno e o pregador Muhammad Yusuf se desfez, e uma operação policial em 2008 foi lida pelo grupo como ataque à seita."
+      },
+      "causa": "Para Thurston, o Boko Haram nasce da interação entre religião e política em Maiduguri, mais do que do jihadismo global ou só da pobreza. Depois da revolta de 2009, em que Yusuf foi executado sob custódia policial, o grupo passou ao terrorismo sob o comando de Shekau. A repressão e a entrada dos países vizinhos na guerra transformaram o movimento.",
+      "situacao": [
+        { "texto": "Em 2015 o grupo chegou ao auge territorial e jurou lealdade ao Estado Islâmico, mas uma contraofensiva com Chade, Níger e Camarões retomou cidades de fronteira. Em 2016 o Estado Islâmico reconheceu outro líder, e o movimento se dividiu em duas facções que seguiam letais.", "data": "2018", "fonte": "Alexander Thurston" }
+      ],
+      "recursos": ["pesca no Lago Chade", "rotas de abastecimento rumo a Camarões", "extorsão e sequestros"],
+      "gargalos": [],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Alexander Thurston", "titulo": "Boko Haram: The History of an African Jihadist Movement", "ano": 2018, "capitulo": "introdução e cap. 1 a 5" }
+      ],
+      "lacuna": "A leitura termina em 2018 e não trata dos fatos posteriores."
+    },
+    {
+      "id": "iemen",
+      "nome": "Iêmen",
+      "tipo": "guerra civil",
+      "paises": ["YE"],
+      "ucdp": [230, 14623],
+      "partes": [
+        { "nome": "Houthis", "papel": "Movimento de base zaidita que tomou Sanaa em 2014; segundo Yergin, recebe mísseis e drones do Irã e do Hezbollah." },
+        { "nome": "Arábia Saudita e Emirados", "papel": "Coalizão que interveio em 2015 para barrar um aliado do Irã na fronteira saudita." },
+        { "nome": "Irã e Hezbollah", "papel": "Segundo Yergin, armam os houthis a custo baixo, enquanto os sauditas gastam bilhões." },
+        { "nome": "Estados Unidos", "papel": "Apoiaram a coalizão com armas e inteligência e combatem a al-Qaeda no país." }
+      ],
+      "raizes": {
+        "desde": "1990",
+        "texto": "O Iêmen unificado de 1990 era um mosaico de tribos que Saleh mantinha com favores e força. O movimento houthi, de base zaidita no noroeste, nasceu nos anos 1990 inspirado no Hezbollah e ganhou o nome depois que forças de Saleh mataram seu fundador, em 2004. Os protestos de 2011 derrubaram Saleh e abriram uma guerra civil, tribal e religiosa."
+      },
+      "causa": "Os houthis tomaram Sanaa em 2014, e em 2015 a Arábia Saudita e os Emirados intervieram com ataques aéreos, tropas e bloqueio naval. Riad temia um aliado do Irã na sua fronteira, e Yergin descreve a guerra como uma disputa por procuração com Teerã. Para Ghattas, foi também uma aposta do príncipe Mohammad bin Salman para mobilizar o nacionalismo, sem estratégia de saída.",
+      "situacao": [
+        { "texto": "Saleh, que tinha se aliado aos houthis, foi morto por eles em 2017, e em 2019 os Emirados anunciaram a saída da coalizão. Mísseis e drones houthis passaram a atingir a Arábia Saudita, inclusive o aeroporto de Riad. O país vivia uma crise humanitária grave.", "data": "2020", "fonte": "Daniel Yergin" }
+      ],
+      "recursos": ["estreito de Bab el-Mandeb, na rota entre o Oceano Índico e o Canal de Suez", "petróleo e gás natural liquefeito do Iêmen"],
+      "gargalos": ["Bab el-Mandeb"],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Daniel Yergin", "titulo": "The New Map", "ano": 2020, "capitulo": "cap. 31 e 34" },
+        { "autor": "Kim Ghattas", "titulo": "Black Wave", "ano": 2020, "capitulo": "" }
+      ],
+      "lacuna": "A leitura termina em 2020 e não trata das tréguas nem dos ataques posteriores no Mar Vermelho."
+    },
+    {
+      "id": "sudao",
+      "nome": "Sudão (Exército × RSF)",
+      "tipo": "guerra civil",
+      "paises": ["SD"],
+      "ucdp": [309, 16712, 480],
+      "partes": [
+        { "nome": "Bashir e o círculo islamista", "papel": "Repartia a renda entre exército, segurança, islamistas e comerciantes para se manter no poder." },
+        { "nome": "Hemeti", "papel": "Comandante árabe que se amotinou, foi comprado com dinheiro e cargos e passou a chefiar uma força paramilitar com comando e finanças próprios." },
+        { "nome": "Rebeldes e milícias de Darfur", "papel": "Negociam apoio com vários patronos estrangeiros, como Chade, Líbia, Catar e Eritreia." },
+        { "nome": "Sudão do Sul", "papel": "Ficou com a maior parte do petróleo na separação de 2011." }
+      ],
+      "raizes": {
+        "desde": "",
+        "texto": "Cartum e arredores formam um centro rico, enquanto as periferias sempre foram governadas com pouco gasto. Para De Waal, a política sudanesa funciona como um mercado, em que lealdades são compradas com dinheiro do petróleo, da ajuda externa e de patronos estrangeiros. A violência serve para subir ou baixar o preço dessas lealdades."
+      },
+      "causa": "Segundo De Waal, a paz depende de um orçamento em expansão que o governante controla à vontade e usa para trazer adversários para dentro do governo. Nesse mercado, o preço da lealdade sobe e desce com a oferta e a procura. Com a independência do Sul, em 2011, o Sudão perdeu a maior parte do petróleo e cerca de metade do orçamento.",
+      "situacao": [
+        { "texto": "Bashir se mantinha no poder repartindo a renda entre os grupos que o sustentavam. A força paramilitar de Hemeti tinha comando e dinheiro próprios. Em Darfur, rebeldes e milícias seguiam negociando apoio com vários patronos estrangeiros.", "data": "2015", "fonte": "Alex de Waal" }
+      ],
+      "recursos": ["petróleo, com oleoduto e campos de empresas chinesas, indianas e malaias", "ouro artesanal de Darfur", "rotas de armas pelo Chade e pela Líbia"],
+      "gargalos": [],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Alex de Waal", "titulo": "The Real Politics of the Horn of Africa", "ano": 2015, "capitulo": "cap. 2, 4, 5 e 6" }
+      ],
+      "lacuna": "A leitura termina em 2015: a queda de Bashir, a transição, o golpe e a guerra de 2023 entre o Exército e as forças paramilitares ficam de fora."
+    },
+    {
+      "id": "crime-america-latina",
+      "nome": "Crime organizado na América Latina",
+      "tipo": "crime organizado",
+      "paises": ["MX", "CO", "EC", "BR"],
+      "ucdp": [107, 16799, 14532, 13737, 35, 289, 16082, 4294, 16339, 49, 22, 13972],
+      "partes": [
+        { "nome": "Traficantes de Sinaloa", "papel": "Disputam o controle das rotas de passagem para os Estados Unidos." },
+        { "nome": "Cartel do Golfo e Zetas", "papel": "O Golfo dominava a fronteira do Texas; os Zetas, ex-militares, nasceram como sua milícia." },
+        { "nome": "Estados Unidos", "papel": "Cobram o combate às drogas, mas são o mercado consumidor e a origem de boa parte das armas." },
+        { "nome": "Comando Vermelho e PCC", "papel": "No Brasil, o CV prioriza território e varejo; o PCC, logística, presídios e lavagem de dinheiro." }
+      ],
+      "raizes": {
+        "desde": "",
+        "texto": "No México, o tráfico nasceu do ópio e da maconha de Sinaloa e enriqueceu nos anos 1980, quando a cocaína colombiana passou a cruzar a fronteira terrestre com os Estados Unidos. Sob o longo governo do PRI, a corrupção funcionava como cola do sistema, e o tráfico pagava propina como outro negócio qualquer. Para Grillo, a queda do PRI desmontou esse arranjo e abriu a guerra entre cartéis."
+      },
+      "causa": "Para Grillo, os cartéis mexicanos formam uma insurgência criminal: grupos armados sem ideologia que atacam forças federais, matam candidatos e cobram impostos de setores inteiros. No Brasil, o Atlas da Violência 2026 descreve facções que passaram do varejo de drogas ao controle armado de territórios, à expansão pelo interior e à entrada em negócios legais. Na Amazônia Legal, o FBSP aponta a convergência entre tráfico, garimpo, madeira, grilagem e lavagem de dinheiro.",
+      "situacao": [
+        { "pais": "MX", "texto": "O presidente Calderón declarou guerra aos cartéis em dezembro de 2006 e pôs dezenas de milhares de soldados nas ruas, com ajuda americana pela Iniciativa Mérida. A violência cresceu, com carros-bomba e ataques a forças federais, e os cartéis se armavam com fuzis comprados nos Estados Unidos.", "data": "2011", "fonte": "Ioan Grillo" },
+        { "pais": "BR", "texto": "Em 2026 havia facções em mais da metade dos municípios da Amazônia Legal, mais que o dobro de 2023, e o Comando Vermelho e o PCC eram as maiores. A região serve de corredor para a cocaína andina, e as facções se ligam ao garimpo em terras indígenas, como a Yanomami. Estar presente num município, porém, não é o mesmo que controlá-lo.", "data": "2026", "fonte": "FBSP" }
+      ],
+      "recursos": ["rotas da cocaína para os Estados Unidos", "corredor amazônico da cocaína andina", "garimpo, madeira e grilagem na Amazônia", "armas compradas nos Estados Unidos"],
+      "gargalos": [],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Ioan Grillo", "titulo": "El Narco: Inside Mexico's Criminal Insurgency", "ano": 2011, "capitulo": "cap. 2, 4, 6, 7 e 12" },
+        { "autor": "Cerqueira e Bueno (coord.), Ipea e FBSP", "titulo": "Atlas da Violência 2026", "ano": 2026, "capitulo": "cap. 1 a 3", "url": "https://repositorio.ipea.gov.br/handle/11058/20521" },
+        { "autor": "FBSP", "titulo": "Cartografias da Violência na Amazônia, 5ª edição", "ano": 2026, "capitulo": "síntese e cap. 2" }
+      ],
+      "lacuna": "A leitura do México termina em 2011 e não trata da divisão do Cartel de Sinaloa, da ascensão do CJNG nem da violência posterior. Colômbia e Equador ainda não têm leitura de referência."
+    },
+    {
+      "id": "paquistao-afeganistao",
+      "nome": "Paquistão (Baluchistão, TTP) e Afeganistão",
+      "tipo": "Estado contra grupo armado",
+      "paises": ["PK", "AF"],
+      "ucdp": [404, 325, 11639, 333],
+      "partes": [
+        { "nome": "China", "papel": "Quer rotas que reduzam a dependência do estreito de Malaca e conter um grupo jihadista de Xinjiang, vizinho dos dois países." },
+        { "nome": "Paquistão", "papel": "Recebe investimento chinês em energia e infraestrutura, com dívida e importações em alta." },
+        { "nome": "Estados Unidos", "papel": "O secretário de Estado Pompeo criticou o uso de dinheiro do FMI para pagar credores chineses." }
+      ],
+      "raizes": {
+        "desde": "1979",
+        "texto": "A invasão soviética do Afeganistão, em 1979, levou Estados Unidos e Arábia Saudita a apoiar os combatentes que resistiam aos soviéticos. Foi nessa resistência que Bin Laden formou sua vocação, e depois do 11 de setembro os americanos atacaram o regime talibã que abrigava a al-Qaeda."
+      },
+      "causa": "",
+      "situacao": [
+        { "texto": "O corredor econômico entre a China e o Paquistão, peça maior da Iniciativa do Cinturão e Rota, leva energia, estradas, dutos e o porto de Gwadar. Pequim o vê como rota alternativa ao estreito de Malaca, e o Paquistão enfrenta dívida e importações maiores ligadas ao projeto. Em 2019 o país recorreu ao FMI pela 12ª vez desde o fim dos anos 1980.", "data": "2020", "fonte": "Daniel Yergin" }
+      ],
+      "recursos": ["corredor econômico China–Paquistão", "porto de Gwadar"],
+      "gargalos": ["Malaca"],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Daniel Yergin", "titulo": "The New Map", "ano": 2020, "capitulo": "cap. 25 e 28" }
+      ],
+      "lacuna": "A leitura termina em 2020 e não trata do separatismo no Baluchistão, do Talibã paquistanês nem das tensões entre o Paquistão e o Afeganistão."
+    },
+    {
+      "id": "sahel",
+      "nome": "Sahel central (Mali, Burkina Faso, Níger)",
+      "tipo": "insurgência jihadista",
+      "paises": ["ML", "BF", "NE"],
+      "ucdp": [360, 11347, 16038, 14113, 13639, 430, 14864, 13968],
+      "partes": [
+        { "nome": "JNIM", "papel": "Coalizão ligada à al-Qaeda, formada em 2017 com a Ansar al-Din e outros grupos." },
+        { "nome": "Estado Islâmico no Grande Saara", "papel": "Nasceu de uma dissidência, com poucos combatentes no início." },
+        { "nome": "Tuaregues do MNLA", "papel": "Parte deles quer um Estado próprio no norte do Mali, o Azawad." },
+        { "nome": "França", "papel": "Interveio em 2013 para impedir um Estado jihadista perto da Europa e proteger interesses como o urânio do Níger." }
+      ],
+      "raizes": {
+        "desde": "",
+        "texto": "As fronteiras do Sahel vêm da partilha colonial, e os Estados herdaram regiões distantes da capital que sempre tiveram muita autonomia. No Mali, o norte seco, de tuaregues e nômades, recebe menos do governo do que o sul agrícola, e rebeliões tuaregues se repetem desde os anos 1960. Secas e pastos que somem empurram pastores para terras de agricultores, o que gera choques."
+      },
+      "causa": "Para Thurston, os grupos jihadistas não são invasores de fora: crescem por pactos com políticos, clãs, milícias e comunidades locais. No norte do Mali, a adesão veio de cima, por meio de líderes tuaregues; no centro, veio de baixo, com jovens pastores revoltados com a repressão e com as disputas por pasto. A punição coletiva e o uso de milícias pelo Estado ajudaram os grupos a recrutar.",
+      "situacao": [
+        { "texto": "A França interveio no Mali em 2013 e, em 2020, ainda mantinha milhares de soldados na região, sem perspectiva de saída. A força regional do G5 Sahel era pequena para a extensão do território, e grupos jihadistas tomavam minas de ouro ou cobravam taxas delas.", "data": "2021", "fonte": "Tim Marshall" }
+      ],
+      "recursos": ["ouro, principal exportação de Burkina Faso", "urânio do Níger", "terras raras e lítio, potencial ainda não comprovado"],
+      "gargalos": [],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Tim Marshall", "titulo": "The Power of Geography", "ano": 2021, "capitulo": "cap. 7" },
+        { "autor": "Alexander Thurston", "titulo": "Jihadists of North Africa and the Sahel: Local Politics and Rebel Groups", "ano": 2020, "capitulo": "introdução, cap. 3 a 5 e conclusão" }
+      ],
+      "lacuna": "As leituras terminam em 2021 e não tratam dos golpes militares, da saída das tropas francesas nem das mudanças de aliança posteriores."
+    },
+    {
+      "id": "israel-libano",
+      "nome": "Israel × Hezbollah (Líbano)",
+      "tipo": "Estado contra grupo armado",
+      "paises": ["LB", "IL"],
+      "ucdp": [426],
+      "partes": [
+        { "nome": "Hezbollah", "papel": "Partido e milícia xiita, aliado do Irã e de Assad, que combate também na Síria." },
+        { "nome": "Irã", "papel": "Quer presença militar permanente na fronteira norte de Israel e participar do gás no mar libanês." },
+        { "nome": "Israel", "papel": "Ataca remessas de armas ao Hezbollah e protege suas plataformas de gás." },
+        { "nome": "Síria", "papel": "Usou o Hezbollah como trunfo diante de Israel e serviu de passagem para armas iranianas." }
+      ],
+      "raizes": {
+        "desde": "1982",
+        "texto": "O Líbano nasceu do mapa desenhado depois da Primeira Guerra, com o poder repartido entre cristãos e muçulmanos. O Hezbollah foi criado pelo Irã a partir de 1982, durante a invasão israelense, com treino e armas da Guarda Revolucionária. Para Ghattas, a invasão não explica tudo: seguidores de Khomeini já viam o Líbano como terreno fértil antes de 1979."
+      },
+      "causa": "Para Yergin, o Hezbollah é o braço libanês do Irã e o primeiro grande sucesso regional da revolução iraniana. Por meio dele e da Síria, o Irã busca uma presença militar permanente na fronteira norte de Israel, que Israel combate atacando remessas de armas. O grupo também se tornou a maior força política do Líbano.",
+      "situacao": [
+        { "texto": "Em 2018 o Hezbollah virou o maior partido do parlamento, e em 2020 uma coalizão dominada por ele assumiu o governo. O grupo lutava na Síria ao lado de Assad e ameaçava as plataformas de gás israelenses no Mediterrâneo. A disputa pela fronteira marítima travava a exploração de gás no mar libanês.", "data": "2020", "fonte": "Daniel Yergin" }
+      ],
+      "recursos": ["gás no mar, com a fronteira marítima em disputa", "rota terrestre do Irã ao Líbano, pelo Iraque e pela Síria"],
+      "gargalos": [],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Daniel Yergin", "titulo": "The New Map", "ano": 2020, "capitulo": "cap. 29, 31 e 32" },
+        { "autor": "Kim Ghattas", "titulo": "Black Wave", "ano": 2020, "capitulo": "" }
+      ],
+      "lacuna": "A leitura termina em 2020 e não trata de guerra aberta entre Israel e o Hezbollah nem do que veio depois."
+    },
+    {
+      "id": "etiopia",
+      "nome": "Etiópia (Amhara e Oromia)",
+      "tipo": "Estado contra grupo armado",
+      "paises": ["ET"],
+      "ucdp": [16069, 267, 413, 474],
+      "partes": [
+        { "nome": "Governo federal", "papel": "Aposta na energia e no crescimento, com a grande barragem no Nilo como símbolo de unidade." },
+        { "nome": "Movimentos das periferias (oromo, somali, sidama, afar)", "papel": "Buscam autonomia e sobreviveram como insurgências de baixa intensidade." },
+        { "nome": "Eritreia", "papel": "Guerra com a Etiópia de 1998 a 2000; paz assinada em 2018." },
+        { "nome": "Egito", "papel": "Vê a barragem no Nilo Azul como ameaça à própria sobrevivência." }
+      ],
+      "raizes": {
+        "desde": "1991",
+        "texto": "No centro-norte amhara, o poder sempre foi visto como indivisível e vindo do alto, o que dificulta a ideia de dividi-lo. Movimentos nacionais das periferias, como os oromo e os somali, sobreviveram como insurgências e voltaram em 1991, quando o país adotou uma federação de regiões étnicas. Marshall vê uma tensão permanente entre a identidade nacional e a autonomia dessas regiões."
+      },
+      "causa": "Para De Waal, o regime da frente EPRDF, de Meles Zenawi, tentou concentrar a renda e investi-la no desenvolvimento, em vez de gastá-la comprando lealdades. Nas periferias, porém, a segurança continuou dependendo de coerção e cooptação. Depois da morte de Meles, em 2012, os sucessores não tinham o mesmo controle sobre a segurança e o dinheiro.",
+      "situacao": [
+        { "texto": "Abiy Ahmed chegou ao poder em 2018 e fez as pazes com a Eritreia. Em 2020 o assassinato de Hachalu Hundessa desencadeou violência étnica, e entre 2020 e 2021 houve guerra em Tigré. A grande barragem no Nilo Azul opunha a Etiópia ao Egito.", "data": "2021", "fonte": "Tim Marshall" }
+      ],
+      "recursos": ["o Nilo Azul e a grande barragem", "acesso ao mar pelo porto de Djibouti", "ferrovia elétrica entre Djibouti e Adis Abeba"],
+      "gargalos": ["Bab el-Mandeb"],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Alex de Waal", "titulo": "The Real Politics of the Horn of Africa", "ano": 2015, "capitulo": "cap. 9 e 10" },
+        { "autor": "Tim Marshall", "titulo": "The Power of Geography", "ano": 2021, "capitulo": "cap. 8" }
+      ],
+      "lacuna": "As leituras terminam em 2021 e não tratam dos conflitos recentes em Amhara e Oromia nem da evolução da guerra de Tigré."
+    },
+    {
+      "id": "ira-israel-eua",
+      "nome": "Irã × Israel e EUA",
+      "tipo": "guerra entre Estados",
+      "paises": ["IR", "IL", "US"],
+      "ucdp": [16905],
+      "partes": [
+        { "nome": "Irã", "papel": "Exportar a revolução e apoiar o eixo de resistência, pela Força Quds e por aliados como o Hezbollah." },
+        { "nome": "Estados Unidos", "papel": "Presença militar no Golfo desde 1980 e sanções contra o programa nuclear." },
+        { "nome": "Israel", "papel": "Principal alvo da retórica iraniana; ataca a infraestrutura iraniana na Síria." },
+        { "nome": "Arábia Saudita", "papel": "Disputa com o Irã a liderança do mundo muçulmano e da região." }
+      ],
+      "raizes": {
+        "desde": "1979",
+        "texto": "A revolução de 1979 derrubou o xá, e o novo regime passou a se definir contra os Estados Unidos e Israel. A tomada da embaixada americana e a crise dos reféns cortaram as relações com Washington. Marshall lembra que o golpe de 1953 contra Mossadegh já alimentava a desconfiança iraniana em relação aos americanos."
+      },
+      "causa": "Para Yergin, o regime quer exportar a revolução e precisa do antiamericanismo para sobreviver. O Irã montou uma rede de aliados no Iraque, na Síria, no Líbano e no Iêmen e busca presença militar perto de Israel. A disputa passa pelo programa nuclear e pelas sanções e corre junto com a rivalidade com a Arábia Saudita.",
+      "situacao": [
+        { "texto": "Os Estados Unidos saíram do acordo nuclear em 2018 e voltaram às sanções, e as exportações de petróleo iranianas despencaram. Em 2019 o Irã elevou o enriquecimento de urânio, e instalações de petróleo sauditas foram atacadas. Em 2020 os americanos mataram o general Soleimani em Bagdá.", "data": "2020", "fonte": "Daniel Yergin" }
+      ],
+      "recursos": ["petróleo do Golfo Pérsico", "estreito de Ormuz", "instalações de Abqaiq e Khurais, na Arábia Saudita"],
+      "gargalos": ["Ormuz"],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Daniel Yergin", "titulo": "The New Map", "ano": 2020, "capitulo": "cap. 27, 29, 31 e 34" },
+        { "autor": "Kim Ghattas", "titulo": "Black Wave", "ano": 2020, "capitulo": "" },
+        { "autor": "Tim Marshall", "titulo": "The Power of Geography", "ano": 2021, "capitulo": "cap. 2" }
+      ],
+      "lacuna": "As leituras são de 2020 e 2021 e não tratam do rumo posterior do programa nuclear nem de confronto direto entre o Irã e Israel."
+    },
+    {
+      "id": "rdc-leste",
+      "nome": "RD Congo (leste)",
+      "tipo": "Estado contra grupo armado",
+      "paises": ["CD"],
+      "ucdp": [283, 14692, 16179, 16101, 14745, 506],
+      "partes": [
+        { "nome": "Ruanda", "papel": "Entrou para eliminar os campos e os insurgentes hutus; na segunda guerra, segundo um piloto de Goma ouvido por Stearns, passou a ter interesse também nos negócios." },
+        { "nome": "Uganda", "papel": "Aliada de Ruanda na primeira guerra; depois apoiou outros rebeldes e ocupou áreas do norte." },
+        { "nome": "Governo de Kinshasa", "papel": "Pagou aliados como Angola e Zimbábue com concessões de minas." },
+        { "nome": "Banyamulenge e tutsis do Kivu", "papel": "Lutam pelo reconhecimento da cidadania congolesa." },
+        { "nome": "Milícias locais", "papel": "Cada comunidade formou a sua." }
+      ],
+      "raizes": {
+        "desde": "1994",
+        "texto": "O domínio de Leopoldo II e depois da Bélgica extraiu recursos e formou pouquíssimos quadros congoleses, e Mobutu esvaziou as instituições em mais de três décadas no poder. Em 1994, depois do genocídio em Ruanda, mais de um milhão de hutus cruzou a fronteira, entre eles soldados e milicianos que tinham feito os massacres. No leste, a fraqueza do Estado deixou apodrecer as disputas por terra e por cidadania."
+      },
+      "causa": "Para Stearns, as guerras do Congo somam três camadas: a herança do genocídio de Ruanda, a disputa regional para derrubar Mobutu e conflitos locais por terra e cidadania. Ruanda invadiu, com Uganda como aliada, para caçar os insurgentes hutus; na segunda guerra, segundo um piloto de Goma, passou a ter interesse também nos negócios, e minerais do leste seguiam por pistas de pouso até Kigali. Num Estado desfeito, cada comunidade formou a sua milícia.",
+      "situacao": [
+        { "texto": "As tropas de Ruanda e Uganda saíram em 2002, e um acordo reunificou o país em 2003. A rebelião de Nkunda no Kivu começou em 2004, e em 2009 o governo de Joseph Kabila e Ruanda combinaram caçar os rebeldes hutus e prender Nkunda. O exército nacional foi montado juntando grupos armados, sem processo formal.", "data": "2011", "fonte": "Jason K. Stearns" }
+      ],
+      "recursos": ["cobre e cobalto do Katanga", "coltan, estanho, ouro e diamantes do leste"],
+      "gargalos": [],
+      "minerais": ["cobalto", "cobre"],
+      "leituras": [
+        { "autor": "Jason K. Stearns", "titulo": "Dancing in the Glory of Monsters", "ano": 2011, "capitulo": "introdução e cap. 1, 2, 7, 8, 13, 19 e 20" }
+      ],
+      "lacuna": "A leitura termina em 2011 e não trata do que veio depois."
+    },
+    {
+      "id": "somalia",
+      "nome": "Somália (al-Shabaab)",
+      "tipo": "insurgência jihadista",
+      "paises": ["SO"],
+      "ucdp": [337],
+      "partes": [
+        { "nome": "Al-Shabaab", "papel": "Surgiu dentro das Cortes Islâmicas, cobra impostos e se declara parte da al-Qaeda desde 2012." },
+        { "nome": "Governos de transição", "papel": "Negociados em conferências que repartem cargos e atraem ajuda externa." },
+        { "nome": "Etiópia e Quênia", "papel": "Invadiram o país em 2006 e em 2011." },
+        { "nome": "Empresários de remessas e telefonia", "papel": "Financiam e regulam a violência com dinheiro e reputação." }
+      ],
+      "raizes": {
+        "desde": "anos 1980",
+        "texto": "Para De Waal, a crise não começa em 1991, mas nos anos 1980, quando o ditador Siyad Barre já não conseguia pagar o preço da lealdade. A economia informal era maior que a oficial, e a maior parte do dinheiro circula fora do Estado, em remessas, comércio e telefonia. A identidade de clã é usada para organizar o conflito, mas não é a sua causa."
+      },
+      "causa": "A política somali funciona como um mercado quase puro, em que a lealdade se aluga por poucos meses. Cada tentativa externa de recriar um governo sustentado por dinheiro de fora reproduz o problema. O al-Shabaab surgiu como minoria armada dentro das Cortes Islâmicas, passou a cobrar impostos e declarou filiação à al-Qaeda em 2012.",
+      "situacao": [
+        { "texto": "A Etiópia invadiu em 2006, a missão africana AMISOM foi autorizada em 2007 e o Quênia entrou no país em 2011. Os governos de transição eram negociados em conferências que repartiam cargos e atraíam ajuda externa. O al-Shabaab seguia atacando, e em 2013 atingiu um shopping em Nairóbi.", "data": "2015", "fonte": "Alex de Waal" }
+      ],
+      "recursos": ["remessas da diáspora", "portos e aeroportos", "pirataria e contrapirataria no mar"],
+      "gargalos": [],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Alex de Waal", "titulo": "The Real Politics of the Horn of Africa", "ano": 2015, "capitulo": "cap. 7" }
+      ],
+      "lacuna": "A leitura vai até 2014 e não trata da evolução posterior do al-Shabaab, dos governos federais seguintes nem da substituição da AMISOM."
+    },
+    {
+      "id": "mianmar",
+      "nome": "Mianmar",
+      "tipo": "guerra civil",
+      "paises": ["MM"],
+      "ucdp": [222, 223, 221, 488],
+      "partes": [
+        { "nome": "Exército (Tatmadaw)", "papel": "Derrotar as insurgências e manter militares à frente dos ministérios da defesa, das fronteiras e do interior." },
+        { "nome": "Aung San Suu Kyi e a NLD", "papel": "Venceram a eleição de 1990 sem poder assumir e aceitaram registrar o partido em 2011." },
+        { "nome": "Minorias armadas (kachin, karen, wa e outras)", "papel": "Muitas querem autonomia, e várias aceitaram cessar-fogo." },
+        { "nome": "China", "papel": "Patrona das milícias da fronteira, com interesse em energia e numa saída para o oceano." }
+      ],
+      "raizes": {
+        "desde": "1948",
+        "texto": "Para Thant Myint-U, o Estado nasceu da ocupação britânica, numa sociedade colonial dividida por raça. Depois da independência, em 1948, o país entrou em guerra civil com comunistas e minorias armadas. O regime militar fixou a ideia de raças nacionais nativas, e a lei de cidadania de 1982 tornou o pertencimento a uma delas o caminho mais fácil para ser cidadão."
+      },
+      "causa": "A pergunta sobre quem pertence à nação alimenta as guerras étnicas e a crise dos rohingya. O dinheiro de drogas, jade e madeira sustenta exército e milícias, e muitas minorias armadas lutam por autonomia. O exército domina a política e dobrou de tamanho depois do levante de 1988.",
+      "situacao": [
+        { "texto": "Em 2010 houve eleições e Aung San Suu Kyi saiu da prisão domiciliar; em 2011 o presidente Thein Sein abriu a economia e a política e buscou acordos de paz. A guerra com os kachin, porém, voltou em 2011. Em 2017, depois de ataques de um grupo armado rohingya, a repressão militar provocou um êxodo em massa para Bangladesh.", "data": "2020", "fonte": "Thant Myint-U" }
+      ],
+      "recursos": ["heroína do Triângulo Dourado", "jade de Hpakant", "madeira", "gás e o oleoduto do porto de Arakan até a China"],
+      "gargalos": [],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Thant Myint-U", "titulo": "The Hidden History of Burma", "ano": 2020, "capitulo": "cap. 1, 2, 5, 6, 7 e 9" }
+      ],
+      "lacuna": "A leitura termina em 2019 e não trata do golpe de 2021 nem da guerra civil que veio depois."
+    },
+    {
+      "id": "israel-palestina",
+      "nome": "Israel × Palestina",
+      "tipo": "Estado contra grupo armado",
+      "paises": ["PS", "IL"],
+      "ucdp": [234],
+      "partes": [
+        { "nome": "Israel", "papel": "Ocupa a Cisjordânia desde 1967, ampliou os assentamentos e controla as fronteiras, o espaço aéreo e o mar de Gaza." },
+        { "nome": "Hamas", "papel": "Nasceu na primeira intifada rejeitando acordos, governa Gaza e se alinha ao Irã contra Israel." },
+        { "nome": "Fatah", "papel": "Perdeu o controle de Gaza para o Hamas depois da eleição de 2006." },
+        { "nome": "Irã", "papel": "Apoia o Hamas como parte do eixo de resistência." }
+      ],
+      "raizes": {
+        "desde": "1917",
+        "texto": "Dois movimentos nacionais disputam o mesmo território, e cada um rejeita a história do outro. Em 1917 os britânicos prometeram um lar nacional judeu numa terra de ampla maioria árabe, e em 1948 a criação de Israel veio com a fuga ou a expulsão de centenas de milhares de palestinos. Em 1967 Israel ocupou a Cisjordânia e Gaza, e logo começaram os assentamentos."
+      },
+      "causa": "Para Ian Black, o impasse vem da soma de ocupação, assentamentos e acordos que não resolveram o essencial. Os Acordos de Oslo trouxeram reconhecimento mútuo, mas deixaram em aberto o Estado palestino, os refugiados, Jerusalém e os colonos. A expansão dos assentamentos e os atentados minaram o processo.",
+      "situacao": [
+        { "texto": "Israel saiu de Gaza em 2005, mas manteve o controle das fronteiras, do espaço aéreo e do mar, e o Hamas, depois de vencer a eleição de 2006, tomou o território, que passou a viver sob bloqueio. Entre 2008 e 2014 houve guerras em Gaza, e desde 2014 não havia negociação direta. Em 2017 o Hamas aceitou em documento um Estado palestino ao lado de Israel, sem reconhecê-lo.", "data": "2017", "fonte": "Ian Black" }
+      ],
+      "recursos": ["terra na Cisjordânia, com os assentamentos", "gás do Mediterrâneo Oriental, dos campos de Tamar e Leviathan"],
+      "gargalos": [],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Ian Black", "titulo": "Enemies and Neighbours: Arabs and Jews in Palestine and Israel, 1917–2017", "ano": 2017, "capitulo": "introdução e cap. 1, 7, 11 a 14, 16, 19 e 21 a 26" },
+        { "autor": "Daniel Yergin", "titulo": "The New Map", "ano": 2020, "capitulo": "cap. 26 e 32" }
+      ],
+      "lacuna": "A leitura principal termina em 2017, e nenhuma das leituras trata do que veio depois de 2020."
+    },
+    {
+      "id": "siria",
+      "nome": "Síria",
+      "tipo": "guerra civil",
+      "paises": ["SY"],
+      "ucdp": [4409, 150],
+      "partes": [
+        { "nome": "Regime de Assad", "papel": "Sobreviver; contou com alauitas e cristãos a seu lado." },
+        { "nome": "Irã, Hezbollah e milícias xiitas", "papel": "Lutam ao lado de Assad." },
+        { "nome": "Rússia", "papel": "Intervém militarmente desde 2015." },
+        { "nome": "Rebeldes e islamistas", "papel": "Armados e financiados pela Turquia, pela Arábia Saudita e por doadores do Golfo." },
+        { "nome": "Curdos sírios", "papel": "Têm força própria e região autônoma, que a Turquia trata como inimiga." }
+      ],
+      "raizes": {
+        "desde": "1970",
+        "texto": "Desde 1970 o país é governado pela família Assad, da minoria alauita, apoiada por vários serviços de inteligência, e a maior ameaça interna sempre foi a maioria sunita. Em 1982 o regime esmagou a Irmandade Muçulmana em Hama. Hafez al-Assad aliou a Síria à União Soviética e depois ao Irã, laços que salvariam o regime décadas mais tarde."
+      },
+      "causa": "Em 2011, a prisão de estudantes por pichações em Daraa gerou protestos, e Bashar al-Assad respondeu com tanques. A revolta virou guerra civil e depois conflito internacional, com Irã, Hezbollah e Rússia ao lado do regime e Turquia, Arábia Saudita e financiadores do Golfo armando os rebeldes. O Estado Islâmico aproveitou o caos e fez de Raqqa a sua capital.",
+      "situacao": [
+        { "texto": "Com a intervenção da Rússia, a partir de 2015, e o apoio do Irã, o regime de Assad sobreviveu. Em 2019 o Estado Islâmico perdeu seu último território na Síria, e a retirada americana do nordeste abriu caminho para o avanço da Turquia contra os curdos.", "data": "2020", "fonte": "Daniel Yergin" }
+      ],
+      "recursos": ["petróleo do nordeste", "rota terrestre do Irã ao Líbano"],
+      "gargalos": [],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Daniel Yergin", "titulo": "The New Map", "ano": 2020, "capitulo": "cap. 31 e 33" },
+        { "autor": "Kim Ghattas", "titulo": "Black Wave", "ano": 2020, "capitulo": "" }
+      ],
+      "lacuna": "A leitura termina em 2020 e não trata do desfecho posterior da guerra nem da situação do regime depois disso."
+    },
+    {
+      "id": "haiti",
+      "nome": "Haiti (gangues)",
+      "tipo": "crime organizado",
+      "paises": ["HT"],
+      "ucdp": [381, 70, 16265],
+      "partes": [
+        { "nome": "Elites e militares haitianos", "papel": "Controlar o Estado e o comércio exterior." },
+        { "nome": "Camponeses", "papel": "Manter a autonomia da pequena propriedade." },
+        { "nome": "Estados Unidos", "papel": "Controle financeiro na ocupação; depois, apoio a governos anticomunistas." },
+        { "nome": "ONU e ONGs", "papel": "Uma rede de ajuda fragmentada, que deixa a maioria sem poder." }
+      ],
+      "raizes": {
+        "desde": "1804",
+        "texto": "O Haiti nasceu de uma revolta de escravizados que levou à independência em 1804, e as potências da época se recusaram a reconhecê-lo. Em 1825 a França cobrou uma indenização sob ameaça de bloqueio naval, e o país passou décadas pagando dívida. Uma elite ficou com os portos, o comércio e o Estado, que vivia de taxar os camponeses."
+      },
+      "causa": "Para Dubois, a pobreza e a instabilidade vêm dessa história e de uma disputa interna sobre o que a liberdade devia ser. A ocupação americana iniciada em 1915, que durou cerca de vinte anos, e a ditadura dos Duvalier, com sua milícia, deixaram um Estado frágil e dependente de fora. O poder mudou de mãos muitas vezes por meios fora da Constituição.",
+      "situacao": [
+        { "texto": "Aristide, eleito em 1990, caiu num golpe, voltou com tropas americanas em 1994 e extinguiu o Exército, e deixou o país de novo em 2004. A ajuda externa passou a correr por ONGs e pela missão da ONU, numa rede fragmentada. Em 2010 um terremoto devastou o país.", "data": "2012", "fonte": "Laurent Dubois" }
+      ],
+      "recursos": ["alfândega e dívida externa", "café e madeira, exportações do século XIX"],
+      "gargalos": [],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Laurent Dubois", "titulo": "Haiti: The Aftershocks of History", "ano": 2012, "capitulo": "introdução, cap. 1, 2, 6 e 8 e epílogo" }
+      ],
+      "lacuna": "A leitura termina em 2012 e não trata da crise das gangues, do assassinato de Jovenel Moïse nem da força multinacional posterior."
+    },
+    {
+      "id": "caxemira",
+      "nome": "Caxemira (Índia × Paquistão)",
+      "tipo": "Estado contra grupo armado",
+      "paises": ["IN", "PK"],
+      "ucdp": [364],
+      "partes": [],
+      "raizes": { "desde": "", "texto": "" },
+      "causa": "",
+      "situacao": [],
+      "recursos": [],
+      "gargalos": [],
+      "minerais": [],
+      "leituras": [],
+      "emPreparacao": true
+    },
+    {
+      "id": "estreito-de-taiwan",
+      "nome": "Estreito de Taiwan",
+      "tipo": "tensão sem combate",
+      "paises": ["CN", "TW", "US"],
+      "ucdp": [],
+      "partes": [
+        { "nome": "China", "papel": "Impedir a independência de Taiwan, se preciso pela força." },
+        { "nome": "Taiwan", "papel": "Próspera e com grandes investimentos na China; administra Itu Aba, a maior das ilhas Spratly." },
+        { "nome": "Estados Unidos", "papel": "Venderam caças à ilha em 1992 e mandaram porta-aviões ao estreito em 1996." },
+        { "nome": "Japão", "papel": "Disputa com a China ilhotas a nordeste de Taiwan." }
+      ],
+      "raizes": {
+        "desde": "1949",
+        "texto": "Depois da vitória comunista de 1949, os nacionalistas de Chiang Kai-shek fugiram para Taiwan, que prosperou e virou grande investidora na China continental. Pequim trata a ilha como parte do país e vê qualquer passo rumo à independência como ameaça a um interesse central. A perda de Taiwan para o Japão, depois da guerra de 1894 e 1895, faz parte da memória chinesa do século de humilhação."
+      },
+      "causa": "Para Yergin, Taiwan é o ponto de maior perigo entre Estados Unidos e China, porque Pequim diz que usaria a força para impedir a independência. Em 1996 a China fez testes de mísseis perto da ilha e os americanos enviaram dois grupos de porta-aviões. Doshi mostra que, desde os anos 1990, a China investe em armas baratas para impedir a chegada da marinha americana numa guerra pela ilha.",
+      "situacao": [
+        { "texto": "Um documento oficial chinês de 2019 disse que o Exército estava pronto para a guerra se Taiwan desse passos rumo à independência e culpou forças externas, isto é, os Estados Unidos, por estimular esse movimento. Taiwan seguia próspera e ligada à economia chinesa pelo investimento.", "data": "2020", "fonte": "Daniel Yergin" }
+      ],
+      "recursos": ["rota do petróleo pelo Mar do Sul da China", "gás natural liquefeito importado pela ilha"],
+      "gargalos": [],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Daniel Yergin", "titulo": "The New Map", "ano": 2020, "capitulo": "cap. 17 a 19, 21, 22 e 24" },
+        { "autor": "Rush Doshi", "titulo": "The Long Game: China's Grand Strategy to Displace American Order", "ano": 2021, "capitulo": "cap. 4, 8 e 13" },
+        { "autor": "Bill Hayton", "titulo": "The South China Sea: The Struggle for Power in Asia", "ano": 2014, "capitulo": "" }
+      ],
+      "lacuna": "As leituras vão até 2021 e não tratam do que veio depois. A de Yergin também deixa de fora a indústria de semicondutores de Taiwan."
+    },
+    {
+      "id": "mar-do-sul-da-china",
+      "nome": "Mar do Sul da China",
+      "tipo": "tensão sem combate",
+      "paises": ["CN", "PH", "VN", "MY", "US", "JP"],
+      "ucdp": [],
+      "partes": [
+        { "nome": "China", "papel": "Alega soberania histórica sobre ilhas e águas e não aceita a decisão de 2016." },
+        { "nome": "Filipinas", "papel": "Perderam o banco de Scarborough em 2012 e ganharam o caso no tribunal de Haia." },
+        { "nome": "Vietnã", "papel": "Reivindica as Spratly e disputa com a China a exploração de petróleo." },
+        { "nome": "Malásia, Brunei e Taiwan", "papel": "Também contestam partes do mar." },
+        { "nome": "Estados Unidos", "papel": "Não tomam lado na soberania, mas patrulham o mar em nome da liberdade de navegação." }
+      ],
+      "raizes": {
+        "desde": "1933",
+        "texto": "Em 1933 a França ocupou ilhotas das Spratly, e a China, sem marinha, reagiu com mapas. Uma linha em forma de U desenhada por um geógrafo chinês em 1936 foi publicada pelo governo nacionalista no fim dos anos 1940 e adotada pelos comunistas, e virou a linha de nove traços. Para Hayton, essa linha tem origem cartográfica recente e ambígua, não um título histórico antigo."
+      },
+      "causa": "A China reivindica ilhas e águas com base nesse mapa, enquanto os Estados Unidos defendem a liberdade de navegação num mar por onde passa boa parte do comércio e do petróleo da Ásia. A memória do século de humilhação alimenta o nacionalismo, e Pequim teme um bloqueio americano numa crise por Taiwan. Doshi vê as ilhas artificiais, a partir de 2014, como sinal de uma estratégia chinesa mais assertiva.",
+      "situacao": [
+        { "texto": "Em 2016 um tribunal em Haia deu razão às Filipinas, mas a China não reconheceu a decisão. A China construiu ilhas artificiais com pistas e mísseis, e em 2019 houve atritos com o Vietnã por petróleo e um quase choque entre navios de guerra chinês e americano. A ASEAN negociava um código de conduta, travado pela exigência chinesa de vetar exercícios com os Estados Unidos.", "data": "2020", "fonte": "Daniel Yergin" }
+      ],
+      "recursos": ["rota de comércio, de petróleo e de gás natural liquefeito", "pesca", "petróleo e gás no fundo do mar, com estimativas muito divergentes"],
+      "gargalos": ["Malaca"],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Daniel Yergin", "titulo": "The New Map", "ano": 2020, "capitulo": "cap. 17 a 24" },
+        { "autor": "Bill Hayton", "titulo": "The South China Sea: The Struggle for Power in Asia", "ano": 2014, "capitulo": "cap. 2 a 5" },
+        { "autor": "Rush Doshi", "titulo": "The Long Game: China's Grand Strategy to Displace American Order", "ano": 2021, "capitulo": "cap. 4, 5 e 8" }
+      ],
+      "lacuna": "As leituras vão até 2021 e não tratam do que veio depois: novos incidentes, o andamento do código de conduta e a evolução das bases."
+    },
+    {
+      "id": "peninsula-coreana",
+      "nome": "Península Coreana",
+      "tipo": "tensão sem combate",
+      "paises": ["KP", "KR", "US", "CN", "JP"],
+      "ucdp": [],
+      "partes": [
+        { "nome": "Coreia do Norte", "papel": "Sobreviver; quer relações com os Estados Unidos, o fim das sanções e um tratado de paz sem entregar todo o arsenal." },
+        { "nome": "Coreia do Sul", "papel": "Adotou a dissuasão proativa depois dos ataques de 2010." },
+        { "nome": "Estados Unidos", "papel": "Três décadas de negociação sem desnuclearizar o Norte." },
+        { "nome": "China", "papel": "Precisa que o Norte não desmorone e o trata como zona-tampão." },
+        { "nome": "Japão", "papel": "Foi grande doador de alimentos e cobra o caso dos japoneses sequestrados." }
+      ],
+      "raizes": {
+        "desde": "1945",
+        "texto": "Estados Unidos e União Soviética dividiram a península em 1945, e a Coreia do Norte nasceu em 1948 sob Kim Il-sung. Em 1950 o Norte atacou o Sul, a China entrou na guerra, e o conflito terminou em 1953 com um armistício, não com um tratado de paz. O Norte herdou da colonização japonesa a maior parte da indústria e da energia."
+      },
+      "causa": "Para Cha, o regime se sustenta pela ideologia da autossuficiência, pela dinastia dos Kim e pelo apoio de fora, sobretudo da China, que vê o Norte como zona-tampão. O Norte quer relações com os Estados Unidos, o fim das sanções e um tratado de paz, sem entregar todo o arsenal nuclear, que trata como seguro. Cada provocação militar costuma ser seguida, meses depois, de uma negociação que rende algo ao regime.",
+      "situacao": [
+        { "texto": "O Norte fez o primeiro teste nuclear em 2006 e o segundo em 2009, apesar das sanções da ONU. Em 2010 vieram o ataque ao navio sul-coreano Cheonan e o bombardeio da ilha de Yeonpyeong, a pior violação do armistício. Kim Jong-il morreu em dezembro de 2011, e o filho Kim Jong-un assumiu.", "data": "2012", "fonte": "Victor Cha" }
+      ],
+      "recursos": [],
+      "gargalos": [],
+      "minerais": [],
+      "leituras": [
+        { "autor": "Victor Cha", "titulo": "The Impossible State", "ano": 2012, "capitulo": "cap. 2, 3, 6, 7, 8 e 10" }
+      ],
+      "lacuna": "A leitura é de 2012 e não trata dos testes e mísseis posteriores nem do período de Kim Jong-un no poder."
+    }
+  ]
+}

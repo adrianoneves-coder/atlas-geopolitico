@@ -1917,6 +1917,72 @@
      o painel simples, com o tipo, as mortes e os eventos (UCDP) ou o texto da curadoria, com período e fonte. */
   const fonteDe = o => D.meta.fontes.find(f => f.o === o) || null;
   const fonteLink = f => !f ? '' : f.u ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.f)}</a>` : esc(f.f);
+  /* Contexto da curadoria (A-42): a ficha de data/conflitos.json (c.ctx), em paráfrase das leituras do dono. Os números do
+     painel continuam vindo da UCDP e do ACNUR; a ficha traz o contexto: causa, raízes, situação (com o autor e o ano da
+     leitura), quem está envolvido segundo as leituras, recursos e rotas, e liga o conflito ao que o Atlas já mostra: o
+     gargalo no globo (liga os gargalos e leva a câmera até ele) e a camada do mineral. Não repete as partes da UCDP, que
+     o painel do conflito já mostra: as partes da ficha dizem quem é cada ator e o que quer, segundo as leituras. */
+  const GARGALO = new Map(D.gargalos.map(g => [g.nome, g]));
+  const nomeGargalo = g => g.desc.split(' — ')[0];   // "Estreito de Ormuz — ~20% do petróleo..." -> "Estreito de Ormuz"
+  const noPais = n => `${{ do: 'no', da: 'na', dos: 'nos', das: 'nas' }[prepDe(n)] || 'em'} ${n}`;
+  const desdeTxt = d => /^anos /.test(d) ? `desde os ${d}` : `desde ${d}`;
+  // conflito que abre por inteiro no cartão do celular: o da lista com números ou com ficha de contexto (as tensões)
+  const temCheio = z => !!z && (!!z.m12 || !!z.ctx);
+  function contextoHTML(c) {
+    const x = c.ctx;
+    if (!x) return '';
+    if (x.emPreparacao) {
+      return `<div class="sec ctx"><h3>Contexto</h3>
+        <p class="zona-curadoria"><span class="zona-marca">Contexto em preparação</span><span>A curadoria do Atlas ainda não tem leitura de referência para este conflito.</span></p></div>`;
+    }
+    const bloco = (rot, txt, extra = '') => txt ? `<h4 class="ctx-rot">${rot}${extra}</h4><p class="ctx-p">${esc(txt)}</p>` : '';
+    const sit = x.situacao.map(s => {
+      const p = s.pais && byA2.get(s.pais);
+      return bloco(`Situação${p ? ` ${esc(noPais(p.nome))}` : ''} segundo ${esc(s.fonte)} (${esc(s.data)})`, s.texto);
+    }).join('');
+    const partes = x.partes.length ? `<h4 class="ctx-rot">Quem está envolvido, segundo as leituras</h4>
+        <ul class="zona-partes conf-partes ctx-partes">${x.partes.map(p => `<li><b>${esc(p.nome)}</b><span>${esc(p.papel)}</span></li>`).join('')}</ul>` : '';
+    const recursos = x.recursos.length ? `<h4 class="ctx-rot">Recursos e rotas</h4><p class="ctx-p">${esc(cap(x.recursos.join('; ')))}.</p>` : '';
+    const links = [
+      ...x.gargalos.map(n => GARGALO.get(n)).filter(Boolean).map(g =>
+        `<button type="button" data-ctx-garg="${esc(g.nome)}" title="Mostra os gargalos marítimos no globo e leva a câmera até ${esc(nomeGargalo(g))}"><span class="muted">Gargalo</span> ${esc(nomeGargalo(g))}</button>`),
+      ...x.minerais.map(m => LAYERS.find(l => l.mineral === m)).filter(Boolean).map(l =>
+        `<button type="button" data-ctx-mineral="${esc(l.mineral)}" aria-pressed="${L().mineral === l.mineral}" title="Pinta o globo pela participação de cada país em ${esc(l.mineralNome.toLowerCase())}"><span class="muted">Mineral</span> ${esc(l.mineralNome)}</button>`),
+    ];
+    const ligados = links.length ? `<h4 class="ctx-rot">No Atlas</h4><div class="chips ctx-links">${links.join('')}</div>` : '';
+    return `<div class="sec ctx"><h3>Contexto</h3>
+        ${bloco('Causa', x.causa)}${bloco('Raízes', x.raizes.texto, x.raizes.desde ? ` <span class="yr">${esc(desdeTxt(x.raizes.desde))}</span>` : '')}${sit}${partes}${recursos}${ligados}
+        ${x.lacuna ? `<p class="note">${esc(x.lacuna)}</p>` : ''}
+        <p class="zona-fonte">Paráfrase da curadoria do Atlas a partir das leituras em “Para ler”.${c.m12 ? ' Os números deste painel vêm da UCDP e do ACNUR, não das leituras.' : ''}</p></div>`;
+  }
+  function leiturasHTML(c) {
+    const l = (c.ctx && c.ctx.leituras) || [];
+    if (!l.length) return '';
+    return `<div class="sec"><h3>Para ler</h3><ul class="conf-desl ctx-leituras">${l.map(x => `<li><b>${x.url
+      ? `<a href="${esc(x.url)}" target="_blank" rel="noopener"><cite>${esc(x.titulo)}</cite></a>` : `<cite>${esc(x.titulo)}</cite>`} <span class="yr">${x.ano}</span></b>
+      <span>${esc(x.autor)}${x.capitulo ? ` · ${esc(x.capitulo)}` : ''}</span></li>`).join('')}</ul></div>`;
+  }
+  // Link da ficha para um gargalo: liga os gargalos no globo (o marcador que já existe) e leva a câmera até ele. O painel do
+  // conflito fica aberto; no celular, o cartão aberto por inteiro recolhe, para o globo aparecer. Fica no link (sem=, detalhe=).
+  function verGargalo(nome) {
+    const g = GARGALO.get(nome);
+    if (!g) return;
+    if (mobile.matches && state.confCheio) { state.confCheio = null; renderCartao(); layoutGlobe(); $('#mobile-cartao [data-conf-cheio]')?.focus({ preventScroll: true }); }
+    if (!state.show.garg) { state.show.garg = true; renderLeft(); renderLegend(); updateOverlays(); }
+    if (globe) { stopSpin(); globe.pointOfView({ lat: g.lat, lng: g.lng, altitude: alt(1.6, 2.4) }, 900); }
+    syncHash();
+  }
+  // Link da ficha para um mineral: pinta o globo pela camada dele (a etapa escolhida no menu ou a única que ele tem), como o
+  // botão do mineral no menu das camadas. O painel do conflito fica aberto, na mesma rolagem. Fica no link (camada=).
+  function verMineral(m) {
+    const lay = camadaMineral(m, etapaPref) || LAYERS.find(l => l.mineral === m);
+    if (!lay) return;
+    const box = $('#right'), y = box.scrollTop;
+    if (mobile.matches && state.confCheio) state.confCheio = null;
+    setLayer(lay.id);
+    if (!mobile.matches) box.scrollTop = y;
+    (mobile.matches ? $('#mobile-cartao [data-conf-cheio]') : $(`#right [data-ctx-mineral="${m}"]`))?.focus({ preventScroll: true });
+  }
   /* Painel de um conflito da lista com números (A-41). Só o que está no data.js, cada número com período ou ano e fonte.
      modo: 'painel' (computador), 'cartao' (celular, curto) ou 'cheio' (celular, o cartão aberto por inteiro). */
   const INCOMP = { 1: 'Disputa por território', 2: 'Disputa pelo governo', 3: 'Disputa pelo governo e por território' };
@@ -1971,7 +2037,7 @@
         ${c.manual ? `<p class="mc-linha">${esc(c.desc)}</p>` : ''}
         <p class="mc-linha"><b>${nf(best)}</b> mortes em 12 meses, <b>${nf(c.civis)}</b> de civis</p>
         <p class="zona-fonte">${periodo} · UCDP (Uppsala), dados preliminares</p>
-        <button type="button" class="btn mc-perfil" data-conf-cheio="1" aria-expanded="false">Ver tudo: série, partes e deslocados</button>`;
+        <button type="button" class="btn mc-perfil" data-conf-cheio="1" aria-expanded="false">Ver tudo: contexto, série, partes e deslocados</button>`;
     }
     const head = cartao
       ? `<div class="mc-head conf-cheio"><div class="mc-nome"><h2>${esc(c.nome)}</h2><div class="sub zona-tipo">${swZona(c.tipo)}${rotTipo}</div></div>
@@ -2032,19 +2098,21 @@
     const perfis = paises.map(p => `<button type="button" class="btn${cartao ? ' mc-perfil' : ''}" data-zona-pais="${p.a2}">Ver o perfil do país: ${esc(p.nome)}</button>`).join('');
     const acoes = cartao ? `<div class="zona-acoes">${perfis}<button type="button" class="btn btn-sec mc-perfil" data-conf-cheio="0" aria-expanded="true">Recolher</button></div>`
       : `<div class="zona-acoes">${perfis}<button type="button" class="btn btn-sec" data-close>Voltar ao globo</button></div>`;
-    return head + curadoria + doze + serie + partes + desl + acoes;
+    return head + curadoria + doze + contextoHTML(c) + serie + partes + desl + leiturasHTML(c) + acoes;
   }
   function zonaHTML(c, cartao) {
     // conflito da lista com números: painel completo (no celular, o cartão curto ou aberto por inteiro)
     if (c.id && c.m12) return conflitoHTML(c, !cartao ? 'painel' : state.confCheio === c.id ? 'cheio' : 'cartao');
     const p = c.a2 && byA2.get(c.a2), tipo = CONF[c.tipo];
+    // tensão com ficha de contexto (A-42): no celular, o cartão curto tem o botão que o abre por inteiro, com o contexto
+    const cheio = cartao && !!c.ctx && state.confCheio === zonaId(c);
     const flag = p ? `<img src="https://flagcdn.com/w80/${p.a2.toLowerCase()}.png" alt="" onerror="this.remove()">` : '';
     const intensidade = esc(tipo.nome.toLowerCase());
     let head;
     if (cartao) {
       // cartão: o tipo vai na linha de baixo do nome, para caber nos 240 px
       const sub = `${swZona(c.tipo)}${c.manual ? 'Tensão sem combate aberto' : `Intensidade: ${intensidade}`}`;
-      head = `<div class="mc-head">${flag}<div class="mc-nome"><h2>${esc(c.nome)}</h2><div class="sub zona-tipo">${sub}</div></div>
+      head = `<div class="mc-head${cheio ? ' conf-cheio' : ''}">${flag}<div class="mc-nome"><h2>${esc(c.nome)}</h2><div class="sub zona-tipo">${sub}</div></div>
         <button type="button" class="mc-fechar" data-mc-fechar title="Fechar (Esc)" aria-label="Fechar a zona de conflito: ${esc(c.nome)}">✕</button></div>`;
     } else {
       head = `<div class="p-head">${flag}<div><h2>${esc(c.nome)}</h2><div class="sub">${c.manual ? 'Tensão sem combate aberto' : 'Zona de conflito'}</div></div>
@@ -2055,8 +2123,9 @@
     let corpo;
     if (c.manual) {
       const f = fonteDe('Empresas, tensões sem combate e gargalos marítimos');
-      corpo = `<p class="zona-desc">${esc(c.desc)}</p>
-        <p class="zona-curadoria"><span class="zona-marca">Curadoria manual</span><span>Texto da curadoria do Atlas, sem contagem de mortes.${f ? ` Fonte: ${fonteLink(f)}.` : ''}</span></p>`;
+      // no cartão curto da tensão com ficha, a marca da curadoria fica para o cartão aberto: o botão do contexto cabe nos 240 px
+      corpo = `<p class="zona-desc">${esc(c.desc)}</p>${cartao && !cheio && c.ctx ? ''
+        : `<p class="zona-curadoria"><span class="zona-marca">Curadoria manual</span><span>Texto da curadoria do Atlas, sem contagem de mortes.${f ? ` Fonte: ${fonteLink(f)}.` : ''}</span></p>`}`;
     } else {
       const eventos = p && p.conf ? p.conf.eventos : null, f = fonteDe('Zonas de conflito');
       const nomes = (c.principais || []).map(x => ({ ucdp: x, pt: nomeUCDP(x) }));
@@ -2075,9 +2144,12 @@
       }
     }
     const perfil = p ? `<button type="button" class="btn${cartao ? ' mc-perfil' : ''}" data-zona-pais="${p.a2}">Ver o perfil do país: ${esc(p.nome)}</button>` : '';
-    const acoes = cartao ? perfil
+    const ctx = !cartao || cheio ? contextoHTML(c) + leiturasHTML(c) : '';
+    const verCtx = cartao && !cheio && c.ctx ? '<button type="button" class="btn mc-perfil" data-conf-cheio="1" aria-expanded="false">Ver contexto e leituras</button>' : '';
+    const acoes = cheio ? `<div class="zona-acoes">${perfil}<button type="button" class="btn btn-sec mc-perfil" data-conf-cheio="0" aria-expanded="true">Recolher</button></div>`
+      : cartao ? verCtx + perfil
       : `<div class="zona-acoes">${perfil}<button type="button" class="btn btn-sec" data-close>Voltar ao globo</button></div>`;
-    return head + corpo + acoes;
+    return head + corpo + ctx + acoes;
   }
 
   /* Conteúdo do painel da rota. cartao: versão curta, no cartão do celular. Só o que está no data.js: valor em bens, ano
@@ -2292,7 +2364,7 @@
   // Conflito no cartão: abre por inteiro (série, partes, deslocados) ou recolhe. Fica no link (detalhe=1), sem entrada nova no histórico.
   function abrirCartaoCheio(abrir) {
     const z = zonaDoId(state.conflito);
-    state.confCheio = abrir && z && z.m12 ? state.conflito : null;
+    state.confCheio = abrir && temCheio(z) ? state.conflito : null;
     renderCartao();
     const box = $('#mobile-cartao');
     box.scrollTop = 0;
@@ -2340,8 +2412,9 @@
       renderAparencia();
       $('#topbar').insertAdjacentHTML('afterbegin', '<h2 class="mobile-titulo">Mais</h2>');
       $('#mobile-cartao').addEventListener('click', e => {
-        const zp = e.target.closest('[data-zona-pais],[data-rota-pais]');
-        if (zp) abrirPaisDaZona(zp.dataset.zonaPais || zp.dataset.rotaPais);
+        const zp = e.target.closest('[data-zona-pais],[data-rota-pais]'), lk = e.target.closest('[data-ctx-garg],[data-ctx-mineral]');
+        if (lk) { if (lk.dataset.ctxGarg) verGargalo(lk.dataset.ctxGarg); else verMineral(lk.dataset.ctxMineral); }
+        else if (zp) abrirPaisDaZona(zp.dataset.zonaPais || zp.dataset.rotaPais);
         else if (e.target.closest('[data-conf-cheio]')) abrirCartaoCheio(e.target.closest('[data-conf-cheio]').dataset.confCheio === '1');
         else if (e.target.closest('[data-mc-perfil]')) abrirPerfil();
         else if (e.target.closest('[data-mc-fechar]')) fecharCartao();
@@ -2861,7 +2934,7 @@
     if (p) q.push('pais=' + p.a2);
     else if (state.conflito) {   // painel da zona (no celular, o cartão sobre o globo; detalhe=1: o cartão aberto por inteiro)
       q.push('conflito=' + encodeURIComponent(state.conflito));
-      if (mobile.matches && state.confCheio === state.conflito && (zonaDoId(state.conflito) || {}).m12) q.push('detalhe=1');
+      if (mobile.matches && state.confCheio === state.conflito && temCheio(zonaDoId(state.conflito))) q.push('detalhe=1');
     }
     else if (state.rota) {   // painel da rota (no celular, o cartão sobre o globo); setas: de que país eram as setas no globo
       q.push(`rota=${state.rota.de}-${state.rota.para}`);
@@ -2946,7 +3019,7 @@
       // depois do select, que fecha a zona; com as zonas desligadas no link, o painel não abre
       const zona = zonaPedida && state.show.conf ? zonaPedida : null;
       state.conflito = zona ? zonaId(zona) : null;
-      state.confCheio = zona && zona.m12 && mobile.matches && q.get('detalhe') === '1' ? zonaId(zona) : null;
+      state.confCheio = zona && temCheio(zona) && mobile.matches && q.get('detalhe') === '1' ? zonaId(zona) : null;
       if (!zona) zonaVoada = null;
       state.rota = !zona && rotaPedida ? rotaPedida : null;
       if (!state.rota) rotaVoada = null;
@@ -3056,9 +3129,11 @@
     else if (e.target.closest('[data-mobile-voltar]')) voltarTela();
   });
   $('#right').addEventListener('click', e => {
-    const b = e.target.closest('[data-sel],[data-tab],[data-close],[data-rk-todos],[data-cartao],[data-bloco-limpar],[data-zona-pais],[data-rota],[data-rota-pais]');
+    const b = e.target.closest('[data-sel],[data-tab],[data-close],[data-rk-todos],[data-cartao],[data-bloco-limpar],[data-zona-pais],[data-rota],[data-rota-pais],[data-ctx-garg],[data-ctx-mineral]');
     if (!b) return;
-    if (b.dataset.zonaPais || b.dataset.rotaPais) abrirPaisDaZona(b.dataset.zonaPais || b.dataset.rotaPais);
+    if (b.dataset.ctxGarg) verGargalo(b.dataset.ctxGarg);
+    else if (b.dataset.ctxMineral) verMineral(b.dataset.ctxMineral);
+    else if (b.dataset.zonaPais || b.dataset.rotaPais) abrirPaisDaZona(b.dataset.zonaPais || b.dataset.rotaPais);
     else if (b.dataset.rota) { const [de, para] = b.dataset.rota.split('-'); abrirRota(de, para, b.dataset.setas, { voar: true }); }
     else if (b.hasAttribute('data-bloco-limpar')) setBloco(null);
     else if (b.hasAttribute('data-cartao')) baixarCartao(b);
