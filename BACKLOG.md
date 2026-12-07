@@ -14,21 +14,6 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-### A-41 · Conflitos: série, partes e manchas no painel
-- **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.2
-Leva o resultado da C-13 para o painel do conflito da A-39 e para o globo. A unidade passa a ser a lista de 20 conflitos aprovada pelo dono na sessão de curadoria (16 com combate e 4 tensões), não mais um conflito por país.
-- [x] Depende de C-13 (PR mesclado na main).
-- [x] Depende de A-39 (PR mesclado na main).
-- [x] A coleta da C-13 entra em `build-data.mjs`, com as fontes (UCDP e ACNUR) e as citações em `meta.fontes`, e roda na atualização mensal (A-37) sem passar do tempo da tarefa.
-- [x] O painel mostra mortes e mortes de civis em 12 meses, a série por ano (com o ano corrente como preliminar), o início, o que se disputa, as partes com os apoios, e refugiados e deslocados por país, cada número com ano e fonte.
-- [x] O globo mostra as manchas de cada conflito (onde se luta) no lugar do ponto único, sem poluir a visão geral, com a animação escolhida na A-39.
-- [x] Uma lista "Conflitos", ordenada por mortes, abre o painel de cada um.
-- [x] Funciona em 1280 e 375 px, sem erro no console.
-- **Branch:** `loop/a-41-conflitos-detalhe` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/74
-- **Resumo:** 20 conflitos (17 com combate e 3 tensões) com painel próprio (mortes e civis em 12 meses, série desde 1989, partes e apoios, disputa, refugiados e deslocados por país), manchas no globo onde se luta e lista por mortes; outras zonas ficam discretas; a violência do governo do Irã contra civis em linha à parte (decisões do dono em 2026-12-06).
-- **Como testar:** `#conflito=russia-ucrania`, `#conflito=ira-israel-eua`, `#conflito=sahel` no Verde; lista em "Conflitos" no painel esquerdo (no celular, em Camadas).
-- **Feito por:** Fable 5.2 (implementação), Opus 5.5 (revisão, duas passadas); revisão do Codex pedida em P-0015
-
 ## Prontas
 
 ### A-42 · Conflitos: contexto dos livros no painel
@@ -95,6 +80,22 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-41 · Conflitos: série, partes e manchas no painel
+- **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.2
+Leva o resultado da C-13 para o painel do conflito da A-39 e para o globo. A unidade passa a ser a lista de 20 conflitos aprovada pelo dono na sessão de curadoria (16 com combate e 4 tensões), não mais um conflito por país.
+- [x] Depende de C-13 (PR mesclado na main).
+- [x] Depende de A-39 (PR mesclado na main).
+- [x] A coleta da C-13 entra em `build-data.mjs`, com as fontes (UCDP e ACNUR) e as citações em `meta.fontes`, e roda na atualização mensal (A-37) sem passar do tempo da tarefa.
+- [x] O painel mostra mortes e mortes de civis em 12 meses, a série por ano (com o ano corrente como preliminar), o início, o que se disputa, as partes com os apoios, e refugiados e deslocados por país, cada número com ano e fonte.
+- [x] O globo mostra as manchas de cada conflito (onde se luta) no lugar do ponto único, sem poluir a visão geral, com a animação escolhida na A-39.
+- [x] Uma lista "Conflitos", ordenada por mortes, abre o painel de cada um.
+- [x] Funciona em 1280 e 375 px, sem erro no console.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/74
+- **Resumo:** 20 conflitos (17 com combate e 3 tensões) com painel próprio (mortes e civis em 12 meses, série desde 1989, partes e apoios, disputa, refugiados e deslocados por país), manchas no globo onde se luta e lista por mortes; outras zonas ficam discretas; a violência do governo do Irã contra civis em linha à parte (decisões do dono em 2026-12-06).
+- **Como testar:** `#conflito=russia-ucrania`, `#conflito=ira-israel-eua`, `#conflito=sahel` no Verde; lista em "Conflitos" no painel esquerdo (no celular, em Camadas).
+- **Feito por:** Fable 5.2 (implementação), Opus 5.5 (revisão, duas passadas); revisão do Codex pedida em P-0015
+- **Aprovado:** PR 74 mesclado em 2026-12-07
 
 ### A-40 · Rotas: o que passa em cada seta
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
