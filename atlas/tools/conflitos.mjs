@@ -101,7 +101,8 @@ const POR_NOME = Object.values(CASOS).map(c => c.porNome).filter(Boolean);
 // nomes de país do UCDP que o Intl (inglês) escreve de outro jeito
 const ALIAS = { 'DR Congo (Zaire)': 'CD', 'Congo': 'CG', 'Yemen (North Yemen)': 'YE', 'Russia (Soviet Union)': 'RU', 'Myanmar (Burma)': 'MM',
   'Ivory Coast': 'CI', Turkey: 'TR', 'Bosnia-Herzegovina': 'BA', 'United States of America': 'US', 'Vietnam (North Vietnam)': 'VN',
-  'Cambodia (Kampuchea)': 'KH', 'Madagascar (Malagasy)': 'MG', 'Zimbabwe (Rhodesia)': 'ZW', 'Serbia (Yugoslavia)': 'RS', 'Kingdom of eSwatini (Swaziland)': 'SZ' };
+  'Cambodia (Kampuchea)': 'KH', 'Madagascar (Malagasy)': 'MG', 'Zimbabwe (Rhodesia)': 'ZW', 'Serbia (Yugoslavia)': 'RS', 'Kingdom of eSwatini (Swaziland)': 'SZ',
+  'Trinidad and Tobago': 'TT' };
 const INCOMPATIBILIDADE = { 1: 'território', 2: 'governo', 3: 'governo e território' };   // códigos do Armed Conflict Dataset
 
 const ARTIGO = 'Davies, S., Pettersson, T. e Öberg, M. (2026). Organized violence 1989–2025, and violent political protests. Journal of Peace Research. https://doi.org/10.1093/jopres/xjag046';
@@ -243,17 +244,21 @@ function agregar(linhas, comCelulas) {
 }
 
 /* Um arquivo de candidatos, reduzido. linhas: os eventos que interessam, com as colunas de COLUNAS (a coordenada já vira
-   a célula de 1 grau). resto: dos outros eventos, só [identificador, país, nome do país, mês, mortes], para o total de
-   cada país sair do mesmo conjunto de eventos, já sem repetição. */
+   a célula de 1 grau). todos: cada evento válido, dos conflitos da lista ou não, só com
+   [identificador, país, nome do país, mês, mortes, nome do conflito, latitude, longitude] (coordenada com 2 casas, ou null),
+   para o total e a zona de cada país saírem do mesmo conjunto de eventos, já sem repetição. */
+const coordenada = v => String(v ?? '').trim() && Number.isFinite(Number(v)) ? Math.round(Number(v) * 100) / 100 : null;
 function lerCandidatos(buf) {
-  const resto = [];
-  const linhas = [...eventos(buf, r => resto.push([r.relid || r.id, Number(r.country_id), r.country, r.date_start.slice(0, 7), inteiro(r.best) ?? 0]))].map(r => COLUNAS.map(k => {
+  const todos = [];
+  const guarda = r => todos.push([r.relid || r.id, Number(r.country_id), r.country, r.date_start.slice(0, 7), inteiro(r.best) ?? 0,
+    r.conflict_name, coordenada(r.latitude), coordenada(r.longitude)]);
+  const linhas = [...eventos(buf, guarda)].map(r => (guarda(r), r)).map(r => COLUNAS.map(k => {
     const valor = r[k];
     if (k === 'date_start') return valor.slice(0, 7);
     if ((k === 'latitude' || k === 'longitude') && valor.trim() && Number.isFinite(Number(valor))) return String(Math.floor(Number(valor)));
     return valor;
   }));
-  return { linhas, resto };
+  return { linhas, todos };
 }
 
 // Tabelas anuais (Armed Conflict = 1, Non-State = 2, One-sided = 3): a linha do ano mais recente de cada código.
@@ -405,7 +410,8 @@ export async function coletarConflitos({ paises, refresh = false, cacheDir, log 
     const fimAno = Number(limite.slice(0, 4)), ultimoMes = Number(limite.slice(5));
     const anoIni = Math.min(GED_ATE + 1, Number(deslocarMes(limite, -11).slice(0, 4)));
     async function ler(v) {
-      const r = await obter('candp-' + v.versao, v.url, b => { const l = lerCandidatos(b); if (!l.linhas.length) throw new Error('arquivo de candidatos sem eventos dos conflitos'); return l; }, true);
+      // cand2: o arquivo reduzido guarda todos os eventos com conflito e coordenada (zonas por país, A-47)
+      const r = await obter('cand2-' + v.versao, v.url, b => { const l = lerCandidatos(b); if (!l.linhas.length) throw new Error('arquivo de candidatos sem eventos dos conflitos'); return l; }, true);
       if (!r.dados) { falhas.push(`${v.versao}: ${r.erro}`); return false; }
       arquivos.push({ versao: v.versao, lidoEm: r.lidoEm, bytes: r.bytes });
       lotes.push({ ...v, ...r.dados });
@@ -422,21 +428,15 @@ export async function coletarConflitos({ paises, refresh = false, cacheDir, log 
       }
     }
     // o mesmo evento em dois arquivos vale pelo mais novo; evento de mês sem arquivo fica fora
-    const registros = new Map(), iData = COLUNAS.indexOf('date_start');
+    const registros = new Map(), unicos = new Map(), iData = COLUNAS.indexOf('date_start');
     for (const lote of lotes.sort((a, b) => a.ano - b.ano || a.mes - b.mes)) {
       for (const l of lote.linhas) { const chave = l[0] || l[1]; if (chave && porMes.has(l[iData])) registros.set(chave, l); }
-      for (const l of lote.resto) if (l[0] && porMes.has(l[3])) registros.set(l[0], { resto: l });
+      for (const l of lote.todos) if (l[0] && porMes.has(l[3])) unicos.set(l[0], l);
     }
-    const linhas = [], porPais = {};   // porPais[mes][país do UCDP] = mortes de todos os eventos, dos conflitos da lista ou não
-    const soma = (mes, cid, n) => { const m = porPais[mes] ||= {}; m[cid] = (m[cid] || 0) + n; };
+    const linhas = [...registros.values()].map(l => Object.fromEntries(COLUNAS.map((k, i) => [k, l[i]])));
     const local = {};
-    for (const l of registros.values()) {
-      if (l.resto) { soma(l.resto[3], l.resto[1], l.resto[4]); local[l.resto[1]] = l.resto[2]; continue; }
-      const r = Object.fromEntries(COLUNAS.map((k, i) => [k, l[i]]));
-      linhas.push(r);
-      soma(r.date_start, Number(r.country_id), inteiro(r.best) ?? 0);
-    }
-    return { porMes, arquivos, falhas, dados: agregar(linhas, true), porPais, local, gedNovo: sites.map(s => s.dados?.gedNovo).find(Boolean) || null };
+    for (const l of unicos.values()) local[l[1]] = l[2];
+    return { porMes, arquivos, falhas, dados: agregar(linhas, true), eventosPais: [...unicos.values()], local, gedNovo: sites.map(s => s.dados?.gedNovo).find(Boolean) || null };
   }
 
   const [ged, acd, naoEstatal, unilateral, cand] = await Promise.all([
@@ -611,12 +611,21 @@ export async function coletarConflitos({ paises, refresh = false, cacheDir, log 
     }
   }
   for (const c of Object.values(conflitos)) if (c.sobre) c.sobre = Object.entries(c.sobre);
-  // total de cada país na mesma janela e no mesmo conjunto de eventos (todos os conflitos, da lista ou não)
-  const totalPais = {};
-  for (const mes of ultimos) for (const [cid, n] of Object.entries(cand.porPais[mes] || {})) {
+  /* Total e zona de cada país na mesma janela e no mesmo conjunto de eventos (todos os conflitos, da lista ou não), cada
+     evento uma vez só. zonas[a2] = { mortes, eventos, w, lat, lng, conf }: o centro é a média das coordenadas pesada
+     pelas mortes (mais meio, para o evento sem morte contar), e conf soma as mortes por nome de conflito do UCDP. */
+  const totalPais = {}, zonas = {}, naoMapeados = new Set(), naJanela = new Set(ultimos);
+  for (const [, cid, rotulo, mes, best, nome, lat, lng] of cand.eventosPais) {
+    if (!naJanela.has(mes)) continue;
     const a2 = a2PorId[cid];
-    if (a2) totalPais[a2] = (totalPais[a2] || 0) + n;
+    if (!a2) { naoMapeados.add(rotulo); continue; }
+    totalPais[a2] = (totalPais[a2] || 0) + best;
+    const z = zonas[a2] ||= { mortes: 0, eventos: 0, w: 0, lat: 0, lng: 0, conf: {} };
+    z.mortes += best; z.eventos++;
+    if (lat != null && lng != null) { const w = best + 0.5; z.w += w; z.lat += lat * w; z.lng += lng * w; }
+    if (nome) z.conf[nome] = (z.conf[nome] || 0) + best;
   }
+  if (naoMapeados.size) log(`  UCDP: país não mapeado nos totais por país: ${[...naoMapeados].join(', ')}`);
 
   const segundos = (Date.now() - inicio) / 1000;
   const lidos = [ged, acd, naoEstatal, unilateral].map(r => r.lidoEm).concat(cand.arquivos.map(a => a.lidoEm), [...porPaisAcnur.values()].map(p => p.lidoEm)).filter(Boolean).sort();
@@ -624,7 +633,7 @@ export async function coletarConflitos({ paises, refresh = false, cacheDir, log 
   log(`Conflitos (UCDP e ACNUR): ${Object.keys(conflitos).length} recortes até ${ate}; candidatos ${versoesCand.join(', ')}; ${conta.rede} arquivo(s) da rede (${(conta.bytes / 1e6).toFixed(1)} MB), ${conta.cache} do cache, em ${segundos.toFixed(1)} s`);
   for (const m of medidas.filter(x => x.baixar + x.ler > 5)) log(`  ${m.chave}: ${(m.bytes / 1e6).toFixed(1)} MB, ${m.baixar.toFixed(1)} s baixando, ${m.ler.toFixed(1)} s lendo`);
   return {
-    conflitos, cobertura, totalPais, quedas, segundos, medidas, conta,
+    conflitos, cobertura, totalPais, zonas, quedas, segundos, medidas, conta,
     meta: { ate, gedVersao: VERSAO, gedAte: GED_ATE, serieIni: SERIE_INI, candidatos: versoesCand, lidoEm: lidos.at(-1) || null },
     fontes: fontesConflitos(versoesCand),
   };
@@ -652,8 +661,8 @@ export function fontesConflitos(versoesCand = []) {
      registradas nele no período vêm dos conflitos que o têm na lista de países da curadoria (contando a violência
      unilateral mostrada à parte). Evento de um conflito num país fora da lista dele (ex.: um ataque no mar atribuído
      a um terceiro país) não faz o conflito representar esse país.
-     As duas contas saem dos mesmos eventos (det.cobertura e det.totalPais), não do número da zona por país, que
-     soma os arquivos mensais e pode contar duas vezes o que o UCDP depois revisou.
+     As duas contas e o número da zona por país saem dos mesmos eventos (det.cobertura, det.totalPais e det.zonas),
+     cada evento uma vez só, mesmo quando o UCDP o publica de novo, revisado, num arquivo mais novo.
      Quem o representa é o conflito com mais mortes nele (rep). As outras zonas não têm id: valem pelo código do país.
    - Tensão com o mesmo id de um recorte (Caxemira) vira uma ficha só: o texto e a posição da tensão, os números do UCDP. */
 // Intensidade de um conflito com contagem: 3 = 10 mil mortes ou mais em 12 meses; 2 = guerra (1.000+); 1 = de 100 a 999; 0 = menos de 100.
