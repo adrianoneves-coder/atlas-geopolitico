@@ -63,11 +63,15 @@ jobs:
       - name: Já há um pedido de dados aberto?
         id: aberto
         run: |
-          prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json url,headRefName,isCrossRepository \
-            --jq '[.[] | select(.isCrossRepository == false and (.headRefName | startswith("dados/"))) | .url] | join(" ")')
+          # Todas as páginas da API, não só os 100 mais recentes: um pedido de dados antigo, atrás de muitos outros pedidos
+          # ou issues, também conta. Se a consulta falhar, o passo para (bash -e e pipefail) em vez de abrir um segundo pedido.
+          # Só conta pull request de branch dados/ deste repositório (de fork não).
+          prs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.head.repo.full_name == env.GITHUB_REPOSITORY and (.head.ref | startswith("dados/"))) | .html_url' | paste -sd ' ' -)
           # só conta issue aberta pela própria tarefa: num repositório público, qualquer pessoa pode abrir uma com o mesmo título
-          issues=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json url,title,author \
-            --jq '[.[] | select(.author.is_bot == true and (.author.login | test("github-actions")) and (.title | startswith("Dados novos prontos para revisão"))) | .url] | join(" ")')
+          # (a lista de issues da API também traz os pull requests: esses ficam de fora)
+          issues=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" \
+            --jq '.[] | select(.pull_request == null and .user.type == "Bot" and .user.login == "github-actions[bot]" and (.title | startswith("Dados novos prontos para revisão"))) | .html_url' | paste -sd ' ' -)
           if [ -n "$prs$issues" ]; then
             echo "pular=sim" >> "$GITHUB_OUTPUT"
             {
