@@ -1160,22 +1160,27 @@ async function main() {
   /* --- dado mais recente de cada indicador (A-35), só para o perfil: Brasil, EUA, China e União Europeia.
          Fica em p.rec, separado de p.infl, p.juros etc.: o mapa, o ranking e o comparador continuam com o ano fechado.
          Catálogo em data/recentes-fontes.json; coleta e regras em tools/recentes.mjs. Fonte que falha não derruba o build. */
-  const rec = await coletarRecentes({ refresh: REFRESH, temA2 });
+  const rec = await coletarRecentes({ refresh: REFRESH, temA2, geradoEm: HOJE });
   for (const o of lista) if (rec.porPais[o.a2]) o.rec = rec.porPais[o.a2];
   {
     const n = k => lista.filter(o => o.rec?.[k]).length;
-    log(`Mais recente (perfil): ${Object.keys(rec.porPais).length} países, lido em ${rec.lidoEm}; ${RECENTES_ORDEM.map(k => `${k} ${n(k)}`).join(', ')} (respostas: ${rec.conta.cache} do cache, ${rec.conta.rede} da rede)`);
+    log(`Mais recente (perfil): ${Object.keys(rec.porPais).length} países, lido ${rec.lidoDesde === rec.lidoEm ? `em ${rec.lidoEm}` : `entre ${rec.lidoDesde} e ${rec.lidoEm}`}; ${RECENTES_ORDEM.map(k => `${k} ${n(k)}`).join(', ')} (respostas: ${rec.conta.cache} do cache, ${rec.conta.rede} da rede)`);
     if (rec.ignorados.length) log(`  fora do Atlas, ignorados: ${rec.ignorados.join(' ')}`);
     for (const f of rec.falhas) log(`  sem valor: ${f}`);
   }
   // Linhas da lista "Fontes": uma por grupo do catálogo, com os órgãos de onde veio algum número
   const GRUPO_REC = { BR: 'Brasil', US: 'EUA', CN: 'China', UE: 'União Europeia' };
+  const GRUPO_DE = a2 => GRUPO_REC[a2] && a2 !== 'UE' ? a2 : 'UE';
   const fontesRec = Object.entries(GRUPO_REC).map(([g, nome]) => {
     const refs = [...rec.usadas].filter(([ref]) => ref.startsWith(g + '.'));
     if (!refs.length) return null;
     const orgaos = [...new Set(refs.map(([, f]) => f.orgao))];
     const pag = (refs.find(([ref]) => ref.endsWith('.infl')) || refs[0])[1].pagina;
-    return { o: `Mais recente no perfil (${nome})`, f: `${orgaos.join('; ')}. Lido em ${rec.lidoEm.split('-').reverse().join('/')}; só dado realizado ou decisão já tomada, sem projeção`, u: pag };
+    // datas de leitura das fontes do grupo: cada indicador guarda a sua, e uma resposta antiga do cache não passa por nova
+    const datas = lista.filter(o => GRUPO_DE(o.a2) === g).flatMap(o => Object.values(o.rec || {}).map(r => r.lidoEm)).sort();
+    const br = d => d.split('-').reverse().join('/');
+    const lido = datas[0] === datas.at(-1) ? `Lido em ${br(datas[0])}` : `Lido entre ${br(datas[0])} e ${br(datas.at(-1))}`;
+    return { o: `Mais recente no perfil (${nome})`, f: `${orgaos.join('; ')}. ${lido}; só dado realizado ou decisão já tomada, sem projeção`, u: pag };
   }).filter(Boolean);
 
   const diaDoCache = async nome => { const d = (await fs.stat(path.join(CACHE, nome))).mtime; return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
@@ -1189,7 +1194,8 @@ async function main() {
     weo: { publicado: weo.publicado, edicao: weoEdicao },
     serie: { ini: SERIE_INI, weoPublicado: weoS.publicado, ajustes: Object.entries(ajustes).flatMap(([k, l]) => l.map(x => `${k} ${x}`)) },
     wikidataEm: await diaDoCache('wikidata-governo-v3.json'),   // sem --refresh o cache é reaproveitado: esta é a data real da consulta
-    ...(rec.lidoEm ? { recentes: { lidoEm: rec.lidoEm } } : {}),   // data da leitura do bloco "Mais recente" do perfil
+    // datas de leitura do bloco "Mais recente" do perfil: a mais nova e, se diferente, a mais antiga (cada valor guarda a sua em p.rec)
+    ...(rec.lidoEm ? { recentes: { lidoEm: rec.lidoEm, ...(rec.lidoDesde !== rec.lidoEm ? { lidoDesde: rec.lidoDesde } : {}) } } : {}),
     fontes: [
       { o: 'PIB, PIB per capita, população, valor da bolsa, exportações e importações', f: 'Banco Mundial — World Development Indicators', u: 'https://data.worldbank.org/' },
       { o: 'Risco de tensão política', f: 'Banco Mundial — Worldwide Governance Indicators (estabilidade política)', u: 'https://www.worldbank.org/en/publication/worldwide-governance-indicators' },

@@ -29,7 +29,9 @@ export const RECENTES_ORDEM = ['juros', 'infl', 'desemp', 'pib', 'divida'];
 export const RECENTES_FAIXA = { juros: [-5, 100], infl: [-100, 1000], desemp: [0, 100], pib: [-100, 300], divida: [0, 500] };
 export const RECENTES_TIPOS = { juros: ['decisão'], infl: ['mês'], desemp: ['mês', 'trimestre móvel'], pib: ['trimestre'], divida: ['mês', 'trimestre'] };
 export const RECENTES_MARCAS = ['e', 'p'];   // e: prévia ou estimativa; p: provisório. Previsão (f) nunca entra.
-const iso = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && new Date(s + 'T00:00:00Z').toISOString().startsWith(s);
+// Data que existe no calendário (como no validador da C-11): '2026-13-01' e '2026-02-30' são recusadas sem lançar exceção.
+const iso = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s + 'T00:00:00Z'))
+  && new Date(s + 'T00:00:00Z').toISOString().startsWith(s);
 
 // Último dia do período ('AAAA-MM-DD'), ou null se o período não tiver o formato do tipo.
 export function fimPeriodo(tipo, periodo) {
@@ -51,8 +53,11 @@ export function limiteIdade(tipo, lidoEm) {
   return { meses, desde: d.toISOString().slice(0, 10) };
 }
 
-// Confere um valor de p.rec. Devolve a lista de problemas (vazia = válido).
-export function problemasRecente(chave, r) {
+/* Confere um valor de p.rec. Devolve a lista de problemas (vazia = válido).
+   geradoEm: data da geração dos dados. A idade do período é medida a partir dela, não da leitura: uma resposta
+   lida há meses e guardada no cache não pode passar por nova só porque a idade foi contada da data em que foi lida.
+   Sem ela (dado antigo, sem meta.geradoEm), vale a data da leitura. */
+export function problemasRecente(chave, r, geradoEm) {
   const erros = [];
   if (!RECENTES_FAIXA[chave]) return ['indicador desconhecido'];
   if (!r || typeof r !== 'object') return ['formato inválido'];
@@ -67,8 +72,9 @@ export function problemasRecente(chave, r) {
   if (!fim) erros.push(`período inválido (${JSON.stringify(r.periodo)})`);
   else if (iso(r.lidoEm)) {
     if (fim > r.lidoEm) erros.push(`período ${r.periodo} termina depois da leitura (${r.lidoEm}): projeção?`);
-    const { meses, desde } = limiteIdade(r.tipoPeriodo, r.lidoEm);
-    if (fim < desde) erros.push(`período ${r.periodo} mais velho que a janela de ${meses} meses`);
+    const ref = iso(geradoEm) && geradoEm > r.lidoEm ? geradoEm : r.lidoEm;
+    const { meses, desde } = limiteIdade(r.tipoPeriodo, ref);
+    if (fim < desde) erros.push(`período ${r.periodo} mais velho que a janela de ${meses} meses contados de ${ref}${ref !== r.lidoEm ? ` (lido em ${r.lidoEm})` : ''}`);
   }
   if (typeof r.orgao !== 'string' || !r.orgao.trim()) erros.push('fonte sem sigla');
   if (typeof r.fonte !== 'string' || !r.fonte.trim()) erros.push('fonte sem nome');
@@ -84,7 +90,34 @@ const CACHE = new URL('../data/cache/recentes/', import.meta.url);
 const CATALOGO = new URL('../data/recentes-fontes.json', import.meta.url);
 const hoje = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date());
 
-function rede({ refresh }) {
+/* Formato mínimo de cada resposta, conferido antes de ela entrar no cache. Uma página de indisponibilidade
+   servida com status 200 (HTML no lugar do CSV, JSON sem a série) conta como queda da fonte: fica a última
+   resposta boa do cache. Cada função devolve o motivo da recusa, ou '' quando o formato confere. */
+export const FORMATOS = {
+  sgs: c => Array.isArray(c) && c.length && c.every(l => l && typeof l.data === 'string' && 'valor' in l) ? '' : 'lista de observações da SGS ausente',
+  decisoes: c => Array.isArray(c?.conteudo) ? '' : 'lista de decisões do Copom ausente',
+  sidra: c => Array.isArray(c) && c[0]?.resultados?.[0]?.series?.[0]?.serie ? '' : 'série do IBGE ausente',
+  eurostat: c => c?.dimension?.geo?.category?.index && c.dimension.time?.category?.index && c.value && Array.isArray(c.id) && Array.isArray(c.size) ? '' : 'estrutura do Eurostat ausente',
+  lpr: c => Array.isArray(c?.records) ? '' : 'lista de cotações da LPR ausente',
+  fred: coluna => t => t.split(/\r?\n/, 1)[0].trim() === 'observation_date,' + coluna ? '' : 'cabeçalho do CSV do FRED ausente',
+  'bis-divida': t => !/^\s*</.test(t) && /,20\d{2}-Q[1-4],[\d.]+,A,/.test(t) ? '' : 'CSV do BIS sem observação trimestral',
+  danmarks: t => /<Cube time="[\d-]+">\s*<Cube rate=/.test(t) ? '' : 'XML das taxas do Danmarks Nationalbank sem a taxa',
+  // páginas e trechos de página dos bancos centrais e do NBS: o conteúdo de cada uma quem confere é a leitura
+  html: t => /<[a-z][^>]*>/i.test(t) ? '' : 'página sem HTML',
+};
+const PAGINA = { texto: true, validar: FORMATOS.html };
+
+// Como pedir a resposta principal de uma fonte do catálogo: texto ou JSON, e o formato que ela tem de ter.
+function pedido(f) {
+  if (f.formato === 'fred') return { texto: true, validar: FORMATOS.fred(f.coluna) };
+  if (f.formato === 'bis-divida' || f.formato === 'danmarks') return { texto: true, validar: FORMATOS[f.formato] };
+  if (f.formato === 'copom') return { validar: FORMATOS.sgs };
+  if (['sgs', 'sidra', 'eurostat', 'lpr'].includes(f.formato)) return { validar: FORMATOS[f.formato] };
+  return PAGINA;
+}
+
+/* refresh: baixa de novo tudo o que for pedido. cache: pasta do cache (outra só nos testes). */
+export function rede({ refresh, cache = CACHE }) {
   const consultas = new Map();
   const conta = { cache: 0, rede: 0, quedas: [] };
   async function gravar(destino, dados) {
@@ -93,9 +126,9 @@ function rede({ refresh }) {
     await rename(temporario, destino);
   }
   // O nome do arquivo é o mesmo do coletor da C-11: sha256 do endereço (e do formulário, quando há POST).
-  async function carregar(url, texto, formulario) {
+  async function carregar(url, texto, formulario, validar) {
     const nome = createHash('sha256').update(formulario ? url + '\n' + formulario : url).digest('hex') + '.json';
-    const caminho = new URL(nome, CACHE);
+    const caminho = new URL(nome, cache);
     if (!refresh) {
       try { const salvo = JSON.parse(await readFile(caminho, 'utf8')); conta.cache++; return salvo; }
       catch (erro) { if (erro.code !== 'ENOENT') throw erro; }
@@ -105,9 +138,15 @@ function rede({ refresh }) {
     try {
       const r = await fetch(url, { signal: AbortSignal.timeout(45000), ...(formulario ? { method: 'POST', body: new URLSearchParams(formulario) } : {}) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      resposta = { url, lidoEm: hoje(), corpo: texto ? await r.text() : await r.json() };
+      let corpo;
+      try { corpo = texto ? await r.text() : await r.json(); }
+      catch { throw new Error('resposta fora do formato esperado: não é ' + (texto ? 'texto' : 'JSON')); }
+      // só entra no cache o que tem o formato esperado: uma página de manutenção com status 200 não apaga a resposta boa
+      const recusa = validar ? validar(corpo) : '';
+      if (recusa) throw new Error('resposta fora do formato esperado: ' + recusa);
+      resposta = { url, lidoEm: hoje(), corpo };
     } catch (erro) {
-      // fonte fora do ar num --refresh: fica a última resposta boa do cache (com a data em que foi lida), como no resto do build
+      // fonte fora do ar ou fora do formato num --refresh: fica a última resposta boa do cache (com a data em que foi lida), como no resto do build
       try {
         const salvo = JSON.parse(await readFile(caminho, 'utf8'));
         if (!salvo.erro) { conta.quedas.push({ url, erro: erro.message, lidoEm: salvo.lidoEm }); return salvo; }
@@ -117,9 +156,9 @@ function rede({ refresh }) {
     await gravar(caminho, resposta);
     return resposta;
   }
-  async function consultar(url, texto = false, formulario = '') {
+  async function consultar(url, { texto = false, validar = null, formulario = '' } = {}) {
     const chave = url + formulario;
-    if (!consultas.has(chave)) consultas.set(chave, carregar(url, texto, formulario));
+    if (!consultas.has(chave)) consultas.set(chave, carregar(url, texto, formulario, validar));
     const resposta = await consultas.get(chave);
     if (resposta.erro) throw Object.assign(new Error(resposta.erro), { lidoEm: resposta.lidoEm });
     return resposta;
@@ -207,12 +246,12 @@ async function lerNBS(consultar, fonte, html) {
   // Cada página reúne vários comunicados. O PIB pode estar em uma página anterior.
   for (let i = 0; i < 8 && !comunicado; i++) {
     const url = i ? new URL('index_' + i + '.html', fonte.url).href : fonte.url;
-    const lista = i ? (await consultar(url, true)).corpo : html;
+    const lista = i ? (await consultar(url, PAGINA)).corpo : html;
     comunicado = links(lista, url).find(a => criterios[fonte.indicador].test(a.titulo));
     if (!lista.includes('PressRelease') && !lista.includes('Latest Releases')) break;
   }
   if (!comunicado) throw new Error('Comunicado do NBS ausente do índice recente.');
-  const pagina = await consultar(comunicado.url, true);
+  const pagina = await consultar(comunicado.url, PAGINA);
   const texto = legivel(pagina.corpo);
   const base = { documento: comunicado.url, lidoEm: pagina.lidoEm };
   if (fonte.indicador === 'pib') {
@@ -250,8 +289,8 @@ async function blocosBNR(consultar, html, url) {
   const slug = new URL(url).pathname.slice(1);
   const ids = [...html.matchAll(/class="block-wrapper"\s+id="(\d+)"/g)].map(m => m[1]);
   if (!ids.length) throw new Error('O portal do BNR não forneceu os blocos da publicação.');
-  const blocos = await Promise.all(ids.map(bid => consultar('https://www.bnr.ro//blocks', true,
-    new URLSearchParams({ bid, currentSlug: slug, cat_id: '' }).toString())));
+  const blocos = await Promise.all(ids.map(bid => consultar('https://www.bnr.ro//blocks',
+    { ...PAGINA, formulario: new URLSearchParams({ bid, currentSlug: slug, cat_id: '' }).toString() })));
   return blocos.map(r => r.corpo).join('\n');
 }
 
@@ -260,7 +299,7 @@ async function jurosExterior(consultar, fonte, html, lidoEm) {
   const primeiraPagina = async (lista, base, teste) => {
     const a = links(lista, base).find(teste);
     if (!a) throw new Error('O índice da fonte não trouxe o comunicado esperado.');
-    const r = await consultar(a.url, true);
+    const r = await consultar(a.url, PAGINA);
     return { ...r, texto: legivel(r.corpo), documento: a.url };
   };
   let pagina;
@@ -269,7 +308,7 @@ async function jurosExterior(consultar, fonte, html, lidoEm) {
       const comunicados = links(html, fonte.url).map(a => a.url).filter(u => /pressreleases\/monetary\d{8}a\.htm$/.test(u)).sort().reverse();
       const url = comunicados.find(u => u.match(/monetary(\d{8})/)[1] <= lidoEm.replaceAll('-', ''));
       if (!url) throw new Error('Comunicado do FOMC ausente do calendário.');
-      const nota = legivel((await consultar(url, true)).corpo);
+      const nota = legivel((await consultar(url, PAGINA)).corpo);
       const m = achar(nota, /target range for the federal funds rate (?:at|to) ([\d/-]+) to ([\d/-]+) percent/i, 'Faixa-alvo não confirmada no comunicado.');
       const data = url.match(/monetary(\d{4})(\d{2})(\d{2})/);
       return { periodo: data.slice(1).join('-'), valor: fracaoFed(m[2]), min: fracaoFed(m[1]), documento: url };
@@ -278,7 +317,7 @@ async function jurosExterior(consultar, fonte, html, lidoEm) {
       const paginas = achar(html, /data-snippets='([^']+)'/, 'Listagem de decisões do BCE ausente.')[1].split(',');
       for (const caminho of paginas.slice(0, 2)) {
         const url = new URL(caminho, fonte.url).href;
-        const lista = (await consultar(url, true)).corpo;
+        const lista = (await consultar(url, PAGINA)).corpo;
         if (!lista.includes('Monetary policy decisions')) continue;
         pagina = await primeiraPagina(lista, url, a => a.titulo === 'Monetary policy decisions');
         break;
@@ -305,12 +344,12 @@ async function jurosExterior(consultar, fonte, html, lidoEm) {
     }
     case 'danmarks': {
       const x = achar(html, /<Cube time="([\d-]+)">\s*<Cube rate="([-\d,]+)"/, 'Mudança da taxa dinamarquesa não reconhecida.');
-      const noticias = (await consultar(fonte.comunicados, true)).corpo;
+      const noticias = (await consultar(fonte.comunicados, PAGINA)).corpo;
       const urls = [...new Set(noticias.match(/https:\/\/www\.nationalbanken\.dk\/en\/news-and-knowledge\/press\/archive\/\d{4}\/interest-rate-[a-z-]+-\d{2}-\d{2}-\d{4}/g) || [])];
       for (const url of urls) {
         const data = url.slice(-10).split('-').reverse().join('-');
         if (data > x[1] || x[1].slice(0, 4) - data.slice(0, 4) > 1) continue;
-        const nota = legivel((await consultar(url, true)).corpo);
+        const nota = legivel((await consultar(url, PAGINA)).corpo);
         const m = nota.match(/with effect from (\d+ \w+ \d{4})/i);
         if (m && dataISO(m[1]) === x[1]) return { valor: numero(x[2].replace(',', '.')), periodo: data, documento: url };
       }
@@ -375,8 +414,8 @@ async function ler(consultar, fonte, { corpo, lidoEm }, geo) {
     return { valor: numero(serie[chave]), periodo, lidoEm };
   }
   if (fonte.formato === 'copom') {
-    const decisoes = await consultar(fonte.decisoes);
-    const efetiva = await consultar(fonte.efetiva);
+    const decisoes = await consultar(fonte.decisoes, { validar: FORMATOS.decisoes });
+    const efetiva = await consultar(fonte.efetiva, { validar: FORMATOS.sgs });
     const corte = [lidoEm, decisoes.lidoEm, efetiva.lidoEm].sort()[0];
     const reuniao = decisoes.corpo.conteudo.filter(r => r.DataInicioVigencia?.slice(0, 10) <= corte)
       .sort((a, b) => b.DataInicioVigencia.localeCompare(a.DataInicioVigencia))[0];
@@ -438,20 +477,21 @@ const OBS_PAIS = {
 };
 const arred = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
 
-/* Coleta tudo. temA2: códigos de país do Atlas (país fora dele é ignorado, como Malta).
-   Devolve { lidoEm, porPais: { A2: { juros: {...}, ... } }, usadas (ref -> fonte do catálogo), ignorados, falhas, conta }. */
-export async function coletarRecentes({ refresh = false, temA2 } = {}) {
+/* Coleta tudo. temA2: códigos de país do Atlas (país fora dele é ignorado, como Malta). geradoEm: data da geração
+   dos dados, de onde se conta a idade de cada período (padrão: hoje). Cada indicador guarda a própria data de leitura.
+   Devolve { lidoEm (a leitura mais nova), lidoDesde (a mais antiga), porPais: { A2: { juros: {...}, ... } },
+   usadas (ref -> fonte do catálogo), ignorados, falhas, conta }. */
+export async function coletarRecentes({ refresh = false, temA2, geradoEm = hoje() } = {}) {
   const cat = JSON.parse(await readFile(CATALOGO, 'utf8'));
   await mkdir(CACHE, { recursive: true });
   const { consultar, conta } = rede({ refresh });
-  const json = new Set(['copom', 'sgs', 'sidra', 'eurostat', 'lpr']);
   const ignorados = new Set(), falhas = [], porPais = {};
   const usadas = new Map();   // ref -> fonte do catálogo (para a lista "Fontes")
   const todas = entradas(cat);
   const lidos = await Promise.all(todas.map(async ([a2, k, ref, f, geo]) => {
     if (temA2 && !temA2.has(a2)) { ignorados.add(a2); return null; }
     try {
-      const resposta = await consultar(f.url, !json.has(f.formato));
+      const resposta = await consultar(f.url, pedido(f));
       return [a2, k, ref, f, await ler(consultar, f, resposta, geo)];
     } catch (erro) {
       falhas.push(`${a2}.${k} (${f.sigla}): ${erro.message}`);
@@ -474,7 +514,9 @@ export async function coletarRecentes({ refresh = false, temA2 } = {}) {
       ...(rotulo ? { rotulo } : {}), ...(marca ? { marca } : {}), ...(obs ? { obs } : {}),
     };
     // mesmas regras do verificador: valor fora da faixa, período futuro ou velho demais fica de fora (e vai para o log)
-    const problemas = problemasRecente(k, r);
+    let problemas;
+    try { problemas = problemasRecente(k, r, geradoEm); }
+    catch (erro) { problemas = [`conferência interrompida (${erro.message})`]; }
     if (problemas.length) { falhas.push(`${a2}.${k} (${f.sigla}): ${problemas.join('; ')}`); continue; }
     (porPais[a2] ||= {})[k] = r;
     usadas.set(ref, f);
@@ -482,5 +524,5 @@ export async function coletarRecentes({ refresh = false, temA2 } = {}) {
   // cada país na ordem do perfil: juros, inflação, desemprego, PIB, dívida
   for (const a2 of Object.keys(porPais)) porPais[a2] = Object.fromEntries(RECENTES_ORDEM.filter(k => porPais[a2][k]).map(k => [k, porPais[a2][k]]));
   const datas = Object.values(porPais).flatMap(p => Object.values(p).map(r => r.lidoEm)).sort();
-  return { lidoEm: datas.at(-1) || null, porPais, usadas, ignorados: [...ignorados], falhas: falhas.sort(), conta };
+  return { lidoEm: datas.at(-1) || null, lidoDesde: datas[0] || null, porPais, usadas, ignorados: [...ignorados], falhas: falhas.sort(), conta };
 }

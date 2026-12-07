@@ -1640,19 +1640,22 @@
   function recenteHTML(p) {
     const ks = Object.keys(REC).filter(k => p.rec && p.rec[k]);
     if (!ks.length) return '';
-    const lido = D.meta.recentes && D.meta.recentes.lidoEm;
+    // cada valor guarda a própria data de leitura: no cabeçalho vai a do país (ou o intervalo), e a linha lida antes ganha a sua
+    const br = d => d.split('-').reverse().join('/');
+    const datas = ks.map(k => p.rec[k].lidoEm).filter(Boolean).sort();
+    const lido = datas.at(-1), desde = datas[0];
     const linhas = ks.map(k => {
       const r = p.rec[k], marca = recMarca(k, r.marca);
       return `<li class="rec-linha">
           <div class="rec-top"><span class="rec-rot">${esc(r.rotulo || REC[k].nome(r))}</span>
             <span class="rec-val"><b>${esc(REC[k].fmt(r))}</b>${marca ? ` <span class="rec-marca">${esc(marca)}</span>` : ''}</span></div>
-          <div class="rec-meta">${esc(recPeriodo(r))} · <a href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.fonte)}">${esc(r.orgao)}</a></div>
+          <div class="rec-meta">${esc(recPeriodo(r))} · <a href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.fonte)}">${esc(r.orgao)}</a>${r.lidoEm && r.lidoEm !== lido ? ` · lido em ${esc(br(r.lidoEm))}` : ''}</div>
           ${r.obs ? `<small class="rec-obs">${esc(r.obs)}</small>` : ''}
         </li>`;
     }).join('');
     return `<div class="rec">
         <h4 class="rec-tit">Mais recente${q('rec')}</h4>
-        <div class="rec-sub">Último dado divulgado${lido ? `, lido em ${esc(lido.split('-').reverse().join('/'))}` : ''}. O mapa e o ranking usam o ano fechado.</div>
+        <div class="rec-sub">Último dado divulgado${!lido ? '' : desde !== lido ? `, lido entre ${esc(br(desde))} e ${esc(br(lido))}` : `, lido em ${esc(br(lido))}`}. O mapa e o ranking usam o ano fechado.</div>
         <ul class="rec-lista">${linhas}</ul></div>`;
   }
 
