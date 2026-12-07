@@ -14,19 +14,24 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-## Prontas
-
 ### A-42 · Conflitos: contexto dos livros no painel
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
 O dono aprovou, na sessão de curadoria de 2026-12-05, as fontes, a lista de 20 conflitos e os campos de cada ficha. As notas tiradas de 9 livros estão no vault do Obsidian dele (`Geopolitica/Conflitos`), fora do repositório; 13 dos 20 conflitos têm nota. A proposta de formato está na pasta de notas compartilhadas das sessões (`conflitos-formato.md`, seção 4.1).
-- [ ] Depende de A-39 (PR mesclado na main).
-- [ ] Arquivo novo `atlas/data/conflitos.json`, editado à mão como o `conceitos.json`, com uma ficha por conflito da lista: nome, tipo, países, códigos do UCDP, partes, raízes (com "desde"), causa, situação com data, recursos, gargalos e minerais ligados (pelos nomes que o Atlas já usa) e leituras (autor, título, ano e capítulo).
-- [ ] Os textos de causa, raízes e situação são paráfrase própria, de duas ou três frases, a partir das notas do vault. Nenhum trecho de livro entra no repositório. Conflito sem nota fica com o texto vazio e a marca "contexto em preparação", sem preencher de memória.
-- [ ] `build-data.mjs` leva as fichas para o `data.js` e o verificador confere os campos obrigatórios e os nomes de gargalos e minerais.
-- [ ] O painel do conflito mostra o contexto, as leituras e os links para os gargalos e minerais ligados.
-- [ ] Antes do PR, um revisor de outro modelo confere por amostragem as fichas contra as notas do vault.
-- [ ] Funciona em 1280 e 375 px, sem erro no console.
+- [x] Depende de A-39 (PR mesclado na main).
+- [x] Arquivo novo `atlas/data/conflitos.json`, editado à mão como o `conceitos.json`, com uma ficha por conflito da lista: nome, tipo, países, códigos do UCDP, partes, raízes (com "desde"), causa, situação com data, recursos, gargalos e minerais ligados (pelos nomes que o Atlas já usa) e leituras (autor, título, ano e capítulo).
+- [x] Os textos de causa, raízes e situação são paráfrase própria, de duas ou três frases, a partir das notas do vault. Nenhum trecho de livro entra no repositório. Conflito sem nota fica com o texto vazio e a marca "contexto em preparação", sem preencher de memória.
+- [x] `build-data.mjs` leva as fichas para o `data.js` e o verificador confere os campos obrigatórios e os nomes de gargalos e minerais.
+- [x] O painel do conflito mostra o contexto, as leituras e os links para os gargalos e minerais ligados.
+- [x] Antes do PR, um revisor de outro modelo confere por amostragem as fichas contra as notas do vault.
+- [x] Funciona em 1280 e 375 px, sem erro no console.
+- **Branch:** `loop/a-42-conflitos-contexto` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/75
+- **Resumo:** ficha de contexto para os 20 conflitos (causa, raízes, situação segundo o autor e o ano, quem está envolvido, recursos, o que a leitura não cobre) e "Para ler", com botões para gargalos e minerais ligados; Caxemira em preparação.
+- **Como testar:** `#conflito=russia-ucrania`, `#conflito=iemen` (botão Bab el-Mandeb), `#conflito=rdc-leste` (botão Cobalto), `#conflito=caxemira`; no celular, Estreito de Taiwan e "Ver contexto e leituras".
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão, duas passadas)
 
+## Prontas
+
+_(nenhum item)_
 ## Bloqueadas
 
 _(nenhum item)_
