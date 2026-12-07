@@ -15,6 +15,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { RECENTES_ORDEM, problemasRecente } from './recentes.mjs';
+import { RECORTES, problemasConflito, mapaContornos, deslocarMes } from './conflitos.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, 'js', 'data.js');   // outro arquivo, para testar o verificador
@@ -349,20 +350,74 @@ if (orfaos.size) {
 }
 
 /* ------------------------------------------------------ conflitos e gargalos */
+/* A-41: a lista começa pelos conflitos da curadoria (com id): os 17 recortes do UCDP, com série, partes, manchas e
+   deslocados, e as tensões sem combate. Depois vêm as outras zonas por país (sem id, com a2), como antes.
+   Dos recortes se confere (tools/conflitos.mjs, problemasConflito): os números de 12 meses, a soma dos 12 meses da série
+   mensal, cada mancha dentro dos países do conflito (com tolerância), o ano de cada número e os países citados. */
 const TIPOS = ['guerra', 'conflito', 'tensao'];
-D.conflitos.forEach((c, i) => {
-  const onde = `conflito "${c.nome || i + 1}"`;
-  if (!c.nome) erro(`${onde}: sem nome`);
-  coord(onde, c);
-  if (!TIPOS.includes(c.tipo)) erro(`${onde}: tipo "${c.tipo}" desconhecido`);
-  faixa(onde, 'int', c.int, 1, 3);
-  if (c.a2 && !a2.has(c.a2)) erro(`${onde}: país "${c.a2}" não existe`);
-  if (c.manual) { if (!c.desc) erro(`${onde}: tensão manual sem descrição`); }
-  else {
-    if (!num(c.mortes)) erro(`${onde}: sem número de mortes`); else naoNeg(onde, 'mortes', c.mortes);
-    if (!Array.isArray(c.principais)) erro(`${onde}: sem lista "principais"`);
+const det = D.meta?.conflitosDet;
+let conflitosCob = null;   // linha do relatório
+{
+  const mes = /^\d{4}-(0[1-9]|1[0-2])$/, dia = /^\d{4}-\d{2}-\d{2}$/;
+  const detOk = det && mes.test(det.ate || '') && dia.test(det.lidoEm || '') && Number.isInteger(det.gedAte) && Number.isInteger(det.serieIni)
+    && det.gedAte >= det.serieIni && typeof det.gedVersao === 'string' && Array.isArray(det.candidatos) && det.candidatos.length > 0;
+  if (!detOk) erro('meta.conflitosDet ausente ou incompleto (último mês, versão e último ano do GED, arquivos de candidatos, data de leitura)');
+  // o mês corrente fica fora da janela de 12 meses
+  else if (det.ate >= det.lidoEm.slice(0, 7)) erro(`meta.conflitosDet: a janela termina em ${det.ate}, que não é anterior ao mês da leitura (${det.lidoEm})`);
+  else if (det.ate < deslocarMes(det.lidoEm.slice(0, 7), -4)) aviso(`conflitos: a janela de 12 meses termina em ${det.ate}, mais de três meses antes da leitura (${det.lidoEm})`);
+  const formas = await mapaContornos(D.paises);
+  const ids = new Set(), representados = new Map();
+  let semId = false, comNumeros = 0, manchas = 0;
+  D.conflitos.forEach((c, i) => {
+    const onde = `conflito "${c.nome || i + 1}"`;
+    if (!c.nome) erro(`${onde}: sem nome`);
+    coord(onde, c);
+    if (!TIPOS.includes(c.tipo)) erro(`${onde}: tipo "${c.tipo}" desconhecido`);
+    // 0 só no conflito com contagem abaixo de 100 mortes (a interface diz "menos de 100", não "de 100 a 999")
+    faixa(onde, 'int', c.int, c.id && c.m12 && !c.manual && c.mortes < 100 ? 0 : 1, c.id && c.m12 && !c.manual && c.mortes < 100 ? 0 : 3);
+    if (c.manual && !c.desc) erro(`${onde}: tensão manual sem descrição`);
+    if (c.id) {
+      if (semId) erro(`${onde}: conflito da lista depois de uma zona por país (a ordem da lista "Conflitos" quebrou)`);
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.id)) erro(`${onde}: id "${c.id}" fora do formato do link`);
+      if (ids.has(c.id)) erro(`${onde}: id "${c.id}" repetido`);
+      ids.add(c.id);
+      if (c.a2) erro(`${onde}: conflito da lista não leva país próprio (a2)`);
+      if (c.m12 == null) {
+        // só as tensões da curadoria ficam sem números
+        if (!c.manual || RECORTES[c.id]) erro(`${onde}: sem os números do UCDP`);
+        return;
+      }
+      comNumeros++; manchas += (c.manchas || []).length / 3;
+      if (!c.manual && c.mortes < 100) aviso(`${onde}: ${c.mortes} mortes em 12 meses, abaixo das 100 de "violência organizada"; o painel mostra "menos de 100 mortes no período"`);
+      if (detOk) for (const m of problemasConflito(c, det, x => a2.has(x), formas)) erro(`${onde}: ${m}`);
+      for (const x of c.rep || []) {
+        if (representados.has(x)) erro(`${onde}: o país ${x} já é representado por "${representados.get(x)}"`);
+        representados.set(x, c.nome);
+      }
+    } else {
+      semId = true;
+      if (!c.a2) erro(`${onde}: zona por país sem código de país`);
+      else if (!a2.has(c.a2)) erro(`${onde}: país "${c.a2}" não existe`);
+      if (c.manual) return;
+      if (!num(c.mortes)) erro(`${onde}: sem número de mortes`); else naoNeg(onde, 'mortes', c.mortes);
+      if (!Array.isArray(c.principais)) erro(`${onde}: sem lista "principais"`);
+    }
+  });
+  for (const id of Object.keys(RECORTES)) if (!ids.has(id)) erro(`o conflito "${id}", da lista aprovada, não está em ATLAS.conflitos`);
+  // o link de cada zona é o id ou o código do país: os dois não podem coincidir, e país representado não tem marcador próprio
+  for (const c of D.conflitos) if (!c.id && c.a2) {
+    if (ids.has(c.a2.toLowerCase())) erro(`zona "${c.nome}": o código do país coincide com o id de um conflito`);
+    if (representados.has(c.a2)) erro(`zona "${c.nome}": o país já é representado pelo conflito "${representados.get(c.a2)}" e não pode ter marcador próprio`);
   }
-});
+  // a ordem da lista: por mortes em 12 meses, com as tensões sem contagem no fim do grupo
+  const ordem = D.conflitos.filter(c => c.id).map(c => c.mortes == null ? -1 : c.mortes);
+  if (ordem.some((v, i) => i > 0 && v > ordem[i - 1])) erro('conflitos: a lista não está em ordem de mortes em 12 meses');
+  for (const o of ['Conflitos: mortes e mortes de civis em 12 meses', 'Conflitos: mortes por ano', 'Conflitos: partes, apoios', 'Conflitos: refugiados e deslocados']) {
+    const f = (D.meta?.fontes || []).find(x => (x.o || '').startsWith(o));
+    if (!f || !/^https:\/\//.test(f.u || '') || !Array.isArray(f.cit) || !f.cit.length || !f.lic) erro(`meta.fontes: falta a fonte "${o}…", com endereço, citação e licença`);
+  }
+  if (detOk) conflitosCob = `${comNumeros} com números do UCDP até ${det.ate} (${manchas} manchas), ${ids.size - comNumeros} tensões sem contagem, ${D.conflitos.length - ids.size} outras zonas por país; ${representados.size} países representados por um conflito`;
+}
 D.gargalos.forEach((g, i) => {
   const onde = `gargalo "${g.nome || i + 1}"`;
   if (!g.nome || !g.desc) erro(`${onde}: sem nome ou descrição`);
@@ -503,6 +558,7 @@ function finish(linhasCobertura) {
   if (linhasCobertura) console.log(`\nCobertura (países com o dado, de ${total}):\n${linhasCobertura.join('\n')}`);
   if (linhasCobertura) console.log(`\nSéries históricas (países com gráfico):\n${Object.entries(serieCob).map(([k, n]) => `  ${k.padEnd(8)} ${String(n).padStart(4)}`).join('\n')}`);
   if (linhasCobertura && produtosCob) console.log(`\nProdutos das rotas: ${produtosCob}`);
+  if (linhasCobertura && conflitosCob) console.log(`\nConflitos: ${conflitosCob}`);
   if (linhasCobertura) console.log(`\nMais recente no perfil (lido em ${D.meta?.recentes?.lidoEm || '—'}): ${D.paises.filter(p => p.rec).length} países, ${recN} valores`);
   if (avisos.length) console.log(`\n${avisos.map(a => `AVISO ${a}`).join('\n')}`);
   if (erros.length) {

@@ -39,6 +39,8 @@ jobs:
     runs-on: ubuntu-latest
     # a coleta completa levou 12 min do zero (medida em 2026-12-05); os produtos das rotas (A-40)
     # somam 6,5 min do zero (medida em 2026-12-06) e param de baixar aos 25 min (tools/produtos.mjs, ORCAMENTO_MS)
+    # os conflitos em detalhe (A-41) somam de 1 a 1,5 min do zero (medida em 2026-12-06, 76 MB da UCDP) e
+    # segundos com o cache; param de baixar aos 15 min (tools/conflitos.mjs, ORCAMENTO_MS)
     timeout-minutes: 60
     permissions:
       contents: write        # enviar a branch dados/AAAA-MM-DD
@@ -107,6 +109,7 @@ jobs:
           node --check atlas/tools/build-data.mjs
           node --check atlas/tools/check-data.mjs
           node --check atlas/tools/produtos.mjs
+          node --check atlas/tools/conflitos.mjs
           node --check tools/painel.mjs
           node --check atlas/tools/recentes.mjs
           node --check atlas/tools/resumo-dados.mjs

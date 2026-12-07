@@ -57,6 +57,7 @@
     'Operation Dudula': 'Operação Dudula', 'Tren del Llano Band': 'Bando Tren del Llano',
     'Supporters of BNP': 'Apoiadores do BNP', 'Supporters of Jamaat-e-Islami': 'Apoiadores do Jamaat-e-Islami',
     'Supporters of Awami League': 'Apoiadores da Liga Awami',
+    'Sinaloa Cartel': 'Cartel de Sinaloa', 'Kashmir insurgents': 'Insurgentes da Caxemira',
   };
   // atores com " - " no próprio nome (protegidos antes de separar os dois lados)
   const UCDP_COMPOSTO = { 'Sinaloa Cartel - Los Chapitos': 'Cartel de Sinaloa (Los Chapitos)', 'Sinaloa Cartel - Los Mayos': 'Cartel de Sinaloa (Los Mayos)',
@@ -65,7 +66,8 @@
   const UCDP_REGIAO = { 'Government': 'governo', 'Islamic State': 'Estado Islâmico', 'Balochistan': 'Baluchistão', 'Oromiya': 'Oromia',
     'Kashmir': 'Caxemira', 'Southern Lebanon': 'Sul do Líbano', 'Rojava Kurdistan': 'Curdistão (Rojava)', 'Kurdistan': 'Curdistão',
     'Ambazonia': 'Ambazônia', 'West Papua': 'Papua Ocidental', 'Northeastern Province and Coast': 'Província Nordeste e Costa',
-    'Amhara': 'Amhara', 'Arakan': 'Arakan', 'Karen': 'Karen', 'Azawad': 'Azawad', 'Patani': 'Patani', 'Suweida': 'Suweida' };
+    'Amhara': 'Amhara', 'Arakan': 'Arakan', 'Karen': 'Karen', 'Azawad': 'Azawad', 'Patani': 'Patani', 'Suweida': 'Suweida',
+    'Crimea': 'Crimeia', 'Golan Heights': 'Colinas de Golã', 'Durand line': 'Linha Durand' };
   const SIGLA = /^[A-Z0-9][A-Z0-9/-]*$/;
   // faltou(parte): chamado com cada pedaço que ficou como na fonte (só para conferir a cobertura da tabela).
   function nomeUCDP(nome, faltou = () => {}) {
@@ -222,12 +224,29 @@
   // Faixa de intensidade (mortes no período, os mesmos cortes do build-data.mjs). Não é o tipo de violência da UCDP
   // (governo, entre grupos, contra civis), que vem na A-41. A tensão vem da curadoria, sem contagem.
   const CONF_FAIXA = { guerra: '1.000 mortes ou mais no período', conflito: 'de 100 a 999 mortes no período' };
-  /* Marcador das zonas de conflito: disco achatado no chão, do tamanho da intensidade, com um anel lento só nas
-     guerras. Com "reduzir movimento", o anel não aparece. */
-  // Endereço de cada zona no link (#conflito=UA): o código do país ou, nas tensões sem país, o nome sem acento.
-  const zonaId = c => c.a2 || c.nome.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  /* A lista ATLAS.conflitos (A-41) tem dois tipos de zona:
+     - os conflitos da lista aprovada (com id): os recortes do UCDP, com série, partes, manchas e deslocados, e as tensões
+       da curadoria. O link é o id (#conflito=sudao);
+     - as outras zonas de violência, uma por país (sem id), com o painel simples. O link é o código do país (#conflito=SS).
+     O país que um conflito representa (rep) não tem zona própria: o link antigo dele (#conflito=UA) abre o conflito. */
+  const zonaId = c => c.id || c.a2;
   const ZONAS = new Map(D.conflitos.map(c => [zonaId(c), c]));
-  const zonaDoId = id => id ? ZONAS.get(id) || ZONAS.get(id.toUpperCase()) || null : null;
+  const ZONA_DO_PAIS = new Map(D.conflitos.flatMap(c => (c.rep || []).map(a2 => [a2, c])));
+  const zonaDoId = id => id ? ZONAS.get(id) || ZONAS.get(id.toLowerCase()) || ZONAS.get(id.toUpperCase()) || ZONA_DO_PAIS.get(id.toUpperCase()) || null : null;
+  // Conflitos em detalhe: último mês da janela de 12 meses, versão e último ano fechado do GED, primeiro ano da série.
+  const DET = D.meta.conflitosDet || { ate: '', gedVersao: '', gedAte: 0, serieIni: 0 };
+  const mesBR = m => `${m.slice(5, 7)}/${m.slice(0, 4)}`;   // "2026-10" -> "10/2026"
+  const mesMenos = (m, n) => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 - n, 1)).toISOString().slice(0, 7);
+  const periodoDet = () => DET.ate ? `${mesBR(mesMenos(DET.ate, 11))} a ${mesBR(DET.ate)}` : '';
+  // Manchas: uma por célula de 1 grau com 10 mortes ou mais em 12 meses ([lat, lng, mortes, ...] no data.js).
+  const MANCHAS = D.conflitos.flatMap((c, ordem) => {
+    const l = [], m = c.manchas || [];
+    for (let k = 0; k + 2 < m.length; k += 3) l.push({ c, ordem, lat: m[k], lng: m[k + 1], mortes: m[k + 2] });
+    return l;
+  });
+  // Países de cada zona: os da curadoria, os que ela representa e os outros onde houve eventos (ou o país da zona).
+  const PAISES_DA_ZONA = new Map(D.conflitos.map(c => [c, new Set(c.id ? [...(c.paises || []), ...(c.rep || []), ...(c.locais || [])] : [c.a2])]));
+  const zonaTemPais = (c, a2) => !!a2 && PAISES_DA_ZONA.get(c).has(a2);
   const FLOW_OUT = [47, 197, 146], FLOW_IN = [144, 133, 233];
 
   /* ---------------------------------------------------------------- camadas */
@@ -401,6 +420,8 @@
     cmp: null,          // a2 do país B
     show: marcadoresPadrao(),
     spin: !reduceMotion,
+    confLista: false,   // lista "Conflitos" aberta no painel das camadas (não entra no link)
+    confCheio: null,    // celular: id do conflito com o cartão aberto por inteiro (link: detalhe=1)
     rkTodos: false,     // ranking expandido (não entra no link)
     rk: null,           // indicador escolhido no próprio ranking; null = o ranking segue a camada do globo (link: ranking=)
   };
@@ -461,6 +482,32 @@
       },
     },
   };
+  AJUDA.conflitos = {
+    titulo: 'Como ler os conflitos no globo',
+    corpo: () => {
+      const f = fonteDe('Conflitos: mortes e mortes de civis em 12 meses, manchas e ano corrente'), a = fonteDe('Conflitos: refugiados e deslocados internos por país');
+      const lista = D.conflitos.filter(c => c.id), outras = D.conflitos.length - lista.length;
+      return `<h3>A lista</h3>
+        <p>São ${lista.length} conflitos escolhidos pela curadoria do Atlas: ${lista.filter(c => c.m12).length} com os números da UCDP (Universidade de Uppsala)
+          e ${lista.filter(c => !c.m12).length} tensões sem combate aberto, só com o texto da curadoria. Um conflito pode cobrir vários países, e um
+          país pode estar em mais de um.</p>
+        <h3>O marcador e as manchas</h3>
+        <p>O disco maior fica onde houve mais mortes com lugar conhecido; nas guerras (1.000 mortes ou mais em 12 meses) sai dele um anel lento. As manchas
+          pequenas mostram onde se lutou: cada uma é um quadrado de 1 grau do mapa com 10 mortes ou mais em 12 meses, maior e mais
+          forte quanto mais mortes. Aparecem no máximo 40 por conflito. Só entram mortes com lugar conhecido até a província: as que a UCDP
+          situa só no país ou numa região maior (como as estimativas do país inteiro na Ucrânia) contam no total, mas não viram mancha.
+          ${mobile.matches ? 'Tocar' : 'Clicar'} no disco ou numa mancha abre o conflito.</p>
+        <h3>Os números</h3>
+        <p>Mortes e mortes de civis somam os últimos 12 meses${DET.ate ? ` (${periodoDet()})` : ''}, pela melhor estimativa da UCDP; a faixa mostra a
+          estimativa baixa e a alta. A série por ano vem da base anual revista; o ano corrente é preliminar e pode mudar.
+          Refugiados e deslocados são totais de cada país no ACNUR e podem incluir outras causas.</p>
+        <h3>Outras zonas de violência</h3>
+        <p>${outras} países com 100 mortes ou mais em 12 meses, em que a maior parte das mortes não vem de um conflito da lista. Aparecem como
+          um ponto pequeno, com um painel simples, e o número inclui toda a violência no país. Um país pode estar aqui e também fazer parte
+          de um conflito da lista.</p>
+        <p class="c-fonte">Fontes: ${f ? fonteLink(f) : 'UCDP'}${a ? ` · ${fonteLink(a)}` : ''}</p>`;
+    },
+  };
   const q = k => {
     const c = CONCEITOS[k] || AJUDA[k];
     return c ? `<button type="button" class="q" data-q="${k}" aria-haspopup="dialog" aria-label="${AJUDA[k] && !CONCEITOS[k] ? '' : 'O que é: '}${esc(c.titulo)}">?</button>` : '';
@@ -484,6 +531,7 @@
     return `rgb(${rgb.map((v, k) => Math.round(v * 0.28 + base[k] * 0.72)).join(',')})`;
   };
   const capColor = f => {
+    if (manchaDe(f)) return capMancha(manchaDe(f));
     if (zonaDe(f)) return capZona(zonaDe(f));
     const p = byId.get(f.id), b = state.bloco && blocoById.get(state.bloco);
     // no Mapa, o território que não é país do Atlas (Kosovo, Somalilândia) também é terra
@@ -493,9 +541,10 @@
     return esmaecer(c, hex2rgb(!L().mapa && aparencia.esmaecerPara || aparencia.oceano));
   };
   // disco de zona de conflito: sem parede, só o tampo translúcido e o contorno da zona; o país segue a aparência
-  const sideColor = f => zonaDe(f) ? null : aparencia.lado;
-  const strokeColor = f => zonaDe(f) ? contornoZona(zonaDe(f)) : aparencia.contorno;
-  const altitude = f => zonaDe(f) ? altZona(f) : state.sel && state.sel.feat === f ? 0.035 : state.hover === f ? 0.018 : 0.006;
+  // a mancha não tem parede nem contorno: só o tampo
+  const sideColor = f => zonaDe(f) || manchaDe(f) ? null : aparencia.lado;
+  const strokeColor = f => manchaDe(f) ? null : zonaDe(f) ? contornoZona(zonaDe(f)) : aparencia.contorno;
+  const altitude = f => manchaDe(f) ? altMancha(manchaDe(f)) : zonaDe(f) ? altZona(f) : state.sel && state.sel.feat === f ? 0.035 : state.hover === f ? 0.018 : 0.006;
 
   /* Sem país selecionado: os maiores fluxos do mundo. Com país: os parceiros dele.
      Com uma rota aberta, as setas continuam as do país de onde ela foi aberta (state.rota.setas), e a própria rota
@@ -622,45 +671,75 @@
     `<div class="tip"><b>${esc(titulo)}</b>${linha ? `<span>${esc(linha)}</span>` : ''}${extra ? `<em>${esc(extra)}</em>` : ''}</div>`;
   const tipArco = f => tip(`${byA2.get(f.de).nome} → ${byA2.get(f.para).nome}`, `${usd(f.v)} em bens${f.ano ? ` (${f.ano})` : ''}`,
     `${f.espelho ? 'Valor de espelho, declarado pelo parceiro. ' : ''}Clique para ver a rota.`);
-  const tipConf = c => c.manual
-    ? tip(c.nome, 'Tensão sem combate aberto (curadoria manual)', c.desc)
+  const tipConf = c => c.manual && !c.m12 ? tip(c.nome, 'Tensão sem combate aberto (curadoria manual)', c.desc)
+    : c.id ? tip(`${CONF[c.tipo].nome} — ${c.nome}`, `${nf(c.mortes)} mortes em 12 meses (UCDP)`, `${mobile.matches ? 'Toque' : 'Clique'} para ver o conflito.`)
     : tip(`${CONF[c.tipo].nome} — ${c.nome}`, `${nf(c.mortes)} mortes em 12 meses (UCDP)`, c.principais.map(x => nomeUCDP(x)).join(' · '));
 
-  /* Zonas de conflito no globo. */
+  /* Zonas de conflito no globo (A-39 e A-41).
+     - Cada conflito da lista tem um marcador (disco achatado no chão, do tamanho da intensidade, com um anel lento só nas
+       guerras) na célula de mais mortes, e as manchas: um disco pequeno por célula de 1 grau com 10 mortes ou mais em
+       12 meses, maior e mais forte quanto mais mortes. Só entram mortes com lugar conhecido até a província. Na visão geral as manchas são tênues; com um conflito aberto,
+       as dele ficam fortes e as dos outros quase somem.
+     - As outras zonas (por país) têm só um ponto pequeno, sem mancha e sem anel.
+     Com "reduzir movimento", o anel não aparece. */
   // Raio do disco em graus, pela intensidade. No celular o globo é menor, então o disco cresce um pouco.
-  const raioZona = c => (0.55 + c.int * 0.45) * (mobile.matches ? 1.35 : 1);
-  // Contorno do disco: pontos a cada 10° de direção, no sentido horário (o mesmo dos países do world-atlas).
-  function circuloGeo(lat, lng, raio) {
+  const raioZona = c => (c.id ? 0.55 + c.int * 0.45 : 0.5) * (mobile.matches ? 1.35 : 1);
+  // Raio da mancha em graus: de 0,2 (10 mortes) a 0,48 (6 mil ou mais), para caber na célula de 1 grau.
+  const raioMancha = m => clamp(0.2 + 0.1 * Math.log10(m.mortes / 10), 0.2, 0.48);
+  const faixaMancha = m => m.mortes >= 1000 ? 2 : m.mortes >= 100 ? 1 : 0;
+  // Contorno do disco: um ponto a cada "passo" graus de direção, no sentido horário (o mesmo dos países do world-atlas).
+  function circuloGeo(lat, lng, raio, passo = 10) {
     const r = Math.PI / 180, f1 = lat * r, l1 = lng * r, d = raio * r, anel = [];
-    for (let b = 0; b <= 360; b += 10) {
+    for (let b = 0; b <= 360; b += passo) {
       const t = b * r, f2 = Math.asin(Math.sin(f1) * Math.cos(d) + Math.cos(f1) * Math.sin(d) * Math.cos(t));
       const l2 = l1 + Math.atan2(Math.sin(t) * Math.sin(d) * Math.cos(f1), Math.cos(d) - Math.sin(f1) * Math.sin(f2));
       anel.push([l2 / r, f2 / r]);
     }
     return anel;
   }
-  // Os discos entram na camada de países (são polígonos achatados, sem parede); refeitos só quando a largura muda.
+  // Os discos e as manchas entram na camada de países (são polígonos achatados, sem parede); refeitos só quando a largura muda.
   let discos = null, discosCelular = null;
   function discosZonas() {
     if (!discos || discosCelular !== mobile.matches) {
       discosCelular = mobile.matches;
-      discos = D.conflitos.map((c, i) => ({ type: 'Feature', id: 'zona:' + zonaId(c), properties: { zona: c, ordem: i },
-        geometry: { type: 'Polygon', coordinates: [circuloGeo(c.lat, c.lng, raioZona(c))] } }));
+      // as manchas de um conflito viram até 3 desenhos (um por faixa de mortes), não um por mancha: o globo desenha
+      // dezenas de polígonos no lugar de centenas. O clique continua por mancha (conflitoNoPonto).
+      const grupos = new Map();
+      for (const m of MANCHAS) {
+        const faixa = faixaMancha(m), k = zonaId(m.c) + ':' + faixa;
+        if (!grupos.has(k)) grupos.set(k, { type: 'Feature', id: 'mancha:' + k, properties: { mancha: { c: m.c, ordem: m.ordem, faixa } }, geometry: { type: 'MultiPolygon', coordinates: [] } });
+        grupos.get(k).geometry.coordinates.push([circuloGeo(m.lat, m.lng, raioMancha(m), 30)]);
+      }
+      discos = [...grupos.values()]
+        .concat(D.conflitos.map((c, i) => ({ type: 'Feature', id: 'zona:' + zonaId(c), properties: { zona: c, ordem: i },
+          geometry: { type: 'Polygon', coordinates: [circuloGeo(c.lat, c.lng, raioZona(c))] } })));
     }
     return discos;
   }
   const zonaDe = f => f && f.properties && f.properties.zona;
+  const manchaDe = f => f && f.properties && f.properties.mancha;
   const zonaAberta = () => zonaDoId(state.conflito);
   const ehZonaAberta = c => !!state.conflito && state.conflito === zonaId(c);
   const corZona = (c, a) => `rgba(${hex2rgb(CONF[c.tipo].cor)},${a})`;
   // Disco translúcido: o país embaixo continua legível. A zona aberta no painel fica mais forte e com contorno claro.
-  const capZona = c => corZona(c, (c.tipo === 'tensao' ? 0.3 : 0.55) + (ehZonaAberta(c) ? 0.25 : 0));
+  // As outras zonas (por país) são mais discretas.
+  const capZona = c => corZona(c, (c.tipo === 'tensao' ? 0.3 : c.id ? 0.55 : 0.4) + (ehZonaAberta(c) ? 0.25 : 0));
   const contornoZona = c => ehZonaAberta(c) ? '#f0efec' : CONF[c.tipo].cor;
-  // Acima do país sob o mouse (0,018); cada disco numa altura um pouco diferente, para os vizinhos não piscarem onde se cruzam.
-  // No país selecionado (0,035), o disco sobe junto.
+  // Mancha: a opacidade cresce com as mortes da célula, em três faixas (de 10 a 99, de 100 a 999, 1.000 ou mais).
+  const capMancha = m => {
+    const f = [0.15, 0.5, 0.85][m.faixa];
+    return corZona(m.c, ehZonaAberta(m.c) ? 0.6 + 0.3 * f : state.conflito ? 0.1 + 0.08 * f : 0.24 + 0.2 * f);
+  };
+  // Alturas: as manchas logo acima do país sob o mouse (0,018), cada conflito numa altura um pouco diferente, para as de
+  // dois conflitos na mesma célula não piscarem; os marcadores acima delas e abaixo do anel (0,032).
+  // No país selecionado (0,035), o marcador e as manchas dos conflitos dele sobem junto.
   const altZona = f => {
     const c = zonaDe(f), p = state.sel && state.sel.p;
-    return p && c.a2 === p.a2 ? 0.04 : 0.02 + (f.properties.ordem % 8) * 0.0012;
+    return p && zonaTemPais(c, p.a2) ? 0.04 : 0.025 + (f.properties.ordem % 8) * 0.0007;
+  };
+  const altMancha = m => {
+    const p = state.sel && state.sel.p;
+    return p && zonaTemPais(m.c, p.a2) ? 0.0375 : 0.019 + (m.ordem % 20) * 0.0002;
   };
   // amostra do marcador (legenda e painel da zona)
   const swZona = tipo => `<i class="zona-sw" style="--rgb:${hex2rgb(CONF[tipo].cor).join(',')}" aria-hidden="true"></i>`;
@@ -735,7 +814,7 @@
     globe.pointOfView(home(), 0);
     // A dica e a mãozinha das zonas e das setas saem de ouvirDicaZona(), com a mesma regra do clique; o disco e a seta
     // ficam fora do "mouse por cima" do globe.gl, que assim continua vendo o país que está embaixo deles.
-    globe.pointerEventsFilter((obj, d) => !zonaDe(d) && obj.__globeObjType !== 'arc');
+    globe.pointerEventsFilter((obj, d) => !zonaDe(d) && !manchaDe(d) && obj.__globeObjType !== 'arc');
     ouvirDicaZona();
     ouvirToqueNoGlobo();
     addEventListener('resize', () => { globe.width(innerWidth).height(innerHeight); layoutGlobe(); });
@@ -810,11 +889,11 @@
      a zona só pega o miolo (o raio dos marcadores antigos), para o disco grande não roubar o clique nem a dica de um
      vizinho pequeno (Palestina, Ruanda, Coreia do Sul) nem de Taiwan sob o Estreito de Taiwan.
      O disco tem raio em graus. */
-  const raioMiolo = c => 0.36 + c.int * 0.1;   // o raio dos cilindros de antes, em graus
+  const raioMiolo = c => c.id ? 0.36 + c.int * 0.1 : 0.3;   // o raio dos cilindros de antes, em graus
   function conflitoNoPonto(x, y, toque, pais) {
     if (!state.show.conf || !globe) return null;
     const p = pais && byId.get(pais.id);
-    const proprio = z => !pais || (p && z.a2 && p.a2 === z.a2);
+    const proprio = z => !pais || (p && zonaTemPais(z, p.a2));
     let melhor = null, menor = Infinity;
     const c = globe.toGlobeCoords(x, y);
     if (!c) return null;
@@ -823,17 +902,34 @@
       const r = proprio(z) ? raioZona(z) + (toque ? 0.6 : 0.15) : raioMiolo(z);
       if (d <= r && d < menor) { melhor = z; menor = d; }
     }
+    if (melhor) return melhor;
+    // Sem marcador sob o ponto, valem as manchas: a mancha inteira (mais a folga do dedo) no mar ou num país do conflito;
+    // dentro de outro país, só o miolo dela.
+    for (const m of MANCHAS) {
+      if (Math.abs(c.lat - m.lat) > 1) continue;
+      const d = grausEntre(c.lat, c.lng, m.lat, m.lng), r0 = raioMancha(m);
+      if (d <= (proprio(m.c) ? r0 + (toque ? 0.3 : 0.06) : r0 * 0.5) && d < menor) { melhor = m.c; menor = d; }
+    }
     return melhor;
   }
 
   /* Painel da zona de conflito: separado do perfil do país (no computador, no painel da direita; no celular, no cartão
      sobre o globo). Fica no link como #conflito=UA (ou o nome da tensão sem país). */
   let zonaVoada = null;   // zona para onde a câmera já foi (o link aplicado de novo não refaz o voo)
+  // Para onde a câmera vai: o marcador ou, no conflito com manchas, o meio delas, mais longe quanto mais espalhadas.
+  function vistaZona(c) {
+    const m = c.manchas || [];
+    if (m.length < 6) return { lat: c.lat, lng: c.lng, altitude: alt(1.7, 2.6) };
+    let s = c.lat, n = c.lat, w = c.lng, e = c.lng;
+    for (let k = 0; k + 2 < m.length; k += 3) { s = Math.min(s, m[k]); n = Math.max(n, m[k]); w = Math.min(w, m[k + 1]); e = Math.max(e, m[k + 1]); }
+    const lat = (s + n) / 2, ext = Math.max(n - s, (e - w) * Math.cos(lat * Math.PI / 180));
+    return { lat, lng: (w + e) / 2, altitude: alt(clamp(1.2 + ext / 40, 1.5, 3), clamp(1.9 + ext / 30, 2.4, 4.2)) };
+  }
   function voarZona(c) {
     if (!globe) return;   // link aberto antes do globo carregar: o applyHash do fim da carga faz o voo
     zonaVoada = zonaId(c);
     stopSpin();
-    globe.pointOfView({ lat: c.lat, lng: c.lng, altitude: alt(1.7, 2.6) }, 900);
+    globe.pointOfView(vistaZona(c), 900);
   }
   // opts.substituir: troca a entrada do histórico (toque numa zona com o cartão já aberto)
   function abrirConflito(c, opts = {}) {
@@ -841,6 +937,7 @@
     state.sel = null;
     state.rota = null; rotaVoada = null;
     state.conflito = zonaId(c);
+    if (state.confCheio !== state.conflito) state.confCheio = null;   // outro conflito abre no cartão curto
     if (mobile.matches && !ap && tela !== 'globo') mostrarTela('globo');
     voarZona(c);
     repaint(); updateArcs(); renderRight();
@@ -863,7 +960,7 @@
     if (!r) return;
     cmpEscolhendo = null;
     state.sel = null;
-    state.conflito = null; zonaVoada = null;
+    state.conflito = null; state.confCheio = null; zonaVoada = null;
     state.rota = { de, para, setas: r.setas };
     rotaVoada = idRota(state.rota);
     if (mobile.matches && !ap && tela !== 'globo') mostrarTela('globo');
@@ -960,7 +1057,7 @@
     const on = state.show;
     globe.polygonsData(on.conf ? features.concat(discosZonas()) : features);
     // só as guerras ganham o anel lento; com "reduzir movimento", nenhum
-    globe.ringsData(on.conf && !reduceMotion ? D.conflitos.filter(c => c.tipo === 'guerra') : []);
+    globe.ringsData(on.conf && !reduceMotion ? D.conflitos.filter(c => c.tipo === 'guerra' && c.id) : []);
     globe.labelsData(on.garg ? D.gargalos : []);
     updateArcs();
   }
@@ -1024,7 +1121,7 @@
   function select(feat, opts = {}) {
     const cartao = mobile.matches && !!opts.cartao;
     cmpEscolhendo = null;
-    state.conflito = null; zonaVoada = null;   // país novo (ou nenhum) fecha o painel da zona
+    state.conflito = null; state.confCheio = null; zonaVoada = null;   // país novo (ou nenhum) fecha o painel da zona
     state.rota = null; rotaVoada = null;       // e o da rota
     if (!feat) { state.sel = null; }
     else {
@@ -1097,6 +1194,24 @@
     $('#overlays').innerHTML = OVERLAYS.map(o =>
       `<button type="button" class="row-opt" role="checkbox" aria-checked="${state.show[o.id]}" data-overlay="${o.id}"><i class="box">✓</i>${esc(o.nome)}${o.sw}</button>`).join('')
       + (mobile.matches ? `<p class="ov-ajuda">Como ler as setas das rotas${q('rotas')}</p>` : '');
+    $('#conf-lista').innerHTML = confListaHTML();
+  }
+  /* Lista "Conflitos": os 20 da lista aprovada por mortes em 12 meses (as tensões sem contagem no fim) e, depois, as outras
+     zonas de violência por país. A ordem já vem do data.js. Cada linha abre o painel do conflito. */
+  function confListaHTML() {
+    const aberta = state.confLista;
+    const botao = `<button type="button" class="row-opt conf-abrir" data-conf-lista aria-expanded="${aberta}"${aberta ? ' aria-controls="conf-itens"' : ''}>
+      <span class="nome">${aberta ? 'Fechar a lista' : 'Ver a lista, por mortes'}</span><i class="conf-seta" aria-hidden="true">${aberta ? '▴' : '▾'}</i></button>`;
+    if (!aberta) return botao;
+    const linha = c => `<li><button type="button" class="conf-item" data-conflito="${esc(zonaId(c))}">${swZona(c.tipo)}<span class="nome">${esc(c.nome)}</span>
+      <span class="num">${c.mortes != null ? nf(c.mortes) : 'tensão'}</span></button></li>`;
+    const lista = D.conflitos.filter(c => c.id), outras = D.conflitos.filter(c => !c.id);
+    return `${botao}<div id="conf-itens">
+      <p class="conf-nota">Mortes em 12 meses${DET.ate ? ` (${periodoDet()})` : ''}, UCDP${q('conflitos')}</p>
+      <ol class="conf-ol">${lista.map(linha).join('')}</ol>
+      ${outras.length ? `<h3 class="conf-grupo">Outras zonas de violência</h3>
+      <p class="conf-nota">Países em que a maior parte das mortes não vem de um conflito da lista. O número inclui toda a violência no país (${esc(D.meta.conflitosPeriodo)}).</p>
+      <ol class="conf-ol">${outras.map(linha).join('')}</ol>` : ''}</div>`;
   }
 
   /* ---------------------------------------------------------------- legenda */
@@ -1129,7 +1244,8 @@
       ${semDados}</div>`;
     if (state.show.conf) {
       html += `<span class="lg-sep"></span><div class="lg-block">${Object.keys(CONF).map(k =>
-        `<span class="lg-item">${swZona(k)}${CONF[k].leg}</span>`).join('')}${q('conf')}</div>`;
+        `<span class="lg-item">${swZona(k)}${CONF[k].leg}</span>`).join('')}
+        <span class="lg-item"><i class="mancha-sw" aria-hidden="true"></i>mancha: onde se lutou</span>${q('conflitos')}</div>`;
     }
     if (state.show.flux) {
       // o "?" explica a cor de cada ponta, a espessura, quais setas aparecem e que seta ausente não é "não exporta"
@@ -1797,10 +1913,130 @@
   });
 
   /* Conteúdo do painel da zona de conflito. cartao: versão curta, no cartão do celular (o "?" e as notas ficam de fora).
-     Só mostra o que está no data.js: tipo, mortes e eventos (UCDP) ou o texto da curadoria, com período e fonte. */
+     Só mostra o que está no data.js. Conflito da lista com números: conflitoHTML. Tensão sem contagem e zona por país:
+     o painel simples, com o tipo, as mortes e os eventos (UCDP) ou o texto da curadoria, com período e fonte. */
   const fonteDe = o => D.meta.fontes.find(f => f.o === o) || null;
   const fonteLink = f => !f ? '' : f.u ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.f)}</a>` : esc(f.f);
+  /* Painel de um conflito da lista com números (A-41). Só o que está no data.js, cada número com período ou ano e fonte.
+     modo: 'painel' (computador), 'cartao' (celular, curto) ou 'cheio' (celular, o cartão aberto por inteiro). */
+  const INCOMP = { 1: 'Disputa por território', 2: 'Disputa pelo governo', 3: 'Disputa pelo governo e por território' };
+  // tipo do conflito no Armed Conflict Dataset: 2 entre Estados, 3 um Estado contra um grupo armado, 4 o mesmo com tropas de outros Estados
+  const TIPO_ACD = { 2: 'entre Estados', 3: 'Estado contra grupo armado', 4: 'Estado contra grupo armado, com tropas de outros países' };
+  const TIPO_VIOLENCIA = { 1: 'Combate com um governo', 2: 'Entre grupos armados, sem o Estado', 3: 'Violência contra civis' };
+  // Data da UCDP pela precisão que a base informa: dia exato, mês ou só o ano.
+  const dataUCDP = (d, prec) => prec === 1 ? d.split('-').reverse().join('/') : prec === 2 || prec === 3 ? `${d.slice(5, 7)}/${d.slice(0, 4)}` : d.slice(0, 4);
+  const terUCDP = t => t.split('/').map(x => UCDP_REGIAO[x] || (paisUCDP(x) || {}).nome || x).join(' / ');
+  const ladosUCDP = l => (l || []).map(x => esc(nomeUCDP(x))).join(', ');
+  // Barras verticais, uma por ano, do primeiro ano com mortes (no mínimo os últimos 10) ao ano corrente. Os anos
+  // preliminares vão mais claros. Cor: a do meio da escala da aparência atual, como no ranking.
+  function barrasAnos(c) {
+    const fechados = DET.gedAte - DET.serieIni + 1, v = c.anual, n = v.length;
+    const primeiro = v.findIndex(x => x > 0);
+    const ini = Math.max(0, Math.min(primeiro < 0 ? n : primeiro, n - 10)), k = n - ini;
+    const W = 360, base = 100, topo = 16, passo = W / k, larg = Math.max(2, passo - 2), n1 = x => x.toFixed(1);
+    const max = Math.max(1, ...v.slice(ini)), iMax = v.indexOf(max, ini), cor = escalas().seq[3], ano = i => DET.serieIni + i;
+    let corpo = '', rotulos = '';
+    const cada = k > 22 ? 10 : 5;
+    for (let i = ini; i < n; i++) {
+      const h = v[i] > 0 ? Math.max(1.5, v[i] / max * (base - topo)) : 0, x = (i - ini) * passo, prel = i >= fechados;
+      corpo += `<rect class="ag-col${prel ? ' prel' : ''}" x="${n1(x + (passo - larg) / 2)}" y="${n1(base - h)}" width="${n1(larg)}" height="${n1(h)}" rx="1" fill="${cor}"><title>${ano(i)}${prel ? ' (preliminar)' : ''}: ${nf(v[i])} mortes</title></rect>`;
+      // rótulos do eixo: o primeiro e o último ano e os anos redondos que não ficam colados neles
+      const ponta = i === ini || i === n - 1;
+      if (ponta || (ano(i) % cada === 0 && i - ini >= 3 && n - 1 - i >= 3)) {
+        rotulos += `<text x="${n1(i === ini ? 0 : i === n - 1 ? W : x + passo / 2)}" y="${base + 15}" text-anchor="${i === ini ? 'start' : i === n - 1 ? 'end' : 'middle'}">${ano(i)}</text>`;
+      }
+    }
+    if (iMax >= 0 && v[iMax] > 0) {
+      const xm = clamp((iMax - ini) * passo + passo / 2, 26, W - 26);
+      rotulos += `<text class="ag-val" x="${n1(xm)}" y="11" text-anchor="middle">${nf(max)}</text>`;
+    }
+    const lido = `Mortes por ano em ${c.nome}, de ${ano(ini)} a ${ano(n - 1)}: ${v.slice(ini).map((x, j) => `${ano(ini + j)}, ${nf(x)}`).join('; ')}.`;
+    return { ini: ano(ini), fim: ano(n - 1), max, anoMax: iMax >= 0 && v[iMax] > 0 ? ano(iMax) : null,
+      svg: `<svg class="ag ag-anos" viewBox="0 0 ${W} ${base + 20}" role="img" aria-label="${esc(lido)}">${corpo}<path class="ag-eixo" d="M0 ${base + 0.5}H${W}"/>${rotulos}</svg>` };
+  }
+  function conflitoHTML(c, modo) {
+    const tipo = CONF[c.tipo], cartao = modo !== 'painel';
+    const [best, low, high] = c.m12, periodo = periodoDet();
+    const fCand = fonteDe('Conflitos: mortes e mortes de civis em 12 meses, manchas e ano corrente'), fGed = D.meta.fontes.find(f => f.o.startsWith('Conflitos: mortes por ano')),
+      fPartes = fonteDe('Conflitos: partes, apoios, início e o que se disputa'), fAcnur = fonteDe('Conflitos: refugiados e deslocados internos por país');
+    // abaixo de 100 mortes não há faixa de intensidade: o painel diz só isso
+    const rotTipo = c.manual ? `Tensão${best < 100 ? ', com menos de 100 mortes no período' : ''}` : best < 100 ? 'Menos de 100 mortes no período' : `Intensidade: ${esc(tipo.nome.toLowerCase())}`;
+    const fonteCurta = (f, rotulo) => f && f.u ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">${rotulo}</a>` : rotulo;
+    const paises = (c.paises || []).map(a2 => byA2.get(a2)).filter(Boolean);
+    const curadoria = c.manual ? `<p class="zona-desc">${esc(c.desc)}</p>
+      <p class="zona-curadoria"><span class="zona-marca">Curadoria manual</span><span>Texto da curadoria do Atlas. Os números abaixo são da UCDP.</span></p>` : '';
+    if (modo === 'cartao') {
+      return `<div class="mc-head"><div class="mc-nome"><h2>${esc(c.nome)}</h2><div class="sub zona-tipo">${swZona(c.tipo)}${rotTipo}</div></div>
+          <button type="button" class="mc-fechar" data-mc-fechar title="Fechar (Esc)" aria-label="Fechar o conflito: ${esc(c.nome)}">✕</button></div>
+        ${c.manual ? `<p class="mc-linha">${esc(c.desc)}</p>` : ''}
+        <p class="mc-linha"><b>${nf(best)}</b> mortes em 12 meses, <b>${nf(c.civis)}</b> de civis</p>
+        <p class="zona-fonte">${periodo} · UCDP (Uppsala), dados preliminares</p>
+        <button type="button" class="btn mc-perfil" data-conf-cheio="1" aria-expanded="false">Ver tudo: série, partes e deslocados</button>`;
+    }
+    const head = cartao
+      ? `<div class="mc-head conf-cheio"><div class="mc-nome"><h2>${esc(c.nome)}</h2><div class="sub zona-tipo">${swZona(c.tipo)}${rotTipo}</div></div>
+          <button type="button" class="mc-fechar" data-mc-fechar title="Fechar (Esc)" aria-label="Fechar o conflito: ${esc(c.nome)}">✕</button></div>`
+      : `<div class="p-head"><div><h2>${esc(c.nome)}</h2><div class="sub">${c.manual ? 'Tensão' : 'Conflito armado'}</div></div>
+          <button type="button" class="p-close" data-close title="Fechar (Esc)" aria-label="Fechar">✕</button></div>
+        <p class="zona-tipo">${swZona(c.tipo)}<span><b>${rotTipo}</b>${c.manual || best < 100 ? '' : ` (${CONF_FAIXA[c.tipo]})`}</span></p>`;
+
+    /* --- últimos 12 meses. A faixa só aparece com as três estimativas em ordem (no Hezbollah a baixa passa da melhor). */
+    const faixa = low <= best && best <= high && low < high;
+    const u = c.unilateral, ator = u && u.ator ? nomeUCDP(u.ator) : '';
+    const doze = `<div class="sec"><h3>Últimos 12 meses <span class="yr">${periodo}</span>${q('conf')}</h3>
+        <div class="tiles"><div class="tile"><div class="k">Mortes</div><div class="v">${nf(best)}</div>${faixa ? `<div class="fech" title="Da estimativa baixa à alta da UCDP">de ${nf(low)} a ${nf(high)}</div>` : ''}</div>
+          <div class="tile"><div class="k">Mortes de civis</div><div class="v">${nf(c.civis)}</div></div></div>
+        ${(c.sobre || []).map(([id, n]) => { const o = ZONAS.get(id); return o ? `<p class="note">Das ${nf(best)} mortes deste conflito, ${nf(n)} também contam no conflito ${esc(o.nome)}.</p>` : ''; }).join('')}
+        <p class="zona-fonte">${periodo} · ${fonteCurta(fCand, 'UCDP (Uppsala)')}, dados preliminares</p>
+        ${c.nota ? `<p class="note">${esc(c.nota)}</p>` : ''}
+        ${u ? `<div class="conf-aparte"><b>Violência do governo contra civis</b>
+          <span><b>${nf(u.m12[0])}</b> mortes${ator ? ` · ${esc(ator)} contra civis` : ''}</span>
+          <small>Contada à parte: não entra nas mortes do conflito, nas manchas nem na ordem da lista. ${periodo} · ${fonteCurta(fCand, 'UCDP (Uppsala)')}, dados preliminares</small></div>` : ''}</div>`;
+
+    /* --- série por ano */
+    const g = barrasAnos(c), fechados = DET.gedAte - DET.serieIni + 1, prel = c.anual.slice(fechados).map((x, j) => [DET.gedAte + 1 + j, x]);
+    const serie = `<div class="sec"><h3>Mortes por ano <span class="yr">${g.ini} a ${g.fim}</span></h3>
+        ${g.svg}
+        <p class="sub2">${g.anoMax != null ? `Ano com mais mortes: <b>${g.anoMax}</b>, com ${nf(g.max)}.` : ''}${prel.map(([a, x], j) => ` ${a}${j === prel.length - 1 ? `, até ${mesBR(DET.ate)}` : ''}: <b>${nf(x)}</b> (preliminar).`).join('')}</p>
+        <p class="zona-fonte">${g.ini} a ${DET.gedAte} · ${fonteCurta(fGed, 'UCDP GED')} · ${DET.gedAte + 1} em diante: preliminar (barra clara)</p>
+        ${c.notaSerie ? `<p class="note">${esc(c.notaSerie)}</p>` : ''}</div>`;
+
+    /* --- partes: uma linha por registro da UCDP (cada código do conflito) */
+    const anoPartes = Math.max(0, ...(c.partes || []).map(p => p.ano));   // o ano vai uma vez, na linha da fonte; na parte, só se for outro
+    const itens = (c.partes || []).map(p => {
+      const titulo = p.v === 3 ? `${ladosUCDP(p.a)} contra civis` : `${ladosUCDP(p.a)} × ${ladosUCDP(p.b)}`;
+      const det = [p.v === 1 ? esc(INCOMP[p.inc] || '') + (p.ter ? `: ${esc(terUCDP(p.ter))}` : '') : TIPO_VIOLENCIA[p.v]];
+      if (p.v === 1 && TIPO_ACD[p.tipo]) det.push(TIPO_ACD[p.tipo]);
+      if (p.ini) det.push(`início em ${dataUCDP(p.ini, p.pi)}`);
+      if (p.ep && p.ep !== p.ini) det.push(`episódio atual desde ${dataUCDP(p.ep, p.pe)}`);
+      const apoios = [[p.a, p.aa], [p.b, p.ab]].filter(([, s]) => s && s.length)
+        .map(([quem, s]) => `<span>Apoio com tropas, do lado de ${ladosUCDP(quem)}: ${ladosUCDP(s)}</span>`).join('');
+      return `<li><b>${titulo}</b><span>${det.filter(Boolean).join(' · ')}</span>${apoios}${p.ano !== anoPartes ? `<small>Situação em ${p.ano}</small>` : ''}</li>`;
+    });
+    const semNome = (c.semPartes || []).filter(s => /XXX\d/.test(s[2]));
+    for (const s of (c.semPartes || []).filter(x => !semNome.includes(x))) {
+      itens.push(`<li><b>${esc(nomeUCDP(s[2]))}</b><span>${TIPO_VIOLENCIA[s[1]]}</span><small>Ainda sem partes e início na base anual da UCDP</small></li>`);
+    }
+    const partes = itens.length || semNome.length ? `<div class="sec"><h3>Partes e o que se disputa</h3>
+        ${itens.length ? `<ul class="zona-partes conf-partes">${itens.join('')}</ul>` : ''}
+        ${semNome.length ? `<p class="sub2">${itens.length ? 'Entram também' : 'Entram'} ${semNome.length === 1 ? 'um registro' : `${semNome.length} registros`} em que a UCDP não identifica o grupo armado.</p>` : ''}
+        <p class="zona-fonte">${anoPartes ? `Situação em ${anoPartes} · ` : ''}${fonteCurta(fPartes, 'UCDP (Uppsala)')}</p></div>` : '';
+
+    /* --- refugiados e deslocados: totais de cada país, sem somar */
+    const num = x => x == null ? 'sem dado' : x === 0 ? '0 na base do ACNUR' : nf(x);
+    const desl = (c.desl || []).length ? `<div class="sec"><h3>Refugiados e deslocados, por país</h3>
+        <ul class="conf-desl">${c.desl.map(([a2, ano, ref, idp]) => `<li><b>${esc((byA2.get(a2) || {}).nome || a2)} <span class="yr">${ano}</span></b>
+          <span>Refugiados: <b>${num(ref)}</b> · Deslocados internos: <b>${num(idp)}</b></span>${a2 === 'PS' ? '<small>O ACNUR não inclui os refugiados registrados na UNRWA nem os deslocados internos de Gaza.</small>' : ''}</li>`).join('')}</ul>
+        <p class="zona-fonte">Totais de cada país, por qualquer causa · ${fonteCurta(fAcnur, 'ACNUR')}</p></div>` : '';
+
+    const perfis = paises.map(p => `<button type="button" class="btn${cartao ? ' mc-perfil' : ''}" data-zona-pais="${p.a2}">Ver o perfil do país: ${esc(p.nome)}</button>`).join('');
+    const acoes = cartao ? `<div class="zona-acoes">${perfis}<button type="button" class="btn btn-sec mc-perfil" data-conf-cheio="0" aria-expanded="true">Recolher</button></div>`
+      : `<div class="zona-acoes">${perfis}<button type="button" class="btn btn-sec" data-close>Voltar ao globo</button></div>`;
+    return head + curadoria + doze + serie + partes + desl + acoes;
+  }
   function zonaHTML(c, cartao) {
+    // conflito da lista com números: painel completo (no celular, o cartão curto ou aberto por inteiro)
+    if (c.id && c.m12) return conflitoHTML(c, !cartao ? 'painel' : state.confCheio === c.id ? 'cheio' : 'cartao');
     const p = c.a2 && byA2.get(c.a2), tipo = CONF[c.tipo];
     const flag = p ? `<img src="https://flagcdn.com/w80/${p.a2.toLowerCase()}.png" alt="" onerror="this.remove()">` : '';
     const intensidade = esc(tipo.nome.toLowerCase());
@@ -2053,6 +2289,17 @@
     syncHash();
     $('#right [data-mobile-voltar]')?.focus({ preventScroll: true });
   }
+  // Conflito no cartão: abre por inteiro (série, partes, deslocados) ou recolhe. Fica no link (detalhe=1), sem entrada nova no histórico.
+  function abrirCartaoCheio(abrir) {
+    const z = zonaDoId(state.conflito);
+    state.confCheio = abrir && z && z.m12 ? state.conflito : null;
+    renderCartao();
+    const box = $('#mobile-cartao');
+    box.scrollTop = 0;
+    layoutGlobe();
+    syncHash(true);
+    box.querySelector(abrir ? '.mc-fechar' : '[data-conf-cheio]')?.focus({ preventScroll: true });
+  }
   // Fechar: desfaz a seleção e devolve o globo à visão geral.
   function fecharCartao() {
     select(null);
@@ -2095,6 +2342,7 @@
       $('#mobile-cartao').addEventListener('click', e => {
         const zp = e.target.closest('[data-zona-pais],[data-rota-pais]');
         if (zp) abrirPaisDaZona(zp.dataset.zonaPais || zp.dataset.rotaPais);
+        else if (e.target.closest('[data-conf-cheio]')) abrirCartaoCheio(e.target.closest('[data-conf-cheio]').dataset.confCheio === '1');
         else if (e.target.closest('[data-mc-perfil]')) abrirPerfil();
         else if (e.target.closest('[data-mc-fechar]')) fecharCartao();
       });
@@ -2210,7 +2458,10 @@
   function renderFontes() {
     $('#fontes').innerHTML = `${mobile.matches ? voltarHTML : ''}<h2>Fontes dos dados</h2>
       <p class="sub">Coletados em ${esc(D.meta.geradoEm.split('-').reverse().join('/'))}. Conflitos: ${esc(D.meta.conflitosPeriodo)}.</p>
-      <ul>${D.meta.fontes.map(f => `<li><b>${esc(f.o)}</b><span>${f.u ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.f)}</a>` : esc(f.f)}</span></li>`).join('')}</ul>`;
+      <ul>${D.meta.fontes.map(f => `<li><b>${esc(f.o)}</b><span>${f.u ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.f)}</a>` : esc(f.f)}</span>${
+        f.cit ? `<small class="f-cit">${f.cit.map(esc).join(' · ')}${f.lic ? ` · Licença: ${esc(f.lic)}` : ''}</small>` : ''}${
+        f.o.startsWith('Conflitos: partes') ? `<small class="f-cit">Cada conflito da lista reúne um ou mais registros da UCDP. Códigos: ${
+          D.conflitos.filter(c => c.ucdp).map(c => `${esc(c.nome)}, ${c.ucdp.concat((c.unilateral || {}).ucdp || []).join(', ')}`).join('; ')}. Nomes de países e termos conhecidos vão em português; sigla e nome próprio de grupo ficam como na fonte.</small>` : ''}</li>`).join('')}</ul>`;
   }
 
   /* ------------------------------------------------------ cartão para redes */
@@ -2608,7 +2859,10 @@
   function hashNow(telaDoDesktop = null, territorioDesktop = null) {
     const q = [], p = state.sel && state.sel.p;
     if (p) q.push('pais=' + p.a2);
-    else if (state.conflito) q.push('conflito=' + encodeURIComponent(state.conflito));   // painel da zona (no celular, o cartão sobre o globo)
+    else if (state.conflito) {   // painel da zona (no celular, o cartão sobre o globo; detalhe=1: o cartão aberto por inteiro)
+      q.push('conflito=' + encodeURIComponent(state.conflito));
+      if (mobile.matches && state.confCheio === state.conflito && (zonaDoId(state.conflito) || {}).m12) q.push('detalhe=1');
+    }
     else if (state.rota) {   // painel da rota (no celular, o cartão sobre o globo); setas: de que país eram as setas no globo
       q.push(`rota=${state.rota.de}-${state.rota.para}`);
       if (state.rota.setas) q.push('setas=' + state.rota.setas);
@@ -2692,6 +2946,7 @@
       // depois do select, que fecha a zona; com as zonas desligadas no link, o painel não abre
       const zona = zonaPedida && state.show.conf ? zonaPedida : null;
       state.conflito = zona ? zonaId(zona) : null;
+      state.confCheio = zona && zona.m12 && mobile.matches && q.get('detalhe') === '1' ? zonaId(zona) : null;
       if (!zona) zonaVoada = null;
       state.rota = !zona && rotaPedida ? rotaPedida : null;
       if (!state.rota) rotaVoada = null;
@@ -2752,8 +3007,22 @@
   });
 
   $('#left').addEventListener('click', e => {
-    const b = e.target.closest('[data-layer],[data-overlay],[data-mineral],[data-etapa]');
+    const b = e.target.closest('[data-layer],[data-overlay],[data-mineral],[data-etapa],[data-conf-lista],[data-conflito]');
     if (!b || b.disabled) return;
+    if (b.hasAttribute('data-conf-lista')) {
+      state.confLista = !state.confLista;
+      renderLeft();
+      $('#left [data-conf-lista]')?.focus({ preventScroll: true });   // o painel foi redesenhado: o foco volta ao botão
+      return;
+    }
+    if (b.dataset.conflito) {
+      // a linha da lista abre o painel do conflito; com as zonas desligadas, liga de novo (sem elas o painel não abre)
+      const zona = zonaDoId(b.dataset.conflito);
+      if (!zona) return;
+      if (!state.show.conf) { state.show.conf = true; renderLeft(); renderLegend(); updateOverlays(); }
+      abrirConflito(zona);
+      return;
+    }
     // mineral: a camada da etapa escolhida (ou a única que ele tem)
     const alvo = b.dataset.mineral ? (camadaMineral(b.dataset.mineral, etapaPref) || LAYERS.find(l => l.mineral === b.dataset.mineral)).id
       : b.dataset.layer;
@@ -2772,7 +3041,7 @@
     } else {
       state.show[b.dataset.overlay] = !state.show[b.dataset.overlay];
       // desligar as zonas fecha o painel da zona aberta
-      if (!state.show.conf && state.conflito) { state.conflito = null; zonaVoada = null; repaint(); renderRight(); }
+      if (!state.show.conf && state.conflito) { state.conflito = null; state.confCheio = null; zonaVoada = null; repaint(); renderRight(); }
       renderLeft(); renderLegend(); updateOverlays();
       syncHash();
     }
@@ -3196,7 +3465,7 @@
     if (!passos) { apAviso('A história é inválida ou não tem passos válidos.'); return false; }
 
     // como estava antes, para voltar igual ao sair
-    const antes = { bloco: state.bloco, layer: state.layer, sel: state.sel, conflito: state.conflito, rota: state.rota, tab: state.tab, cmp: state.cmp, show: { ...state.show }, spin: state.spin,
+    const antes = { bloco: state.bloco, layer: state.layer, sel: state.sel, conflito: state.conflito, confCheio: state.confCheio, rota: state.rota, tab: state.tab, cmp: state.cmp, show: { ...state.show }, spin: state.spin,
       rkTodos: state.rkTodos, rk: state.rk, pov: globe.pointOfView(), hash: semHistoria(location.hash), foco: document.activeElement };
     fecharLista(); campo.blur(); apMsg.hidden = true;
     if (!apBox.firstChild) {
@@ -3237,7 +3506,7 @@
       if (restaurar) {
         state.layer = a.layer; state.rk = a.rk; state.show = a.show; state.rkTodos = a.rkTodos; state.bloco = a.bloco;
         select(a.sel ? a.sel.feat : null, { fly: false });
-        state.conflito = a.conflito; zonaVoada = a.conflito;   // a zona aberta antes da história volta, sem voo (a câmera volta abaixo)
+        state.conflito = a.conflito; state.confCheio = a.conflito ? a.confCheio : null; zonaVoada = a.conflito;   // a zona aberta antes da história volta, sem voo (a câmera volta abaixo)
         state.rota = a.rota; rotaVoada = idRota(a.rota);       // a rota também
         state.tab = a.tab; state.cmp = a.cmp;
         renderLeft(); renderLegend(); renderRight(); repaint(); updateOverlays();
@@ -3424,5 +3693,6 @@
   }).then(applyHash);   // com o globo pronto: destaca o país do link e voa até ele
   addEventListener('popstate', applyHash);
 
-  window.__atlas = { state, select: selectA2, setLayer, setRanking, apresentar, cartao, entregarCartao, paisNoPonto, paisEm, abrirRota, arcoNoPonto };   // atalho para depurar no console
+  window.__atlas = { state, select: selectA2, setLayer, setRanking, apresentar, cartao, entregarCartao, paisNoPonto, paisEm, abrirRota, arcoNoPonto,
+    abrirConflito: id => { const z = zonaDoId(id); if (z) abrirConflito(z); return !!z; }, zonaHTML: (id, cartao) => zonaHTML(zonaDoId(id), !!cartao) };   // atalho para depurar no console
 })();
