@@ -32,6 +32,7 @@ O dono aprovou, na sessão de curadoria de 2026-12-05, as fontes, a lista de 20 
 ## Prontas
 
 _(nenhum item)_
+
 ## Bloqueadas
 
 _(nenhum item)_
