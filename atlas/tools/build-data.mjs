@@ -34,6 +34,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { coletarRecentes, RECENTES_ORDEM } from './recentes.mjs';
 import { coletarProdutos, produtosJS, FONTE_PRODUTOS, WITS_ALIAS } from './produtos.mjs';
+import { coletarConflitos, listaConflitos } from './conflitos.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(ROOT, 'data', 'cache');
@@ -970,7 +971,15 @@ async function main() {
 
   /* --- curadoria manual */
   for (const p of paises) if (manual.empresas[p.a2]) p.emp = manual.empresas[p.a2];
-  for (const t of manual.tensoes) conflitos.push({ ...t, tipo: 'tensao', manual: true });
+
+  /* --- conflitos em detalhe (A-41): os 17 recortes da curadoria com série, partes, manchas e deslocados (UCDP e ACNUR),
+         mais as tensões da curadoria. O país que um conflito representa sai da lista por país; os outros ficam no fim.
+         Fonte que falha fica com a resposta anterior; sem ela, o build para (tools/conflitos.mjs). */
+  const det = await coletarConflitos({ paises, refresh: REFRESH, cacheDir: path.join(CACHE, 'conflitos'), log });
+  quedas.push(...det.quedas);
+  const zonasPais = conflitos.splice(0);
+  conflitos.push(...listaConflitos({ det, zonas: zonasPais, tensoes: manual.tensoes, paises }));
+  log(`Conflitos: ${conflitos.filter(c => c.id).length} na lista (${conflitos.filter(c => c.rep).map(c => c.rep.length).reduce((a, b) => a + b, 0)} países representados por eles), ${conflitos.filter(c => !c.id).length} outras zonas por país`);
 
   /* --- energia: produção e consumo (Energy Institute), eletricidade (Ember) */
   const energia = await loadEnergy();
@@ -1160,6 +1169,7 @@ async function main() {
   const meta = {
     geradoEm: HOJE,
     conflitosPeriodo: ucdp.periodo,
+    conflitosDet: det.meta,   // conflitos em detalhe: último mês, versão do GED, arquivos de candidatos e data de leitura
     onu: { ano: unga.ano, escala: ALIN_ESCALA },
     weo: { publicado: weo.publicado, edicao: weoEdicao },
     serie: { ini: SERIE_INI, weoPublicado: weoS.publicado, ajustes: Object.entries(ajustes).flatMap(([k, l]) => l.map(x => `${k} ${x}`)) },
@@ -1174,6 +1184,7 @@ async function main() {
       { o: 'Rotas de comércio: parte de cada rota nas exportações da origem', f: 'UN Comtrade, via WITS (Banco Mundial): o valor que o exportador declara para o parceiro dividido pelo total que ele declara para o mundo, no mesmo ano', u: 'https://wits.worldbank.org/' },
       FONTE_PRODUTOS,
       { o: 'Zonas de conflito', f: 'UCDP Candidate Events Dataset (Uppsala)', u: 'https://ucdp.uu.se/downloads/' },
+      ...det.fontes,
       { o: 'Regime político e índice de democracia eleitoral', f: 'V-Dem (Varieties of Democracy), via Our World in Data', u: 'https://ourworldindata.org/grapher/political-regime' },
       { o: 'Religião predominante', f: 'Pew Research Center, via Our World in Data', u: 'https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation' },
       { o: 'Chefe de governo e partido', f: 'Wikidata', u: 'https://www.wikidata.org/' },

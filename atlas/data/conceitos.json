@@ -245,7 +245,7 @@
   "conf": {
     "titulo": "Violência organizada",
     "oQueMede": "Mortes em violência organizada no país nos últimos 12 meses: combates com um governo, combates entre grupos armados e ataques contra civis. Cada evento é um incidente com pelo menos uma morte, em local e data definidos.",
-    "comoLer": "O Atlas soma a estimativa mais confiável de mortes de cada evento. De 11/2025 a 10/2026, a Ucrânia teve 94.099 mortes em 3.842 eventos. No globo, a zona aparece a partir de 100 mortes e vira guerra a partir de 1.000.",
+    "comoLer": "O Atlas soma a estimativa mais confiável de mortes de cada evento. A lista Conflitos ordena os conflitos por mortes em 12 meses; é guerra a partir de 1.000. No globo, cada um tem um marcador e manchas onde houve 10 mortes ou mais com lugar conhecido. Outros países aparecem a partir de 100 mortes.",
     "limites": "São dados preliminares, publicados todo mês: eventos podem sair ou mudar na versão anual. Violência sem grupo organizado, como crime comum isolado, fica de fora. O perfil só mostra países com 25 mortes ou mais no período.",
     "fonte": {
       "nome": "UCDP Candidate Events Dataset (Universidade de Uppsala)",

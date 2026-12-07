@@ -54,6 +54,7 @@ function semDatas(A) {
   const c = JSON.parse(JSON.stringify(A));
   if (c.meta) {
     delete c.meta.geradoEm; delete c.meta.wikidataEm; delete c.meta.recentes;
+    if (c.meta.conflitosDet) delete c.meta.conflitosDet.lidoEm;
     for (const f of c.meta.fontes || []) if (typeof f.f === 'string') f.f = f.f.replace(/Lido em \d{2}\/\d{2}\/\d{4}/g, 'Lido em —');
   }
   for (const p of c.paises || []) for (const r of Object.values(p.rec || {})) if (r && typeof r === 'object') delete r.lidoEm;
@@ -125,7 +126,7 @@ const GRUPOS = [
   ...Object.values(REC_NOME).map(n => `Mais recente: ${n}`),
   ...Object.values(SERIE_NOME).map(n => `Série histórica: ${n}`),
   'Identificação do país (nome, região, posição)', 'Outros dados por país',
-  'Rotas de comércio (maiores fluxos)', 'Rotas de comércio: o que passa em cada rota', 'Zonas de conflito', 'Referências e lista de fontes', 'Curadoria manual e categorias',
+  'Rotas de comércio (maiores fluxos)', 'Rotas de comércio: o que passa em cada rota', 'Conflitos (lista, com série, partes e manchas)', 'Zonas de conflito', 'Referências e lista de fontes', 'Curadoria manual e categorias',
 ];
 const ordemGrupo = g => { const i = GRUPOS.indexOf(g); return i < 0 ? GRUPOS.length : i; };
 
@@ -200,7 +201,9 @@ function unidadesGerais(A) {
   const u = new Map();
   const add = (chave, grupo, valor, mostra = 'revisto') => u.set(chave, { grupo, v: canon(valor), mostra });
   for (const f of A.fluxos || []) add(`fluxo.${f.de}>${f.para}`, 'Rotas de comércio (maiores fluxos)', f, `${nomeDe(f.de)} → ${nomeDe(f.para)}: ${bi(f.v)} (${f.ano})`);
-  for (const c of A.conflitos || []) add(`conflito.${c.a2}|${c.nome}`, 'Zonas de conflito', c, `${c.nome}: ${nf(c.mortes, 0)} mortes`);
+  // conflitos da lista (A-41, com id) e zonas por país (com a2); as tensões da curadoria não têm contagem
+  for (const c of A.conflitos || []) add(`conflito.${c.id || c.a2}|${c.nome}`, c.id ? 'Conflitos (lista, com série, partes e manchas)' : 'Zonas de conflito', c,
+    c.mortes != null ? `${c.nome}: ${nf(c.mortes, 0)} mortes em 12 meses` : `${c.nome}: tensão sem contagem`);
   const m = semDatas({ meta: A.meta || {} }).meta;
   for (const [k, v] of Object.entries(m)) {
     if (k === 'fontes') for (const f of v || []) add(`fonte.${f.o}`, 'Referências e lista de fontes', f);
