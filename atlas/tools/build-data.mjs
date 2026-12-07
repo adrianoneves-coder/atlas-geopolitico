@@ -135,9 +135,7 @@ async function loadCountries() {
     if (c.cca2 === 'AQ') continue;          // Antártida
     paises.push({ id: g.id, a2: c.cca2, a3: c.cca3, nome: NOMES[c.cca2] || pt.of(c.cca2) || g.name, lat: c.latlng[0], lng: c.latlng[1], regiao: c.sub || c.region, ano: {} });
   }
-  const nameIdx = new Map();
-  for (const c of wc) for (const n of c.names) if (n && n.length > 3) nameIdx.set(n.toLowerCase(), c.cca3);
-  return { paises, nameIdx };
+  return { paises };
 }
 
 /* ------------------------------------------------------------ 2. Banco Mundial */
@@ -740,7 +738,7 @@ function fontesMinerais(mn) {
 /* ==================================================================== main */
 async function main() {
   await fs.mkdir(CACHE, { recursive: true });
-  const { paises, nameIdx } = await loadCountries();
+  const { paises } = await loadCountries();
   const byA3 = new Map(paises.map(p => [p.a3, p]));
   log(`${paises.length} países no mapa`);
 
