@@ -15,7 +15,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { RECENTES_ORDEM, problemasRecente } from './recentes.mjs';
-import { RECORTES, problemasConflito, mapaContornos, deslocarMes } from './conflitos.mjs';
+import { RECORTES, problemasConflito, problemasFicha, mapaContornos, deslocarMes, FONTE_CONTEXTO } from './conflitos.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, 'js', 'data.js');   // outro arquivo, para testar o verificador
@@ -353,7 +353,10 @@ if (orfaos.size) {
 /* A-41: a lista começa pelos conflitos da curadoria (com id): os 17 recortes do UCDP, com série, partes, manchas e
    deslocados, e as tensões sem combate. Depois vêm as outras zonas por país (sem id, com a2), como antes.
    Dos recortes se confere (tools/conflitos.mjs, problemasConflito): os números de 12 meses, a soma dos 12 meses da série
-   mensal, cada mancha dentro dos países do conflito (com tolerância), o ano de cada número e os países citados. */
+   mensal, cada mancha dentro dos países do conflito (com tolerância), o ano de cada número e os países citados.
+   A-42: todo conflito da lista tem a ficha de contexto (c.ctx, de data/conflitos.json), com os campos obrigatórios, os
+   textos dentro da regra, só gargalos e minerais que o Atlas mostra e a lacuna escrita quando a leitura parou três anos
+   ou mais antes da janela do UCDP (tools/conflitos.mjs, problemasFicha). */
 const TIPOS = ['guerra', 'conflito', 'tensao'];
 const det = D.meta?.conflitosDet;
 let conflitosCob = null;   // linha do relatório
@@ -367,7 +370,8 @@ let conflitosCob = null;   // linha do relatório
   else if (det.ate < deslocarMes(det.lidoEm.slice(0, 7), -4)) aviso(`conflitos: a janela de 12 meses termina em ${det.ate}, mais de três meses antes da leitura (${det.lidoEm})`);
   const formas = await mapaContornos(D.paises);
   const ids = new Set(), representados = new Map();
-  let semId = false, comNumeros = 0, manchas = 0;
+  let semId = false, comNumeros = 0, manchas = 0, fichas = 0, emPreparacao = 0;
+  const refsFicha = { gargalos: new Set(D.gargalos.map(g => g.nome)), minerais: new Set((D.minerais?.series || []).map(s => s.mineral)), temA2: x => a2.has(x), ate: det?.ate };
   D.conflitos.forEach((c, i) => {
     const onde = `conflito "${c.nome || i + 1}"`;
     if (!c.nome) erro(`${onde}: sem nome`);
@@ -382,6 +386,11 @@ let conflitosCob = null;   // linha do relatório
       if (ids.has(c.id)) erro(`${onde}: id "${c.id}" repetido`);
       ids.add(c.id);
       if (c.a2) erro(`${onde}: conflito da lista não leva país próprio (a2)`);
+      if (!c.ctx) erro(`${onde}: sem a ficha de contexto (data/conflitos.json)`);
+      else {
+        fichas++; if (c.ctx.emPreparacao) emPreparacao++;
+        for (const m of problemasFicha(c.ctx, { conflito: c, ...refsFicha })) erro(`${onde}, ficha de contexto: ${m}`);
+      }
       if (c.m12 == null) {
         // só as tensões da curadoria ficam sem números
         if (!c.manual || RECORTES[c.id]) erro(`${onde}: sem os números do UCDP`);
@@ -398,6 +407,7 @@ let conflitosCob = null;   // linha do relatório
       semId = true;
       if (!c.a2) erro(`${onde}: zona por país sem código de país`);
       else if (!a2.has(c.a2)) erro(`${onde}: país "${c.a2}" não existe`);
+      if (c.ctx) erro(`${onde}: zona por país não leva ficha de contexto`);
       if (c.manual) return;
       if (!num(c.mortes)) erro(`${onde}: sem número de mortes`); else naoNeg(onde, 'mortes', c.mortes);
       if (!Array.isArray(c.principais)) erro(`${onde}: sem lista "principais"`);
@@ -416,7 +426,8 @@ let conflitosCob = null;   // linha do relatório
     const f = (D.meta?.fontes || []).find(x => (x.o || '').startsWith(o));
     if (!f || !/^https:\/\//.test(f.u || '') || !Array.isArray(f.cit) || !f.cit.length || !f.lic) erro(`meta.fontes: falta a fonte "${o}…", com endereço, citação e licença`);
   }
-  if (detOk) conflitosCob = `${comNumeros} com números do UCDP até ${det.ate} (${manchas} manchas), ${ids.size - comNumeros} tensões sem contagem, ${D.conflitos.length - ids.size} outras zonas por país; ${representados.size} países representados por um conflito`;
+  if (!(D.meta?.fontes || []).some(f => f.o === FONTE_CONTEXTO.o)) erro(`meta.fontes: falta a fonte "${FONTE_CONTEXTO.o}"`);
+  if (detOk) conflitosCob = `${comNumeros} com números do UCDP até ${det.ate} (${manchas} manchas), ${ids.size - comNumeros} tensões sem contagem, ${D.conflitos.length - ids.size} outras zonas por país; ${representados.size} países representados por um conflito; ${fichas} fichas de contexto (${emPreparacao} em preparação)`;
 }
 D.gargalos.forEach((g, i) => {
   const onde = `gargalo "${g.nome || i + 1}"`;

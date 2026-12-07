@@ -752,6 +752,125 @@ export function problemasConflito(c, meta, temA2, formas) {
   return erros;
 }
 
+/* ------------------------------------------------- fichas de contexto (A-42) */
+/* Curadoria em data/conflitos.json: uma ficha por conflito da lista (o mesmo id de ATLAS.conflitos), com o contexto em
+   paráfrase das leituras do dono. Entra no data.js como c.ctx, sem tocar nos campos do UCDP e do ACNUR (nome, tipo,
+   paises, ucdp e partes do conflito continuam os da coleta). Usado por build-data.mjs (aplicarFichas) e por
+   check-data.mjs (problemasFicha). Regras:
+   - causa, raizes.texto e cada situacao.texto: duas ou três frases; vazios só com emPreparacao (sem leitura ainda)
+     ou com a lacuna escrita (o que as leituras não cobrem);
+   - raizes.desde: ano ("1991") ou década ("anos 1980"), só quando a leitura diz; senão, vazio;
+   - situacao: lista; cada item com data (ano da leitura), fonte (autor) e, na ficha de vários países, o país;
+   - lacuna obrigatória quando a situação mais recente é de três anos ou mais antes do fim da janela do UCDP
+     (meta.conflitosDet.ate): a leitura parou antes do período dos números, e o painel diz o que fica de fora;
+   - gargalos: nomes de ATLAS.gargalos; minerais: chaves de data/minerais.json que têm camada no Atlas;
+   - leituras: autor, título, ano e capítulo (vazio quando a nota não traz); url só em relatório público;
+   - nada de caminho de máquina nem de citação da pasta de notas: o repositório é público. */
+// A linha da lista "Fontes" (meta.fontes) do contexto dos conflitos.
+export const FONTE_CONTEXTO = { o: 'Conflitos: contexto e leituras', f: 'Curadoria própria do Atlas, em paráfrase de livros e relatórios públicos; a lista de leituras de cada conflito fica no painel dele, em "Para ler"', u: null };
+export const TIPOS_FICHA = ['guerra entre Estados', 'guerra civil', 'Estado contra grupo armado', 'insurgência jihadista', 'crime organizado', 'tensão sem combate'];
+const CAMPOS_FICHA = ['tipo', 'paises', 'ucdp', 'partes', 'raizes', 'causa', 'situacao', 'recursos', 'gargalos', 'minerais', 'leituras', 'lacuna', 'emPreparacao'];
+// chave de minerais.json -> id do mineral nas camadas do Atlas (a mesma regra de loadMinerais: grafitaNatural -> grafita-natural)
+export const idMineral = chave => chave.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
+const frases = t => (t.match(/[.!?](?=\s|$)/g) || []).length;
+const textoOk = t => typeof t === 'string' && t.trim() === t && t.length <= 520 && (t === '' || (frases(t) >= 2 && frases(t) <= 3 && /[.!?]$/.test(t)));
+const PROIBIDO = /[A-Za-z]:\\|\/Users\/|\/home\/|obsidian|vault|\.md\b/i;
+/* Problemas de uma ficha já no formato do data.js (c.ctx). conflito: o item de ATLAS.conflitos; gargalos: nomes dos
+   gargalos do Atlas; minerais: ids dos minerais com camada; temA2: código -> existe no Atlas; ate: último mês da janela
+   do UCDP (AAAA-MM), para a regra da lacuna. Lista vazia = está sã. */
+export const ANOS_SEM_LACUNA = 3;
+export function problemasFicha(f, { conflito, gargalos, minerais, temA2, ate }) {
+  const e = [], texto = (v, onde) => { if (!textoOk(v)) e.push(`${onde}: texto fora da regra (string de duas ou três frases, até 520 caracteres)`); };
+  const lista = (v, onde) => { if (!Array.isArray(v)) { e.push(`${onde}: deveria ser uma lista`); return []; } return v; };
+  for (const k of Object.keys(f)) if (!CAMPOS_FICHA.includes(k)) e.push(`campo desconhecido "${k}"`);
+  if (!TIPOS_FICHA.includes(f.tipo)) e.push(`tipo "${f.tipo}" fora da lista (${TIPOS_FICHA.join(', ')})`);
+  const ps = lista(f.paises, 'paises');
+  if (!ps.length) e.push('sem país');
+  for (const a2 of ps) if (!temA2(a2)) e.push(`paises: "${a2}" não existe no Atlas`);
+  // os países e os códigos do conflito com números são os da lista aprovada: a ficha não pode divergir deles
+  if (conflito.paises && (ps.length !== conflito.paises.length || ps.some(a2 => !conflito.paises.includes(a2)))) e.push(`paises (${ps.join(', ')}) diferem dos do conflito (${conflito.paises.join(', ')})`);
+  const uc = lista(f.ucdp, 'ucdp');
+  if (uc.some(x => !Number.isSafeInteger(x)) || new Set(uc).size !== uc.length) e.push('ucdp: códigos inválidos ou repetidos');
+  if (conflito.m12) {
+    if (!uc.length) e.push('ucdp: conflito com números sem os códigos da lista');
+    for (const x of uc) if (!(conflito.ucdp || []).includes(x)) e.push(`ucdp: o código ${x} não está entre os do conflito`);
+  } else if (uc.length) e.push('ucdp: tensão sem contagem não leva código');
+  for (const [i, p] of lista(f.partes, 'partes').entries()) {
+    if (!p || typeof p.nome !== 'string' || !p.nome.trim() || typeof p.papel !== 'string' || !p.papel.trim() || Object.keys(p).some(k => !['nome', 'papel'].includes(k))) e.push(`partes[${i}]: precisa de nome e papel`);
+  }
+  if (!f.raizes || typeof f.raizes !== 'object') e.push('raizes ausente');
+  else {
+    if (!/^(\d{4}|anos \d{4})?$/.test(f.raizes.desde ?? '-')) e.push(`raizes.desde "${f.raizes.desde}": ano (1991), década (anos 1980) ou vazio`);
+    texto(f.raizes.texto, 'raizes.texto');
+  }
+  texto(f.causa, 'causa');
+  const sit = lista(f.situacao, 'situacao');
+  for (const [i, s] of sit.entries()) {
+    const onde = `situacao[${i}]`;
+    if (!s || typeof s !== 'object') { e.push(`${onde}: inválida`); continue; }
+    texto(s.texto, onde);
+    if (!s.texto) e.push(`${onde}: sem texto`);
+    if (!/^\d{4}$/.test(s.data || '')) e.push(`${onde}: sem data (ano da leitura, AAAA)`);
+    if (typeof s.fonte !== 'string' || !s.fonte.trim()) e.push(`${onde}: sem fonte (autor)`);
+    if (s.pais != null && !ps.includes(s.pais)) e.push(`${onde}: país "${s.pais}" fora da ficha`);
+    if (sit.length > 1 && !s.pais) e.push(`${onde}: com mais de uma situação, cada uma diz o país`);
+  }
+  for (const [i, r] of lista(f.recursos, 'recursos').entries()) if (typeof r !== 'string' || !r.trim()) e.push(`recursos[${i}]: texto vazio`);
+  for (const g of lista(f.gargalos, 'gargalos')) if (!gargalos.has(g)) e.push(`gargalos: "${g}" não é um gargalo do Atlas (${[...gargalos].join(', ')})`);
+  for (const m of lista(f.minerais, 'minerais')) if (!minerais.has(m)) e.push(`minerais: "${m}" não tem camada no Atlas (${[...minerais].join(', ')})`);
+  const leit = lista(f.leituras, 'leituras');
+  for (const [i, l] of leit.entries()) {
+    const onde = `leituras[${i}]`;
+    if (!l || typeof l.autor !== 'string' || !l.autor.trim() || typeof l.titulo !== 'string' || !l.titulo.trim()) e.push(`${onde}: sem autor ou título`);
+    else if (!Number.isInteger(l.ano) || l.ano < 1900 || l.ano > 2100) e.push(`${onde}: ano inválido`);
+    else if (typeof l.capitulo !== 'string') e.push(`${onde}: capítulo deveria ser texto (vazio quando a nota não traz)`);
+    else if (l.url != null && !/^https:\/\//.test(l.url)) e.push(`${onde}: url sem https`);
+  }
+  if (f.lacuna != null && (typeof f.lacuna !== 'string' || !f.lacuna.trim())) e.push('lacuna vazia');
+  if (f.emPreparacao != null && f.emPreparacao !== true) e.push('emPreparacao só existe como true');
+  if (f.emPreparacao) {
+    // conflito sem leitura: nenhum texto, nada ligado; o painel diz "Contexto em preparação"
+    if (f.causa || f.raizes?.texto || f.raizes?.desde || sit.length || leit.length || (f.partes || []).length || (f.recursos || []).length || (f.gargalos || []).length || (f.minerais || []).length || f.lacuna) e.push('ficha em preparação com conteúdo: os textos ficam vazios até haver leitura');
+  } else {
+    if (!leit.length) e.push('sem leitura (ficha sem leitura vai com emPreparacao)');
+    if (!sit.length) e.push('sem situação');
+    if ((!f.causa || !f.raizes?.texto) && !f.lacuna) e.push('causa ou raízes vazias sem a lacuna escrita');
+    // leitura que parou três anos ou mais antes dos números do UCDP: a ficha diz o que fica de fora
+    const ultima = Math.max(...sit.map(s => +s?.data).filter(Number.isInteger));
+    if (!/^\d{4}-\d{2}$/.test(ate || '')) e.push('sem o último mês da janela do UCDP (ate), para conferir a lacuna');
+    else if (Number.isFinite(ultima) && ultima <= +ate.slice(0, 4) - ANOS_SEM_LACUNA && !f.lacuna) e.push(`situação mais recente de ${ultima}, ${ANOS_SEM_LACUNA} anos ou mais antes da janela do UCDP (até ${ate}), sem a lacuna dizendo o que a leitura não cobre`);
+  }
+  if (PROIBIDO.test(JSON.stringify(f))) e.push('cita caminho de máquina ou a pasta de notas (o repositório é público)');
+  return e;
+}
+/* Lê as fichas de data/conflitos.json (json: o arquivo já lido) e põe cada uma em c.ctx, no conflito de mesmo id.
+   Todo conflito da lista (com id) tem de ter ficha, e o nome da ficha tem de ser o do conflito. Os minerais passam da
+   chave de minerais.json para o id da camada. Para o build com a mensagem do primeiro problema; devolve as fichas. */
+export function aplicarFichas(json, { conflitos, gargalos, minerais, temA2, ate }) {
+  const onde = 'data/conflitos.json';
+  if (!json || !Array.isArray(json.conflitos)) throw new Error(`${onde}: falta a lista "conflitos"`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(json.conferidoEm || '')) throw new Error(`${onde}: "conferidoEm" ausente ou fora do formato AAAA-MM-DD`);
+  const porId = new Map(conflitos.filter(c => c.id).map(c => [c.id, c]));
+  const vistos = new Set(), refs = { gargalos: new Set(gargalos), minerais: new Set(minerais), temA2, ate };
+  const fichas = [];
+  for (const [i, bruta] of json.conflitos.entries()) {
+    const { id, nome, ...resto } = bruta || {};
+    const c = porId.get(id), aqui = `${onde}, ficha "${id || i + 1}"`;
+    if (!c) throw new Error(`${aqui}: id que não está na lista de conflitos do Atlas`);
+    if (vistos.has(id)) throw new Error(`${aqui}: id repetido`);
+    vistos.add(id);
+    if (nome !== c.nome) throw new Error(`${aqui}: nome "${nome}" difere do conflito ("${c.nome}")`);
+    const ctx = { ...resto, minerais: Array.isArray(resto.minerais) ? resto.minerais.map(idMineral) : resto.minerais };
+    const problemas = problemasFicha(ctx, { conflito: c, ...refs });
+    if (problemas.length) throw new Error(`${aqui}: ${problemas.join('; ')}`);
+    fichas.push([c, ctx]);
+  }
+  const faltam = [...porId.keys()].filter(id => !vistos.has(id));
+  if (faltam.length) throw new Error(`${onde}: faltam as fichas de ${faltam.join(', ')}`);
+  for (const [c, ctx] of fichas) c.ctx = ctx;
+  return fichas.map(([, ctx]) => ctx);
+}
+
 /* ------------------------------------------------------------- rodar sozinho */
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   try {

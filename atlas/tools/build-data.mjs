@@ -28,13 +28,15 @@
      O que passa em cada rota (A-40, pesquisa C-12): WITS por declarante, ano e lado, nos 16 setores
        (coleta em tools/produtos.mjs, cache em data/cache/produtos/)
      Minerais e chips: USGS, IEA, OCDE e SIA/BCG, levantados na C-10 (cópia em data/minerais.json)
+     Contexto dos conflitos (A-42): curadoria própria, em paráfrase das leituras do dono (data/conflitos.json;
+       regras em tools/conflitos.mjs, aplicarFichas)
    ========================================================================== */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { coletarRecentes, RECENTES_ORDEM } from './recentes.mjs';
 import { coletarProdutos, produtosJS, FONTE_PRODUTOS, WITS_ALIAS } from './produtos.mjs';
-import { coletarConflitos, listaConflitos } from './conflitos.mjs';
+import { coletarConflitos, listaConflitos, aplicarFichas, FONTE_CONTEXTO } from './conflitos.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(ROOT, 'data', 'cache');
@@ -750,6 +752,14 @@ async function loadMinerais(temA2) {
   const fab = bruto.chips.fabricacao;
   return { series, semSerie, chips: { fabricacao: chip(fab, 'chips.fabricacao'), avancados: chip(fab.avancados, 'chips.fabricacao.avancados') } };
 }
+/* Fichas de contexto dos conflitos da lista (A-42): curadoria em data/conflitos.json, uma por conflito, que vira c.ctx.
+   Precisa da lista de conflitos já montada, dos gargalos e das camadas de minerais (os links da ficha abrem os dois).
+   Ficha com problema (texto fora da regra, gargalo ou mineral que o Atlas não tem, conflito sem ficha, leitura antiga
+   sem a lacuna) para o build. ate: último mês da janela do UCDP. */
+async function lerFichasConflitos({ conflitos, gargalos, minerais, temA2, ate }) {
+  const json = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'conflitos.json'), 'utf8'));
+  return aplicarFichas(json, { conflitos, gargalos: gargalos.map(g => g.nome), minerais: minerais.series.map(s => s.mineral), temA2: a2 => temA2.has(a2), ate });
+}
 // Linhas da lista "Fontes": uma por fonte, dizendo quais minerais e etapas vêm dela.
 function fontesMinerais(mn) {
   const juntar = l => new Intl.ListFormat('pt-BR', { type: 'conjunction' }).format(l);
@@ -1142,6 +1152,11 @@ async function main() {
   const minerais = await loadMinerais(temA2);
   log(`Minerais: ${minerais.series.length} séries (${minerais.series.map(s => s.id).join(' ')}); sem série: ${minerais.semSerie.map(x => `${x.mineral}/${x.etapa}`).join(' ')}; chips: ${minerais.chips.fabricacao.paises.length} economias (${minerais.chips.fabricacao.ano}), lógica < 10 nm: ${minerais.chips.avancados.paises.length} (${minerais.chips.avancados.ano})`);
 
+  /* --- contexto dos conflitos da lista (A-42): as fichas de data/conflitos.json entram nos conflitos montados acima
+         (c.ctx). Fica depois dos minerais porque os links da ficha só valem para mineral com camada no Atlas. */
+  const fichas = await lerFichasConflitos({ conflitos, gargalos: manual.gargalos, minerais, temA2, ate: det.meta.ate });
+  log(`Conflitos, contexto: ${fichas.length} fichas, ${fichas.filter(f => f.emPreparacao).length} em preparação (${conflitos.filter(c => c.ctx?.emPreparacao).map(c => c.id).join(', ') || 'nenhuma'})`);
+
   /* --- dado mais recente de cada indicador (A-35), só para o perfil: Brasil, EUA, China e União Europeia.
          Fica em p.rec, separado de p.infl, p.juros etc.: o mapa, o ranking e o comparador continuam com o ano fechado.
          Catálogo em data/recentes-fontes.json; coleta e regras em tools/recentes.mjs. Fonte que falha não derruba o build. */
@@ -1185,6 +1200,7 @@ async function main() {
       FONTE_PRODUTOS,
       { o: 'Zonas de conflito', f: 'UCDP Candidate Events Dataset (Uppsala)', u: 'https://ucdp.uu.se/downloads/' },
       ...det.fontes,
+      FONTE_CONTEXTO,
       { o: 'Regime político e índice de democracia eleitoral', f: 'V-Dem (Varieties of Democracy), via Our World in Data', u: 'https://ourworldindata.org/grapher/political-regime' },
       { o: 'Religião predominante', f: 'Pew Research Center, via Our World in Data', u: 'https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation' },
       { o: 'Chefe de governo e partido', f: 'Wikidata', u: 'https://www.wikidata.org/' },
@@ -1204,7 +1220,7 @@ async function main() {
       ...fontesRec,
     ],
   };
-  const js = `/* GERADO por atlas/tools/build-data.mjs em ${HOJE} — não edite à mão.\n   Para atualizar: node atlas/tools/build-data.mjs --refresh\n   Curadoria manual fica em atlas/data/manual.json, atlas/data/conceitos.json e atlas/data/minerais.json. */\nwindow.ATLAS = {\n  meta: ${JSON.stringify(meta)},\n  categoriasRel: ${JSON.stringify(Object.values(REL_MAP))},\n  categoriasRegime: ${JSON.stringify(Object.values(REGIME_MAP))},\n  paises: [\n${lista.map(p => '    ' + JSON.stringify(p)).join(',\n')}\n  ],\n  fluxos: ${JSON.stringify(fluxos)},\n  produtos: ${produtosJS(prod.produtos)},\n  conflitos: [\n${conflitos.map(c => '    ' + JSON.stringify(c)).join(',\n')}\n  ],\n  gargalos: ${JSON.stringify(manual.gargalos)},\n  conceitos: ${JSON.stringify(conceitos)},\n  blocos: [\n${blocos.map(b => '    ' + JSON.stringify(b)).join(',\n')}\n  ],\n  minerais: ${JSON.stringify(minerais)}\n};\n`;
+  const js = `/* GERADO por atlas/tools/build-data.mjs em ${HOJE} — não edite à mão.\n   Para atualizar: node atlas/tools/build-data.mjs --refresh\n   Curadoria manual fica em atlas/data/manual.json, atlas/data/conceitos.json, atlas/data/conflitos.json e atlas/data/minerais.json. */\nwindow.ATLAS = {\n  meta: ${JSON.stringify(meta)},\n  categoriasRel: ${JSON.stringify(Object.values(REL_MAP))},\n  categoriasRegime: ${JSON.stringify(Object.values(REGIME_MAP))},\n  paises: [\n${lista.map(p => '    ' + JSON.stringify(p)).join(',\n')}\n  ],\n  fluxos: ${JSON.stringify(fluxos)},\n  produtos: ${produtosJS(prod.produtos)},\n  conflitos: [\n${conflitos.map(c => '    ' + JSON.stringify(c)).join(',\n')}\n  ],\n  gargalos: ${JSON.stringify(manual.gargalos)},\n  conceitos: ${JSON.stringify(conceitos)},\n  blocos: [\n${blocos.map(b => '    ' + JSON.stringify(b)).join(',\n')}\n  ],\n  minerais: ${JSON.stringify(minerais)}\n};\n`;
   await fs.writeFile(path.join(ROOT, 'js', 'data.js'), js);
 
   const cob = k => lista.filter(p => p[k] != null).length;
