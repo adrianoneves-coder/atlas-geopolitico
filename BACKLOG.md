@@ -15,6 +15,38 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
+### A-46 · Coleta dos dados recentes mais robusta
+- **Porte:** M · **Modelo:** Opus 5.5
+Correção pedida pelo dono em 2026-12-07 e feita numa sessão em Opus 5.5, por decisão dele. São três defeitos de `atlas/tools/recentes.mjs` achados pelo Codex nas revisões dos PRs 56 e 58 (P-0010 e P-0011), depois do merge.
+- [x] Resposta fora do formato (página de indisponibilidade com status 200, HTML no lugar do CSV) não substitui o cache bom.
+- [x] Data bem formada mas inexistente (mês 13) vira erro com país e indicador, em vez de derrubar o verificador.
+- [x] A idade do "Mais recente" conta da data da geração; cada indicador guarda a sua data de leitura e o perfil a mostra quando difere das outras.
+- [x] `node atlas/tools/check-data.mjs` passa e o perfil de Brasil, EUA, China e Europa continua com os dados.
+- **Branch:** `loop/a-46-recentes-robusto` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/76
+- **Resumo:** o "Mais recente" do perfil não perde número quando uma fonte devolve página de manutenção, não deixa passar por novo um valor lido há muito tempo e mostra a data de leitura de cada número; o `data.js` não muda. Coleta real com `--refresh` não foi rodada: a próxima é a do dia 23.
+- **Como testar:** `node atlas/tools/testar-recentes.mjs` (12 casos, sem rede, todos "ok"); no perfil do Brasil, bloco "Mais recente" com "lido em 05/12/2026".
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão); a orquestradora rodou o teste e o verificador e conferiu no navegador em 1280 px (Brasil, EUA, China e Alemanha)
+
+### A-47 · Mortes em conflitos por país sem contagem dobrada
+- **Porte:** M · **Modelo:** Opus 5.5
+Correção pedida pelo dono em 2026-12-07 e feita numa sessão em Opus 5.5, por decisão dele. O defeito foi achado na A-41: o número de mortes por país somava os arquivos mensais de candidatos do UCDP inteiros.
+- [x] Tanzânia e Líbano batem com a base do UCDP (conta independente sobre os arquivos brutos, com mais cinco países no PR).
+- [x] A fonte e o período continuam visíveis na interface.
+- [x] `node atlas/tools/check-data.mjs` passa.
+- **Branch:** `loop/a-47-mortes-sem-dobra` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/77
+- **Resumo:** cada evento do UCDP conta uma vez só e só dentro dos 12 meses mostrados, com a mesma deduplicação dos 20 conflitos; o Líbano cai de 10.165 para 4.687 mortes e a Tanzânia, de 201 para 1 (sai do perfil e da lista). O número muda em 44 países; Equador, Brasil e Rússia sobem, porque revisões de meses já publicados passam a entrar. A lista dos 20 conflitos não muda.
+- **Como testar:** perfil do Líbano, aba Sociedade: "4.687 mortes em 590 eventos registrados"; perfil da Tanzânia sem a seção de violência organizada; camada "Zonas de conflito" → "Ver a lista, por mortes" → "Outras zonas de violência" sem a Tanzânia.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão); a orquestradora rodou o verificador e conferiu no navegador em 1280 e 375 px (Líbano, Tanzânia e Brasil)
+
+### A-48 · Tarefa mensal não abre PR de dados duplicado
+- **Porte:** P · **Modelo:** Opus 5.5
+Correção pedida pelo dono em 2026-12-07 e feita numa sessão em Opus 5.5, por decisão dele. O defeito foi achado pelo Codex na revisão do PR 58 (P-0011): a tarefa `atualizar-dados.yml` só olhava os 100 PRs e issues abertos mais recentes.
+- [x] A busca por pedido de dados aberto não depende mais do limite de 100: lê todas as páginas.
+- **Branch:** `loop/a-48-pr-dados-unico` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/78
+- **Resumo:** a atualização do dia 23 procura um pedido de dados aberto em todas as páginas da API do GitHub, com os mesmos filtros de antes (branch `dados/` deste repositório; issue aberta pela própria tarefa). Não foi vista rodando no GitHub Actions: a tarefa só roda no dia 23.
+- **Como testar:** ler o passo "Já há um pedido de dados aberto?" no PR; conferir o resumo desse passo no Actions na execução de 23/12/2026.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão); a orquestradora leu o diff do workflow
+
 ## Prontas
 
 _(nenhum item)_
@@ -47,11 +79,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até você mover para "Prontas".
 
-- Correção (revisão do Codex no PR 58, P-0011, depois do merge): em `atlas/tools/recentes.mjs`, o cache só volta ao anterior quando a requisição falha. Uma resposta 200 com página de indisponibilidade (HTML no lugar do CSV) substitui o cache bom e tira o indicador do perfil. Só gravar no cache depois de validar o formato. Importa para a coleta mensal do dia 23. (2026-12-06)
-- Correção (mesma revisão): a tarefa mensal (`atualizar-dados.yml`) só olha os 100 PRs e issues abertos mais recentes para não abrir um segundo PR de dados. Filtrar no servidor pela branch `dados/` ou paginar. (2026-12-06)
-- Correção (revisão do Codex no PR 56, P-0010, depois do merge): em `atlas/tools/recentes.mjs`, uma data bem formada mas inexistente (mês 13) lança RangeError e derruba o verificador sem dizer o país e o indicador; na coleta, pode derrubar o bloco todo. Conferir se a data existe antes de converter, como faz o validador da C-11. (2026-12-05)
-- Correção (mesma revisão): a idade do "Mais recente" é medida pela data em que a resposta entrou no cache. Um valor lido há dois anos pode passar ao lado de outro lido hoje, com o cabeçalho anunciando a leitura nova para os dois. Medir a idade pela data da geração e guardar a data de leitura por indicador. (2026-12-05)
-- Correção (achada na A-41): a contagem de mortes por país (indicador do perfil e "Outras zonas de violência") soma os arquivos mensais de candidatos do UCDP e conta a mais. Exemplos: Tanzânia 201 contra 1 na base consolidada; Líbano 10.165 contra 4.687. Usar a mesma deduplicação de `atlas/tools/conflitos.mjs`. (2026-12-06)
+- Correção (achada na conferência do PR 77, mas já existe na `main`): com a página aberta em tela larga e depois estreitada para a largura de celular (375 px), trocar o endereço para `#pais=LB` dá `TypeError` em `mostrarTela` (`atlas/js/app.js`), chamada por `applyHash`: a barra de abas `#mobile-nav` ainda não foi criada nesse momento. Abrindo o mesmo link direto em 375 px o erro não aparece, e o perfil abre nos dois casos. Visto ao estreitar a janela do navegador; não foi testado em aparelho. (2026-12-07)
 - Comparar mais de dois países.
 - Gargalos marítimos com a fatia do comércio mundial que passa por cada um.
 - Rotas: animação desligada por padrão no computador, ou ligada só no modo Comércio, com pausa. É hipótese, a comparar no celular; no celular as rotas já começam desligadas desde a A-26. (proposta de 2026-12-03)
@@ -68,7 +96,7 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Risco de tensão política na escala oficial: hoje o Atlas converte por conta própria a estimativa do Banco Mundial (de −2,5 a +2,5); o Banco já publica uma nota de 0 a 100, a mesma usada em corrupção e Estado de direito. Trocar muda os números e as faixas do risco. (surgiu na A-13)
 - Explicação própria para as camadas "Produção de petróleo" e "Produção de gás natural", que ficaram sem "?" na legenda. (surgiu na A-16)
 - Os textos das explicações citam números de exemplo (Brasil 2025, Ucrânia 11/2025 a 10/2026) que envelhecem a cada coleta nova: o verificador poderia avisar quando um exemplo deixa de bater com o `data.js`. (surgiu na A-16)
-- Correção da série histórica (achados do Codex na revisão do PR 51, A-29, já mesclado): Taiwan fica sem a série de PIB per capita porque o cartão é calculado por PIB e população, e o WEO publica a série própria (NGDPDPC); no Iêmen, o PIB de 2024 pode ser estimativa do FMI, porque o corte usa o ano e não o último ano realizado do metadado do WEO. A conferir antes de corrigir. (surgiu no P-0007, 2026-12-05)
+- Correção da série histórica (achados do Codex na revisão do PR 51, A-29, já mesclado; investigados em 2026-12-07, sem PR): Taiwan procede, o perfil fica sem a série de PIB per capita porque o cartão é uma conta (PIB dividido pela população) e o FMI publica a série própria (`NGDPDPC`: 33.437 em 2024 na edição de abril de 2025, contra 33.438 na conta do Atlas). Iêmen procede em parte: o corte usa o ano e não o último ano realizado do metadado do WEO, mas não deu para provar que 2024 era estimativa na edição usada. Achado maior: o PIB de Taiwan, Iêmen e Sudão do Sul vem do WEO de abril de 2025, e inflação, dívida e desemprego vêm do de outubro de 2026, duas edições no mesmo perfil. PIB de 2024 em US$ bilhões, Atlas contra FMI de outubro de 2026: Taiwan 782,4 e 801,5; Iêmen 19,10 e 8,07; Sudão do Sul 5,42 e 4,62. Corrigir é levar essas lacunas para a mesma fonte e edição das outras séries do FMI, cortando pelo último ano realizado; muda números de três países (o Iêmen cai para menos da metade) e espera decisão do dono. O detalhe está em `investigacao-taiwan-iemen.md`, na pasta de notas compartilhadas das sessões. (surgiu no P-0007, 2026-12-05)
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
