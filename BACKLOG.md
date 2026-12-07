@@ -5,29 +5,15 @@ O formato dos itens é lido por `tools/painel.mjs` para alimentar a Central de P
 A ordem dentro de "Prontas" é a prioridade: o loop sempre pega o primeiro item.
 Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias".
 
-**Meta atual: versão 1.2, globo mais claro: cores, rotas e conflitos** (decidida pelo dono em 2026-12-05). Entram nela os itens marcados com `**Meta:** 1.2` e as pesquisas C-12 e C-13 do Codex. O dono quer escolher as cores do globo vendo opções lado a lado (o verde clássico dos mapas é um dos candidatos), tocar numa seta de comércio e entender o que passa por ela, e ver os conflitos com mais dado e uma animação melhor. O contexto histórico dos conflitos, tirado de livros, está numa sessão separada e entra depois, como item próprio. Quando todos os itens da meta estiverem em "Feito", o loop para e avisa: item fora da meta só entra se o dono mover para "Prontas".
+**Meta atual: nenhuma.** O projeto está em manutenção até o dono definir a próxima meta; o loop não pega item novo até lá.
 
+A meta 1.2 (globo mais claro: cores, rotas e conflitos, decidida em 2026-12-05) foi concluída em 2026-12-07.
 A meta 1.1 (dados mais recentes, decidida em 2026-12-05) foi concluída em 2026-12-05.
 A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 ## Aguardando validação
 
 _(máximo de 3 itens)_
-
-### A-42 · Conflitos: contexto dos livros no painel
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
-O dono aprovou, na sessão de curadoria de 2026-12-05, as fontes, a lista de 20 conflitos e os campos de cada ficha. As notas tiradas de 9 livros estão no vault do Obsidian dele (`Geopolitica/Conflitos`), fora do repositório; 13 dos 20 conflitos têm nota. A proposta de formato está na pasta de notas compartilhadas das sessões (`conflitos-formato.md`, seção 4.1).
-- [x] Depende de A-39 (PR mesclado na main).
-- [x] Arquivo novo `atlas/data/conflitos.json`, editado à mão como o `conceitos.json`, com uma ficha por conflito da lista: nome, tipo, países, códigos do UCDP, partes, raízes (com "desde"), causa, situação com data, recursos, gargalos e minerais ligados (pelos nomes que o Atlas já usa) e leituras (autor, título, ano e capítulo).
-- [x] Os textos de causa, raízes e situação são paráfrase própria, de duas ou três frases, a partir das notas do vault. Nenhum trecho de livro entra no repositório. Conflito sem nota fica com o texto vazio e a marca "contexto em preparação", sem preencher de memória.
-- [x] `build-data.mjs` leva as fichas para o `data.js` e o verificador confere os campos obrigatórios e os nomes de gargalos e minerais.
-- [x] O painel do conflito mostra o contexto, as leituras e os links para os gargalos e minerais ligados.
-- [x] Antes do PR, um revisor de outro modelo confere por amostragem as fichas contra as notas do vault.
-- [x] Funciona em 1280 e 375 px, sem erro no console.
-- **Branch:** `loop/a-42-conflitos-contexto` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/75
-- **Resumo:** ficha de contexto para os 20 conflitos (causa, raízes, situação segundo o autor e o ano, quem está envolvido, recursos, o que a leitura não cobre) e "Para ler", com botões para gargalos e minerais ligados; Caxemira em preparação.
-- **Como testar:** `#conflito=russia-ucrania`, `#conflito=iemen` (botão Bab el-Mandeb), `#conflito=rdc-leste` (botão Cobalto), `#conflito=caxemira`; no celular, Estreito de Taiwan e "Ver contexto e leituras".
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão, duas passadas)
 
 ## Prontas
 
@@ -86,6 +72,22 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-42 · Conflitos: contexto dos livros no painel
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
+O dono aprovou, na sessão de curadoria de 2026-12-05, as fontes, a lista de 20 conflitos e os campos de cada ficha. As notas tiradas de 9 livros estão no vault do Obsidian dele (`Geopolitica/Conflitos`), fora do repositório; 13 dos 20 conflitos têm nota. A proposta de formato está na pasta de notas compartilhadas das sessões (`conflitos-formato.md`, seção 4.1).
+- [x] Depende de A-39 (PR mesclado na main).
+- [x] Arquivo novo `atlas/data/conflitos.json`, editado à mão como o `conceitos.json`, com uma ficha por conflito da lista: nome, tipo, países, códigos do UCDP, partes, raízes (com "desde"), causa, situação com data, recursos, gargalos e minerais ligados (pelos nomes que o Atlas já usa) e leituras (autor, título, ano e capítulo).
+- [x] Os textos de causa, raízes e situação são paráfrase própria, de duas ou três frases, a partir das notas do vault. Nenhum trecho de livro entra no repositório. Conflito sem nota fica com o texto vazio e a marca "contexto em preparação", sem preencher de memória.
+- [x] `build-data.mjs` leva as fichas para o `data.js` e o verificador confere os campos obrigatórios e os nomes de gargalos e minerais.
+- [x] O painel do conflito mostra o contexto, as leituras e os links para os gargalos e minerais ligados.
+- [x] Antes do PR, um revisor de outro modelo confere por amostragem as fichas contra as notas do vault.
+- [x] Funciona em 1280 e 375 px, sem erro no console.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/75
+- **Resumo:** ficha de contexto para os 20 conflitos (causa, raízes, situação segundo o autor e o ano, quem está envolvido, recursos, o que a leitura não cobre) e "Para ler", com botões para gargalos e minerais ligados; Caxemira em preparação.
+- **Como testar:** `#conflito=russia-ucrania`, `#conflito=iemen` (botão Bab el-Mandeb), `#conflito=rdc-leste` (botão Cobalto), `#conflito=caxemira`; no celular, Estreito de Taiwan e "Ver contexto e leituras".
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão, duas passadas)
+- **Aprovado:** PR 75 mesclado em 2026-12-07
 
 ### A-41 · Conflitos: série, partes e manchas no painel
 - **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.2
