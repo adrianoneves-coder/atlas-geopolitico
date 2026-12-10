@@ -225,9 +225,15 @@ for (const p of D.paises) {
   if (typeof p.rec !== 'object' || Array.isArray(p.rec) || !Object.keys(p.rec).length) { erro(`${onde}: "rec" deveria ser um objeto com ao menos um indicador`); continue; }
   for (const [k, r] of Object.entries(p.rec)) {
     if (!RECENTES_ORDEM.includes(k)) { erro(`${onde}: indicador desconhecido "${k}"`); continue; }
-    for (const m of problemasRecente(k, r)) erro(`${onde} "${k}": ${m}`);
+    // a idade do período conta da geração dos dados, não da leitura (um valor lido há meses não passa por novo)
+    let problemas;
+    try { problemas = problemasRecente(k, r, D.meta?.geradoEm); }
+    catch (e) { problemas = [`não deu para conferir (${e.message})`]; }
+    for (const m of problemas) erro(`${onde} "${k}": ${m}`);
     if (r && /^\d{4}-\d{2}-\d{2}$/.test(r.lidoEm || '')) {
       if (!recLido || r.lidoEm > recLido) erro(`${onde} "${k}": lido em ${r.lidoEm}, depois da data registrada em meta.recentes (${recLido})`);
+      const recDesde = D.meta?.recentes?.lidoDesde || recLido;
+      if (recDesde && r.lidoEm < recDesde) erro(`${onde} "${k}": lido em ${r.lidoEm}, antes da leitura mais antiga registrada em meta.recentes (${recDesde})`);
       if (D.meta?.geradoEm && r.lidoEm > D.meta.geradoEm) erro(`${onde} "${k}": lido em ${r.lidoEm}, depois da geração dos dados (${D.meta.geradoEm})`);
     }
     recN++;
