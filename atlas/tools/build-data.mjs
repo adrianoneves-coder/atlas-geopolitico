@@ -36,7 +36,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { coletarRecentes, RECENTES_ORDEM } from './recentes.mjs';
 import { coletarProdutos, produtosJS, FONTE_PRODUTOS, WITS_ALIAS } from './produtos.mjs';
-import { coletarConflitos, listaConflitos, aplicarFichas, FONTE_CONTEXTO } from './conflitos.mjs';
+import { coletarConflitos, listaConflitos, aplicarFichas, deslocarMes, FONTE_CONTEXTO } from './conflitos.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(ROOT, 'data', 'cache');
@@ -135,9 +135,7 @@ async function loadCountries() {
     if (c.cca2 === 'AQ') continue;          // Antártida
     paises.push({ id: g.id, a2: c.cca2, a3: c.cca3, nome: NOMES[c.cca2] || pt.of(c.cca2) || g.name, lat: c.latlng[0], lng: c.latlng[1], regiao: c.sub || c.region, ano: {} });
   }
-  const nameIdx = new Map();
-  for (const c of wc) for (const n of c.names) if (n && n.length > 3) nameIdx.set(n.toLowerCase(), c.cca3);
-  return { paises, nameIdx };
+  return { paises };
 }
 
 /* ------------------------------------------------------------ 2. Banco Mundial */
@@ -502,49 +500,9 @@ function avaliaChefe(c, pf, gps, pg, redir, governista, partidoConferido) {
 }
 
 
-/* ---------------------------------------------------------- 7. conflitos (UCDP) */
-const UCDP_ALIAS = { 'dr congo': 'COD', 'congo': 'COG', 'ivory coast': 'CIV', 'bosnia-herzegovina': 'BIH', 'kingdom of eswatini': 'SWZ', 'turkey': 'TUR', 'türkiye': 'TUR',
-  'czech republic': 'CZE', 'macedonia, fyr': 'MKD', 'north macedonia': 'MKD', 'russia': 'RUS', 'myanmar': 'MMR', 'yemen': 'YEM', 'cambodia': 'KHM', 'vietnam': 'VNM',
-  'serbia': 'SRB', 'madagascar': 'MDG', 'zimbabwe': 'ZWE', 'tanzania': 'TZA', 'gambia': 'GMB', 'syria': 'SYR', 'iran': 'IRN', 'laos': 'LAO', 'bolivia': 'BOL',
-  'venezuela': 'VEN', 'moldova': 'MDA', 'south korea': 'KOR', 'north korea': 'PRK', 'united states of america': 'USA', 'united kingdom': 'GBR', 'israel': 'ISR', 'palestine': 'PSE' };
-async function loadUCDP(nameIdx) {
-  const cand = [];
-  const anoAtual = new Date().getFullYear();
-  for (let y = anoAtual; y >= anoAtual - 1; y--) for (let m = 12; m >= 1; m--) cand.push([y, m]);
-  const meses = [];
-  for (const [y, m] of cand) {
-    if (meses.length >= 12) break;
-    const tag = `v${String(y).slice(2)}_0_${m}`;
-    const agg = await cached(`ucdp-${tag}.json`, async () => {
-      let txt;
-      try { txt = await get(`https://ucdp.uu.se/downloads/candidateged/GEDEvent_${tag}.csv`, { as: 'text', tries: 2 }); }
-      catch (e) { if (e.status === 404) return { vazio: true }; throw e; }
-      const byC = {};
-      for (const r of parseCSV(txt)) {
-        const best = Number(r.best) || 0, lat = Number(r.latitude), lng = Number(r.longitude);
-        const o = (byC[r.country] ||= { mortes: 0, eventos: 0, w: 0, lat: 0, lng: 0, conf: {} });
-        o.mortes += best; o.eventos++;
-        if (!Number.isNaN(lat) && !Number.isNaN(lng)) { const w = best + 0.5; o.w += w; o.lat += lat * w; o.lng += lng * w; }
-        o.conf[r.conflict_name] = (o.conf[r.conflict_name] || 0) + best;
-      }
-      return { tag, ano: y, mes: m, byC };
-    });
-    if (!agg.vazio) meses.push(agg);
-  }
-  const tot = {};
-  for (const mth of meses) for (const [name, o] of Object.entries(mth.byC)) {
-    const key = name.replace(/\s*\(.*?\)\s*/g, '').trim().toLowerCase();
-    const a3 = UCDP_ALIAS[key] || nameIdx.get(key);
-    if (!a3) { log('  UCDP: país não mapeado:', name); continue; }
-    const t = (tot[a3] ||= { mortes: 0, eventos: 0, w: 0, lat: 0, lng: 0, conf: {} });
-    t.mortes += o.mortes; t.eventos += o.eventos; t.w += o.w; t.lat += o.lat; t.lng += o.lng;
-    for (const [c, d] of Object.entries(o.conf)) t.conf[c] = (t.conf[c] || 0) + d;
-  }
-  const ord = meses.map(m => m.ano * 100 + m.mes).sort((a, b) => a - b);
-  const fmt = n => `${String(n % 100).padStart(2, '0')}/${Math.floor(n / 100)}`;
-  log(`UCDP: ${meses.length} meses (${fmt(ord[0])} a ${fmt(ord.at(-1))}), ${Object.keys(tot).length} países com eventos`);
-  return { tot, periodo: `${fmt(ord[0])} a ${fmt(ord.at(-1))}`, meses: meses.length };
-}
+/* ---------------------------------------------------------- 7. conflitos (UCDP)
+   As zonas por país (p.conf e as outras zonas da lista "Conflitos") saem de tools/conflitos.mjs (coletarConflitos,
+   det.zonas): os mesmos eventos dos candidatos do UCDP que dão os 20 conflitos, cada evento uma vez só (A-47). */
 
 /* ------------------------------------------- 8. comércio bilateral (WITS / Comtrade) */
 /* O WITS (Banco Mundial) redistribui os dados do UN Comtrade. O endpoint público do próprio
@@ -780,7 +738,7 @@ function fontesMinerais(mn) {
 /* ==================================================================== main */
 async function main() {
   await fs.mkdir(CACHE, { recursive: true });
-  const { paises, nameIdx } = await loadCountries();
+  const { paises } = await loadCountries();
   const byA3 = new Map(paises.map(p => [p.a3, p]));
   log(`${paises.length} países no mapa`);
 
@@ -893,21 +851,6 @@ async function main() {
   }
 
 
-  /* --- conflitos (UCDP) */
-  const ucdp = await loadUCDP(nameIdx);
-  const conflitos = [];
-  for (const [a3, t] of Object.entries(ucdp.tot)) {
-    const p = byA3.get(a3); if (!p) continue;
-    const principais = Object.entries(t.conf).sort((a, b) => b[1] - a[1]).filter(c => c[1] > 0 && !/XXX/.test(c[0])).slice(0, 3).map(c => c[0]);   // XXX = ator não identificado no UCDP
-    if (t.mortes >= 25) p.conf = { mortes: t.mortes, eventos: t.eventos, principais };
-    if (t.mortes >= 100 && t.w > 0) conflitos.push({
-      nome: p.nome, a2: p.a2, lat: round(t.lat / t.w, 2), lng: round(t.lng / t.w, 2),
-      tipo: t.mortes >= 1000 ? 'guerra' : 'conflito', int: t.mortes >= 10000 ? 3 : t.mortes >= 1000 ? 2 : 1,
-      mortes: t.mortes, principais });
-  }
-  conflitos.sort((a, b) => b.mortes - a.mortes);
-  log(`UCDP: ${conflitos.length} países com 100+ mortes em ${ucdp.meses} meses`);
-
   /* --- comércio bilateral (WITS, dados do UN Comtrade) */
   const trade = await loadTrade(paises);
   const isoOf = w => WITS_REV[w] || w;
@@ -987,8 +930,24 @@ async function main() {
          Fonte que falha fica com a resposta anterior; sem ela, o build para (tools/conflitos.mjs). */
   const det = await coletarConflitos({ paises, refresh: REFRESH, cacheDir: path.join(CACHE, 'conflitos'), log });
   quedas.push(...det.quedas);
-  const zonasPais = conflitos.splice(0);
-  conflitos.push(...listaConflitos({ det, zonas: zonasPais, tensoes: manual.tensoes, paises }));
+  /* zonas por país: mortes de toda a violência organizada no país nos 12 meses dos conflitos em detalhe (det.zonas,
+     cada evento uma vez só). p.conf no perfil a partir de 25 mortes; zona no globo a partir de 100. */
+  const byA2 = new Map(paises.map(p => [p.a2, p]));
+  const mesBR = m => m.slice(5, 7) + '/' + m.slice(0, 4);
+  const conflitosPeriodo = `${mesBR(deslocarMes(det.meta.ate, -11))} a ${mesBR(det.meta.ate)}`;   // os 12 meses dos conflitos em detalhe
+  const zonasPais = [];
+  for (const [a2, t] of Object.entries(det.zonas)) {
+    const p = byA2.get(a2); if (!p) continue;
+    const principais = Object.entries(t.conf).sort((a, b) => b[1] - a[1]).filter(c => c[1] > 0 && !/XXX/.test(c[0])).slice(0, 3).map(c => c[0]);   // XXX = ator não identificado no UCDP
+    if (t.mortes >= 25) p.conf = { mortes: t.mortes, eventos: t.eventos, principais };
+    if (t.mortes >= 100 && t.w > 0) zonasPais.push({
+      nome: p.nome, a2: p.a2, lat: round(t.lat / t.w, 2), lng: round(t.lng / t.w, 2),
+      tipo: t.mortes >= 1000 ? 'guerra' : 'conflito', int: t.mortes >= 10000 ? 3 : t.mortes >= 1000 ? 2 : 1,
+      mortes: t.mortes, principais });
+  }
+  zonasPais.sort((a, b) => b.mortes - a.mortes);
+  log(`UCDP: ${zonasPais.length} países com 100+ mortes em 12 meses (${conflitosPeriodo}), ${paises.filter(p => p.conf).length} com 25+ no perfil`);
+  const conflitos = listaConflitos({ det, zonas: zonasPais, tensoes: manual.tensoes, paises });
   log(`Conflitos: ${conflitos.filter(c => c.id).length} na lista (${conflitos.filter(c => c.rep).map(c => c.rep.length).reduce((a, b) => a + b, 0)} países representados por eles), ${conflitos.filter(c => !c.id).length} outras zonas por país`);
 
   /* --- energia: produção e consumo (Energy Institute), eletricidade (Ember) */
@@ -1188,7 +1147,7 @@ async function main() {
   const weoEdicao = new Date(weo.publicado + 'T12:00:00Z').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });   // ex.: "outubro de 2026"
   const meta = {
     geradoEm: HOJE,
-    conflitosPeriodo: ucdp.periodo,
+    conflitosPeriodo,
     conflitosDet: det.meta,   // conflitos em detalhe: último mês, versão do GED, arquivos de candidatos e data de leitura
     onu: { ano: unga.ano, escala: ALIN_ESCALA },
     weo: { publicado: weo.publicado, edicao: weoEdicao },
