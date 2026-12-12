@@ -15,38 +15,6 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-### A-46 · Coleta dos dados recentes mais robusta
-- **Porte:** M · **Modelo:** Opus 5.5
-Correção pedida pelo dono em 2026-12-07 e feita numa sessão em Opus 5.5, por decisão dele. São três defeitos de `atlas/tools/recentes.mjs` achados pelo Codex nas revisões dos PRs 56 e 58 (P-0010 e P-0011), depois do merge.
-- [x] Resposta fora do formato (página de indisponibilidade com status 200, HTML no lugar do CSV) não substitui o cache bom.
-- [x] Data bem formada mas inexistente (mês 13) vira erro com país e indicador, em vez de derrubar o verificador.
-- [x] A idade do "Mais recente" conta da data da geração; cada indicador guarda a sua data de leitura e o perfil a mostra quando difere das outras.
-- [x] `node atlas/tools/check-data.mjs` passa e o perfil de Brasil, EUA, China e Europa continua com os dados.
-- **Branch:** `loop/a-46-recentes-robusto` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/76
-- **Resumo:** o "Mais recente" do perfil não perde número quando uma fonte devolve página de manutenção, não deixa passar por novo um valor lido há muito tempo e mostra a data de leitura de cada número; o `data.js` não muda. Coleta real com `--refresh` não foi rodada: a próxima é a do dia 23.
-- **Como testar:** `node atlas/tools/testar-recentes.mjs` (12 casos, sem rede, todos "ok"); no perfil do Brasil, bloco "Mais recente" com "lido em 05/12/2026".
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão); a orquestradora rodou o teste e o verificador e conferiu no navegador em 1280 px (Brasil, EUA, China e Alemanha)
-
-### A-47 · Mortes em conflitos por país sem contagem dobrada
-- **Porte:** M · **Modelo:** Opus 5.5
-Correção pedida pelo dono em 2026-12-07 e feita numa sessão em Opus 5.5, por decisão dele. O defeito foi achado na A-41: o número de mortes por país somava os arquivos mensais de candidatos do UCDP inteiros.
-- [x] Tanzânia e Líbano batem com a base do UCDP (conta independente sobre os arquivos brutos, com mais cinco países no PR).
-- [x] A fonte e o período continuam visíveis na interface.
-- [x] `node atlas/tools/check-data.mjs` passa.
-- **Branch:** `loop/a-47-mortes-sem-dobra` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/77
-- **Resumo:** cada evento do UCDP conta uma vez só e só dentro dos 12 meses mostrados, com a mesma deduplicação dos 20 conflitos; o Líbano cai de 10.165 para 4.687 mortes e a Tanzânia, de 201 para 1 (sai do perfil e da lista). O número muda em 44 países; Equador, Brasil e Rússia sobem, porque revisões de meses já publicados passam a entrar. A lista dos 20 conflitos não muda.
-- **Como testar:** perfil do Líbano, aba Sociedade: "4.687 mortes em 590 eventos registrados"; perfil da Tanzânia sem a seção de violência organizada; camada "Zonas de conflito" → "Ver a lista, por mortes" → "Outras zonas de violência" sem a Tanzânia.
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão); a orquestradora rodou o verificador e conferiu no navegador em 1280 e 375 px (Líbano, Tanzânia e Brasil)
-
-### A-48 · Tarefa mensal não abre PR de dados duplicado
-- **Porte:** P · **Modelo:** Opus 5.5
-Correção pedida pelo dono em 2026-12-07 e feita numa sessão em Opus 5.5, por decisão dele. O defeito foi achado pelo Codex na revisão do PR 58 (P-0011): a tarefa `atualizar-dados.yml` só olhava os 100 PRs e issues abertos mais recentes.
-- [x] A busca por pedido de dados aberto não depende mais do limite de 100: lê todas as páginas.
-- **Branch:** `loop/a-48-pr-dados-unico` · **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/78
-- **Resumo:** a atualização do dia 23 procura um pedido de dados aberto em todas as páginas da API do GitHub, com os mesmos filtros de antes (branch `dados/` deste repositório; issue aberta pela própria tarefa). Não foi vista rodando no GitHub Actions: a tarefa só roda no dia 23.
-- **Como testar:** ler o passo "Já há um pedido de dados aberto?" no PR; conferir o resumo desse passo no Actions na execução de 23/12/2026.
-- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão); a orquestradora leu o diff do workflow
-
 ## Prontas
 
 _(nenhum item)_
@@ -100,6 +68,41 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
 
 ## Feito
+
+### A-48 · Tarefa mensal não abre PR de dados duplicado
+- **Porte:** P · **Modelo:** Opus 5.5
+Correção pedida pelo dono em 2026-12-07 e feita numa sessão em Opus 5.5, por decisão dele. O defeito foi achado pelo Codex na revisão do PR 58 (P-0011): a tarefa `atualizar-dados.yml` só olhava os 100 PRs e issues abertos mais recentes.
+- [x] A busca por pedido de dados aberto não depende mais do limite de 100: lê todas as páginas.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/78
+- **Resumo:** a atualização do dia 23 procura um pedido de dados aberto em todas as páginas da API do GitHub, com os mesmos filtros de antes (branch `dados/` deste repositório; issue aberta pela própria tarefa). Não foi vista rodando no GitHub Actions: a tarefa só roda no dia 23.
+- **Como testar:** ler o passo "Já há um pedido de dados aberto?" no PR; conferir o resumo desse passo no Actions na execução de 23/12/2026.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão); a orquestradora leu o diff do workflow
+- **Aprovado:** PR 78 mesclado em 2026-12-10
+
+### A-47 · Mortes em conflitos por país sem contagem dobrada
+- **Porte:** M · **Modelo:** Opus 5.5
+Correção pedida pelo dono em 2026-12-07 e feita numa sessão em Opus 5.5, por decisão dele. O defeito foi achado na A-41: o número de mortes por país somava os arquivos mensais de candidatos do UCDP inteiros.
+- [x] Tanzânia e Líbano batem com a base do UCDP (conta independente sobre os arquivos brutos, com mais cinco países no PR).
+- [x] A fonte e o período continuam visíveis na interface.
+- [x] `node atlas/tools/check-data.mjs` passa.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/77
+- **Resumo:** cada evento do UCDP conta uma vez só e só dentro dos 12 meses mostrados, com a mesma deduplicação dos 20 conflitos; o Líbano cai de 10.165 para 4.687 mortes e a Tanzânia, de 201 para 1 (sai do perfil e da lista). O número muda em 44 países; Equador, Brasil e Rússia sobem, porque revisões de meses já publicados passam a entrar. A lista dos 20 conflitos não muda.
+- **Como testar:** perfil do Líbano, aba Sociedade: "4.687 mortes em 590 eventos registrados"; perfil da Tanzânia sem a seção de violência organizada; camada "Zonas de conflito" → "Ver a lista, por mortes" → "Outras zonas de violência" sem a Tanzânia.
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão); a orquestradora rodou o verificador e conferiu no navegador em 1280 e 375 px (Líbano, Tanzânia e Brasil)
+- **Aprovado:** PR 77 mesclado em 2026-12-10
+
+### A-46 · Coleta dos dados recentes mais robusta
+- **Porte:** M · **Modelo:** Opus 5.5
+Correção pedida pelo dono em 2026-12-07 e feita numa sessão em Opus 5.5, por decisão dele. São três defeitos de `atlas/tools/recentes.mjs` achados pelo Codex nas revisões dos PRs 56 e 58 (P-0010 e P-0011), depois do merge.
+- [x] Resposta fora do formato (página de indisponibilidade com status 200, HTML no lugar do CSV) não substitui o cache bom.
+- [x] Data bem formada mas inexistente (mês 13) vira erro com país e indicador, em vez de derrubar o verificador.
+- [x] A idade do "Mais recente" conta da data da geração; cada indicador guarda a sua data de leitura e o perfil a mostra quando difere das outras.
+- [x] `node atlas/tools/check-data.mjs` passa e o perfil de Brasil, EUA, China e Europa continua com os dados.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/76
+- **Resumo:** o "Mais recente" do perfil não perde número quando uma fonte devolve página de manutenção, não deixa passar por novo um valor lido há muito tempo e mostra a data de leitura de cada número; o `data.js` não muda. Coleta real com `--refresh` não foi rodada: a próxima é a do dia 23.
+- **Como testar:** `node atlas/tools/testar-recentes.mjs` (12 casos, sem rede, todos "ok"); no perfil do Brasil, bloco "Mais recente" com "lido em 05/12/2026".
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão); a orquestradora rodou o teste e o verificador e conferiu no navegador em 1280 px (Brasil, EUA, China e Alemanha)
+- **Aprovado:** PR 76 mesclado em 2026-12-10
 
 ### A-42 · Conflitos: contexto dos livros no painel
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.2
