@@ -146,6 +146,7 @@ Manter a barra inferior. Em Globo, permitir cartão compacto, intermediário e e
 - [ ] Depende de A-61 na main.
 - [ ] Depende de C-27 na main.
 - [ ] Depende de A-55 na main.
+- [ ] Depende de C-28 na main.
 - [ ] A legenda resumida identifica a camada e a unidade. Todas as faixas cabem na expansão por quebra de linha e rolagem vertical. Sem rolagem horizontal obrigatória.
 - [ ] Em 375 × 812 e 844 × 390 o cartão não cobre o comando de voltar. Recentralizar traz o foco ao país. Trocar de camada ou abrir território pelo link mantém navegação coerente.
 - [ ] Abrir e fechar por botão, arraste e teclado. Voltar desfaz a expansão antes de sair quando aplicável. Filtros ativos visíveis e cabeçalho do comparador fixo.

@@ -2,6 +2,7 @@
 
 **Tipo:** implementação de módulo independente. Não altera o aplicativo.
 **Branch:** `codex/c-15-recorte`
+**Ordem:** não espera nenhuma outra tarefa e pode correr junto com as outras duas de módulo (C-14, C-15 e C-16).
 **Meta:** 1.3 do plano 1.3 a 2.0 (`docs/plano-1.3-a-2.0.md`).
 **Depois desta:** a A-56 (ranking restrito ao bloco, meta 1.3) e a A-63 (filtros combinados, meta 1.4), do Claude, usam o módulo. A A-56 só começa com este PR mesclado.
 

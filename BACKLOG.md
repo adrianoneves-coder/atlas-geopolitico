@@ -119,11 +119,11 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-14 · Índice de busca universal — `codex/C-14-busca.md` — na fila
 - C-15 · Recorte de países e posição — `codex/C-15-recorte.md` — na fila
 - C-16 · Séries e variações dos cartões — `codex/C-16-series.md` — na fila
-- C-27 · Legenda sem sobreposição no computador (era a A-49, porte P) — `codex/C-27-legenda.md` — na fila
-- C-28 · Painéis ajustáveis e modo de globo ampliado (era a A-53, porte G) — `codex/C-28-paineis.md` — na fila, depois da C-27 e da A-50
-- C-29 · Celular com legenda expansível e cartão deslizável (era a A-57, porte G) — `codex/C-29-celular-cartao.md` — na fila, depois da A-61, da C-27, da A-55 e da C-28
-- C-30 · Consistência visual nos dois temas (era a A-59, porte M) — `codex/C-30-consistencia-visual.md` — na fila, depois da C-28 e da C-29
-- C-31 · Homologação técnica de acessibilidade e desempenho (era a A-60, porte M) — `codex/C-31-homologacao.md` — na fila, depois da A-51, A-52, A-54, A-56, A-58 e da C-30
+- C-27 · Legenda sem sobreposição no computador (era a A-49, porte P, meta 1.3) — `codex/C-27-legenda.md` — na fila
+- C-28 · Painéis ajustáveis e modo de globo ampliado (era a A-53, porte G, meta 1.3) — `codex/C-28-paineis.md` — na fila, depois da C-27 e da A-50
+- C-29 · Celular com legenda expansível e cartão deslizável (era a A-57, porte G, meta 1.3) — `codex/C-29-celular-cartao.md` — na fila, depois da A-61, da C-27, da A-55 e da C-28
+- C-30 · Consistência visual nos dois temas (era a A-59, porte M, meta 1.3) — `codex/C-30-consistencia-visual.md` — na fila, depois da C-28 e da C-29
+- C-31 · Homologação técnica de acessibilidade e desempenho (era a A-60, porte M, meta 1.3) — `codex/C-31-homologacao.md` — na fila, depois da A-51, A-52, A-54, A-56, A-58 e da C-30
 
 ## Ideias
 
@@ -155,7 +155,7 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Explicação própria para as camadas "Produção de petróleo" e "Produção de gás natural", que ficaram sem "?" na legenda. (surgiu na A-16)
 - Os textos das explicações citam números de exemplo (Brasil 2025, Ucrânia 11/2025 a 10/2026) que envelhecem a cada coleta nova: o verificador poderia avisar quando um exemplo deixa de bater com o `data.js`. (surgiu na A-16)
 - Correção da série histórica (achados do Codex na revisão do PR 51, A-29, já mesclado; investigados em 2026-12-07, sem PR): Taiwan procede, o perfil fica sem a série de PIB per capita porque o cartão é uma conta (PIB dividido pela população) e o FMI publica a série própria (`NGDPDPC`: 33.437 em 2024 na edição de abril de 2025, contra 33.438 na conta do Atlas). Iêmen procede em parte: o corte usa o ano e não o último ano realizado do metadado do WEO, mas não deu para provar que 2024 era estimativa na edição usada. Achado maior: o PIB de Taiwan, Iêmen e Sudão do Sul vem do WEO de abril de 2025, e inflação, dívida e desemprego vêm do de outubro de 2026, duas edições no mesmo perfil. PIB de 2024 em US$ bilhões, Atlas contra FMI de outubro de 2026: Taiwan 782,4 e 801,5; Iêmen 19,10 e 8,07; Sudão do Sul 5,42 e 4,62. Corrigir é levar essas lacunas para a mesma fonte e edição das outras séries do FMI, cortando pelo último ano realizado; muda números de três países (o Iêmen cai para menos da metade) e espera decisão do dono. O detalhe está em `investigacao-taiwan-iemen.md`, na pasta de notas compartilhadas das sessões. (surgiu no P-0007, 2026-12-05) **Plano 1.3 a 2.0:** A C-19 (meta 1.5) audita essa cobertura antes da A-67; a escolha da edição continua esperando o dono.
-- Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3).
+- Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
 

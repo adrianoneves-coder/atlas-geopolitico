@@ -349,7 +349,8 @@ for (const proj of PROJETOS) {
 
   // tarefas do outro agente (Codex): entram na contagem do projeto, fora da fila do loop.
   // A que já teve o PR mesclado conta como entregue; as outras seguem "Com o Codex".
-  // tarefa do Codex de que depende um item da meta entra na meta também (ex.: a C-10, da A-31)
+  // tarefa do Codex de que depende um item da meta entra na meta também (ex.: a C-10, da A-31);
+  // sem item que dependa dela, vale a meta escrita na própria linha (ex.: "(era a A-49, porte P, meta 1.3)")
   const metaDe = new Map();
   for (const it of itens) if (it.campos['Meta']) for (const d of it.deps) if (!metaDe.has(d)) metaDe.set(d, it.campos['Meta']);
   for (const x of codex) {
@@ -357,7 +358,7 @@ for (const proj of PROJETOS) {
     tarefas.push({
       chave, projeto: proj.nome, id: x.id, titulo: x.titulo, situacao: feita ? 'Entregue' : SECAO_CODEX, ordem: feita ? null : x.ordem,
       // em "Quem faz o quê", a tarefa do Codex que o Claude fez não conta para o Codex nem se mistura com os modelos das A-xx
-      porte: null, modelo: a.feito_por === 'Claude' ? 'Claude, em tarefa do Codex' : 'Codex', meta: metaDe.get(x.id) || null, depende: null, criterios: null, resumo: x.situacao,
+      porte: null, modelo: a.feito_por === 'Claude' ? 'Claude, em tarefa do Codex' : 'Codex', meta: metaDe.get(x.id) || (x.titulo.match(/\bmeta (\d+\.\d+)\b/) || [])[1] || null, depende: null, criterios: null, resumo: x.situacao,
       link: repo ? `${repo}/blob/main/${x.arquivo}` : null,
       quem: 'Codex', espera: feita ? null : x.situacao,
       aberto: a.andamento === 'parada' ? x.situacao.replace(/^parada:\s*/i, 'Parada: ').replace(/\.?$/, '.') : null,

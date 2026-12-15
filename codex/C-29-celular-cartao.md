@@ -9,7 +9,7 @@
 
 No celular (até 900 px) o Atlas tem uma barra fixa embaixo e uma tela por assunto (sua tarefa C-09; o mapa da estrutura está em `codex/entregas/C-09-relatorio.md`). Na tela Globo, tocar num país abre um cartão curto sobre o mapa (`cartaoHTML()`), e "ver perfil" abre a tela inteira (`paisCelularHTML()`). A legenda fica no alto, resumida, com as regras do bloco `@media (max-width: 900px)` de `atlas/css/styles.css`.
 
-Problemas de hoje: a legenda resumida corta faixas e pede rolagem lateral nas categorias; o cartão tem um tamanho só; e em tela deitada (844 × 390) ele chega a 96% da altura, com o globo deslocado para cima (está anotado em "Ideias", no `BACKLOG.md`).
+Problemas de hoje: a legenda resumida corta faixas e pede rolagem lateral nas categorias; o cartão tem um tamanho só; e a tela deitada (844 × 390) nunca foi ajustada para o cartão (a pendência está anotada em "Ideias", no `BACKLOG.md`, desde a A-20). Meça como ele fica hoje antes de mudar e registre no relatório.
 
 ## O que fazer
 

@@ -2,6 +2,7 @@
 
 **Tipo:** implementação de módulo independente. Não altera o aplicativo.
 **Branch:** `codex/c-16-series`
+**Ordem:** não espera nenhuma outra tarefa e pode correr junto com as outras duas de módulo (C-14, C-15 e C-16).
 **Meta:** 1.3 do plano 1.3 a 2.0 (`docs/plano-1.3-a-2.0.md`).
 **Depois desta:** a A-54, do Claude, mostra a minissérie e a variação nos cartões do perfil. Ela só começa com este PR mesclado.
 

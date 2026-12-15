@@ -7,9 +7,9 @@
 
 ## Contexto
 
-No computador (acima de 900 px), a legenda da camada fica embaixo, entre o painel da esquerda (`#left`) e o da direita (`#right`). É o `<footer id="legend">`, desenhado por `renderLegend()` em `atlas/js/app.js`, com um bloco `.lg-block` para a escala da camada e outros para as famílias de marcadores (comércio, conflitos, gargalos). O estilo está em `atlas/css/styles.css` (`#legend`, `.lg-block`, `.lg-scale`, `.lg-cats`).
+No computador (acima de 900 px), a legenda da camada fica embaixo, entre o painel da esquerda (`#left`) e o da direita (`#right`). É o `<footer id="legend">`, desenhado por `renderLegend()` em `atlas/js/app.js`, com um bloco `.lg-block` para a escala da camada, outro para as zonas de conflito (quando `state.show.conf` está ligado) e outro para as rotas de comércio (`state.show.flux`). Os gargalos são um marcador também, mas não têm bloco na legenda. O estilo está em `atlas/css/styles.css` (`#legend`, `.lg-block`, `.lg-scale`, `.lg-cats`).
 
-Com um país aberto e as três famílias de marcadores ligadas, o texto da legenda passa por cima do perfil. Para ver: abra `#pais=BR&camada=infl&sem=nenhum` em 1280 × 720.
+Com um país aberto e os marcadores ligados (o link com `sem=nenhum` liga os três), os três blocos não cabem entre os painéis e o texto da legenda passa por cima do perfil. Para ver: abra `#pais=BR&camada=infl&sem=nenhum` em 1280 × 720.
 
 No celular (até 900 px) a legenda tem regras próprias, dentro de `@media (max-width: 900px)`. Elas são assunto da C-29: aqui, não mexa nelas.
 
