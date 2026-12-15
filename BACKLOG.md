@@ -28,13 +28,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-61 · Navegação confiável ao mudar a largura
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
-Reproduzir a falha registrada em Ideias. Conferir prepararCelular, ajustarLargura, mostrarTela e applyHash. Inicializar a navegação antes de consumi-la, sem duplicar eventos.
-- [ ] Abrir em 1280, estreitar a 375 e navegar para #pais=LB. Perfil e abas funcionam sem TypeError.
-- [ ] Repetir no sentido inverso, em abertura direta e ao cruzar 900 px várias vezes. Existe uma única barra móvel, sem perda do país.
-- [ ] Fechar cartão por teclado, confirmar retorno de foco e testar Voltar. Se a falha já tiver sido corrigida, documentar a evidência e evitar patch redundante.
-
 ### A-50 · Navegação por assuntos e atalhos de camada
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
 Em renderLeft, agrupar Economia, Energia, Minerais e chips, Sociedade e política e Marcadores. Manter busca no topo e seleção legível. Preservar blocos e etapas de mineração e refino.
@@ -137,7 +130,6 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
   - Meta 1.8: A-78 cadeia de semicondutores e IA, A-79 cadeias de energia, fertilizantes e agro, A-80 minerais, baterias e mobilidade elétrica. Codex: C-25 cadeias.
   - Meta 1.9: A-81 listas pessoais e análises salvas, A-82 o que mudou desde a coleta anterior, A-83 gráfico, mapa e versão para impressão, A-84 instalação e uso sem rede. Codex: C-26 mudanças entre coletas.
   - Meta 2.0: A-85 percursos integrados e links reproduzíveis, A-86 revisão final e relatório único.
-- Correção (achada na conferência do PR 77, mas já existe na `main`): com a página aberta em tela larga e depois estreitada para a largura de celular (375 px), trocar o endereço para `#pais=LB` dá `TypeError` em `mostrarTela` (`atlas/js/app.js`), chamada por `applyHash`: a barra de abas `#mobile-nav` ainda não foi criada nesse momento. Abrindo o mesmo link direto em 375 px o erro não aparece, e o perfil abre nos dois casos. Visto ao estreitar a janela do navegador; não foi testado em aparelho. (2026-12-07) **Plano 1.3 a 2.0:** Virou a A-61 (meta 1.3).
 - Comparar mais de dois países. **Plano 1.3 a 2.0:** Virou a A-62 (meta 1.4).
 - Gargalos marítimos com a fatia do comércio mundial que passa por cada um.
 - Rotas: animação desligada por padrão no computador, ou ligada só no modo Comércio, com pausa. É hipótese, a comparar no celular; no celular as rotas já começam desligadas desde a A-26. (proposta de 2026-12-03) **Plano 1.3 a 2.0:** Entra na A-52 (meta 1.3).
@@ -158,6 +150,18 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-61 · Navegação confiável ao mudar a largura
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Reproduzir a falha registrada em Ideias. Conferir prepararCelular, ajustarLargura, mostrarTela e applyHash. Inicializar a navegação antes de consumi-la, sem duplicar eventos.
+- [x] Abrir em 1280, estreitar a 375 e navegar para #pais=LB. Perfil e abas funcionam sem TypeError.
+- [x] Repetir no sentido inverso, em abertura direta e ao cruzar 900 px várias vezes. Existe uma única barra móvel, sem perda do país.
+- [x] Fechar cartão por teclado, confirmar retorno de foco e testar Voltar. Se a falha já tiver sido corrigida, documentar a evidência e evitar patch redundante.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/80
+- **Resumo:** a página monta as peças da largura atual (barra de abas, cartão, busca) antes de usá-las, uma vez só, no carregamento e ao ler um link; antes, estreitar a janela e abrir um link em seguida dava erro. Fechar o cartão pelo ✕ ou por Esc devolve o foco à aba atual da barra de baixo.
+- **Como testar:** abrir em janela larga, estreitar para a largura de celular e trocar o endereço para `#pais=LB` (abre o Líbano, sem erro); alargar e estreitar várias vezes (uma barra só, país mantido); no celular, fechar o cartão de um país com Esc (foco na aba Globo).
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão, sem achados); a orquestradora reproduziu a falha na `main` e conferiu em 1280, 375, 900, 901 e 844 × 390 px. Não testado em aparelho físico.
+- **Mesclado:** PR 80 mesclado em 2026-12-14 pela orquestradora (exceção temporária do plano 1.3 a 2.0)
 
 ### A-48 · Tarefa mensal não abre PR de dados duplicado
 - **Porte:** P · **Modelo:** Opus 5.5
