@@ -53,20 +53,48 @@
       <select id="bloco"><option value="">Nenhum</option></select>
     </div>
 
-    <!-- aparência do globo (botões vêm do app.js; no celular a seção vai para a tela Mais, e uma cópia fica no topo de Camadas) -->
-    <div id="aparencia-box">
-      <h2 id="aparencia-t" class="group-title">Aparência</h2>
-      <div id="aparencia" class="etapa-sel" role="group" aria-labelledby="aparencia-t"></div>
-    </div>
-
+    <!-- camadas, em grupos recolhíveis (vêm do app.js) -->
     <div id="layers"></div>
 
-    <h2 class="group-title">Marcadores</h2>
-    <div id="overlays"></div>
+    <!-- grupos fixos: o app.js só troca o estado (aberto ou fechado) e o resumo do cabeçalho -->
+    <section class="grupo">
+      <h2 class="group-title grupo-cab"><button type="button" class="grupo-btn" data-grupo="marcadores" aria-expanded="false" aria-controls="grupo-marcadores"><span class="grupo-nome">Marcadores</span><i class="grupo-seta" aria-hidden="true">▾</i><span class="grupo-atual"></span></button></h2>
+      <div id="grupo-marcadores" class="grupo-corpo" hidden>
+        <div id="overlays"></div>
+        <!-- lista de conflitos, por mortes em 12 meses (as linhas vêm do app.js) -->
+        <h3 class="group-title grupo-sub">Conflitos</h3>
+        <div id="conf-lista"></div>
+      </div>
+    </section>
 
-    <!-- lista de conflitos, por mortes em 12 meses (as linhas vêm do app.js) -->
-    <h2 class="group-title">Conflitos</h2>
-    <div id="conf-lista"></div>
+    <!-- Configurações: no celular o grupo some (a Aparência vai para a tela Mais, e uma cópia fica no topo de Camadas) -->
+    <section class="grupo grupo-config">
+      <div class="grupo-cab-linha">
+        <h2 class="group-title grupo-cab"><button type="button" class="grupo-btn" data-grupo="config" aria-expanded="false" aria-controls="grupo-config"><span class="grupo-nome">Configurações</span><i class="grupo-seta" aria-hidden="true">▾</i><span class="grupo-atual"></span></button></h2>
+        <!-- acesso direto ao tema, sem abrir o grupo (texto e nome acessível vêm do app.js) -->
+        <button type="button" id="tema-atalho" class="tema-atalho">Tema</button>
+      </div>
+      <div id="grupo-config" class="grupo-corpo" hidden>
+        <!-- aparência do globo (botões vêm do app.js) -->
+        <div id="aparencia-box">
+          <h3 id="aparencia-t" class="group-title">Aparência</h3>
+          <div id="aparencia" class="etapa-sel" role="group" aria-labelledby="aparencia-t"></div>
+        </div>
+        <!-- visão inicial guardada e apagar os dados do Atlas (textos vêm do app.js). No celular vai para a tela Mais -->
+        <div id="prefs-box" role="group" aria-labelledby="prefs-t">
+          <h3 id="prefs-t" class="group-title">Neste aparelho</h3>
+          <p id="prefs-resumo" class="prefs-resumo"></p>
+          <div class="prefs-acoes">
+            <button type="button" id="prefs-usar" class="prefs-btn">Usar a visão atual ao abrir</button>
+            <button type="button" id="prefs-padrao" class="prefs-btn" hidden>Voltar ao padrão</button>
+            <button type="button" id="prefs-apagar" class="prefs-btn prefs-apagar">Apagar dados do Atlas neste aparelho</button>
+            <button type="button" id="prefs-cancelar" class="prefs-btn" hidden>Cancelar</button>
+            <button type="button" id="prefs-confirmar" class="prefs-btn prefs-apagar confirmar" hidden>Confirmar: apagar favoritos, visão inicial e tema</button>
+          </div>
+          <p id="prefs-aviso" class="prefs-aviso" role="status"></p>
+        </div>
+      </div>
+    </section>
   </aside>
   <!-- sugestões da busca: fora do #left para não ser cortada pela rolagem dele -->
   <ul id="search-list" class="panel" role="listbox" aria-label="Países" hidden></ul>
@@ -78,10 +106,13 @@
   <footer id="legend" class="panel"></footer>
 
   <div id="topbar">
-    <button id="btn-spin" class="chip-btn" type="button" aria-pressed="true">Girar</button>
-    <button id="btn-reset" class="chip-btn" type="button">Visão geral</button>
+    <button id="btn-spin" class="chip-btn" type="button" aria-pressed="false">Girar</button>
+    <button id="btn-reset" class="chip-btn" type="button" title="Fecha o país aberto e afasta a câmera; camada e marcadores ficam">Visão geral</button>
     <button id="btn-fontes" class="chip-btn" type="button" aria-pressed="false">Fontes</button>
     <button id="btn-historias" class="chip-btn" type="button" aria-pressed="false" aria-controls="historias" title="Histórias guiadas (tecla P)">Histórias</button>
+    <button id="btn-inicio" class="chip-btn" type="button" title="Volta ao começo: PIB nominal, sem marcadores, sem giro e nada aberto">Visão inicial</button>
+    <!-- atalhos dos marcadores (botões vêm do app.js). No celular o app.js os leva para cima do globo, abaixo da legenda -->
+    <div id="atalhos" role="group" aria-label="Marcadores no globo"></div>
   </div>
   <section id="fontes" class="panel" hidden></section>
   <!-- lista de histórias guiadas (o conteúdo vem de data/roteiros/ pelo app.js) -->

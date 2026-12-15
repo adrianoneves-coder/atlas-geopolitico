@@ -28,27 +28,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-61 · Navegação confiável ao mudar a largura
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
-Reproduzir a falha registrada em Ideias. Conferir prepararCelular, ajustarLargura, mostrarTela e applyHash. Inicializar a navegação antes de consumi-la, sem duplicar eventos.
-- [ ] Abrir em 1280, estreitar a 375 e navegar para #pais=LB. Perfil e abas funcionam sem TypeError.
-- [ ] Repetir no sentido inverso, em abertura direta e ao cruzar 900 px várias vezes. Existe uma única barra móvel, sem perda do país.
-- [ ] Fechar cartão por teclado, confirmar retorno de foco e testar Voltar. Se a falha já tiver sido corrigida, documentar a evidência e evitar patch redundante.
-
-### A-50 · Navegação por assuntos e atalhos de camada
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
-Em renderLeft, agrupar Economia, Energia, Minerais e chips, Sociedade e política e Marcadores. Manter busca no topo e seleção legível. Preservar blocos e etapas de mineração e refino.
-- [ ] Cada grupo recolhe e expande por clique, Enter e Espaço, com aria-expanded. A camada atual mantém indicação mesmo com grupo fechado.
-- [ ] Um link para camada fora da primeira dobra abre o grupo correto e permite localizá-la sem percorrer todos os grupos.
-- [ ] Aparência fica em Configurações com acesso direto ao tema. Preservar o atalho visível no celular e a preferência atual.
-
-### A-52 · Entrada limpa com controle de movimento
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
-Na visita sem estado, manter PIB nominal e iniciar sem giro ou marcadores ligados. Oferecer atalhos visíveis para Conflitos, Comércio e Gargalos e ação para restaurar a visão inicial.
-- [ ] Ativar e desativar cada marcador sem alterar a camada. Rotas têm pausa de animação sem remover o desenho. Redução de movimento vale no primeiro quadro.
-- [ ] Links com sem=nenhum exibem todos. Links com exclusões respeitam a lista. Preservar o comportamento anterior dos links legados com estado sem o parâmetro `sem` e a abertura de rotas, conflitos e histórias.
-- [ ] Restaurar a visão limpa sem apagar favorito ou tema. Comparar cargas novas no desktop e no celular.
-
 ### A-51 · Busca universal com ações por tipo
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
 Adaptar sugerir, abrirLista e escolher ao índice do Codex. Combinar países, camadas, blocos, histórias e itens navegáveis de comércio e conflitos. Resultados sempre indicam o tipo.
@@ -57,13 +36,6 @@ Adaptar sugerir, abrirLista e escolher ao índice do Codex. Combinar países, ca
 - [ ] Buscar Brasil, inflacao, petroleo, Mercosul e chips com teclado e toque. Uma camada abre a camada, um país abre o país e uma história só começa após escolha.
 - [ ] Carregamento tardio de roteiros atualiza o índice sem apagar a consulta. Duplicatas são eliminadas por tipo e ID.
 - [ ] Setas, Enter e Esc preservam o foco. Termo inexistente, acentos e texto com caracteres especiais têm resposta segura. O seletor do comparador continua restrito a países.
-
-### A-55 · Indicador escolhido em primeiro lugar
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
-Em perfilHTML, compararHTML, cartaoHTML e paisCelularHTML, começar com a camada atual. Mostrar posição e valor no mesmo contexto. Se o ranking tiver outra métrica, exibir também seu nome sem substituir a camada.
-- [ ] Em inflação, Brasil e EUA, a primeira comparação é inflação, com período e fonte por país. Ao voltar ao PIB, o destaque acompanha a troca sem duplicar linha.
-- [ ] No perfil, a taxa recente e a base usada no ranking ficam identificadas separadamente. Não usar valor mensal para justificar posição anual.
-- [ ] Para religião, lista de minerais, mapa sem indicador e dado ausente, mostrar distribuição, situação da lista ou resumo conforme o caso, sem classificação artificial.
 
 ### A-56 · Ranking restrito ao bloco selecionado
 - **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.3
@@ -83,15 +55,6 @@ Reaproveitar SERIES, serieGeo e serieHTML. Acrescentar uma minissérie aos cart�
 - [ ] Mostrar unidade, intervalo, fonte e último valor anual comparável. A variação usa os dois anos consecutivos compatíveis. Exibir pontos percentuais para taxas e explicar o cálculo.
 - [ ] O detalhe mostra gráfico, tabela de anos e valores, escala e origem. Lacunas quebram a linha. Com um ponto ou série incompatível, exibir o estado real sem inventar tendência.
 - [ ] Testar PIB, dívida e inflação com dado recente, ano ausente, valor negativo e série incompleta. Fechar devolve o foco ao cartão e mantém a seleção.
-
-### A-58 · Favoritos e preferências locais
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
-Guardar apenas IDs validados e preferências no dispositivo. Incluir favoritos de país e camada, escolha inicial, giro e marcadores. Migrar sem apagar atlas.aparencia.
-- [ ] Depende de A-50 na main.
-- [ ] Depende de A-52 na main.
-- [ ] Favoritar, remover, recarregar e redefinir apenas dados do Atlas. Proibir duplicatas, descartar IDs extintos e manter acesso aos controles quando a lista estiver vazia.
-- [ ] Um link explícito não altera as preferências salvas. Dados locais inválidos, cota excedida ou armazenamento negado mantêm a sessão utilizável e informam a limitação.
-- [ ] Nenhuma informação sai do navegador. Testar primeira visita, retorno, link compartilhado, modo sem armazenamento e redução de movimento.
 
 ## Bloqueadas
 
@@ -137,7 +100,6 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
   - Meta 1.8: A-78 cadeia de semicondutores e IA, A-79 cadeias de energia, fertilizantes e agro, A-80 minerais, baterias e mobilidade elétrica. Codex: C-25 cadeias.
   - Meta 1.9: A-81 listas pessoais e análises salvas, A-82 o que mudou desde a coleta anterior, A-83 gráfico, mapa e versão para impressão, A-84 instalação e uso sem rede. Codex: C-26 mudanças entre coletas.
   - Meta 2.0: A-85 percursos integrados e links reproduzíveis, A-86 revisão final e relatório único.
-- Correção (achada na conferência do PR 77, mas já existe na `main`): com a página aberta em tela larga e depois estreitada para a largura de celular (375 px), trocar o endereço para `#pais=LB` dá `TypeError` em `mostrarTela` (`atlas/js/app.js`), chamada por `applyHash`: a barra de abas `#mobile-nav` ainda não foi criada nesse momento. Abrindo o mesmo link direto em 375 px o erro não aparece, e o perfil abre nos dois casos. Visto ao estreitar a janela do navegador; não foi testado em aparelho. (2026-12-07) **Plano 1.3 a 2.0:** Virou a A-61 (meta 1.3).
 - Comparar mais de dois países. **Plano 1.3 a 2.0:** Virou a A-62 (meta 1.4).
 - Gargalos marítimos com a fatia do comércio mundial que passa por cada um.
 - Rotas: animação desligada por padrão no computador, ou ligada só no modo Comércio, com pausa. É hipótese, a comparar no celular; no celular as rotas já começam desligadas desde a A-26. (proposta de 2026-12-03) **Plano 1.3 a 2.0:** Entra na A-52 (meta 1.3).
@@ -158,6 +120,68 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-58 · Favoritos e preferências locais
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Guardar apenas IDs validados e preferências no dispositivo. Incluir favoritos de país e camada, escolha inicial, giro e marcadores. Migrar sem apagar atlas.aparencia.
+- [x] Depende de A-50 na main.
+- [x] Depende de A-52 na main.
+- [x] Favoritar, remover, recarregar e redefinir apenas dados do Atlas. Proibir duplicatas, descartar IDs extintos e manter acesso aos controles quando a lista estiver vazia.
+- [x] Um link explícito não altera as preferências salvas. Dados locais inválidos, cota excedida ou armazenamento negado mantêm a sessão utilizável e informam a limitação.
+- [x] Nenhuma informação sai do navegador. Testar primeira visita, retorno, link compartilhado, modo sem armazenamento e redução de movimento.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/84
+- **Resumo:** Dá para guardar países e indicadores favoritos e escolher como o Atlas abre (indicador, marcadores e giro); tudo fica só no aparelho, e um botão apaga esses dados.
+- **Como testar:** Abrir um país e clicar na ☆; abrir o grupo Favoritos e favoritar a camada atual; recarregar. Em Configurações → Neste aparelho (tela Mais no celular), "Usar a visão atual ao abrir" e abrir o endereço sem #. Abrir um link com estado e ver que nada guardado muda. "Apagar dados do Atlas neste aparelho" → Confirmar.
+- **Feito por:** Claude Opus 5.5 (dev-m), com correções pós-revisão da orquestradora (Claude Fable 5.2); revisão do Claude Sonnet 5.5 (revisor), duas passadas
+- **Mesclado:** PR 84 mesclado em 2026-12-14 pela orquestradora (exceção temporária do plano 1.3 a 2.0)
+
+### A-55 · Indicador escolhido em primeiro lugar
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Em perfilHTML, compararHTML, cartaoHTML e paisCelularHTML, começar com a camada atual. Mostrar posição e valor no mesmo contexto. Se o ranking tiver outra métrica, exibir também seu nome sem substituir a camada.
+- [x] Em inflação, Brasil e EUA, a primeira comparação é inflação, com período e fonte por país. Ao voltar ao PIB, o destaque acompanha a troca sem duplicar linha.
+- [x] No perfil, a taxa recente e a base usada no ranking ficam identificadas separadamente. Não usar valor mensal para justificar posição anual.
+- [x] Para religião, lista de minerais, mapa sem indicador e dado ausente, mostrar distribuição, situação da lista ou resumo conforme o caso, sem classificação artificial.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/83
+- **Resumo:** O perfil, o comparador e o cartão do país começam pelo indicador que está no mapa, com valor, ano, fonte e posição juntos, e deixam claro quando o número mais recente não é o que ordena o ranking.
+- **Como testar:** Escolher Inflação e abrir o Brasil (bloco "No mapa" com a base anual e o dado recente separados); aba Comparar com os EUA e trocar para PIB nominal; Religião, Lítio · mineração, Mapa (sem indicador) e Cuba em Inflação; no celular, tocar num país no globo.
+- **Feito por:** Claude Opus 5.5 (dev-m); revisão do Claude Sonnet 5.5 (revisor)
+- **Mesclado:** PR 83 mesclado em 2026-12-14 pela orquestradora (exceção temporária do plano 1.3 a 2.0)
+
+### A-52 · Entrada limpa com controle de movimento
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Na visita sem estado, manter PIB nominal e iniciar sem giro ou marcadores ligados. Oferecer atalhos visíveis para Conflitos, Comércio e Gargalos e ação para restaurar a visão inicial.
+- [x] Ativar e desativar cada marcador sem alterar a camada. Rotas têm pausa de animação sem remover o desenho. Redução de movimento vale no primeiro quadro.
+- [x] Links com sem=nenhum exibem todos. Links com exclusões respeitam a lista. Preservar o comportamento anterior dos links legados com estado sem o parâmetro `sem` e a abertura de rotas, conflitos e histórias.
+- [x] Restaurar a visão limpa sem apagar favorito ou tema. Comparar cargas novas no desktop e no celular.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/82
+- **Resumo:** O Atlas abre limpo (PIB nominal, globo parado, nenhum marcador) e ganha atalhos sempre à vista para Conflitos, Comércio e Gargalos, um botão para pausar a animação das rotas e outro para voltar à visão inicial.
+- **Como testar:** Abrir o Atlas sem nada no endereço, no computador e no celular; ligar e desligar os atalhos e usar "Pausar rotas"; abrir `#sem=nenhum`, `#sem=flux,garg` e `#pais=BR`; abrir um país, trocar a camada e clicar em "Visão inicial".
+- **Feito por:** Claude Opus 5.5 (dev-m), com ajuste final da orquestradora; revisão do Claude Sonnet 5.5 (revisor)
+- **Mesclado:** PR 82 mesclado em 2026-12-14 pela orquestradora (exceção temporária do plano 1.3 a 2.0)
+
+### A-50 · Navegação por assuntos e atalhos de camada
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Em renderLeft, agrupar Economia, Energia, Minerais e chips, Sociedade e política e Marcadores. Manter busca no topo e seleção legível. Preservar blocos e etapas de mineração e refino.
+- [x] Cada grupo recolhe e expande por clique, Enter e Espaço, com aria-expanded. A camada atual mantém indicação mesmo com grupo fechado.
+- [x] Um link para camada fora da primeira dobra abre o grupo correto e permite localizá-la sem percorrer todos os grupos.
+- [x] Aparência fica em Configurações com acesso direto ao tema. Preservar o atalho visível no celular e a preferência atual.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/81
+- **Resumo:** O painel de camadas passa a ser organizado por assuntos que abrem e fecham; um link para qualquer camada abre o assunto certo com ela à vista, e a Aparência foi para Configurações com um atalho de tema.
+- **Como testar:** Abrir o Atlas em tela larga e abrir e fechar os assuntos (clique, Enter ou Espaço); abrir com `#camada=regime` e ver só Sociedade e política aberto, com a camada à vista; clicar em "Tema: Escuro" no pé do painel; no celular, abrir com `#camada=regime&tela=camadas`.
+- **Feito por:** Claude Opus 5.5 (dev-m), com ajustes finais da orquestradora; revisão do Claude Sonnet 5.5 (revisor) em duas passadas
+- **Mesclado:** PR 81 mesclado em 2026-12-14 pela orquestradora (exceção temporária do plano 1.3 a 2.0)
+
+### A-61 · Navegação confiável ao mudar a largura
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Reproduzir a falha registrada em Ideias. Conferir prepararCelular, ajustarLargura, mostrarTela e applyHash. Inicializar a navegação antes de consumi-la, sem duplicar eventos.
+- [x] Abrir em 1280, estreitar a 375 e navegar para #pais=LB. Perfil e abas funcionam sem TypeError.
+- [x] Repetir no sentido inverso, em abertura direta e ao cruzar 900 px várias vezes. Existe uma única barra móvel, sem perda do país.
+- [x] Fechar cartão por teclado, confirmar retorno de foco e testar Voltar. Se a falha já tiver sido corrigida, documentar a evidência e evitar patch redundante.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/80
+- **Resumo:** a página monta as peças da largura atual (barra de abas, cartão, busca) antes de usá-las, uma vez só, no carregamento e ao ler um link; antes, estreitar a janela e abrir um link em seguida dava erro. Fechar o cartão pelo ✕ ou por Esc devolve o foco à aba atual da barra de baixo.
+- **Como testar:** abrir em janela larga, estreitar para a largura de celular e trocar o endereço para `#pais=LB` (abre o Líbano, sem erro); alargar e estreitar várias vezes (uma barra só, país mantido); no celular, fechar o cartão de um país com Esc (foco na aba Globo).
+- **Feito por:** Opus 5.5 (implementação), Sonnet 5.5 (revisão, sem achados); a orquestradora reproduziu a falha na `main` e conferiu em 1280, 375, 900, 901 e 844 × 390 px. Não testado em aparelho físico.
+- **Mesclado:** PR 80 mesclado em 2026-12-14 pela orquestradora (exceção temporária do plano 1.3 a 2.0)
 
 ### A-48 · Tarefa mensal não abre PR de dados duplicado
 - **Porte:** P · **Modelo:** Opus 5.5
