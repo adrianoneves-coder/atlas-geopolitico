@@ -5,18 +5,16 @@ O formato dos itens é lido por `tools/painel.mjs` para alimentar a Central de P
 A ordem dentro de "Prontas" é a prioridade: o loop sempre pega o primeiro item.
 Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias".
 
-**Meta atual: versão 1.3, achar o indicador e comparar o país no bloco** (primeira do plano 1.3 a 2.0, entregue pelo dono em 2026-12-14). Entram nela os itens marcados com `**Meta:** 1.3` e as tarefas C-14 a C-16 e C-27 a C-31 do Codex. O roteiro técnico de todas as versões está em `docs/plano-1.3-a-2.0.md`.
+**Meta atual: Jogo, etapa 1 — versão jogável e grátis** (decidida pelo dono em 2026-12-14, no lugar do plano 1.3 a 2.0). O Atlas passa a ser tratado como plataforma de ensino para o adulto curioso: missões de 3 minutos respondidas no globo e um país do dia. Entram na meta os itens marcados com `**Meta:** Jogo 1` e as tarefas C-32 e C-33 do Codex. O roteiro está em `docs/jogo-etapa-1.md`. O jogo é uma página separada, em `atlas/jogo/`; a página atual não muda nesta etapa.
 
-**Exceção temporária do plano 1.3 a 2.0** (decisão do dono em 2026-12-14). Vale só para as tarefas deste plano (A-50 a A-86 e C-14 a C-31) e para os ajustes de fila que elas pedirem:
+**Merge dos PRs do jogo sem esperar o aceite a cada tarefa.** Na sessão de análise de produto de 2026-12-14 o dono respondeu "Sim, pode mesclar" à pergunta sobre os PRs do jogo, e nesta sessão mandou seguir: "vamos para o loop e vamos focar na nossa mudança de planos". Registrado aqui pela orquestradora; o dono pode reescrever ou retirar a qualquer momento.
 
-- A orquestradora mescla os PRs do plano, inclusive os do Codex que ela revisar, sem esperar o aceite do dono a cada tarefa, a cada três PRs ou na passagem de versão. O limite de três itens em "Aguardando validação" fica suspenso para estas tarefas.
-- Concluída uma versão, a seguinte é ativada sem pedir, na ordem abaixo, até a 2.0. Depois da 2.0 a exceção acaba, o projeto volta à manutenção e o dono recebe um relatório único.
-- Continuam valendo: revisão por outro modelo, segunda revisão do Codex antes de mesclar PR de porte G, testes e verificação automática verdes, regras de fontes, nenhum gasto, conta, chave ou dependência nova, nenhum push forçado e as proteções do repositório.
-- Fora da exceção: PR que não é do plano (inclusive o da atualização mensal de dados, que continua sendo mesclado só pelo dono), permissões, cobrança, automações, regras permanentes e configuração de publicação. Ninguém grava resposta em nome do dono.
-- Tarefa travada fica em "Bloqueadas" com o motivo e a forma de retomar, e o trabalho segue pelo que for independente. Versão incompleta não é marcada como concluída.
-- No mesmo dia o dono pediu que as tarefas de desenho, experiência de uso e acessibilidade passem ao Codex: A-49, A-53, A-57, A-59 e A-60 viraram C-27 a C-31 e mexem no aplicativo, com os arquivos liberados no arquivo de cada tarefa. A orquestradora confere esses PRs no navegador antes de mesclar.
+- Vale só para os PRs dos itens `**Meta:** Jogo 1`, das tarefas C-32 e C-33 e dos ajustes de fila que eles pedirem. Mesclado, o item vai direto para "Feito".
+- Antes de mesclar, sempre: revisão por outro modelo, segunda revisão do Codex nos PRs de porte G, verificação automática verde, conferência da orquestradora no navegador em 1280 px e 375 px e a página atual do Atlas conferida como igual.
+- Continua com o dono: criar conta, cobrança e pagamento, configuração de publicação, mudança de regra no `CLAUDE.md`, o PR da atualização mensal de dados e qualquer gasto, que ele aprova item por item, até R$ 100 por mês (valor dito por ele em 2026-12-14). Nenhuma chave, dependência nova ou push forçado. Ninguém grava resposta em nome do dono.
+- Item travado vai para "Bloqueadas" com o motivo, e o trabalho segue pelo que for independente. Quando todos os itens da meta estiverem em "Feito", o loop para e avisa.
 
-Sequência das metas: 1.3 (onde está o indicador e como meu país se compara no bloco), 1.4 (filtros, comparação de até cinco países e exportação), 1.5 (ano histórico e mapa plano), 1.6 (dependência comercial e relações entre dois países), 1.7 (juros, moedas e mercados), 1.8 (cadeias produtivas), 1.9 (listas salvas, mudanças entre coletas, impressão e uso sem rede) e 2.0 (percursos integrados e relatório final).
+**O plano 1.3 a 2.0 está parado** (decisão do dono em 2026-12-14) e a exceção temporária dele acabou. Da versão 1.3 entraram A-50, A-52, A-55, A-58, A-61, C-14, C-15, C-16 e C-27; a 1.3 não foi concluída. O que faltava dela (A-51, A-54, A-56, C-28 a C-31) e as versões 1.4 a 2.0 estão em "Ideias" e só voltam se o dono mover para "Prontas". A especificação continua em `docs/plano-1.3-a-2.0.md`.
 
 A meta 1.2 (globo mais claro: cores, rotas e conflitos, decidida em 2026-12-05) foi concluída em 2026-12-07.
 A meta 1.1 (dados mais recentes, decidida em 2026-12-05) foi concluída em 2026-12-05.
@@ -28,36 +26,81 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-51 · Busca universal com ações por tipo
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
-Adaptar sugerir, abrirLista e escolher ao índice do Codex. Combinar países, camadas, blocos, histórias e itens navegáveis de comércio e conflitos. Resultados sempre indicam o tipo.
-- **Nota da revisão da C-14 (PR 85):** o módulo lança erro para item sem tipo, id ou nome e para alias que não é texto: montar a lista limpa. Códigos de país (BR, BRA) entram como aliases. Limite padrão de 8; tamanho mínimo do termo é decisão deste item.
-- [ ] Depende de A-50 na main.
-- [ ] Depende de C-14 na main.
-- [ ] Buscar Brasil, inflacao, petroleo, Mercosul e chips com teclado e toque. Uma camada abre a camada, um país abre o país e uma história só começa após escolha.
-- [ ] Carregamento tardio de roteiros atualiza o índice sem apagar a consulta. Duplicatas são eliminadas por tipo e ID.
-- [ ] Setas, Enter e Esc preservam o foco. Termo inexistente, acentos e texto com caracteres especiais têm resposta segura. O seletor do comparador continua restrito a países.
+### A-87 · Jogo: página separada com abas e globo
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
+Criar `atlas/jogo/` (página, estilos e código próprios) com o mesmo globo e os dados de `data.js`, seguindo o contrato de `docs/jogo-etapa-1.md`. Quatro abas: Hoje, Trilhas, Passaporte e Explorar. Tocar num país mostra o nome e pede confirmação: é a base de todos os desafios. Inclui o módulo que lê e grava o estado do jogo no aparelho (chave `atlas.jogo`).
+- [ ] Abrir `atlas/jogo/` em 1280 × 720 e em 375 × 812: globo com os países, barra de abas (embaixo no celular), sem rolagem lateral e sem erro no console. Hoje, Trilhas e Passaporte trocam de tela sem recarregar e a aba fica no endereço; Explorar abre a página atual do Atlas.
+- [ ] Tocar ou clicar num país destaca o país e mostra o nome com "Confirmar" e "Cancelar". País pequeno (Catar, Singapura, Bahrein) é selecionável no celular: o toque pega o país mais próximo dentro de uma folga, e a busca por nome, com o módulo `AtlasBusca`, chega ao mesmo resultado. O teclado alcança tudo o que o toque alcança.
+- [ ] O código deixa pronto para os próximos itens: selecionar país com confirmação, mostrar e tocar marcadores (os gargalos de `data.js`), levar a câmera a um país ou ponto e pintar países por uma regra. Com redução de movimento, a câmera troca sem voar e nada gira sozinho.
+- [ ] O estado do jogo fica numa chave só, `atlas.jogo`, com JSON versionado e validado na leitura e na gravação: dado inválido é ignorado com aviso, e gravação negada não quebra a página.
+- [ ] Enquanto o conteúdo não chega, cada aba diz o que vai ter ali, sem botão que não funciona. `atlas/index.html`, `atlas/js/app.js`, `atlas/css/styles.css` e `atlas/js/data.js` não mudam, e a página atual abre igual.
 
-### A-56 · Ranking restrito ao bloco selecionado
-- **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.3
-Aplicar os membros plenos de BLOCOS ao conjunto usado por rankingHTML, ordemRanking e posicaoTexto. Oferecer “Bloco / Mundo” e distinguir o recorte do destaque cartográfico.
-- **Nota da revisão da C-15 (PR 86):** o saldo do módulo tem ponto neutro fixo em zero e um leitor só (não serve como está para autossuficiência em petróleo e gás, que equilibra em 1 e ordena por chave à parte); os importadores vêm do menos para o mais negativo, com a posição do recorte inteiro; `NaN` lança erro. Ajustar o módulo ou tratar na chamada. O filtro por categoria, que o módulo não aceita, é assunto da A-63.
-- [ ] Depende de C-15 na main.
-- [ ] Depende de A-55 na main.
-- [ ] Mercosul selecionado mostra por padrão apenas os membros elegíveis. Exibir quantidade com dado sobre os membros do recorte. O total e as ressalvas de blocoHTML continuam identificados.
-- [ ] No perfil, distinguir posição mundial, posição no bloco, fora do bloco e sem dado. Mundo restaura a lista global sem remover o destaque. Limpar bloco elimina o recorte.
-- [ ] Ver todos, empates, listas parciais, distribuição categórica e ranking independente da camada respeitam o contexto. Abrir o link em outra largura reproduz a seleção.
-- [ ] Em balanças com dois lados, manter o resumo duplo e oferecer expansão independente de importadores e exportadores. Zero fica neutro.
+### A-88 · Jogo: motor de missão, três desafios e a missão 1
+- **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** Jogo 1
+Formato de roteiro em `atlas/jogo/missoes/` (passos de história e desafios, cada desafio com a regra da resposta), o motor que toca a missão no globo e os três primeiros tipos de desafio: tocar no país, tocar no ponto e maior ou menor. Missão 1 da trilha 1, "Quem tem e quem precisa". Verificador `atlas/tools/check-missoes.mjs`, chamado pelo `check-data.mjs`.
+- [ ] Depende de A-87 na main.
+- [ ] Jogar a missão 1 do começo ao fim em 375 × 812 e em 1280 × 720, por toque e por teclado: 2 ou 3 passos de história e 4 a 6 desafios, cerca de 3 minutos. Acerto e erro aparecem com texto e ícone, não só com cor. Errar mostra a explicação e o desafio volta no fim. A missão fecha com o que a pessoa aprendeu, uma ressalva e o convite para a próxima.
+- [ ] Toda resposta é calculada em `data.js` a partir da regra do roteiro; nenhuma é digitada. "De onde vem isso?" mostra a fonte e o ano de cada número usado no desafio. Texto com número usa o valor atual dos dados.
+- [ ] `node atlas/tools/check-missoes.mjs` confere o formato, os países e os marcadores citados, exige pelo menos uma resposta certa e uma errada por desafio e fonte com ano em todo dado, e falha com mensagem clara num roteiro quebrado de teste. `check-data.mjs` passa a chamá-lo.
+- [ ] Sair no meio e voltar não quebra a página; roteiro que não carrega mostra aviso e volta para Hoje. `data.js` e a página atual não mudam.
 
-### A-54 · Cartões históricos com leitura ampliada
-- **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.3
-Reaproveitar SERIES, serieGeo e serieHTML. Acrescentar uma minissérie aos cartões compatíveis e permitir abrir detalhe por clique, toque e teclado.
-- **Nota da revisão da C-16 (PR 87):** com um ponto só, `anoInicial` vem com um ano que não existe na série (valor nulo, com motivo): não mostrar esse ano. Quem chama diz se o indicador é taxa (inflação, dívida, desemprego, gasto militar como parte do PIB) ou nível (PIB, PIB per capita).
-- [ ] Depende de A-55 na main.
-- [ ] Depende de C-16 na main.
-- [ ] Mostrar unidade, intervalo, fonte e último valor anual comparável. A variação usa os dois anos consecutivos compatíveis. Exibir pontos percentuais para taxas e explicar o cálculo.
-- [ ] O detalhe mostra gráfico, tabela de anos e valores, escala e origem. Lacunas quebram a linha. Com um ponto ou série incompatível, exibir o estado real sem inventar tendência.
-- [ ] Testar PIB, dívida e inflação com dado recente, ano ausente, valor negativo e série incompleta. Fechar devolve o foco ao cartão e mantém a seleção.
+### A-89 · Jogo: país do dia
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
+Um país por dia, igual para todos, com seis pistas tiradas dos dados, resposta no globo ou pela busca e imagem do resultado para compartilhar. Fica na aba Hoje.
+- [ ] Depende de A-87 na main.
+- [ ] O país sai da data no horário de Brasília, sem servidor: o mesmo em dois aparelhos, muda à meia-noite, e só entram países que têm as seis pistas nos dados. Conferir três datas fixas e a virada do dia com o relógio simulado.
+- [ ] Seis pistas, da mais difícil à mais fácil: o que mais exporta; regime político e blocos; faixa de população e de renda por pessoa; região do mundo; contorno do país; bandeira. Bandeira que não carrega não trava o jogo: a pista avisa e o jogo segue.
+- [ ] Responder tocando no globo (com confirmação) ou pela busca. A cada erro abre a pista seguinte e o jogo diz a distância e a direção até o país certo. São seis tentativas.
+- [ ] No fim: explicação curta do país, com os números e a fonte a um toque, link para o perfil em Explorar e uma imagem do resultado que mostra as tentativas sem revelar a resposta, para compartilhar ou baixar.
+- [ ] Recarregar no meio do dia mantém as tentativas; abrir de novo no mesmo dia mostra o resultado, não um jogo novo. Tudo em 375 × 812 e em 1280 × 720, por toque e por teclado.
+
+### A-90 · Jogo: sequência, passaporte e revisão
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
+O progresso de quem joga, guardado no aparelho: dias seguidos, carimbos por país e os erros que voltam.
+- [ ] Depende de A-88 na main.
+- [ ] Depende de A-89 na main.
+- [ ] Sequência: dias seguidos com o país do dia ou uma missão feita, mostrada em Hoje. Com o relógio simulado: o dia seguinte soma, pular um dia zera, duas atividades no mesmo dia contam uma.
+- [ ] Passaporte: o país ganha carimbo quando a pessoa acerta o país do dia ou um número de desafios sobre ele, e a tela diz qual é esse número. A aba Passaporte mostra os carimbos por região, com a contagem.
+- [ ] Revisão: desafio errado volta no fim da missão e de novo no dia seguinte, em Hoje, e sai da lista quando a pessoa acerta.
+- [ ] A tela diz que tudo fica só neste aparelho. "Apagar meu progresso" pede confirmação em dois passos e remove só a chave `atlas.jogo`. Dado inválido e gravação negada dão aviso, sem quebrar.
+- [ ] Fechar e reabrir o navegador mantém sequência, passaporte e revisão, e Hoje mostra a próxima missão a fazer.
+
+### A-91 · Jogo: ligar origem e destino e certo ou errado no mapa
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
+Os dois tipos de desafio que faltam, no motor da A-88.
+- [ ] Depende de A-88 na main.
+- [ ] Ligar origem e destino: a pessoa toca os pontos na ordem do caminho, o jogo desenha a linha, dá para desfazer o último ponto, e ordem errada mostra a explicação. A sequência certa é um fato de geografia registrado no roteiro com fonte pública, endereço e data de leitura.
+- [ ] Certo ou errado no mapa: uma afirmação, com a camada ligada como pista, e a resposta calculada dos dados.
+- [ ] O verificador das missões cobre os dois tipos, com um roteiro quebrado de teste para cada um.
+- [ ] Os dois tipos jogados em 375 × 812 e em 1280 × 720, por toque e por teclado, com acerto e erro em texto e ícone.
+
+### A-92 · Jogo: trilha 1 completa, missões 2 a 5
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
+As quatro missões que faltam em "Petróleo e gargalos": A porta do Golfo, O caminho até a Ásia, O atalho e a volta, E o Brasil?
+- [ ] Depende de A-91 na main.
+- [ ] Cada missão tem 2 ou 3 passos de história e 4 a 6 desafios, e a trilha usa os cinco tipos de desafio. A ressalva da trilha aparece: o mapa mostra quem produz e quem consome, não o caminho de cada carga.
+- [ ] Fato que não está nos dados (rota de navio, parte do petróleo que passa num estreito, fechamento de canal) só entra com fonte pública aberta, registrada no roteiro com endereço e data de leitura. A orquestradora abre cada uma no navegador antes de mesclar. Sem fonte, a frase sai.
+- [ ] O verificador das missões passa. A aba Trilhas mostra as cinco missões na ordem, com feita, próxima e fechada.
+- [ ] As quatro missões jogadas do começo ao fim em 375 × 812, e a trilha inteira conferida em 1280 × 720.
+
+### A-93 · Jogo: fim de trilha
+- **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** Jogo 1
+A tela que aparece ao terminar a missão 5, com as próximas trilhas fechadas e o botão "Quero a próxima trilha".
+- [ ] Depende de A-92 na main.
+- [ ] Depende de A-90 na main.
+- [ ] Terminar a missão 5 abre a conclusão da trilha, com o que a pessoa fez e as próximas trilhas (Guerra Fria, China, Brasil no mundo) mostradas como fechadas e em preparo.
+- [ ] "Quero a próxima trilha" diz a verdade: as próximas trilhas ainda não existem e não estão à venda. O toque fica guardado só no aparelho e nada é enviado. Nenhuma tela de pagamento ou de cadastro.
+- [ ] Conferido em 375 × 812 e em 1280 × 720, por toque e por teclado.
+
+### A-94 · Jogo: guia, visual definitivo e abertura
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
+Aplicar na página do jogo o guia de estilo e o personagem-guia da C-32 e ligar a abertura da C-33 à primeira visita.
+- [ ] Depende de C-32 na main.
+- [ ] Depende de C-33 na main.
+- [ ] Depende de A-88 na main.
+- [ ] A página usa a paleta e os componentes do guia de estilo, com o contraste conferido. O guia aparece nas explicações dos desafios e no fim da missão.
+- [ ] Primeira visita: a abertura toca, dá para pular, e em seguida vem a missão 1, sem cadastro e sem tela de escolha. Na segunda visita ela não repete. Com redução de movimento, vem a versão parada. Som desligado até a pessoa ligar.
+- [ ] Conferido em 375 × 812 e em 1280 × 720, sem erro no console, com a missão 1 e o país do dia funcionando como antes.
 
 ## Bloqueadas
 
@@ -76,7 +119,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-05 · Roteiros de conteúdo a partir dos dados — `codex/C-05-roteiros-conteudo.md` — feita pelo Claude, PR 12 mesclado em 2026-11-30
 - C-06 · README público do repositório — `codex/C-06-readme.md` — feita pelo Claude, PR 11 mesclado em 2026-11-30
 - C-07 · Corrigir chefes de governo e partidos (era a A-14, porte G) — `codex/C-07-chefes-de-governo.md` — PR 37 mesclado em 2026-12-02
-- C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — na fila, depois da C-31 (fora do plano 1.3 a 2.0: mexe nos mesmos arquivos e espera as tarefas dele)
+- C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — guardada: esperava a C-31, do plano 1.3 a 2.0, parado pelo dono em 2026-12-14
 - C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 mesclado em 2026-12-02
 - C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 mesclado em 2026-12-03
 - C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — PR 55 mesclado em 2026-12-05 (conferido pelo Claude sem achados, P-0009)
@@ -86,10 +129,12 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-15 · Recorte de países e posição — `codex/C-15-recorte.md` — PR 86 mesclado em 2026-12-14 (idem; ressalvas da revisão anotadas na A-56)
 - C-16 · Séries e variações dos cartões — `codex/C-16-series.md` — PR 87 mesclado em 2026-12-14 (idem; ressalvas da revisão anotadas na A-54)
 - C-27 · Legenda sem sobreposição no computador (era a A-49, porte P, meta 1.3) — `codex/C-27-legenda.md` — PR 88 mesclado em 2026-12-14 (idem, com um ajuste de teclado da orquestradora)
-- C-28 · Painéis ajustáveis e modo de globo ampliado (era a A-53, porte G, meta 1.3) — `codex/C-28-paineis.md` — na fila, depois da C-27 e da A-50
-- C-29 · Celular com legenda expansível e cartão deslizável (era a A-57, porte G, meta 1.3) — `codex/C-29-celular-cartao.md` — na fila, depois da A-61, da C-27, da A-55 e da C-28
-- C-30 · Consistência visual nos dois temas (era a A-59, porte M, meta 1.3) — `codex/C-30-consistencia-visual.md` — na fila, depois da C-28 e da C-29
-- C-31 · Homologação técnica de acessibilidade e desempenho (era a A-60, porte M, meta 1.3) — `codex/C-31-homologacao.md` — na fila, depois da A-51, A-52, A-54, A-56, A-58 e da C-30
+- C-28 · Painéis ajustáveis e modo de globo ampliado (era a A-53, porte G, meta 1.3) — `codex/C-28-paineis.md` — guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14
+- C-29 · Celular com legenda expansível e cartão deslizável (era a A-57, porte G, meta 1.3) — `codex/C-29-celular-cartao.md` — guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14
+- C-30 · Consistência visual nos dois temas (era a A-59, porte M, meta 1.3) — `codex/C-30-consistencia-visual.md` — guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14
+- C-31 · Homologação técnica de acessibilidade e desempenho (era a A-60, porte M, meta 1.3) — `codex/C-31-homologacao.md` — guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14
+- C-32 · Jogo: direção visual e personagem-guia — `codex/C-32-jogo-direcao-visual.md` — na fila
+- C-33 · Jogo: abertura da primeira visita — `codex/C-33-jogo-abertura.md` — na fila, depois da C-32
 
 ## Ideias
 
@@ -100,7 +145,13 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
   - História da democracia: a afirmação sobre o maior eleitorado não tem indicador na base; tirar ou documentar a fonte.
   - Gráfico de barras das histórias: saldo exatamente zero ganha barra mínima à direita; usar largura zero e manter o rótulo.
   - Do PR 74, o único achado grave (soma de mortes repetida por arquivo mensal) já foi corrigido na A-47; sem outro defeito confirmado na amostra.
-- Plano 1.3 a 2.0, versões seguintes (especificação em `docs/plano-1.3-a-2.0.md`; cada versão entra em "Prontas" quando a anterior fechar):
+- Jogo, depois da etapa 1 (proposta da sessão de análise de produto, 2026-12-14; nada disto entra sem o dono): ligar o jogo à página atual com um botão "Jogar"; contar o interesse no fim da trilha, o que exige um serviço de estatísticas com conta do dono; trilhas 2 e 3 (Guerra Fria e China), com pesquisa do Codex; sala de crise; duelo de maior ou menor; domínio próprio, conta e assinatura. Antes de cobrar: resolver as fontes que proíbem uso comercial sem licença (SIPRI e UN Comtrade) e confirmar a licença do Energy Institute.
+- Plano 1.3 a 2.0, parado pelo dono em 2026-12-14 (especificação em `docs/plano-1.3-a-2.0.md`). O que faltava da meta 1.3:
+  - A-51 · Busca universal com ações por tipo. Porte M, Opus 5.5, era da meta 1.3. Adaptar sugerir, abrirLista e escolher ao índice do Codex. Combinar países, camadas, blocos, histórias e itens navegáveis de comércio e conflitos. Resultados sempre indicam o tipo. **Nota da revisão da C-14 (PR 85):** o módulo lança erro para item sem tipo, id ou nome e para alias que não é texto: montar a lista limpa. Códigos de país (BR, BRA) entram como aliases. Limite padrão de 8; tamanho mínimo do termo é decisão deste item. Depende de A-50 na main. Depende de C-14 na main. Buscar Brasil, inflacao, petroleo, Mercosul e chips com teclado e toque. Uma camada abre a camada, um país abre o país e uma história só começa após escolha. Carregamento tardio de roteiros atualiza o índice sem apagar a consulta. Duplicatas são eliminadas por tipo e ID. Setas, Enter e Esc preservam o foco. Termo inexistente, acentos e texto com caracteres especiais têm resposta segura. O seletor do comparador continua restrito a países.
+  - A-56 · Ranking restrito ao bloco selecionado. Porte G, Fable 5.2, era da meta 1.3. Aplicar os membros plenos de BLOCOS ao conjunto usado por rankingHTML, ordemRanking e posicaoTexto. Oferecer “Bloco / Mundo” e distinguir o recorte do destaque cartográfico. **Nota da revisão da C-15 (PR 86):** o saldo do módulo tem ponto neutro fixo em zero e um leitor só (não serve como está para autossuficiência em petróleo e gás, que equilibra em 1 e ordena por chave à parte); os importadores vêm do menos para o mais negativo, com a posição do recorte inteiro; `NaN` lança erro. Ajustar o módulo ou tratar na chamada. O filtro por categoria, que o módulo não aceita, é assunto da A-63. Depende de C-15 na main. Depende de A-55 na main. Mercosul selecionado mostra por padrão apenas os membros elegíveis. Exibir quantidade com dado sobre os membros do recorte. O total e as ressalvas de blocoHTML continuam identificados. No perfil, distinguir posição mundial, posição no bloco, fora do bloco e sem dado. Mundo restaura a lista global sem remover o destaque. Limpar bloco elimina o recorte. Ver todos, empates, listas parciais, distribuição categórica e ranking independente da camada respeitam o contexto. Abrir o link em outra largura reproduz a seleção. Em balanças com dois lados, manter o resumo duplo e oferecer expansão independente de importadores e exportadores. Zero fica neutro.
+  - A-54 · Cartões históricos com leitura ampliada. Porte G, Fable 5.2, era da meta 1.3. Reaproveitar SERIES, serieGeo e serieHTML. Acrescentar uma minissérie aos cartões compatíveis e permitir abrir detalhe por clique, toque e teclado. **Nota da revisão da C-16 (PR 87):** com um ponto só, `anoInicial` vem com um ano que não existe na série (valor nulo, com motivo): não mostrar esse ano. Quem chama diz se o indicador é taxa (inflação, dívida, desemprego, gasto militar como parte do PIB) ou nível (PIB, PIB per capita). Depende de A-55 na main. Depende de C-16 na main. Mostrar unidade, intervalo, fonte e último valor anual comparável. A variação usa os dois anos consecutivos compatíveis. Exibir pontos percentuais para taxas e explicar o cálculo. O detalhe mostra gráfico, tabela de anos e valores, escala e origem. Lacunas quebram a linha. Com um ponto ou série incompatível, exibir o estado real sem inventar tendência. Testar PIB, dívida e inflação com dado recente, ano ausente, valor negativo e série incompleta. Fechar devolve o foco ao cartão e mantém a seleção.
+  - Codex, guardadas: C-28 painéis ajustáveis, C-29 celular com legenda expansível e cartão deslizável, C-30 consistência visual, C-31 homologação de acessibilidade e desempenho. A C-08 (forma de governo e eleições no perfil) esperava a C-31.
+- Plano 1.3 a 2.0, versões seguintes, também paradas:
   - Meta 1.4: A-62 comparar de dois a cinco países, A-63 filtros por indicador, região e bloco, A-64 comparar com região ou bloco, A-65 gráficos comparativos e base 100, A-66 exportar para planilha. Codex: C-17 exportação e C-18 estatísticas.
   - Meta 1.5: A-67 ano histórico no mapa, no ranking e no perfil, A-68 reproduzir a evolução anual, A-69 alternar entre globo e mapa plano, A-70 controles de análise e de apresentação. Codex: C-19 cobertura histórica.
   - Meta 1.6: A-71 dossiê comercial entre dois países, A-72 dependência comercial e histórico do par, A-73 contexto institucional do par. Codex: C-20 comércio e C-21 relações institucionais.
@@ -118,7 +169,7 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Demografia: idade mediana, urbanização e crescimento da população.
 - Comparar o país com a média da região ou do bloco. **Plano 1.3 a 2.0:** Virou a A-64 (meta 1.4).
 - Baixar os dados da camada atual em CSV. **Plano 1.3 a 2.0:** Virou a A-66, com o módulo C-17 (meta 1.4).
-- Modo quiz: adivinhar o país pelo indicador.
+- Modo quiz: adivinhar o país pelo indicador. Virou o país do dia (A-89, meta Jogo 1).
 - Espectro político mais completo: usar o V-Party (V-Dem) para os 36 países sem dado e para atualizar a base de 2019.
 - Sanções e embargos em vigor (falta achar fonte pública estruturada).
 - Risco de tensão política na escala oficial: hoje o Atlas converte por conta própria a estimativa do Banco Mundial (de −2,5 a +2,5); o Banco já publica uma nota de 0 a 100, a mesma usada em corrupção e Estado de direito. Trocar muda os números e as faixas do risco. (surgiu na A-13)
