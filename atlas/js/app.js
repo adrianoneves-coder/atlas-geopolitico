@@ -1091,7 +1091,16 @@
         `<button type="button" data-aparencia="${id}" aria-pressed="false">${esc(a.nome)}</button>`).join('');
       box.querySelectorAll('[data-aparencia]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.aparencia === aparenciaId)));
     });
+    // atalho no cabeçalho de Configurações: diz o tema atual e troca para o próximo sem abrir o grupo
+    const atalho = $('#tema-atalho');
+    if (atalho) {
+      atalho.textContent = `Tema: ${aparencia.nome}`;
+      const prox = APARENCIAS[proximaAparencia()];
+      atalho.setAttribute('aria-label', `Tema: ${aparencia.nome}. Trocar para ${prox.nome}`);
+      atalho.title = `Trocar para ${prox.nome}`;
+    }
   }
+  const proximaAparencia = () => { const ids = Object.keys(APARENCIAS); return ids[(ids.indexOf(aparenciaId) + 1) % ids.length]; };
   // Troca na hora e guarda no aparelho. Não entra no link (é preferência do aparelho, como antes).
   // Repinta tudo que usa as cores das camadas: globo, menu (faixas do celular), legenda, painel da direita (ranking,
   // perfil, comparador) e a faixa da história aberta.
@@ -1168,26 +1177,91 @@
       ${falta ? `<p class="etapa-nota">${esc(atual.mineralNome)}: sem série de ${ETAPA[falta]}${motivo ? ` (${esc(motivo)})` : ''}.</p>` : ''}</div>`;
   }
 
+  /* Grupos recolhíveis do painel (A-50). Cabeçalho é um botão de abrir e fechar (aria-expanded), então clique, Enter e
+     Espaço já funcionam. O que está aberto vive só na memória da página: não entra no link nem no armazenamento.
+     Trocar de camada por qualquer caminho (clique, link, história, Voltar) abre o grupo dela. Só fecha sozinho o grupo
+     que foi aberto sozinho e que o usuário não tocou, e só quando a troca não veio de um clique na lista (link, Voltar):
+     assim o carregamento abre só o grupo da camada do link. O que o usuário abriu à mão nunca fecha sozinho.
+     O Mapa (sem indicador) é uma opção só e fica fora dos grupos, no topo. Marcadores e Configurações estão no index.html. */
+  const GRUPO_ID = { 'Economia': 'economia', 'Energia': 'energia', [GRUPO_MN]: 'minerais', 'Sociedade e política': 'sociedade' };
+  const gruposAbertos = new Set(), abertosSozinhos = new Set();
+  let camadaVista = null, rolarPendente = false, trocaPelaLista = false;
+  const cabGrupo = (id, nome, extra, aberto) => `<h2 class="group-title grupo-cab"><button type="button" class="grupo-btn" data-grupo="${id}"
+    aria-expanded="${aberto}" aria-controls="grupo-${id}"><span class="grupo-nome">${esc(nome)}</span><i class="grupo-seta" aria-hidden="true">▾</i><span class="grupo-atual${extra ? ' camada' : ''}">${extra}</span></button></h2>`;
+  // No cabeçalho do grupo da camada atual: um sinal (●) e o nome dela, só visíveis com o grupo fechado (aberto, a linha
+  // marcada na lista basta). O texto para leitor de tela fica nos dois estados.
+  const marcaAtual = lay => `<span class="sr-only">camada atual: ${esc(lay.nome)}</span><span class="atual-vis" aria-hidden="true"><i class="marca">●</i>${esc(lay.nome)}</span>`;
+  // Botão do painel que tinha o foco, para devolvê-lo depois do redesenho (o innerHTML troca os botões)
+  function chaveDoFoco() {
+    const a = document.activeElement;
+    if (!a || !$('#left').contains(a) || !a.dataset) return null;
+    if (a.hasAttribute('data-conf-lista')) return '[data-conf-lista]';
+    for (const k of ['grupo', 'layer', 'mineral', 'etapa', 'overlay', 'conflito', 'q'])
+      if (a.dataset[k] != null) return `[data-${k}="${CSS.escape(a.dataset[k])}"]`;
+    return null;
+  }
+  /* Põe a camada atual à vista dentro do painel (só a rolagem do painel, nunca a da página). Prefere mostrar o
+     cabeçalho do grupo junto. Com o painel escondido (tela de outro assunto no celular, apresentação), fica para depois. */
+  function rolarAteCamada() {
+    // a linha da camada atual (não o seletor de etapa, que também é um radio marcado)
+    const box = $('#left'), atual = L();
+    const el = box.querySelector(atual.mineral ? `#layers .row-opt[data-mineral="${CSS.escape(atual.mineral)}"]` : `#layers .row-opt[data-layer="${CSS.escape(atual.id)}"]`);
+    if (!el) return;
+    if (!box.clientHeight) { rolarPendente = true; return; }
+    rolarPendente = false;
+    const b = box.getBoundingClientRect(), r = el.getBoundingClientRect(), folga = 12;
+    if (r.top >= b.top && r.bottom <= b.bottom) return;   // já está à vista, mesmo encostada na borda: não rola
+    const sec = el.closest('.grupo'), topo = sec ? sec.getBoundingClientRect().top : r.top;
+    let y = box.scrollTop + topo - b.top - folga;
+    if (r.bottom - topo > b.height - 2 * folga) y = box.scrollTop + r.bottom - b.bottom + folga;   // grupo maior que o painel: alinha pela camada
+    // sem animação: uma rolagem suave ainda em curso atropelaria a troca de camada seguinte
+    box.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+  }
+  // Marcadores e Configurações: cabeçalhos fixos no HTML, só o estado muda
+  function syncGrupoFixo(id, extra) {
+    const b = $(`#left [data-grupo="${id}"]`), corpo = $('#grupo-' + id), aberto = gruposAbertos.has(id);
+    if (!b || !corpo) return;
+    b.setAttribute('aria-expanded', String(aberto));
+    corpo.hidden = !aberto;
+    if (extra != null) b.querySelector('.grupo-atual').innerHTML = extra;
+  }
+
   function renderLeft() {
-    let html = '', grupo = '';
-    const atual = L(), mineraisVistos = new Set();
+    const atual = L(), mineraisVistos = new Set(), foco = chaveDoFoco();
     if (atual.mineral) etapaPref = atual.etapa;
+    const trocou = state.layer !== camadaVista, primeira = camadaVista === null, pelaLista = trocaPelaLista;
+    trocaPelaLista = false;
+    // Marcadores começa aberto no computador (as chaves ficam à vista, como antes); no celular, fechado com o resumo
+    if (primeira && !mobile.matches) gruposAbertos.add('marcadores');
+    // mexeu na lista (mesmo clicando na camada que já estava no mapa): o que está aberto passa a ser do usuário
+    if (pelaLista) abertosSozinhos.clear();
+    if (trocou) {
+      camadaVista = state.layer;
+      const novo = GRUPO_ID[atual.grupo];
+      for (const g of abertosSozinhos) if (g !== novo) { gruposAbertos.delete(g); abertosSozinhos.delete(g); }
+      if (novo && !gruposAbertos.has(novo)) { gruposAbertos.add(novo); abertosSozinhos.add(novo); }
+    }
+    let solto = '';
+    const porGrupo = new Map();   // nome do grupo -> botões, na ordem de LAYERS
     for (const lay of LAYERS) {
-      if (lay.grupo !== grupo) {
-        grupo = lay.grupo; html += `<h2 class="group-title">${esc(grupo)}</h2>`;
-        if (grupo === GRUPO_MN) html += etapaHTML();
-      }
       // a faixa de cores só aparece no celular (cartões); o nome continua sendo o texto do botão
       const faixa = `<i class="faixa" aria-hidden="true" style="background:${fundoEscala(lay)}"></i>`;
+      let b;
       if (lay.mineral) {
         if (mineraisVistos.has(lay.mineral)) continue;
         mineraisVistos.add(lay.mineral);
         const etapas = LAYERS.filter(l => l.mineral === lay.mineral);
         const so = etapas.length === 1 ? ` <small class="so-etapa">só ${ETAPA[etapas[0].etapa]}</small>` : '';
-        html += `<button type="button" class="row-opt" role="radio" aria-checked="${atual.mineral === lay.mineral}" data-mineral="${lay.mineral}"><i class="dot"></i><span class="nome">${esc(lay.mineralNome)}${so}</span>${faixa}</button>`;
-        continue;
-      }
-      html += `<button type="button" class="row-opt" role="radio" aria-checked="${lay.id === state.layer}" data-layer="${lay.id}"><i class="dot"></i><span class="nome">${esc(lay.nome)}</span>${faixa}</button>`;
+        b = `<button type="button" class="row-opt" role="radio" aria-checked="${atual.mineral === lay.mineral}" data-mineral="${lay.mineral}"><i class="dot"></i><span class="nome">${esc(lay.mineralNome)}${so}</span>${faixa}</button>`;
+      } else b = `<button type="button" class="row-opt" role="radio" aria-checked="${lay.id === state.layer}" data-layer="${lay.id}"><i class="dot"></i><span class="nome">${esc(lay.nome)}</span>${faixa}</button>`;
+      if (GRUPO_ID[lay.grupo]) porGrupo.set(lay.grupo, (porGrupo.get(lay.grupo) || '') + b);
+      else solto += b;
+    }
+    let html = solto ? `<div class="camadas-grade camadas-soltas">${solto}</div>` : '';
+    for (const [nome, botoes] of porGrupo) {
+      const id = GRUPO_ID[nome], aberto = gruposAbertos.has(id);
+      html += `<section class="grupo">${cabGrupo(id, nome, atual.grupo === nome ? marcaAtual(atual) : '', aberto)}
+        <div id="grupo-${id}" class="grupo-corpo camadas-grade"${aberto ? '' : ' hidden'}>${nome === GRUPO_MN ? etapaHTML() : ''}${botoes}</div></section>`;
     }
     $('#layers').innerHTML = html;
     // No celular a legenda sobre o globo só mostra a camada: a explicação das setas fica aqui, junto do botão que liga as rotas.
@@ -1195,6 +1269,16 @@
       `<button type="button" class="row-opt" role="checkbox" aria-checked="${state.show[o.id]}" data-overlay="${o.id}"><i class="box">✓</i>${esc(o.nome)}${o.sw}</button>`).join('')
       + (mobile.matches ? `<p class="ov-ajuda">Como ler as setas das rotas${q('rotas')}</p>` : '');
     $('#conf-lista').innerHTML = confListaHTML();
+    syncGrupoFixo('marcadores', `${OVERLAYS.filter(o => state.show[o.id]).length} de ${OVERLAYS.length} ligados`);
+    syncGrupoFixo('config');
+    // o foco do teclado continua no mesmo botão depois do redesenho
+    // (se o grupo dele fechou sozinho, o foco vai para o cabeçalho do grupo, para não se perder)
+    if (foco) {
+      const el = $('#left ' + foco);
+      if (el && el !== document.activeElement) el.focus({ preventScroll: true });
+      if (el && el !== document.activeElement) el.closest('.grupo')?.querySelector('.grupo-btn')?.focus({ preventScroll: true });
+    }
+    if (trocou) rolarAteCamada();
   }
   /* Lista "Conflitos": os 20 da lista aprovada por mortes em 12 meses (as tensões sem contagem no fim) e, depois, as outras
      zonas de violência por país. A ordem já vem do data.js. Cada linha abre o painel do conflito. */
@@ -2454,8 +2538,9 @@
     else {
       $('#left .brand').after(campo.closest('.search'));
       $('#left').after(lista);
-      $('#bloco-box').after($('#aparencia-box'));
+      $('#grupo-config').append($('#aparencia-box'));   // de volta ao grupo Configurações
       delete document.body.dataset.tela;
+      if (rolarPendente) rolarAteCamada();
       $('#fontes').hidden = !fontesDesktopAbertas;
       $('#btn-fontes').setAttribute('aria-pressed', String(fontesDesktopAbertas));
       $('#historias').hidden = !historiasDesktopAbertas;
@@ -2485,6 +2570,7 @@
     tela = destino;
     abaAtual = telasPrincipais.has(destino) ? destino : telasDeMais.has(destino) ? 'mais' : origem;
     document.body.dataset.tela = tela;
+    if (tela === 'camadas' && rolarPendente) rolarAteCamada();   // camada trocada com a tela escondida: põe à vista
     $('#fontes').hidden = tela !== 'fontes';
     $('#historias').hidden = tela !== 'historias';
     if (tela === 'historias') prepararHistorias();
@@ -3103,6 +3189,14 @@
   });
 
   $('#left').addEventListener('click', e => {
+    const g = e.target.closest('[data-grupo]');
+    if (g) {   // abre ou fecha o grupo; o foco fica no cabeçalho (renderLeft devolve)
+      if (gruposAbertos.has(g.dataset.grupo)) gruposAbertos.delete(g.dataset.grupo); else gruposAbertos.add(g.dataset.grupo);
+      abertosSozinhos.delete(g.dataset.grupo);   // tocado pelo usuário: não fecha mais sozinho
+      renderLeft();
+      return;
+    }
+    if (e.target.closest('#tema-atalho')) { setAparencia(proximaAparencia()); return; }
     const b = e.target.closest('[data-layer],[data-overlay],[data-mineral],[data-etapa],[data-conf-lista],[data-conflito]');
     if (!b || b.disabled) return;
     if (b.hasAttribute('data-conf-lista')) {
@@ -3124,6 +3218,7 @@
       : b.dataset.layer;
     if (alvo) {
       if (mobile.matches) mostrarTela('globo');
+      trocaPelaLista = true;
       setLayer(alvo);
     } else if (b.dataset.etapa) {
       // com um mineral no mapa, a etapa troca a camada; sem ele, só fica guardada para o próximo mineral
@@ -3131,8 +3226,9 @@
       const outra = L().mineral && camadaMineral(L().mineral, etapaPref);
       if (outra && outra.id !== state.layer) {
         if (mobile.matches) mostrarTela('globo');
+        trocaPelaLista = true;
         setLayer(outra.id);
-      } else renderLeft();
+      } else { trocaPelaLista = true; renderLeft(); }
       if (!mobile.matches) $(`#left [data-etapa="${etapaPref}"]`)?.focus();   // o painel foi redesenhado: o foco volta ao botão
     } else {
       state.show[b.dataset.overlay] = !state.show[b.dataset.overlay];
@@ -3614,6 +3710,7 @@
     } finally { restaurando = false; }
     if (restaurar && location.hash !== a.hash) history.replaceState(history.state, '', urlDe(a.hash));
     layoutGlobe();
+    if (rolarPendente) rolarAteCamada();   // o painel volta a aparecer: põe a camada atual à vista
     if (a.foco && a.foco.isConnected && a.foco !== document.body) a.foco.focus();
   }
 

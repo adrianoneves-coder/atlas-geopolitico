@@ -139,6 +139,42 @@ button, input, select { font: inherit; color: inherit; }
 .etapa-sel button:disabled { opacity: .45; cursor: not-allowed; }
 .etapa-nota { flex: 1 1 100%; margin-top: 2px; font-size: 11px; color: var(--muted); }
 
+/* ---------- grupos recolhíveis do painel das camadas ---------- */
+.grupo-cab { margin: 8px 0 2px; }
+.grupo-btn {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px;
+  width: 100%; padding: 6px; border: 0; border-radius: 8px; background: none; cursor: pointer; text-align: left;
+  color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit;
+}
+.grupo-btn:hover { background: rgba(255,255,255,.05); color: var(--text); }
+.grupo-btn:focus-visible, .tema-atalho:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.grupo-seta { font-style: normal; font-size: 11px; line-height: 1; transition: transform .15s; }
+.grupo-btn[aria-expanded="false"] .grupo-seta { transform: rotate(-90deg); }
+@media (prefers-reduced-motion: reduce) { .grupo-seta { transition: none; } }
+/* camada atual (ou marcadores ligados) no cabeçalho: aparece também com o grupo fechado */
+.grupo-atual {
+  grid-column: 1 / -1; margin-top: 2px; font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none;
+  color: var(--text-2); overflow-wrap: anywhere;
+}
+.grupo-atual:empty { display: none; }
+.grupo-atual .marca { margin-right: 5px; font-style: normal; color: var(--accent); }
+.grupo-atual.camada { color: var(--text); }
+/* grupo aberto: a linha marcada na lista já mostra a camada; o cabeçalho guarda só o texto para leitor de tela */
+.grupo-btn[aria-expanded="true"] .atual-vis { display: none; }
+.grupo-btn[aria-expanded="true"] .grupo-atual.camada { margin: 0; }
+.grupo-sub { margin: 10px 6px 4px; }
+.camadas-soltas { margin-top: 12px; }   /* Mapa (sem indicador): opção só, fora dos grupos */
+#left .grupo-corpo[hidden] { display: none; }
+/* Configurações: o atalho do tema fica ao lado do cabeçalho, fora do botão de abrir */
+.grupo-cab-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; }
+.grupo-cab-linha .grupo-cab { flex: 1 1 auto; margin: 0; }
+.tema-atalho {
+  padding: 3px 10px; border: 1px solid var(--hair); border-radius: 999px; background: rgba(255,255,255,.05);
+  color: var(--text-2); font-size: 12px; cursor: pointer;
+}
+.tema-atalho:hover { background: rgba(255,255,255,.1); color: var(--text); }
+#grupo-config #aparencia-box .group-title { margin-top: 4px; }
+
 /* ---------- blocos e alianças ---------- */
 #bloco-box .group-title { display: block; }
 #bloco {
@@ -658,8 +694,13 @@ body.apresentando #globe { pointer-events: none; }
   /* Tela Camadas: por grupo, um título e uma grade de 2 colunas de cartões com a faixa de cores da escala */
   #left .mobile-titulo { margin-bottom: 4px; }
   #bloco-box .group-title { margin: 8px 2px 4px; }
-  #layers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  #layers .group-title { grid-column: 1 / -1; margin: 10px 2px -2px; }
+  /* grupos: cabeçalho de toque de 44 px; dentro de cada um, a grade de cartões */
+  .grupo-cab { margin: 8px 0 4px; }
+  .grupo-btn { min-height: 44px; padding: 8px 4px; }
+  .grupo-atual { font-size: 14px; }
+  .grupo-config { display: none; }   /* no celular a Aparência fica na tela Mais e no topo de Camadas */
+  .camadas-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .camadas-soltas { margin-top: 8px; }
   #layers .row-opt {
     flex-direction: column; align-items: stretch; justify-content: space-between; gap: 8px;
     min-height: 64px; padding: 10px; border: 1px solid var(--hair); border-radius: 10px;
