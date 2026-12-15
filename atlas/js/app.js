@@ -1604,10 +1604,19 @@
     if (mobile.matches) html += '<button type="button" class="mobile-legenda-botao">Trocar camada ›</button>';
     const legenda = $('#legend');
     legenda.innerHTML = html;
-    if (mobile.matches) legenda.removeAttribute('tabindex');
-    else {
-      legenda.tabIndex = 0; // a legenda alta também pode ser rolada pelo teclado
-      legenda.scrollTop = 0;
+    if (!mobile.matches) legenda.scrollTop = 0;
+    focoDaLegenda();
+  }
+  // No computador, a legenda que não cabe na altura rola por dentro: só então ela vira parada do Tab (com nome), para
+  // ser rolada pelo teclado. Cabendo inteira, ou no celular, não entra na ordem do Tab.
+  function focoDaLegenda() {
+    const legenda = $('#legend');
+    if (!mobile.matches && legenda.scrollHeight > legenda.clientHeight + 1) {
+      legenda.tabIndex = 0;
+      legenda.setAttribute('aria-label', 'Legenda do mapa (role para ver tudo)');
+    } else {
+      legenda.removeAttribute('tabindex');
+      legenda.removeAttribute('aria-label');
     }
   }
 
@@ -2975,6 +2984,7 @@
       mostrarTela(telaDoLink(q, !!ap.antes.sel?.p), history.state?.atlasVolta?.tela || 'globo');
     }
     layoutGlobe();
+    focoDaLegenda();   // ao cruzar 900 px a legenda troca de regras sem ser redesenhada
   }
 
   function mostrarTela(destino, origem = abaAtual) {
@@ -3063,6 +3073,7 @@
       estilo.setProperty('--limite-esq', esquerda + 'px');
       estilo.setProperty('--limite-dir', margem + 'px');
       x = Math.round((esquerda - margem) / 2);
+      focoDaLegenda();   // o espaço entre os painéis mudou: a legenda pode ter passado a rolar, ou deixado de rolar
     }
     if (x !== offsetX || y !== offsetY) {
       offsetX = x;
