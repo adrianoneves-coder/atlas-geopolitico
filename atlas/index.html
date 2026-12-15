@@ -80,6 +80,19 @@
           <h3 id="aparencia-t" class="group-title">Aparência</h3>
           <div id="aparencia" class="etapa-sel" role="group" aria-labelledby="aparencia-t"></div>
         </div>
+        <!-- visão inicial guardada e apagar os dados do Atlas (textos vêm do app.js). No celular vai para a tela Mais -->
+        <div id="prefs-box" role="group" aria-labelledby="prefs-t">
+          <h3 id="prefs-t" class="group-title">Neste aparelho</h3>
+          <p id="prefs-resumo" class="prefs-resumo"></p>
+          <div class="prefs-acoes">
+            <button type="button" id="prefs-usar" class="prefs-btn">Usar a visão atual ao abrir</button>
+            <button type="button" id="prefs-padrao" class="prefs-btn" hidden>Voltar ao padrão</button>
+            <button type="button" id="prefs-apagar" class="prefs-btn prefs-apagar">Apagar dados do Atlas neste aparelho</button>
+            <button type="button" id="prefs-cancelar" class="prefs-btn" hidden>Cancelar</button>
+            <button type="button" id="prefs-confirmar" class="prefs-btn prefs-apagar confirmar" hidden>Confirmar: apagar favoritos, visão inicial e tema</button>
+          </div>
+          <p id="prefs-aviso" class="prefs-aviso" role="status"></p>
+        </div>
       </div>
     </section>
   </aside>
