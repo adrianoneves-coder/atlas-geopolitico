@@ -31,6 +31,7 @@ _(máximo de 3 itens)_
 ### A-51 · Busca universal com ações por tipo
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
 Adaptar sugerir, abrirLista e escolher ao índice do Codex. Combinar países, camadas, blocos, histórias e itens navegáveis de comércio e conflitos. Resultados sempre indicam o tipo.
+- **Nota da revisão da C-14 (PR 85):** o módulo lança erro para item sem tipo, id ou nome e para alias que não é texto: montar a lista limpa. Códigos de país (BR, BRA) entram como aliases. Limite padrão de 8; tamanho mínimo do termo é decisão deste item.
 - [ ] Depende de A-50 na main.
 - [ ] Depende de C-14 na main.
 - [ ] Buscar Brasil, inflacao, petroleo, Mercosul e chips com teclado e toque. Uma camada abre a camada, um país abre o país e uma história só começa após escolha.
@@ -40,6 +41,7 @@ Adaptar sugerir, abrirLista e escolher ao índice do Codex. Combinar países, ca
 ### A-56 · Ranking restrito ao bloco selecionado
 - **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.3
 Aplicar os membros plenos de BLOCOS ao conjunto usado por rankingHTML, ordemRanking e posicaoTexto. Oferecer “Bloco / Mundo” e distinguir o recorte do destaque cartográfico.
+- **Nota da revisão da C-15 (PR 86):** o saldo do módulo tem ponto neutro fixo em zero e um leitor só (não serve como está para autossuficiência em petróleo e gás, que equilibra em 1 e ordena por chave à parte); os importadores vêm do menos para o mais negativo, com a posição do recorte inteiro; `NaN` lança erro. Ajustar o módulo ou tratar na chamada. O filtro por categoria, que o módulo não aceita, é assunto da A-63.
 - [ ] Depende de C-15 na main.
 - [ ] Depende de A-55 na main.
 - [ ] Mercosul selecionado mostra por padrão apenas os membros elegíveis. Exibir quantidade com dado sobre os membros do recorte. O total e as ressalvas de blocoHTML continuam identificados.
@@ -50,6 +52,7 @@ Aplicar os membros plenos de BLOCOS ao conjunto usado por rankingHTML, ordemRank
 ### A-54 · Cartões históricos com leitura ampliada
 - **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.3
 Reaproveitar SERIES, serieGeo e serieHTML. Acrescentar uma minissérie aos cartões compatíveis e permitir abrir detalhe por clique, toque e teclado.
+- **Nota da revisão da C-16 (PR 87):** com um ponto só, `anoInicial` vem com um ano que não existe na série (valor nulo, com motivo): não mostrar esse ano. Quem chama diz se o indicador é taxa (inflação, dívida, desemprego, gasto militar como parte do PIB) ou nível (PIB, PIB per capita).
 - [ ] Depende de A-55 na main.
 - [ ] Depende de C-16 na main.
 - [ ] Mostrar unidade, intervalo, fonte e último valor anual comparável. A variação usa os dois anos consecutivos compatíveis. Exibir pontos percentuais para taxas e explicar o cálculo.
@@ -79,10 +82,10 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — PR 55 mesclado em 2026-12-05 (conferido pelo Claude sem achados, P-0009)
 - C-12 · O que passa em cada rota de comércio (pesquisa para a A-40, meta 1.2) — `codex/C-12-produtos-nas-rotas.md` — PR 66 mesclado em 2026-12-06
 - C-13 · Conflitos em detalhe: série, partes e manchas (pesquisa para a A-41, meta 1.2) — `codex/C-13-conflitos-detalhe.md` — PR 67 mesclado em 2026-12-06 (amostragem das fontes e tempo de coleta no executor mensal ficam para a A-41)
-- C-14 · Índice de busca universal — `codex/C-14-busca.md` — na fila
-- C-15 · Recorte de países e posição — `codex/C-15-recorte.md` — na fila
-- C-16 · Séries e variações dos cartões — `codex/C-16-series.md` — na fila
-- C-27 · Legenda sem sobreposição no computador (era a A-49, porte P, meta 1.3) — `codex/C-27-legenda.md` — na fila
+- C-14 · Índice de busca universal — `codex/C-14-busca.md` — PR 85 mesclado em 2026-12-14 (entregue pelo Codex em pacote local e publicado pela orquestradora)
+- C-15 · Recorte de países e posição — `codex/C-15-recorte.md` — PR 86 mesclado em 2026-12-14 (idem; ressalvas da revisão anotadas na A-56)
+- C-16 · Séries e variações dos cartões — `codex/C-16-series.md` — PR 87 mesclado em 2026-12-14 (idem; ressalvas da revisão anotadas na A-54)
+- C-27 · Legenda sem sobreposição no computador (era a A-49, porte P, meta 1.3) — `codex/C-27-legenda.md` — PR 88 mesclado em 2026-12-14 (idem, com um ajuste de teclado da orquestradora)
 - C-28 · Painéis ajustáveis e modo de globo ampliado (era a A-53, porte G, meta 1.3) — `codex/C-28-paineis.md` — na fila, depois da C-27 e da A-50
 - C-29 · Celular com legenda expansível e cartão deslizável (era a A-57, porte G, meta 1.3) — `codex/C-29-celular-cartao.md` — na fila, depois da A-61, da C-27, da A-55 e da C-28
 - C-30 · Consistência visual nos dois temas (era a A-59, porte M, meta 1.3) — `codex/C-30-consistencia-visual.md` — na fila, depois da C-28 e da C-29
@@ -92,6 +95,11 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até você mover para "Prontas".
 
+- Correções apontadas pelo Codex na revisão retrospectiva dos PRs 71 (A-43) e 74 (A-41), entregue em 2026-12-14 (os dois já estavam mesclados):
+  - História "Os gargalos do petróleo": a frase de abertura generaliza a falta de autossuficiência para a maioria dos países, mas só 77 dos 173 têm esse dado; restringir aos países com dado. No passo seguinte, falar do saldo entre os países cobertos, não da "maior compra".
+  - História da democracia: a afirmação sobre o maior eleitorado não tem indicador na base; tirar ou documentar a fonte.
+  - Gráfico de barras das histórias: saldo exatamente zero ganha barra mínima à direita; usar largura zero e manter o rótulo.
+  - Do PR 74, o único achado grave (soma de mortes repetida por arquivo mensal) já foi corrigido na A-47; sem outro defeito confirmado na amostra.
 - Plano 1.3 a 2.0, versões seguintes (especificação em `docs/plano-1.3-a-2.0.md`; cada versão entra em "Prontas" quando a anterior fechar):
   - Meta 1.4: A-62 comparar de dois a cinco países, A-63 filtros por indicador, região e bloco, A-64 comparar com região ou bloco, A-65 gráficos comparativos e base 100, A-66 exportar para planilha. Codex: C-17 exportação e C-18 estatísticas.
   - Meta 1.5: A-67 ano histórico no mapa, no ranking e no perfil, A-68 reproduzir a evolução anual, A-69 alternar entre globo e mapa plano, A-70 controles de análise e de apresentação. Codex: C-19 cobertura histórica.
