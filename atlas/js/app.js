@@ -2375,10 +2375,14 @@
     syncHash(true);
     box.querySelector(abrir ? '.mc-fechar' : '[data-conf-cheio]')?.focus({ preventScroll: true });
   }
-  // Fechar: desfaz a seleção e devolve o globo à visão geral.
+  // Fechar (botão ✕ ou Esc): desfaz a seleção e devolve o globo à visão geral.
+  // O botão some com o cartão: se o foco estava nele (ou em lugar nenhum), vai para a aba atual da barra de baixo.
   function fecharCartao() {
+    const ativo = document.activeElement;
+    const focar = !ativo || ativo === document.body || !!$('#mobile-cartao')?.contains(ativo);
     select(null);
     if (globe) globe.pointOfView(home(), 900);
+    if (focar) $('#mobile-nav [aria-current]')?.focus({ preventScroll: true });
   }
 
   /* ------------------------------------------------- celular (até 900 px) */
@@ -2437,8 +2441,16 @@
     $('#topbar').append($('#aparencia-box'));
   }
 
-  function ajustarLargura() {
-    if (mobile.matches) prepararCelular();
+  /* Põe a página no arranjo da largura atual (celular ou computador), só quando ele mudou.
+     O evento "change" do matchMedia só chega na próxima pintura (e nunca com a aba em segundo plano), mas mobile.matches
+     já vale antes disso: quem depende das peças do celular (applyHash, mostrarTela) chama esta função primeiro.
+     Não chama applyHash (quem chama é ajustarLargura), então pode ser usada dentro dele sem recursão. */
+  let arranjo = 'computador';   // o HTML da página já vem no arranjo do computador
+  function sincronizarLargura() {
+    const alvo = mobile.matches ? 'celular' : 'computador';
+    if (alvo === arranjo) return false;
+    arranjo = alvo;
+    if (alvo === 'celular') prepararCelular();
     else {
       $('#left .brand').after(campo.closest('.search'));
       $('#left').after(lista);
@@ -2452,6 +2464,12 @@
     fecharLista();
     renderFontes();
     renderHistorias();
+    return true;
+  }
+
+  // Ouvinte da troca de largura: arruma a página (se ninguém arrumou antes) e reaplica o link na largura nova.
+  function ajustarLargura() {
+    sincronizarLargura();
     if (!ap) applyHash();
     else if (mobile.matches) {
       const q = new URLSearchParams(location.hash.slice(1));
@@ -2461,6 +2479,7 @@
   }
 
   function mostrarTela(destino, origem = abaAtual) {
+    sincronizarLargura();   // a barra de baixo pode ainda não existir se a largura acabou de cruzar 900 px
     if (tela === 'buscar' && destino !== tela) { fecharLista(); campo.blur(); }
     if (destino === 'pais' && tela !== 'pais' && !restaurando) state.tab = 'perfil';   // a página do país abre no Resumo
     tela = destino;
@@ -2976,6 +2995,7 @@
   }
   // Lê o hash e põe a tela nesse estado. Valor desconhecido é ignorado (cai no padrão).
   function applyHash() {
+    sincronizarLargura();   // tudo abaixo lê mobile.matches: as peças da largura atual têm de estar no lugar
     const q = new URLSearchParams(location.hash.slice(1));
     const pais = byA2.get((q.get('pais') || '').toUpperCase());
     const territorio = mobile.matches && q.get('territorio');
@@ -3754,7 +3774,7 @@
 
   /* ------------------------------------------------------------------- boot */
   renderAparencia();
-  if (mobile.matches) prepararCelular();
+  sincronizarLargura();   // no celular, monta a barra de baixo, o cartão e a tela Buscar
   renderFontes();
   renderHistorias();
   applyHash();   // camada, marcadores, país e tela do link já valem para a primeira pintura
