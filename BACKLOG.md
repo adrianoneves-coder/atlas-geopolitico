@@ -56,15 +56,6 @@ Reaproveitar SERIES, serieGeo e serieHTML. Acrescentar uma minissérie aos cart�
 - [ ] O detalhe mostra gráfico, tabela de anos e valores, escala e origem. Lacunas quebram a linha. Com um ponto ou série incompatível, exibir o estado real sem inventar tendência.
 - [ ] Testar PIB, dívida e inflação com dado recente, ano ausente, valor negativo e série incompleta. Fechar devolve o foco ao cartão e mantém a seleção.
 
-### A-58 · Favoritos e preferências locais
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
-Guardar apenas IDs validados e preferências no dispositivo. Incluir favoritos de país e camada, escolha inicial, giro e marcadores. Migrar sem apagar atlas.aparencia.
-- [ ] Depende de A-50 na main.
-- [ ] Depende de A-52 na main.
-- [ ] Favoritar, remover, recarregar e redefinir apenas dados do Atlas. Proibir duplicatas, descartar IDs extintos e manter acesso aos controles quando a lista estiver vazia.
-- [ ] Um link explícito não altera as preferências salvas. Dados locais inválidos, cota excedida ou armazenamento negado mantêm a sessão utilizável e informam a limitação.
-- [ ] Nenhuma informação sai do navegador. Testar primeira visita, retorno, link compartilhado, modo sem armazenamento e redução de movimento.
-
 ## Bloqueadas
 
 _(nenhum item)_
@@ -129,6 +120,20 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-58 · Favoritos e preferências locais
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Guardar apenas IDs validados e preferências no dispositivo. Incluir favoritos de país e camada, escolha inicial, giro e marcadores. Migrar sem apagar atlas.aparencia.
+- [x] Depende de A-50 na main.
+- [x] Depende de A-52 na main.
+- [x] Favoritar, remover, recarregar e redefinir apenas dados do Atlas. Proibir duplicatas, descartar IDs extintos e manter acesso aos controles quando a lista estiver vazia.
+- [x] Um link explícito não altera as preferências salvas. Dados locais inválidos, cota excedida ou armazenamento negado mantêm a sessão utilizável e informam a limitação.
+- [x] Nenhuma informação sai do navegador. Testar primeira visita, retorno, link compartilhado, modo sem armazenamento e redução de movimento.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/84
+- **Resumo:** Dá para guardar países e indicadores favoritos e escolher como o Atlas abre (indicador, marcadores e giro); tudo fica só no aparelho, e um botão apaga esses dados.
+- **Como testar:** Abrir um país e clicar na ☆; abrir o grupo Favoritos e favoritar a camada atual; recarregar. Em Configurações → Neste aparelho (tela Mais no celular), "Usar a visão atual ao abrir" e abrir o endereço sem #. Abrir um link com estado e ver que nada guardado muda. "Apagar dados do Atlas neste aparelho" → Confirmar.
+- **Feito por:** Claude Opus 5.5 (dev-m), com correções pós-revisão da orquestradora (Claude Fable 5.2); revisão do Claude Sonnet 5.5 (revisor), duas passadas
+- **Mesclado:** PR 84 mesclado em 2026-12-14 pela orquestradora (exceção temporária do plano 1.3 a 2.0)
 
 ### A-55 · Indicador escolhido em primeiro lugar
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
