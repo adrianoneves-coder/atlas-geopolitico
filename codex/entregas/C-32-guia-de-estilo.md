@@ -4,11 +4,11 @@
 
 ## Quem acompanha a missão
 
-Proponho **Rumo**, um tucano cartógrafo que confere a bússola do lenço antes de dar uma pista. É um companheiro de investigação. Fala como quem olha o mesmo mapa que você, faz graça com o próprio bico e prefere uma pergunta curta a um discurso. Nunca ridiculariza um erro, atribui intenções a um povo, esconde incertezas ou entrega a solução antes da resposta. **Giro** e **Ponto** são outros nomes possíveis. A escolha é do dono.
+O guia escolhido é **Rumo**, um tucano cartógrafo que confere a bússola do lenço antes de dar uma pista. É um companheiro de investigação. Fala como quem olha o mesmo mapa que você, faz graça com o próprio bico e prefere uma pergunta curta a um discurso. Nunca ridiculariza um erro, atribui intenções a um povo, esconde incertezas ou entrega a solução antes da resposta. **Giro** e **Ponto** foram as alternativas de nome.
 
 | Na chegada | Acerto | Erro | Pensando | Fim da missão |
 |---|---|---|---|---|
-| ![Tucano atento](../../atlas/jogo/img/guia-neutro.png) | ![Olho fechado e sorriso](../../atlas/jogo/img/guia-certo.png) | ![Cabeça baixa e olhar gentil](../../atlas/jogo/img/guia-errado.png) | ![Olhar para cima](../../atlas/jogo/img/guia-pensando.png) | ![Asas erguidas](../../atlas/jogo/img/guia-comemora.png) |
+| ![Tucano atento](../../atlas/jogo/img/guia-neutro.png) | ![Olho fechado e sorriso](../../atlas/jogo/img/guia-certo.png) | ![Cabeça baixa e olhar gentil](../../atlas/jogo/img/guia-errado.png) | ![Olhar para cima](../../atlas/jogo/img/guia-pensando.png) | ![Sorriso discreto, bico fechado e asas recolhidas](../../atlas/jogo/img/guia-comemora.png) |
 
 Na abertura, o busto tem 136 px no celular e 200 px no computador. Reserve um quadrado fixo para a troca de expressão. Na explicação curta, use [o rosto](../../atlas/jogo/img/guia-rosto-96.png) a 48 px ao lado da fala. O bico aponta para o texto. Se a fala já comunica o estado, a imagem tem alternativa vazia. Não cubra o país, a pergunta ou o botão de pular.
 
@@ -118,4 +118,4 @@ As falas de resposta acompanham a explicação calculada para cada desafio. Use 
 |---|---|---|
 | Tom tranquilo de pesquisadora de campo. | Objeto de navegação que aponta para uma pista. | Silhueta ampla que acompanha a leitura dos oceanos. |
 
-Recomendo o tucano pelo contraste entre bico e plumagem e pela direção do olhar. O nome e o personagem ainda dependem de escolha. As medidas, as falas e os tempos são propostas de desenho para o [roteiro da etapa 1](https://github.com/adrianoneves-coder/atlas-geopolitico/blob/a76375a/docs/jogo-etapa-1.md), lido em 14/12/2026.
+Recomendo o tucano pelo contraste entre bico e plumagem e pela direção do olhar. A [escolha do dono](https://github.com/adrianoneves-coder/atlas-geopolitico/blob/37fb389/BACKLOG.md), consultada em 15/12/2026, foi Rumo. No fim da missão, manter o bico fechado e as asas recolhidas. As medidas, as falas e os tempos são propostas de desenho para o [roteiro da etapa 1](https://github.com/adrianoneves-coder/atlas-geopolitico/blob/a76375a/docs/jogo-etapa-1.md), lido em 14/12/2026.
