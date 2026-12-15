@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atlas · Abertura do jogo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="abertura.css">
+  <style>
+    body { margin: 0; color-scheme: dark; color: #f0efec; background: #05070c; font: 1rem/1.5 system-ui, sans-serif; }
+    main { min-height: 100svh; box-sizing: border-box; display: grid; place-content: center; padding: 24px; }
+    main h1 { font-size: clamp(1.625rem, 4vw, 2rem); margin: 0; }
+    main p { color: #c3c2b7; max-width: 40ch; }
+    main div { display: flex; flex-wrap: wrap; gap: 12px; }
+    main button { min-height: 48px; background: #182334; color: #f0efec; border: 1px solid #7288a4; padding: 10px 16px; border-radius: 12px; font: inherit; font-weight: 650; cursor: pointer; }
+    main button:first-child { background: #74b9ff; color: #05070c; }
+    main button:focus-visible { outline: 3px solid #ffe09a; outline-offset: 3px; }
+    main output { margin-top: 24px; color: #aab6c8; min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Abertura do Atlas</h1>
+    <p>A versão animada dura 24 segundos e respeita a preferência de movimento do aparelho.</p>
+    <div>
+      <button type="button" id="normal">Ver abertura</button>
+      <button type="button" id="reduzida">Sem movimento</button>
+    </div>
+    <output aria-live="polite"></output>
+  </main>
+  <div id="palco"></div>
+  <script src="abertura.js"></script>
+  <script>
+    const palco = document.getElementById('palco');
+    const saida = document.querySelector('output');
+    const estados = { terminada: 'Abertura concluída.', pulada: 'Abertura pulada.', interrompida: 'Abertura interrompida.' };
+    async function reproduzir(reduzida) {
+      saida.textContent = '';
+      const resultado = await AtlasAbertura.tocar(palco, { reduzida });
+      saida.textContent = estados[resultado];
+    }
+    document.getElementById('normal').addEventListener('click', () => reproduzir(false));
+    document.getElementById('reduzida').addEventListener('click', () => reproduzir(true));
+  </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+/* Escopo restrito à abertura. O diálogo deixa o jogo inerte enquanto estiver aberto. */
+dialog.atlas-abertura {
+  --aa-fundo: #05070c;
+  --aa-painel: #0d111a;
+  --aa-interno: #182334;
+  --aa-texto: #f0efec;
+  --aa-nota: #aab6c8;
+  --aa-azul: #74b9ff;
+  --aa-ouro: #fab219;
+  box-sizing: border-box;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(ellipse at 30% 50%, #122640 0%, transparent 50%), var(--aa-fundo);
+  color: var(--aa-texto);
+  font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.atlas-abertura::backdrop { background: #05070c; }
+.atlas-abertura * { box-sizing: border-box; }
+.atlas-abertura .aa-palco {
+  max-width: 1160px;
+  min-height: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: max(24px, env(safe-area-inset-top)) 40px max(36px, env(safe-area-inset-bottom));
+}
+.atlas-abertura .aa-topo, .atlas-abertura .aa-etapa, .atlas-abertura .aa-marca,
+.atlas-abertura .aa-acoes, .atlas-abertura button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.atlas-abertura .aa-topo, .atlas-abertura .aa-etapa { justify-content: space-between; }
+.atlas-abertura .aa-marca { font-weight: 700; font-size: 1.125rem; gap: 6px; }
+.atlas-abertura .aa-marca span { font-weight: 400; color: var(--aa-nota); }
+.atlas-abertura svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+.atlas-abertura .aa-marca svg { width: 30px; height: 30px; color: var(--aa-azul); margin-right: 4px; }
+.atlas-abertura button {
+  min-height: 48px;
+  min-width: 44px;
+  justify-content: center;
+  padding: 10px 16px;
+  font: 650 1rem/1.25 system-ui, sans-serif;
+  color: var(--aa-texto);
+  background: var(--aa-interno);
+  border: 1px solid #7288a4;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 90ms ease;
+}
+.atlas-abertura button[hidden] { display: none; }
+.atlas-abertura button:focus-visible { outline: 3px solid #ffe09a; outline-offset: 3px; }
+.atlas-abertura button:hover { border-color: var(--aa-azul); }
+.atlas-abertura button:active { transform: translateY(1px); background: var(--aa-painel); }
+.atlas-abertura .aa-pular { background: var(--aa-painel); font-size: .9375rem; min-height: 44px; gap: 8px; }
+.atlas-abertura .aa-avancar { background: var(--aa-azul); color: var(--aa-fundo); border-color: transparent; }
+.atlas-abertura .aa-avancar:active { background: #559ff0; }
+.atlas-abertura .aa-centro {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 410px);
+  gap: clamp(28px, 6vw, 86px);
+  justify-content: center;
+  align-items: center;
+}
+.atlas-abertura .aa-guia {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  isolation: isolate;
+}
+.atlas-abertura .aa-mapa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--aa-azul);
+  stroke-width: 1;
+  z-index: -1;
+}
+.atlas-abertura .aa-mapa > circle, .atlas-abertura .aa-mapa > g:first-of-type { opacity: .32; }
+.atlas-abertura .aa-escala { stroke-dasharray: .22 1.78; stroke-width: 4; stroke-linecap: butt; }
+.atlas-abertura .aa-eixos { stroke-width: 2; }
+.atlas-abertura .aa-rota { stroke: var(--aa-ouro); stroke-width: 2; }
+.atlas-abertura .aa-rota path { stroke-dasharray: 100; animation: aa-tracar 1.4s ease-out both; }
+.atlas-abertura .aa-rota circle { fill: var(--aa-ouro); }
+.atlas-abertura .aa-guia img { width: min(63%, 200px); height: auto; display: block; }
+.atlas-abertura .aa-conteudo { min-width: 0; overflow-wrap: anywhere; }
+.atlas-abertura .aa-etapa { font-size: .875rem; color: var(--aa-nota); font-variant-numeric: tabular-nums; }
+.atlas-abertura .aa-etapa span:first-child {
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--aa-ouro);
+  text-transform: uppercase;
+}
+.atlas-abertura .aa-fala { min-height: 12.5rem; padding: 14px 0 24px; }
+.atlas-abertura .aa-fala h2, .atlas-abertura .aa-fala p { animation: aa-entrada 220ms ease-out both; }
+.atlas-abertura .aa-fala h2 {
+  font: 700 2rem/1.25 system-ui, sans-serif;
+  letter-spacing: -.026em;
+  text-wrap: balance;
+  margin: 0 0 14px;
+}
+.atlas-abertura .aa-fala p { color: #c3c2b7; margin: 0; font-size: 1.0625rem; line-height: 1.53; }
+.atlas-abertura .aa-acoes { flex-wrap: wrap; }
+.atlas-abertura .aa-progresso { display: flex; gap: 8px; }
+.atlas-abertura .aa-progresso span {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--aa-interno);
+}
+.atlas-abertura .aa-atual::before, .atlas-abertura .aa-feita::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--aa-azul);
+  transform-origin: left;
+}
+.atlas-abertura .aa-atual::before { animation: aa-tempo var(--aa-tempo) linear both; }
+.atlas-abertura.aa-pausada .aa-atual::before, .atlas-abertura.aa-pausada .aa-rota path { animation-play-state: paused; }
+@keyframes aa-tracar { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes aa-entrada { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aa-tempo { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (max-width: 760px) {
+  dialog.atlas-abertura { background: radial-gradient(ellipse at 50% 28%, #122640, transparent 54%), var(--aa-fundo); }
+  .atlas-abertura .aa-palco { padding: max(16px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); gap: 18px; }
+  .atlas-abertura .aa-centro { grid-template-columns: minmax(0, 400px); align-content: center; gap: 22px; }
+  .atlas-abertura .aa-guia { width: min(68vw, 31svh, 240px); justify-self: center; }
+  .atlas-abertura .aa-guia img { width: min(65%, 136px); }
+  .atlas-abertura .aa-fala { min-height: 11.7rem; }
+  .atlas-abertura .aa-fala h2 { font-size: 1.625rem; line-height: 1.23; }
+  .atlas-abertura .aa-fala p { font-size: 1rem; line-height: 1.5; }
+  .atlas-abertura .aa-avancar { flex: 1 1 auto; }
+}
+.atlas-abertura.aa-estatica *, .atlas-abertura.aa-estatica .aa-atual::before {
+  animation: none !important;
+  transition: none !important;
+}
+.atlas-abertura.aa-estatica button:active {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-abertura *, .atlas-abertura .aa-atual::before { animation: none !important; transition: none !important; }
+  .atlas-abertura button:active { transform: none; }
+}
