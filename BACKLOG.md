@@ -26,15 +26,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-87 · Jogo: página separada com abas e globo
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
-Criar `atlas/jogo/` (página, estilos e código próprios) com o mesmo globo e os dados de `data.js`, seguindo o contrato de `docs/jogo-etapa-1.md`. Quatro abas: Hoje, Trilhas, Passaporte e Explorar. Tocar num país mostra o nome e pede confirmação: é a base de todos os desafios. Inclui o módulo que lê e grava o estado do jogo no aparelho (chave `atlas.jogo`).
-- [ ] Abrir `atlas/jogo/` em 1280 × 720 e em 375 × 812: globo com os países, barra de abas (embaixo no celular), sem rolagem lateral e sem erro no console. Hoje, Trilhas e Passaporte trocam de tela sem recarregar e a aba fica no endereço; Explorar abre a página atual do Atlas.
-- [ ] Tocar ou clicar num país destaca o país e mostra o nome com "Confirmar" e "Cancelar". País pequeno (Catar, Singapura, Bahrein) é selecionável no celular: o toque pega o país mais próximo dentro de uma folga, e a busca por nome, com o módulo `AtlasBusca`, chega ao mesmo resultado. O teclado alcança tudo o que o toque alcança.
-- [ ] O código deixa pronto para os próximos itens: selecionar país com confirmação, mostrar e tocar marcadores (os gargalos de `data.js`), levar a câmera a um país ou ponto e pintar países por uma regra. Com redução de movimento, a câmera troca sem voar e nada gira sozinho.
-- [ ] O estado do jogo fica numa chave só, `atlas.jogo`, com JSON versionado e validado na leitura e na gravação: dado inválido é ignorado com aviso, e gravação negada não quebra a página.
-- [ ] Enquanto o conteúdo não chega, cada aba diz o que vai ter ali, sem botão que não funciona. `atlas/index.html`, `atlas/js/app.js`, `atlas/css/styles.css` e `atlas/js/data.js` não mudam, e a página atual abre igual.
-
 ### A-88 · Jogo: motor de missão, três desafios e a missão 1
 - **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** Jogo 1
 Formato de roteiro em `atlas/jogo/missoes/` (passos de história e desafios, cada desafio com a regra da resposta), o motor que toca a missão no globo e os três primeiros tipos de desafio: tocar no país, tocar no ponto e maior ou menor. Missão 1 da trilha 1, "Quem tem e quem precisa". Verificador `atlas/tools/check-missoes.mjs`, chamado pelo `check-data.mjs`.
@@ -133,7 +124,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-29 · Celular com legenda expansível e cartão deslizável (era a A-57, porte G, meta 1.3) — `codex/C-29-celular-cartao.md` — guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14
 - C-30 · Consistência visual nos dois temas (era a A-59, porte M, meta 1.3) — `codex/C-30-consistencia-visual.md` — guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14
 - C-31 · Homologação técnica de acessibilidade e desempenho (era a A-60, porte M, meta 1.3) — `codex/C-31-homologacao.md` — guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14
-- C-32 · Jogo: direção visual e personagem-guia — `codex/C-32-jogo-direcao-visual.md` — na fila
+- C-32 · Jogo: direção visual e personagem-guia — `codex/C-32-jogo-direcao-visual.md` — PR 90 aberto
 - C-33 · Jogo: abertura da primeira visita — `codex/C-33-jogo-abertura.md` — na fila, depois da C-32
 
 ## Ideias
@@ -179,6 +170,20 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-87 · Jogo: página separada com abas e globo
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
+Criar `atlas/jogo/` (página, estilos e código próprios) com o mesmo globo e os dados de `data.js`, seguindo o contrato de `docs/jogo-etapa-1.md`. Quatro abas: Hoje, Trilhas, Passaporte e Explorar. Tocar num país mostra o nome e pede confirmação: é a base de todos os desafios. Inclui o módulo que lê e grava o estado do jogo no aparelho (chave `atlas.jogo`).
+- [x] Abrir `atlas/jogo/` em 1280 × 720 e em 375 × 812: globo com os países, barra de abas (embaixo no celular), sem rolagem lateral e sem erro no console. Hoje, Trilhas e Passaporte trocam de tela sem recarregar e a aba fica no endereço; Explorar abre a página atual do Atlas.
+- [x] Tocar ou clicar num país destaca o país e mostra o nome com "Confirmar" e "Cancelar". País pequeno (Catar, Singapura, Bahrein) é selecionável no celular: o toque pega o país mais próximo dentro de uma folga, e a busca por nome, com o módulo `AtlasBusca`, chega ao mesmo resultado. O teclado alcança tudo o que o toque alcança.
+- [x] O código deixa pronto para os próximos itens: selecionar país com confirmação, mostrar e tocar marcadores (os gargalos de `data.js`), levar a câmera a um país ou ponto e pintar países por uma regra. Com redução de movimento, a câmera troca sem voar e nada gira sozinho.
+- [x] O estado do jogo fica numa chave só, `atlas.jogo`, com JSON versionado e validado na leitura e na gravação: dado inválido é ignorado com aviso, e gravação negada não quebra a página.
+- [x] Enquanto o conteúdo não chega, cada aba diz o que vai ter ali, sem botão que não funciona. `atlas/index.html`, `atlas/js/app.js`, `atlas/css/styles.css` e `atlas/js/data.js` não mudam, e a página atual abre igual.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/91
+- **Resumo:** Nasce a página do jogo, separada do Atlas: o mesmo globo, as abas Hoje, Trilhas, Passaporte e Explorar, e a escolha de país por toque (com folga e confirmação) ou pela busca. Ainda sem missão nem país do dia.
+- **Como testar:** Abrir atlas/jogo/ no computador e no celular; trocar de aba; em Hoje, "Experimentar o globo", tocar num país grande e num pequeno (Catar, Kuwait, Luxemburgo), trocar pelo "Ou:", cancelar e confirmar; repetir pela busca, só com o teclado.
+- **Feito por:** Claude Opus 5.5 (dev-m), com correções pós-revisão da orquestradora (Claude Fable 5.2); revisão do Claude Sonnet 5.5 (revisor). O critério citava Singapura e Bahrein, que não estão nos dados do Atlas: a conferência usou outros países pequenos
+- **Mesclado:** PR 91 mesclado em 2026-12-14 pela orquestradora (exceção temporária do plano 1.3 a 2.0)
 
 ### A-58 · Favoritos e preferências locais
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
