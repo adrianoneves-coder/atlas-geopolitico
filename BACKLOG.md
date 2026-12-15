@@ -28,13 +28,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-50 · Navegação por assuntos e atalhos de camada
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
-Em renderLeft, agrupar Economia, Energia, Minerais e chips, Sociedade e política e Marcadores. Manter busca no topo e seleção legível. Preservar blocos e etapas de mineração e refino.
-- [ ] Cada grupo recolhe e expande por clique, Enter e Espaço, com aria-expanded. A camada atual mantém indicação mesmo com grupo fechado.
-- [ ] Um link para camada fora da primeira dobra abre o grupo correto e permite localizá-la sem percorrer todos os grupos.
-- [ ] Aparência fica em Configurações com acesso direto ao tema. Preservar o atalho visível no celular e a preferência atual.
-
 ### A-52 · Entrada limpa com controle de movimento
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
 Na visita sem estado, manter PIB nominal e iniciar sem giro ou marcadores ligados. Oferecer atalhos visíveis para Conflitos, Comércio e Gargalos e ação para restaurar a visão inicial.
@@ -150,6 +143,18 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-50 · Navegação por assuntos e atalhos de camada
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Em renderLeft, agrupar Economia, Energia, Minerais e chips, Sociedade e política e Marcadores. Manter busca no topo e seleção legível. Preservar blocos e etapas de mineração e refino.
+- [x] Cada grupo recolhe e expande por clique, Enter e Espaço, com aria-expanded. A camada atual mantém indicação mesmo com grupo fechado.
+- [x] Um link para camada fora da primeira dobra abre o grupo correto e permite localizá-la sem percorrer todos os grupos.
+- [x] Aparência fica em Configurações com acesso direto ao tema. Preservar o atalho visível no celular e a preferência atual.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/81
+- **Resumo:** O painel de camadas passa a ser organizado por assuntos que abrem e fecham; um link para qualquer camada abre o assunto certo com ela à vista, e a Aparência foi para Configurações com um atalho de tema.
+- **Como testar:** Abrir o Atlas em tela larga e abrir e fechar os assuntos (clique, Enter ou Espaço); abrir com `#camada=regime` e ver só Sociedade e política aberto, com a camada à vista; clicar em "Tema: Escuro" no pé do painel; no celular, abrir com `#camada=regime&tela=camadas`.
+- **Feito por:** Claude Opus 5.5 (dev-m), com ajustes finais da orquestradora; revisão do Claude Sonnet 5.5 (revisor) em duas passadas
+- **Mesclado:** PR 81 mesclado em 2026-12-14 pela orquestradora (exceção temporária do plano 1.3 a 2.0)
 
 ### A-61 · Navegação confiável ao mudar a largura
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
