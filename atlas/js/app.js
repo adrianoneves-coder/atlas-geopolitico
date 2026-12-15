@@ -1602,7 +1602,22 @@
         <span class="lg-item lg-nota">${mobile.matches ? 'toque' : 'clique'} numa seta</span>${q('rotas')}</div>`;
     }
     if (mobile.matches) html += '<button type="button" class="mobile-legenda-botao">Trocar camada ›</button>';
-    $('#legend').innerHTML = html;
+    const legenda = $('#legend');
+    legenda.innerHTML = html;
+    if (!mobile.matches) legenda.scrollTop = 0;
+    focoDaLegenda();
+  }
+  // No computador, a legenda que não cabe na altura rola por dentro: só então ela vira parada do Tab (com nome), para
+  // ser rolada pelo teclado. Cabendo inteira, ou no celular, não entra na ordem do Tab.
+  function focoDaLegenda() {
+    const legenda = $('#legend');
+    if (!mobile.matches && legenda.scrollHeight > legenda.clientHeight + 1) {
+      legenda.tabIndex = 0;
+      legenda.setAttribute('aria-label', 'Legenda do mapa (role para ver tudo)');
+    } else {
+      legenda.removeAttribute('tabindex');
+      legenda.removeAttribute('aria-label');
+    }
   }
 
   /* ---------------------------------------------------------- painel direito */
@@ -2881,7 +2896,7 @@
   ];
   const telasPrincipais = new Set(abasCelular.map(([id]) => id));
   const voltarHTML = '<header class="mobile-voltar"><button type="button" class="chip-btn" data-mobile-voltar>← Voltar</button></header>';
-  let tela = 'globo', abaAtual = 'globo', offsetY = 0, fontesDesktopAbertas = false, historiasDesktopAbertas = false;
+  let tela = 'globo', abaAtual = 'globo', offsetX = 0, offsetY = 0, fontesDesktopAbertas = false, historiasDesktopAbertas = false;
   // telas que abrem a partir de Mais, com botão de voltar
   const telasDeMais = new Set(['fontes', 'historias']);
   let globoPausado = false;
@@ -2969,6 +2984,7 @@
       mostrarTela(telaDoLink(q, !!ap.antes.sel?.p), history.state?.atlasVolta?.tela || 'globo');
     }
     layoutGlobe();
+    focoDaLegenda();   // ao cruzar 900 px a legenda troca de regras sem ser redesenhada
   }
 
   function mostrarTela(destino, origem = abaAtual) {
@@ -3040,7 +3056,7 @@
       if (!globoPausado) { globe.pauseAnimation(); globoPausado = true; }
       return;
     }
-    let y = 0;
+    let x = 0, y = 0;
     if (ap) y = Math.round($('#apres').getBoundingClientRect().top / 2 - innerHeight / 2);
     else if (mobile.matches) {
       // a faixa livre começa embaixo dos atalhos (que ficam embaixo da legenda)
@@ -3049,8 +3065,21 @@
       const cartao = $('#mobile-cartao');
       const base = (cartao && cartao.offsetHeight ? cartao : $('#mobile-nav'))?.getBoundingClientRect().top ?? innerHeight;
       y = Math.round((topo + base) / 2 - innerHeight / 2);
+    } else {
+      const esquerda = $('#left').getBoundingClientRect().right;
+      const direita = $('#right').getBoundingClientRect();
+      const margem = direita.width ? innerWidth - direita.left : 0;
+      const estilo = document.documentElement.style;
+      estilo.setProperty('--limite-esq', esquerda + 'px');
+      estilo.setProperty('--limite-dir', margem + 'px');
+      x = Math.round((esquerda - margem) / 2);
+      focoDaLegenda();   // o espaço entre os painéis mudou: a legenda pode ter passado a rolar, ou deixado de rolar
     }
-    if (y !== offsetY) { offsetY = y; globe.globeOffset([0, y]); }
+    if (x !== offsetX || y !== offsetY) {
+      offsetX = x;
+      offsetY = y;
+      globe.globeOffset([x, y]);
+    }
     if (globoPausado) { globe.resumeAnimation(); globoPausado = false; }
   }
 
@@ -4382,6 +4411,11 @@
   renderHistorias();
   applyHash();   // camada, marcadores, país e tela do link já valem para a primeira pintura
   mobile.addEventListener('change', ajustarLargura);
+  const observarPaineis = new ResizeObserver(() => {
+    if (!mobile.matches && !ap) layoutGlobe();
+  });
+  observarPaineis.observe($('#left'));
+  observarPaineis.observe($('#right'));
   $('#btn-spin').setAttribute('aria-pressed', String(state.spin));
   // Computador: a barra do topo pode ocupar duas linhas (atalhos dos marcadores); Fontes e Histórias abrem logo abaixo dela.
   const medirTopo = () => {
