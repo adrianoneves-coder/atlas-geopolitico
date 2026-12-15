@@ -172,6 +172,45 @@ button, input, select { font: inherit; color: inherit; }
 .lg-lista { flex-wrap: wrap; gap: 4px 12px; }
 .lg-lista .lg-title { flex: 1 1 100%; }
 
+/* Use as bordas reais dos painéis, inclusive quando a largura mudar. */
+@media (width > 900px) {
+  #legend, #topbar {
+    left: calc(var(--limite-esq, 278px) + var(--gap));
+    right: calc(var(--limite-dir, 374px) + var(--gap));
+    width: fit-content;
+    min-width: 0;
+    max-width: calc(100% - var(--limite-esq, 278px) - var(--limite-dir, 374px) - 2 * var(--gap));
+    flex-wrap: wrap;
+  }
+  #legend {
+    transform: none;
+    margin-inline: auto;
+    max-height: 38vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    gap: 8px 16px;
+  }
+  #legend:focus-visible { outline: 2px solid var(--accent); }
+  #legend .lg-sep { display: none; }
+  #legend .lg-block, #legend .lg-cats {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 5px;
+  }
+  #legend .lg-title, #legend .lg-item {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #legend .lg-item i { flex: none; }
+  #legend .lg-scale { width: 210px; max-width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  #legend .lg-bar { width: 100%; }
+  #legend .lg-ticks { gap: 6px; overflow-wrap: anywhere; }
+  #legend .lg-ticks span:last-child { text-align: right; }
+}
+
 /* ---------- painel direito ---------- */
 .p-head { display: flex; align-items: center; gap: 12px; }
 .p-head img { width: 44px; height: 30px; object-fit: cover; border-radius: 5px; box-shadow: 0 0 0 1px var(--border); flex: none; }

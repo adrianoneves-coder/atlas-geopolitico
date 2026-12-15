@@ -1254,7 +1254,13 @@
         <span class="lg-item lg-nota">${mobile.matches ? 'toque' : 'clique'} numa seta</span>${q('rotas')}</div>`;
     }
     if (mobile.matches) html += '<button type="button" class="mobile-legenda-botao">Trocar camada ›</button>';
-    $('#legend').innerHTML = html;
+    const legenda = $('#legend');
+    legenda.innerHTML = html;
+    if (mobile.matches) legenda.removeAttribute('tabindex');
+    else {
+      legenda.tabIndex = 0; // a legenda alta também pode ser rolada pelo teclado
+      legenda.scrollTop = 0;
+    }
   }
 
   /* ---------------------------------------------------------- painel direito */
@@ -2395,7 +2401,7 @@
   ];
   const telasPrincipais = new Set(abasCelular.map(([id]) => id));
   const voltarHTML = '<header class="mobile-voltar"><button type="button" class="chip-btn" data-mobile-voltar>← Voltar</button></header>';
-  let tela = 'globo', abaAtual = 'globo', offsetY = 0, fontesDesktopAbertas = false, historiasDesktopAbertas = false;
+  let tela = 'globo', abaAtual = 'globo', offsetX = 0, offsetY = 0, fontesDesktopAbertas = false, historiasDesktopAbertas = false;
   // telas que abrem a partir de Mais, com botão de voltar
   const telasDeMais = new Set(['fontes', 'historias']);
   let globoPausado = false;
@@ -2537,15 +2543,27 @@
       if (!globoPausado) { globe.pauseAnimation(); globoPausado = true; }
       return;
     }
-    let y = 0;
+    let x = 0, y = 0;
     if (ap) y = Math.round($('#apres').getBoundingClientRect().top / 2 - innerHeight / 2);
     else if (mobile.matches) {
       const topo = $('#legend').getBoundingClientRect().bottom;
       const cartao = $('#mobile-cartao');
       const base = (cartao && cartao.offsetHeight ? cartao : $('#mobile-nav'))?.getBoundingClientRect().top ?? innerHeight;
       y = Math.round((topo + base) / 2 - innerHeight / 2);
+    } else {
+      const esquerda = $('#left').getBoundingClientRect().right;
+      const direita = $('#right').getBoundingClientRect();
+      const margem = direita.width ? innerWidth - direita.left : 0;
+      const estilo = document.documentElement.style;
+      estilo.setProperty('--limite-esq', esquerda + 'px');
+      estilo.setProperty('--limite-dir', margem + 'px');
+      x = Math.round((esquerda - margem) / 2);
     }
-    if (y !== offsetY) { offsetY = y; globe.globeOffset([0, y]); }
+    if (x !== offsetX || y !== offsetY) {
+      offsetX = x;
+      offsetY = y;
+      globe.globeOffset([x, y]);
+    }
     if (globoPausado) { globe.resumeAnimation(); globoPausado = false; }
   }
 
@@ -3779,6 +3797,11 @@
   renderHistorias();
   applyHash();   // camada, marcadores, país e tela do link já valem para a primeira pintura
   mobile.addEventListener('change', ajustarLargura);
+  const observarPaineis = new ResizeObserver(() => {
+    if (!mobile.matches && !ap) layoutGlobe();
+  });
+  observarPaineis.observe($('#left'));
+  observarPaineis.observe($('#right'));
   $('#btn-spin').setAttribute('aria-pressed', String(state.spin));
   initGlobe().catch(err => {
     console.error(err);
