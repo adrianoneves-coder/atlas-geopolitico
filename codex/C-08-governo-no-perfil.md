@@ -3,7 +3,7 @@
 **Tipo:** curadoria de dados e integração na interface. **Altera o aplicativo**, ao contrário das tarefas C-01 a C-06 (exceção decidida pelo dono em 02/12/2026; era o item A-15, de porte G).
 **Branch:** `codex/c-08-governo-no-perfil`
 
-**Só comece quando a C-07 estiver mesclada na `main`** (confira com `git log origin/main --oneline` ou `gh pr list --state merged`); se não estiver, pule esta tarefa e siga para a próxima livre.
+**Só comece quando a C-07 e a C-31 estiverem mescladas na `main`** (confira com `gh pr list --state merged`); se não estiverem, pule esta tarefa e siga para a próxima livre. A C-31 é a última tarefa de interface da meta 1.3 do plano 1.3 a 2.0 (`docs/plano-1.3-a-2.0.md`): esta tarefa mexe nos mesmos arquivos do aplicativo e fica depois delas (ajuste de fila de 2026-12-14).
 
 ## Contexto
 

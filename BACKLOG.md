@@ -5,7 +5,18 @@ O formato dos itens é lido por `tools/painel.mjs` para alimentar a Central de P
 A ordem dentro de "Prontas" é a prioridade: o loop sempre pega o primeiro item.
 Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias".
 
-**Meta atual: nenhuma.** O projeto está em manutenção até o dono definir a próxima meta; o loop não pega item novo até lá.
+**Meta atual: versão 1.3, achar o indicador e comparar o país no bloco** (primeira do plano 1.3 a 2.0, entregue pelo dono em 2026-12-14). Entram nela os itens marcados com `**Meta:** 1.3` e as tarefas C-14 a C-16 e C-27 a C-31 do Codex. O roteiro técnico de todas as versões está em `docs/plano-1.3-a-2.0.md`.
+
+**Exceção temporária do plano 1.3 a 2.0** (decisão do dono em 2026-12-14). Vale só para as tarefas deste plano (A-50 a A-86 e C-14 a C-31) e para os ajustes de fila que elas pedirem:
+
+- A orquestradora mescla os PRs do plano, inclusive os do Codex que ela revisar, sem esperar o aceite do dono a cada tarefa, a cada três PRs ou na passagem de versão. O limite de três itens em "Aguardando validação" fica suspenso para estas tarefas.
+- Concluída uma versão, a seguinte é ativada sem pedir, na ordem abaixo, até a 2.0. Depois da 2.0 a exceção acaba, o projeto volta à manutenção e o dono recebe um relatório único.
+- Continuam valendo: revisão por outro modelo, segunda revisão do Codex antes de mesclar PR de porte G, testes e verificação automática verdes, regras de fontes, nenhum gasto, conta, chave ou dependência nova, nenhum push forçado e as proteções do repositório.
+- Fora da exceção: PR que não é do plano (inclusive o da atualização mensal de dados, que continua sendo mesclado só pelo dono), permissões, cobrança, automações, regras permanentes e configuração de publicação. Ninguém grava resposta em nome do dono.
+- Tarefa travada fica em "Bloqueadas" com o motivo e a forma de retomar, e o trabalho segue pelo que for independente. Versão incompleta não é marcada como concluída.
+- No mesmo dia o dono pediu que as tarefas de desenho, experiência de uso e acessibilidade passem ao Codex: A-49, A-53, A-57, A-59 e A-60 viraram C-27 a C-31 e mexem no aplicativo, com os arquivos liberados no arquivo de cada tarefa. A orquestradora confere esses PRs no navegador antes de mesclar.
+
+Sequência das metas: 1.3 (onde está o indicador e como meu país se compara no bloco), 1.4 (filtros, comparação de até cinco países e exportação), 1.5 (ano histórico e mapa plano), 1.6 (dependência comercial e relações entre dois países), 1.7 (juros, moedas e mercados), 1.8 (cadeias produtivas), 1.9 (listas salvas, mudanças entre coletas, impressão e uso sem rede) e 2.0 (percursos integrados e relatório final).
 
 A meta 1.2 (globo mais claro: cores, rotas e conflitos, decidida em 2026-12-05) foi concluída em 2026-12-07.
 A meta 1.1 (dados mais recentes, decidida em 2026-12-05) foi concluída em 2026-12-05.
@@ -17,7 +28,70 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-_(nenhum item)_
+### A-61 · Navegação confiável ao mudar a largura
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Reproduzir a falha registrada em Ideias. Conferir prepararCelular, ajustarLargura, mostrarTela e applyHash. Inicializar a navegação antes de consumi-la, sem duplicar eventos.
+- [ ] Abrir em 1280, estreitar a 375 e navegar para #pais=LB. Perfil e abas funcionam sem TypeError.
+- [ ] Repetir no sentido inverso, em abertura direta e ao cruzar 900 px várias vezes. Existe uma única barra móvel, sem perda do país.
+- [ ] Fechar cartão por teclado, confirmar retorno de foco e testar Voltar. Se a falha já tiver sido corrigida, documentar a evidência e evitar patch redundante.
+
+### A-50 · Navegação por assuntos e atalhos de camada
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Em renderLeft, agrupar Economia, Energia, Minerais e chips, Sociedade e política e Marcadores. Manter busca no topo e seleção legível. Preservar blocos e etapas de mineração e refino.
+- [ ] Cada grupo recolhe e expande por clique, Enter e Espaço, com aria-expanded. A camada atual mantém indicação mesmo com grupo fechado.
+- [ ] Um link para camada fora da primeira dobra abre o grupo correto e permite localizá-la sem percorrer todos os grupos.
+- [ ] Aparência fica em Configurações com acesso direto ao tema. Preservar o atalho visível no celular e a preferência atual.
+
+### A-52 · Entrada limpa com controle de movimento
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Na visita sem estado, manter PIB nominal e iniciar sem giro ou marcadores ligados. Oferecer atalhos visíveis para Conflitos, Comércio e Gargalos e ação para restaurar a visão inicial.
+- [ ] Ativar e desativar cada marcador sem alterar a camada. Rotas têm pausa de animação sem remover o desenho. Redução de movimento vale no primeiro quadro.
+- [ ] Links com sem=nenhum exibem todos. Links com exclusões respeitam a lista. Preservar o comportamento anterior dos links legados com estado sem o parâmetro `sem` e a abertura de rotas, conflitos e histórias.
+- [ ] Restaurar a visão limpa sem apagar favorito ou tema. Comparar cargas novas no desktop e no celular.
+
+### A-51 · Busca universal com ações por tipo
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Adaptar sugerir, abrirLista e escolher ao índice do Codex. Combinar países, camadas, blocos, histórias e itens navegáveis de comércio e conflitos. Resultados sempre indicam o tipo.
+- [ ] Depende de A-50 na main.
+- [ ] Depende de C-14 na main.
+- [ ] Buscar Brasil, inflacao, petroleo, Mercosul e chips com teclado e toque. Uma camada abre a camada, um país abre o país e uma história só começa após escolha.
+- [ ] Carregamento tardio de roteiros atualiza o índice sem apagar a consulta. Duplicatas são eliminadas por tipo e ID.
+- [ ] Setas, Enter e Esc preservam o foco. Termo inexistente, acentos e texto com caracteres especiais têm resposta segura. O seletor do comparador continua restrito a países.
+
+### A-55 · Indicador escolhido em primeiro lugar
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Em perfilHTML, compararHTML, cartaoHTML e paisCelularHTML, começar com a camada atual. Mostrar posição e valor no mesmo contexto. Se o ranking tiver outra métrica, exibir também seu nome sem substituir a camada.
+- [ ] Em inflação, Brasil e EUA, a primeira comparação é inflação, com período e fonte por país. Ao voltar ao PIB, o destaque acompanha a troca sem duplicar linha.
+- [ ] No perfil, a taxa recente e a base usada no ranking ficam identificadas separadamente. Não usar valor mensal para justificar posição anual.
+- [ ] Para religião, lista de minerais, mapa sem indicador e dado ausente, mostrar distribuição, situação da lista ou resumo conforme o caso, sem classificação artificial.
+
+### A-56 · Ranking restrito ao bloco selecionado
+- **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.3
+Aplicar os membros plenos de BLOCOS ao conjunto usado por rankingHTML, ordemRanking e posicaoTexto. Oferecer “Bloco / Mundo” e distinguir o recorte do destaque cartográfico.
+- [ ] Depende de C-15 na main.
+- [ ] Depende de A-55 na main.
+- [ ] Mercosul selecionado mostra por padrão apenas os membros elegíveis. Exibir quantidade com dado sobre os membros do recorte. O total e as ressalvas de blocoHTML continuam identificados.
+- [ ] No perfil, distinguir posição mundial, posição no bloco, fora do bloco e sem dado. Mundo restaura a lista global sem remover o destaque. Limpar bloco elimina o recorte.
+- [ ] Ver todos, empates, listas parciais, distribuição categórica e ranking independente da camada respeitam o contexto. Abrir o link em outra largura reproduz a seleção.
+- [ ] Em balanças com dois lados, manter o resumo duplo e oferecer expansão independente de importadores e exportadores. Zero fica neutro.
+
+### A-54 · Cartões históricos com leitura ampliada
+- **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.3
+Reaproveitar SERIES, serieGeo e serieHTML. Acrescentar uma minissérie aos cartões compatíveis e permitir abrir detalhe por clique, toque e teclado.
+- [ ] Depende de A-55 na main.
+- [ ] Depende de C-16 na main.
+- [ ] Mostrar unidade, intervalo, fonte e último valor anual comparável. A variação usa os dois anos consecutivos compatíveis. Exibir pontos percentuais para taxas e explicar o cálculo.
+- [ ] O detalhe mostra gráfico, tabela de anos e valores, escala e origem. Lacunas quebram a linha. Com um ponto ou série incompatível, exibir o estado real sem inventar tendência.
+- [ ] Testar PIB, dívida e inflação com dado recente, ano ausente, valor negativo e série incompleta. Fechar devolve o foco ao cartão e mantém a seleção.
+
+### A-58 · Favoritos e preferências locais
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Guardar apenas IDs validados e preferências no dispositivo. Incluir favoritos de país e camada, escolha inicial, giro e marcadores. Migrar sem apagar atlas.aparencia.
+- [ ] Depende de A-50 na main.
+- [ ] Depende de A-52 na main.
+- [ ] Favoritar, remover, recarregar e redefinir apenas dados do Atlas. Proibir duplicatas, descartar IDs extintos e manter acesso aos controles quando a lista estiver vazia.
+- [ ] Um link explícito não altera as preferências salvas. Dados locais inválidos, cota excedida ou armazenamento negado mantêm a sessão utilizável e informam a limitação.
+- [ ] Nenhuma informação sai do navegador. Testar primeira visita, retorno, link compartilhado, modo sem armazenamento e redução de movimento.
 
 ## Bloqueadas
 
@@ -36,36 +110,52 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-05 · Roteiros de conteúdo a partir dos dados — `codex/C-05-roteiros-conteudo.md` — feita pelo Claude, PR 12 mesclado em 2026-11-30
 - C-06 · README público do repositório — `codex/C-06-readme.md` — feita pelo Claude, PR 11 mesclado em 2026-11-30
 - C-07 · Corrigir chefes de governo e partidos (era a A-14, porte G) — `codex/C-07-chefes-de-governo.md` — PR 37 mesclado em 2026-12-02
-- C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — na fila, depois da C-07
+- C-08 · Forma de governo e eleições no perfil (era a A-15, porte G) — `codex/C-08-governo-no-perfil.md` — na fila, depois da C-31 (fora do plano 1.3 a 2.0: mexe nos mesmos arquivos e espera as tarefas dele)
 - C-09 · Celular: barra de abas e telas (era a A-18, porte G) — `codex/C-09-celular-abas.md` — PR 34 mesclado em 2026-12-02
 - C-10 · Minerais críticos e semicondutores (pesquisa para a A-31) — `codex/C-10-minerais-criticos.md` — PR 50 mesclado em 2026-12-03
 - C-11 · Dados mais recentes de Brasil, EUA, China e Europa (pesquisa e coleta para a A-35, meta 1.1) — `codex/C-11-dados-recentes.md` — PR 55 mesclado em 2026-12-05 (conferido pelo Claude sem achados, P-0009)
 - C-12 · O que passa em cada rota de comércio (pesquisa para a A-40, meta 1.2) — `codex/C-12-produtos-nas-rotas.md` — PR 66 mesclado em 2026-12-06
 - C-13 · Conflitos em detalhe: série, partes e manchas (pesquisa para a A-41, meta 1.2) — `codex/C-13-conflitos-detalhe.md` — PR 67 mesclado em 2026-12-06 (amostragem das fontes e tempo de coleta no executor mensal ficam para a A-41)
+- C-14 · Índice de busca universal — `codex/C-14-busca.md` — na fila
+- C-15 · Recorte de países e posição — `codex/C-15-recorte.md` — na fila
+- C-16 · Séries e variações dos cartões — `codex/C-16-series.md` — na fila
+- C-27 · Legenda sem sobreposição no computador (era a A-49, porte P, meta 1.3) — `codex/C-27-legenda.md` — na fila
+- C-28 · Painéis ajustáveis e modo de globo ampliado (era a A-53, porte G, meta 1.3) — `codex/C-28-paineis.md` — na fila, depois da C-27 e da A-50
+- C-29 · Celular com legenda expansível e cartão deslizável (era a A-57, porte G, meta 1.3) — `codex/C-29-celular-cartao.md` — na fila, depois da A-61, da C-27, da A-55 e da C-28
+- C-30 · Consistência visual nos dois temas (era a A-59, porte M, meta 1.3) — `codex/C-30-consistencia-visual.md` — na fila, depois da C-28 e da C-29
+- C-31 · Homologação técnica de acessibilidade e desempenho (era a A-60, porte M, meta 1.3) — `codex/C-31-homologacao.md` — na fila, depois da A-51, A-52, A-54, A-56, A-58 e da C-30
 
 ## Ideias
 
 Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até você mover para "Prontas".
 
-- Correção (achada na conferência do PR 77, mas já existe na `main`): com a página aberta em tela larga e depois estreitada para a largura de celular (375 px), trocar o endereço para `#pais=LB` dá `TypeError` em `mostrarTela` (`atlas/js/app.js`), chamada por `applyHash`: a barra de abas `#mobile-nav` ainda não foi criada nesse momento. Abrindo o mesmo link direto em 375 px o erro não aparece, e o perfil abre nos dois casos. Visto ao estreitar a janela do navegador; não foi testado em aparelho. (2026-12-07)
-- Comparar mais de dois países.
+- Plano 1.3 a 2.0, versões seguintes (especificação em `docs/plano-1.3-a-2.0.md`; cada versão entra em "Prontas" quando a anterior fechar):
+  - Meta 1.4: A-62 comparar de dois a cinco países, A-63 filtros por indicador, região e bloco, A-64 comparar com região ou bloco, A-65 gráficos comparativos e base 100, A-66 exportar para planilha. Codex: C-17 exportação e C-18 estatísticas.
+  - Meta 1.5: A-67 ano histórico no mapa, no ranking e no perfil, A-68 reproduzir a evolução anual, A-69 alternar entre globo e mapa plano, A-70 controles de análise e de apresentação. Codex: C-19 cobertura histórica.
+  - Meta 1.6: A-71 dossiê comercial entre dois países, A-72 dependência comercial e histórico do par, A-73 contexto institucional do par. Codex: C-20 comércio e C-21 relações institucionais.
+  - Meta 1.7: A-74 curvas soberanas, A-75 câmbio, bolsas e commodities, A-76 juros reais e calendário monetário, A-77 visão macro, fiscal e externa. Codex: C-22 curvas, C-23 mercados e C-24 macroeconomia.
+  - Meta 1.8: A-78 cadeia de semicondutores e IA, A-79 cadeias de energia, fertilizantes e agro, A-80 minerais, baterias e mobilidade elétrica. Codex: C-25 cadeias.
+  - Meta 1.9: A-81 listas pessoais e análises salvas, A-82 o que mudou desde a coleta anterior, A-83 gráfico, mapa e versão para impressão, A-84 instalação e uso sem rede. Codex: C-26 mudanças entre coletas.
+  - Meta 2.0: A-85 percursos integrados e links reproduzíveis, A-86 revisão final e relatório único.
+- Correção (achada na conferência do PR 77, mas já existe na `main`): com a página aberta em tela larga e depois estreitada para a largura de celular (375 px), trocar o endereço para `#pais=LB` dá `TypeError` em `mostrarTela` (`atlas/js/app.js`), chamada por `applyHash`: a barra de abas `#mobile-nav` ainda não foi criada nesse momento. Abrindo o mesmo link direto em 375 px o erro não aparece, e o perfil abre nos dois casos. Visto ao estreitar a janela do navegador; não foi testado em aparelho. (2026-12-07) **Plano 1.3 a 2.0:** Virou a A-61 (meta 1.3).
+- Comparar mais de dois países. **Plano 1.3 a 2.0:** Virou a A-62 (meta 1.4).
 - Gargalos marítimos com a fatia do comércio mundial que passa por cada um.
-- Rotas: animação desligada por padrão no computador, ou ligada só no modo Comércio, com pausa. É hipótese, a comparar no celular; no celular as rotas já começam desligadas desde a A-26. (proposta de 2026-12-03)
+- Rotas: animação desligada por padrão no computador, ou ligada só no modo Comércio, com pausa. É hipótese, a comparar no celular; no celular as rotas já começam desligadas desde a A-26. (proposta de 2026-12-03) **Plano 1.3 a 2.0:** Entra na A-52 (meta 1.3).
 - Ilhas, estreitos e pontos marítimos estratégicos: primeiro revisar os gargalos que já existem, depois fazer uma lista curta de lacunas com justificativa, fonte e situação territorial. Fica para depois da 1.0. (proposta de 2026-12-03)
 - Lacunas de dados: para cada pergunta que o Atlas ainda não responde, levantar indicador, unidade, fonte, ano, cobertura e limitações antes de implementar. É pesquisa para o Codex (C-xx), quando o dono listar as perguntas. (proposta de 2026-12-03)
-- Ranking das camadas de dois lados (ex.: saldo comercial de combustíveis): poder abrir "ver todos" só de um lado, só importadores ou só exportadores. A visão inicial com as duas colunas continua; o detalhe é que hoje, para ver quem vem depois dos primeiros de um lado, é preciso rolar a lista inteira. (pedido em 2026-11-30)
-- "O que mudou": comparar cada coleta com a anterior e listar as maiores mudanças por país. Rende conteúdo a cada atualização.
+- Ranking das camadas de dois lados (ex.: saldo comercial de combustíveis): poder abrir "ver todos" só de um lado, só importadores ou só exportadores. A visão inicial com as duas colunas continua; o detalhe é que hoje, para ver quem vem depois dos primeiros de um lado, é preciso rolar a lista inteira. (pedido em 2026-11-30) **Plano 1.3 a 2.0:** Entra na A-56 (meta 1.3), no último critério.
+- "O que mudou": comparar cada coleta com a anterior e listar as maiores mudanças por país. Rende conteúdo a cada atualização. **Plano 1.3 a 2.0:** Virou a A-82, com a pesquisa C-26 (meta 1.9).
 - Demografia: idade mediana, urbanização e crescimento da população.
-- Comparar o país com a média da região ou do bloco.
-- Baixar os dados da camada atual em CSV.
+- Comparar o país com a média da região ou do bloco. **Plano 1.3 a 2.0:** Virou a A-64 (meta 1.4).
+- Baixar os dados da camada atual em CSV. **Plano 1.3 a 2.0:** Virou a A-66, com o módulo C-17 (meta 1.4).
 - Modo quiz: adivinhar o país pelo indicador.
 - Espectro político mais completo: usar o V-Party (V-Dem) para os 36 países sem dado e para atualizar a base de 2019.
 - Sanções e embargos em vigor (falta achar fonte pública estruturada).
 - Risco de tensão política na escala oficial: hoje o Atlas converte por conta própria a estimativa do Banco Mundial (de −2,5 a +2,5); o Banco já publica uma nota de 0 a 100, a mesma usada em corrupção e Estado de direito. Trocar muda os números e as faixas do risco. (surgiu na A-13)
 - Explicação própria para as camadas "Produção de petróleo" e "Produção de gás natural", que ficaram sem "?" na legenda. (surgiu na A-16)
 - Os textos das explicações citam números de exemplo (Brasil 2025, Ucrânia 11/2025 a 10/2026) que envelhecem a cada coleta nova: o verificador poderia avisar quando um exemplo deixa de bater com o `data.js`. (surgiu na A-16)
-- Correção da série histórica (achados do Codex na revisão do PR 51, A-29, já mesclado; investigados em 2026-12-07, sem PR): Taiwan procede, o perfil fica sem a série de PIB per capita porque o cartão é uma conta (PIB dividido pela população) e o FMI publica a série própria (`NGDPDPC`: 33.437 em 2024 na edição de abril de 2025, contra 33.438 na conta do Atlas). Iêmen procede em parte: o corte usa o ano e não o último ano realizado do metadado do WEO, mas não deu para provar que 2024 era estimativa na edição usada. Achado maior: o PIB de Taiwan, Iêmen e Sudão do Sul vem do WEO de abril de 2025, e inflação, dívida e desemprego vêm do de outubro de 2026, duas edições no mesmo perfil. PIB de 2024 em US$ bilhões, Atlas contra FMI de outubro de 2026: Taiwan 782,4 e 801,5; Iêmen 19,10 e 8,07; Sudão do Sul 5,42 e 4,62. Corrigir é levar essas lacunas para a mesma fonte e edição das outras séries do FMI, cortando pelo último ano realizado; muda números de três países (o Iêmen cai para menos da metade) e espera decisão do dono. O detalhe está em `investigacao-taiwan-iemen.md`, na pasta de notas compartilhadas das sessões. (surgiu no P-0007, 2026-12-05)
-- Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20)
+- Correção da série histórica (achados do Codex na revisão do PR 51, A-29, já mesclado; investigados em 2026-12-07, sem PR): Taiwan procede, o perfil fica sem a série de PIB per capita porque o cartão é uma conta (PIB dividido pela população) e o FMI publica a série própria (`NGDPDPC`: 33.437 em 2024 na edição de abril de 2025, contra 33.438 na conta do Atlas). Iêmen procede em parte: o corte usa o ano e não o último ano realizado do metadado do WEO, mas não deu para provar que 2024 era estimativa na edição usada. Achado maior: o PIB de Taiwan, Iêmen e Sudão do Sul vem do WEO de abril de 2025, e inflação, dívida e desemprego vêm do de outubro de 2026, duas edições no mesmo perfil. PIB de 2024 em US$ bilhões, Atlas contra FMI de outubro de 2026: Taiwan 782,4 e 801,5; Iêmen 19,10 e 8,07; Sudão do Sul 5,42 e 4,62. Corrigir é levar essas lacunas para a mesma fonte e edição das outras séries do FMI, cortando pelo último ano realizado; muda números de três países (o Iêmen cai para menos da metade) e espera decisão do dono. O detalhe está em `investigacao-taiwan-iemen.md`, na pasta de notas compartilhadas das sessões. (surgiu no P-0007, 2026-12-05) **Plano 1.3 a 2.0:** A C-19 (meta 1.5) audita essa cobertura antes da A-67; a escolha da edição continua esperando o dono.
+- Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
 
