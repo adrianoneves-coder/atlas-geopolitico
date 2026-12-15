@@ -213,7 +213,8 @@
     if (anuncio) telas.anunciar(anuncio);
   }
   // O segundo clique de um clique duplo cairia no "Continuar" do passo seguinte, que nasce no mesmo lugar.
-  const seguir = () => { if (performance.now() - trocadoEm > 350) avancar(); };
+  const firme = fn => () => { if (performance.now() - trocadoEm > 350) fn(); };
+  const seguir = firme(() => avancar());
   function irPara(camera) {
     if (!camera) return;
     const opcoes = camera.altitude != null ? { altitude: camera.altitude } : {};
@@ -371,7 +372,7 @@
       emRevisao && el('p', { class: 'revisao-nota', text: NOTA_REVISAO }),
       el('p', { class: 'enunciado', id: 'missao-enunciado', text: passo.enunciado }),
       el('div', { class: 'dupla', role: 'group', 'aria-labelledby': 'missao-enunciado' }, passo.lados.map(l =>
-        el('button', { type: 'button', text: l.rotulo, onclick: () => { if (valeAinda(p, passo)) responder(passo, emRevisao, { certo: l.a2 === passo.certo, a2: l.a2 }); } }))),
+        el('button', { type: 'button', text: l.rotulo, onclick: firme(() => { if (valeAinda(p, passo)) responder(passo, emRevisao, { certo: l.a2 === passo.certo, a2: l.a2 }); }) }))),
       el('p', { class: 'miudo', id: 'missao-onde', text: 'Os dois países estão em destaque no globo.' })),
     [emRevisao && NOTA_REVISAO, passo.enunciado].filter(Boolean).join(' '));
     // sem câmera no roteiro, o globo mostra os dois juntos; se ficam longe demais, mostra o primeiro e avisa
@@ -461,9 +462,9 @@
       linha('E depois', m.fim.convite, proxima && el('p', { class: 'miudo', text: `Próxima missão: ${proxima.titulo}.${proxima.pronta ? '' : ' Ainda está em preparo.'}` })),
       blocoDeFontes(m.fim.numeros, []),
       el('div', { class: 'acoes fixas' },
-        proxima && proxima.pronta && el('button', { type: 'button', class: 'primario', text: 'Jogar a próxima', onclick: () => abrir(proxima.id) }),
-        el('button', { type: 'button', class: proxima && proxima.pronta ? null : 'primario', text: 'Voltar para Hoje', onclick: sair }),
-        el('button', { type: 'button', text: 'Jogar de novo', onclick: () => comecar(m) }))),
+        proxima && proxima.pronta && el('button', { type: 'button', class: 'primario', text: 'Jogar a próxima', onclick: firme(() => abrir(proxima.id)) }),
+        el('button', { type: 'button', class: proxima && proxima.pronta ? null : 'primario', text: 'Voltar para Hoje', onclick: firme(() => sair()) }),
+        el('button', { type: 'button', text: 'Jogar de novo', onclick: firme(() => comecar(m)) }))),
     `Missão concluída. ${placar}`);
     const resumo = { missao: m.id, acertos: [...p.acertos], erros: [...p.erros] };
     for (const fn of ouvintesDoFim) { try { fn({ ...resumo, acertos: [...resumo.acertos], erros: [...resumo.erros] }); } catch (e) { console.error(e); } }

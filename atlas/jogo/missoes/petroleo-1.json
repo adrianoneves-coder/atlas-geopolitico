@@ -155,7 +155,7 @@
     }
   ],
   "fim": {
-    "aprendeu": "Dos {total:comb.saldo} países com dado, só {conta:comb.saldo>0} vendem mais combustíveis do que compram. E quem mais gasta com combustíveis de fora ({nome:menor(comb.saldo)}) produz {valor:menor(comb.saldo):en.og}, somando petróleo e gás.",
+    "aprendeu": "Dos {total:comb.saldo} países com dado, só {conta:comb.saldo>0} vendem mais combustíveis do que compram. E quem mais gasta com combustíveis de fora, já descontado o que vende ({nome:menor(comb.saldo)}), produz {valor:menor(comb.saldo):en.og}, somando petróleo e gás.",
     "ressalva": "O saldo é em dinheiro, junta petróleo, gás e carvão e é uma estimativa. O mapa mostra quem vende e quem compra, não o caminho de cada carga. E país sem cor é país sem dado, não país sem petróleo.",
     "convite": "A próxima missão olha de perto o estreito que você acabou de achar."
   }
