@@ -136,6 +136,10 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 ## Ideias
 
+- **Camada de autossuficiência em petróleo e gás usa produção de 2016 em 42 dos 77 países** (achado da revisão da A-88, 2026-12-15). O perfil avisa o ano, mas o mapa pinta o país como se o dado fosse atual; Israel, por exemplo, aparece quase no equilíbrio com produção de gás de antes dos campos novos. No jogo esses países já contam como "sem dado". Decidir se a camada do Atlas deve marcar ou tirar esses países.
+- **Jogo: desafio de tocar no ponto para quem não enxerga o globo** (A-88). A lista do teclado mostra "Ponto 1 a 8" sem nomes para não entregar a resposta, então quem usa leitor de tela não tem como responder com sentido. Decidir a alternativa (por exemplo, descrever cada ponto pela região) junto com o guia e o visual.
+- **Publicação do site falha logo depois de alguns merges** ("Fetching artifact metadata failed", três vezes em 2026-12-15) e passa ao disparar de novo. Ver se vale trocar a ordem dos passos ou repetir o passo de publicação no `pages.yml`; mexer nesse arquivo é configuração de publicação, decisão do dono.
+
 Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até você mover para "Prontas".
 
 - Correções apontadas pelo Codex na revisão retrospectiva dos PRs 71 (A-43) e 74 (A-41), entregue em 2026-12-14 (os dois já estavam mesclados):
