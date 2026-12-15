@@ -190,7 +190,8 @@
       semDado: '#cdcbd2', terra: '#5a8062', esmaecerPara: '#18171e', escalas: ESCALAS_VERDE },
   };
   const CHAVE_APARENCIA = 'atlas.aparencia';
-  let aparenciaId = 'escuro';   // padrão de quem nunca escolheu
+  const APARENCIA_PADRAO = 'escuro';   // padrão de quem nunca escolheu (e de quem apagou os dados do Atlas)
+  let aparenciaId = APARENCIA_PADRAO;
   try {
     const salva = localStorage.getItem(CHAVE_APARENCIA);
     if (Object.hasOwn(APARENCIAS, salva)) aparenciaId = salva;
@@ -394,9 +395,9 @@
   const layerById = Object.fromEntries(LAYERS.map(L => [L.id, L]));
 
   const OVERLAYS = [
-    { id: 'conf', nome: 'Zonas de conflito', sw: `<i class="swatch" style="background:${STATUS.critical}"></i>` },
-    { id: 'flux', nome: 'Rotas de comércio', sw: '<i class="swatch line"></i>' },
-    { id: 'garg', nome: 'Gargalos marítimos', sw: '<i class="swatch ring"></i>' },
+    { id: 'conf', nome: 'Zonas de conflito', curto: 'Conflitos', sw: `<i class="swatch" style="background:${STATUS.critical}"></i>` },
+    { id: 'flux', nome: 'Rotas de comércio', curto: 'Comércio', sw: '<i class="swatch line"></i>' },
+    { id: 'garg', nome: 'Gargalos marítimos', curto: 'Gargalos', sw: '<i class="swatch ring"></i>' },
   ];
 
   /* Blocos e alianças (membros plenos, curadoria em data/manual.json) */
@@ -418,8 +419,8 @@
     hover: null,
     tab: 'perfil',
     cmp: null,          // a2 do país B
-    show: marcadoresPadrao(),
-    spin: !reduceMotion,
+    show: marcadoresPadrao(),   // o applyHash da carga troca pelo do link (ou por nenhum, na visita sem estado)
+    spin: false,                // o globo não começa girando (A-52): o botão Girar liga, ou a visão inicial guardada (A-58), sem pedido de menos movimento
     confLista: false,   // lista "Conflitos" aberta no painel das camadas (não entra no link)
     confCheio: null,    // celular: id do conflito com o cartão aberto por inteiro (link: detalhe=1)
     rkTodos: false,     // ranking expandido (não entra no link)
@@ -430,6 +431,69 @@
   const rankeavel = lay => lay.tipo !== 'cat';
   // Camada do ranking: a escolhida nele ou, sem escolha, a do globo.
   const RK = () => layerById[state.rk] || L();
+
+  /* ------------------------------------------- favoritos e preferências (A-58)
+     Só no aparelho, na chave atlas.prefs: { v: 1, paises: ["BR"], camadas: ["infl"], inicio: { camada, giro, marcadores } | null }.
+     Nada disso vai para o link, para a rede ou para outro lugar. O tema continua sozinho em atlas.aparencia (não é migrado).
+     Leitura e gravação passam pela mesma validação: só códigos de país do Atlas, ids de camada que existem (todas podem ser
+     escolhidas no painel, minerais pela etapa), marcadores conhecidos, sem repetição e com limite de tamanho. Id que deixou
+     de existir sai em silêncio (a lista limpa é regravada na próxima gravação). Tipo errado, JSON quebrado ou versão
+     desconhecida: tudo é ignorado e aparece um aviso, mas a chave só é trocada quando a pessoa gravar algo ou apagar.
+     Armazenamento negado ou cheio: tudo continua valendo na memória até o fim da visita, com aviso. */
+  const CHAVE_PREFS = 'atlas.prefs', PREFS_V = 1, MAX_PAISES = 50, MAX_CAMADAS = 30;
+  const prefs = { paises: [], camadas: [], inicio: null };
+  let prefsAviso = null;   // null | 'invalidos' | 'bloqueado'
+  const AVISO_PREFS = {
+    invalidos: 'Dados guardados inválidos foram ignorados.',
+    bloqueado: 'Este navegador não deixou guardar: favoritos e preferências valem só nesta visita.',
+  };
+  // Lista de ids: null se não for lista de textos (tipo errado); senão, só os válidos, sem repetição, até o limite.
+  function idsValidos(v, valido, max) {
+    if (v == null) return [];
+    if (!Array.isArray(v) || v.some(x => typeof x !== 'string')) return null;
+    const out = [];
+    for (const x of v) if (valido(x) && !out.includes(x) && out.length < max) out.push(x);
+    return out;
+  }
+  const paisValido = a2 => byA2.has(a2);
+  const camadaValida = id => Object.hasOwn(layerById, id);
+  const marcadorValido = id => OVERLAYS.some(o => o.id === id);
+  // Devolve { paises, camadas, inicio } limpo, ou null quando o formato não serve.
+  function validarPrefs(o) {
+    if (!o || typeof o !== 'object' || Array.isArray(o) || o.v !== PREFS_V) return null;
+    const paises = idsValidos(o.paises, paisValido, MAX_PAISES), camadas = idsValidos(o.camadas, camadaValida, MAX_CAMADAS);
+    if (!paises || !camadas) return null;
+    let inicio = null;
+    if (o.inicio != null) {
+      const i = o.inicio;
+      if (typeof i !== 'object' || Array.isArray(i) || typeof i.camada !== 'string' || typeof i.giro !== 'boolean') return null;
+      const marcadores = idsValidos(i.marcadores, marcadorValido, OVERLAYS.length);
+      if (!marcadores) return null;
+      // camada extinta: a visão inicial guardada não tem mais como abrir, então sai inteira (em silêncio)
+      if (camadaValida(i.camada)) inicio = { camada: i.camada, giro: i.giro, marcadores: OVERLAYS.filter(x => marcadores.includes(x.id)).map(x => x.id) };
+    }
+    return { paises, camadas, inicio };
+  }
+  function lerPrefs() {
+    let txt;
+    try { txt = localStorage.getItem(CHAVE_PREFS); } catch { prefsAviso = 'bloqueado'; return; }
+    if (txt == null) return;
+    let obj = null;
+    try { obj = JSON.parse(txt); } catch { /* JSON quebrado: tratado como inválido abaixo */ }
+    const ok = validarPrefs(obj);
+    if (!ok) { prefsAviso = 'invalidos'; return; }
+    Object.assign(prefs, ok);
+  }
+  lerPrefs();
+  // Grava o estado da memória. Se o navegador negar (ou a cota estourar), o que está na memória continua valendo.
+  function gravarPrefs() {
+    Object.assign(prefs, validarPrefs({ v: PREFS_V, ...prefs }));
+    try {
+      localStorage.setItem(CHAVE_PREFS, JSON.stringify({ v: PREFS_V, paises: prefs.paises, camadas: prefs.camadas, inicio: prefs.inicio }));
+      prefsAviso = null;   // gravou: os dados inválidos de antes foram substituídos
+      return true;
+    } catch { prefsAviso = 'bloqueado'; return false; }
+  }
 
   const colorOfPais = p => corNaCamada(L(), p);
   function corNaCamada(lay, p) {
@@ -785,7 +849,7 @@
       .arcStroke(f => 0.16 + Math.sqrt(f.v / arcMax) * 0.75)
       .arcAltitudeAutoScale(escalaArco)
       .arcDashLength(0.55).arcDashGap(0.18)
-      .arcDashAnimateTime(reduceMotion ? 0 : 3200)
+      .arcDashAnimateTime(tempoDasRotas())
       .arcsTransitionDuration(0)
       // zonas de conflito. O clique nelas é tratado em ouvirToqueNoGlobo().
       // O anel das guerras sai do disco, abre em ~3,5 s e some; o próximo só vem uns 6 s depois.
@@ -1046,7 +1110,34 @@
     el.addEventListener('pointerleave', esconder);
   }
 
+  /* Pausa da animação das rotas (A-52): só na memória da página, fora do link e do armazenamento.
+     Com o tempo 0 o globe.gl deixa de andar com os traços dos arcos que já estão no globo (não os redesenha);
+     como é uma propriedade do globo, os arcos novos (outra camada, país, marcadores) também nascem parados.
+     Com "reduzir movimento" as rotas já nascem paradas e o botão de pausa não aparece. */
+  let rotasPausadas = false;
+  const tempoDasRotas = () => reduceMotion || rotasPausadas ? 0 : 3200;
+  function pausarRotas(v) {
+    rotasPausadas = !!v;
+    if (globe) globe.arcDashAnimateTime(tempoDasRotas());
+    syncAtalhos();
+  }
+  // Atalhos dos marcadores (barra do topo no computador, tela Globo no celular): só o estado muda, os botões ficam
+  // (o foco do teclado não se perde). O desenho é feito uma vez, no fim do arquivo.
+  function syncAtalhos() {
+    const box = $('#atalhos');
+    if (!box) return;
+    box.querySelectorAll('[data-atalho]').forEach(b => b.setAttribute('aria-pressed', String(!!state.show[b.dataset.atalho])));
+    const pausa = $('#btn-rotas');
+    if (pausa) {
+      // só com arcos no globo (rotas ligadas ou uma rota aberta) e sem "reduzir movimento"
+      const mostrar = !reduceMotion && (state.show.flux || !!state.rota);
+      if (!mostrar && pausa === document.activeElement) box.querySelector('[data-atalho="flux"]')?.focus({ preventScroll: true });
+      pausa.hidden = !mostrar;
+      pausa.setAttribute('aria-pressed', String(rotasPausadas));
+    }
+  }
   function updateArcs() {
+    syncAtalhos();
     if (!globe) return;
     const arcs = arcsNow();
     arcMax = Math.max(1e-9, ...arcs.map(a => a.v));
@@ -1091,15 +1182,25 @@
         `<button type="button" data-aparencia="${id}" aria-pressed="false">${esc(a.nome)}</button>`).join('');
       box.querySelectorAll('[data-aparencia]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.aparencia === aparenciaId)));
     });
+    // atalho no cabeçalho de Configurações: diz o tema atual e troca para o próximo sem abrir o grupo
+    const atalho = $('#tema-atalho');
+    if (atalho) {
+      atalho.textContent = `Tema: ${aparencia.nome}`;
+      const prox = APARENCIAS[proximaAparencia()];
+      atalho.setAttribute('aria-label', `Tema: ${aparencia.nome}. Trocar para ${prox.nome}`);
+      atalho.title = `Trocar para ${prox.nome}`;
+    }
   }
+  const proximaAparencia = () => { const ids = Object.keys(APARENCIAS); return ids[(ids.indexOf(aparenciaId) + 1) % ids.length]; };
   // Troca na hora e guarda no aparelho. Não entra no link (é preferência do aparelho, como antes).
   // Repinta tudo que usa as cores das camadas: globo, menu (faixas do celular), legenda, painel da direita (ranking,
   // perfil, comparador) e a faixa da história aberta.
-  function setAparencia(id) {
+  // guardar=false: só troca na tela (o "Apagar dados do Atlas" volta ao padrão sem gravar a chave de novo)
+  function setAparencia(id, guardar = true) {
     if (!Object.hasOwn(APARENCIAS, id) || id === aparenciaId) return;
     const antes = aparencia;
     aparenciaId = id; aparencia = APARENCIAS[id];
-    try { localStorage.setItem(CHAVE_APARENCIA, id); } catch { /* armazenamento bloqueado: vale só nesta visita */ }
+    if (guardar) try { localStorage.setItem(CHAVE_APARENCIA, id); } catch { /* armazenamento bloqueado: vale só nesta visita */ }
     aparenciaNaPagina();
     if (globe) aparenciaNoGlobo(antes);
     renderAparencia(); renderLeft(); renderLegend(); repaint();
@@ -1168,26 +1269,96 @@
       ${falta ? `<p class="etapa-nota">${esc(atual.mineralNome)}: sem série de ${ETAPA[falta]}${motivo ? ` (${esc(motivo)})` : ''}.</p>` : ''}</div>`;
   }
 
+  /* Grupos recolhíveis do painel (A-50). Cabeçalho é um botão de abrir e fechar (aria-expanded), então clique, Enter e
+     Espaço já funcionam. O que está aberto vive só na memória da página: não entra no link nem no armazenamento.
+     Trocar de camada por qualquer caminho (clique, link, história, Voltar) abre o grupo dela. Só fecha sozinho o grupo
+     que foi aberto sozinho e que o usuário não tocou, e só quando a troca não veio de um clique na lista (link, Voltar):
+     assim o carregamento abre só o grupo da camada do link. O que o usuário abriu à mão nunca fecha sozinho.
+     O Mapa (sem indicador) é uma opção só e fica fora dos grupos, no topo. Marcadores e Configurações estão no index.html. */
+  const GRUPO_ID = { 'Economia': 'economia', 'Energia': 'energia', [GRUPO_MN]: 'minerais', 'Sociedade e política': 'sociedade' };
+  const gruposAbertos = new Set(), abertosSozinhos = new Set();
+  let camadaVista = null, rolarPendente = false, trocaPelaLista = false;
+  const cabGrupo = (id, nome, extra, aberto) => `<h2 class="group-title grupo-cab"><button type="button" class="grupo-btn" data-grupo="${id}"
+    aria-expanded="${aberto}" aria-controls="grupo-${id}"><span class="grupo-nome">${esc(nome)}</span><i class="grupo-seta" aria-hidden="true">▾</i><span class="grupo-atual${extra ? ' camada' : ''}">${extra}</span></button></h2>`;
+  // No cabeçalho do grupo da camada atual: um sinal (●) e o nome dela, só visíveis com o grupo fechado (aberto, a linha
+  // marcada na lista basta). O texto para leitor de tela fica nos dois estados.
+  const marcaAtual = lay => `<span class="sr-only">camada atual: ${esc(lay.nome)}</span><span class="atual-vis" aria-hidden="true"><i class="marca">●</i>${esc(lay.nome)}</span>`;
+  // Botão do painel que tinha o foco, para devolvê-lo depois do redesenho (o innerHTML troca os botões)
+  const FOCO_FAV = ['data-fav-camada-atual', 'data-fav-abrir-pais', 'data-fav-tirar-pais', 'data-fav-abrir-camada', 'data-fav-tirar-camada'];
+  function chaveDoFoco() {
+    const a = document.activeElement;
+    if (!a || !$('#left').contains(a) || !a.dataset) return null;
+    if (a.hasAttribute('data-conf-lista')) return '[data-conf-lista]';
+    for (const at of FOCO_FAV) if (a.hasAttribute(at)) { const v = a.getAttribute(at); return v ? `[${at}="${CSS.escape(v)}"]` : `[${at}]`; }
+    for (const k of ['grupo', 'layer', 'mineral', 'etapa', 'overlay', 'conflito', 'q'])
+      if (a.dataset[k] != null) return `[data-${k}="${CSS.escape(a.dataset[k])}"]`;
+    return null;
+  }
+  /* Põe a camada atual à vista dentro do painel (só a rolagem do painel, nunca a da página). Prefere mostrar o
+     cabeçalho do grupo junto. Com o painel escondido (tela de outro assunto no celular, apresentação), fica para depois. */
+  function rolarAteCamada() {
+    // a linha da camada atual (não o seletor de etapa, que também é um radio marcado)
+    const box = $('#left'), atual = L();
+    const el = box.querySelector(atual.mineral ? `#layers .row-opt[data-mineral="${CSS.escape(atual.mineral)}"]` : `#layers .row-opt[data-layer="${CSS.escape(atual.id)}"]`);
+    if (!el) return;
+    if (!box.clientHeight) { rolarPendente = true; return; }
+    rolarPendente = false;
+    const b = box.getBoundingClientRect(), r = el.getBoundingClientRect(), folga = 12;
+    if (r.top >= b.top && r.bottom <= b.bottom) return;   // já está à vista, mesmo encostada na borda: não rola
+    const sec = el.closest('.grupo'), topo = sec ? sec.getBoundingClientRect().top : r.top;
+    let y = box.scrollTop + topo - b.top - folga;
+    if (r.bottom - topo > b.height - 2 * folga) y = box.scrollTop + r.bottom - b.bottom + folga;   // grupo maior que o painel: alinha pela camada
+    // sem animação: uma rolagem suave ainda em curso atropelaria a troca de camada seguinte
+    box.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+  }
+  // Marcadores e Configurações: cabeçalhos fixos no HTML, só o estado muda
+  function syncGrupoFixo(id, extra) {
+    const b = $(`#left [data-grupo="${id}"]`), corpo = $('#grupo-' + id), aberto = gruposAbertos.has(id);
+    if (!b || !corpo) return;
+    b.setAttribute('aria-expanded', String(aberto));
+    corpo.hidden = !aberto;
+    if (extra != null) b.querySelector('.grupo-atual').innerHTML = extra;
+  }
+
   function renderLeft() {
-    let html = '', grupo = '';
-    const atual = L(), mineraisVistos = new Set();
+    const atual = L(), mineraisVistos = new Set(), foco = chaveDoFoco();
     if (atual.mineral) etapaPref = atual.etapa;
+    const trocou = state.layer !== camadaVista, primeira = camadaVista === null, pelaLista = trocaPelaLista;
+    trocaPelaLista = false;
+    // Marcadores começa aberto no computador (as chaves ficam à vista, como antes); no celular, fechado com o resumo
+    if (primeira && !mobile.matches) gruposAbertos.add('marcadores');
+    // Favoritos começa aberto quando há o que mostrar (itens ou um aviso do armazenamento), nas duas larguras
+    if (primeira && (totalFavoritos() || prefsAviso)) gruposAbertos.add('favoritos');
+    // mexeu na lista (mesmo clicando na camada que já estava no mapa): o que está aberto passa a ser do usuário
+    if (pelaLista) abertosSozinhos.clear();
+    if (trocou) {
+      camadaVista = state.layer;
+      const novo = GRUPO_ID[atual.grupo];
+      for (const g of abertosSozinhos) if (g !== novo) { gruposAbertos.delete(g); abertosSozinhos.delete(g); }
+      if (novo && !gruposAbertos.has(novo)) { gruposAbertos.add(novo); abertosSozinhos.add(novo); }
+    }
+    let solto = '';
+    const porGrupo = new Map();   // nome do grupo -> botões, na ordem de LAYERS
     for (const lay of LAYERS) {
-      if (lay.grupo !== grupo) {
-        grupo = lay.grupo; html += `<h2 class="group-title">${esc(grupo)}</h2>`;
-        if (grupo === GRUPO_MN) html += etapaHTML();
-      }
       // a faixa de cores só aparece no celular (cartões); o nome continua sendo o texto do botão
       const faixa = `<i class="faixa" aria-hidden="true" style="background:${fundoEscala(lay)}"></i>`;
+      let b;
       if (lay.mineral) {
         if (mineraisVistos.has(lay.mineral)) continue;
         mineraisVistos.add(lay.mineral);
         const etapas = LAYERS.filter(l => l.mineral === lay.mineral);
         const so = etapas.length === 1 ? ` <small class="so-etapa">só ${ETAPA[etapas[0].etapa]}</small>` : '';
-        html += `<button type="button" class="row-opt" role="radio" aria-checked="${atual.mineral === lay.mineral}" data-mineral="${lay.mineral}"><i class="dot"></i><span class="nome">${esc(lay.mineralNome)}${so}</span>${faixa}</button>`;
-        continue;
-      }
-      html += `<button type="button" class="row-opt" role="radio" aria-checked="${lay.id === state.layer}" data-layer="${lay.id}"><i class="dot"></i><span class="nome">${esc(lay.nome)}</span>${faixa}</button>`;
+        b = `<button type="button" class="row-opt" role="radio" aria-checked="${atual.mineral === lay.mineral}" data-mineral="${lay.mineral}"><i class="dot"></i><span class="nome">${esc(lay.mineralNome)}${so}</span>${faixa}</button>`;
+      } else b = `<button type="button" class="row-opt" role="radio" aria-checked="${lay.id === state.layer}" data-layer="${lay.id}"><i class="dot"></i><span class="nome">${esc(lay.nome)}</span>${faixa}</button>`;
+      if (GRUPO_ID[lay.grupo]) porGrupo.set(lay.grupo, (porGrupo.get(lay.grupo) || '') + b);
+      else solto += b;
+    }
+    let html = solto ? `<div class="camadas-grade camadas-soltas">${solto}</div>` : '';
+    html += favoritosHTML();   // antes de Economia
+    for (const [nome, botoes] of porGrupo) {
+      const id = GRUPO_ID[nome], aberto = gruposAbertos.has(id);
+      html += `<section class="grupo">${cabGrupo(id, nome, atual.grupo === nome ? marcaAtual(atual) : '', aberto)}
+        <div id="grupo-${id}" class="grupo-corpo camadas-grade"${aberto ? '' : ' hidden'}>${nome === GRUPO_MN ? etapaHTML() : ''}${botoes}</div></section>`;
     }
     $('#layers').innerHTML = html;
     // No celular a legenda sobre o globo só mostra a camada: a explicação das setas fica aqui, junto do botão que liga as rotas.
@@ -1195,6 +1366,17 @@
       `<button type="button" class="row-opt" role="checkbox" aria-checked="${state.show[o.id]}" data-overlay="${o.id}"><i class="box">✓</i>${esc(o.nome)}${o.sw}</button>`).join('')
       + (mobile.matches ? `<p class="ov-ajuda">Como ler as setas das rotas${q('rotas')}</p>` : '');
     $('#conf-lista').innerHTML = confListaHTML();
+    syncGrupoFixo('marcadores', `${OVERLAYS.filter(o => state.show[o.id]).length} de ${OVERLAYS.length} ligados`);
+    syncGrupoFixo('config');
+    syncAtalhos();
+    // o foco do teclado continua no mesmo botão depois do redesenho
+    // (se o grupo dele fechou sozinho, o foco vai para o cabeçalho do grupo, para não se perder)
+    if (foco) {
+      const el = $('#left ' + foco);
+      if (el && el !== document.activeElement) el.focus({ preventScroll: true });
+      if (el && el !== document.activeElement) el.closest('.grupo')?.querySelector('.grupo-btn')?.focus({ preventScroll: true });
+    }
+    if (trocou) rolarAteCamada();
   }
   /* Lista "Conflitos": os 20 da lista aprovada por mortes em 12 meses (as tensões sem contagem no fim) e, depois, as outras
      zonas de violência por país. A ordem já vem do data.js. Cada linha abre o painel do conflito. */
@@ -1212,6 +1394,172 @@
       ${outras.length ? `<h3 class="conf-grupo">Outras zonas de violência</h3>
       <p class="conf-nota">Países em que a maior parte das mortes não vem de um conflito da lista. O número inclui toda a violência no país (${esc(D.meta.conflitosPeriodo)}).</p>
       <ol class="conf-ol">${outras.map(linha).join('')}</ol>` : ''}</div>`;
+  }
+
+  /* Grupo "Favoritos" (A-58), entre o Mapa e Economia: o botão de favoritar a camada atual (sempre presente), os países e
+     as camadas guardados, cada um com um ✕ próprio, e o aviso do armazenamento. Sem bandeiras: a imagem viria de fora
+     (flagcdn) já ao abrir a página, e a lista de favoritos não sai do navegador. Os botões usam data-fav-* (não
+     data-layer), para não se confundirem com a lista de camadas (rolagem até a camada, foco). */
+  const totalFavoritos = () => prefs.paises.length + prefs.camadas.length;
+  const qtdItens = n => n === 0 ? 'nenhum item' : n === 1 ? '1 item' : `${n} itens`;
+  let favNota = '';   // aviso de uma ação só (limite cheio); some na próxima mudança
+  function favoritosHTML() {
+    const aberto = gruposAbertos.has('favoritos'), lay = L(), fav = prefs.camadas.includes(lay.id);
+    const extra = qtdItens(totalFavoritos()) + (prefsAviso === 'bloqueado' ? ' · só nesta visita' : '');
+    // nome fixo: quem diz o estado é o aria-pressed (e a estrela cheia, para quem vê)
+    const botao = `<button type="button" class="fav-camada-btn" data-fav-camada-atual aria-pressed="${fav}"
+      title="${fav ? 'Tirar a camada atual dos favoritos' : 'Guardar a camada atual nos favoritos'}"><span class="fav-estrela" aria-hidden="true">${fav ? '★' : '☆'}</span>
+      <span>Favoritar a camada atual (${esc(lay.nome)})</span></button>`;
+    const item = (abrir, tirar, id, nome) => `<li><button type="button" class="fav-item" ${abrir}="${esc(id)}"><span class="nome">${esc(nome)}</span></button>
+      <button type="button" class="fav-x" ${tirar}="${esc(id)}" aria-label="Remover ${esc(nome)} dos favoritos" title="Remover dos favoritos">✕</button></li>`;
+    const paises = prefs.paises.map(a2 => byA2.get(a2)).filter(Boolean);
+    const camadas = prefs.camadas.map(id => layerById[id]).filter(Boolean);
+    let corpo = botao;
+    if (paises.length) corpo += `<h3 class="group-title grupo-sub">Países</h3><ul class="fav-lista" aria-label="Países favoritos">${paises.map(p => item('data-fav-abrir-pais', 'data-fav-tirar-pais', p.a2, p.nome)).join('')}</ul>`;
+    if (camadas.length) corpo += `<h3 class="group-title grupo-sub">Camadas</h3><ul class="fav-lista" aria-label="Camadas favoritas">${camadas.map(c => item('data-fav-abrir-camada', 'data-fav-tirar-camada', c.id, c.nome)).join('')}</ul>`;
+    if (!paises.length && !camadas.length) corpo += '<p class="fav-vazio">Use ☆ no perfil de um país ou o botão acima para guardar a camada.</p>';
+    if (favNota) corpo += `<p class="fav-aviso">${esc(favNota)}</p>`;
+    if (prefsAviso) corpo += `<p class="fav-aviso">${esc(AVISO_PREFS[prefsAviso])}</p>`;
+    return `<section class="grupo grupo-fav"><h2 class="group-title grupo-cab"><button type="button" class="grupo-btn" data-grupo="favoritos"
+      aria-expanded="${aberto}" aria-controls="grupo-favoritos"><span class="grupo-nome">Favoritos</span><i class="grupo-seta" aria-hidden="true">▾</i><span class="grupo-atual">${esc(extra)}</span></button></h2>
+      <div id="grupo-favoritos" class="grupo-corpo fav-corpo"${aberto ? '' : ' hidden'}>${corpo}</div></section>`;
+  }
+  // Estrela do país: no cabeçalho do perfil (computador) e da página do país (celular). O nome é fixo ("Favoritar
+  // Brasil"); o estado vai no aria-pressed e na estrela cheia ou vazia. A dica do mouse diz o que o clique faz.
+  const favPaisAttrs = p => {
+    const fav = prefs.paises.includes(p.a2);
+    return { fav, rotulo: `Favoritar ${p.nome}`, dica: fav ? 'Tirar dos favoritos' : 'Guardar nos favoritos' };
+  };
+  function favPaisHTML(p, cls) {
+    const { fav, rotulo, dica } = favPaisAttrs(p);
+    return `<button type="button" class="fav-btn ${cls}" data-fav-pais="${p.a2}" aria-pressed="${fav}" aria-label="${esc(rotulo)}" title="${dica}"><span aria-hidden="true">${fav ? '★' : '☆'}</span></button>`;
+  }
+  // Linha de aviso junto da estrela: quem favorita pelo perfil vê ali o limite cheio ou a gravação negada, sem ter de
+  // abrir o grupo Favoritos (que no celular fica em outra tela).
+  const FAV_PAIS_AVISO = '<p class="fav-pais-aviso" role="status" data-fav-aviso></p>';
+  // Atualiza as estrelas já na tela (sem redesenhar o painel: o foco e a rolagem ficam onde estavam)
+  function syncFavPais(a2) {
+    const p = byA2.get(a2); if (!p) return;
+    const { fav, dica } = favPaisAttrs(p);
+    document.querySelectorAll(`[data-fav-pais="${CSS.escape(a2)}"]`).forEach(b => {
+      b.setAttribute('aria-pressed', String(fav)); b.title = dica;
+      b.firstElementChild.textContent = fav ? '★' : '☆';
+    });
+  }
+  // Põe ou tira um id da lista; devolve false quando a lista está cheia.
+  function alternarNaLista(lista, id, max) {
+    const i = lista.indexOf(id);
+    if (i >= 0) { lista.splice(i, 1); return true; }
+    if (lista.length >= max) return false;
+    lista.push(id); return true;
+  }
+  function alternarFavPais(a2) {
+    if (!paisValido(a2)) return;
+    favNota = alternarNaLista(prefs.paises, a2, MAX_PAISES) ? '' : `Limite de ${MAX_PAISES} países nos favoritos: remova um para guardar outro.`;
+    if (!favNota) gravarPrefs();
+    syncFavPais(a2); renderLeft(); renderPrefs();
+    const aviso = favNota || (prefsAviso === 'bloqueado' ? AVISO_PREFS.bloqueado : '');
+    document.querySelectorAll('[data-fav-aviso]').forEach(el => { if (el.textContent !== aviso) el.textContent = aviso; });
+  }
+  function alternarFavCamada(id) {
+    if (!camadaValida(id)) return;
+    favNota = alternarNaLista(prefs.camadas, id, MAX_CAMADAS) ? '' : `Limite de ${MAX_CAMADAS} camadas nos favoritos: remova uma para guardar outra.`;
+    if (!favNota) gravarPrefs();
+    renderLeft(); renderPrefs();
+  }
+  // ✕ da lista: o foco vai para o ✕ do item seguinte (ou do anterior, se era o último) ou, com a lista vazia, para o
+  // botão de favoritar a camada.
+  function tirarFavorito(b) {
+    const xs = () => [...$('#left').querySelectorAll('[data-fav-tirar-pais],[data-fav-tirar-camada]')];
+    const i = xs().indexOf(b);
+    if (b.dataset.favTirarPais) { const a2 = b.dataset.favTirarPais; prefs.paises = prefs.paises.filter(x => x !== a2); gravarPrefs(); syncFavPais(a2); }
+    else { const id = b.dataset.favTirarCamada; prefs.camadas = prefs.camadas.filter(x => x !== id); gravarPrefs(); }
+    favNota = '';
+    renderLeft(); renderPrefs();
+    const novos = xs();
+    (novos[i] || novos[i - 1] || $('#left [data-fav-camada-atual]'))?.focus({ preventScroll: true });
+  }
+  function acaoFavorito(b) {
+    if (b.hasAttribute('data-fav-camada-atual')) alternarFavCamada(state.layer);
+    else if (b.dataset.favAbrirPais) selectA2(b.dataset.favAbrirPais);   // como a busca: no celular abre a página do país
+    else if (b.dataset.favAbrirCamada) {
+      if (!camadaValida(b.dataset.favAbrirCamada)) return;
+      if (mobile.matches) mostrarTela('globo');   // o mesmo caminho da lista de camadas
+      trocaPelaLista = true;
+      setLayer(b.dataset.favAbrirCamada);
+    } else tirarFavorito(b);
+  }
+
+  /* Visão inicial preferida e "Apagar dados do Atlas" (A-58). Bloco fixo do index.html: no computador, dentro de
+     Configurações; no celular, na tela Mais (logo abaixo da Aparência). Os botões não são redesenhados, só o texto muda. */
+  const listaE = nomes => nomes.length <= 1 ? nomes.join('') : `${nomes.slice(0, -1).join(', ')} e ${nomes[nomes.length - 1]}`;
+  function resumoInicio(ini) {
+    if (!ini) return 'padrão do Atlas';
+    const mk = OVERLAYS.filter(o => ini.marcadores.includes(o.id)).map(o => o.curto);
+    const giro = ini.giro ? (reduceMotion ? 'girando (não neste aparelho, que pede menos movimento)' : 'girando') : 'sem giro';
+    return [layerById[ini.camada].nome, giro, mk.length ? listaE(mk) : 'sem marcadores'].join(' · ');
+  }
+  let prefsMsg = '', apagando = false;
+  function renderPrefs() {
+    const resumo = $('#prefs-resumo');
+    if (!resumo) return;
+    resumo.textContent = `Ao abrir: ${resumoInicio(prefs.inicio)}`;
+    $('#prefs-padrao').hidden = !prefs.inicio;
+    $('#prefs-apagar').hidden = apagando;
+    $('#prefs-cancelar').hidden = !apagando;
+    $('#prefs-confirmar').hidden = !apagando;
+    const aviso = [prefsMsg, prefsAviso ? AVISO_PREFS[prefsAviso] : ''].filter(Boolean).join(' ');
+    if ($('#prefs-aviso').textContent !== aviso) $('#prefs-aviso').textContent = aviso;
+    $('#btn-inicio').title = prefs.inicio ? `Volta à visão inicial guardada (${resumoInicio(prefs.inicio)}), com nada aberto`
+      : 'Volta ao começo: PIB nominal, sem marcadores, sem giro e nada aberto';
+  }
+  // A visão atual, igual à visão limpa do Atlas, não precisa ser guardada: fica o padrão.
+  function usarVisaoAtual() {
+    if (ap) return;
+    const marcadores = OVERLAYS.filter(o => state.show[o.id]).map(o => o.id);
+    // 4: com o aparelho pedindo menos movimento o globo nunca gira; o giro já guardado não se perde por isso
+    const giro = reduceMotion ? !!(prefs.inicio && prefs.inicio.giro) : !!state.spin;
+    const limpa = state.layer === LAYER_PADRAO && !giro && !marcadores.length;
+    prefs.inicio = limpa ? null : { camada: state.layer, giro, marcadores };
+    prefsMsg = gravarPrefs() ? (limpa ? 'A visão atual é a padrão do Atlas.' : 'Visão inicial guardada.') : '';
+    apagando = false;
+    renderPrefs(); renderLeft();
+  }
+  function voltarAoPadrao() {
+    prefs.inicio = null;
+    prefsMsg = gravarPrefs() ? 'O Atlas volta a abrir no padrão.' : '';
+    apagando = false;
+    renderPrefs(); renderLeft();
+    $('#prefs-usar').focus({ preventScroll: true });   // o botão some: o foco não se perde
+  }
+  /* Apagar pede confirmação na própria página, em dois botões diferentes: o primeiro clique troca "Apagar" por
+     "Cancelar" (que recebe o foco) e "Confirmar". O Enter segurado cai no Cancelar, e o Confirmar ignora cliques no
+     primeiro instante depois de aparecer, para o segundo clique de um duplo clique não confirmar sem querer.
+     Só as chaves do Atlas são apagadas (nunca localStorage.clear()). */
+  let apagarArmadoEm = 0;
+  const focarPrefs = id => { const b = $(id); b.hidden = false; b.focus({ preventScroll: true }); };   // antes de esconder o botão que tinha o foco
+  function armarApagar() {
+    apagando = true; prefsMsg = ''; apagarArmadoEm = performance.now();
+    focarPrefs('#prefs-cancelar');
+    renderPrefs();
+  }
+  function apagarDadosAtlas() {
+    if (!apagando || performance.now() - apagarArmadoEm < 700) return;
+    focarPrefs('#prefs-apagar');
+    apagando = false;
+    prefs.paises = []; prefs.camadas = []; prefs.inicio = null; favNota = '';
+    let ok = true;
+    try { localStorage.removeItem(CHAVE_PREFS); localStorage.removeItem(CHAVE_APARENCIA); } catch { ok = false; }
+    prefsAviso = ok ? null : 'bloqueado';
+    prefsMsg = ok ? 'Dados do Atlas apagados deste aparelho.' : '';
+    document.querySelectorAll('[data-fav-pais]').forEach(b => syncFavPais(b.dataset.favPais));
+    setAparencia(APARENCIA_PADRAO, false);   // o tema volta ao padrão na hora (sem gravar a chave de novo)
+    renderLeft(); renderPrefs();
+  }
+  function cancelarApagar(focar) {
+    if (!apagando) return;
+    if (focar) focarPrefs('#prefs-apagar');
+    apagando = false; renderPrefs();
   }
 
   /* ---------------------------------------------------------------- legenda */
@@ -1273,25 +1621,121 @@
     if (lay.tipo === 'div') { const key = lay.rkGet || lay.get; return [...list].sort((a, b) => key(a) - key(b)); }
     return [];
   }
-  // Texto (já escapado) da posição do país numa camada; vazio nas camadas de categoria.
-  // Camada de lista (minerais, chips): posição entre os listados, com empate; quem não está nela fica "fora da lista".
+  // Camada de lista (minerais, chips): posição entre os listados, com empate (texto sem escapar); quem não está nela fica "fora da lista".
   const posNaLista = (lay, a2) => lay.lista.paises.length === 1 ? `${lay.os === 'as' ? 'a' : 'o'} único ${lay.um.replace(/^maior /, '')}`
     : `${lay.pos.get(a2)}º${lay.empate.has(a2) ? ' (empate)' : ''} entre ${lay.os} ${lay.lista.paises.length} ${lay.maiores}`;
-  function posicaoTexto(p, lay) {
-    if (lay.lista) return lay.get(p) == null ? `${esc(foraTexto(lay))} em ${esc(lay.nome)}` : `${esc(posNaLista(lay, p.a2))} em ${esc(lay.nome)}`;
-    if (lay.tipo === 'cat') return '';
-    const ord = ordemRanking(lay), i = ord.indexOf(p);
-    if (i < 0) return `sem dado em ${esc(lay.nome)}`;
-    const txt = `${i + 1}º de ${ord.length} em ${esc(lay.nome)}`;
-    return lay.tipo === 'div' ? `${txt}, contando de «${esc(lay.rk[0])}»` : txt;
+  /* A-55 · O indicador do globo em primeiro lugar: no perfil (destaqueHTML), no comparador (cmpCamada, dentro de compararHTML)
+     e no cartão do celular. Valor, período, fonte e posição saem das funções abaixo, nunca de número novo.
+     A posição é sempre a do ano fechado, o mesmo número do mapa e do ranking. O dado mais recente (p.rec) aparece à parte,
+     rotulado, e nunca leva posição. Categoria, Mapa e dado ausente não têm "Nº de N"; lista de minerais só tem a posição
+     entre os listados pela fonte. */
+  const temValor = (lay, p) => { const v = lay.get(p); return v != null && !Number.isNaN(v); };
+  // Fonte do número do país na camada, em texto curto (os links ficam em "Fontes" e em "Mais recente").
+  const FONTE_JUROS = { BIS: 'BIS (Banco de Compensações Internacionais)', BCE: 'Banco Central Europeu, via BIS', FMI: 'FMI (Monetary and Financial Statistics)' };
+  const FONTE_CAMADA = { alin: 'votos na Assembleia Geral da ONU (Bailey, Strezhnev e Voeten)', oilp: 'Energy Institute', gasp: 'Energy Institute' };
+  function fonteCamada(lay, p) {
+    if (lay.lista) return siglas(lay.lista);
+    // PIB que faltava no Banco Mundial (Taiwan, Iêmen, Sudão do Sul): vem do FMI; o per capita desses países é conta do
+    // Atlas (PIB do FMI ÷ população), feita na coleta. A população pode ser do Banco Mundial ou do FMI, por isso não é nomeada.
+    if (p.serie && p.serie.gdp && p.serie.gdp.fmi) {
+      if (lay.id === 'gdp') return 'FMI, WEO (via DBnomics)';
+      if (lay.id === 'gdppc') return 'conta do Atlas: PIB do FMI, WEO (via DBnomics), dividido pela população';
+    }
+    if (['infl', 'divida', 'desemp'].includes(lay.id)) return fonteWEO();
+    if (lay.id === 'juros') return FONTE_JUROS[p.jurosF] || 'BIS e FMI';
+    if (lay.id === 'pol' && p.gov && p.gov.base) return p.gov.base;
+    return FONTE_CAMADA[lay.id] || lay.nota.split(' · ').pop();
   }
-  // Perfil: a posição na camada do globo, como sempre. Com outro indicador escolhido no ranking, a posição nele vem na linha de baixo.
-  const posicaoHTML = p => {
-    const linhas = [posicaoTexto(p, L())];
-    if (RK() !== L()) linhas.push(posicaoTexto(p, RK()));
-    const txt = linhas.filter(Boolean).join('<br>');
-    return txt ? `<div class="p-pos">${txt}</div>` : '';
-  };
+  // Ano do dado do país na camada (o mesmo da apresentação, mais as camadas de energia que guardam o ano fora de p.ano).
+  function anoCamada(lay, p) {
+    if (lay.id === 'limpa') return p.en && p.en.elec ? p.en.elec.ano : null;
+    if (lay.id === 'oilp' || lay.id === 'gasp') { const x = p.en && p.en[lay.id === 'oilp' ? 'oil' : 'gas']; return x ? x.pAno : null; }
+    return apAno(lay, p);
+  }
+  // Dado mais recente da mesma medida da camada (inflação, juros, dívida, desemprego). Recorte diferente (rotulo) não entra:
+  // não é o mesmo indicador, e fica só em "Mais recente".
+  const REC_CAMADA = ['infl', 'juros', 'divida', 'desemp'];
+  function recCamada(lay, p) {
+    const r = REC_CAMADA.includes(lay.id) && p.rec && p.rec[lay.id];
+    return r && !r.rotulo ? r : null;
+  }
+  const recValor = (k, r) => [REC[k].fmt(r), k === 'infl' ? 'em 12 meses' : '', recMarca(k, r.marca)].filter(Boolean).join(' ');
+  // Valor do país na camada, em texto (sem escapar). Lista: a parte do mundo; categoria: a categoria (religião com a parcela).
+  function valorCamada(lay, p) {
+    const v = lay.get(p);
+    if (lay.lista) return `${lay.aprox ? 'cerca de ' : ''}${lay.fmt(v)} ${lay.id === 'chips' ? 'da capacidade mundial' : 'do mundo'}`;
+    return lay.fmt(v, p);
+  }
+  // Posição do país (texto sem escapar), só com dado: na lista, entre os listados; nas outras, na ordem do ranking.
+  function posCamada(lay, p) {
+    if (!temValor(lay, p)) return '';
+    if (lay.lista) return posNaLista(lay, p.a2);
+    if (!rankeavel(lay)) return '';
+    const ord = ordemRanking(lay), i = ord.indexOf(p);
+    if (i < 0) return '';
+    return `${i + 1}º de ${ord.length}${lay.tipo === 'div' ? `, contando de «${lay.rk[0]}»` : ''}`;
+  }
+  // Por que o país não tem número na camada (sem escapar). Só diz o que os dados permitem dizer.
+  function motivoSemDado(lay, p) {
+    if (lay.id === 'pol') return semEspectro(p);
+    if (lay.id === 'oilp' || lay.id === 'gasp') {
+      const x = p.en && p.en[lay.id === 'oilp' ? 'oil' : 'gas'];
+      if (x && x.p != null && x.pVelho) return `O último dado de produção é de ${x.pAno}, e o mapa só usa dado recente. Ele aparece no perfil, em Energia.`;
+      if (x && x.p === 0) return 'A fonte registra produção zero, e o mapa só mostra os produtores.';
+      return 'O Energy Institute não lista a produção deste país em separado.';
+    }
+    // inflação, dívida e desemprego: o Atlas descarta as projeções do WEO, então a ausência pode ser regra do Atlas, não da fonte
+    if (['infl', 'divida', 'desemp'].includes(lay.id)) return `Sem dado realizado deste indicador para o país na fonte usada: ${fonteCamada(lay, p)}.`;
+    return `O Atlas não tem este dado para o país. Fonte consultada: ${fonteCamada(lay, p)}.`;
+  }
+  // Linha do ranking quando ele mostra outro indicador (state.rk): a posição nele, sem tirar o lugar da camada do globo.
+  // rkPos: só a posição no ranking escolhido (ou "sem dado" / "fora da lista"), para o comparador e o cartão do celular.
+  const rkPos = (p, rk) => temValor(rk, p) ? posCamada(rk, p) : rk.lista ? foraTexto(rk) : 'sem dado';
+  function rkLinhaTexto(p, rk) {
+    if (!temValor(rk, p)) return `Ranking em ${rk.nome}: ${rkPos(p, rk)}`;
+    const ano = anoCamada(rk, p);
+    return `Ranking em ${rk.nome}: ${rkPos(p, rk)} · ${valorCamada(rk, p)}${ano ? ` (${ano})` : ''}`;
+  }
+  const rkOutro = () => RK() !== L() ? RK() : null;   // indicador do ranking, quando difere da camada do globo
+  const qCamada = lay => q(lay.conceito || CONCEITO_CAMADA[lay.id] || lay.id);
+
+  /* Perfil: bloco "No mapa", o primeiro do perfil (no celular, o primeiro da aba Resumo). Ordem de leitura: indicador,
+     valor, período, posição, fonte. Com dado recente, o ano fechado (que dá a posição) vem antes e o recente depois, à parte. */
+  function destaqueHTML(p) {
+    const lay = L(), rk = RK() !== lay ? RK() : null;
+    const linha = (cls, html) => `<p class="${cls}">${html}</p>`;
+    let corpo = '';
+    if (lay.mapa) {
+      corpo = linha('dq-txt', 'O globo mostra só a terra e o mar. Escolha uma camada com indicador para ver aqui o valor do país, o ano, a fonte e a posição.');
+    } else if (!temValor(lay, p)) {
+      if (lay.lista) {
+        const s = lay.lista, n = s.paises.length;
+        corpo = linha('dq-val', `<b>${esc(cap(foraTexto(lay)))}</b> <span class="yr">${s.ano}</span>`)
+          + linha('dq-txt', `A fonte lista ${n === 1 ? 'um só país' : `${n} países`} e não detalha ${esc(lay.oQue)} dos demais, o que não quer dizer zero.`)
+          + linha('dq-fonte', `Fonte: ${esc(fonteCamada(lay, p))}`);
+      } else {
+        corpo = linha('dq-val', `<span class="muted">Sem dado em ${esc(lay.nome)}</span>`)
+          + linha('dq-txt', esc(motivoSemDado(lay, p)));
+      }
+    } else if (lay.tipo === 'cat') {
+      const ano = anoCamada(lay, p);
+      corpo = linha('dq-val', `<i class="dq-sw" style="background:${lay.cores[lay.get(p)] || corSemDado()}" aria-hidden="true"></i><b>${esc(valorCamada(lay, p))}</b>${ano ? ` <span class="yr">${ano}</span>` : ''}`)
+        + (lay.id === 'rel' && p.relDet ? linha('dq-txt', `Distribuição: ${esc(p.relDet)}`) : '')
+        + linha('dq-fonte', `Fonte: ${esc(fonteCamada(lay, p))} · classificação por categoria, sem ranking`);
+    } else {
+      const ano = anoCamada(lay, p), r = recCamada(lay, p), pos = posCamada(lay, p);
+      const rot = r ? '<span class="dq-rot">Ano fechado, base do mapa e do ranking:</span> ' : '';
+      corpo = linha('dq-val', `${rot}<b>${esc(valorCamada(lay, p))}</b>${ano ? ` <span class="yr">${ano}</span>` : ''}`)
+        + (pos ? linha('dq-pos', lay.lista ? `${esc(cap(pos))}, pela fonte` : `No ranking: ${esc(pos)}${r && ano ? `, pela base de ${ano}` : ''}`) : '')
+        + linha('dq-fonte', `Fonte: ${esc(fonteCamada(lay, p))}`)
+        + (r ? linha('dq-rec', `<span class="dq-rot">Mais recente, fora do mapa e do ranking:</span> <b>${esc(recValor(lay.id, r))}</b> <span class="yr">${esc(recPeriodo(r))}</span>
+            · <a href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.fonte)}">${esc(r.orgao)}</a>`) : '');
+    }
+    const rkHTML = rk ? linha('dq-rk', esc(rkLinhaTexto(p, rk))) : '';
+    return `<section class="destaque" aria-labelledby="dq-tit">
+        <h3 id="dq-tit">${lay.mapa ? 'No mapa: sem indicador' : `No mapa: ${esc(lay.nome)}`}${lay.mapa ? '' : qCamada(lay)}</h3>
+        ${corpo}${rkHTML}</section>`;
+  }
   const rkToggle = (todos, n, topo) => `<button type="button" class="rk-toggle${topo ? ' topo' : ''}" data-rk-todos aria-expanded="${todos}">${todos ? 'Ver só os primeiros' : `Ver todos (${n})`}</button>`;
 
   /* Seletor do ranking: os indicadores com ranking, na ordem e nos grupos do menu de camadas (cada etapa de mineral é uma opção).
@@ -1416,7 +1860,8 @@
   const headHTML = (nome, a2, sub) => `<div class="p-head">
       ${a2 ? `<img src="https://flagcdn.com/w80/${a2.toLowerCase()}.png" alt="" onerror="this.remove()">` : ''}
       <div><h2>${esc(nome)}</h2><div class="sub">${esc(sub)}</div></div>
-      ${mobile.matches ? '' : '<button type="button" class="p-close" data-close title="Fechar (Esc)" aria-label="Fechar">✕</button>'}</div>`;
+      ${a2 && byA2.has(a2) ? favPaisHTML(byA2.get(a2), 'fav-head') : ''}
+      ${mobile.matches ? '' : '<button type="button" class="p-close" data-close title="Fechar (Esc)" aria-label="Fechar">✕</button>'}</div>${a2 && byA2.has(a2) ? FAV_PAIS_AVISO : ''}`;
 
   const semDado = (nome, extra = '') => `<div class="meter"><div class="meter-top"><span class="name">${esc(nome)}${extra}</span><span class="val muted">sem dado</span></div></div>`;
   const meterDiv = (nome, valTxt, v, polos, ano, extra = '') => v == null ? semDado(nome, extra) : `<div class="meter">
@@ -1789,9 +2234,11 @@
     const exporta = parceiros('Para onde exporta', p.parcExp, 'out', '→', p), importa = parceiros('De onde importa', p.parcImp, 'in', '←', p) + rotasNota(p);
     const nota = `<p class="note">Dados públicos, coletados em ${esc(D.meta.geradoEm.split('-').reverse().join('/'))}. O ano de cada número aparece ao lado. Veja "Fontes".</p>`;
     // celular: as mesmas seções, soltas, para a página do país distribuir pelas abas (paisCelularHTML)
-    if (porAba) return { numeros, macro, series, blocos, emp, politica, conf, mil, energia, rel, trade, prod, minerais, exporta, importa, nota };
+    const destaque = destaqueHTML(p);   // A-55: a camada do globo vem primeiro
+    if (porAba) return { destaque, numeros, macro, series, blocos, emp, politica, conf, mil, energia, rel, trade, prod, minerais, exporta, importa, nota };
 
     return `
+      ${destaque}
       ${numeros}
       ${macro}
       ${series}
@@ -1831,7 +2278,8 @@
       ['Eletricidade de baixo carbono', limpaDe, v => `${v}%`],
     ];
     const line = (cls, v, max, fmt, nota) => `<div class="cmp-line ${cls}"><span>${v == null ? '' : `<span class="bar ${cls}" style="display:block;width:${Math.max(0, v / max * 100).toFixed(1)}%"></span>`}</span><span class="num">${v == null ? '—' : esc(fmt(v))}${v != null && nota ? `<small class="cmp-nota">${esc(nota)}</small>` : ''}</span></div>`;
-    const rows = metr.map(([nome, get, fmt, nota]) => {
+    const lay = L();   // A-55: a camada do globo vem primeiro (cmpCamada) e sai da lista de baixo, sem repetir
+    const rows = metr.filter(([nome]) => nome !== lay.nome).map(([nome, get, fmt, nota]) => {
       const va = get(a), vb = get(b), max = Math.max(va || 0, vb || 0) || 1;
       return `<div class="cmp-row"><div class="lbl">${esc(nome)}</div>${line('a', va, max, fmt, nota && va != null && nota(a))}${line('b', vb, max, fmt, nota && vb != null && nota(b))}</div>`;
     }).join('');
@@ -1843,6 +2291,39 @@
       <div class="duo-vals"><span><i style="background:var(--series-a)"></i>${a[key] == null ? 'sem dado' : esc(lab(a[key], a))}</span><span><i style="background:var(--series-b)"></i>${b[key] == null ? 'sem dado' : esc(lab(b[key], b))}</span></div></div>`;
     const regLine = (p, cor) => `<div class="kv" style="margin-top:4px"><i style="background:${cor};border-radius:50%"></i><span>${p.regime ? `${esc(p.regime)} ${yr(p, 'regime')}` : '<small>sem dado</small>'}</span></div>`;
     const relLine = (p, cor) => `<div class="kv" style="margin-top:4px"><i style="background:${cor};border-radius:50%"></i><span>${p.rel ? `${esc(p.rel)} <small>· ${esc(p.relDet || '')}</small>` : '<small>sem dado</small>'}</span></div>`;
+    /* A-55: bloco da camada do globo, o primeiro da comparação. Cada país com valor, período, fonte e posição (os anos e as
+       fontes podem diferir entre os dois). Barras só na escala em sequência; sem vencedor nem diferença calculada.
+       Categoria e lista dizem a categoria ou a situação de cada um; Mapa sem indicador não tem bloco. */
+    const DUO = { pol: ['Esquerda', 'Direita'], alin: ['China', 'EUA'] };   // os polos do medidor, como em duo()
+    // ranking em outro indicador (state.rk): uma linha só, com a posição dos dois países
+    const rk = rkOutro();
+    const rkCmp = rk ? `<p class="sub2 cmp-rk">${esc(`Ranking em ${rk.nome}: ${a.nome} ${rkPos(a, rk)} · ${b.nome} ${rkPos(b, rk)}`)}</p>` : '';
+    function cmpCamada() {
+      if (lay.mapa) return rkCmp;   // Mapa sem indicador: sem bloco da camada, só a linha do ranking
+      const barras = lay.tipo === 'seq';
+      const max = Math.max(...[a, b].map(p => temValor(lay, p) ? lay.get(p) : 0), 0) || 1;
+      const pais = (p, cls) => {
+        const tem = temValor(lay, p), ano = tem ? anoCamada(lay, p) : lay.lista ? lay.lista.ano : null, pos = posCamada(lay, p);
+        // sem dado (fora das listas): só o motivo, que já diz a fonte
+        const meta = !tem && !lay.lista ? '' : [ano ? `${ano}${recCamada(lay, p) ? ', ano fechado' : ''}` : '', fonteCamada(lay, p),
+          pos ? (lay.lista ? pos : `ranking: ${pos}`) : ''].filter(Boolean).join(' · ');
+        const val = tem ? `<b>${esc(valorCamada(lay, p))}</b>`
+          : `<span class="muted">${esc(lay.lista ? foraTexto(lay) : 'sem dado')}</span>`;
+        const barra = barras && tem ? `<span class="cmp-cam-trilho" aria-hidden="true"><span class="bar ${cls}" style="width:${Math.max(0, lay.get(p) / max * 100).toFixed(1)}%"></span></span>` : '';
+        return `<li class="cmp-cam-pais"><div class="cmp-cam-top"><i style="background:var(--series-${cls})" aria-hidden="true"></i>
+            <span class="cmp-cam-nome">${esc(p.nome)}</span><span class="cmp-cam-v">${val}</span></div>${barra}
+          ${meta ? `<small class="cmp-cam-meta">${esc(meta)}</small>` : ''}
+          ${lay.id === 'rel' && p.relDet ? `<small class="cmp-cam-meta">Distribuição: ${esc(p.relDet)}</small>` : ''}
+          ${!tem && !lay.lista ? `<small class="cmp-cam-meta">${esc(motivoSemDado(lay, p))}</small>` : ''}</li>`;
+      };
+      const d = DUO[lay.id];
+      const trilho = d ? `<div class="track" aria-hidden="true">${mark('a', a[lay.id])}${mark('b', b[lay.id])}</div>
+        <div class="poles" aria-hidden="true"><span>${esc(d[0])}</span><span>${esc(d[1])}</span></div>` : '';
+      const fora = lay.lista ? `<p class="sub2">A fonte só lista os maiores e não detalha ${esc(lay.oQue)} dos demais países, o que não quer dizer zero.</p>` : '';
+      const semRk = lay.tipo === 'cat' ? '<p class="sub2">Classificação por categoria, sem ranking.</p>' : '';
+      return `<section class="sec cmp-camada" aria-labelledby="cmp-cam-tit"><h3 id="cmp-cam-tit">No mapa: ${esc(lay.nome)}${qCamada(lay)}</h3>
+        ${trilho}<ul class="cmp-cam-lista">${pais(a, 'a')}${pais(b, 'b')}</ul>${fora}${semRk}${rkCmp}</section>`;
+    }
     const cel = mobile.matches;
     const pick = cel
       ? `<div class="cmp-pick cmp-pick-cel">
@@ -1858,13 +2339,14 @@
       </div>`;
     return `
       ${pick}
+      ${cmpCamada()}
       <div class="cmp-tabela">${rows}</div>
       <div class="sec"><h3>Política</h3>
-        ${duo('Espectro político', 'pol', ['Esquerda', 'Direita'], polLabel)}
-        ${duo('Votos na ONU', 'alin', ['China', 'EUA'], alinLabel)}
+        ${lay.id === 'pol' ? '' : duo('Espectro político', 'pol', ['Esquerda', 'Direita'], polLabel)}
+        ${lay.id === 'alin' ? '' : duo('Votos na ONU', 'alin', ['China', 'EUA'], alinLabel)}
       </div>
-      <div class="sec"><h3>Regime político</h3>${regLine(a, 'var(--series-a)')}${regLine(b, 'var(--series-b)')}</div>
-      <div class="sec"><h3>Religião predominante</h3>${relLine(a, 'var(--series-a)')}${relLine(b, 'var(--series-b)')}</div>
+      ${lay.id === 'regime' ? '' : `<div class="sec"><h3>Regime político</h3>${regLine(a, 'var(--series-a)')}${regLine(b, 'var(--series-b)')}</div>`}
+      ${lay.id === 'rel' ? '' : `<div class="sec"><h3>Religião predominante</h3>${relLine(a, 'var(--series-a)')}${relLine(b, 'var(--series-b)')}</div>`}
       <p class="note">${cel ? 'O traço (—) indica que as fontes não trazem o dado para o país.' : 'Barras na mesma escala dentro de cada indicador.'}</p>`;
   }
 
@@ -2300,7 +2782,7 @@
       return headHTML(nome, null, 'sem dados') +
         '<div class="hint">Este território não tem código ISO próprio no mapa, então as fontes não trazem dados para ele.</div>';
     }
-    return headHTML(nome, p.a2, REGIAO[p.regiao] || p.regiao || '') + posicaoHTML(p) +
+    return headHTML(nome, p.a2, REGIAO[p.regiao] || p.regiao || '') +
       `<div class="tabs" role="tablist">
         <button type="button" role="tab" aria-selected="${state.tab !== 'comparar'}" data-tab="perfil">Perfil</button>
         <button type="button" role="tab" aria-selected="${state.tab === 'comparar'}" data-tab="comparar">Comparar</button>
@@ -2341,15 +2823,19 @@
       return `<div class="mc-head"><div class="mc-nome"><h2>${esc(nome)}</h2><div class="sub">sem dados</div></div>${fechar}</div>
         <p class="mc-linha">Este território não tem código ISO próprio no mapa, então as fontes não trazem dados para ele.</p>`;
     }
-    const lay = L(), v = lay.get(p), k = ANO_CAMADA[lay.id];
-    const pos = posicaoTexto(p, lay);   // o cartão fica sobre o globo: posição na camada do globo
-    const ano = lay.lista ? `<span class="yr">${lay.lista.ano}</span>` : k ? yr(p, k) : '';
-    const valor = v == null || Number.isNaN(v) ? `<span class="muted">${lay.lista ? pos : `sem dado em ${esc(lay.nome)}`}</span>`
-      : `<b>${esc(lay.fmt(v, p))}</b>${ano} · ${pos || esc(lay.nome)}`;
+    // A-55: a primeira linha é a camada do globo, com valor, ano, posição e fonte juntos (as mesmas regras do perfil).
+    // Com dado recente, o cartão mostra só o ano fechado, dito como tal: é ele que dá a posição. Mapa sem indicador: sem a linha.
+    const lay = L(), ano = temValor(lay, p) ? anoCamada(lay, p) : null, pos = posCamada(lay, p);
+    const fonte = `<small class="mc-fonte">${esc(fonteCamada(lay, p).replace(/ \(.*\)$/, ''))}</small>`;
+    const rotulo = `${esc(lay.nome)}${ano ? ` <span class="yr">${ano}</span>` : ''}${ano && recCamada(lay, p) ? ' <small>(ano fechado)</small>' : ''}`;
+    const valor = lay.mapa ? ''
+      : !temValor(lay, p) ? `<span class="muted">${lay.lista ? `${esc(lay.nome)} <span class="yr">${lay.lista.ano}</span>: ${esc(foraTexto(lay))}` : `Sem dado em ${esc(lay.nome)}`}</span>`
+      : `${rotulo}: <b>${esc(valorCamada(lay, p))}</b>${pos ? ` · ${esc(pos)}` : ''} · ${fonte}`;
     return `<div class="mc-head">
         <img src="https://flagcdn.com/w80/${p.a2.toLowerCase()}.png" alt="" onerror="this.remove()">
         <div class="mc-nome"><h2>${esc(nome)}</h2><div class="sub">${esc(REGIAO[p.regiao] || p.regiao || '')}</div></div>${fechar}</div>
-      <p class="mc-linha">${valor}</p>
+      ${valor ? `<p class="mc-linha">${valor}</p>` : ''}
+      ${rkOutro() ? `<p class="mc-linha mc-rk">${esc(`Ranking em ${rkOutro().nome}: ${rkPos(p, rkOutro())}`)}</p>` : ''}
       <p class="mc-linha">População: <b>${popFmt(p.pop)}</b>${p.pop != null ? yr(p, 'pop') : ''}</p>
       <button type="button" class="btn mc-perfil" data-mc-perfil>Ver o perfil completo</button>`;
   }
@@ -2436,6 +2922,7 @@
       observarGlobo.observe($('#legend'));
       observarGlobo.observe($('#mobile-nav'));
       observarGlobo.observe($('#mobile-cartao'));
+      observarGlobo.observe($('#atalhos'));   // a pausa das rotas aparece e some: a altura dos atalhos muda
     }
     fontesDesktopAbertas = !$('#fontes').hidden;
     historiasDesktopAbertas = !$('#historias').hidden;
@@ -2445,6 +2932,9 @@
     lista.removeAttribute('style');
     // Aparência: no celular fica na tela Mais, com as outras preferências de exibição (Girar); a cópia do topo de Camadas é criada acima
     $('#topbar').append($('#aparencia-box'));
+    $('#topbar').append($('#prefs-box'));   // visão inicial guardada e "Apagar dados", logo abaixo (A-58)
+    // atalhos dos marcadores: no celular ficam sobre o globo, logo abaixo da legenda (a barra do topo vira a tela Mais)
+    $('#legend').after($('#atalhos'));
   }
 
   /* Põe a página no arranjo da largura atual (celular ou computador), só quando ele mudou.
@@ -2460,8 +2950,11 @@
     else {
       $('#left .brand').after(campo.closest('.search'));
       $('#left').after(lista);
-      $('#bloco-box').after($('#aparencia-box'));
+      $('#grupo-config').append($('#aparencia-box'));   // de volta ao grupo Configurações
+      $('#grupo-config').append($('#prefs-box'));       // e, depois dela, a visão inicial guardada
+      $('#topbar').append($('#atalhos'));   // de volta à barra do topo, depois de Visão inicial
       delete document.body.dataset.tela;
+      if (rolarPendente) rolarAteCamada();
       $('#fontes').hidden = !fontesDesktopAbertas;
       $('#btn-fontes').setAttribute('aria-pressed', String(fontesDesktopAbertas));
       $('#historias').hidden = !historiasDesktopAbertas;
@@ -2491,6 +2984,7 @@
     tela = destino;
     abaAtual = telasPrincipais.has(destino) ? destino : telasDeMais.has(destino) ? 'mais' : origem;
     document.body.dataset.tela = tela;
+    if (tela === 'camadas' && rolarPendente) rolarAteCamada();   // camada trocada com a tela escondida: põe à vista
     $('#fontes').hidden = tela !== 'fontes';
     $('#historias').hidden = tela !== 'historias';
     if (tela === 'historias') prepararHistorias();
@@ -2536,7 +3030,16 @@
   }
 
   // Centraliza o globo na faixa livre entre a legenda e a barra (ou o cartão do país), ou acima da apresentação.
+  // Celular: os atalhos dos marcadores ficam logo abaixo da legenda, que muda de altura com a camada.
+  function posAtalhos() {
+    const box = $('#atalhos');
+    if (!box) return;
+    if (!mobile.matches) { box.style.top = ''; return; }
+    const lg = $('#legend').getBoundingClientRect();
+    if (lg.height) box.style.top = Math.round(lg.bottom + 6) + 'px';
+  }
   function layoutGlobe() {
+    posAtalhos();
     if (!globe) return;
     // Painéis em tela cheia cobrem o mapa. Poupa renderização até voltar ou apresentar.
     if (mobile.matches && tela !== 'globo' && !ap) {
@@ -2546,7 +3049,9 @@
     let x = 0, y = 0;
     if (ap) y = Math.round($('#apres').getBoundingClientRect().top / 2 - innerHeight / 2);
     else if (mobile.matches) {
-      const topo = $('#legend').getBoundingClientRect().bottom;
+      // a faixa livre começa embaixo dos atalhos (que ficam embaixo da legenda)
+      const at = $('#atalhos').getBoundingClientRect();
+      const topo = at.height ? at.bottom : $('#legend').getBoundingClientRect().bottom;
       const cartao = $('#mobile-cartao');
       const base = (cartao && cartao.offsetHeight ? cartao : $('#mobile-nav'))?.getBoundingClientRect().top ?? innerHeight;
       y = Math.round((topo + base) / 2 - innerHeight / 2);
@@ -2848,7 +3353,7 @@
   }
 
   /* ------------------------------------------- página do país no celular
-     Cabeçalho fixo (voltar, bandeira, nome, região, posição na camada) e abas. As seções são as mesmas do
+     Cabeçalho fixo (voltar, bandeira, nome, região) e abas; a camada do globo, com a posição, abre a aba Resumo (A-55). As seções são as mesmas do
      perfil do computador (perfilHTML), só distribuídas. A aba aberta fica em state.tab e no link (aba=). */
   const ABAS_PAIS = [['perfil', 'Resumo'], ['politica', 'Política'], ['energia', 'Energia'], ['comercio', 'Comércio'], ['sociedade', 'Sociedade'], ['comparar', 'Comparar']];
   const abaPaisValida = id => ABAS_PAIS.some(([k]) => k === id);
@@ -2862,7 +3367,7 @@
     let corpo;
     if (aba === 'comparar') corpo = compararHTML(p);
     else if (aba === 'perfil') {
-      corpo = `${s.numeros}${s.macro}
+      corpo = `${s.destaque}${s.numeros}${s.macro}
         <div class="mp-acoes">
           <button type="button" class="btn" data-mp-aba="comparar">Comparar</button>
           <button type="button" class="btn" data-cartao>Cartão</button>
@@ -2888,8 +3393,9 @@
           <button type="button" class="mp-voltar" data-mobile-voltar aria-label="Voltar" title="Voltar">←</button>
           <img src="https://flagcdn.com/w80/${p.a2.toLowerCase()}.png" alt="" onerror="this.remove()">
           <div class="mp-nome"><h2>${esc(nome)}</h2><div class="sub">${esc(REGIAO[p.regiao] || p.regiao || '')}</div></div>
+          ${favPaisHTML(p, 'fav-mp')}
         </header>
-        ${posicaoHTML(p)}
+        ${FAV_PAIS_AVISO}
         <div class="mp-abas" role="tablist" aria-label="Seções do país">${abas}</div>
       </div>
       <div class="mp-painel" id="mp-painel" role="tabpanel" aria-labelledby="mp-aba-${aba}" tabindex="0">${corpo}</div>
@@ -2967,7 +3473,7 @@
   /* O que está na tela fica no #hash da URL, para o link abrir igual em outro lugar.
      Só entra o que foge do padrão (menos os marcadores, que sempre entram): #pais=BR&camada=og&aba=comparar&vs=AR&sem=flux,garg */
   const LAYER_PADRAO = 'gdp';
-  let restaurando = false;
+  let restaurando = false, entradaFeita = false;
 
   function hashNow(telaDoDesktop = null, territorioDesktop = null) {
     const q = [], p = state.sel && state.sel.p;
@@ -2985,15 +3491,19 @@
     if (state.bloco) q.push('bloco=' + state.bloco);
     if (p && state.tab !== 'perfil' && (mobile.matches || state.tab === 'comparar')) { q.push('aba=' + state.tab); if (state.tab === 'comparar' && state.cmp) q.push('vs=' + state.cmp); }
     const sem = OVERLAYS.filter(o => !state.show[o.id]).map(o => o.id);
-    // O padrão dos marcadores depende da largura (celular: só conflitos; computador: todos), então o link sempre diz
-    // quais valem ("nenhum" = todos ligados): assim ele abre igual nos dois aparelhos.
-    q.push('sem=' + (sem.length ? sem.join(',') : 'nenhum'));
+    const fim = [];
     const rota = mobile.matches ? tela : telaDoDesktop;
     const territorio = mobile.matches ? state.sel && !p && state.sel.nome : territorioDesktop;
     // Com país, "tela=globo" é o cartão do país: sem ela, #pais=BR continua abrindo a página do país.
-    if (rota && (rota !== 'globo' || p || territorio)) q.push('tela=' + rota);
-    if ((rota === 'pais' || rota === 'globo') && territorio) q.push('territorio=' + encodeURIComponent(territorio));
-    return q.length ? '#' + q.join('&') : '';
+    if (rota && (rota !== 'globo' || p || territorio)) fim.push('tela=' + rota);
+    if ((rota === 'pais' || rota === 'globo') && territorio) fim.push('territorio=' + encodeURIComponent(territorio));
+    // Visão limpa (A-52: camada padrão, nada aberto, nenhum marcador; no celular, a tela Globo sem cartão): endereço sem #.
+    // É o que a visita sem estado abre, então o link vale igual nas duas larguras.
+    if (!q.length && !fim.length && sem.length === OVERLAYS.length) return '';
+    // Fora dela, o padrão dos marcadores dos links antigos depende da largura (celular: só conflitos; computador: todos),
+    // então o link sempre diz quais valem ("nenhum" = todos ligados): assim ele abre igual nos dois aparelhos.
+    q.push('sem=' + (sem.length ? sem.join(',') : 'nenhum'), ...fim);
+    return '#' + q.join('&');
   }
   const urlDe = h => h || location.pathname + location.search;
   // Cada mudança vira uma entrada no histórico: voltar/avançar do navegador desfazem e refazem.
@@ -3031,15 +3541,24 @@
     const cartaoAntes = cartaoAberto();
     const vs = (q.get('vs') || '').toUpperCase();
     const camada = q.get('camada');
-    // Com "sem" no link (mesmo "nenhum"), vale ao pé da letra em qualquer largura; sem ele, vale o padrão da largura.
+    // Com "sem" no link (mesmo "nenhum"), vale ao pé da letra em qualquer largura (valor desconhecido na lista é ignorado).
+    // Sem ele: endereço sem estado nenhum é a visão limpa (A-52, nenhum marcador); link antigo com estado vale o padrão da largura.
     const sem = q.has('sem') ? q.get('sem').split(',') : null;
-    const padrao = marcadoresPadrao();
+    const semEstado = ![...q.keys()].length;
+    // A-58: só a primeira entrada sem estado usa a visão inicial guardada. Link com qualquer estado vale como está, e
+    // nada aqui grava preferência. Depois da entrada (Voltar até um endereço limpo, troca de largura) vale a visão limpa.
+    const inicio = semEstado && !entradaFeita ? prefs.inicio : null;
+    entradaFeita = true;
+    const padrao = inicio ? Object.fromEntries(OVERLAYS.map(o => [o.id, inicio.marcadores.includes(o.id)]))
+      : semEstado ? Object.fromEntries(OVERLAYS.map(o => [o.id, false])) : marcadoresPadrao();
     // história do link: abre por cima do estado acima quando o globo estiver pronto
     const historia = NOME_ROTEIRO.test(q.get('historia') || '') ? q.get('historia') : null;
     restaurando = true;
     cmpEscolhendo = null;
     try {
-      state.layer = Object.hasOwn(layerById, camada) ? camada : LAYER_PADRAO;
+      state.layer = inicio ? inicio.camada : Object.hasOwn(layerById, camada) ? camada : LAYER_PADRAO;
+      // giro guardado: nunca com o aparelho pedindo menos movimento (a preferência fica guardada)
+      if (inicio && inicio.giro && !reduceMotion) setSpin(true);
       state.rk = rkValido(q.get('ranking'));
       state.bloco = blocoById.has(q.get('bloco')) ? q.get('bloco') : null;
       $('#bloco').value = state.bloco || '';
@@ -3121,6 +3640,16 @@
   });
 
   $('#left').addEventListener('click', e => {
+    const g = e.target.closest('[data-grupo]');
+    if (g) {   // abre ou fecha o grupo; o foco fica no cabeçalho (renderLeft devolve)
+      if (gruposAbertos.has(g.dataset.grupo)) gruposAbertos.delete(g.dataset.grupo); else gruposAbertos.add(g.dataset.grupo);
+      abertosSozinhos.delete(g.dataset.grupo);   // tocado pelo usuário: não fecha mais sozinho
+      renderLeft();
+      return;
+    }
+    if (e.target.closest('#tema-atalho')) { setAparencia(proximaAparencia()); return; }
+    const f = e.target.closest('[data-fav-camada-atual],[data-fav-abrir-pais],[data-fav-tirar-pais],[data-fav-abrir-camada],[data-fav-tirar-camada]');
+    if (f) { acaoFavorito(f); return; }
     const b = e.target.closest('[data-layer],[data-overlay],[data-mineral],[data-etapa],[data-conf-lista],[data-conflito]');
     if (!b || b.disabled) return;
     if (b.hasAttribute('data-conf-lista')) {
@@ -3142,6 +3671,7 @@
       : b.dataset.layer;
     if (alvo) {
       if (mobile.matches) mostrarTela('globo');
+      trocaPelaLista = true;
       setLayer(alvo);
     } else if (b.dataset.etapa) {
       // com um mineral no mapa, a etapa troca a camada; sem ele, só fica guardada para o próximo mineral
@@ -3149,16 +3679,30 @@
       const outra = L().mineral && camadaMineral(L().mineral, etapaPref);
       if (outra && outra.id !== state.layer) {
         if (mobile.matches) mostrarTela('globo');
+        trocaPelaLista = true;
         setLayer(outra.id);
-      } else renderLeft();
+      } else { trocaPelaLista = true; renderLeft(); }
       if (!mobile.matches) $(`#left [data-etapa="${etapaPref}"]`)?.focus();   // o painel foi redesenhado: o foco volta ao botão
-    } else {
-      state.show[b.dataset.overlay] = !state.show[b.dataset.overlay];
-      // desligar as zonas fecha o painel da zona aberta
-      if (!state.show.conf && state.conflito) { state.conflito = null; state.confCheio = null; zonaVoada = null; repaint(); renderRight(); }
-      renderLeft(); renderLegend(); updateOverlays();
-      syncHash();
-    }
+    } else alternarMarcador(b.dataset.overlay);
+  });
+  // Liga ou desliga um marcador sem mexer na camada. Um caminho só para a chave do grupo Marcadores e para os atalhos.
+  function alternarMarcador(id) {
+    if (!OVERLAYS.some(o => o.id === id)) return;
+    state.show[id] = !state.show[id];
+    // desligar as zonas fecha o painel da zona aberta
+    if (!state.show.conf && state.conflito) { state.conflito = null; state.confCheio = null; zonaVoada = null; repaint(); renderRight(); }
+    renderLeft(); renderLegend(); updateOverlays();
+    syncHash();
+  }
+  // ✓ e borda/fundo marcam o ligado (não só a cor); o sinal de cada marcador é o mesmo das chaves do grupo Marcadores
+  $('#atalhos').innerHTML = OVERLAYS.map(o => `<button type="button" class="atalho" data-atalho="${o.id}" aria-pressed="${!!state.show[o.id]}">`
+      + `<i class="atalho-marca" aria-hidden="true">✓</i>${esc(o.curto)}${o.sw}</button>`).join('')
+    + '<button type="button" id="btn-rotas" class="atalho atalho-pausa" aria-pressed="false" title="Para o movimento das setas das rotas; os traços continuam no globo" hidden>'
+    + '<i class="atalho-marca" aria-hidden="true">✓</i>Pausar rotas</button>';
+  $('#atalhos').addEventListener('click', e => {
+    const b = e.target.closest('[data-atalho]');
+    if (b) alternarMarcador(b.dataset.atalho);
+    else if (e.target.closest('#btn-rotas')) pausarRotas(!rotasPausadas);
   });
   $('#legend').addEventListener('click', () => {
     if (mobile.matches) irTela('camadas');
@@ -3186,6 +3730,11 @@
     else if (b.dataset.sel) selectA2(b.dataset.sel);
     else if (b.dataset.tab) { state.tab = b.dataset.tab; renderRight(); syncHash(); }
     else select(null);
+  });
+  // estrela do país (cabeçalho do perfil e da página do país)
+  $('#right').addEventListener('click', e => {
+    const b = e.target.closest('[data-fav-pais]');
+    if (b) alternarFavPais(b.dataset.favPais);
   });
   $('#right').addEventListener('change', e => {
     if (e.target.id === 'cmp-b') { state.cmp = e.target.value; renderRight(); syncHash(); }
@@ -3306,11 +3855,60 @@
     const b = e.target.closest('[data-aparencia]');
     if (b) setAparencia(b.dataset.aparencia);
   });
+  // "Visão geral": só fecha o que está aberto (país, zona, rota) e afasta a câmera; camada e marcadores ficam.
   $('#btn-reset').addEventListener('click', () => {
     if (mobile.matches) mostrarTela('globo');
     select(null);
     if (globe) globe.pointOfView(home(), 900);
   });
+  /* "Visão inicial" (A-52): a visão da visita sem estado. PIB nominal, nenhum marcador, sem giro, sem país, zona, rota ou
+     bloco, ranking seguindo a camada, câmera na posição inicial; no celular, a tela Globo. Uma entrada só no histórico
+     (Voltar desfaz). Não toca no armazenamento do aparelho (tema) nem na pausa das rotas. */
+  // A-58: com uma visão inicial guardada, vai a ela (camada, marcadores e giro guardados; o resto fecha igual). Não grava
+  // nem apaga nada do armazenamento. O giro guardado não liga com o aparelho pedindo menos movimento.
+  function visaoInicial() {
+    if (ap) return;
+    const ini = prefs.inicio;
+    cmpEscolhendo = null;
+    restaurando = true;   // um syncHash só, no fim
+    try {
+      state.layer = ini ? ini.camada : LAYER_PADRAO; state.rk = null; state.rkTodos = false;
+      state.bloco = null; $('#bloco').value = '';
+      OVERLAYS.forEach(o => { state.show[o.id] = !!ini && ini.marcadores.includes(o.id); });
+      state.tab = 'perfil'; state.cmp = null;
+      if (mobile.matches) mostrarTela('globo');
+      select(null);   // fecha país, território, zona e rota
+      state.conflito = null; state.confCheio = null; zonaVoada = null;
+      state.rota = null; rotaVoada = null;
+      state.confLista = false;   // a lista de conflitos do painel recolhe junto
+      renderLeft(); renderLegend(); renderRight(); repaint(); updateOverlays();
+    } finally { restaurando = false; }
+    // "nada aberto" vale também para Fontes e Histórias (no celular elas são telas, e a tela já voltou para o Globo)
+    if (!mobile.matches) {
+      $('#fontes').hidden = true; $('#btn-fontes').setAttribute('aria-pressed', 'false');
+      alternarHistorias(false);
+    }
+    setSpin(!!ini && ini.giro && !reduceMotion);
+    if (globe) globe.pointOfView(home(), 900);
+    syncHash();
+  }
+  $('#btn-inicio').addEventListener('click', () => {
+    const doMais = mobile.matches && $('#topbar').contains(document.activeElement);
+    visaoInicial();
+    // no celular o botão fica na tela Mais, que some: o foco vai para a aba Globo
+    if (doMais) $('#mobile-nav [aria-current]')?.focus({ preventScroll: true });
+  });
+  // A-58: visão inicial preferida e apagar os dados do Atlas (os botões mudam de lugar com a largura, os ouvintes vão junto)
+  $('#prefs-usar').addEventListener('click', usarVisaoAtual);
+  $('#prefs-padrao').addEventListener('click', voltarAoPadrao);
+  $('#prefs-apagar').addEventListener('click', armarApagar);
+  $('#prefs-confirmar').addEventListener('click', apagarDadosAtlas);
+  $('#prefs-cancelar').addEventListener('click', () => cancelarApagar(true));
+  // A confirmação não fica armada quando a pessoa sai do bloco: foco que vai para outro elemento (Tab) ou toque/clique
+  // fora dele. Foco que some sem destino não conta: há navegador que não dá foco ao botão clicado, e o toque no
+  // "Confirmar" tiraria o foco do "Cancelar" e esconderia o botão antes de o clique chegar.
+  $('#prefs-box').addEventListener('focusout', e => { if (e.relatedTarget && !$('#prefs-box').contains(e.relatedTarget)) cancelarApagar(false); });
+  addEventListener('pointerdown', e => { if (apagando && !$('#prefs-box').contains(e.target)) cancelarApagar(false); }, true);
   $('#btn-fontes').addEventListener('click', e => {
     if (mobile.matches) { irTela('fontes'); return; }
     const box = $('#fontes'); box.hidden = !box.hidden;
@@ -3563,8 +4161,11 @@
   }
 
   // O link da história é o link de antes com historia=<nome> no fim.
-  const semHistoria = h => { const q = h.replace(/^#/, '').split('&').filter(x => x && !x.startsWith('historia=')); return q.length ? '#' + q.join('&') : ''; };
-  const comHistoria = (h, nome) => { const b = semHistoria(h); return `${b || '#'}${b ? '&' : ''}historia=${nome}`; };
+  // A visão limpa não tem # (hashNow); com a história, ela vira sem=<todos>, para o link da história não cair no padrão
+  // dos links antigos (marcadores da largura). Ao tirar a história, volta a ser o endereço sem #.
+  const SEM_TODOS = 'sem=' + OVERLAYS.map(o => o.id).join(',');
+  const semHistoria = h => { const q = h.replace(/^#/, '').split('&').filter(x => x && !x.startsWith('historia=')); return q.length && !(q.length === 1 && q[0] === SEM_TODOS) ? '#' + q.join('&') : ''; };
+  const comHistoria = (h, nome) => `#${semHistoria(h).slice(1) || SEM_TODOS}&historia=${nome}`;
 
   async function apresentar(nome) {
     if (ap || apCarregando) return false;
@@ -3632,6 +4233,7 @@
     } finally { restaurando = false; }
     if (restaurar && location.hash !== a.hash) history.replaceState(history.state, '', urlDe(a.hash));
     layoutGlobe();
+    if (rolarPendente) rolarAteCamada();   // o painel volta a aparecer: põe a camada atual à vista
     if (a.foco && a.foco.isConnected && a.foco !== document.body) a.foco.focus();
   }
 
@@ -3792,6 +4394,7 @@
 
   /* ------------------------------------------------------------------- boot */
   renderAparencia();
+  renderPrefs();
   sincronizarLargura();   // no celular, monta a barra de baixo, o cartão e a tela Buscar
   renderFontes();
   renderHistorias();
@@ -3803,6 +4406,14 @@
   observarPaineis.observe($('#left'));
   observarPaineis.observe($('#right'));
   $('#btn-spin').setAttribute('aria-pressed', String(state.spin));
+  // Computador: a barra do topo pode ocupar duas linhas (atalhos dos marcadores); Fontes e Histórias abrem logo abaixo dela.
+  const medirTopo = () => {
+    if (mobile.matches) return;
+    const b = $('#topbar').getBoundingClientRect().bottom;
+    if (b) document.documentElement.style.setProperty('--topbar-base', Math.round(b + 8) + 'px');
+  };
+  new ResizeObserver(medirTopo).observe($('#topbar'));
+  mobile.addEventListener('change', medirTopo);
   initGlobe().catch(err => {
     console.error(err);
     const el = $('#loading');
