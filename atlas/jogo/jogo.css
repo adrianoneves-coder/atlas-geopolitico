@@ -56,7 +56,7 @@ body {
   overflow: hidden;
   -webkit-text-size-adjust: 100%;
 }
-h1, h2, p, ol, ul { margin: 0; }
+h1, h2, h3, h4, p, ol, ul { margin: 0; }
 button, input { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 .so-leitor {
@@ -128,7 +128,8 @@ button.primario:hover { background: #256abf; }
   box-shadow: 0 10px 32px rgba(0, 0, 0, .45);
 }
 #painel {
-  padding: 16px; overflow-y: auto; overscroll-behavior: contain;
+  --painel-respiro: 16px;
+  padding: var(--painel-respiro); overflow-y: auto; overscroll-behavior: contain;
   max-height: min(42vh, 360px); flex: 0 1 auto;
 }
 #painel:focus { outline: none; }
@@ -138,8 +139,7 @@ button.primario:hover { background: #256abf; }
 #painel h2:focus-visible { outline: 2px solid var(--foco); }
 #painel p { color: var(--text-2); max-width: 60ch; }
 #painel .lista { padding-left: 1.4em; color: var(--text-2); display: grid; gap: 4px; }
-#experimento:empty, #aviso-estado:empty { display: none; }
-#experimento { color: var(--text); font-weight: 600; }
+#aviso-estado:empty, #aviso-missao:empty { display: none; }
 #aviso-estado { margin-top: 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--hair); padding-top: 10px; }
 
 #escolha, #resposta { padding: 12px; display: flex; flex-direction: column; gap: 10px; flex: 0 0 auto; }
@@ -151,7 +151,10 @@ button.primario:hover { background: #256abf; }
 .escolha-lista button { min-height: var(--alvo); }
 
 #resposta-texto { font-weight: 600; }
-#resposta-texto:empty { display: none; }
+#resposta-texto:empty, #resposta-nota:empty, #resposta-dica:empty { display: none; }
+/* nota: aviso sobre a última tentativa, antes do enunciado. dica: legenda da pista, depois dele. */
+#resposta-nota { display: grid; gap: 4px; font-size: 14px; border-left: 3px solid var(--warning); padding-left: 10px; }
+#resposta-dica { display: grid; gap: 4px; font-size: 13px; color: var(--text-2); }
 #busca { position: relative; }
 #busca-campo {
   width: 100%; min-height: var(--alvo); padding: 0 12px; border-radius: 10px;
@@ -170,6 +173,97 @@ button.primario:hover { background: #256abf; }
 #busca-lista .alias { color: var(--muted); font-size: 13px; }
 #busca-lista .vazio { color: var(--muted); cursor: default; }
 #resposta-sair { align-self: flex-start; }
+
+/* ---------- missão: faixa de andamento, cartões de entrada, passos e resultado ---------- */
+#missao-faixa { padding: 6px 6px 6px 12px; display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.missao-andamento { flex: 1 1 auto; min-width: 0; display: grid; gap: 5px; }
+#missao-progresso { font-size: 13px; font-weight: 600; color: var(--text-2); }
+#missao-barra {
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 6px;
+  border: 0; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, 0.14); color: var(--accent);
+}
+#missao-barra::-webkit-progress-bar { background: rgba(255, 255, 255, 0.14); }
+#missao-barra::-webkit-progress-value { background: var(--accent); }
+#missao-barra::-moz-progress-bar { background: var(--accent); }
+
+/* na missão, o título do painel vira um rótulo pequeno: o espaço é do passo */
+/* No celular o nome da missão fica só para o leitor de tela: a folha é baixa e o espaço é do passo. */
+#painel #t-missao {
+  font-size: 13px; font-weight: 600; color: var(--muted);
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+#painel h3 { font-size: 17px; line-height: 1.25; }
+#painel h4 { font-size: 13px; line-height: 1.3; }
+#painel .miudo { font-size: 13px; color: var(--muted); }
+#aviso-missao { border-left: 3px solid var(--warning); padding-left: 10px; }
+#painel #aviso-missao { color: var(--text); }
+.cartao {
+  align-self: stretch; display: flex; flex-direction: column; gap: 8px; align-items: flex-start;
+  padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255, 255, 255, 0.04);
+}
+#trilhas-lista { align-self: stretch; display: grid; gap: 14px; }
+.trilha { display: grid; gap: 8px; }
+.trilha-missoes { list-style: none; padding: 0; display: grid; gap: 6px; }
+.trilha-missoes li {
+  display: flex; align-items: center; gap: 10px; min-height: var(--alvo);
+  padding: 4px 4px 4px 12px; border: 1px solid var(--hair); border-radius: 10px;
+}
+.trilha-missoes .nome { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.trilha-missoes .preparo { flex: 0 0 auto; padding-right: 8px; font-size: 13px; color: var(--muted); }
+.trilha-missoes button { flex: 0 0 auto; }
+
+#missao-corpo { align-self: stretch; }
+.passo, .resultado { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.passo:focus, .resultado:focus { outline: none; }
+.passo:focus-visible, .resultado:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; }
+#painel .enunciado { font-size: 17px; font-weight: 600; color: var(--text); }
+#painel .revisao-nota { font-size: 14px; color: var(--text); border-left: 3px solid var(--warning); padding-left: 10px; }
+/* legenda do que está pintado no globo: a amostra de cor vem sempre com o texto */
+.legenda { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: 13px; color: var(--text-2); }
+.legenda li, .respostas li { display: flex; align-items: flex-start; gap: 8px; }
+.amostra {
+  flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.4); background: var(--cor-terra);
+  display: grid; place-items: center; font-size: 13px; font-weight: 700; line-height: 1; color: var(--bg);
+}
+.amostra.tom-a, .amostra.certo { background: var(--cor-certo); }
+.amostra.tom-b, .amostra.errado { background: var(--cor-errado); }
+.amostra.destaque { background: var(--cor-destaque); }
+/* maior ou menor: dois botões grandes, lado a lado */
+.dupla { align-self: stretch; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dupla button { min-height: 68px; padding: 8px 10px; font-size: 17px; font-weight: 700; white-space: normal; overflow-wrap: anywhere; }
+/* resultado: ícone e texto dizem certo ou errado; a cor da borda só acompanha */
+.resultado { border-left: 4px solid var(--border); padding-left: 12px; }
+.resultado.certo { border-left-color: var(--cor-certo); }
+.resultado.errado { border-left-color: var(--cor-errado); }
+#painel .resultado-titulo { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 700; color: var(--text); }
+.resultado-titulo .icone {
+  flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor;
+  display: grid; place-items: center; font-size: 17px; line-height: 1;
+}
+.respostas { list-style: none; padding: 0; display: grid; gap: 6px; color: var(--text-2); }
+#painel .explicacao { color: var(--text); }
+.acoes { align-self: stretch; display: flex; flex-wrap: wrap; gap: 8px; }
+/* o botão de seguir fica à vista mesmo quando o texto rola por dentro do painel */
+.acoes.fixas {
+  /* desce até a borda do painel, cobrindo o respiro de baixo: nenhum texto aparece por baixo dos botões */
+  position: sticky; bottom: calc(-1 * var(--painel-respiro)); z-index: 1;
+  padding: 8px 0 var(--painel-respiro); margin-bottom: calc(-1 * var(--painel-respiro));
+  background: var(--panel-solid); box-shadow: 0 -10px 12px -10px rgba(0, 0, 0, 0.7);
+}
+/* "De onde vem isso?": cada número com o ano e a fonte */
+.acoes.fixas + .fontes { margin-top: var(--painel-respiro); }   /* a faixa de botões tem margem negativa embaixo */
+.fontes {
+  align-self: stretch; display: grid; gap: 12px; padding: 12px; font-size: 13px;
+  border: 1px solid var(--hair); border-radius: 10px; background: rgba(0, 0, 0, 0.25);
+}
+.fonte-grupo { display: grid; gap: 4px; }
+.fontes ul { padding-left: 1.2em; display: grid; gap: 2px; color: var(--text-2); }
+.fontes a { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--foco); overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .passo, .resultado { animation: entrar 180ms ease-out; }
+  @keyframes entrar { from { opacity: 0; transform: translateY(6px); } }
+}
 
 /* lista de pontos do globo: só aparece com o foco do teclado, no alto da tela */
 #marcadores:focus-within {
@@ -211,6 +305,7 @@ button.primario:hover { background: #256abf; }
     top: calc(var(--topo-altura) + var(--gap)); left: var(--gap); right: auto; bottom: auto;
     width: var(--coluna); max-height: calc(100% - var(--topo-altura) - 2 * var(--gap)); padding: 0;
   }
-  #painel { max-height: none; padding: 20px; }
+  #painel { max-height: none; --painel-respiro: 20px; }
+  #painel #t-missao { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
   #marcadores:focus-within { top: calc(var(--topo-altura) + var(--gap)); left: calc(var(--coluna) + 2 * var(--gap)); right: auto; max-width: 520px; }
 }
