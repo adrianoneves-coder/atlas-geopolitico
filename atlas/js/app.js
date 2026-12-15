@@ -1379,25 +1379,121 @@
     if (lay.tipo === 'div') { const key = lay.rkGet || lay.get; return [...list].sort((a, b) => key(a) - key(b)); }
     return [];
   }
-  // Texto (já escapado) da posição do país numa camada; vazio nas camadas de categoria.
-  // Camada de lista (minerais, chips): posição entre os listados, com empate; quem não está nela fica "fora da lista".
+  // Camada de lista (minerais, chips): posição entre os listados, com empate (texto sem escapar); quem não está nela fica "fora da lista".
   const posNaLista = (lay, a2) => lay.lista.paises.length === 1 ? `${lay.os === 'as' ? 'a' : 'o'} único ${lay.um.replace(/^maior /, '')}`
     : `${lay.pos.get(a2)}º${lay.empate.has(a2) ? ' (empate)' : ''} entre ${lay.os} ${lay.lista.paises.length} ${lay.maiores}`;
-  function posicaoTexto(p, lay) {
-    if (lay.lista) return lay.get(p) == null ? `${esc(foraTexto(lay))} em ${esc(lay.nome)}` : `${esc(posNaLista(lay, p.a2))} em ${esc(lay.nome)}`;
-    if (lay.tipo === 'cat') return '';
-    const ord = ordemRanking(lay), i = ord.indexOf(p);
-    if (i < 0) return `sem dado em ${esc(lay.nome)}`;
-    const txt = `${i + 1}º de ${ord.length} em ${esc(lay.nome)}`;
-    return lay.tipo === 'div' ? `${txt}, contando de «${esc(lay.rk[0])}»` : txt;
+  /* A-55 · O indicador do globo em primeiro lugar: no perfil (destaqueHTML), no comparador (cmpCamada, dentro de compararHTML)
+     e no cartão do celular. Valor, período, fonte e posição saem das funções abaixo, nunca de número novo.
+     A posição é sempre a do ano fechado, o mesmo número do mapa e do ranking. O dado mais recente (p.rec) aparece à parte,
+     rotulado, e nunca leva posição. Categoria, Mapa e dado ausente não têm "Nº de N"; lista de minerais só tem a posição
+     entre os listados pela fonte. */
+  const temValor = (lay, p) => { const v = lay.get(p); return v != null && !Number.isNaN(v); };
+  // Fonte do número do país na camada, em texto curto (os links ficam em "Fontes" e em "Mais recente").
+  const FONTE_JUROS = { BIS: 'BIS (Banco de Compensações Internacionais)', BCE: 'Banco Central Europeu, via BIS', FMI: 'FMI (Monetary and Financial Statistics)' };
+  const FONTE_CAMADA = { alin: 'votos na Assembleia Geral da ONU (Bailey, Strezhnev e Voeten)', oilp: 'Energy Institute', gasp: 'Energy Institute' };
+  function fonteCamada(lay, p) {
+    if (lay.lista) return siglas(lay.lista);
+    // PIB que faltava no Banco Mundial (Taiwan, Iêmen, Sudão do Sul): vem do FMI; o per capita desses países é conta do
+    // Atlas (PIB do FMI ÷ população), feita na coleta. A população pode ser do Banco Mundial ou do FMI, por isso não é nomeada.
+    if (p.serie && p.serie.gdp && p.serie.gdp.fmi) {
+      if (lay.id === 'gdp') return 'FMI, WEO (via DBnomics)';
+      if (lay.id === 'gdppc') return 'conta do Atlas: PIB do FMI, WEO (via DBnomics), dividido pela população';
+    }
+    if (['infl', 'divida', 'desemp'].includes(lay.id)) return fonteWEO();
+    if (lay.id === 'juros') return FONTE_JUROS[p.jurosF] || 'BIS e FMI';
+    if (lay.id === 'pol' && p.gov && p.gov.base) return p.gov.base;
+    return FONTE_CAMADA[lay.id] || lay.nota.split(' · ').pop();
   }
-  // Perfil: a posição na camada do globo, como sempre. Com outro indicador escolhido no ranking, a posição nele vem na linha de baixo.
-  const posicaoHTML = p => {
-    const linhas = [posicaoTexto(p, L())];
-    if (RK() !== L()) linhas.push(posicaoTexto(p, RK()));
-    const txt = linhas.filter(Boolean).join('<br>');
-    return txt ? `<div class="p-pos">${txt}</div>` : '';
-  };
+  // Ano do dado do país na camada (o mesmo da apresentação, mais as camadas de energia que guardam o ano fora de p.ano).
+  function anoCamada(lay, p) {
+    if (lay.id === 'limpa') return p.en && p.en.elec ? p.en.elec.ano : null;
+    if (lay.id === 'oilp' || lay.id === 'gasp') { const x = p.en && p.en[lay.id === 'oilp' ? 'oil' : 'gas']; return x ? x.pAno : null; }
+    return apAno(lay, p);
+  }
+  // Dado mais recente da mesma medida da camada (inflação, juros, dívida, desemprego). Recorte diferente (rotulo) não entra:
+  // não é o mesmo indicador, e fica só em "Mais recente".
+  const REC_CAMADA = ['infl', 'juros', 'divida', 'desemp'];
+  function recCamada(lay, p) {
+    const r = REC_CAMADA.includes(lay.id) && p.rec && p.rec[lay.id];
+    return r && !r.rotulo ? r : null;
+  }
+  const recValor = (k, r) => [REC[k].fmt(r), k === 'infl' ? 'em 12 meses' : '', recMarca(k, r.marca)].filter(Boolean).join(' ');
+  // Valor do país na camada, em texto (sem escapar). Lista: a parte do mundo; categoria: a categoria (religião com a parcela).
+  function valorCamada(lay, p) {
+    const v = lay.get(p);
+    if (lay.lista) return `${lay.aprox ? 'cerca de ' : ''}${lay.fmt(v)} ${lay.id === 'chips' ? 'da capacidade mundial' : 'do mundo'}`;
+    return lay.fmt(v, p);
+  }
+  // Posição do país (texto sem escapar), só com dado: na lista, entre os listados; nas outras, na ordem do ranking.
+  function posCamada(lay, p) {
+    if (!temValor(lay, p)) return '';
+    if (lay.lista) return posNaLista(lay, p.a2);
+    if (!rankeavel(lay)) return '';
+    const ord = ordemRanking(lay), i = ord.indexOf(p);
+    if (i < 0) return '';
+    return `${i + 1}º de ${ord.length}${lay.tipo === 'div' ? `, contando de «${lay.rk[0]}»` : ''}`;
+  }
+  // Por que o país não tem número na camada (sem escapar). Só diz o que os dados permitem dizer.
+  function motivoSemDado(lay, p) {
+    if (lay.id === 'pol') return semEspectro(p);
+    if (lay.id === 'oilp' || lay.id === 'gasp') {
+      const x = p.en && p.en[lay.id === 'oilp' ? 'oil' : 'gas'];
+      if (x && x.p != null && x.pVelho) return `O último dado de produção é de ${x.pAno}, e o mapa só usa dado recente. Ele aparece no perfil, em Energia.`;
+      if (x && x.p === 0) return 'A fonte registra produção zero, e o mapa só mostra os produtores.';
+      return 'O Energy Institute não lista a produção deste país em separado.';
+    }
+    // inflação, dívida e desemprego: o Atlas descarta as projeções do WEO, então a ausência pode ser regra do Atlas, não da fonte
+    if (['infl', 'divida', 'desemp'].includes(lay.id)) return `Sem dado realizado deste indicador para o país na fonte usada: ${fonteCamada(lay, p)}.`;
+    return `O Atlas não tem este dado para o país. Fonte consultada: ${fonteCamada(lay, p)}.`;
+  }
+  // Linha do ranking quando ele mostra outro indicador (state.rk): a posição nele, sem tirar o lugar da camada do globo.
+  // rkPos: só a posição no ranking escolhido (ou "sem dado" / "fora da lista"), para o comparador e o cartão do celular.
+  const rkPos = (p, rk) => temValor(rk, p) ? posCamada(rk, p) : rk.lista ? foraTexto(rk) : 'sem dado';
+  function rkLinhaTexto(p, rk) {
+    if (!temValor(rk, p)) return `Ranking em ${rk.nome}: ${rkPos(p, rk)}`;
+    const ano = anoCamada(rk, p);
+    return `Ranking em ${rk.nome}: ${rkPos(p, rk)} · ${valorCamada(rk, p)}${ano ? ` (${ano})` : ''}`;
+  }
+  const rkOutro = () => RK() !== L() ? RK() : null;   // indicador do ranking, quando difere da camada do globo
+  const qCamada = lay => q(lay.conceito || CONCEITO_CAMADA[lay.id] || lay.id);
+
+  /* Perfil: bloco "No mapa", o primeiro do perfil (no celular, o primeiro da aba Resumo). Ordem de leitura: indicador,
+     valor, período, posição, fonte. Com dado recente, o ano fechado (que dá a posição) vem antes e o recente depois, à parte. */
+  function destaqueHTML(p) {
+    const lay = L(), rk = RK() !== lay ? RK() : null;
+    const linha = (cls, html) => `<p class="${cls}">${html}</p>`;
+    let corpo = '';
+    if (lay.mapa) {
+      corpo = linha('dq-txt', 'O globo mostra só a terra e o mar. Escolha uma camada com indicador para ver aqui o valor do país, o ano, a fonte e a posição.');
+    } else if (!temValor(lay, p)) {
+      if (lay.lista) {
+        const s = lay.lista, n = s.paises.length;
+        corpo = linha('dq-val', `<b>${esc(cap(foraTexto(lay)))}</b> <span class="yr">${s.ano}</span>`)
+          + linha('dq-txt', `A fonte lista ${n === 1 ? 'um só país' : `${n} países`} e não detalha ${esc(lay.oQue)} dos demais, o que não quer dizer zero.`)
+          + linha('dq-fonte', `Fonte: ${esc(fonteCamada(lay, p))}`);
+      } else {
+        corpo = linha('dq-val', `<span class="muted">Sem dado em ${esc(lay.nome)}</span>`)
+          + linha('dq-txt', esc(motivoSemDado(lay, p)));
+      }
+    } else if (lay.tipo === 'cat') {
+      const ano = anoCamada(lay, p);
+      corpo = linha('dq-val', `<i class="dq-sw" style="background:${lay.cores[lay.get(p)] || corSemDado()}" aria-hidden="true"></i><b>${esc(valorCamada(lay, p))}</b>${ano ? ` <span class="yr">${ano}</span>` : ''}`)
+        + (lay.id === 'rel' && p.relDet ? linha('dq-txt', `Distribuição: ${esc(p.relDet)}`) : '')
+        + linha('dq-fonte', `Fonte: ${esc(fonteCamada(lay, p))} · classificação por categoria, sem ranking`);
+    } else {
+      const ano = anoCamada(lay, p), r = recCamada(lay, p), pos = posCamada(lay, p);
+      const rot = r ? '<span class="dq-rot">Ano fechado, base do mapa e do ranking:</span> ' : '';
+      corpo = linha('dq-val', `${rot}<b>${esc(valorCamada(lay, p))}</b>${ano ? ` <span class="yr">${ano}</span>` : ''}`)
+        + (pos ? linha('dq-pos', lay.lista ? `${esc(cap(pos))}, pela fonte` : `No ranking: ${esc(pos)}${r && ano ? `, pela base de ${ano}` : ''}`) : '')
+        + linha('dq-fonte', `Fonte: ${esc(fonteCamada(lay, p))}`)
+        + (r ? linha('dq-rec', `<span class="dq-rot">Mais recente, fora do mapa e do ranking:</span> <b>${esc(recValor(lay.id, r))}</b> <span class="yr">${esc(recPeriodo(r))}</span>
+            · <a href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.fonte)}">${esc(r.orgao)}</a>`) : '');
+    }
+    const rkHTML = rk ? linha('dq-rk', esc(rkLinhaTexto(p, rk))) : '';
+    return `<section class="destaque" aria-labelledby="dq-tit">
+        <h3 id="dq-tit">${lay.mapa ? 'No mapa: sem indicador' : `No mapa: ${esc(lay.nome)}`}${lay.mapa ? '' : qCamada(lay)}</h3>
+        ${corpo}${rkHTML}</section>`;
+  }
   const rkToggle = (todos, n, topo) => `<button type="button" class="rk-toggle${topo ? ' topo' : ''}" data-rk-todos aria-expanded="${todos}">${todos ? 'Ver só os primeiros' : `Ver todos (${n})`}</button>`;
 
   /* Seletor do ranking: os indicadores com ranking, na ordem e nos grupos do menu de camadas (cada etapa de mineral é uma opção).
@@ -1895,9 +1991,11 @@
     const exporta = parceiros('Para onde exporta', p.parcExp, 'out', '→', p), importa = parceiros('De onde importa', p.parcImp, 'in', '←', p) + rotasNota(p);
     const nota = `<p class="note">Dados públicos, coletados em ${esc(D.meta.geradoEm.split('-').reverse().join('/'))}. O ano de cada número aparece ao lado. Veja "Fontes".</p>`;
     // celular: as mesmas seções, soltas, para a página do país distribuir pelas abas (paisCelularHTML)
-    if (porAba) return { numeros, macro, series, blocos, emp, politica, conf, mil, energia, rel, trade, prod, minerais, exporta, importa, nota };
+    const destaque = destaqueHTML(p);   // A-55: a camada do globo vem primeiro
+    if (porAba) return { destaque, numeros, macro, series, blocos, emp, politica, conf, mil, energia, rel, trade, prod, minerais, exporta, importa, nota };
 
     return `
+      ${destaque}
       ${numeros}
       ${macro}
       ${series}
@@ -1937,7 +2035,8 @@
       ['Eletricidade de baixo carbono', limpaDe, v => `${v}%`],
     ];
     const line = (cls, v, max, fmt, nota) => `<div class="cmp-line ${cls}"><span>${v == null ? '' : `<span class="bar ${cls}" style="display:block;width:${Math.max(0, v / max * 100).toFixed(1)}%"></span>`}</span><span class="num">${v == null ? '—' : esc(fmt(v))}${v != null && nota ? `<small class="cmp-nota">${esc(nota)}</small>` : ''}</span></div>`;
-    const rows = metr.map(([nome, get, fmt, nota]) => {
+    const lay = L();   // A-55: a camada do globo vem primeiro (cmpCamada) e sai da lista de baixo, sem repetir
+    const rows = metr.filter(([nome]) => nome !== lay.nome).map(([nome, get, fmt, nota]) => {
       const va = get(a), vb = get(b), max = Math.max(va || 0, vb || 0) || 1;
       return `<div class="cmp-row"><div class="lbl">${esc(nome)}</div>${line('a', va, max, fmt, nota && va != null && nota(a))}${line('b', vb, max, fmt, nota && vb != null && nota(b))}</div>`;
     }).join('');
@@ -1949,6 +2048,39 @@
       <div class="duo-vals"><span><i style="background:var(--series-a)"></i>${a[key] == null ? 'sem dado' : esc(lab(a[key], a))}</span><span><i style="background:var(--series-b)"></i>${b[key] == null ? 'sem dado' : esc(lab(b[key], b))}</span></div></div>`;
     const regLine = (p, cor) => `<div class="kv" style="margin-top:4px"><i style="background:${cor};border-radius:50%"></i><span>${p.regime ? `${esc(p.regime)} ${yr(p, 'regime')}` : '<small>sem dado</small>'}</span></div>`;
     const relLine = (p, cor) => `<div class="kv" style="margin-top:4px"><i style="background:${cor};border-radius:50%"></i><span>${p.rel ? `${esc(p.rel)} <small>· ${esc(p.relDet || '')}</small>` : '<small>sem dado</small>'}</span></div>`;
+    /* A-55: bloco da camada do globo, o primeiro da comparação. Cada país com valor, período, fonte e posição (os anos e as
+       fontes podem diferir entre os dois). Barras só na escala em sequência; sem vencedor nem diferença calculada.
+       Categoria e lista dizem a categoria ou a situação de cada um; Mapa sem indicador não tem bloco. */
+    const DUO = { pol: ['Esquerda', 'Direita'], alin: ['China', 'EUA'] };   // os polos do medidor, como em duo()
+    // ranking em outro indicador (state.rk): uma linha só, com a posição dos dois países
+    const rk = rkOutro();
+    const rkCmp = rk ? `<p class="sub2 cmp-rk">${esc(`Ranking em ${rk.nome}: ${a.nome} ${rkPos(a, rk)} · ${b.nome} ${rkPos(b, rk)}`)}</p>` : '';
+    function cmpCamada() {
+      if (lay.mapa) return rkCmp;   // Mapa sem indicador: sem bloco da camada, só a linha do ranking
+      const barras = lay.tipo === 'seq';
+      const max = Math.max(...[a, b].map(p => temValor(lay, p) ? lay.get(p) : 0), 0) || 1;
+      const pais = (p, cls) => {
+        const tem = temValor(lay, p), ano = tem ? anoCamada(lay, p) : lay.lista ? lay.lista.ano : null, pos = posCamada(lay, p);
+        // sem dado (fora das listas): só o motivo, que já diz a fonte
+        const meta = !tem && !lay.lista ? '' : [ano ? `${ano}${recCamada(lay, p) ? ', ano fechado' : ''}` : '', fonteCamada(lay, p),
+          pos ? (lay.lista ? pos : `ranking: ${pos}`) : ''].filter(Boolean).join(' · ');
+        const val = tem ? `<b>${esc(valorCamada(lay, p))}</b>`
+          : `<span class="muted">${esc(lay.lista ? foraTexto(lay) : 'sem dado')}</span>`;
+        const barra = barras && tem ? `<span class="cmp-cam-trilho" aria-hidden="true"><span class="bar ${cls}" style="width:${Math.max(0, lay.get(p) / max * 100).toFixed(1)}%"></span></span>` : '';
+        return `<li class="cmp-cam-pais"><div class="cmp-cam-top"><i style="background:var(--series-${cls})" aria-hidden="true"></i>
+            <span class="cmp-cam-nome">${esc(p.nome)}</span><span class="cmp-cam-v">${val}</span></div>${barra}
+          ${meta ? `<small class="cmp-cam-meta">${esc(meta)}</small>` : ''}
+          ${lay.id === 'rel' && p.relDet ? `<small class="cmp-cam-meta">Distribuição: ${esc(p.relDet)}</small>` : ''}
+          ${!tem && !lay.lista ? `<small class="cmp-cam-meta">${esc(motivoSemDado(lay, p))}</small>` : ''}</li>`;
+      };
+      const d = DUO[lay.id];
+      const trilho = d ? `<div class="track" aria-hidden="true">${mark('a', a[lay.id])}${mark('b', b[lay.id])}</div>
+        <div class="poles" aria-hidden="true"><span>${esc(d[0])}</span><span>${esc(d[1])}</span></div>` : '';
+      const fora = lay.lista ? `<p class="sub2">A fonte só lista os maiores e não detalha ${esc(lay.oQue)} dos demais países, o que não quer dizer zero.</p>` : '';
+      const semRk = lay.tipo === 'cat' ? '<p class="sub2">Classificação por categoria, sem ranking.</p>' : '';
+      return `<section class="sec cmp-camada" aria-labelledby="cmp-cam-tit"><h3 id="cmp-cam-tit">No mapa: ${esc(lay.nome)}${qCamada(lay)}</h3>
+        ${trilho}<ul class="cmp-cam-lista">${pais(a, 'a')}${pais(b, 'b')}</ul>${fora}${semRk}${rkCmp}</section>`;
+    }
     const cel = mobile.matches;
     const pick = cel
       ? `<div class="cmp-pick cmp-pick-cel">
@@ -1964,13 +2096,14 @@
       </div>`;
     return `
       ${pick}
+      ${cmpCamada()}
       <div class="cmp-tabela">${rows}</div>
       <div class="sec"><h3>Política</h3>
-        ${duo('Espectro político', 'pol', ['Esquerda', 'Direita'], polLabel)}
-        ${duo('Votos na ONU', 'alin', ['China', 'EUA'], alinLabel)}
+        ${lay.id === 'pol' ? '' : duo('Espectro político', 'pol', ['Esquerda', 'Direita'], polLabel)}
+        ${lay.id === 'alin' ? '' : duo('Votos na ONU', 'alin', ['China', 'EUA'], alinLabel)}
       </div>
-      <div class="sec"><h3>Regime político</h3>${regLine(a, 'var(--series-a)')}${regLine(b, 'var(--series-b)')}</div>
-      <div class="sec"><h3>Religião predominante</h3>${relLine(a, 'var(--series-a)')}${relLine(b, 'var(--series-b)')}</div>
+      ${lay.id === 'regime' ? '' : `<div class="sec"><h3>Regime político</h3>${regLine(a, 'var(--series-a)')}${regLine(b, 'var(--series-b)')}</div>`}
+      ${lay.id === 'rel' ? '' : `<div class="sec"><h3>Religião predominante</h3>${relLine(a, 'var(--series-a)')}${relLine(b, 'var(--series-b)')}</div>`}
       <p class="note">${cel ? 'O traço (—) indica que as fontes não trazem o dado para o país.' : 'Barras na mesma escala dentro de cada indicador.'}</p>`;
   }
 
@@ -2406,7 +2539,7 @@
       return headHTML(nome, null, 'sem dados') +
         '<div class="hint">Este território não tem código ISO próprio no mapa, então as fontes não trazem dados para ele.</div>';
     }
-    return headHTML(nome, p.a2, REGIAO[p.regiao] || p.regiao || '') + posicaoHTML(p) +
+    return headHTML(nome, p.a2, REGIAO[p.regiao] || p.regiao || '') +
       `<div class="tabs" role="tablist">
         <button type="button" role="tab" aria-selected="${state.tab !== 'comparar'}" data-tab="perfil">Perfil</button>
         <button type="button" role="tab" aria-selected="${state.tab === 'comparar'}" data-tab="comparar">Comparar</button>
@@ -2447,15 +2580,19 @@
       return `<div class="mc-head"><div class="mc-nome"><h2>${esc(nome)}</h2><div class="sub">sem dados</div></div>${fechar}</div>
         <p class="mc-linha">Este território não tem código ISO próprio no mapa, então as fontes não trazem dados para ele.</p>`;
     }
-    const lay = L(), v = lay.get(p), k = ANO_CAMADA[lay.id];
-    const pos = posicaoTexto(p, lay);   // o cartão fica sobre o globo: posição na camada do globo
-    const ano = lay.lista ? `<span class="yr">${lay.lista.ano}</span>` : k ? yr(p, k) : '';
-    const valor = v == null || Number.isNaN(v) ? `<span class="muted">${lay.lista ? pos : `sem dado em ${esc(lay.nome)}`}</span>`
-      : `<b>${esc(lay.fmt(v, p))}</b>${ano} · ${pos || esc(lay.nome)}`;
+    // A-55: a primeira linha é a camada do globo, com valor, ano, posição e fonte juntos (as mesmas regras do perfil).
+    // Com dado recente, o cartão mostra só o ano fechado, dito como tal: é ele que dá a posição. Mapa sem indicador: sem a linha.
+    const lay = L(), ano = temValor(lay, p) ? anoCamada(lay, p) : null, pos = posCamada(lay, p);
+    const fonte = `<small class="mc-fonte">${esc(fonteCamada(lay, p).replace(/ \(.*\)$/, ''))}</small>`;
+    const rotulo = `${esc(lay.nome)}${ano ? ` <span class="yr">${ano}</span>` : ''}${ano && recCamada(lay, p) ? ' <small>(ano fechado)</small>' : ''}`;
+    const valor = lay.mapa ? ''
+      : !temValor(lay, p) ? `<span class="muted">${lay.lista ? `${esc(lay.nome)} <span class="yr">${lay.lista.ano}</span>: ${esc(foraTexto(lay))}` : `Sem dado em ${esc(lay.nome)}`}</span>`
+      : `${rotulo}: <b>${esc(valorCamada(lay, p))}</b>${pos ? ` · ${esc(pos)}` : ''} · ${fonte}`;
     return `<div class="mc-head">
         <img src="https://flagcdn.com/w80/${p.a2.toLowerCase()}.png" alt="" onerror="this.remove()">
         <div class="mc-nome"><h2>${esc(nome)}</h2><div class="sub">${esc(REGIAO[p.regiao] || p.regiao || '')}</div></div>${fechar}</div>
-      <p class="mc-linha">${valor}</p>
+      ${valor ? `<p class="mc-linha">${valor}</p>` : ''}
+      ${rkOutro() ? `<p class="mc-linha mc-rk">${esc(`Ranking em ${rkOutro().nome}: ${rkPos(p, rkOutro())}`)}</p>` : ''}
       <p class="mc-linha">População: <b>${popFmt(p.pop)}</b>${p.pop != null ? yr(p, 'pop') : ''}</p>
       <button type="button" class="btn mc-perfil" data-mc-perfil>Ver o perfil completo</button>`;
   }
@@ -2959,7 +3096,7 @@
   }
 
   /* ------------------------------------------- página do país no celular
-     Cabeçalho fixo (voltar, bandeira, nome, região, posição na camada) e abas. As seções são as mesmas do
+     Cabeçalho fixo (voltar, bandeira, nome, região) e abas; a camada do globo, com a posição, abre a aba Resumo (A-55). As seções são as mesmas do
      perfil do computador (perfilHTML), só distribuídas. A aba aberta fica em state.tab e no link (aba=). */
   const ABAS_PAIS = [['perfil', 'Resumo'], ['politica', 'Política'], ['energia', 'Energia'], ['comercio', 'Comércio'], ['sociedade', 'Sociedade'], ['comparar', 'Comparar']];
   const abaPaisValida = id => ABAS_PAIS.some(([k]) => k === id);
@@ -2973,7 +3110,7 @@
     let corpo;
     if (aba === 'comparar') corpo = compararHTML(p);
     else if (aba === 'perfil') {
-      corpo = `${s.numeros}${s.macro}
+      corpo = `${s.destaque}${s.numeros}${s.macro}
         <div class="mp-acoes">
           <button type="button" class="btn" data-mp-aba="comparar">Comparar</button>
           <button type="button" class="btn" data-cartao>Cartão</button>
@@ -3000,7 +3137,6 @@
           <img src="https://flagcdn.com/w80/${p.a2.toLowerCase()}.png" alt="" onerror="this.remove()">
           <div class="mp-nome"><h2>${esc(nome)}</h2><div class="sub">${esc(REGIAO[p.regiao] || p.regiao || '')}</div></div>
         </header>
-        ${posicaoHTML(p)}
         <div class="mp-abas" role="tablist" aria-label="Seções do país">${abas}</div>
       </div>
       <div class="mp-painel" id="mp-painel" role="tabpanel" aria-labelledby="mp-aba-${aba}" tabindex="0">${corpo}</div>
