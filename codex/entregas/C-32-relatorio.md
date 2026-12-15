@@ -1,6 +1,6 @@
 # C-32 · Direção visual e personagem-guia
 
-O [guia de estilo](C-32-guia-de-estilo.md) define a hierarquia do desafio, as cores, a tipografia, os controles, o movimento e dez falas. Recomendo **Rumo**, o tucano cartógrafo. A silhueta do bico se distingue mesmo no avatar. **Giro** e **Ponto** são outras opções de nome. Personagem e nome ficam para o dono decidir.
+O [guia de estilo](C-32-guia-de-estilo.md) define a hierarquia do desafio, as cores, a tipografia, os controles, o movimento e dez falas. Recomendo **Rumo**, o tucano cartógrafo. A silhueta do bico se distingue mesmo no avatar. **Giro** e **Ponto** são outras opções de nome. O dono [escolheu o tucano Rumo](https://github.com/adrianoneves-coder/atlas-geopolitico/blob/37fb389/BACKLOG.md), conforme registro consultado em 15/12/2026.
 
 | Tucano · proposta | Capivara | Bússola | Raia |
 |---|---|---|---|
@@ -8,7 +8,7 @@ O [guia de estilo](C-32-guia-de-estilo.md) define a hierarquia do desafio, as co
 
 ## Conferência dos arquivos
 
-Geração no próprio Codex com transparência, sem API ou serviço externo de imagem. A expressão neutra serviu de referência para as outras quatro e o avatar. Exportação bicúbica em PNG com canal alfa. A comemoração recebeu margem de 16 px para manter as asas inteiras e ficar abaixo de 300 kB. As alternativas são estudos individuais.
+Geração no próprio Codex com transparência, sem API ou serviço externo de imagem. A expressão neutra serviu de referência para as outras quatro e o avatar. Exportação bicúbica em PNG com canal alfa. Na revisão de 15/12/2026, a pedido do dono, a comemoração passou a ter asas recolhidas, bico fechado e sorriso discreto. O nome do arquivo continua igual. As alternativas são estudos individuais.
 
 | Arquivo | Dimensões em px | kB decimais | Pixels transparentes |
 |---|---:|---:|---:|
@@ -16,7 +16,7 @@ Geração no próprio Codex com transparência, sem API ou serviço externo de i
 | [guia-certo.png](../../atlas/jogo/img/guia-certo.png) | 512 × 512 | 251,381 | 117954 |
 | [guia-errado.png](../../atlas/jogo/img/guia-errado.png) | 512 × 512 | 265,801 | 111415 |
 | [guia-pensando.png](../../atlas/jogo/img/guia-pensando.png) | 512 × 512 | 247,667 | 120590 |
-| [guia-comemora.png](../../atlas/jogo/img/guia-comemora.png) | 512 × 512 | 288,751 | 109615 |
+| [guia-comemora.png](../../atlas/jogo/img/guia-comemora.png) | 512 × 512 | 253,835 | 117263 |
 | [guia-rosto-96.png](../../atlas/jogo/img/guia-rosto-96.png) | 96 × 96 | 11,438 | 5066 |
 | [capivara.png](C-32-alternativas/capivara.png) | 384 × 384 | 202,207 | 68725 |
 | [bussola.png](C-32-alternativas/bussola.png) | 384 × 384 | 151,112 | 84024 |
@@ -24,7 +24,7 @@ Geração no próprio Codex com transparência, sem API ou serviço externo de i
 
 Abra os PNGs sobre fundo escuro e claro, compare olhos, bico e bússola e confira o avatar a 48 px. Na leitura dos arquivos exportados, verifiquei dimensões, tamanho em bytes, quatro cantos transparentes e existência de pixels com alfa 0 e 255. O verificador `node atlas/tools/check-data.mjs` terminou com “OK: nenhum erro” e um aviso de cobertura histórica ausente nesta cópia. Nenhum script foi criado.
 
-A integração visual e os testes com o jogo em execução ficam para A-94. A C-33 aguarda a mesclagem desta entrega. A página atual, as missões e os dados continuam intactos.
+A integração visual e os testes com o jogo em execução ficam para A-94. O [PR 90](https://github.com/adrianoneves-coder/atlas-geopolitico/pull/90), conferido em 15/12/2026, já liberou a C-33. A página atual, as missões e os dados continuam intactos.
 
 ## Contas de contraste
 
@@ -65,7 +65,7 @@ No botão principal a tinta é escura. Em repouso, (0,45631 + 0,05) / (0,00211 +
 
 **guia-comemora.png**
 
-> Edite apenas a expressão do tucano cartógrafo da imagem de referência. Conserve rigorosamente o mesmo personagem, ângulo para a direita, tamanho do busto, proporções, olho turquesa, bico âmbar com ponta azul, penas, garganta marfim, lenço, broche e contorno azul-claro. Mesma ilustração de cores chapadas, quadrada, isolada com transparência real, sem cortar a silhueta. Sem texto, letras, efeitos, símbolos adicionais, objetos ou cenário. Celebração. Abra bem o bico num sorriso de alegria, olho aberto brilhante, sobrancelha elevada, cabeça para cima e as duas asas de penas azuis erguidas de cada lado do rosto em gesto de vitória. Tudo dentro da imagem.
+> Edite a imagem de referência do tucano Rumo para ilustrar a conclusão de uma missão de um jogo para adultos. Este é o mesmo tucano sério. Mantenha exatamente o busto, asas totalmente recolhidas junto ao corpo, tamanho, pose de três quartos para a direita, o único olho turquesa aberto, penas azuis com filete ciano, o lenço e a bússola da referência. A mudança é sutil mas legível: cabeça um pouco mais erguida, olhar firme, sobrancelha relaxada, expressão de orgulho sereno e um leve sorriso confiante de canto, bico âmbar completamente FECHADO. Como quem reconhece com respeito uma tarefa bem feita. Não abrir a boca, não erguer asas, sem euforia, sem elementos de festa, sem texto, sem marca, sem cenário. Mesmo desenho gráfico, mesmas proporções e mesma paleta. Formato quadrado, silhueta inteira sem cortar com pequena margem transparente dos quatro lados, fundo realmente transparente.
 
 **guia-rosto-96.png**
 
