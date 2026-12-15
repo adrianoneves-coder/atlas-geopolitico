@@ -1,0 +1,216 @@
+/* Atlas · Jogo. Visual provisório, derivado do tema Escuro do Atlas (atlas/css/styles.css).
+   Cores e medidas ficam em variáveis: o visual definitivo vem numa tarefa própria.
+   O globo lê as cores --globo-* e --cor-* daqui (jogo.js, lerCores). */
+:root {
+  color-scheme: dark;
+  /* página (do :root do Atlas) */
+  --bg: #05070c;
+  --panel: rgba(13, 17, 26, 0.88);
+  --panel-solid: #0d111a;
+  --border: rgba(255, 255, 255, 0.10);
+  --hair: rgba(255, 255, 255, 0.07);
+  --text: #f0efec;
+  --text-2: #c3c2b7;
+  --muted: #898781;
+  --accent: #3987e5;
+  --warning: #fab219;
+  --foco: #9ec5f4;
+  /* globo (aparência Escuro do Atlas) */
+  --globo-fundo: #05070c;
+  --globo-oceano: #0a1220;
+  --globo-oceano-brilho: #0b1a33;
+  --globo-atmosfera: #4c8fe0;
+  --globo-contorno: #0a1220;
+  --globo-lado: rgba(10, 18, 32, 0.75);
+  --globo-marcador: rgba(240, 239, 236, 0.9);
+  /* países. Certo e errado: azul e laranja, o par das paletas do Atlas que se distingue com daltonismo
+     (DIV_POS e SEQ_RISK de app.js). Destaque: o amarelo de aviso. Seleção: o branco do texto.
+     Os itens dos desafios acompanham cada estado com texto e ícone: a cor nunca vale sozinha. */
+  --cor-terra: #5a5850;
+  --cor-ponto: #c3c2b7;      /* ponto tocável de país pequeno, sem pintura */
+  --cor-fora: #1b2030;
+  --cor-certo: #3987e5;
+  --cor-errado: #d95926;
+  --cor-destaque: #fab219;
+  --cor-selecao: #f0efec;
+  /* medidas */
+  --raio: 14px;
+  --gap: 12px;
+  --alvo: 44px;
+  --abas-altura: 60px;
+  --topo-altura: 56px;
+  --coluna: 360px;
+  --fonte: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --transicao: 160ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --transicao: 0ms; }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: var(--fonte);
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, p, ol, ul { margin: 0; }
+button, input { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.so-leitor {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+/* Só aparece quando recebe o foco do teclado (lista de pontos do globo). */
+.so-foco:not(:focus-within) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+
+/* ---------- globo ---------- */
+#globo { position: fixed; inset: 0; }
+#globo canvas { touch-action: none; }
+#carregando {
+  position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center;
+  color: var(--muted); pointer-events: none;
+}
+#carregando.erro { color: var(--cor-errado); }
+
+/* ---------- botões ---------- */
+button {
+  min-height: var(--alvo); padding: 0 16px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+  cursor: pointer; transition: background var(--transicao);
+}
+button:hover { background: rgba(255, 255, 255, 0.12); }
+button.primario { background: var(--accent); border-color: transparent; color: #fff; font-weight: 600; }
+button.primario:hover { background: #256abf; }
+
+/* ---------- abas (celular: embaixo) ---------- */
+#topo {
+  position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
+  background: var(--panel-solid); border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+#topo .marca {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+#abas { display: flex; height: var(--abas-altura); }
+#abas a {
+  flex: 1 1 0; min-width: 0; min-height: var(--alvo);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  color: var(--text-2); text-decoration: none; font-size: 12px; position: relative;
+}
+#abas a svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#abas a:hover { color: var(--text); }
+/* aba atual: cor, negrito e um traço (não só a cor) */
+#abas a[aria-current="page"] { color: var(--text); font-weight: 700; }
+#abas a[aria-current="page"]::before {
+  content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent);
+}
+#abas a:focus-visible { outline-offset: -3px; }
+
+/* ---------- doca: escolha, resposta e painel (celular: folha embaixo) ---------- */
+#doca {
+  position: fixed; z-index: 10; left: 0; right: 0;
+  bottom: calc(var(--abas-altura) + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 8px; padding: 0 8px 8px;
+  max-height: calc(100% - var(--abas-altura) - env(safe-area-inset-bottom) - 72px);
+  pointer-events: none;
+}
+#doca > * {
+  pointer-events: auto; min-height: 0;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--raio);
+  backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, .45);
+}
+#painel {
+  padding: 16px; overflow-y: auto; overscroll-behavior: contain;
+  max-height: min(42vh, 360px); flex: 0 1 auto;
+}
+#painel:focus { outline: none; }
+#painel section { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+#painel h2 { font-size: 20px; line-height: 1.2; }
+#painel h2:focus { outline: none; }
+#painel h2:focus-visible { outline: 2px solid var(--foco); }
+#painel p { color: var(--text-2); max-width: 60ch; }
+#painel .lista { padding-left: 1.4em; color: var(--text-2); display: grid; gap: 4px; }
+#experimento:empty, #aviso-estado:empty { display: none; }
+#experimento { color: var(--text); font-weight: 600; }
+#aviso-estado { margin-top: 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--hair); padding-top: 10px; }
+
+#escolha, #resposta { padding: 12px; display: flex; flex-direction: column; gap: 10px; flex: 0 0 auto; }
+.escolha-titulo { font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+.escolha-botoes { display: flex; gap: 8px; }
+.escolha-botoes button { flex: 1 1 0; }
+#escolha-outros { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--text-2); }
+.escolha-lista { display: flex; flex-wrap: wrap; gap: 6px; }
+.escolha-lista button { min-height: var(--alvo); }
+
+#resposta-texto { font-weight: 600; }
+#resposta-texto:empty { display: none; }
+#busca { position: relative; }
+#busca-campo {
+  width: 100%; min-height: var(--alvo); padding: 0 12px; border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border);
+}
+#busca-lista {
+  list-style: none; padding: 4px; margin: 6px 0 0; max-height: min(30vh, 240px); overflow-y: auto;
+  background: var(--panel-solid); border: 1px solid var(--border); border-radius: 10px;
+}
+#busca-lista li {
+  min-height: var(--alvo); display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 8px; cursor: pointer;
+}
+#busca-lista li[aria-selected="true"] { background: rgba(57, 135, 229, 0.28); outline: 1px solid var(--accent); }
+#busca-lista li:hover { background: rgba(255, 255, 255, 0.08); }
+#busca-lista mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; }
+#busca-lista .alias { color: var(--muted); font-size: 13px; }
+#busca-lista .vazio { color: var(--muted); cursor: default; }
+#resposta-sair { align-self: flex-start; }
+
+/* lista de pontos do globo: só aparece com o foco do teclado, no alto da tela */
+#marcadores:focus-within {
+  position: fixed; z-index: 30; top: 8px; left: 8px; right: 8px; max-height: 40vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 6px; padding: 12px;
+  background: var(--panel-solid); border: 1px solid var(--border); border-radius: var(--raio);
+}
+#marcadores-titulo { color: var(--text-2); font-size: 13px; }
+.marcadores-lista { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---------- computador: abas no topo, doca em coluna à esquerda ---------- */
+/* celular deitado: a folha vira uma coluna à esquerda que rola, para nada ficar atrás das abas */
+@media (max-width: 900px) and (max-height: 520px) {
+  #doca {
+    top: 8px; right: auto; width: min(340px, 46vw); max-height: none;
+    overflow-y: auto; overscroll-behavior: contain; padding-bottom: 8px;
+  }
+  /* empurra o conteúdo para baixo sem cortar o começo quando ele não cabe (flex-end cortaria) */
+  #doca::before { content: ""; flex: 1 1 0; min-height: 0; margin-bottom: -8px; }
+  #painel { max-height: none; flex: 0 0 auto; }
+}
+@media (width > 900px) {
+  #topo {
+    top: 0; bottom: auto; height: var(--topo-altura); padding: 0 16px;
+    display: flex; align-items: center; gap: 24px;
+    border-top: 0; border-bottom: 1px solid var(--border); background: var(--panel);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  #topo .marca {
+    position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none;
+    font-size: 16px; letter-spacing: .02em;
+  }
+  #abas { height: 100%; gap: 4px; }
+  #abas a { flex: 0 0 auto; flex-direction: row; gap: 8px; padding: 0 14px; font-size: 14px; }
+  #abas a svg { width: 18px; height: 18px; }
+  #abas a[aria-current="page"]::before { top: auto; bottom: 0; left: 10px; right: 10px; border-radius: 3px 3px 0 0; }
+  #abas .explorar { margin-left: 12px; }
+  #doca {
+    top: calc(var(--topo-altura) + var(--gap)); left: var(--gap); right: auto; bottom: auto;
+    width: var(--coluna); max-height: calc(100% - var(--topo-altura) - 2 * var(--gap)); padding: 0;
+  }
+  #painel { max-height: none; padding: 20px; }
+  #marcadores:focus-within { top: calc(var(--topo-altura) + var(--gap)); left: calc(var(--coluna) + 2 * var(--gap)); right: auto; max-width: 520px; }
+}
