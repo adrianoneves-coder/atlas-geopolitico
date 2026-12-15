@@ -28,13 +28,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-52 · Entrada limpa com controle de movimento
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
-Na visita sem estado, manter PIB nominal e iniciar sem giro ou marcadores ligados. Oferecer atalhos visíveis para Conflitos, Comércio e Gargalos e ação para restaurar a visão inicial.
-- [ ] Ativar e desativar cada marcador sem alterar a camada. Rotas têm pausa de animação sem remover o desenho. Redução de movimento vale no primeiro quadro.
-- [ ] Links com sem=nenhum exibem todos. Links com exclusões respeitam a lista. Preservar o comportamento anterior dos links legados com estado sem o parâmetro `sem` e a abertura de rotas, conflitos e histórias.
-- [ ] Restaurar a visão limpa sem apagar favorito ou tema. Comparar cargas novas no desktop e no celular.
-
 ### A-51 · Busca universal com ações por tipo
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
 Adaptar sugerir, abrirLista e escolher ao índice do Codex. Combinar países, camadas, blocos, histórias e itens navegáveis de comércio e conflitos. Resultados sempre indicam o tipo.
@@ -143,6 +136,18 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-52 · Entrada limpa com controle de movimento
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Na visita sem estado, manter PIB nominal e iniciar sem giro ou marcadores ligados. Oferecer atalhos visíveis para Conflitos, Comércio e Gargalos e ação para restaurar a visão inicial.
+- [x] Ativar e desativar cada marcador sem alterar a camada. Rotas têm pausa de animação sem remover o desenho. Redução de movimento vale no primeiro quadro.
+- [x] Links com sem=nenhum exibem todos. Links com exclusões respeitam a lista. Preservar o comportamento anterior dos links legados com estado sem o parâmetro `sem` e a abertura de rotas, conflitos e histórias.
+- [x] Restaurar a visão limpa sem apagar favorito ou tema. Comparar cargas novas no desktop e no celular.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/82
+- **Resumo:** O Atlas abre limpo (PIB nominal, globo parado, nenhum marcador) e ganha atalhos sempre à vista para Conflitos, Comércio e Gargalos, um botão para pausar a animação das rotas e outro para voltar à visão inicial.
+- **Como testar:** Abrir o Atlas sem nada no endereço, no computador e no celular; ligar e desligar os atalhos e usar "Pausar rotas"; abrir `#sem=nenhum`, `#sem=flux,garg` e `#pais=BR`; abrir um país, trocar a camada e clicar em "Visão inicial".
+- **Feito por:** Claude Opus 5.5 (dev-m), com ajuste final da orquestradora; revisão do Claude Sonnet 5.5 (revisor)
+- **Mesclado:** PR 82 mesclado em 2026-12-14 pela orquestradora (exceção temporária do plano 1.3 a 2.0)
 
 ### A-50 · Navegação por assuntos e atalhos de camada
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
