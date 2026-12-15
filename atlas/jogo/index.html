@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atlas · Jogo</title>
+  <meta name="description" content="Aprenda geopolítica respondendo no globo.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/icone-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../img/icone-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="../img/icone-192.png">
+  <link rel="stylesheet" href="jogo.css">
+</head>
+<body>
+  <div id="globo" role="img" aria-label="Globo. Para escolher um país pelo teclado, use a busca."></div>
+  <div id="carregando" role="status">Carregando o mapa…</div>
+  <p id="anuncio" class="so-leitor" aria-live="polite"></p>
+
+  <header id="topo">
+    <h1 class="marca">Atlas <span aria-hidden="true">·</span> Jogo</h1>
+    <nav id="abas" aria-label="Seções do jogo">
+      <a href="#hoje" data-aba="hoje">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+        <span>Hoje</span></a>
+      <a href="#trilhas" data-aba="trilhas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"/></svg>
+        <span>Trilhas</span></a>
+      <a href="#passaporte" data-aba="passaporte">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg>
+        <span>Passaporte</span></a>
+      <a href="../index.html" class="explorar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span>Explorar</span></a>
+    </nav>
+  </header>
+
+  <!-- Pontos tocáveis do globo como botões, para o teclado e o leitor de tela. Aparece ao receber o foco. -->
+  <div id="marcadores" class="so-foco" hidden>
+    <p id="marcadores-titulo">Pontos no globo</p>
+    <div class="marcadores-lista" role="group" aria-labelledby="marcadores-titulo"></div>
+  </div>
+
+  <!-- Doca: confirmação da escolha, faixa de resposta e painel da aba.
+       Celular: embaixo, acima das abas. Computador: coluna à esquerda. -->
+  <div id="doca">
+    <section id="escolha" hidden aria-labelledby="escolha-nome">
+      <p class="escolha-titulo"><span id="escolha-nome"></span></p>
+      <div class="escolha-botoes">
+        <button type="button" id="escolha-ok" class="primario">Confirmar</button>
+        <button type="button" id="escolha-nao">Cancelar</button>
+      </div>
+      <div id="escolha-outros" hidden>
+        <span id="escolha-ou">Ou:</span>
+        <div class="escolha-lista" role="group" aria-labelledby="escolha-ou"></div>
+      </div>
+    </section>
+
+    <section id="resposta" hidden aria-labelledby="resposta-texto">
+      <p id="resposta-texto"></p>
+      <div id="busca" hidden>
+        <label for="busca-campo" class="so-leitor">Buscar país</label>
+        <input id="busca-campo" type="search" placeholder="Buscar país…" autocomplete="off" spellcheck="false"
+          role="combobox" aria-expanded="false" aria-controls="busca-lista" aria-autocomplete="list">
+        <ul id="busca-lista" role="listbox" aria-label="Países encontrados" hidden></ul>
+      </div>
+      <button type="button" id="resposta-sair" hidden>Sair</button>
+    </section>
+
+    <main id="painel" tabindex="-1">
+      <section data-tela="hoje" aria-labelledby="t-hoje" hidden>
+        <h2 id="t-hoje" tabindex="-1">Hoje</h2>
+        <p>O país do dia e a primeira missão chegam nas próximas versões.</p>
+        <p>Enquanto isso, experimente escolher um país no globo: toque nele ou busque pelo nome.</p>
+        <button type="button" id="experimentar" class="primario">Experimentar o globo</button>
+        <p id="experimento" role="status"></p>
+      </section>
+
+      <section data-tela="trilhas" aria-labelledby="t-trilhas" hidden>
+        <h2 id="t-trilhas" tabindex="-1">Trilhas</h2>
+        <p>Aqui vão ficar as trilhas: missões curtas, de cerca de 3 minutos, respondidas no globo.</p>
+        <p>A primeira trilha, <b>Petróleo e gargalos</b>, está em preparação. Ela vai ter cinco missões:</p>
+        <ol class="lista">
+          <li>Quem tem e quem precisa</li>
+          <li>A porta do Golfo</li>
+          <li>O caminho até a Ásia</li>
+          <li>O atalho e a volta</li>
+          <li>E o Brasil?</li>
+        </ol>
+      </section>
+
+      <section data-tela="passaporte" aria-labelledby="t-passaporte" hidden>
+        <h2 id="t-passaporte" tabindex="-1">Passaporte</h2>
+        <p>Aqui vão ficar os carimbos dos países que você acertar e a sua sequência de dias jogados.</p>
+        <p>O progresso fica guardado só neste aparelho. Nada é enviado para fora dele.</p>
+      </section>
+
+      <p id="aviso-estado" role="status"></p>
+    </main>
+  </div>
+
+  <script src="../vendor/globe.gl.min.js"></script>
+  <script src="../vendor/topojson-client.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/busca.js"></script>
+  <script src="estado.js"></script>
+  <script src="jogo.js"></script>
+</body>
+</html>
