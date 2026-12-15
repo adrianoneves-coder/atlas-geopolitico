@@ -86,6 +86,7 @@ A tela que aparece ao terminar a missão 5, com as próximas trilhas fechadas e 
 ### A-94 · Jogo: guia, visual definitivo e abertura
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
 Aplicar na página do jogo o guia de estilo e o personagem-guia da C-32 e ligar a abertura da C-33 à primeira visita.
+- **Decisão do dono (2026-12-15):** o guia é o tucano Rumo ("tucano rumo, manda bala ai"). As imagens já estão em `atlas/jogo/img/`.
 - [ ] Depende de C-32 na main.
 - [ ] Depende de C-33 na main.
 - [ ] Depende de A-88 na main.
@@ -124,7 +125,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-29 · Celular com legenda expansível e cartão deslizável (era a A-57, porte G, meta 1.3) — `codex/C-29-celular-cartao.md` — guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14
 - C-30 · Consistência visual nos dois temas (era a A-59, porte M, meta 1.3) — `codex/C-30-consistencia-visual.md` — guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14
 - C-31 · Homologação técnica de acessibilidade e desempenho (era a A-60, porte M, meta 1.3) — `codex/C-31-homologacao.md` — guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14
-- C-32 · Jogo: direção visual e personagem-guia — `codex/C-32-jogo-direcao-visual.md` — PR 90 mesclado em 2026-12-14 (revisado pela orquestradora sem achados; nome e personagem aguardam a escolha do dono)
+- C-32 · Jogo: direção visual e personagem-guia — `codex/C-32-jogo-direcao-visual.md` — PR 90 mesclado em 2026-12-14 (revisado pela orquestradora sem achados; em 2026-12-15 o dono escolheu o tucano, com o nome Rumo)
 - C-33 · Jogo: abertura da primeira visita — `codex/C-33-jogo-abertura.md` — na fila
 
 ## Ideias
