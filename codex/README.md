@@ -16,7 +16,7 @@ Para pedir uma tarefa específica, fora do loop:
 
 > Leia o AGENTS.md e o arquivo codex/C-01-auditoria-politica.md e execute a tarefa C-01 do começo ao fim, seguindo as regras. No fim, abra o pull request.
 
-Dá para rodar ao mesmo tempo as tarefas de pesquisa e redação (C-01 a C-06 e C-10 a C-13). C-07, C-08 e C-09 mexem no aplicativo e nos mesmos arquivos: uma de cada vez.
+Dá para rodar ao mesmo tempo as tarefas de pesquisa e redação (C-01 a C-06 e C-10 a C-13) e os módulos independentes (C-14 a C-16). C-07, C-08, C-09 e C-27 a C-31 mexem no aplicativo e nos mesmos arquivos: uma de cada vez.
 
 ## Fila
 
@@ -30,11 +30,23 @@ Dá para rodar ao mesmo tempo as tarefas de pesquisa e redação (C-01 a C-06 e 
 | C-06 | [README público do repositório](C-06-readme.md) | Redação | — |
 | C-09 | [Celular: barra de abas e telas](C-09-celular-abas.md) | Implementação de interface (muda o aplicativo; o dono pediu antes da C-07) | — |
 | C-07 | [Corrigir chefes de governo e partidos](C-07-chefes-de-governo.md) | Implementação e dados (muda o aplicativo) | C-09 mesclada |
-| C-08 | [Forma de governo e eleições no perfil](C-08-governo-no-perfil.md) | Implementação e dados (muda o aplicativo) | C-07 mesclada |
 | C-10 | [Minerais críticos e semicondutores](C-10-minerais-criticos.md) | Pesquisa na web (meta 1.0) | — |
 | C-11 | [Dados mais recentes de Brasil, EUA, China e Europa](C-11-dados-recentes.md) | Pesquisa na web e script de coleta (meta 1.1) | — |
 | C-12 | [O que passa em cada rota de comércio](C-12-produtos-nas-rotas.md) | Pesquisa de fonte e script de coleta (meta 1.2) | — |
 | C-13 | [Conflitos em detalhe: série, partes e manchas](C-13-conflitos-detalhe.md) | Pesquisa de fonte e script de coleta (meta 1.2) | — |
+| C-14 | [Índice de busca universal](C-14-busca.md) | Implementação de módulo independente (meta 1.3) | — |
+| C-15 | [Recorte de países e posição](C-15-recorte.md) | Implementação de módulo independente (meta 1.3) | — |
+| C-16 | [Séries e variações dos cartões](C-16-series.md) | Implementação de módulo independente (meta 1.3) | — |
+| C-27 | [Legenda sem sobreposição no computador](C-27-legenda.md) | Implementação de interface (muda o aplicativo; meta 1.3) | — |
+| C-28 | [Painéis ajustáveis e modo de globo ampliado](C-28-paineis.md) | Implementação de interface (muda o aplicativo; meta 1.3) | C-27 e A-50 mescladas |
+| C-29 | [Celular com legenda expansível e cartão deslizável](C-29-celular-cartao.md) | Implementação de interface (muda o aplicativo; meta 1.3) | A-61, C-27, A-55 e C-28 mescladas |
+| C-30 | [Consistência visual nos dois temas](C-30-consistencia-visual.md) | Implementação de interface (muda o aplicativo; meta 1.3) | C-28 e C-29 mescladas |
+| C-31 | [Homologação técnica de acessibilidade e desempenho](C-31-homologacao.md) | Verificação e correções de interface (muda o aplicativo; meta 1.3) | A-51, A-52, A-54, A-56, A-58 e C-30 mescladas |
+| C-08 | [Forma de governo e eleições no perfil](C-08-governo-no-perfil.md) | Implementação e dados (muda o aplicativo; fora do plano 1.3 a 2.0, fica depois das tarefas dele) | C-07 e C-31 mescladas |
+
+Na coluna "Depende de", `A-NN mesclada` é um item do loop do Claude: vale quando o pull request `A-NN · ...` aparece em `gh pr list --state merged`.
+
+As tarefas C-14 em diante vêm do plano das versões 1.3 a 2.0 (`docs/plano-1.3-a-2.0.md`). Enquanto o plano corre, o Claude revisa e mescla os pull requests dessas tarefas (exceção temporária registrada no topo do `BACKLOG.md`); o Codex continua sem mesclar. As tarefas C-17 a C-26 ganham arquivo aqui na abertura da versão de cada uma.
 
 A situação de cada tarefa é acompanhada na seção "Com o Codex" do `BACKLOG.md`, que o Claude atualiza quando um PR do Codex é mesclado.
 
