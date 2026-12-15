@@ -37,13 +37,6 @@ Adaptar sugerir, abrirLista e escolher ao índice do Codex. Combinar países, ca
 - [ ] Carregamento tardio de roteiros atualiza o índice sem apagar a consulta. Duplicatas são eliminadas por tipo e ID.
 - [ ] Setas, Enter e Esc preservam o foco. Termo inexistente, acentos e texto com caracteres especiais têm resposta segura. O seletor do comparador continua restrito a países.
 
-### A-55 · Indicador escolhido em primeiro lugar
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
-Em perfilHTML, compararHTML, cartaoHTML e paisCelularHTML, começar com a camada atual. Mostrar posição e valor no mesmo contexto. Se o ranking tiver outra métrica, exibir também seu nome sem substituir a camada.
-- [ ] Em inflação, Brasil e EUA, a primeira comparação é inflação, com período e fonte por país. Ao voltar ao PIB, o destaque acompanha a troca sem duplicar linha.
-- [ ] No perfil, a taxa recente e a base usada no ranking ficam identificadas separadamente. Não usar valor mensal para justificar posição anual.
-- [ ] Para religião, lista de minerais, mapa sem indicador e dado ausente, mostrar distribuição, situação da lista ou resumo conforme o caso, sem classificação artificial.
-
 ### A-56 · Ranking restrito ao bloco selecionado
 - **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** 1.3
 Aplicar os membros plenos de BLOCOS ao conjunto usado por rankingHTML, ordemRanking e posicaoTexto. Oferecer “Bloco / Mundo” e distinguir o recorte do destaque cartográfico.
@@ -136,6 +129,18 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-55 · Indicador escolhido em primeiro lugar
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
+Em perfilHTML, compararHTML, cartaoHTML e paisCelularHTML, começar com a camada atual. Mostrar posição e valor no mesmo contexto. Se o ranking tiver outra métrica, exibir também seu nome sem substituir a camada.
+- [x] Em inflação, Brasil e EUA, a primeira comparação é inflação, com período e fonte por país. Ao voltar ao PIB, o destaque acompanha a troca sem duplicar linha.
+- [x] No perfil, a taxa recente e a base usada no ranking ficam identificadas separadamente. Não usar valor mensal para justificar posição anual.
+- [x] Para religião, lista de minerais, mapa sem indicador e dado ausente, mostrar distribuição, situação da lista ou resumo conforme o caso, sem classificação artificial.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/83
+- **Resumo:** O perfil, o comparador e o cartão do país começam pelo indicador que está no mapa, com valor, ano, fonte e posição juntos, e deixam claro quando o número mais recente não é o que ordena o ranking.
+- **Como testar:** Escolher Inflação e abrir o Brasil (bloco "No mapa" com a base anual e o dado recente separados); aba Comparar com os EUA e trocar para PIB nominal; Religião, Lítio · mineração, Mapa (sem indicador) e Cuba em Inflação; no celular, tocar num país no globo.
+- **Feito por:** Claude Opus 5.5 (dev-m); revisão do Claude Sonnet 5.5 (revisor)
+- **Mesclado:** PR 83 mesclado em 2026-12-14 pela orquestradora (exceção temporária do plano 1.3 a 2.0)
 
 ### A-52 · Entrada limpa com controle de movimento
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** 1.3
