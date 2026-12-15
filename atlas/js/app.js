@@ -394,9 +394,9 @@
   const layerById = Object.fromEntries(LAYERS.map(L => [L.id, L]));
 
   const OVERLAYS = [
-    { id: 'conf', nome: 'Zonas de conflito', sw: `<i class="swatch" style="background:${STATUS.critical}"></i>` },
-    { id: 'flux', nome: 'Rotas de comércio', sw: '<i class="swatch line"></i>' },
-    { id: 'garg', nome: 'Gargalos marítimos', sw: '<i class="swatch ring"></i>' },
+    { id: 'conf', nome: 'Zonas de conflito', curto: 'Conflitos', sw: `<i class="swatch" style="background:${STATUS.critical}"></i>` },
+    { id: 'flux', nome: 'Rotas de comércio', curto: 'Comércio', sw: '<i class="swatch line"></i>' },
+    { id: 'garg', nome: 'Gargalos marítimos', curto: 'Gargalos', sw: '<i class="swatch ring"></i>' },
   ];
 
   /* Blocos e alianças (membros plenos, curadoria em data/manual.json) */
@@ -418,8 +418,8 @@
     hover: null,
     tab: 'perfil',
     cmp: null,          // a2 do país B
-    show: marcadoresPadrao(),
-    spin: !reduceMotion,
+    show: marcadoresPadrao(),   // o applyHash da carga troca pelo do link (ou por nenhum, na visita sem estado)
+    spin: false,                // o globo nunca começa girando (A-52): o botão Girar liga
     confLista: false,   // lista "Conflitos" aberta no painel das camadas (não entra no link)
     confCheio: null,    // celular: id do conflito com o cartão aberto por inteiro (link: detalhe=1)
     rkTodos: false,     // ranking expandido (não entra no link)
@@ -785,7 +785,7 @@
       .arcStroke(f => 0.16 + Math.sqrt(f.v / arcMax) * 0.75)
       .arcAltitudeAutoScale(escalaArco)
       .arcDashLength(0.55).arcDashGap(0.18)
-      .arcDashAnimateTime(reduceMotion ? 0 : 3200)
+      .arcDashAnimateTime(tempoDasRotas())
       .arcsTransitionDuration(0)
       // zonas de conflito. O clique nelas é tratado em ouvirToqueNoGlobo().
       // O anel das guerras sai do disco, abre em ~3,5 s e some; o próximo só vem uns 6 s depois.
@@ -1046,7 +1046,34 @@
     el.addEventListener('pointerleave', esconder);
   }
 
+  /* Pausa da animação das rotas (A-52): só na memória da página, fora do link e do armazenamento.
+     Com o tempo 0 o globe.gl deixa de andar com os traços dos arcos que já estão no globo (não os redesenha);
+     como é uma propriedade do globo, os arcos novos (outra camada, país, marcadores) também nascem parados.
+     Com "reduzir movimento" as rotas já nascem paradas e o botão de pausa não aparece. */
+  let rotasPausadas = false;
+  const tempoDasRotas = () => reduceMotion || rotasPausadas ? 0 : 3200;
+  function pausarRotas(v) {
+    rotasPausadas = !!v;
+    if (globe) globe.arcDashAnimateTime(tempoDasRotas());
+    syncAtalhos();
+  }
+  // Atalhos dos marcadores (barra do topo no computador, tela Globo no celular): só o estado muda, os botões ficam
+  // (o foco do teclado não se perde). O desenho é feito uma vez, no fim do arquivo.
+  function syncAtalhos() {
+    const box = $('#atalhos');
+    if (!box) return;
+    box.querySelectorAll('[data-atalho]').forEach(b => b.setAttribute('aria-pressed', String(!!state.show[b.dataset.atalho])));
+    const pausa = $('#btn-rotas');
+    if (pausa) {
+      // só com arcos no globo (rotas ligadas ou uma rota aberta) e sem "reduzir movimento"
+      const mostrar = !reduceMotion && (state.show.flux || !!state.rota);
+      if (!mostrar && pausa === document.activeElement) box.querySelector('[data-atalho="flux"]')?.focus({ preventScroll: true });
+      pausa.hidden = !mostrar;
+      pausa.setAttribute('aria-pressed', String(rotasPausadas));
+    }
+  }
   function updateArcs() {
+    syncAtalhos();
     if (!globe) return;
     const arcs = arcsNow();
     arcMax = Math.max(1e-9, ...arcs.map(a => a.v));
@@ -1271,6 +1298,7 @@
     $('#conf-lista').innerHTML = confListaHTML();
     syncGrupoFixo('marcadores', `${OVERLAYS.filter(o => state.show[o.id]).length} de ${OVERLAYS.length} ligados`);
     syncGrupoFixo('config');
+    syncAtalhos();
     // o foco do teclado continua no mesmo botão depois do redesenho
     // (se o grupo dele fechou sozinho, o foco vai para o cabeçalho do grupo, para não se perder)
     if (foco) {
@@ -2514,6 +2542,7 @@
       observarGlobo.observe($('#legend'));
       observarGlobo.observe($('#mobile-nav'));
       observarGlobo.observe($('#mobile-cartao'));
+      observarGlobo.observe($('#atalhos'));   // a pausa das rotas aparece e some: a altura dos atalhos muda
     }
     fontesDesktopAbertas = !$('#fontes').hidden;
     historiasDesktopAbertas = !$('#historias').hidden;
@@ -2523,6 +2552,8 @@
     lista.removeAttribute('style');
     // Aparência: no celular fica na tela Mais, com as outras preferências de exibição (Girar); a cópia do topo de Camadas é criada acima
     $('#topbar').append($('#aparencia-box'));
+    // atalhos dos marcadores: no celular ficam sobre o globo, logo abaixo da legenda (a barra do topo vira a tela Mais)
+    $('#legend').after($('#atalhos'));
   }
 
   /* Põe a página no arranjo da largura atual (celular ou computador), só quando ele mudou.
@@ -2539,6 +2570,7 @@
       $('#left .brand').after(campo.closest('.search'));
       $('#left').after(lista);
       $('#grupo-config').append($('#aparencia-box'));   // de volta ao grupo Configurações
+      $('#topbar').append($('#atalhos'));   // de volta à barra do topo, depois de Visão inicial
       delete document.body.dataset.tela;
       if (rolarPendente) rolarAteCamada();
       $('#fontes').hidden = !fontesDesktopAbertas;
@@ -2616,7 +2648,16 @@
   }
 
   // Centraliza o globo na faixa livre entre a legenda e a barra (ou o cartão do país), ou acima da apresentação.
+  // Celular: os atalhos dos marcadores ficam logo abaixo da legenda, que muda de altura com a camada.
+  function posAtalhos() {
+    const box = $('#atalhos');
+    if (!box) return;
+    if (!mobile.matches) { box.style.top = ''; return; }
+    const lg = $('#legend').getBoundingClientRect();
+    if (lg.height) box.style.top = Math.round(lg.bottom + 6) + 'px';
+  }
   function layoutGlobe() {
+    posAtalhos();
     if (!globe) return;
     // Painéis em tela cheia cobrem o mapa. Poupa renderização até voltar ou apresentar.
     if (mobile.matches && tela !== 'globo' && !ap) {
@@ -2626,7 +2667,9 @@
     let y = 0;
     if (ap) y = Math.round($('#apres').getBoundingClientRect().top / 2 - innerHeight / 2);
     else if (mobile.matches) {
-      const topo = $('#legend').getBoundingClientRect().bottom;
+      // a faixa livre começa embaixo dos atalhos (que ficam embaixo da legenda)
+      const at = $('#atalhos').getBoundingClientRect();
+      const topo = at.height ? at.bottom : $('#legend').getBoundingClientRect().bottom;
       const cartao = $('#mobile-cartao');
       const base = (cartao && cartao.offsetHeight ? cartao : $('#mobile-nav'))?.getBoundingClientRect().top ?? innerHeight;
       y = Math.round((topo + base) / 2 - innerHeight / 2);
@@ -3053,15 +3096,19 @@
     if (state.bloco) q.push('bloco=' + state.bloco);
     if (p && state.tab !== 'perfil' && (mobile.matches || state.tab === 'comparar')) { q.push('aba=' + state.tab); if (state.tab === 'comparar' && state.cmp) q.push('vs=' + state.cmp); }
     const sem = OVERLAYS.filter(o => !state.show[o.id]).map(o => o.id);
-    // O padrão dos marcadores depende da largura (celular: só conflitos; computador: todos), então o link sempre diz
-    // quais valem ("nenhum" = todos ligados): assim ele abre igual nos dois aparelhos.
-    q.push('sem=' + (sem.length ? sem.join(',') : 'nenhum'));
+    const fim = [];
     const rota = mobile.matches ? tela : telaDoDesktop;
     const territorio = mobile.matches ? state.sel && !p && state.sel.nome : territorioDesktop;
     // Com país, "tela=globo" é o cartão do país: sem ela, #pais=BR continua abrindo a página do país.
-    if (rota && (rota !== 'globo' || p || territorio)) q.push('tela=' + rota);
-    if ((rota === 'pais' || rota === 'globo') && territorio) q.push('territorio=' + encodeURIComponent(territorio));
-    return q.length ? '#' + q.join('&') : '';
+    if (rota && (rota !== 'globo' || p || territorio)) fim.push('tela=' + rota);
+    if ((rota === 'pais' || rota === 'globo') && territorio) fim.push('territorio=' + encodeURIComponent(territorio));
+    // Visão limpa (A-52: camada padrão, nada aberto, nenhum marcador; no celular, a tela Globo sem cartão): endereço sem #.
+    // É o que a visita sem estado abre, então o link vale igual nas duas larguras.
+    if (!q.length && !fim.length && sem.length === OVERLAYS.length) return '';
+    // Fora dela, o padrão dos marcadores dos links antigos depende da largura (celular: só conflitos; computador: todos),
+    // então o link sempre diz quais valem ("nenhum" = todos ligados): assim ele abre igual nos dois aparelhos.
+    q.push('sem=' + (sem.length ? sem.join(',') : 'nenhum'), ...fim);
+    return '#' + q.join('&');
   }
   const urlDe = h => h || location.pathname + location.search;
   // Cada mudança vira uma entrada no histórico: voltar/avançar do navegador desfazem e refazem.
@@ -3099,9 +3146,11 @@
     const cartaoAntes = cartaoAberto();
     const vs = (q.get('vs') || '').toUpperCase();
     const camada = q.get('camada');
-    // Com "sem" no link (mesmo "nenhum"), vale ao pé da letra em qualquer largura; sem ele, vale o padrão da largura.
+    // Com "sem" no link (mesmo "nenhum"), vale ao pé da letra em qualquer largura (valor desconhecido na lista é ignorado).
+    // Sem ele: endereço sem estado nenhum é a visão limpa (A-52, nenhum marcador); link antigo com estado vale o padrão da largura.
     const sem = q.has('sem') ? q.get('sem').split(',') : null;
-    const padrao = marcadoresPadrao();
+    const semEstado = ![...q.keys()].length;
+    const padrao = semEstado ? Object.fromEntries(OVERLAYS.map(o => [o.id, false])) : marcadoresPadrao();
     // história do link: abre por cima do estado acima quando o globo estiver pronto
     const historia = NOME_ROTEIRO.test(q.get('historia') || '') ? q.get('historia') : null;
     restaurando = true;
@@ -3230,13 +3279,26 @@
         setLayer(outra.id);
       } else { trocaPelaLista = true; renderLeft(); }
       if (!mobile.matches) $(`#left [data-etapa="${etapaPref}"]`)?.focus();   // o painel foi redesenhado: o foco volta ao botão
-    } else {
-      state.show[b.dataset.overlay] = !state.show[b.dataset.overlay];
-      // desligar as zonas fecha o painel da zona aberta
-      if (!state.show.conf && state.conflito) { state.conflito = null; state.confCheio = null; zonaVoada = null; repaint(); renderRight(); }
-      renderLeft(); renderLegend(); updateOverlays();
-      syncHash();
-    }
+    } else alternarMarcador(b.dataset.overlay);
+  });
+  // Liga ou desliga um marcador sem mexer na camada. Um caminho só para a chave do grupo Marcadores e para os atalhos.
+  function alternarMarcador(id) {
+    if (!OVERLAYS.some(o => o.id === id)) return;
+    state.show[id] = !state.show[id];
+    // desligar as zonas fecha o painel da zona aberta
+    if (!state.show.conf && state.conflito) { state.conflito = null; state.confCheio = null; zonaVoada = null; repaint(); renderRight(); }
+    renderLeft(); renderLegend(); updateOverlays();
+    syncHash();
+  }
+  // ✓ e borda/fundo marcam o ligado (não só a cor); o sinal de cada marcador é o mesmo das chaves do grupo Marcadores
+  $('#atalhos').innerHTML = OVERLAYS.map(o => `<button type="button" class="atalho" data-atalho="${o.id}" aria-pressed="${!!state.show[o.id]}">`
+      + `<i class="atalho-marca" aria-hidden="true">✓</i>${esc(o.curto)}${o.sw}</button>`).join('')
+    + '<button type="button" id="btn-rotas" class="atalho atalho-pausa" aria-pressed="false" title="Para o movimento das setas das rotas; os traços continuam no globo" hidden>'
+    + '<i class="atalho-marca" aria-hidden="true">✓</i>Pausar rotas</button>';
+  $('#atalhos').addEventListener('click', e => {
+    const b = e.target.closest('[data-atalho]');
+    if (b) alternarMarcador(b.dataset.atalho);
+    else if (e.target.closest('#btn-rotas')) pausarRotas(!rotasPausadas);
   });
   $('#legend').addEventListener('click', () => {
     if (mobile.matches) irTela('camadas');
@@ -3384,10 +3446,45 @@
     const b = e.target.closest('[data-aparencia]');
     if (b) setAparencia(b.dataset.aparencia);
   });
+  // "Visão geral": só fecha o que está aberto (país, zona, rota) e afasta a câmera; camada e marcadores ficam.
   $('#btn-reset').addEventListener('click', () => {
     if (mobile.matches) mostrarTela('globo');
     select(null);
     if (globe) globe.pointOfView(home(), 900);
+  });
+  /* "Visão inicial" (A-52): a visão da visita sem estado. PIB nominal, nenhum marcador, sem giro, sem país, zona, rota ou
+     bloco, ranking seguindo a camada, câmera na posição inicial; no celular, a tela Globo. Uma entrada só no histórico
+     (Voltar desfaz). Não toca no armazenamento do aparelho (tema) nem na pausa das rotas. */
+  function visaoInicial() {
+    if (ap) return;
+    cmpEscolhendo = null;
+    restaurando = true;   // um syncHash só, no fim
+    try {
+      state.layer = LAYER_PADRAO; state.rk = null; state.rkTodos = false;
+      state.bloco = null; $('#bloco').value = '';
+      OVERLAYS.forEach(o => { state.show[o.id] = false; });
+      state.tab = 'perfil'; state.cmp = null;
+      if (mobile.matches) mostrarTela('globo');
+      select(null);   // fecha país, território, zona e rota
+      state.conflito = null; state.confCheio = null; zonaVoada = null;
+      state.rota = null; rotaVoada = null;
+      state.confLista = false;   // a lista de conflitos do painel recolhe junto
+      renderLeft(); renderLegend(); renderRight(); repaint(); updateOverlays();
+    } finally { restaurando = false; }
+    // "nada aberto" vale também para Fontes e Histórias (no celular elas são telas, e a tela já voltou para o Globo)
+    if (!mobile.matches) {
+      $('#fontes').hidden = true; $('#btn-fontes').setAttribute('aria-pressed', 'false');
+      alternarHistorias(false);
+    }
+    setSpin(false);
+    if (globe) globe.pointOfView(home(), 900);
+    syncHash();
+  }
+  $('#btn-inicio').addEventListener('click', () => {
+    const doMais = mobile.matches && $('#topbar').contains(document.activeElement);
+    visaoInicial();
+    // no celular o botão fica na tela Mais, que some: o foco vai para a aba Globo
+    if (doMais) $('#mobile-nav [aria-current]')?.focus({ preventScroll: true });
   });
   $('#btn-fontes').addEventListener('click', e => {
     if (mobile.matches) { irTela('fontes'); return; }
@@ -3641,8 +3738,11 @@
   }
 
   // O link da história é o link de antes com historia=<nome> no fim.
-  const semHistoria = h => { const q = h.replace(/^#/, '').split('&').filter(x => x && !x.startsWith('historia=')); return q.length ? '#' + q.join('&') : ''; };
-  const comHistoria = (h, nome) => { const b = semHistoria(h); return `${b || '#'}${b ? '&' : ''}historia=${nome}`; };
+  // A visão limpa não tem # (hashNow); com a história, ela vira sem=<todos>, para o link da história não cair no padrão
+  // dos links antigos (marcadores da largura). Ao tirar a história, volta a ser o endereço sem #.
+  const SEM_TODOS = 'sem=' + OVERLAYS.map(o => o.id).join(',');
+  const semHistoria = h => { const q = h.replace(/^#/, '').split('&').filter(x => x && !x.startsWith('historia=')); return q.length && !(q.length === 1 && q[0] === SEM_TODOS) ? '#' + q.join('&') : ''; };
+  const comHistoria = (h, nome) => `#${semHistoria(h).slice(1) || SEM_TODOS}&historia=${nome}`;
 
   async function apresentar(nome) {
     if (ap || apCarregando) return false;
@@ -3877,6 +3977,14 @@
   applyHash();   // camada, marcadores, país e tela do link já valem para a primeira pintura
   mobile.addEventListener('change', ajustarLargura);
   $('#btn-spin').setAttribute('aria-pressed', String(state.spin));
+  // Computador: a barra do topo pode ocupar duas linhas (atalhos dos marcadores); Fontes e Histórias abrem logo abaixo dela.
+  const medirTopo = () => {
+    if (mobile.matches) return;
+    const b = $('#topbar').getBoundingClientRect().bottom;
+    if (b) document.documentElement.style.setProperty('--topbar-base', Math.round(b + 8) + 'px');
+  };
+  new ResizeObserver(medirTopo).observe($('#topbar'));
+  mobile.addEventListener('change', medirTopo);
   initGlobe().catch(err => {
     console.error(err);
     const el = $('#loading');
