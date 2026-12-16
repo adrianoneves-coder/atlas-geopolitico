@@ -26,17 +26,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-90 · Jogo: sequência, passaporte e revisão
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
-O progresso de quem joga, guardado no aparelho: dias seguidos, carimbos por país e os erros que voltam.
-- [ ] Depende de A-88 na main.
-- [ ] Depende de A-89 na main.
-- [ ] Sequência: dias seguidos com o país do dia ou uma missão feita, mostrada em Hoje. Com o relógio simulado: o dia seguinte soma, pular um dia zera, duas atividades no mesmo dia contam uma.
-- [ ] Passaporte: o país ganha carimbo quando a pessoa acerta o país do dia ou um número de desafios sobre ele, e a tela diz qual é esse número. A aba Passaporte mostra os carimbos por região, com a contagem.
-- [ ] Revisão: desafio errado volta no fim da missão e de novo no dia seguinte, em Hoje, e sai da lista quando a pessoa acerta.
-- [ ] A tela diz que tudo fica só neste aparelho. "Apagar meu progresso" pede confirmação em dois passos e remove só a chave `atlas.jogo`. Dado inválido e gravação negada dão aviso, sem quebrar.
-- [ ] Fechar e reabrir o navegador mantém sequência, passaporte e revisão, e Hoje mostra a próxima missão a fazer.
-
 ### A-91 · Jogo: ligar origem e destino e certo ou errado no mapa
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
 Os dois tipos de desafio que faltam, no motor da A-88.
@@ -111,9 +100,11 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 ## Ideias
 
+- **Jogo: regras do progresso para rever com o uso** (A-90, 2026-12-15). São 2 acertos de primeira para o carimbo, e a missão 1 sozinha já carimba o Brasil; a revisão do dia não conta para a sequência nem para o carimbo; acertar na volta do fim da missão não tira o desafio da revisão do dia seguinte.
+- **Jogo: a limpeza da fila de revisão baixa o roteiro de todas as missões prontas ao abrir a página** (A-90). Hoje é uma missão só; com a trilha inteira pronta, vale baixar só os roteiros que a fila cita.
+
 - **Registrar em `meta.fontes` as fontes de região, centro e contorno dos países** (A-89, 2026-12-15). A coleta usa o pacote world-countries (região e centro) e o world-atlas (contorno), mas a lista de fontes dos dados não cita nenhum dos dois; o país do dia cita as duas por conta própria.
 - **País do dia: pista de blocos cedo demais e dado de renda antigo** (A-89). Ser do G7, do Mercosul ou da União Europeia entrega muito na segunda pista; Cuba e Síria entram com PIB por pessoa de 2020 e 2022. Decidir com o uso se a ordem muda e se há limite de ano.
-- **Jogo: progresso com duas abas abertas** (A-89). O estado do jogo é lido uma vez por aba; o país do dia já ouve a outra aba, mas as próximas seções (sequência, passaporte) vão precisar do mesmo cuidado, de preferência dentro de `estado.js`.
 
 - **Camada de autossuficiência em petróleo e gás usa produção de 2016 em 42 dos 77 países** (achado da revisão da A-88, 2026-12-15). O perfil avisa o ano, mas o mapa pinta o país como se o dado fosse atual; Israel, por exemplo, aparece quase no equilíbrio com produção de gás de antes dos campos novos. No jogo esses países já contam como "sem dado". Decidir se a camada do Atlas deve marcar ou tirar esses países.
 - **Jogo: desafio de tocar no ponto para quem não enxerga o globo** (A-88). A lista do teclado mostra "Ponto 1 a 8" sem nomes para não entregar a resposta, então quem usa leitor de tela não tem como responder com sentido. Decidir a alternativa (por exemplo, descrever cada ponto pela região) junto com o guia e o visual.
@@ -160,6 +151,22 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-90 · Jogo: sequência, passaporte e revisão
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
+O progresso de quem joga, guardado no aparelho: dias seguidos, carimbos por país e os erros que voltam.
+- [x] Depende de A-88 na main.
+- [x] Depende de A-89 na main.
+- [x] Sequência: dias seguidos com o país do dia ou uma missão feita, mostrada em Hoje. Com o relógio simulado: o dia seguinte soma, pular um dia zera, duas atividades no mesmo dia contam uma.
+- [x] Passaporte: o país ganha carimbo quando a pessoa acerta o país do dia ou um número de desafios sobre ele, e a tela diz qual é esse número. A aba Passaporte mostra os carimbos por região, com a contagem.
+- [x] Revisão: desafio errado volta no fim da missão e de novo no dia seguinte, em Hoje, e sai da lista quando a pessoa acerta.
+- [x] A tela diz que tudo fica só neste aparelho. "Apagar meu progresso" pede confirmação em dois passos e remove só a chave `atlas.jogo`. Dado inválido e gravação negada dão aviso, sem quebrar.
+- [x] Fechar e reabrir o navegador mantém sequência, passaporte e revisão, e Hoje mostra a próxima missão a fazer.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/96
+- **Resumo:** O jogo passa a guardar o progresso no aparelho: dias seguidos em Hoje, carimbo por país no Passaporte (país do dia ou 2 desafios acertados de primeira), revisão dos erros a partir do dia seguinte, próxima missão em Hoje e "Apagar meu progresso" em dois passos. Duas abas abertas não se sobrescrevem mais.
+- **Como testar:** No preview, com o relógio simulado (só em localhost): /jogo/?relogio=2026-12-15T12:00:00-03:00#hoje, jogar o país do dia e a missão 1 errando um desafio; depois ?relogio=2026-12-16T12:00:00-03:00#hoje para ver o aviso da sequência e o cartão Revisão; ?relogio=2026-12-19... zera. Aba Passaporte: carimbos por região e "Apagar meu progresso". `node atlas/tools/testar-jogo-progresso.mjs` roda os testes.
+- **Feito por:** Claude Opus 5.5 (dev-m), com correções da orquestradora (Claude Fable 5.2); revisão do Claude Sonnet 5.5 (revisor): nenhum defeito que bloqueasse, dois menores sobre duas abas abertas, corrigidos
+- **Mesclado:** PR 96 mesclado em 2026-12-15 pela orquestradora (exceção do jogo)
 
 ### A-89 · Jogo: país do dia
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
