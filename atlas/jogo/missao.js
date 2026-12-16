@@ -266,7 +266,7 @@
       grupos.map(g => el('div', { class: 'fonte-grupo' },
         el('h4', { text: g.nome }),
         el('p', { class: 'miudo', text: g.unidade }),
-        el('ul', null, g.itens.map(i => el('li', { text: `${i.rotulo}: ${i.texto} (${i.ano}${i.obs ? `; ${i.obs}` : ''})` }))),
+        el('ul', null, g.itens.map(i => el('li', { text: `${i.rotulo}: ${i.texto} (${i.obs || i.ano})` }))),
         el('p', null, 'Fonte: ', linkDaFonte(g.fonte)))),
       fonteDosMarcadores && el('div', { class: 'fonte-grupo' },
         el('h4', { text: 'Posição dos pontos no globo' }),
@@ -398,7 +398,7 @@
       const n = Regras.numeroDe(D, a2, passo.campo);
       if (n.erro) return (Jogo.paises.porA2(a2) || {}).nome || a2;
       numeros.push(n);
-      return `${n.rotulo}, que ${n.frase} (${n.ano})`;
+      return `${n.rotulo}, que ${n.frase} (${n.obs || n.ano})`;
     };
     if (passo.tipo === 'ponto') {
       linhas.push({ estado: r.certo ? 'certo' : 'errado', texto: `Sua resposta: ${nomeDoPonto(r.marcador)}.` });

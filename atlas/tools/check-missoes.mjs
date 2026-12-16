@@ -66,7 +66,7 @@ export async function conferirMissoes(ATLAS, pasta = PASTA_MISSOES) {
 // A resposta calculada de cada desafio, em texto, para conferir contra o Atlas.
 function linhasDeResposta(missao, ATLAS) {
   const nome = a2 => (ATLAS.paises.find(p => p.a2 === a2) || {}).nome || a2;
-  const n = (a2, campo) => { const x = regras.numeroDe(ATLAS, a2, campo); return x.erro ? x.erro : `${x.rotulo}: ${x.texto} (${x.ano}${x.obs ? `; ${x.obs}` : ''})`; };
+  const n = (a2, campo) => { const x = regras.numeroDe(ATLAS, a2, campo); return x.erro ? x.erro : `${x.rotulo}: ${x.texto} (${x.obs || x.ano})`; };
   const l = [`${missao.id} · ${missao.titulo} (${missao.historias} histórias, ${missao.desafios} desafios)`];
   missao.passos.forEach((p, i) => {
     const cab = `  ${i + 1}. ${p.tipo} "${p.id}"`;

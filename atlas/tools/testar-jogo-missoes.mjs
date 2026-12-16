@@ -83,6 +83,13 @@ const passo = (r, id) => r.passos.find(p => p.id === id);
   assert.equal(n('BB', 'comb.saldo').texto, '−US$ 20 bi');
   assert.equal(n('BB', 'comb.saldo').ano, '2023');
   assert.equal(n('AA', 'comb.saldo').texto, '+US$ 50 bi');
+  // a participação de um ano aplicada ao total de outro aparece por extenso; com os anos iguais, só o ano
+  const obsDoSaldo = regras.CAMPOS['comb.saldo'].obs;
+  assert.equal(obsDoSaldo({ ano: { comb: 2023, exp: 2025, imp: 2025 } }), 'participação de 2023 sobre o comércio de 2025');
+  assert.equal(obsDoSaldo({ ano: { comb: 2023, exp: 2024, imp: 2025 } }), 'participação de 2023 sobre o comércio de 2024 a 2025');
+  assert.equal(obsDoSaldo({ ano: { comb: 2025, exp: 2025, imp: 2025 } }), null);
+  assert.equal(obsDoSaldo({ ano: { comb: 2025 } }), null);
+  assert.equal(n('BB', 'comb.saldo').obs, null);
   assert.equal(n('AA', 'en.og').texto, '2 vezes o que consome');
   assert.equal(n('BB', 'en.og').texto, '50% do que consome');
   // produção antiga (pVelho) conta como "sem dado"; o consumo do mesmo país vale

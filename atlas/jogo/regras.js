@@ -79,6 +79,7 @@
  *   avaliarDesafio(passo, ATLAS) -> { certas, erradas, semDado } ou null
  *   resolverTexto(texto, ATLAS, contexto) -> { texto, numeros, problemas }
  *   numeroDe(ATLAS, a2, campo)   -> { rotulo, valor, texto, frase, ano, obs, ... } ou { erro }
+ *                                obs, quando existe, traz os anos por extenso e entra no lugar do ano na tela
  *   agruparNumeros(numeros, ATLAS) -> [{ campo, nome, unidade, fonte: { texto, url }, itens }]   ("de onde vem isso?")
  *   fonteDoCampo(ATLAS, campo), fonteDosMarcadores(ATLAS) -> { texto, url } tirados de ATLAS.meta.fontes, ou null
  *   vizinhas(indice, id) -> { trilha, missao, proxima } no index.json
@@ -170,11 +171,18 @@
     'en.gas.c': Object.freeze(fossil('gas', 'c', 'Consumo de gás natural', 'consome', 'gás natural')),
     'comb.saldo': Object.freeze({
       nome: 'Saldo comercial de combustíveis',
-      unidade: 'dólares por ano: exportações menos importações de petróleo, gás e carvão (estimativa)',
+      unidade: 'dólares por ano: exportações menos importações de combustíveis e produtos relacionados, como petróleo, gás e carvão (estimativa: a participação dos combustíveis no comércio, aplicada ao total de bens)',
       fonte: FONTE_COMBUSTIVEIS,
       ler: p => p && p.comb && num(p.comb.saldo) ? p.comb.saldo : null,
       ano: p => p && p.ano && num(p.ano.comb) ? p.ano.comb : null,
       velho: () => null,
+      // A estimativa aplica a participação de um ano ao total de bens, que pode ser de outro: aí o texto diz os dois.
+      obs: p => {
+        const totais = [p.ano.exp, p.ano.imp].filter(num);
+        if (!totais.length || totais.every(a => a === p.ano.comb)) return null;
+        const min = Math.min(...totais), max = Math.max(...totais);
+        return `participação de ${p.ano.comb} sobre o comércio de ${min === max ? min : min + ' a ' + max}`;
+      },
       fmt: usdSinal,
       frase: v => `tem saldo de ${usdSinal(v)} em combustíveis`,
     }),
