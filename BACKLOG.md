@@ -26,15 +26,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-91 · Jogo: ligar origem e destino e certo ou errado no mapa
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
-Os dois tipos de desafio que faltam, no motor da A-88.
-- [ ] Depende de A-88 na main.
-- [ ] Ligar origem e destino: a pessoa toca os pontos na ordem do caminho, o jogo desenha a linha, dá para desfazer o último ponto, e ordem errada mostra a explicação. A sequência certa é um fato de geografia registrado no roteiro com fonte pública, endereço e data de leitura.
-- [ ] Certo ou errado no mapa: uma afirmação, com a camada ligada como pista, e a resposta calculada dos dados.
-- [ ] O verificador das missões cobre os dois tipos, com um roteiro quebrado de teste para cada um.
-- [ ] Os dois tipos jogados em 375 × 812 e em 1280 × 720, por toque e por teclado, com acerto e erro em texto e ícone.
-
 ### A-92 · Jogo: trilha 1 completa, missões 2 a 5
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
 As quatro missões que faltam em "Petróleo e gargalos": A porta do Golfo, O caminho até a Ásia, O atalho e a volta, E o Brasil?
@@ -98,9 +89,12 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-31 · Homologação técnica de acessibilidade e desempenho (era a A-60, porte M, meta 1.3) — `codex/C-31-homologacao.md` — guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14
 - C-32 · Jogo: direção visual e personagem-guia — `codex/C-32-jogo-direcao-visual.md` — PR 90 mesclado em 2026-12-14 (revisado pela orquestradora sem achados; em 2026-12-15 o dono escolheu o tucano, com o nome Rumo). Ajuste da comemoração (asas recolhidas e sorriso discreto): PR 92 mesclado em 2026-12-15
 - C-33 · Jogo: abertura da primeira visita — `codex/C-33-jogo-abertura.md` — PR 93 mesclado em 2026-12-15 (conferido no navegador pela orquestradora, sem achados)
-- C-34 · Jogo: fatos com fonte para as missões 2 a 5 — `codex/C-34-fatos-trilha-petroleo.md` — livre (tarefa criada em 2026-12-15, PR 97; pedido P-0022 na caixa)
+- C-34 · Jogo: fatos com fonte para as missões 2 a 5 — `codex/C-34-fatos-trilha-petroleo.md` — PR 98 aberto (entrega avisada pelo pedido P-0023 em 2026-12-15; em revisão pela orquestradora)
 
 ## Ideias
+
+- **Correção: nome com "?" no globo da missão 1** (A-91, 2026-12-15). Quem erra o desafio do estreito tocando em Panamá, Bósforo ou Boa Esperança vê "Canal do Panam?", "B?sforo" ou "Cabo da Boa Esperan?a" no rótulo do globo: a fonte dos rótulos não tem letra acentuada. Os tipos novos já escrevem sem acento no globo (`noGlobo`, em `missao.js`); falta usar o mesmo no resultado do desafio de ponto. Porte P.
+- **Jogo: régua de 10% no certo ou errado com contagem** (A-91). O verificador recusa "mais de cem países compram mais do que vendem" porque 108 fica a menos de 10% de 100. Rever ao escrever as missões 2 a 5 se a régua deve valer para contagem contra número fixo.
 
 - **Jogo: regras do progresso para rever com o uso** (A-90, 2026-12-15). São 2 acertos de primeira para o carimbo, e a missão 1 sozinha já carimba o Brasil; a revisão do dia não conta para a sequência nem para o carimbo; acertar na volta do fim da missão não tira o desafio da revisão do dia seguinte.
 - **Jogo: a limpeza da fila de revisão baixa o roteiro de todas as missões prontas ao abrir a página** (A-90). Hoje é uma missão só; com a trilha inteira pronta, vale baixar só os roteiros que a fila cita.
@@ -153,6 +147,20 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-91 · Jogo: ligar origem e destino e certo ou errado no mapa
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
+Os dois tipos de desafio que faltam, no motor da A-88.
+- [x] Depende de A-88 na main.
+- [x] Ligar origem e destino: a pessoa toca os pontos na ordem do caminho, o jogo desenha a linha, dá para desfazer o último ponto, e ordem errada mostra a explicação. A sequência certa é um fato de geografia registrado no roteiro com fonte pública, endereço e data de leitura.
+- [x] Certo ou errado no mapa: uma afirmação, com a camada ligada como pista, e a resposta calculada dos dados.
+- [x] O verificador das missões cobre os dois tipos, com um roteiro quebrado de teste para cada um.
+- [x] Os dois tipos jogados em 375 × 812 e em 1280 × 720, por toque e por teclado, com acerto e erro em texto e ícone.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/99
+- **Resumo:** O motor de missão ganha os dois tipos de desafio que faltavam: ligar origem e destino (pontos tocados na ordem, linha no globo, desfazer, fonte obrigatória) e certo ou errado no mapa (frase decidida pelos dados, com camada de pista). O verificador cobre os dois. Nenhuma missão publicada muda.
+- **Como testar:** No preview: /jogo/#missao=demo-tipos (roteiro de demonstração, só em localhost). Rota certa: Ormuz, Bab el-Mandeb, Suez. Afirmações: Errado, Certo, Errado. `node atlas/tools/testar-jogo-missoes.mjs` roda os testes.
+- **Feito por:** Claude Opus 5.5 (dev-m), com ajustes da orquestradora (Claude Fable 5.2); revisão do Claude Sonnet 5.5 (revisor): nenhum defeito que bloqueasse, três pontos menores tratados
+- **Mesclado:** PR 99 mesclado em 2026-12-15 pela orquestradora (exceção do jogo)
 
 ### A-90 · Jogo: sequência, passaporte e revisão
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
