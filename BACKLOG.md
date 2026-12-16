@@ -79,7 +79,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-32 · Jogo: direção visual e personagem-guia — `codex/C-32-jogo-direcao-visual.md` — PR 90 mesclado em 2026-12-14 (revisado pela orquestradora sem achados; em 2026-12-15 o dono escolheu o tucano, com o nome Rumo). Ajuste da comemoração (asas recolhidas e sorriso discreto): PR 92 mesclado em 2026-12-15
 - C-33 · Jogo: abertura da primeira visita — `codex/C-33-jogo-abertura.md` — PR 93 mesclado em 2026-12-15 (conferido no navegador pela orquestradora, sem achados)
 - C-34 · Jogo: fatos com fonte para as missões 2 a 5 — `codex/C-34-fatos-trilha-petroleo.md` — PR 98 aberto (revisado pela orquestradora em 2026-12-15, sem achados que bloqueiem: 15 dos 31 fatos e 2 das 4 rotas conferidos nas fontes; pedido P-0023 fechado; espera a aprovação do dono)
-- C-35 · Licenças das fontes de dados: o que pode em produto pago — `codex/C-35-licencas-das-fontes.md` — livre (tarefa criada em 2026-12-15, PR 100; pedido P-0024 na caixa)
+- C-35 · Licenças das fontes de dados: o que pode em produto pago — `codex/C-35-licencas-das-fontes.md` — em andamento, PR 102 em rascunho (tarefa criada em 2026-12-15, PR 100; pedido P-0024 na caixa)
 
 ## Ideias
 
