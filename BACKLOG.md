@@ -26,14 +26,7 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-93 · Jogo: fim de trilha
-- **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** Jogo 1
-A tela que aparece ao terminar a missão 5, com as próximas trilhas fechadas e o botão "Quero a próxima trilha".
-- [ ] Depende de A-92 na main.
-- [ ] Depende de A-90 na main.
-- [ ] Terminar a missão 5 abre a conclusão da trilha, com o que a pessoa fez e as próximas trilhas (Guerra Fria, China, Brasil no mundo) mostradas como fechadas e em preparo.
-- [ ] "Quero a próxima trilha" diz a verdade: as próximas trilhas ainda não existem e não estão à venda. O toque fica guardado só no aparelho e nada é enviado. Nenhuma tela de pagamento ou de cadastro.
-- [ ] Conferido em 375 × 812 e em 1280 × 720, por toque e por teclado.
+_(nenhum item)_
 
 ## Bloqueadas
 
@@ -74,6 +67,9 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-37 · Jogo: versões leves das imagens do Rumo — `codex/C-37-imagens-leves-do-guia.md` — PR 106 aberto (revisado pela orquestradora em 2026-12-16, sem achados: cinco PNG de 128 px com transparência, de 23 a 25 KB; pedido P-0029 fechado; espera a aprovação do dono)
 
 ## Ideias
+
+- **Jogo: trocar as imagens do Rumo pelas versões leves** (depende do PR 106 da C-37 na main). No resultado dos desafios, no fim da missão e no fim da trilha, usar `guia-<pose>-128.png` no lugar das de 512 px. Porte P.
+- **Jogo: pendências menores do fim de trilha** (A-93, 2026-12-16). No celular é preciso rolar para chegar a "Quero a próxima trilha"; os nomes das próximas trilhas estão fixos no código e devem vir do índice quando existirem; com duas abas abertas, marcar o interesse pode redesenhar a tela e o aviso não ser lido pelo leitor de tela; o título pode ser lido duas vezes ao abrir.
 
 - **Jogo: fatos que ficaram fora da trilha 1 por falta de fonte aberta à conferência** (A-92, 2026-12-16). O nome do navio que bloqueou Suez em 2021 e Gibraltar na rota para a costa atlântica da Europa dependem de um PDF do governo britânico grande demais para a leitura automática; a largura de Ormuz e a dependência de Catar, Bahrein e Kuwait dependem de uma página da IEA com verificação anti-robô. Entram se o dono abrir as páginas e confirmar, ou com outra fonte aberta.
 - **Jogo: pista de mapa das afirmações de saldo** (A-92). O verificador não deixa pintar a própria condição da afirmação, então a pista destaca só os países com saldo muito grande e ajuda pouco. Rever: trocar a afirmação por comparação entre dois países, ou aceitar afirmação sem pista.
@@ -138,6 +134,20 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-93 · Jogo: fim de trilha
+- **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** Jogo 1
+A tela que aparece ao terminar a missão 5, com as próximas trilhas fechadas e o botão "Quero a próxima trilha".
+- [x] Depende de A-92 na main.
+- [x] Depende de A-90 na main.
+- [x] Terminar a missão 5 abre a conclusão da trilha, com o que a pessoa fez e as próximas trilhas (Guerra Fria, China, Brasil no mundo) mostradas como fechadas e em preparo.
+- [x] "Quero a próxima trilha" diz a verdade: as próximas trilhas ainda não existem e não estão à venda. O toque fica guardado só no aparelho e nada é enviado. Nenhuma tela de pagamento ou de cadastro.
+- [x] Conferido em 375 × 812 e em 1280 × 720, por toque e por teclado.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/108
+- **Resumo:** Tela de conclusão da trilha depois da missão 5: o que a pessoa fez, as próximas trilhas (Guerra Fria, China, Brasil no mundo) fechadas e em preparo, e o botão "Quero a próxima trilha", guardado só no aparelho. Nenhum pedido de rede, pagamento ou cadastro.
+- **Como testar:** No preview: com as quatro primeiras missões feitas, jogar a missão 5 e tocar em "Ver a conclusão da trilha"; ou abrir /jogo/#trilha=petroleo. `node atlas/tools/testar-jogo-fim-de-trilha.mjs` roda os testes.
+- **Feito por:** Claude Sonnet 5.5 (dev-p), com ajustes da orquestradora (Claude Fable 5.2); revisão do Claude Opus 5.5 (revisor): nenhum defeito que bloqueasse, dois casos de borda corrigidos
+- **Mesclado:** PR 108 mesclado em 2026-12-16 pela orquestradora (exceção do jogo)
 
 ### A-92 · Jogo: trilha 1 completa, missões 2 a 5
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
