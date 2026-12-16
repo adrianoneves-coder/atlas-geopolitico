@@ -68,6 +68,15 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 ## Ideias
 
+- **Retorno do dono depois de jogar a etapa 1** (chat, 2026-12-16). Ele não gostou do resultado: "eu quero que nosso jogo faça ou pelo menos deixe a sensação que a pessoa tá conhecendo o mundo sem sair de casa". As ideias abaixo, até "Central de Projetos", saíram dessa conversa e esperam a definição da próxima meta.
+- **Jogo: som de acerto e de erro** (dono, 2026-12-16). Com botão de silenciar e respeitando quem pede menos estímulo.
+- **Jogo: o lugar citado aparece no mapa** (dono, 2026-12-16). Toda história e toda explicação marcam no globo o lugar de que falam, e o cartão ganha um mapinha em miniatura, como em livro didático. Exemplo do dono: na missão 3, a história "Há outros caminhos" cita Sunda e Lombok e o globo não mostra onde ficam.
+- **Jogo: ver o lugar de perto** (dono, 2026-12-16). Tocar no lugar e ver uma foto ou uma imagem de perto, "igual do google maps", em vez de só o globo visto de cima. O Street View do Google exige chave e cobrança; levantar antes as fontes abertas (imagem de satélite, fotos com licença livre) e o que cada uma permite em produto pago.
+- **Jogo: animações ou vídeos sobre os temas** (dono, 2026-12-16). Animação feita no próprio globo (o navio cruzando o estreito, a rota se desenhando) ou vídeo real. Vídeo próprio custa produção; levantar o que existe com licença aberta.
+- **Aba Biblioteca** (dono, 2026-12-16). Uma aba com os vídeos e os conteúdos dos temas que o jogo aprofunda.
+- **Laboratório de formatos** (dono, 2026-12-16). Uma forma de experimentar um formato de jogo com conteúdo de mentira antes de construir tudo, para o dono validar cedo.
+- **Central de Projetos mais simples** (dono, 2026-12-16). O dono não consegue acompanhar o projeto pela Central nem sabe onde ela está. Refazer para mostrar a etapa em que estamos, o que falta, o que ele decide e onde testar.
+
 - **Jogo: trocar as imagens do Rumo pelas versões leves** (as imagens já estão na main, PR 106 da C-37). No resultado dos desafios, no fim da missão e no fim da trilha, usar `guia-<pose>-128.png` no lugar das de 512 px. Porte P.
 - **Jogo: pendências menores do fim de trilha** (A-93, 2026-12-16). No celular é preciso rolar para chegar a "Quero a próxima trilha"; os nomes das próximas trilhas estão fixos no código e devem vir do índice quando existirem; com duas abas abertas, marcar o interesse pode redesenhar a tela e o aviso não ser lido pelo leitor de tela; o título pode ser lido duas vezes ao abrir.
 
