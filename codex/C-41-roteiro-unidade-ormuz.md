@@ -40,7 +40,7 @@ Escreva também o que a cadeia **não** diz, em três a cinco linhas. Por exempl
 
 ### 2. Fatos novos
 
-Use primeiro os 31 fatos de `codex/entregas/C-34-fatos.json`. O que faltar para a cadeia você levanta e grava em `C-41-fatos.json`, no mesmo formato e com as mesmas regras de fonte de `codex/C-34-fatos-trilha-petroleo.md`: memória do modelo não é fonte, página aberta, termos de uso lidos, fonte que proíbe uso comercial não entra, verificação anti-robô não se contorna. No máximo doze fatos novos. O que eu sei que falta:
+Use primeiro os 31 fatos de `codex/entregas/C-34-fatos.json`. O que faltar para a cadeia você levanta e grava em `C-41-fatos.json`, no mesmo formato e com as mesmas regras de fonte de `codex/C-34-fatos-trilha-petroleo.md`: memória do modelo não é fonte, página aberta, verificação anti-robô não se contorna. **Uma regra da C-34 não vale aqui:** a licença da fonte não barra o fato. O dono decidiu em 2026-12-16 que o Atlas coleta o dado e o usa, sempre citando a fonte e o ano; registre em `uso_comercial` o que os termos dizem, para constar, e o fato entra do mesmo jeito. O que continua proibido é copiar texto longo, imagem ou tabela inteira de uma fonte. No máximo doze fatos novos. O que eu sei que falta:
 
 - quanto petróleo passa por Ormuz, em barris por dia, para comparar com a capacidade dos dois oleodutos;
 - dois ou três casos reais em que uma interrupção de oferta mexeu no preço do petróleo, com data, o que aconteceu e quanto o preço mudou, de fonte que publique a série ou o número;
