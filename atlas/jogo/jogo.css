@@ -188,7 +188,7 @@ button.primario:hover { background: #256abf; }
 
 /* na missão, o título do painel vira um rótulo pequeno: o espaço é do passo */
 /* No celular o nome da missão fica só para o leitor de tela: a folha é baixa e o espaço é do passo. */
-#painel #t-missao {
+#painel #t-missao, #painel #t-dia {
   font-size: 13px; font-weight: 600; color: var(--muted);
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
@@ -265,6 +265,42 @@ button.primario:hover { background: #256abf; }
   @keyframes entrar { from { opacity: 0; transform: translateY(6px); } }
 }
 
+/* ---------- país do dia (#dia): pistas, tentativas e resultado ---------- */
+#dia-corpo { align-self: stretch; }
+#dia-corpo [role="status"]:empty, #dia-andamento:empty { display: none; }
+.dia { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+#painel .dia-nota { color: var(--text); font-size: 14px; border-left: 3px solid var(--warning); padding-left: 10px; }
+.dia-pistas { list-style: none; padding: 0; display: grid; gap: 8px; }
+.dia-pista { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--hair); border-radius: 10px; }
+/* pista nova: borda mais forte e o selo "nova" (texto, não só cor) */
+.dia-pista.nova { border-color: var(--warning); }
+.dia-pista h4 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dia-pista ul { padding-left: 1.2em; display: grid; gap: 2px; color: var(--text-2); font-size: 14px; }
+.selo { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 6px; background: var(--warning); color: var(--bg); }
+.dia-contorno svg { display: block; width: 140px; height: 140px; }
+.dia-contorno path { fill: var(--cor-ponto); stroke: var(--text); stroke-width: 0.6; stroke-linejoin: round; }
+.dia-bandeira img { display: block; width: 160px; height: auto; border: 1px solid var(--border); border-radius: 4px; }
+#painel .dia-falta { font-size: 13px; color: var(--text-2); }
+.dia-tentativas li { align-items: center; }
+.dia-tentativas .seta { flex: 0 0 auto; margin-left: auto; font-size: 20px; line-height: 1; color: var(--text); }
+#painel .dia-alvo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dia-bandeira-mini { width: 48px; height: auto; border: 1px solid var(--border); border-radius: 3px; }
+.dia-fatos { padding-left: 1.2em; display: grid; gap: 3px; color: var(--text-2); }
+a.botao {
+  display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 16px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text); text-decoration: none;
+}
+a.botao:hover { background: rgba(255, 255, 255, 0.12); }
+/* atalho de teclado: fora do foco, só o leitor de tela o encontra */
+.atalho { align-self: flex-start; }
+.atalho:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dia-previa { margin: 0; display: grid; gap: 6px; }
+.dia-previa img { display: block; width: 100%; max-width: 240px; height: auto; border: 1px solid var(--border); border-radius: 10px; }
+/* celular em pé: durante o jogo a folha fica mais baixa, para sobrar globo acima da busca */
+@media (max-width: 900px) and (min-height: 521px) {
+  #painel.dia-jogando { max-height: min(40vh, 330px); }
+}
+
 /* lista de pontos do globo: só aparece com o foco do teclado, no alto da tela */
 #marcadores:focus-within {
   position: fixed; z-index: 30; top: 8px; left: 8px; right: 8px; max-height: 40vh; overflow-y: auto;
@@ -306,6 +342,6 @@ button.primario:hover { background: #256abf; }
     width: var(--coluna); max-height: calc(100% - var(--topo-altura) - 2 * var(--gap)); padding: 0;
   }
   #painel { max-height: none; --painel-respiro: 20px; }
-  #painel #t-missao { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+  #painel #t-missao, #painel #t-dia { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
   #marcadores:focus-within { top: calc(var(--topo-altura) + var(--gap)); left: calc(var(--coluna) + 2 * var(--gap)); right: auto; max-width: 520px; }
 }

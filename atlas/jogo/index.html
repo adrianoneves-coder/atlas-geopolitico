@@ -72,6 +72,12 @@
     <main id="painel" tabindex="-1">
       <section data-tela="hoje" aria-labelledby="t-hoje" hidden>
         <h2 id="t-hoje" tabindex="-1">Hoje</h2>
+        <div id="hoje-dia" class="cartao" hidden>
+          <h3>País do dia</h3>
+          <p id="hoje-dia-resumo"></p>
+          <p id="hoje-dia-miudo" class="miudo">Seis pistas, seis tentativas, um país igual para todo mundo.</p>
+          <button type="button" id="hoje-dia-abrir" class="primario">Jogar</button>
+        </div>
         <div id="hoje-missao" class="cartao" hidden>
           <h3 id="hoje-missao-titulo"></h3>
           <p id="hoje-missao-resumo"></p>
@@ -79,7 +85,13 @@
           <button type="button" id="hoje-missao-comecar" class="primario">Começar</button>
         </div>
         <p id="aviso-missao" role="status"></p>
-        <p>O país do dia chega numa próxima versão.</p>
+      </section>
+
+      <!-- Tela do país do dia (#dia): pais-do-dia.js desenha pistas, tentativas e resultado aqui. -->
+      <section data-tela="dia" aria-labelledby="t-dia" hidden>
+        <h2 id="t-dia" tabindex="-1">País do dia</h2>
+        <p id="dia-andamento" class="miudo"></p>
+        <div id="dia-corpo"></div>
       </section>
 
       <section data-tela="trilhas" aria-labelledby="t-trilhas" hidden>
@@ -117,7 +129,9 @@
   <script src="../js/busca.js"></script>
   <script src="estado.js"></script>
   <script src="regras.js"></script>
+  <script src="dia.js"></script>
   <script src="jogo.js"></script>
   <script src="missao.js"></script>
+  <script src="pais-do-dia.js"></script>
 </body>
 </html>
