@@ -24,21 +24,6 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-### A-88 · Jogo: motor de missão, três desafios e a missão 1
-- **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** Jogo 1
-Formato de roteiro em `atlas/jogo/missoes/` (passos de história e desafios, cada desafio com a regra da resposta), o motor que toca a missão no globo e os três primeiros tipos de desafio: tocar no país, tocar no ponto e maior ou menor. Missão 1 da trilha 1, "Quem tem e quem precisa". Verificador `atlas/tools/check-missoes.mjs`, chamado pelo `check-data.mjs`.
-- [x] Depende de A-87 na main.
-- [x] Jogar a missão 1 do começo ao fim em 375 × 812 e em 1280 × 720, por toque e por teclado: 2 ou 3 passos de história e 4 a 6 desafios, cerca de 3 minutos. Acerto e erro aparecem com texto e ícone, não só com cor. Errar mostra a explicação e o desafio volta no fim. A missão fecha com o que a pessoa aprendeu, uma ressalva e o convite para a próxima.
-- [x] Toda resposta é calculada em `data.js` a partir da regra do roteiro; nenhuma é digitada. "De onde vem isso?" mostra a fonte e o ano de cada número usado no desafio. Texto com número usa o valor atual dos dados.
-- [x] `node atlas/tools/check-missoes.mjs` confere o formato, os países e os marcadores citados, exige pelo menos uma resposta certa e uma errada por desafio e fonte com ano em todo dado, e falha com mensagem clara num roteiro quebrado de teste. `check-data.mjs` passa a chamá-lo.
-- [x] Sair no meio e voltar não quebra a página; roteiro que não carrega mostra aviso e volta para Hoje. `data.js` e a página atual não mudam.
-- **Branch:** `loop/a-88-jogo-missao`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/94
-- **Resumo:** O jogo ganha a primeira missão, "Quem tem e quem precisa": duas telas de história e cinco desafios no globo (tocar no país, tocar no ponto e comparar dois países), com explicação, fonte de cada número e revisão dos erros no fim.
-- **Como testar:** Abrir atlas/jogo/ e tocar em "Começar"; jogar até o fim errando uma ou duas vezes; abrir "De onde vem isso?"; repetir só com o teclado; sair no meio e usar voltar e avançar. `node atlas/tools/check-missoes.mjs --respostas` imprime as respostas calculadas.
-- **Feito por:** Claude Fable 5.2 (dev-m, com o modelo trocado), com correções da orquestradora; revisão do Claude Opus 5.5 (revisor): a missão foi reescrita com dado recente (saldo de combustíveis) porque a conta "produz mais do que consome" usava produção de 2016 em 42 países. Segunda revisão pedida ao Codex (P-0021); o merge espera a resposta dele.
-
-
 ## Prontas
 
 ### A-89 · Jogo: país do dia
@@ -181,6 +166,20 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-88 · Jogo: motor de missão, três desafios e a missão 1
+- **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** Jogo 1
+Formato de roteiro em `atlas/jogo/missoes/` (passos de história e desafios, cada desafio com a regra da resposta), o motor que toca a missão no globo e os três primeiros tipos de desafio: tocar no país, tocar no ponto e maior ou menor. Missão 1 da trilha 1, "Quem tem e quem precisa". Verificador `atlas/tools/check-missoes.mjs`, chamado pelo `check-data.mjs`.
+- [x] Depende de A-87 na main.
+- [x] Jogar a missão 1 do começo ao fim em 375 × 812 e em 1280 × 720, por toque e por teclado: 2 ou 3 passos de história e 4 a 6 desafios, cerca de 3 minutos. Acerto e erro aparecem com texto e ícone, não só com cor. Errar mostra a explicação e o desafio volta no fim. A missão fecha com o que a pessoa aprendeu, uma ressalva e o convite para a próxima.
+- [x] Toda resposta é calculada em `data.js` a partir da regra do roteiro; nenhuma é digitada. "De onde vem isso?" mostra a fonte e o ano de cada número usado no desafio. Texto com número usa o valor atual dos dados.
+- [x] `node atlas/tools/check-missoes.mjs` confere o formato, os países e os marcadores citados, exige pelo menos uma resposta certa e uma errada por desafio e fonte com ano em todo dado, e falha com mensagem clara num roteiro quebrado de teste. `check-data.mjs` passa a chamá-lo.
+- [x] Sair no meio e voltar não quebra a página; roteiro que não carrega mostra aviso e volta para Hoje. `data.js` e a página atual não mudam.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/94
+- **Resumo:** O jogo ganha a primeira missão, "Quem tem e quem precisa": duas telas de história e cinco desafios no globo (tocar no país, tocar no ponto e comparar dois países), com explicação, fonte de cada número e revisão dos erros no fim.
+- **Como testar:** Abrir atlas/jogo/ e tocar em "Começar"; jogar até o fim errando uma ou duas vezes; abrir "De onde vem isso?"; repetir só com o teclado; sair no meio e usar voltar e avançar. `node atlas/tools/check-missoes.mjs --respostas` imprime as respostas calculadas.
+- **Feito por:** Claude Fable 5.2 (dev-m, com o modelo trocado), com correções da orquestradora; revisão do Claude Opus 5.5 (revisor): a missão foi reescrita com dado recente (saldo de combustíveis) porque a conta "produz mais do que consome" usava produção de 2016 em 42 países. Segunda passada do Opus sem defeito que bloqueie (corrigida a trava de toque duplo). Revisão do Codex (P-0021): três achados corrigidos (os dois anos do saldo quando a participação e o total são de anos diferentes, o nome da categoria da fonte e o caso de saldo zero).
+- **Mesclado:** PR 94 mesclado em 2026-12-15 pela orquestradora (exceção do jogo, com a revisão do Codex respondida)
 
 ### A-87 · Jogo: página separada com abas e globo
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
