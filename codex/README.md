@@ -16,7 +16,7 @@ Para pedir uma tarefa específica, fora do loop:
 
 > Leia o AGENTS.md e o arquivo codex/C-01-auditoria-politica.md e execute a tarefa C-01 do começo ao fim, seguindo as regras. No fim, abra o pull request.
 
-Dá para rodar ao mesmo tempo as tarefas de pesquisa e redação (C-01 a C-06 e C-10 a C-13) os módulos independentes (C-14 a C-16) e as tarefas do jogo (C-32 e, depois dela, C-33), que só criam arquivos novos. C-07, C-08, C-09 e C-27 a C-31 mexem no aplicativo e nos mesmos arquivos: uma de cada vez.
+Dá para rodar ao mesmo tempo as tarefas de pesquisa e redação (C-01 a C-06 e C-10 a C-13) os módulos independentes (C-14 a C-16) e as tarefas do jogo (C-32 e, depois dela, C-33; a C-34 não depende de nenhuma), que só criam arquivos novos. C-07, C-08, C-09 e C-27 a C-31 mexem no aplicativo e nos mesmos arquivos: uma de cada vez.
 
 ## Fila
 
@@ -44,11 +44,12 @@ Dá para rodar ao mesmo tempo as tarefas de pesquisa e redação (C-01 a C-06 e 
 | C-31 | [Homologação técnica de acessibilidade e desempenho](C-31-homologacao.md) | Verificação e correções de interface (muda o aplicativo; meta 1.3) | Guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14. Não pegar. |
 | C-32 | [Jogo: direção visual e personagem-guia](C-32-jogo-direcao-visual.md) | Desenho e geração de imagem (meta Jogo, etapa 1) | — |
 | C-33 | [Jogo: abertura da primeira visita](C-33-jogo-abertura.md) | Implementação de módulo independente (meta Jogo, etapa 1) | C-32 mesclada |
+| C-34 | [Jogo: fatos com fonte para as missões 2 a 5](C-34-fatos-trilha-petroleo.md) | Pesquisa de fonte e redação (meta Jogo, etapa 1) | — |
 | C-08 | [Forma de governo e eleições no perfil](C-08-governo-no-perfil.md) | Implementação e dados (muda o aplicativo; fora do plano 1.3 a 2.0, fica depois das tarefas dele) | Guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14. Não pegar. |
 
 Na coluna "Depende de", `A-NN mesclada` é um item do loop do Claude: vale quando o pull request `A-NN · ...` aparece em `gh pr list --state merged`.
 
-As tarefas C-14 a C-31 vêm do plano das versões 1.3 a 2.0 (`docs/plano-1.3-a-2.0.md`), que o dono parou em 2026-12-14: as que não foram feitas ficam guardadas, com a coluna "Depende de" dizendo isso, e não devem ser pegas. A meta agora é a etapa 1 do jogo (`docs/jogo-etapa-1.md`), com as tarefas C-32 e C-33. O Claude revisa e mescla os pull requests dessas duas (registro no topo do `BACKLOG.md`); o Codex continua sem mesclar.
+As tarefas C-14 a C-31 vêm do plano das versões 1.3 a 2.0 (`docs/plano-1.3-a-2.0.md`), que o dono parou em 2026-12-14: as que não foram feitas ficam guardadas, com a coluna "Depende de" dizendo isso, e não devem ser pegas. A meta agora é a etapa 1 do jogo (`docs/jogo-etapa-1.md`), com as tarefas C-32, C-33 e C-34. O Claude revisa e mescla os pull requests da C-32 e da C-33 (registro no topo do `BACKLOG.md`); o da C-34 o Claude revisa e o dono aprova, enquanto ele não disser outra coisa. O Codex continua sem mesclar.
 
 A situação de cada tarefa é acompanhada na seção "Com o Codex" do `BACKLOG.md`, que o Claude atualiza quando um PR do Codex é mesclado.
 
