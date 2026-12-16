@@ -166,7 +166,101 @@ for (const txt of ['{quebrado', '[1,2]', '"texto"', 'null', '42', '{"v":2,"carim
   assert.equal({}.x, undefined);
 }
 
-// 11. Script clássico no navegador: expõe AtlasJogoEstado no global.
+// 11. Duas abas do mesmo navegador (mesmo armazenamento): uma não apaga o que a outra gravou.
+{
+  // janela falsa: guarda o ouvinte de 'storage' para o teste disparar o evento como o navegador faria
+  const janela = () => ({ ouvintes: [], addEventListener(tipo, fn) { if (tipo === 'storage') this.ouvintes.push(fn); },
+    disparar(e) { for (const fn of this.ouvintes) fn(e); } });
+  const duas = (arm, ja, jb) => {
+    const a = criar({ armazenamento: arm, janela: ja }), b = criar({ armazenamento: arm, janela: jb });
+    for (const e of [a, b]) { e.registrar('carimbos', validarLista, []); e.registrar('dia', v => typeof v === 'string' ? v : undefined, ''); }
+    return [a, b];
+  };
+
+  // a) sem o evento: a gravação confere a chave antes e relê as outras seções
+  {
+    const arm = falso(), [a, b] = duas(arm, null, null);
+    const recargas = [];
+    a.aoRecarregar(info => recargas.push(info));
+    assert.equal(b.gravar('carimbos', ['BR']), true);
+    assert.equal(a.gravar('dia', 'jogo de a'), true);
+    assert.deepEqual(guardado(arm), { v: 1, carimbos: ['BR'], dia: 'jogo de a' }, 'a aba A não apagou o carimbo da aba B');
+    assert.deepEqual(a.ler('carimbos'), ['BR']);
+    assert.deepEqual(recargas, [{ origem: 'outra-aba', apagado: false }]);
+    // a seção que está sendo gravada vale a desta aba
+    b.gravar('dia', 'jogo de b');
+    a.gravar('dia', 'jogo de a de novo');
+    assert.equal(guardado(arm).dia, 'jogo de a de novo');
+  }
+
+  // a2) a chave ficou com texto que não serve (quebrado ou de outra versão) e o evento não chegou:
+  //     a gravação não joga fora o que esta aba tinha na memória
+  for (const lixo of ['{quebrado', '{"v":99,"carimbos":["XX"]}']) {
+    const arm = falso(), [a] = duas(arm, null, null);
+    a.gravar('carimbos', ['BR', 'CL']);
+    arm.dados.set('atlas.jogo', lixo);
+    assert.equal(a.gravar('dia', 'segue'), true);
+    assert.deepEqual(guardado(arm), { v: 1, carimbos: ['BR', 'CL'], dia: 'segue' }, 'os carimbos desta aba continuam');
+    assert.equal(a.aviso(), null);
+  }
+
+  // b) com o evento 'storage': relê na hora e avisa
+  {
+    const arm = falso(), ja = janela(), jb = janela(), [a, b] = duas(arm, ja, jb);
+    const recargas = [];
+    a.aoRecarregar(info => recargas.push(info));
+    b.gravar('carimbos', ['JP', 'QA']);
+    ja.disparar({ key: 'atlas.jogo', newValue: arm.dados.get('atlas.jogo') });
+    assert.deepEqual(a.ler('carimbos'), ['JP', 'QA'], 'a outra aba já vê o carimbo novo');
+    assert.equal(recargas.length, 1);
+    ja.disparar({ key: 'atlas.jogo' });   // nada mudou desde a releitura: não avisa de novo
+    ja.disparar({ key: 'atlas.prefs' });  // outra chave: ignorada
+    assert.equal(recargas.length, 1);
+    // outra aba apagou o progresso: esta zera e avisa com apagado
+    b.apagarTudo();
+    ja.disparar({ key: 'atlas.jogo', newValue: null });
+    assert.deepEqual(a.ler('carimbos'), []);
+    assert.deepEqual(recargas[1], { origem: 'outra-aba', apagado: true });
+    // armazenamento inteiro limpo (key null) também relê
+    a.gravar('carimbos', ['CL']);
+    arm.dados.clear();
+    ja.disparar({ key: null });
+    assert.deepEqual(a.ler('carimbos'), []);
+    // a outra aba gravou algo com defeito: vale o padrão, aviso 'invalidos'
+    arm.dados.set('atlas.jogo', '{quebrado');
+    ja.disparar({ key: 'atlas.jogo' });
+    assert.equal(a.aviso(), 'invalidos');
+    assert.deepEqual(a.ler('dia'), '');
+  }
+
+  // c) apagarTudo nesta aba avisa os ouvintes (para todas as telas voltarem ao começo), mesmo quando a remoção falha
+  {
+    const arm = falso(), e = comSecao(arm), recargas = [];
+    e.aoRecarregar(info => recargas.push(info));
+    e.gravar('carimbos', ['BR']);
+    e.apagarTudo();
+    arm.negarRemocao = true;
+    e.apagarTudo();
+    assert.deepEqual(recargas, [{ origem: 'esta-aba', apagado: true }, { origem: 'esta-aba', apagado: true }]);
+    assert.throws(() => e.aoRecarregar('x'), TypeError);
+  }
+
+  // d) gravação negada continua 'bloqueado' depois de reler (só uma gravação que funcione tira o aviso)
+  {
+    const arm = falso(), ja = janela(), [a, b] = duas(arm, ja, null);
+    arm.negarGravacao = true;
+    assert.equal(a.gravar('dia', 'só na memória'), false);
+    assert.equal(a.aviso(), 'bloqueado');
+    arm.negarGravacao = false;
+    b.gravar('carimbos', ['AR']);
+    ja.disparar({ key: 'atlas.jogo' });
+    assert.equal(a.aviso(), 'bloqueado');
+    assert.deepEqual(a.ler('carimbos'), ['AR']);
+    assert.equal(a.recarregar(), false, 'nada novo para reler');
+  }
+}
+
+// 12. Script clássico no navegador: expõe AtlasJogoEstado no global.
 {
   const contexto = {};
   runInNewContext(readFileSync(new URL('../jogo/estado.js', import.meta.url), 'utf8'), contexto);
@@ -175,4 +269,4 @@ for (const txt of ['{quebrado', '[1,2]', '"texto"', 'null', '42', '{"v":2,"carim
 
 console.warn = silenciar;
 assert.ok(avisos.length >= 2, 'gravação inválida avisa no console');
-console.log('OK: estado do jogo (vazio, quebrado, versão, seção inválida, gravação e leitura negadas, apagar, seção preservada)');
+console.log('OK: estado do jogo (vazio, quebrado, versão, seção inválida, gravação e leitura negadas, apagar, seção preservada, duas abas)');

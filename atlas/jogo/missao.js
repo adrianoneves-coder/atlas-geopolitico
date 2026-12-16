@@ -2,10 +2,18 @@
  * Atlas · Jogo: motor de missão. Toca no globo um roteiro de atlas/jogo/missoes/ (formato no cabeçalho de
  * regras.js): passos de história, desafios (tocar no país, tocar no ponto, maior ou menor), resultado com
  * "De onde vem isso?", revisão do que a pessoa errou e a tela final.
- * Lê window.ATLAS (../js/data.js), AtlasJogoRegras (regras.js) e AtlasJogo (jogo.js). Carrega depois de jogo.js.
+ * Lê window.ATLAS (../js/data.js), AtlasJogoRegras (regras.js), AtlasJogoProgresso (progresso.js, só para escolher
+ * a próxima missão) e AtlasJogo (jogo.js). Carrega depois de jogo.js.
  *
  * Endereço: #missao=<id>. Entrar nele abre a missão do começo; sair dele (botão "Sair", outra aba, voltar do
- * navegador) limpa o globo. Nada é gravado no aparelho aqui.
+ * navegador) limpa o globo. Nada é gravado no aparelho aqui: o progresso ouve aoResponder e aoTerminar.
+ *
+ * Revisão do dia: endereço #revisao, na mesma tela. Toca uma lista de desafios soltos (de uma ou mais missões),
+ * um por um, com a mesma tela, a mesma explicação e a mesma fonte a um toque. Cada desafio aparece uma vez (quem
+ * erra vê a resposta e segue; ele volta noutro dia, pela fila do progresso). Não tem passos de história nem tela
+ * de fim de missão, e não chama aoTerminar. Desafio que não está mais no roteiro (ou missão que saiu do índice ou
+ * deixou de estar pronta) é pulado sem aviso. Entrar em #revisao pelo voltar e avançar do navegador, ou
+ * recarregando a página, pede a lista de novo a quem a definiu em definirRevisao.
  *
  * Respostas e números: todos vêm de AtlasJogoRegras.preparar(roteiro, ATLAS), a mesma conta do verificador
  * (atlas/tools/check-missoes.mjs). Roteiro que não carrega ou não passa na validação mostra um aviso em Hoje.
@@ -18,7 +26,23 @@
  *                    missao é o id; acertos e erros são os ids dos desafios acertados e errados de primeira
  *                    (o que foi errado e acertado na revisão continua em erros). Devolve como parar de ouvir.
  *                    É o ponto de extensão para o progresso (sequência, passaporte, revisão do dia seguinte).
- *   atual()          null, ou { missao, passo, total, emRevisao, terminou } da partida em andamento.
+ *                    Não é chamado no fim da revisão do dia.
+ *   aoResponder(fn)  fn({ missao, desafio, tipo, certo, modo, pais }) a cada resposta a um desafio, antes da tela
+ *                    do resultado. missao: id da missão do desafio (também na revisão do dia). modo: 'missao' (a
+ *                    primeira resposta àquele desafio na partida), 'fim-da-missao' (a volta do desafio errado no
+ *                    fim da missão) ou 'revisao' (revisão do dia). pais: o país "sobre" o qual o desafio é, só
+ *                    quando a resposta está certa: no desafio de tocar no país, o país tocado; no de maior ou
+ *                    menor, o país certo do par; no de tocar no ponto, null. Devolve como parar de ouvir.
+ *   revisar(lista)   abre a revisão do dia (#revisao) com [{ missao, desafio }].
+ *   definirRevisao(fn)    fn() devolve a lista [{ missao, desafio }] que espera revisão agora; usada quando a
+ *                    pessoa chega em #revisao sem passar por revisar() (recarga, voltar, avançar).
+ *   usarConcluidas(fn)    fn() devolve os ids das missões concluídas (Set ou lista). O cartão de Hoje mostra a
+ *                    próxima não concluída, e Trilhas marca as concluídas. Chamar de novo redesenha os dois.
+ *   redesenharEntradas()  redesenha o cartão de Hoje e a lista de Trilhas (depois que o progresso mudou).
+ *   desafiosProntos()     Promise de { idDaMissao: [ids dos desafios] | null } das missões prontas do índice
+ *                    (null: o roteiro não carregou agora). Para o progresso tirar da fila o que sumiu.
+ *   atual()          null, ou { missao, passo, total, emRevisao, revisaoDoDia, terminou } da partida em andamento
+ *                    (na revisão do dia, missao é null).
  */
 (function () {
   'use strict';
@@ -37,6 +61,8 @@
     preparo: 'Essa missão ainda está em preparo.',
     inexistente: 'Essa missão não existe.',
     mapa: 'Sem o mapa não dá para jogar a missão. Recarregue a página.',
+    revisaoVazia: 'Nada para revisar agora.',
+    revisaoCarga: 'A revisão não abriu. Confira a conexão e tente de novo.',
   };
 
   /* ------------------------------------------------------------ utilitários de tela */
@@ -102,35 +128,79 @@
   }
 
   /* ------------------------------------------------------------ entradas: cartão de Hoje e lista de Trilhas */
+  let concluidasDe = () => new Set();
+  function concluidas() {
+    try { const c = concluidasDe(); return c instanceof Set ? c : new Set(Array.isArray(c) ? c : []); }
+    catch (e) { console.error(e); return new Set(); }
+  }
   function desenharEntradas() {
-    const trilhas = indice.trilhas;
-    // Hoje: a primeira missão pronta (o progresso, que escolhe a próxima, vem num item seguinte)
-    let primeira = null;
-    for (const t of trilhas) {
-      const k = t.missoes.findIndex(m => m.pronta);
-      if (k >= 0) { primeira = { m: t.missoes[k], n: k + 1 }; break; }
-    }
-    if (primeira) {
-      $('#hoje-missao-titulo').textContent = `Missão ${primeira.n} · ${primeira.m.titulo}`;
-      $('#hoje-missao-resumo').textContent = primeira.m.resumo || '';
-      $('#hoje-missao-comecar').onclick = () => abrir(primeira.m.id);
+    if (!indice) return;
+    const trilhas = indice.trilhas, feitas = concluidas();
+    // Hoje: a primeira missão pronta ainda não concluída; com todas as prontas feitas, a próxima em preparo
+    const P = window.AtlasJogoProgresso;
+    const { proxima, emPreparo, primeira } = P ? P.proximaMissao(indice, feitas) : { proxima: null, emPreparo: null, primeira: null };
+    const botao = $('#hoje-missao-comecar');
+    if (proxima) {
+      $('#hoje-missao-titulo').textContent = `Missão ${proxima.n} · ${proxima.missao.titulo}`;
+      $('#hoje-missao-resumo').textContent = proxima.missao.resumo || '';
+      $('#hoje-missao-miudo').textContent = 'Cerca de 3 minutos, respondendo no globo.';
+      botao.textContent = 'Começar';
+      botao.setAttribute('aria-label', `Começar a missão ${proxima.n}: ${proxima.missao.titulo}`);
+      botao.onclick = () => abrir(proxima.missao.id);
       $('#hoje-missao').hidden = false;
-    }
+    } else if (primeira) {
+      $('#hoje-missao-titulo').textContent = 'Você fez todas as missões prontas';
+      $('#hoje-missao-resumo').textContent = emPreparo
+        ? `A próxima, Missão ${emPreparo.n} · ${emPreparo.missao.titulo}, ainda está em preparo.`
+        : 'As próximas missões ainda estão em preparo.';
+      $('#hoje-missao-miudo').textContent = `Enquanto isso, dá para jogar de novo a Missão ${primeira.n} · ${primeira.missao.titulo}.`;
+      botao.textContent = 'Jogar de novo';
+      botao.setAttribute('aria-label', `Jogar de novo a missão ${primeira.n}: ${primeira.missao.titulo}`);
+      botao.onclick = () => abrir(primeira.missao.id);
+      $('#hoje-missao').hidden = false;
+    } else $('#hoje-missao').hidden = true;
     $('#trilhas-lista').replaceChildren(...trilhas.map(t => el('section', { class: 'trilha' },
       el('h3', { text: t.titulo }),
       t.resumo && el('p', { text: t.resumo }),
-      el('ol', { class: 'trilha-missoes' }, t.missoes.map((m, k) => el('li', null,
-        el('span', { class: 'nome', text: `${k + 1}. ${m.titulo}` }),
-        m.pronta
-          ? el('button', { type: 'button', class: 'primario', text: 'Jogar', 'aria-label': `Jogar a missão ${k + 1}: ${m.titulo}`, onclick: () => abrir(m.id) })
-          : el('span', { class: 'preparo', text: 'em preparo' })))))));
+      el('ol', { class: 'trilha-missoes' }, t.missoes.map((m, k) => {
+        const feita = !!m.pronta && feitas.has(m.id);
+        return el('li', null,
+          el('span', { class: 'nome', text: `${k + 1}. ${m.titulo}` }),
+          feita && el('span', { class: 'preparo', text: '✓ concluída' }),
+          m.pronta
+            ? el('button', { type: 'button', class: feita ? null : 'primario', text: feita ? 'Jogar de novo' : 'Jogar',
+              'aria-label': `${feita ? 'Jogar de novo' : 'Jogar'} a missão ${k + 1}: ${m.titulo}`, onclick: () => abrir(m.id) })
+            : el('span', { class: 'preparo', text: 'em preparo' }));
+      })))));
+  }
+  function usarConcluidas(fn) {
+    if (typeof fn !== 'function') throw new TypeError('Informe uma função.');
+    concluidasDe = fn;
+    desenharEntradas();
+  }
+
+  // Ids dos desafios de cada missão pronta, para o progresso tirar da fila o que sumiu do roteiro.
+  async function desafiosProntos() {
+    const ind = await indicePronto;
+    const ids = ind.trilhas.flatMap(t => t.missoes.filter(m => m.pronta).map(m => m.id));
+    const res = {};
+    await Promise.all(ids.map(async id => {
+      try { res[id] = (await carregarMissao(id)).passos.filter(p => p.tipo !== 'historia').map(p => p.id); }
+      catch (e) { res[id] = null; }   // não carregou agora (conexão, defeito): não dá para saber o que sumiu
+    }));
+    return res;
   }
 
   /* ------------------------------------------------------------ partida */
-  let partida = null;   // { missao, pos, revisao, posRevisao, acertos, erros, passo, terminou }
+  // { missao, pos, revisao, posRevisao, acertos, erros, passo, terminou, diaria, origem }
+  // diaria: revisão do dia (missao é uma lista montada com os desafios; origem: passo -> missão de onde ele veio)
+  let partida = null;
   let aberta = false;   // a tela de missão está em uso (carregando ou jogando)
   let vez = 0;          // muda a cada entrada ou saída: carga que chega atrasada é descartada
   const ouvintesDoFim = new Set();
+  const ouvintesDaResposta = new Set();
+  let revisaoPedida = null;             // lista passada a revisar(), usada na próxima entrada em #revisao
+  let revisaoDe = () => [];             // quem diz o que espera revisão (definirRevisao)
 
   const abrir = id => telas.ir('missao', id);
   function sair() {
@@ -180,9 +250,71 @@
 
   function comecar(missao) {
     globo.limpar();
-    partida = { missao, pos: 0, revisao: [], posRevisao: -1, acertos: [], erros: [], passo: null, terminou: false };
+    partida = { missao, pos: 0, revisao: [], posRevisao: -1, acertos: [], erros: [], passo: null, terminou: false, diaria: false, origem: null };
     $('#t-missao').textContent = `Missão ${missao.ordem} · ${missao.titulo}`;
     document.title = `${missao.titulo} · Atlas · Jogo`;
+    $('#missao-faixa').hidden = false;
+    mostrarPasso();
+  }
+
+  /* ------------------------------------------------------------ revisão do dia (#revisao) */
+  const itemValido = x => x && typeof x.missao === 'string' && ID_MISSAO.test(x.missao) && typeof x.desafio === 'string';
+  function revisar(lista) {
+    if (!Array.isArray(lista)) throw new TypeError('Informe a lista de desafios.');
+    revisaoPedida = lista.filter(itemValido).map(x => ({ missao: x.missao, desafio: x.desafio }));
+    if (telas.atual() === 'missao' && telas.rota().revisao) entrarRevisao();   // já está no endereço: recomeça
+    else telas.ir('revisao');
+  }
+  function definirRevisao(fn) {
+    if (typeof fn !== 'function') throw new TypeError('Informe uma função.');
+    revisaoDe = fn;
+  }
+  async function entrarRevisao() {
+    encerrar();
+    aberta = true;
+    const minha = vez;
+    $('#aviso-missao').textContent = '';
+    avisoPendente = null;
+    let pedidos = revisaoPedida;
+    revisaoPedida = null;
+    if (!pedidos) { try { pedidos = (revisaoDe() || []).filter(itemValido); } catch (e) { console.error(e); pedidos = []; } }
+    $('#t-missao').textContent = 'Revisão';
+    $('#missao-corpo').replaceChildren(el('p', { role: 'status', text: 'Carregando a revisão…' }));
+    $('#t-missao').focus({ preventScroll: true });
+    if (!pedidos.length) return falhar('revisaoVazia');
+    let itens, faltou = false;
+    try {
+      const ind = await indicePronto.catch(e => { throw Object.assign(e, { indice: true }); });
+      if (minha !== vez) return;
+      // só missões que estão no índice e prontas; roteiro que não carrega fica de fora desta vez
+      const ids = [...new Set(pedidos.map(x => x.missao))].filter(id => { const v = Regras.vizinhas(ind, id); return v && v.missao.pronta; });
+      const [missoes] = await Promise.all([
+        Promise.all(ids.map(id => carregarMissao(id).catch(e => { faltou = true; console.error('Revisão:', e.message || e, ...(e.problemas || [])); return null; }))),
+        mapaPronto(),
+      ]);
+      if (minha !== vez) return;
+      const porId = new Map(missoes.filter(Boolean).map(m => [m.id, m]));
+      const vistos = new Set();
+      itens = [];
+      for (const x of pedidos) {
+        const m = porId.get(x.missao), chave = `${x.missao}/${x.desafio}`;
+        const passo = m && m.passos.find(p => p.id === x.desafio && p.tipo !== 'historia');
+        if (passo && !vistos.has(chave)) { vistos.add(chave); itens.push({ missao: m, passo }); }
+      }
+    } catch (e) {
+      if (minha !== vez) return;
+      return falhar(e.indice ? 'indice' : e.mapa ? 'mapa' : 'revisaoCarga', e);
+    }
+    if (!itens.length) return falhar(faltou ? 'revisaoCarga' : 'revisaoVazia');
+    try { comecarRevisao(itens); } catch (e) { falhar('defeito', e); }
+  }
+  function comecarRevisao(itens) {
+    globo.limpar();
+    const lista = { id: null, ordem: 0, titulo: 'Revisão', passos: itens.map(i => i.passo), desafios: itens.length, fim: null };
+    partida = { missao: lista, pos: 0, revisao: [], posRevisao: -1, acertos: [], erros: [], passo: null, terminou: false,
+      diaria: true, origem: new Map(itens.map(i => [i.passo, i.missao.id])) };
+    $('#t-missao').textContent = 'Revisão';
+    document.title = 'Revisão · Atlas · Jogo';
     $('#missao-faixa').hidden = false;
     mostrarPasso();
   }
@@ -191,7 +323,8 @@
     const p = partida, total = p.missao.passos.length, rev = p.revisao.length;
     const barra = $('#missao-barra');
     let texto, valor, max = total + (p.posRevisao >= 0 || p.terminou ? rev : 0);
-    if (p.terminou) { texto = 'Missão concluída'; valor = max; }
+    if (p.diaria) { texto = p.terminou ? 'Revisão concluída' : `Revisão ${p.pos + 1} de ${total}`; valor = p.terminou ? max : p.pos + 1; }
+    else if (p.terminou) { texto = 'Missão concluída'; valor = max; }
     else if (p.posRevisao >= 0) { texto = `Revisão ${p.posRevisao + 1} de ${rev}`; valor = total + p.posRevisao + 1; }
     else { texto = `Passo ${p.pos + 1} de ${total}`; valor = p.pos + 1; }
     $('#missao-progresso').textContent = texto;
@@ -311,6 +444,9 @@
 
   /* ------------------------------------------------------------ desafios */
   const NOTA_REVISAO = 'Vamos rever uma que escapou.';
+  const NOTA_DIARIA = 'Revisão: este desafio escapou num dia anterior.';
+  // Nota antes do enunciado: a volta no fim da missão ou a revisão do dia.
+  const notaDoPasso = emRevisao => emRevisao ? NOTA_REVISAO : partida && partida.diaria ? NOTA_DIARIA : null;
   // Os gargalos vêm dos dados com um nome curto e sem acento ("Bosforo", "Panama"). Na tela, por extenso.
   const NOMES_DOS_PONTOS = {
     'Ormuz': 'Estreito de Ormuz', 'Malaca': 'Estreito de Malaca', 'Suez': 'Canal de Suez',
@@ -329,7 +465,7 @@
       globo.pintar(pais => destaque.has(pais.a2) ? 'destaque' : null);
     }
     const faixa = aviso => telas.modoResposta(true, passo.enunciado, {
-      nota: [emRevisao && NOTA_REVISAO, aviso].filter(Boolean),
+      nota: [notaDoPasso(emRevisao), aviso].filter(Boolean),
       dica: passo.pista ? passo.pista.legenda : null,
     });
     faixa();
@@ -354,7 +490,7 @@
     const p = partida;
     $('#missao-corpo').replaceChildren();
     telas.modoResposta(true, passo.enunciado, {
-      nota: emRevisao ? NOTA_REVISAO : null,
+      nota: notaDoPasso(emRevisao),
       dica: 'Toque num dos pontos marcados no globo, ou escolha na lista de pontos (tecla Tab).',
     });
     globo.mostrarMarcadores(passo.marcadores, {
@@ -368,13 +504,14 @@
     const p = partida;
     const dois = new Set(passo.lados.map(l => l.a2));
     globo.pintar(pais => dois.has(pais.a2) ? 'destaque' : null);
+    const nota = notaDoPasso(emRevisao);
     trocarCorpo(el('div', { class: 'passo', tabindex: '-1' },
-      emRevisao && el('p', { class: 'revisao-nota', text: NOTA_REVISAO }),
+      nota && el('p', { class: 'revisao-nota', text: nota }),
       el('p', { class: 'enunciado', id: 'missao-enunciado', text: passo.enunciado }),
       el('div', { class: 'dupla', role: 'group', 'aria-labelledby': 'missao-enunciado' }, passo.lados.map(l =>
         el('button', { type: 'button', text: l.rotulo, onclick: firme(() => { if (valeAinda(p, passo)) responder(passo, emRevisao, { certo: l.a2 === passo.certo, a2: l.a2 }); }) }))),
       el('p', { class: 'miudo', id: 'missao-onde', text: 'Os dois países estão em destaque no globo.' })),
-    [emRevisao && NOTA_REVISAO, passo.enunciado].filter(Boolean).join(' '));
+    [nota, passo.enunciado].filter(Boolean).join(' '));
     // sem câmera no roteiro, o globo mostra os dois juntos; se ficam longe demais, mostra o primeiro e avisa
     if (!passo.camera && !globo.enquadrar(passo.lados.map(l => l.a2))) {
       globo.irPara({ pais: passo.lados[0].a2 });
@@ -388,9 +525,10 @@
     globo.limpar();   // desliga o pedido de país e os pontos, tira a pista e devolve o painel
     if (!emRevisao) {
       (r.certo ? p.acertos : p.erros).push(passo.id);
-      if (!r.certo) p.revisao.push(passo);   // volta uma vez, no fim da missão
+      if (!r.certo && !p.diaria) p.revisao.push(passo);   // volta uma vez, no fim da missão (na revisão do dia, não)
     }
     atualizarAndamento();
+    avisarResposta(p, passo, emRevisao, r);
 
     // O que dizer de cada resposta (texto) e o que mostrar no globo (cor): os dois dizem o mesmo.
     const linhas = [], numeros = [...passo.numeros];
@@ -429,7 +567,8 @@
     }
 
     const titulo = r.certo ? 'Acertou' : 'Ainda não';
-    const nota = r.certo ? (emRevisao ? 'Agora foi.' : null)
+    const nota = p.diaria ? (r.certo ? 'Saiu da sua lista de revisão.' : 'Ele continua na sua lista de revisão e volta amanhã.')
+      : r.certo ? (emRevisao ? 'Agora foi.' : null)
       : emRevisao ? 'Desta vez a missão segue em frente. A resposta fica aqui.'
       : 'Este desafio volta no fim da missão.';
     trocarCorpo(el('div', { class: `resultado ${r.certo ? 'certo' : 'errado'}`, tabindex: '-1' },
@@ -443,8 +582,45 @@
     [`${titulo}.`, nota, ...linhas.map(l => l.texto), passo.explicacao].filter(Boolean).join(' '));
   }
 
+  // Aviso de cada resposta para o progresso. O país "sobre" o qual o desafio é sai dos dados do próprio desafio.
+  function avisarResposta(p, passo, emRevisao, r) {
+    if (!ouvintesDaResposta.size) return;
+    const pais = !r.certo ? null : passo.tipo === 'pais' ? r.a2 || null : passo.tipo === 'maior' ? passo.certo || null : null;
+    const ev = {
+      missao: p.diaria ? p.origem.get(passo) : p.missao.id, desafio: passo.id, tipo: passo.tipo, certo: !!r.certo,
+      modo: p.diaria ? 'revisao' : emRevisao ? 'fim-da-missao' : 'missao', pais,
+    };
+    for (const fn of ouvintesDaResposta) { try { fn({ ...ev }); } catch (e) { console.error(e); } }
+  }
+  function aoResponder(fn) {
+    if (typeof fn !== 'function') throw new TypeError('Informe uma função.');
+    ouvintesDaResposta.add(fn);
+    return () => ouvintesDaResposta.delete(fn);
+  }
+
+  /* ------------------------------------------------------------ fim da revisão do dia */
+  function terminarRevisao() {
+    const p = partida, total = p.missao.passos.length, errados = p.erros.length;
+    p.terminou = true;
+    p.passo = null;
+    globo.limpar();
+    atualizarAndamento();
+    const placar = `Você acertou ${p.acertos.length} de ${plural(total, 'desafio', 'desafios')}.`;
+    const resto = errados
+      ? `${plural(errados, 'desafio continua', 'desafios continuam')} na sua lista e ${errados === 1 ? 'volta' : 'voltam'} amanhã.`
+      : 'Os acertos saíram da sua lista de revisão.';
+    trocarCorpo(el('div', { class: 'passo', tabindex: '-1' },
+      el('h3', { text: 'Revisão concluída' }),
+      el('p', { class: 'explicacao', text: placar }),
+      el('p', { text: resto }),
+      el('div', { class: 'acoes fixas' },
+        el('button', { type: 'button', class: 'primario', text: 'Voltar para Hoje', onclick: firme(() => sair()) }))),
+    `Revisão concluída. ${placar} ${resto}`);
+  }
+
   /* ------------------------------------------------------------ fim da missão */
   function terminar() {
+    if (partida.diaria) return terminarRevisao();
     const p = partida, m = p.missao;
     p.terminou = true;
     p.passo = null;
@@ -457,6 +633,8 @@
     trocarCorpo(el('div', { class: 'passo', tabindex: '-1' },
       el('h3', { text: 'Missão concluída' }),
       el('p', { class: 'explicacao', text: placar }),
+      // o progresso (progresso-tela.js) escreve aqui os carimbos novos e o que volta na revisão
+      el('div', { class: 'fim-progresso', hidden: true }),
       linha('O que você aprendeu', m.fim.aprendeu),
       linha('Uma ressalva', m.fim.ressalva),
       linha('E depois', m.fim.convite, proxima && el('p', { class: 'miudo', text: `Próxima missão: ${proxima.titulo}.${proxima.pronta ? '' : ' Ainda está em preparo.'}` })),
@@ -478,7 +656,7 @@
   /* ------------------------------------------------------------ início */
   $('#missao-sair').addEventListener('click', sair);
   telas.aoMudar(r => {
-    if (r.tela === 'missao') entrar(r.missao);
+    if (r.tela === 'missao') { if (r.revisao) entrarRevisao(); else entrar(r.missao); }
     else { encerrar(); mostrarAvisoPendente(); }
   });
   indicePronto.then(desenharEntradas, e => {
@@ -486,14 +664,22 @@
     $('#trilhas-lista').replaceChildren(el('p', { text: AVISOS.indice }));
     if (telas.atual() !== 'missao') { avisoPendente = AVISOS.indice; mostrarAvisoPendente(); }   // na missão, entrar() avisa
   });
+  // A revisão do dia aberta pelo endereço (recarga) espera o progresso carregar (ele define a lista depois daqui).
   const inicial = telas.rota();
-  if (inicial.tela === 'missao') entrar(inicial.missao);
+  if (inicial.tela === 'missao') {
+    if (!inicial.revisao) entrar(inicial.missao);
+    else {
+      const depois = () => { if (telas.rota().revisao && !aberta) entrarRevisao(); };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', depois, { once: true }); else setTimeout(depois, 0);
+    }
+  }
 
   window.AtlasJogoMissao = Object.freeze({
-    abrir, sair, aoTerminar,
+    abrir, sair, aoTerminar, aoResponder, revisar, definirRevisao, usarConcluidas, desafiosProntos,
+    redesenharEntradas: desenharEntradas,
     atual: () => partida && {
       missao: partida.missao.id, passo: partida.passo ? partida.passo.id : null, total: partida.missao.passos.length,
-      emRevisao: partida.posRevisao >= 0, terminou: partida.terminou,
+      emRevisao: partida.posRevisao >= 0, revisaoDoDia: partida.diaria, terminou: partida.terminou,
     },
   });
   if (window.__jogo) window.__jogo.missao = { get partida() { return partida; }, prontas, get indice() { return indice; } };
