@@ -92,6 +92,15 @@
     for (const f of filhos.flat()) if (f != null && f !== false && f !== '') e.append(f);
     return e;
   }
+  // Rumo, o guia (img/guia-*.png): decorativo, porque o texto ao lado já diz certo, errado ou fim. Criado só quando
+  // aparece (nenhum é pré-carregado), com largura e altura declaradas para o painel não pular quando a imagem chega.
+  // Se não carregar, some, e o resto segue igual.
+  function guia(pose, tamanho) {
+    const img = el('img', { class: 'guia', src: `img/guia-${pose}.png`, alt: '', 'aria-hidden': 'true',
+      width: tamanho, height: tamanho, loading: 'lazy', decoding: 'async' });
+    img.addEventListener('error', () => { img.hidden = true; });
+    return img;
+  }
   const dataBR = iso => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
   const lista = nomes => nomes.length <= 1 ? nomes.join('') : `${nomes.slice(0, -1).join(', ')} e ${nomes[nomes.length - 1]}`;
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
@@ -758,7 +767,8 @@
       : emRevisao ? 'Desta vez a missão segue em frente. A resposta fica aqui.'
       : 'Este desafio volta no fim da missão.';
     trocarCorpo(el('div', { class: `resultado ${r.certo ? 'certo' : 'errado'}`, tabindex: '-1' },
-      el('p', { class: 'resultado-titulo' }, el('span', { class: 'icone', 'aria-hidden': 'true', text: r.certo ? '✓' : '×' }), titulo),
+      el('p', { class: 'resultado-titulo' }, guia(r.certo ? 'certo' : 'errado', 48),
+        el('span', { class: 'icone', 'aria-hidden': 'true', text: r.certo ? '✓' : '×' }), titulo),
       nota && el('p', { class: 'miudo', text: nota }),
       el('ul', { class: 'respostas' }, linhas.map(l => el('li', null,
         el('span', { class: `amostra${l.estado ? ` ${l.estado}` : ''}`, 'aria-hidden': 'true', text: l.estado === 'certo' ? '✓' : l.estado === 'errado' ? '×' : '' }),
@@ -797,7 +807,7 @@
       ? `${plural(errados, 'desafio continua', 'desafios continuam')} na sua lista e ${errados === 1 ? 'volta' : 'voltam'} amanhã.`
       : 'Os acertos saíram da sua lista de revisão.';
     trocarCorpo(el('div', { class: 'passo', tabindex: '-1' },
-      el('h3', { text: 'Revisão concluída' }),
+      el('div', { class: 'fim-titulo' }, guia('comemora', 64), el('h3', { text: 'Revisão concluída' })),
       el('p', { class: 'explicacao', text: placar }),
       el('p', { text: resto }),
       el('div', { class: 'acoes fixas' },
@@ -818,7 +828,7 @@
     const proxima = v && v.proxima;
     const linha = (rotulo, texto, extra) => el('div', { class: 'fonte-grupo' }, el('h4', { text: rotulo }), el('p', { text: texto }), extra);
     trocarCorpo(el('div', { class: 'passo', tabindex: '-1' },
-      el('h3', { text: 'Missão concluída' }),
+      el('div', { class: 'fim-titulo' }, guia('comemora', 64), el('h3', { text: 'Missão concluída' })),
       el('p', { class: 'explicacao', text: placar }),
       // o progresso (progresso-tela.js) escreve aqui os carimbos novos e o que volta na revisão
       el('div', { class: 'fim-progresso', hidden: true }),
