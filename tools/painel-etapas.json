@@ -3,9 +3,9 @@
  "etapas": [
   {
    "n": 1,
-   "nome": "A missão modelo",
-   "para_que": "Uma missão do jogo refeita com som, lugar marcado no globo, mapinha no cartão e imagem de perto, para você ver o formato antes do resto.",
-   "termina_quando": "Você joga a missão modelo e diz se o formato serve.",
+   "nome": "O formato do jogo",
+   "para_que": "Achar o formato certo antes de construir o resto: uma unidade piloto com lições curtas e uma cena com personagens, sobre o Estreito de Ormuz e o preço do diesel no Brasil.",
+   "termina_quando": "Você joga a unidade piloto inteira, cinco pessoas testam e você diz que o formato serve.",
    "meta": "Jogo 2",
    "concluida_em": null
   },
@@ -54,9 +54,15 @@
    "nota": "O globo com os números de cada país."
   },
   {
+   "nome": "O laboratório",
+   "link": "https://adrianoneves-coder.github.io/atlas-geopolitico/lab/",
+   "nota": "Os protótipos do formato novo, para você jogar e dizer o que muda.",
+   "existe_se": "atlas/lab/index.html"
+  },
+  {
    "nome": "A missão modelo",
    "link": "https://adrianoneves-coder.github.io/atlas-geopolitico/jogo/#missao=modelo-malaca",
-   "nota": "A missão no formato novo, para você jogar e dizer se serve.",
+   "nota": "O formato que você jogou e rejeitou em 16/12, guardado para comparar.",
    "existe_se": "atlas/jogo/missoes/modelo-malaca.json"
   }
  ]
