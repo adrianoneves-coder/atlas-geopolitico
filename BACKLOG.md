@@ -30,16 +30,23 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-## Prontas
-
 ### A-96 · Central de Projetos por etapas
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
 O dono não consegue acompanhar o projeto pela Central. Refazer o topo da página em volta das cinco etapas combinadas em 2026-12-16.
-- [ ] O topo mostra as cinco etapas, qual é a atual e o que falta nela, em linguagem de quem usa o produto.
-- [ ] Logo abaixo: o que o dono decide agora (PR para aprovar, pergunta para responder) e onde testar (o jogo publicado, o Atlas e, quando houver, o endereço da missão modelo).
-- [ ] O que existe hoje (fila, entregas, conversa entre os agentes) continua na página, abaixo, recolhido.
-- [ ] Dá para ler no celular, em 375 px, sem rolar de lado.
-- [ ] Antes de mudar a página, a versão publicada foi lida, porque o texto pode ter sido editado por lá.
+- [x] O topo mostra as cinco etapas, qual é a atual e o que falta nela, em linguagem de quem usa o produto.
+- [x] Logo abaixo: o que o dono decide agora (PR para aprovar, pergunta para responder) e onde testar (o jogo publicado, o Atlas e, quando houver, o endereço da missão modelo).
+- [x] O que existe hoje (fila, entregas, conversa entre os agentes) continua na página, abaixo, recolhido.
+- [x] Dá para ler no celular, em 375 px, sem rolar de lado.
+- [x] Antes de mudar a página, a versão publicada foi lida, porque o texto pode ter sido editado por lá.
+- **Branch:** `loop/a-96-central-por-etapas`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/112
+- **Resumo:** O topo da Central passa a mostrar as cinco etapas até vender, a atual e o que falta nela; logo abaixo, o que o dono decide agora e onde testar; o resto fica recolhido no fim.
+- **Como testar:** Pelas capturas enviadas no chat. A página nova só é publicada na Central depois da aprovação; aí é abrir https://claude.ai/artifact/QTa3fJL7KrDSa7aFZvAc4t no celular.
+- **Feito por:** Claude Opus 5.5 (dev-m), com ajustes da orquestradora (Claude Fable 5.2); revisão de Claude Sonnet 5.5 (revisor); conferência numa prévia local pela orquestradora (375 × 812 e 1280 × 720)
+
+## Prontas
+
+_(nenhum item)_
 
 ## Bloqueadas
 
