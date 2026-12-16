@@ -97,6 +97,11 @@
  *
  * MARCADORES DE TEXTO (em texto, enunciado, explicacao, legendas e fim). O texto do roteiro não pode ter
  * algarismo fora de marcador: número de dado vem sempre dos dados; o resto se escreve por extenso.
+ * Exceção: no passo que traz "fontes" (fato de fonte pública, com endereço e data de leitura), o texto da
+ * história e a explicação podem ter número escrito (ano, data, parte, dias): é fato da fonte, não dos dados.
+ * O verificador não distingue os dois: num passo com fonte, número de dado continua tendo de vir de marcador,
+ * e isso é conferido na leitura do roteiro, não por script.
+ * Enunciado, afirmação, legendas, título e fim continuam sem algarismo.
  *
  *   {valor:PAIS:campo}     valor formatado, com unidade        {valor:BR:en.oil.p}  ->  182 Mtep
  *   {ano:PAIS:campo}       ano do dado                         {ano:CN:comb.saldo}  ->  2025
@@ -647,14 +652,16 @@
     };
 
     // Texto do roteiro: obrigatório, sem algarismo fora de marcador, com todo marcador resolvido.
-    function txt(onde, nome, valor, ctx, numeros) {
+    // comFonte: o passo traz fonte externa, então o número escrito é fato da fonte (ver o cabeçalho).
+    function txt(onde, nome, valor, ctx, numeros, comFonte = false) {
       if (!texto(valor)) { erro(onde, `"${nome}" ausente ou vazio`); return ''; }
-      if (/\d/.test(semMarcadores(valor))) erro(onde, `"${nome}" tem número escrito à mão: número de dado vem de marcador (por exemplo {valor:BR:en.oil.p}); o resto se escreve por extenso`);
+      if (!comFonte && /\d/.test(semMarcadores(valor))) erro(onde, `"${nome}" tem número escrito à mão: número de dado vem de marcador (por exemplo {valor:BR:en.oil.p}); o resto se escreve por extenso`);
       const r = resolverTexto(valor, ATLAS, ctx);
       for (const m of r.problemas) erro(onde, `"${nome}": ${m}`);
       numeros.push(...r.numeros);
       return r.texto;
     }
+    const temFonte = passo => Array.isArray(passo.fontes) && passo.fontes.length > 0;
     function cameraDe(c, onde) {
       if (c == null) return null;
       if (!objeto(c)) { erro(onde, '"camera" precisa ser { "pais": "BR" } ou { "lat": 0, "lng": 0 }'); return null; }
@@ -747,7 +754,7 @@
       if (tipo === 'historia') {
         const bruto = Array.isArray(passo.texto) ? passo.texto : [passo.texto];
         if (!bruto.length) erro(onde, '"texto" vazio');
-        const paragrafos = bruto.map((t, k) => txt(onde, bruto.length > 1 ? `texto, parágrafo ${k + 1}` : 'texto', t, { semResposta: true }, numeros));
+        const paragrafos = bruto.map((t, k) => txt(onde, bruto.length > 1 ? `texto, parágrafo ${k + 1}` : 'texto', t, { semResposta: true }, numeros, temFonte(passo)));
         const tit = passo.titulo == null ? '' : txt(onde, 'titulo', passo.titulo, { semResposta: true }, numeros);
         const pintura = passo.pintar == null ? null : pinturaDe(passo.pintar, onde, 'pintar', numeros);
         passos.push({ ...comum, titulo: tit, paragrafos, pintura, numeros, fontes: fontesDoPasso(passo.fontes, onde, false) });
@@ -891,7 +898,7 @@
           }
         }
       }
-      pronto.explicacao = txt(onde, 'explicacao', passo.explicacao, ctx, numeros);
+      pronto.explicacao = txt(onde, 'explicacao', passo.explicacao, ctx, numeros, temFonte(passo));
       pronto.numeros = numeros;
       pronto.fontes = fontesDoPasso(passo.fontes, onde, tipo === 'ponto' || tipo === 'rota');
       passos.push(pronto);

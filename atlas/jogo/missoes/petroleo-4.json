@@ -1,0 +1,197 @@
+{
+  "id": "petroleo-4",
+  "trilha": "petroleo",
+  "ordem": 4,
+  "titulo": "O atalho e a volta",
+  "resumo": "Do Golfo à Europa há um atalho pelo mar Vermelho e uma volta longa pela África. Descubra por onde passa cada um.",
+  "passos": [
+    {
+      "tipo": "historia",
+      "id": "dois-mares",
+      "titulo": "Dois mares e um canal",
+      "texto": [
+        "Do Golfo até a Europa, o atalho é o Canal de Suez, no Egito, que liga o mar Vermelho ao Mediterrâneo.",
+        "Mas, antes do canal, o navio precisa entrar no mar Vermelho pela ponta sul."
+      ],
+      "camera": {
+        "lat": 22,
+        "lng": 42,
+        "altitude": 2.2
+      },
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): Red Sea attacks increase shipping times and freight rates, janeiro de 2024",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=61363",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "ponto",
+      "id": "porta-sul",
+      "enunciado": "Toque na porta sul do mar Vermelho.",
+      "marcadores": [
+        "Suez",
+        "Bab el-Mandeb",
+        "Ormuz",
+        "Malaca",
+        "Bosforo",
+        "Gibraltar",
+        "Panama",
+        "Boa Esperanca"
+      ],
+      "certo": "Bab el-Mandeb",
+      "camera": {
+        "lat": 20,
+        "lng": 45,
+        "altitude": 1.9
+      },
+      "explicacao": "É o estreito de Bab el-Mandeb, que liga o golfo de Áden à ponta sul do mar Vermelho. Quem vai do Golfo até Suez passa por ele.",
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): Red Sea attacks increase shipping times and freight rates, janeiro de 2024",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=61363",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "rota",
+      "id": "golfo-europa-suez",
+      "enunciado": "Leve a carga do Golfo até a Europa pelo canal. Toque nos pontos na ordem da viagem.",
+      "origem": "Golfo Pérsico",
+      "destino": "Europa, pelo Mediterrâneo",
+      "pontos": [
+        "Ormuz",
+        "Bab el-Mandeb",
+        "Suez",
+        "Panama",
+        "Boa Esperanca"
+      ],
+      "caminho": [
+        "Ormuz",
+        "Bab el-Mandeb",
+        "Suez"
+      ],
+      "explicacao": "Ormuz abre a saída do Golfo. Depois vêm Bab el-Mandeb, na entrada do mar Vermelho, e Suez, que leva ao Mediterrâneo. O cabo da Boa Esperança é a volta pela África.",
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "historia",
+      "id": "quando-falha",
+      "titulo": "Quando o atalho falha",
+      "texto": [
+        "Suez já ficou fechado por anos: depois da guerra de junho de 1967, só reabriu em junho de 1975.",
+        "Em março de 2021, o canal ficou bloqueado por dias seguidos: de 23 a 29 de março.",
+        "E, a partir do fim de 2023, ataques a navios no mar Vermelho levaram parte do tráfego a dar a volta pela África, mesmo com o canal aberto."
+      ],
+      "camera": {
+        "lat": 25,
+        "lng": 35,
+        "altitude": 2.2
+      },
+      "fontes": [
+        {
+          "texto": "Departamento de Estado dos Estados Unidos: Foreign Relations of the United States, documento 177, nota 4",
+          "url": "https://history.state.gov/historicaldocuments/frus1969-76v26/d177",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "ONS (instituto de estatística do Reino Unido): boletim de indicadores de 15 de abril de 2021",
+          "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/conditionsanddiseases/bulletins/coronavirustheukeconomyandsocietyfasterindicators/15april2021",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): Red Sea disruptions increase oil flows around Cape of Good Hope, junho de 2024",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=62263",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "ponto",
+      "id": "suez-bloqueado",
+      "enunciado": "Toque na passagem que já ficou fechada por anos e, mais tarde, bloqueada por dias seguidos.",
+      "marcadores": [
+        "Suez",
+        "Bab el-Mandeb",
+        "Ormuz",
+        "Malaca",
+        "Bosforo",
+        "Gibraltar",
+        "Panama",
+        "Boa Esperanca"
+      ],
+      "certo": "Suez",
+      "camera": {
+        "lat": 22,
+        "lng": 40,
+        "altitude": 2.4
+      },
+      "explicacao": "É o Canal de Suez. Ficou fechado de 1967 a 1975 e, em março de 2021, bloqueado de 23 a 29 de março.",
+      "fontes": [
+        {
+          "texto": "Departamento de Estado dos Estados Unidos: Foreign Relations of the United States, documento 177, nota 4",
+          "url": "https://history.state.gov/historicaldocuments/frus1969-76v26/d177",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "ONS (instituto de estatística do Reino Unido): boletim de indicadores de 15 de abril de 2021",
+          "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/conditionsanddiseases/bulletins/coronavirustheukeconomyandsocietyfasterindicators/15april2021",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "rota",
+      "id": "golfo-europa-cabo",
+      "enunciado": "Agora leve a carga do Golfo à Europa sem passar pelo mar Vermelho. Toque nos pontos na ordem da viagem.",
+      "origem": "Golfo Pérsico",
+      "destino": "Europa, pelo Atlântico",
+      "pontos": [
+        "Ormuz",
+        "Bab el-Mandeb",
+        "Suez",
+        "Boa Esperanca"
+      ],
+      "caminho": [
+        "Ormuz",
+        "Boa Esperanca"
+      ],
+      "explicacao": "Depois de Ormuz, o navio desce pelo oceano Índico, contorna o sul da África pelo cabo da Boa Esperança e sobe pelo Atlântico. Numa estimativa da EIA de 2024, ir do mar Arábico à Europa pelo cabo levava cerca de 15 dias a mais do que por Suez; o tempo muda com os portos e a velocidade.",
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): Red Sea disruptions increase oil flows around Cape of Good Hope, junho de 2024",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=62263",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    }
+  ],
+  "fim": {
+    "aprendeu": "Suez encurta a viagem do Golfo à Europa, mas depende de duas passagens estreitas: Bab el-Mandeb e o próprio canal. Quando o caminho trava ou fica perigoso, parte da carga dá a volta pela África, com dias a mais de viagem.",
+    "ressalva": "O mapa mostra quem produz e quem consome. A linha desenhada é uma rota possível, não o caminho de cada carga.",
+    "convite": "Na última missão da trilha, veja onde o Brasil entra nessa história."
+  }
+}

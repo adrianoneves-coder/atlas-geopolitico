@@ -1,0 +1,178 @@
+{
+  "id": "petroleo-3",
+  "trilha": "petroleo",
+  "ordem": 3,
+  "titulo": "O caminho até a Ásia",
+  "resumo": "Os grandes compradores de petróleo ficam longe do Golfo. Siga a carga até a Ásia e ache o estreito do caminho.",
+  "passos": [
+    {
+      "tipo": "historia",
+      "id": "para-onde-vai",
+      "titulo": "Para onde vai",
+      "texto": [
+        "Depois de Ormuz, o petróleo bruto vira para o leste: no primeiro semestre de 2025, quase nove de cada dez barris de petróleo bruto e condensado que cruzaram o estreito foram para a Ásia.",
+        "No caminho até o leste da Ásia, os navios passam por um estreito apertado, ao lado de Singapura."
+      ],
+      "camera": {
+        "lat": 15,
+        "lng": 80,
+        "altitude": 2.8
+      },
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): More than 30% of global maritime crude oil trade moves through the South China Sea, agosto de 2018",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=36952",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "ponto",
+      "id": "ao-lado-de-singapura",
+      "enunciado": "Toque no estreito, ao lado de Singapura, por onde os navios chegam ao mar do Sul da China.",
+      "marcadores": [
+        "Suez",
+        "Bab el-Mandeb",
+        "Ormuz",
+        "Malaca",
+        "Bosforo",
+        "Gibraltar",
+        "Panama",
+        "Boa Esperanca"
+      ],
+      "certo": "Malaca",
+      "camera": {
+        "lat": 10,
+        "lng": 85,
+        "altitude": 2.4
+      },
+      "explicacao": "É o estreito de Malaca. No trecho mais apertado do corredor de Malaca e Singapura, o canal Phillips, a passagem tem cerca de 2,7 km de largura, segundo a EIA (2017).",
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): The Strait of Malacca, a key oil trade chokepoint, agosto de 2017",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=32452",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): More than 30% of global maritime crude oil trade moves through the South China Sea, agosto de 2018",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=36952",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "rota",
+      "id": "golfo-china",
+      "enunciado": "Leve a carga do Golfo até a costa da China. Toque nos pontos de passagem, na ordem da viagem.",
+      "origem": "Golfo Pérsico",
+      "destino": "costa da China, no mar do Sul da China",
+      "pontos": [
+        "Ormuz",
+        "Malaca",
+        "Bab el-Mandeb",
+        "Suez",
+        "Boa Esperanca"
+      ],
+      "caminho": [
+        "Ormuz",
+        "Malaca"
+      ],
+      "explicacao": "O navio sai do Golfo por Ormuz e passa por Malaca até o mar do Sul da China. Os outros pontos ficam a oeste, no caminho de quem vai para a Europa.",
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): More than 30% of global maritime crude oil trade moves through the South China Sea, agosto de 2018",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=36952",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "maior",
+      "id": "china-japao",
+      "enunciado": "Quem consome mais petróleo: China ou Japão?",
+      "paises": [
+        "CN",
+        "JP"
+      ],
+      "campo": "en.oil.c",
+      "pede": "maior",
+      "explicacao": "A China consome {valor:CN:en.oil.c} de petróleo; o Japão, {valor:JP:en.oil.c}. A China também foi o destino de quase metade do petróleo bruto que cruzou Malaca no primeiro semestre de 2025.",
+      "premissas": [
+        "CN:en.oil.c > JP:en.oil.c"
+      ],
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "historia",
+      "id": "outros-caminhos",
+      "titulo": "Há outros caminhos",
+      "texto": [
+        "Por Malaca passa muita carga: no primeiro semestre de 2025, quase três de cada dez barris de petróleo e derivados negociados por mar.",
+        "Se for preciso evitar o estreito, dá para contornar pelos estreitos de Sunda ou de Lombok, na Indonésia. O desvio custa mais tempo e mais dinheiro."
+      ],
+      "camera": {
+        "lat": 0,
+        "lng": 108,
+        "altitude": 1.8
+      },
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): The Strait of Malacca, a key oil trade chokepoint, agosto de 2017",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=32452",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "afirmacao",
+      "id": "japao-vende",
+      "afirmacao": "O Japão vende mais combustíveis ao exterior do que compra.",
+      "regra": {
+        "pais": "JP",
+        "campo": "comb.saldo",
+        "op": ">",
+        "valor": 0
+      },
+      "pintar": {
+        "campo": "comb.saldo",
+        "op": ">",
+        "valor": 50,
+        "legenda": {
+          "passa": "Vende bem mais do que compra: cinquenta bilhões de dólares ou mais",
+          "naoPassa": "Os outros países com dado",
+          "semDado": "Sem dado"
+        }
+      },
+      "explicacao": "O saldo estimado do Japão no comércio de combustíveis é {valor:JP:comb.saldo}: compra bem mais do que vende. A conta soma petróleo, gás, carvão e produtos relacionados, em dinheiro.",
+      "premissas": [
+        "JP:comb.saldo < 0"
+      ]
+    }
+  ],
+  "fim": {
+    "aprendeu": "Os grandes compradores ficam longe do Golfo: a China consome {valor:CN:en.oil.c} de petróleo por ano e o Japão, {valor:JP:en.oil.c}. Entre eles e o Golfo, o caminho pelo mar passa por Ormuz e por Malaca.",
+    "ressalva": "O mapa mostra quem produz e quem consome. A linha desenhada é uma rota possível, não o caminho de cada carga. E o saldo de combustíveis é em dinheiro, junta todos os combustíveis e é uma estimativa.",
+    "convite": "Agora vire o globo para o oeste: a próxima missão leva a carga do Golfo até a Europa."
+  }
+}

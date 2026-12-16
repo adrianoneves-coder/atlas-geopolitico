@@ -239,13 +239,18 @@ button.primario:disabled, button.primario:disabled:hover, button.primario:disabl
 #trilhas-lista { align-self: stretch; display: grid; gap: 16px; }
 .trilha { display: grid; gap: 8px; }
 .trilha-missoes { list-style: none; padding: 0; display: grid; gap: 8px; }
+/* nome em cima, situação embaixo e o botão à direita, ocupando as duas linhas: o nome não quebra em três no celular */
 .trilha-missoes li {
-  display: flex; align-items: center; gap: 10px; min-height: var(--botao);
-  padding: 4px 4px 4px 12px; border: 1px solid var(--hair); border-radius: var(--raio-controle); background: var(--interno);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; min-height: var(--botao);
+  padding: 6px 4px 6px 12px; border: 1px solid var(--hair); border-radius: var(--raio-controle); background: var(--interno);
 }
-.trilha-missoes .nome { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-.trilha-missoes .preparo { flex: 0 0 auto; padding-right: 8px; font-size: 0.8125rem; color: var(--muted); }
-.trilha-missoes button { flex: 0 0 auto; }
+.trilha-missoes .nome { grid-column: 1; min-width: 0; overflow-wrap: anywhere; }
+.trilha-missoes .preparo { grid-column: 1; font-size: 0.8125rem; color: var(--muted); }
+.trilha-missoes button { grid-column: 2; grid-row: 1 / span 2; }
+/* próxima: borda forte; fechada: sem botão, com cadeado e texto (a cor só acompanha) */
+.trilha-missoes li.proxima { border-color: var(--accent); }
+.trilha-missoes li.fechada .nome { color: var(--muted); }
+.fechada-aviso { border-left: 3px solid var(--warning); padding-left: 10px; }
 
 #missao-corpo { align-self: stretch; }
 .passo, .resultado { display: flex; flex-direction: column; gap: var(--gap); align-items: flex-start; }
