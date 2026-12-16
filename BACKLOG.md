@@ -80,6 +80,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-33 · Jogo: abertura da primeira visita — `codex/C-33-jogo-abertura.md` — PR 93 mesclado em 2026-12-15 (conferido no navegador pela orquestradora, sem achados)
 - C-34 · Jogo: fatos com fonte para as missões 2 a 5 — `codex/C-34-fatos-trilha-petroleo.md` — PR 98 aberto (revisado pela orquestradora em 2026-12-15, sem achados que bloqueiem: 15 dos 31 fatos e 2 das 4 rotas conferidos nas fontes; pedido P-0023 fechado; espera a aprovação do dono)
 - C-35 · Licenças das fontes de dados: o que pode em produto pago — `codex/C-35-licencas-das-fontes.md` — PR 102 aberto (revisado pela orquestradora em 2026-12-15, sem achados que bloqueiem: termos de UN Comtrade, SIPRI, V-Dem, Banco Mundial e FRED conferidos nas páginas; FMI e Energy Institute não abriram para ela; pedido P-0025 fechado; espera a aprovação do dono)
+- C-36 · Medir o que o Atlas usa do UN Comtrade e do Energy Institute — `codex/C-36-medir-comtrade-e-energia.md` — livre (tarefa criada em 2026-12-15, PR 103; pedido P-0026 na caixa)
 
 ## Ideias
 
