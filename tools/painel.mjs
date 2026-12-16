@@ -5,8 +5,14 @@
    Uso:   node tools/painel.mjs
    Lê o BACKLOG.md, o histórico do git e os pull requests abertos de cada projeto
    listado em PROJETOS e escreve em painel/:
-     tarefas.json     uma linha por tarefa, com a situação atual, o que ela espera
-                      para começar e, se estiver travada, o motivo
+     tarefas.json     uma linha por tarefa, com a situação atual (também em palavras
+                      simples), o que ela espera para começar e, se estiver
+                      travada, o motivo
+     etapas.json      uma linha por etapa do produto (tools/painel-etapas.json),
+                      com a situação (feita, atual, depois) e, quando a etapa tem
+                      meta no backlog, quantas tarefas dela já foram entregues
+     testar.json      uma linha por endereço onde o dono testa o que já aprovou;
+                      o que depende de um arquivo só entra quando ele está na main
      entregas.json    uma linha por entrega aprovada, com o que mudou
      pendencias.json  uma linha por coisa que espera o dono: PR para aprovar (com o
                       que muda, como conferir, quem fez e o que não foi testado,
@@ -42,6 +48,54 @@ const SECOES = {
   'Feito': 'Entregue',
 };
 const SECAO_CODEX = 'Com o Codex';
+// A situação de cada tarefa em palavras de quem usa o produto (a página não escreve palavra que não venha do dado).
+const ESTADO_SIMPLES = {
+  'Aguardando validação': 'pronta, esperando você aprovar',
+  'Na fila': 'na fila',
+  'Bloqueada': 'travada',
+  'Com o Codex': 'com o Codex',
+  'Entregue': 'feita',
+};
+// As etapas do produto e os endereços de teste: curadoria à mão, combinada com o dono.
+const ETAPAS = path.join(RAIZ, 'tools', 'painel-etapas.json');
+const ROTULO_ETAPA = { feita: 'feita', atual: 'agora', depois: 'depois' };
+
+/* Lê e confere tools/painel-etapas.json. Qualquer erro encerra o script com a mensagem do que está errado. */
+async function lerEtapas() {
+  const falha = msg => { console.error(`tools/painel-etapas.json: ${msg}`); process.exit(1); };
+  let cur;
+  try { cur = JSON.parse(await fs.readFile(ETAPAS, 'utf8')); } catch (e) { falha(`não consegui ler o arquivo (${e.message}).`); }
+  const texto = v => typeof v === 'string' && v.trim() !== '';
+  if (!cur || typeof cur !== 'object') falha('o arquivo tem de ser um objeto.');
+  // data de verdade, não só no formato: 2026-13-45 não passa
+  const dataValida = s => { if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return false; const d = new Date(s + 'T00:00:00Z'); return !isNaN(d) && d.toISOString().slice(0, 10) === s; };
+  if (!dataValida(cur.decidido_em)) falha('"decidido_em" tem de ser uma data AAAA-MM-DD.');
+  if (!Array.isArray(cur.etapas) || !cur.etapas.length) falha('"etapas" tem de ser uma lista com pelo menos uma etapa.');
+  let aberta = null;
+  cur.etapas.forEach((e, i) => {
+    const onde = `etapa ${i + 1}`;
+    if (!e || typeof e !== 'object') falha(`${onde}: tem de ser um objeto.`);
+    if (e.n !== i + 1) falha(`${onde}: "n" tem de ser ${i + 1} (as etapas vão de 1 a ${cur.etapas.length}, em ordem).`);
+    for (const c of ['nome', 'para_que', 'termina_quando']) if (!texto(e[c])) falha(`${onde}: falta "${c}".`);
+    if (e.meta !== null && !texto(e.meta)) falha(`${onde}: "meta" tem de ser um texto ou null.`);
+    if (e.concluida_em !== null && !dataValida(e.concluida_em)) falha(`${onde}: "concluida_em" tem de ser uma data AAAA-MM-DD ou null.`);
+    // só pode haver uma etapa atual: depois da primeira etapa aberta, nenhuma pode estar concluída
+    if (e.concluida_em === null && aberta === null) aberta = e.n;
+    else if (e.concluida_em !== null && aberta !== null) falha(`${onde}: está concluída, mas a etapa ${aberta} não está. As etapas terminam em ordem.`);
+  });
+  if (!Array.isArray(cur.testar)) falha('"testar" tem de ser uma lista.');
+  cur.testar.forEach((t, i) => {
+    const onde = `testar ${i + 1}`;
+    if (!t || typeof t !== 'object') falha(`${onde}: tem de ser um objeto.`);
+    for (const c of ['nome', 'link', 'nota']) if (!texto(t[c])) falha(`${onde}: falta "${c}".`);
+    if (!/^https:\/\/\S+$/.test(t.link)) falha(`${onde}: o link "${t.link}" não começa com https://.`);
+    if (t.existe_se !== undefined && !texto(t.existe_se)) falha(`${onde}: "existe_se" tem de ser o caminho de um arquivo.`);
+    // a página acha cada endereço pelo nome: dois iguais confundem as marcas
+    if (cur.testar.findIndex(x => x && x.nome === t.nome) !== i) falha(`${onde}: o nome "${t.nome}" está repetido.`);
+  });
+  return cur;
+}
+const curadoria = await lerEtapas();
 
 const git = (pasta, ...args) => execFileSync('git', ['-C', pasta, ...args], { encoding: 'utf8' }).trim();
 
@@ -268,7 +322,7 @@ for (const proj of PROJETOS) {
     const resumo = limpa(c['O que faz'] || it.texto[0]);
     const pr = https(c['PR']);
     tarefas.push({
-      chave, projeto: proj.nome, id: it.id, titulo: it.titulo, situacao: it.situacao,
+      chave, projeto: proj.nome, id: it.id, titulo: it.titulo, situacao: it.situacao, estado_simples: ESTADO_SIMPLES[it.situacao] || null,
       ordem: it.situacao === 'Na fila' ? it.ordem : null,
       porte: c['Porte'] || null, modelo: c['Modelo'] || implementador(c['Feito por']), meta: c['Meta'] || null,
       depende: it.deps.join(', ') || null, criterios: it.criterios || null, resumo, link: pr,
@@ -356,7 +410,8 @@ for (const proj of PROJETOS) {
   for (const x of codex) {
     const a = cdx.get(x.id), chave = `${proj.nome} · ${x.id}`, feita = a.andamento === 'feita';
     tarefas.push({
-      chave, projeto: proj.nome, id: x.id, titulo: x.titulo, situacao: feita ? 'Entregue' : SECAO_CODEX, ordem: feita ? null : x.ordem,
+      chave, projeto: proj.nome, id: x.id, titulo: x.titulo, situacao: feita ? 'Entregue' : SECAO_CODEX, estado_simples: ESTADO_SIMPLES[feita ? 'Entregue' : SECAO_CODEX],
+      ordem: feita ? null : x.ordem,
       // em "Quem faz o quê", a tarefa do Codex que o Claude fez não conta para o Codex nem se mistura com os modelos das A-xx
       porte: null, modelo: a.feito_por === 'Claude' ? 'Claude, em tarefa do Codex' : 'Codex', meta: metaDe.get(x.id) || (x.titulo.match(/\bmeta (\d+\.\d+)\b/) || [])[1] || null, depende: null, criterios: null, resumo: x.situacao,
       link: repo ? `${repo}/blob/main/${x.arquivo}` : null,
@@ -375,6 +430,26 @@ for (const proj of PROJETOS) {
 }
 entregas.sort((a, b) => (b.aprovada_em || '').localeCompare(a.aprovada_em || '') || b.id.localeCompare(a.id));
 
+// Etapas do produto: a atual é a primeira sem data de conclusão. Uma etapa só termina quando o dono diz,
+// por isso a situação vem da curadoria, não das tarefas; as tarefas da meta só dão a contagem.
+const doAtlas = tarefas.filter(t => t.projeto === PROJETOS[0].nome);
+const atual = (curadoria.etapas.find(e => e.concluida_em === null) || {}).n ?? null;
+const etapas = curadoria.etapas.map(e => {
+  const situacao = e.concluida_em ? 'feita' : e.n === atual ? 'atual' : 'depois';
+  const daMeta = e.meta ? doAtlas.filter(t => t.meta === e.meta) : [];
+  return {
+    n: e.n, nome: e.nome, para_que: e.para_que, termina_quando: e.termina_quando, situacao, rotulo: ROTULO_ETAPA[situacao],
+    meta: e.meta, feitas: daMeta.length ? daMeta.filter(t => t.situacao === 'Entregue').length : null, total: daMeta.length || null,
+    concluida_em: e.concluida_em,
+  };
+});
+// Onde testar: o endereço publicado só mostra o que está na main. O que depende de um arquivo só entra quando ele já está lá.
+const gitOk = (...args) => { try { execFileSync('git', ['-C', RAIZ, ...args], { stdio: 'ignore' }); return true; } catch { return false; } };
+const refMain = gitOk('rev-parse', '--verify', '--quiet', 'main^{commit}') ? 'main' : 'HEAD';
+const naMain = caminho => gitOk('cat-file', '-e', `${refMain}:${caminho}`);
+const testar = curadoria.testar.filter(t => !t.existe_se || naMain(t.existe_se)).map(t => ({ nome: t.nome, link: t.link, nota: t.nota }));
+const foraDeTestar = curadoria.testar.length - testar.length;
+
 // A caixa de pedidos do escritório fica só neste computador. Se ela aparecer no GitHub, alguém a enviou por engano.
 let caixaNoGitHub = false;
 for (const proj of PROJETOS) { try { if (git(proj.pasta, 'ls-remote', 'origin', 'refs/escritorio/*')) caixaNoGitHub = true; } catch { /* sem rede ou sem remoto: não dá para saber */ } }
@@ -386,6 +461,8 @@ await grava('entregas.json', entregas);
 await grava('pendencias.json', pendencias);
 await grava('conversa.json', conversa);
 await grava('agora-codex.json', codexAgora);
+await grava('etapas.json', etapas);
+await grava('testar.json', testar);
 
 const conta = s => tarefas.filter(t => t.situacao === s).length;
 console.log(`painel/tarefas.json     ${tarefas.length} tarefas (${conta('Entregue')} entregues, ${conta('Aguardando validação')} aguardando, ${conta('Na fila')} na fila, ${conta('Bloqueada')} bloqueadas, ${conta(SECAO_CODEX)} com o Codex, ${tarefas.filter(t => t.aberto).length} em aberto)`);
@@ -393,4 +470,7 @@ console.log(`painel/entregas.json    ${entregas.length} entregas`);
 console.log(`painel/conversa.json    ${conversa.length} mensagens em ${new Set(conversa.map(c => c.pedido)).size} pedidos`);
 console.log(`painel/agora-codex.json Codex: ${codexAgora.situacao}${codexAgora.tarefa ? ` (${codexAgora.tarefa})` : ''}`);
 console.log(`painel/pendencias.json  ${pendencias.length} pendências${semPRs ? ' (sem os PRs: o GitHub CLI não respondeu)' : ''}`);
+const etapaAtual = etapas.find(e => e.situacao === 'atual');
+console.log(`painel/etapas.json      ${etapas.length} etapas, ${etapaAtual ? `atual: ${etapaAtual.n} (${etapaAtual.nome})${etapaAtual.total != null ? `, ${etapaAtual.feitas} de ${etapaAtual.total} tarefas entregues` : ''}` : 'todas feitas'}`);
+console.log(`painel/testar.json      ${testar.length} endereços${foraDeTestar ? ` (${foraDeTestar} fora: o arquivo ainda não está na ${refMain})` : ''}`);
 if (caixaNoGitHub) console.log('ATENÇÃO: a caixa de pedidos (refs/escritorio/caixa) está no GitHub. Ela devia ficar só neste computador: avise o dono antes de qualquer outra coisa.');

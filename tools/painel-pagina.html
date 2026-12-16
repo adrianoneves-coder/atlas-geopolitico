@@ -70,8 +70,10 @@
   .cp-leg b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); font-variant-numeric: tabular-nums; }
   /* quadro: uma coluna por etapa, como um kanban; no celular as colunas deslizam para o lado */
   /* o quadro usa a largura toda; o resto fica numa coluna de leitura */
-  .cp > * { width: 100%; max-width: 920px; justify-self: center; }
-  .cp > .cp-quadro-sec { max-width: none; min-width: 0; }
+  .cp > * { width: 100%; max-width: 920px; justify-self: center; min-width: 0; }
+  .cp > .cp-detalhes { max-width: none; }
+  .cp-detalhes-corpo > * { width: 100%; max-width: 920px; justify-self: center; min-width: 0; }
+  .cp-detalhes-corpo > .cp-quadro-sec { max-width: none; }
   .cp-quadro { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min(240px, 80vw), 1fr); gap: var(--cds-gap-md);
                overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--cds-gap-sm); }
   .cp-col { display: grid; align-content: start; gap: var(--cds-gap-sm); min-width: 0; scroll-snap-align: start;
@@ -87,16 +89,41 @@
   .cp-card .cp-espera, .cp-card .cp-texto { font-size: var(--cds-font-size-caption); }
   .cp-card .cp-link { padding: 3px 9px; font-size: var(--cds-font-size-caption); justify-self: start; }
   .cp-card-ativo { border-color: var(--color-ok); }
-  /* topo: a meta e uma linha por agente */
-  .cp-meta-bloco { display: grid; gap: 6px; margin-top: var(--cds-gap-sm); max-width: 520px; }
-  .cp-meta-linha { display: flex; justify-content: space-between; gap: 12px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-  .cp-meta-linha b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
-  .cp-meta-barra { height: 8px; border-radius: 4px; background: var(--color-border-line); overflow: hidden; }
-  .cp-meta-barra > i { display: block; height: 100%; width: 0; background: var(--color-ok); border-radius: 4px; }
+  /* topo: onde o projeto está e uma linha por agente */
+  .cp-onde { margin: var(--cds-gap-sm) 0 0; font-size: var(--cds-font-size-heading); line-height: 1.35; overflow-wrap: anywhere; }
+  .cp-onde b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  /* etapas: lista vertical; a atual em destaque, as outras mais discretas */
+  .cp-h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+  .cp-etapas { display: grid; gap: var(--cds-gap-sm); margin: 0; padding: 0; list-style: none; min-height: 3.2em; min-width: 0; }
+  .cp-etapa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--cds-gap-md); align-items: start;
+              padding: var(--cds-pad-md) var(--cds-pad-lg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); min-width: 0; }
+  .cp-etapa-corpo { display: grid; gap: 4px; min-width: 0; }
+  .cp-etapa-n { display: grid; place-items: center; width: 2em; height: 2em; border: 1px solid var(--color-border-line); border-radius: 50%;
+                font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+  .cp-etapa-atual { background: var(--color-panel); border-color: var(--color-ok); }
+  .cp-etapa-atual .cp-etapa-n { border-color: var(--color-ok); }
+  .cp-etapa-feita, .cp-etapa-depois { color: var(--color-fg-muted); }
+  .cp-etapa-feita .cp-nome, .cp-etapa-depois .cp-nome { font-weight: 400; }
+  .cp-etapa-feita .cp-texto, .cp-etapa-depois .cp-texto { font-size: var(--cds-font-size-caption); }
+  .cp-etiqueta-agora { background: transparent; border: 1px solid var(--color-ok); color: var(--color-fg); }
+  /* o que falta na etapa atual */
+  .cp-falta { display: grid; gap: var(--cds-gap-sm); min-width: 0; margin-top: var(--cds-gap-sm); }
+  .cp-falta-lista { display: grid; gap: var(--cds-gap-xs); margin: 0; padding: 0; list-style: none; min-height: 2.4em; min-width: 0; }
+  .cp-falta-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--cds-gap-sm); padding: var(--cds-pad-sm) var(--cds-pad-md);
+                   background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); min-width: 0; }
+  .cp-falta-item .cp-dot { align-self: center; }
+  /* onde testar */
+  .cp-testar { display: grid; gap: var(--cds-gap-sm); margin: 0; padding: 0; list-style: none; min-height: 2.4em; min-width: 0; }
+  .cp-testar-item { display: grid; justify-items: start; gap: var(--cds-gap-xs); min-width: 0; }
+  .cp-testar-item .cp-texto { min-width: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  /* o que o script esconde some mesmo quando a classe do elemento define display */
+  .cp [hidden] { display: none !important; }
   .cp-agentes { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: var(--cds-gap-sm) 0 0; padding: 0; list-style: none; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .cp-agentes b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
-  .cp-detalhes > summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-gap-sm) 0; }
-  .cp-detalhes-corpo { display: grid; gap: var(--cds-gap-xl); padding-top: var(--cds-gap-md); }
+  .cp-detalhes { min-width: 0; }
+  .cp-detalhes > summary { cursor: pointer; max-width: 920px; margin: 0 auto; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); padding: var(--cds-gap-sm) 0;
+                           border-top: 1px solid var(--color-border-line); overflow-wrap: anywhere; }
+  .cp-detalhes-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-xl); padding-top: var(--cds-gap-md); }
   .cp-tag-meta { font-size: 11px; padding: 0 6px; border-radius: 9px; border: 1px solid var(--color-border-line); color: var(--color-fg-muted); }
   .cp-mais-cards { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
 </style>
@@ -104,13 +131,44 @@
 <div class="cp">
   <header id="cabecalho">
     <h1 class="cp-title" id="titulo">Central de Projetos</h1>
-    <div class="cp-meta-bloco" id="meta-bloco">
-      <div class="cp-meta-linha"><span>Meta 1.0</span><span data-draw="meta-n" data-source="tarefas">—</span></div>
-      <div class="cp-meta-barra" role="img" aria-label="Andamento da meta 1.0" data-draw="meta-barra" data-source="tarefas"><i></i></div>
-    </div>
+    <p class="cp-onde" id="onde-estamos">Etapa <b class="dash-skeleton" data-draw="etapa-n" data-source="etapa_atual" data-field="n" data-row="0">—</b> de <b class="dash-skeleton" data-draw="etapa-total" data-source="etapa_atual" data-field="total_etapas" data-row="0">—</b>: <b class="dash-skeleton" data-draw="etapa-nome" data-source="etapa_atual" data-field="nome" data-row="0">—</b>.</p>
+    <p class="cp-onde" id="onde-tudo-feito" hidden>Todas as etapas estão feitas.</p>
     <ul class="cp-agentes" id="agentes" data-draw="agentes" data-source="agora"></ul>
   </header>
 
+  <section class="cp-sec" id="etapas">
+    <h2 class="cp-h2" id="etapas-titulo">As etapas até vender</h2>
+    <p class="cp-sub" id="etapas-sub">A ordem combinada com você. Uma etapa só termina quando você diz que terminou: não basta as mudanças entrarem.</p>
+    <p class="cp-nota" id="etapas-vazio" hidden>As etapas ainda não chegaram a esta página.</p>
+    <ol class="cp-etapas dash-skeleton" id="etapas-lista" role="list" aria-labelledby="etapas-titulo" data-draw="etapas" data-source="etapas"></ol>
+
+    <div class="cp-falta" id="falta">
+      <h3 class="cp-h3" id="falta-titulo">O que falta nesta etapa</h3>
+      <span id="falta-agora-rotulo" hidden>sendo feita agora</span>
+      <p class="cp-nota" id="falta-vazio" hidden>Nenhuma tarefa aberta nesta etapa.</p>
+      <p class="cp-nota" id="falta-sem-tarefas" hidden>As tarefas desta etapa ainda não foram escritas.</p>
+      <ul class="cp-falta-lista dash-skeleton" id="falta-lista" role="list" aria-labelledby="falta-titulo" data-draw="falta" data-source="tarefas etapa_atual agora"></ul>
+      <p class="cp-texto" id="falta-fim"><span class="cp-rot">A etapa termina quando:</span> <span class="dash-skeleton" data-draw="termina" data-source="etapa_atual" data-field="termina_quando" data-row="0">—</span></p>
+    </div>
+  </section>
+
+  <section class="cp-sec" id="validar">
+    <h2 class="cp-h2" id="validar-titulo">Você decide agora</h2>
+    <p class="cp-sub" id="validar-como" hidden>Cada cartão diz o que muda, como conferir, quem fez e o que ficou sem teste. O botão abre o pull request no GitHub, onde dá para ver a mudança inteira. Tudo se responde na sessão do Claude, pelo computador ou pelo celular. Para rejeitar, responda "rejeita", o código e o motivo.</p>
+    <p class="cp-nota" id="validar-vazio" hidden>Nada esperando a sua aprovação.</p>
+    <div class="cp-lista dash-skeleton" id="validar-lista" data-draw="pendencias" data-source="pendencias"></div>
+  </section>
+
+  <section class="cp-sec" id="testar">
+    <h2 class="cp-h2" id="testar-titulo">Onde testar</h2>
+    <p class="cp-sub" id="testar-sub">Estes endereços mostram só o que você já aprovou. O que ainda espera a sua aprovação se confere pelo pull request e pela captura de tela enviada no chat.</p>
+    <p class="cp-nota" id="testar-vazio" hidden>Nenhum endereço para testar ainda.</p>
+    <ul class="cp-testar dash-skeleton" id="testar-lista" role="list" aria-labelledby="testar-titulo" data-draw="testar" data-source="testar"></ul>
+  </section>
+
+  <details class="cp-detalhes" id="detalhes">
+  <summary>Tudo o mais: quadro das tarefas, o que cada agente faz agora, fila, histórico, conversa e números</summary>
+  <div class="cp-detalhes-corpo">
   <section class="cp-sec cp-quadro-sec" id="quadro">
     <h2 class="cp-h2" id="quadro-titulo">Quadro</h2>
     <p class="cp-sub" id="quadro-sub">Cada tarefa numa coluna, da fila até o que você já aprovou. No celular, deslize para o lado. O detalhe de cada tarefa fica no PR dela.</p>
@@ -139,13 +197,11 @@
         <h3 class="cp-col-h" id="col-feito-h"><i class="cp-dot cp-codex"></i>Feito<span class="cp-col-n" data-draw="n-col-feito" data-source="entregas">—</span></h3>
         <p class="cp-col-vazio" id="col-feito-vazio" hidden>Nada aprovado ainda.</p>
         <div class="cp-cards dash-skeleton" data-draw="col-feito" data-source="entregas"></div>
+        <p class="cp-mais-cards" id="col-feito-mais" hidden>As outras estão em "Já aprovado por você", mais abaixo.</p>
       </div>
     </div>
   </section>
 
-  <details class="cp-detalhes" id="detalhes">
-  <summary>Detalhes: avisos, aprovações, fila, histórico e conversa</summary>
-  <div class="cp-detalhes-corpo">
   <section class="cp-sec" id="agora">
     <h2 class="cp-h2" id="agora-titulo">Agora</h2>
     <p class="cp-sub" id="agora-sub">O que cada agente está fazendo e em que passo. O Claude avisa ao começar cada passo. A linha do Codex é deduzida do que ele deixa no GitHub e na caixa de pedidos, a cada atualização do painel. A hora do último sinal diz se a informação é recente. As horas aparecem no fuso do seu aparelho.</p>
@@ -153,16 +209,9 @@
     <div class="cp-lista dash-skeleton" id="agora-lista" data-draw="agora" data-source="agora"></div>
   </section>
 
-  <section class="cp-sec" id="validar">
-    <h2 class="cp-h2" id="validar-titulo">Você está aprovando</h2>
-    <p class="cp-sub" id="validar-como" hidden>Cada cartão diz o que muda, como conferir, quem fez e o que ficou sem teste. O botão abre o pull request no GitHub, onde dá para ver a mudança inteira. Tudo se responde na sessão do Claude, pelo computador ou pelo celular. Para rejeitar, responda "rejeita", o código e o motivo.</p>
-    <p class="cp-nota" id="validar-vazio" hidden>Nada esperando a sua aprovação.</p>
-    <div class="cp-lista dash-skeleton" id="validar-lista" data-draw="pendencias" data-source="pendencias"></div>
-  </section>
-
   <section class="cp-sec" id="abertos">
     <h2 class="cp-h2" id="abertos-titulo">Em aberto</h2>
-    <p class="cp-sub" id="abertos-sub">O que está parado e o motivo. Quando o que falta é uma decisão sua, a pergunta também aparece em "Você está aprovando".</p>
+    <p class="cp-sub" id="abertos-sub">O que está parado e o motivo. Quando o que falta é uma decisão sua, a pergunta também aparece em "Você decide agora", no alto da página.</p>
     <p class="cp-nota" id="abertos-vazio" hidden>Nada travado.</p>
     <div class="cp-lista dash-skeleton" id="abertos-lista" data-draw="abertos" data-source="tarefas"></div>
   </section>
@@ -183,7 +232,7 @@
 
   <section class="cp-sec" id="conversa">
     <h2 class="cp-h2" id="conversa-titulo">Conversa entre os agentes</h2>
-    <p class="cp-sub" id="conversa-sub">Os pedidos que um agente fez ao outro, do mais recente para o mais antigo, com cada resposta. Quando um pedido passa para você, ele sobe para "Você está aprovando".</p>
+    <p class="cp-sub" id="conversa-sub">Os pedidos que um agente fez ao outro, do mais recente para o mais antigo, com cada resposta. Quando um pedido passa para você, ele aparece em "Você decide agora", no alto da página.</p>
     <p class="cp-nota" id="conversa-vazio" hidden>Nenhum pedido entre os agentes ainda.</p>
     <div class="cp-lista dash-skeleton" id="conversa-lista" data-draw="conversa" data-source="conversa"></div>
   </section>
@@ -260,6 +309,15 @@
         const doModelo = tarefas.filter((t) => (t.modelo || 'Sem modelo definido') === modelo);
         return { modelo, entregues: doModelo.filter((t) => t.situacao === 'Entregue').length, fila: doModelo.filter((t) => t.situacao === 'Na fila' || t.situacao === 'Com o Codex').length };
       }).sort((a, b) => (b.entregues + b.fila) - (a.entregues + a.fila));
+    },
+  });
+  dash.calc('etapa_atual', {
+    inputs: ['etapas'],
+    title: 'Etapa atual',
+    description: 'A etapa em andamento (a primeira que você ainda não deu por terminada) e quantas etapas há ao todo. Sem etapa em andamento, não há linha.',
+    fn: (etapas) => {
+      const atual = etapas.find((e) => e.situacao === 'atual');
+      return atual ? [{ n: atual.n, nome: atual.nome, total_etapas: etapas.length, meta: atual.meta, termina_quando: atual.termina_quando }] : [];
     },
   });
 
@@ -339,6 +397,31 @@
     // Fila e Travada dependem também de agora e de pendencias: redesenha quando qualquer fonte chega
     ['col-fila', 'n-col-fila', 'col-travada', 'n-col-travada', 'n-col-fazendo'].forEach((n) => dash.draw(n));
     vazia('#col-feito-vazio', entregas ? entregas.length : null);
+    mostra('#col-feito-mais', !!entregas && entregas.length > LIMITE_FEITO);
+
+    // etapas: sem a fonte (página antiga dos dados) a frase do topo e o que falta somem, e a lista dá lugar ao recado
+    const etapas = dash.data('etapas');
+    const semEtapas = etapas.status === 'missing' || (etapas.status === 'ok' && Array.isArray(etapas.data) && etapas.data.length === 0);
+    const linhasEtapas = linhasDe('etapas');
+    const temAtual = linhasEtapas ? linhasEtapas.some((e) => e.situacao === 'atual') : null;   // null: ainda carregando ou com erro
+    mostra('#etapas-vazio', semEtapas);
+    mostra('#etapas-lista', !semEtapas);
+    mostra('#onde-estamos', !semEtapas && temAtual !== false);
+    mostra('#onde-tudo-feito', !semEtapas && temAtual === false);
+    mostra('#falta', !semEtapas && temAtual !== false);
+    const falta = faltaNaEtapa();
+    // etapa que ainda não tem tarefa nenhuma na fila (sem contagem) não é etapa sem nada a fazer
+    const linhaAtual = linhasEtapas ? linhasEtapas.find((e) => e.situacao === 'atual') : null;
+    const semTarefas = !!linhaAtual && linhaAtual.total == null;
+    mostra('#falta-vazio', !semTarefas && !!falta && falta.length === 0);
+    mostra('#falta-sem-tarefas', semTarefas && !!falta && falta.length === 0);
+    mostra('#falta-lista', !falta || falta.length > 0);
+    // o que falta depende de tarefas, da etapa atual e de agora: redesenha quando qualquer uma chega
+    dash.draw('falta');
+    const testar = dash.data('testar');
+    const semTestar = testar.status === 'missing' || (testar.status === 'ok' && Array.isArray(testar.data) && testar.data.length === 0);
+    mostra('#testar-vazio', semTestar);
+    mostra('#testar-lista', !semTestar);
   });
 
   const SEM_SINAL_MIN = 45;   // sem aviso há mais tempo que isto, a sessão pode ter parado
@@ -364,20 +447,101 @@
   dash.draw('n-col-travada', contagem(() => { const t = linhasDe('tarefas'); return t ? travadas(t).length : null; }));
   dash.draw('n-col-feito', contagem(() => { const e = linhasDe('entregas'); return e ? e.length : null; }));
 
-  /* ---- topo: andamento da meta e uma linha por agente ---- */
-  const META = '1.0';
-  const daMeta = () => { const t = linhasDe('tarefas'); return t ? t.filter((x) => x.meta === META) : null; };
-  dash.draw('meta-n', (e) => {
-    const m = daMeta(); e.classList.toggle('dash-skeleton', m == null);
-    if (!m) { e.textContent = '—'; return; }
-    const feitas = m.filter((x) => x.situacao === 'Entregue').length;
-    e.replaceChildren(cria('b', null, String(feitas)), ` de ${m.length} feitas`);
+  /* ---- topo: em que etapa o projeto está e uma linha por agente ---- */
+  // Cada valor da frase "Etapa 1 de 5: nome." é um elemento próprio; o resto da frase está no HTML.
+  const daEtapaAtual = (campo) => (e) => {
+    const r = dash.data('etapa_atual');
+    e.classList.toggle('dash-skeleton', r.status === 'loading');
+    const linha = r.status === 'ok' && Array.isArray(r.data) ? r.data[0] : null;
+    e.textContent = linha && linha[campo] != null ? String(linha[campo]) : '—';
+  };
+  dash.draw('etapa-n', daEtapaAtual('n'));
+  dash.draw('etapa-total', daEtapaAtual('total_etapas'));
+  dash.draw('etapa-nome', daEtapaAtual('nome'));
+  dash.draw('termina', daEtapaAtual('termina_quando'));
+
+  /* ---- as etapas até vender: a atual em destaque, com a contagem das tarefas dela ---- */
+  dash.draw('etapas', (box) => lista(box, 'etapas', 'Não consegui carregar as etapas.', (etapas) => etapas.slice().sort((a, b) => a.n - b.n).map((x) => {
+    const onde = 'n=' + cod(x.n);
+    const m = (e, campo) => marca(e, 'etapas', campo, onde);
+    const atual = x.situacao === 'atual';
+    const li = cria('li', 'cp-etapa ' + (atual ? 'cp-etapa-atual' : x.situacao === 'feita' ? 'cp-etapa-feita' : 'cp-etapa-depois'));
+    if (atual) li.setAttribute('aria-current', 'step');
+    li.append(m(cria('span', 'cp-etapa-n', String(x.n)), 'n'));
+    const corpo = cria('div', 'cp-etapa-corpo');
+    const topo = cria('div', 'cp-topo');
+    topo.append(m(cria('span', 'cp-nome', x.nome), 'nome'));
+    if (x.rotulo) topo.append(m(cria('span', 'cp-quem' + (atual ? ' cp-etiqueta-agora' : ''), x.rotulo), 'rotulo'));
+    corpo.append(topo);
+    if (x.para_que) corpo.append(m(cria('p', 'cp-texto', x.para_que), 'para_que'));
+    if (atual && x.feitas != null && x.total != null) {
+      const p = cria('p', 'cp-espera');
+      p.append('feitas ', m(cria('b', null, String(x.feitas)), 'feitas'), ' de ', m(cria('b', null, String(x.total)), 'total'));
+      corpo.append(p);
+    }
+    li.append(corpo);
+    return li;
+  })));
+
+  /* ---- o que falta na etapa atual: as tarefas da meta dela que ainda não foram entregues ---- */
+  const ORDEM_FALTA = { 'Aguardando validação': 0, 'Bloqueada': 1, 'Na fila': 2, 'Com o Codex': 3 };
+  // null enquanto tarefas ou a etapa atual não chegaram; lista vazia se a etapa não tem meta
+  const faltaNaEtapa = () => {
+    const tarefas = linhasDe('tarefas'), atual = linhasDe('etapa_atual');
+    if (!tarefas || !atual) return null;
+    const meta = atual[0] && atual[0].meta;
+    if (!meta) return [];
+    return tarefas.filter((t) => t.meta === meta && t.situacao !== 'Entregue')
+      .sort((a, b) => (ORDEM_FALTA[a.situacao] ?? 9) - (ORDEM_FALTA[b.situacao] ?? 9) || (a.ordem || 0) - (b.ordem || 0) || String(a.id).localeCompare(String(b.id)));
+  };
+  dash.draw('falta', (box) => {
+    const rt = dash.data('tarefas'), ra = dash.data('etapa_atual');
+    box.classList.toggle('dash-skeleton', rt.status === 'loading' || ra.status === 'loading');
+    if (rt.status === 'error' || ra.status === 'error') { box.replaceChildren(cria('li', 'cp-erro', 'Não consegui carregar o que falta nesta etapa.')); return; }
+    const falta = faltaNaEtapa();
+    if (!falta) { box.replaceChildren(); return; }
+    const fazendo = new Map(fazendoAgora().map((x) => [x.tarefa, x]));
+    box.replaceChildren(...falta.map((t) => {
+      const onde = 'chave=' + cod(t.chave);
+      const li = cria('li', 'cp-falta-item');
+      const a = fazendo.get(t.id);
+      if (a) {
+        // o ponto pulsando é o mesmo de "Agora"; o nome dele para leitor de tela está no HTML
+        const ponto = cria('i', 'cp-dot cp-ok cp-pulso');
+        ponto.setAttribute('role', 'img');
+        ponto.setAttribute('aria-labelledby', 'falta-agora-rotulo');
+        li.append(ponto);
+      }
+      li.append(marca(cria('span', 'cp-id', t.id), 'tarefas', 'id', onde), marca(cria('span', 'cp-nome', t.titulo), 'tarefas', 'titulo', onde));
+      // sendo feita agora: quem está fazendo e em que passo, do aviso do agente, no lugar de "na fila"
+      if (a && (a.agente || a.passo_nome)) {
+        const ondeA = 'id=' + cod(a.id);
+        const chip = cria('span', 'cp-quem');
+        if (a.agente) chip.append(marca(cria('span', null, a.agente), 'agora', 'agente', ondeA));
+        if (a.agente && a.passo_nome) chip.append(': ');
+        if (a.passo_nome) chip.append(marca(cria('span', null, a.passo_nome), 'agora', 'passo_nome', ondeA));
+        li.append(chip);
+      }
+      // dados antigos, sem o campo em palavras simples: mostra a situação como está no backlog
+      else if (t.estado_simples) li.append(marca(cria('span', 'cp-quem', t.estado_simples), 'tarefas', 'estado_simples', onde));
+      else if (t.situacao) li.append(marca(cria('span', 'cp-quem', t.situacao), 'tarefas', 'situacao', onde));
+      return li;
+    }));
   });
-  dash.draw('meta-barra', (e) => {
-    const m = daMeta(); const i = e.querySelector('i');
-    const frac = m && m.length ? m.filter((x) => x.situacao === 'Entregue').length / m.length : 0;
-    if (i) i.style.width = Math.round(frac * 100) + '%';
-  });
+
+  /* ---- onde testar: um botão por endereço, com a nota ao lado ---- */
+  dash.draw('testar', (box) => lista(box, 'testar', 'Não consegui carregar os endereços para testar.', (linhas) => linhas.map((x) => {
+    const onde = 'nome=' + cod(x.nome);
+    const li = cria('li', 'cp-testar-item');
+    const link = ligacao(x.link, null, 'testar', onde);
+    // link https: o nome é o texto do botão; outro endereço aparece como texto, com o nome antes
+    if (link.tagName === 'A') link.append(marca(cria('span', null, x.nome), 'testar', 'nome', onde));
+    else li.append(marca(cria('span', 'cp-nome', x.nome), 'testar', 'nome', onde));
+    li.append(link);
+    if (x.nota) li.append(marca(cria('p', 'cp-texto', x.nota), 'testar', 'nota', onde));
+    return li;
+  })));
+
   dash.draw('agentes', (box) => {
     const linhas = (linhasDe('agora') || []).slice().sort((a, b) => String(a.agente).localeCompare(String(b.agente)));
     box.replaceChildren(...linhas.map((x) => {
@@ -443,8 +607,8 @@
 
   dash.draw('col-feito', (box) => lista(box, 'entregas', 'Não consegui carregar as entregas.', (entregas) => {
     // a ordem do arquivo já é a da aprovação, da mais recente para a mais antiga
-    const recentes = entregas.slice(0, LIMITE_FEITO);
-    const cards = recentes.map((x) => {
+    // as outras ficam em "Já aprovado por você": o aviso disso está no HTML (#col-feito-mais)
+    return entregas.slice(0, LIMITE_FEITO).map((x) => {
       const onde = 'chave=' + cod(x.chave);
       const c = cartao(x.id, x.titulo, null, 'entregas', onde, {});
       const m = cria('div', 'cp-meta');
@@ -453,8 +617,6 @@
       if (m.childNodes.length) c.append(m);
       return c;
     });
-    if (entregas.length > LIMITE_FEITO) cards.push(cria('p', 'cp-mais-cards', 'As outras estão em "Detalhes", mais abaixo.'));
-    return cards;
   }));
 
   /* ---- agora: o que cada agente está fazendo, pelo último aviso dele ---- */
