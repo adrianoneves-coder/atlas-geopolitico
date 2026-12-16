@@ -57,6 +57,7 @@
  *   anotarErro(fila, item, data), tirarDaFila(fila, item), filaParaHoje(fila, hoje), limparFila(fila, conhecidos)
  *   concluirMissao(missoes, id, data)
  *   proximaMissao(indice, feitas)          { proxima, emPreparo, primeira } (cada um { missao, n, trilha } ou null)
+ *   trilhaConcluida(trilha, feitas)        true com a trilha toda pronta e toda concluída
  */
 (function () {
   'use strict';
@@ -292,13 +293,20 @@
     return { proxima, emPreparo, primeira };
   }
 
+  // Trilha toda concluída: tem missões, todas prontas e todas em feitas (Set ou lista de ids).
+  function trilhaConcluida(trilha, feitas) {
+    const fez = feitas instanceof Set ? feitas : new Set(feitas || []);
+    const lista = objeto(trilha) && Array.isArray(trilha.missoes) ? trilha.missoes : [];
+    return lista.length > 0 && lista.every(m => objeto(m) && m.pronta === true && fez.has(m.id));
+  }
+
   const api = Object.freeze({
     N_CARIMBO, LIMITES, PADROES,
     validadores, diasEntre, dataValida,
     registrarAtividade, lerSequencia,
     carimbar, contarAcerto, faltam, porRegiao,
     anotarErro, tirarDaFila, filaParaHoje, limparFila,
-    aplicarResposta, concluirMissao, proximaMissao,
+    aplicarResposta, concluirMissao, proximaMissao, trilhaConcluida,
   });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof globalThis !== 'undefined') globalThis.AtlasJogoProgresso = api;

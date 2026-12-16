@@ -55,8 +55,9 @@
  *     missão: atual() devolve 'missao' e rota() { tela: 'missao', missao: null, revisao: true }.
  *   AtlasJogo.telas.ir('hoje', null, { substituir: true })   troca de tela sem deixar a anterior no histórico do
  *     navegador (para sair de um endereço que não abre, sem prender o botão de voltar).
- *   AtlasJogo.telas.atual()                                  tela atual: a aba, 'missao' ou 'dia'.
- *   AtlasJogo.telas.rota()                                   { tela, missao }: missao é o id do endereço, ou null.
+ *   AtlasJogo.telas.ir('trilha', 'petroleo')                 abre o fim da trilha (endereço #trilha=petroleo; fim-de-trilha.js).
+ *   AtlasJogo.telas.atual()                                  tela atual: a aba, 'missao', 'dia' ou 'trilha'.
+ *   AtlasJogo.telas.rota()                                   { tela, missao, trilha }: missao e trilha são o id do endereço, ou null.
  *   AtlasJogo.telas.aoMudar(fn)                              fn({ tela, missao }) a cada troca de tela (clique,
  *     voltar e avançar do navegador). Devolve como parar de ouvir. A tela de missão é do motor (missao.js).
  *   AtlasJogo.telas.modoResposta(ligado, enunciado, { aoSair, nota, dica })
@@ -83,9 +84,10 @@
   const semMovimento = () => reduzir.matches;
 
   const ABAS = ['hoje', 'trilhas', 'passaporte'];
-  const TITULOS = { hoje: 'Hoje', trilhas: 'Trilhas', passaporte: 'Passaporte', missao: 'Missão', dia: 'País do dia' };
+  const TITULOS = { hoje: 'Hoje', trilhas: 'Trilhas', passaporte: 'Passaporte', missao: 'Missão', dia: 'País do dia', trilha: 'Fim da trilha' };
   const TELAS = ['dia'];        // telas com endereço próprio que não são abas (a missão tem o dela, com o id)
   const ROTA_MISSAO = /^missao=([a-z0-9]+(?:-[a-z0-9]+)*)$/;   // endereço de uma missão: #missao=petroleo-1
+  const ROTA_TRILHA = /^trilha=([a-z0-9]+(?:-[a-z0-9]+)*)$/;       // fim de uma trilha: #trilha=petroleo
   const ROTA_REVISAO = 'revisao';                              // revisão do dia (missao.js), na tela de missão
   const TREMOR = 10;            // px que o dedo pode tremer sem virar arrasto
   const FOLGA_DEDO = 24;        // px: folga do toque com o dedo (país no mar, pontos de país pequeno)
@@ -763,7 +765,8 @@
   function rota() {
     const h = location.hash.slice(1);
     if (h === ROTA_REVISAO) return { tela: 'missao', missao: null, revisao: true };
-    const m = ROTA_MISSAO.exec(h);
+    const m = ROTA_MISSAO.exec(h), tr = ROTA_TRILHA.exec(h);
+    if (tr) return { tela: 'trilha', missao: null, trilha: tr[1] };
     return m ? { tela: 'missao', missao: m[1] } : { tela: ABAS.includes(h) || TELAS.includes(h) ? h : 'hoje', missao: null };
   }
   const abaAtual = () => rota().tela;
@@ -794,6 +797,11 @@
     if (aba === 'missao') {
       if (typeof id !== 'string' || !ROTA_MISSAO.test(`missao=${id}`)) throw new RangeError('Missão sem identificador válido.');
       mudar(`missao=${id}`);
+      return;
+    }
+    if (aba === 'trilha') {
+      if (typeof id !== 'string' || !ROTA_TRILHA.test(`trilha=${id}`)) throw new RangeError('Trilha sem identificador válido.');
+      mudar(`trilha=${id}`);
       return;
     }
     if (!ABAS.includes(aba) && !TELAS.includes(aba)) throw new RangeError(`Aba desconhecida: ${aba}.`);
