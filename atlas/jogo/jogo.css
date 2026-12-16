@@ -362,6 +362,19 @@ a.botao:active { border-color: var(--accent); background: var(--panel-solid); }
 #apagar-pergunta:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
 #apagar-status:empty { display: none; }
 
+/* ---------- fim da trilha (#trilha=<id>): o que a pessoa fez, próximas trilhas fechadas e o sinal de interesse ---------- */
+#trilha-corpo { align-self: stretch; }
+.fim-trilha { display: flex; flex-direction: column; gap: var(--gap); align-items: flex-start; }
+.fim-grupo { align-self: stretch; display: grid; gap: 8px; }
+/* as próximas trilhas: cadeado e texto "fechada, em preparo" (não só cor), sem botão */
+.proximas li { min-height: var(--alvo); }
+.trilha-interesse {
+  align-self: stretch; display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+  padding: 12px; border: 1px solid var(--hair); border-radius: var(--raio-controle); background: var(--interno);
+}
+.interesse-status:empty { display: none; }
+#painel .interesse-status { color: var(--text); border-left: 3px solid var(--ui-certo); padding-left: 10px; }
+
 /* lista de pontos do globo: só aparece com o foco do teclado, no alto da tela */
 #marcadores:focus-within {
   position: fixed; z-index: 30; top: 8px; left: 8px; right: 8px; max-height: 40vh; overflow-y: auto;

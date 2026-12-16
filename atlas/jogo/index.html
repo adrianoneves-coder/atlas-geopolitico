@@ -93,6 +93,8 @@
           <p id="hoje-missao-resumo"></p>
           <p id="hoje-missao-miudo" class="miudo">Cerca de 3 minutos, respondendo no globo.</p>
           <button type="button" id="hoje-missao-comecar" class="primario">Começar</button>
+          <!-- com a trilha toda concluída (missao.js): caminho para a tela de conclusão -->
+          <button type="button" id="hoje-missao-trilha" hidden>Ver a conclusão da trilha</button>
         </div>
         <p id="aviso-missao" role="status"></p>
       </section>
@@ -108,6 +110,12 @@
         <h2 id="t-trilhas" tabindex="-1">Trilhas</h2>
         <p>Cada trilha é uma sequência de missões curtas, de cerca de 3 minutos, respondidas no globo.</p>
         <div id="trilhas-lista"></div>
+      </section>
+
+      <!-- Fim da trilha (#trilha=<id>): fim-de-trilha.js desenha a conclusão e o interesse nas próximas trilhas aqui. -->
+      <section data-tela="trilha" aria-labelledby="t-trilha" hidden>
+        <h2 id="t-trilha" tabindex="-1">Fim da trilha</h2>
+        <div id="trilha-corpo"></div>
       </section>
 
       <!-- Tela de missão (#missao=<id>): o motor (missao.js) desenha cada passo aqui. -->
@@ -126,7 +134,7 @@
           <button type="button" id="apagar-abrir" aria-controls="apagar-confirmar" aria-expanded="false">Apagar meu progresso</button>
           <div id="apagar-confirmar" role="group" aria-labelledby="apagar-pergunta" hidden>
             <p id="apagar-pergunta" class="enunciado" tabindex="-1">Apagar todo o progresso deste aparelho?</p>
-            <p>Somem a sequência de dias, os carimbos do passaporte, a lista de revisão, as missões concluídas e o país do dia de hoje. Não dá para desfazer.</p>
+            <p>Somem a sequência de dias, os carimbos do passaporte, a lista de revisão, as missões concluídas, o país do dia de hoje e o sinal de que você quer a próxima trilha. Não dá para desfazer.</p>
             <div class="acoes">
               <button type="button" id="apagar-sim">Apagar tudo</button>
               <button type="button" id="apagar-nao" class="primario">Cancelar</button>
@@ -159,6 +167,7 @@
   <script src="missao.js"></script>
   <script src="pais-do-dia.js"></script>
   <script src="progresso-tela.js"></script>
+  <script src="fim-de-trilha.js"></script>
   <!-- abertura da primeira visita: decide depois que todas as seções do estado estão registradas -->
   <script src="abertura.js"></script>
   <script src="primeira-visita.js"></script>

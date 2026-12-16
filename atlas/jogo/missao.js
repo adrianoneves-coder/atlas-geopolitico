@@ -54,6 +54,11 @@
  *                    da trilha nunca fecha. Missão fechada aberta pelo endereço (#missao=<id>) mostra qual fazer
  *                    antes, com um botão que leva a ela. Chamar de novo redesenha os dois.
  *   redesenharEntradas()  redesenha o cartão de Hoje e a lista de Trilhas (depois que o progresso mudou).
+ *   indice()         Promise do index.json validado (rejeita se não carregou). Para fim-de-trilha.js.
+ *
+ * Fim da trilha: ao terminar a última missão de uma trilha com todas as missões concluídas, o botão principal do fim
+ * da missão é "Ver a conclusão da trilha" (endereço #trilha=<id>, tela de fim-de-trilha.js). Com a trilha concluída,
+ * o cartão de Hoje e a lista de Trilhas têm o mesmo caminho. A demonstração nunca leva a essa tela.
  *   desafiosProntos()     Promise de { idDaMissao: [ids dos desafios] | null } das missões prontas do índice
  *                    (null: o roteiro não carregou agora). Para o progresso tirar da fila o que sumiu.
  *   atual()          null, ou { missao, passo, total, emRevisao, revisaoDoDia, terminou } da partida em andamento
@@ -186,6 +191,9 @@
     const P = window.AtlasJogoProgresso;
     const { proxima, emPreparo, primeira } = P ? P.proximaMissao(indice, feitas) : { proxima: null, emPreparo: null, primeira: null };
     const botao = $('#hoje-missao-comecar');
+    const botaoTrilha = $('#hoje-missao-trilha');
+    botaoTrilha.hidden = true;
+    botaoTrilha.onclick = null;
     if (proxima) {
       $('#hoje-missao-titulo').textContent = `Missão ${proxima.n} · ${proxima.missao.titulo}`;
       $('#hoje-missao-resumo').textContent = proxima.missao.resumo || '';
@@ -204,6 +212,12 @@
         $('#hoje-missao-titulo').textContent = `Trilha concluída: ${t.titulo}`;
         $('#hoje-missao-resumo').textContent = `Você terminou as ${plural(n, 'missão', 'missões')} da trilha.`;
         $('#hoje-missao-miudo').textContent = `Dá para jogar de novo, a começar pela Missão ${primeira.n} · ${primeira.missao.titulo}. As outras estão em Trilhas.`;
+        if (P && P.trilhaConcluida(t, feitas) && typeof t.id === 'string') {
+          botaoTrilha.textContent = 'Ver a conclusão da trilha';
+          botaoTrilha.setAttribute('aria-label', `Ver a conclusão da trilha ${t.titulo}`);
+          botaoTrilha.onclick = () => telas.ir('trilha', t.id);
+          botaoTrilha.hidden = false;
+        }
       }
       botao.textContent = 'Jogar de novo';
       botao.setAttribute('aria-label', `Jogar de novo a missão ${primeira.n}: ${primeira.missao.titulo}`);
@@ -227,7 +241,11 @@
             ehProxima && el('span', { class: 'preparo', text: 'próxima' }),
             el('button', { type: 'button', class: ehProxima ? 'primario' : null, text: feita ? 'Jogar de novo' : 'Jogar',
               'aria-label': `${feita ? 'Jogar de novo' : 'Jogar'} a missão ${k + 1}${ehProxima ? ', a próxima' : ''}: ${m.titulo}`, onclick: () => abrir(m.id) }));
-        })));
+        })),
+        // trilha toda concluída: o caminho para a tela de conclusão
+        P && P.trilhaConcluida(t, feitas) && typeof t.id === 'string' && el('div', { class: 'acoes' },
+          el('button', { type: 'button', text: 'Ver a conclusão da trilha', 'aria-label': `Ver a conclusão da trilha ${t.titulo}`,
+            onclick: () => telas.ir('trilha', t.id) })));
     }));
   }
   function usarConcluidas(fn) {
@@ -882,6 +900,10 @@
     const placar = `Você acertou ${p.acertos.length} de ${plural(m.desafios, 'desafio', 'desafios')} de primeira.`;
     const v = indice ? Regras.vizinhas(indice, m.id) : null;
     const proxima = v && v.proxima;
+    // última missão da trilha, com todas as outras (e esta) concluídas: o fim leva à conclusão da trilha. O progresso
+    // grava esta missão depois de desenhar o fim (ouvintes abaixo), por isso ela entra na conta aqui.
+    const PR = window.AtlasJogoProgresso;
+    const fimDaTrilha = !!(v && !proxima && !p.demo && PR && PR.trilhaConcluida(v.trilha, new Set([...concluidas(), m.id])));
     const linha = (rotulo, texto, extra) => el('div', { class: 'fonte-grupo' }, el('h4', { text: rotulo }), el('p', { text: texto }), extra);
     trocarCorpo(el('div', { class: 'passo', tabindex: '-1' },
       el('div', { class: 'fim-titulo' }, guia('comemora', 64), el('h3', { text: 'Missão concluída' })),
@@ -894,7 +916,8 @@
       blocoDeFontes(m.fim.numeros, []),
       el('div', { class: 'acoes fixas' },
         proxima && proxima.pronta && el('button', { type: 'button', class: 'primario', text: 'Jogar a próxima', onclick: firme(() => abrir(proxima.id)) }),
-        el('button', { type: 'button', class: proxima && proxima.pronta ? null : 'primario', text: 'Voltar para Hoje', onclick: firme(() => sair()) }),
+        fimDaTrilha && el('button', { type: 'button', class: 'primario', text: 'Ver a conclusão da trilha', onclick: firme(() => telas.ir('trilha', v.trilha.id)) }),
+        el('button', { type: 'button', class: (proxima && proxima.pronta) || fimDaTrilha ? null : 'primario', text: 'Voltar para Hoje', onclick: firme(() => sair()) }),
         el('button', { type: 'button', text: 'Jogar de novo', onclick: firme(() => comecar(m)) }))),
     `Missão concluída. ${placar}`);
     if (p.demo) return;   // a demonstração não conta para o progresso
@@ -930,7 +953,7 @@
 
   window.AtlasJogoMissao = Object.freeze({
     abrir, sair, aoTerminar, aoResponder, revisar, definirRevisao, usarConcluidas, desafiosProntos,
-    redesenharEntradas: desenharEntradas,
+    redesenharEntradas: desenharEntradas, indice: () => indicePronto,
     atual: () => partida && {
       missao: partida.missao.id, passo: partida.passo ? partida.passo.id : null, total: partida.missao.passos.length,
       emRevisao: partida.posRevisao >= 0, revisaoDoDia: partida.diaria, terminou: partida.terminou, demonstracao: !!partida.demo,
