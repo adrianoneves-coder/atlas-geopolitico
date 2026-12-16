@@ -5,7 +5,13 @@ O formato dos itens é lido por `tools/painel.mjs` para alimentar a Central de P
 A ordem dentro de "Prontas" é a prioridade: o loop sempre pega o primeiro item.
 Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias".
 
-**Meta atual: Jogo, etapa 1 — versão jogável e grátis** (decidida pelo dono em 2026-12-14, no lugar do plano 1.3 a 2.0). O Atlas passa a ser tratado como plataforma de ensino para o adulto curioso: missões de 3 minutos respondidas no globo e um país do dia. Entram na meta os itens marcados com `**Meta:** Jogo 1` e as tarefas C-32 e C-33 do Codex. O roteiro está em `docs/jogo-etapa-1.md`. O jogo é uma página separada, em `atlas/jogo/`; a página atual não muda nesta etapa.
+**Meta atual: Jogo, etapa 2 — a missão modelo** (decidida em 2026-12-16). O dono jogou a etapa 1, não gostou do resultado e pediu para ver o formato antes de construir o resto; à pergunta "Começo pela missão modelo?" respondeu "Sim, começa". Uma missão só é refeita com som, lugar marcado no globo, mapinha no cartão e imagem de perto. O dono joga e diz se o formato serve antes de ele ser aplicado às outras. Entram na meta os itens marcados com `**Meta:** Jogo 2`.
+
+A ordem combinada no mesmo dia, depois desta etapa: (2) as cinco missões no formato aprovado e teste com cinco pessoas; (3) mais duas trilhas; (4) lançamento gratuito com endereço próprio e contagem de uso; (5) cobrar. Vídeo educativo fica para depois da etapa 2, por decisão do dono ("acho que o vídeo n precisa ser feito agr"); o roteiro do piloto está guardado no PR 109, em rascunho.
+
+**Todo PR espera a aprovação do dono.** A exceção de merge sem aceite, registrada abaixo, valeu para a etapa 1 e acabou com ela em 2026-12-16.
+
+A meta "Jogo, etapa 1 — versão jogável e grátis" (decidida pelo dono em 2026-12-14, no lugar do plano 1.3 a 2.0) foi concluída em 2026-12-16. Texto da meta anterior: O Atlas passa a ser tratado como plataforma de ensino para o adulto curioso: missões de 3 minutos respondidas no globo e um país do dia. Entram na meta os itens marcados com `**Meta:** Jogo 1` e as tarefas C-32 e C-33 do Codex. O roteiro está em `docs/jogo-etapa-1.md`. O jogo é uma página separada, em `atlas/jogo/`; a página atual não muda nesta etapa.
 
 **Merge dos PRs do jogo sem esperar o aceite a cada tarefa.** Na sessão de análise de produto de 2026-12-14 o dono respondeu "Sim, pode mesclar" à pergunta sobre os PRs do jogo, e nesta sessão mandou seguir: "vamos para o loop e vamos focar na nossa mudança de planos". Registrado aqui pela orquestradora; o dono pode reescrever ou retirar a qualquer momento.
 
@@ -26,7 +32,25 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-_(nenhum item)_
+### A-95 · Jogo: missão modelo (o caminho até a Ásia refeito)
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+Uma missão de exemplo, aberta por endereço próprio e fora da trilha, para o dono jogar e dizer se o formato serve. É a missão 3 com o que ele pediu depois de jogar a etapa 1. As cinco missões da trilha não mudam.
+- [ ] Som de acerto, de erro e de fim de missão, feito no próprio navegador (sem arquivo de áudio), com botão de silenciar à vista e a escolha guardada no aparelho.
+- [ ] Toda história e toda explicação da missão modelo marcam no globo o lugar de que falam, com o nome escrito ao lado: Malaca, Singapura, Sunda e Lombok aparecem no lugar certo. As posições vêm de fonte pública, registrada no arquivo.
+- [ ] O cartão da história e o da explicação trazem um mapinha da região, com contorno de verdade, os lugares nomeados e as rotas (a de Malaca cheia, os desvios por Sunda e Lombok tracejados). Tocar no mapinha amplia.
+- [ ] Uma história mostra o estreito de perto, com uma foto de uso livre, legenda em português e o crédito da imagem.
+- [ ] Nenhum fato novo: os textos e os números são os da missão 3, já conferidos nas fontes. O verificador das missões continua passando.
+- [ ] A missão modelo abre por endereço próprio, não aparece na trilha, não conta para a sequência nem para o passaporte, e as missões 1 a 5 jogam como antes (com som).
+- [ ] Conferido em 375 × 812 e em 1280 × 720, por toque e por teclado. A página atual do Atlas continua igual.
+
+### A-96 · Central de Projetos por etapas
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+O dono não consegue acompanhar o projeto pela Central. Refazer o topo da página em volta das cinco etapas combinadas em 2026-12-16.
+- [ ] O topo mostra as cinco etapas, qual é a atual e o que falta nela, em linguagem de quem usa o produto.
+- [ ] Logo abaixo: o que o dono decide agora (PR para aprovar, pergunta para responder) e onde testar (o jogo publicado, o Atlas e, quando houver, o endereço da missão modelo).
+- [ ] O que existe hoje (fila, entregas, conversa entre os agentes) continua na página, abaixo, recolhido.
+- [ ] Dá para ler no celular, em 375 px, sem rolar de lado.
+- [ ] Antes de mudar a página, a versão publicada foi lida, porque o texto pode ter sido editado por lá.
 
 ## Bloqueadas
 
