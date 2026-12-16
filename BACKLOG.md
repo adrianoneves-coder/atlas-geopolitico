@@ -5,13 +5,27 @@ O formato dos itens é lido por `tools/painel.mjs` para alimentar a Central de P
 A ordem dentro de "Prontas" é a prioridade: o loop sempre pega o primeiro item.
 Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias".
 
-**Meta atual: Jogo, etapa 2 — a missão modelo** (decidida em 2026-12-16). O dono jogou a etapa 1, não gostou do resultado e pediu para ver o formato antes de construir o resto; à pergunta "Começo pela missão modelo?" respondeu "Sim, começa". Uma missão só é refeita com som, lugar marcado no globo, mapinha no cartão e imagem de perto. O dono joga e diz se o formato serve antes de ele ser aplicado às outras. Entram na meta os itens marcados com `**Meta:** Jogo 2`.
+**Meta atual: Jogo, etapa 2 — o formato do jogo** (decidida em 2026-12-16). A missão modelo foi entregue e o dono rejeitou o formato; o plano para repensar o jogo, que ele aprovou no mesmo dia, está logo abaixo e é o que o loop segue. Como a meta começou: O dono jogou a etapa 1, não gostou do resultado e pediu para ver o formato antes de construir o resto; à pergunta "Começo pela missão modelo?" respondeu "Sim, começa". Uma missão só é refeita com som, lugar marcado no globo, mapinha no cartão e imagem de perto. O dono joga e diz se o formato serve antes de ele ser aplicado às outras. Entram na meta os itens marcados com `**Meta:** Jogo 2`.
 
 A ordem combinada no mesmo dia, depois desta etapa: (2) as cinco missões no formato aprovado e teste com cinco pessoas; (3) mais duas trilhas; (4) lançamento gratuito com endereço próprio e contagem de uso; (5) cobrar. Vídeo educativo fica para depois da etapa 2, por decisão do dono ("acho que o vídeo n precisa ser feito agr"); o roteiro do piloto está guardado no PR 109, em rascunho.
 
 **O formato ainda não foi aprovado** (retorno do dono em 2026-12-16, depois de jogar no celular). Palavras dele: "testei o jogo e ainda continua muito ruim", "essa primeira entrega foi horrível, precisamos repensar". A etapa 2 (levar o formato às cinco missões) não começa. Antes de construir qualquer missão nova, o dono escolhe um formato a partir de protótipos pequenos. O retorno inteiro está em "Ideias".
 
-**Todo PR espera a aprovação do dono.** A exceção de merge sem aceite, registrada abaixo, valeu para a etapa 1 e acabou com ela em 2026-12-16.
+**Plano para repensar o jogo, aprovado pelo dono em 2026-12-16.** À pergunta "Aprova o plano com essas duas mudanças?", depois de ler a análise das referências que ele montou com o Codex, respondeu "Aprovo o plano". O que foi aprovado:
+
+- **O produto**, nas palavras dele: "um duolingo de geopolitica, historia e economia". A referência preferida é o Duolingo Adventures (a pessoa entra numa cena, fala com personagens e entende o que fazer); do Orbis, só a leitura de mapa.
+- **Macro, não micro.** Palavras dele: "n quero entrar no micro das empresas transportadora, a minha ideia era mais paralelos com o Macro". Quem ganha e quem perde são países; nada de frete, margem ou contrato de empresa.
+- **A unidade.** Cada unidade responde a uma pergunta grande. Três ou quatro lições curtas (um a dois minutos, exercícios de toque no mapa, perguntas de raciocínio, o erro volta no fim) constroem a cadeia de causa: a geografia localiza, a história explica como chegamos aqui, a economia mostra quem paga. Uma cena com personagens fecha a unidade. Para voltar todo dia: País do Dia, ofensiva e revisão do que a pessoa errou.
+- **O piloto** é a unidade de Ormuz: "Um estreito fecha do outro lado do mundo. Por que o diesel sobe no Brasil, se o Brasil exporta petróleo?". A segunda unidade seria o mar Vermelho e a volta pela África.
+- **Personagens:** Rumo (o tucano, que dá o palpite errado que quase todo mundo daria) e Lia (uma capivara que trabalha no porto e tem um problema para resolver). Bento, Nina e Téo ficam para quando tiverem o que dizer.
+- **Quem faz o quê.** Codex: roteiro quadro a quadro, fatos com fonte, modelo econômico com premissas, arte (Lia, expressões do Rumo, cenário), protótipos isolados de animação, perguntas e análise do teste. Claude: o motor da unidade, a montagem no celular, tela inicial, som, conferência em 375 px e 1280 px, revisão de tudo que o Codex entrega, backlog e Central. Dono: decide nos quatro momentos, traz notas de livros, chama as cinco pessoas do teste e aprova qualquer gasto.
+- **Os quatro momentos do dono.** (1) Lê o roteiro em quadros da unidade, antes de qualquer arte. (2) Escolhe a Lia entre três opções de traço. (3) Joga uma lição curta de 90 segundos e a abertura da cena, 45 segundos, e diz qual segura mais. (4) Joga a unidade inteira: passa se souber responder a pergunta do piloto e quiser jogar de novo. Depois, teste com cinco pessoas, para ver onde elas travam, e a decisão de aprovar o formato.
+- **Números simulados.** Fato leva fonte e ano. O que for simulação (quanto o preço sobe, por exemplo) leva o selo "simulação" e mostra as premissas. A regra "nenhum dado inventado" continua valendo para fato; a linha sobre simulação no `CLAUDE.md` é mudança do dono.
+- **Laboratório.** Os protótipos ficam em `atlas/lab/`, publicados no site sem link a partir do Atlas nem do jogo. PR que só mexe nessa pasta a orquestradora confere (verificação automática verde, revisão por outro modelo, navegador em 375 px e 1280 px) e mescla sem esperar o dono, que avalia jogando. Qualquer outro PR continua esperando a aprovação dele.
+- **PR 113 (tarefa C-40) fechado sem mesclar** em 2026-12-16. O número C-40 não é reutilizado.
+- **Fica para depois do momento 4:** País do Dia no formato novo, passaporte e a segunda unidade. O teste de venda vem depois do lançamento gratuito e da revisão das licenças (C-35). As cinco missões atuais ficam no ar, congeladas.
+
+**Todo PR espera a aprovação do dono, menos o que só mexe em `atlas/lab/`** (ver "Laboratório", acima). A exceção de merge sem aceite, registrada abaixo, valeu para a etapa 1 e acabou com ela em 2026-12-16.
 
 A meta "Jogo, etapa 1 — versão jogável e grátis" (decidida pelo dono em 2026-12-14, no lugar do plano 1.3 a 2.0) foi concluída em 2026-12-16. Texto da meta anterior: O Atlas passa a ser tratado como plataforma de ensino para o adulto curioso: missões de 3 minutos respondidas no globo e um país do dia. Entram na meta os itens marcados com `**Meta:** Jogo 1` e as tarefas C-32 e C-33 do Codex. O roteiro está em `docs/jogo-etapa-1.md`. O jogo é uma página separada, em `atlas/jogo/`; a página atual não muda nesta etapa.
 
@@ -34,7 +48,28 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-_(nenhum item)_
+### A-97 · Laboratório: motor da unidade com caixas cinzas
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+Primeira peça do plano aprovado em 2026-12-16. Um tocador de unidades em `atlas/lab/`, separado do jogo que está no ar: a unidade inteira (lições, cena, falas, exercícios) vem de um arquivo de dados, para o Codex escrever unidades novas sem mexer em código. A arte ainda não existe: caixas cinzas no lugar dos personagens e do cenário. Não altera `atlas/jogo/`, `atlas/js/` nem `atlas/css/`.
+- [ ] `atlas/lab/index.html` lista os protótipos, diz que é um laboratório, pede aos buscadores para não indexar e não tem link a partir do Atlas nem do jogo.
+- [ ] `atlas/lab/unidade/` toca uma unidade descrita num arquivo JSON; trocar o conteúdo não exige mexer em código.
+- [ ] Tipos de tela: fala de personagem (até 140 caracteres), tocar no mapa, escolha (2 a 4 opções), ordenar, palpite com revelação, animação no mapa, comparar dois estados e conclusão. Nenhuma tela é só de leitura.
+- [ ] Toda fala e toda pergunta têm no mapa o lugar de que falam.
+- [ ] O que a pessoa errou volta no fim da lição.
+- [ ] Unidade de amostra sobre Ormuz: uma lição curta e a abertura de uma cena, só com fatos de `codex/entregas/C-34-fatos.json`, com fonte e ano ao alcance de um toque.
+- [ ] Número simulado aparece com o selo "simulação" e a premissa.
+- [ ] Um arquivo curto explica o formato do JSON da unidade, para o Codex escrever no mesmo formato.
+- [ ] Funciona com toque e com teclado, em 375 px e em 1280 px, com o console sem erros.
+
+### A-98 · Piloto: lição curta e abertura da cena de Ormuz
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+O que o dono joga no momento 3 do plano: uma lição curta de 90 segundos e a abertura da cena, 45 segundos, com o roteiro que ele aprovou no momento 1 e a arte da Lia que ele escolheu no momento 2. Fica em `atlas/lab/`.
+- [ ] Depende de A-97 na main.
+- [ ] Depende de C-41 na main, com o roteiro aprovado pelo dono (momento 1).
+- [ ] A arte da Lia e as expressões do Rumo escolhidas pelo dono estão na main (tarefa do Codex ainda por escrever, depois do momento 1).
+- [ ] A lição e a abertura da cena seguem o roteiro aprovado, tela por tela.
+- [ ] Som de acerto e de erro, com botão de silenciar.
+- [ ] Funciona em 375 px e em 1280 px, com o console sem erros.
 
 ## Bloqueadas
 
