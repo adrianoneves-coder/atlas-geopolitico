@@ -33,15 +33,17 @@
     </nav>
   </header>
 
-  <!-- Pontos tocáveis do globo como botões, para o teclado e o leitor de tela. Aparece ao receber o foco. -->
-  <div id="marcadores" class="so-foco" hidden>
-    <p id="marcadores-titulo">Pontos no globo</p>
-    <div class="marcadores-lista" role="group" aria-labelledby="marcadores-titulo"></div>
-  </div>
-
-  <!-- Doca: confirmação da escolha, faixa de resposta e painel da aba.
+  <!-- Doca: andamento da missão, confirmação da escolha, faixa de resposta e painel da aba.
        Celular: embaixo, acima das abas. Computador: coluna à esquerda. -->
   <div id="doca">
+    <section id="missao-faixa" hidden aria-label="Andamento da missão">
+      <div class="missao-andamento">
+        <p id="missao-progresso"></p>
+        <progress id="missao-barra" max="1" value="0" aria-hidden="true"></progress>
+      </div>
+      <button type="button" id="missao-sair" aria-label="Sair da missão">Sair</button>
+    </section>
+
     <section id="escolha" hidden aria-labelledby="escolha-nome">
       <p class="escolha-titulo"><span id="escolha-nome"></span></p>
       <div class="escolha-botoes">
@@ -55,7 +57,9 @@
     </section>
 
     <section id="resposta" hidden aria-labelledby="resposta-texto">
+      <div id="resposta-nota"></div>
       <p id="resposta-texto"></p>
+      <div id="resposta-dica"></div>
       <div id="busca" hidden>
         <label for="busca-campo" class="so-leitor">Buscar país</label>
         <input id="busca-campo" type="search" placeholder="Buscar país…" autocomplete="off" spellcheck="false"
@@ -68,23 +72,26 @@
     <main id="painel" tabindex="-1">
       <section data-tela="hoje" aria-labelledby="t-hoje" hidden>
         <h2 id="t-hoje" tabindex="-1">Hoje</h2>
-        <p>O país do dia e a primeira missão chegam nas próximas versões.</p>
-        <p>Enquanto isso, experimente escolher um país no globo: toque nele ou busque pelo nome.</p>
-        <button type="button" id="experimentar" class="primario">Experimentar o globo</button>
-        <p id="experimento" role="status"></p>
+        <div id="hoje-missao" class="cartao" hidden>
+          <h3 id="hoje-missao-titulo"></h3>
+          <p id="hoje-missao-resumo"></p>
+          <p class="miudo">Cerca de 3 minutos, respondendo no globo.</p>
+          <button type="button" id="hoje-missao-comecar" class="primario">Começar</button>
+        </div>
+        <p id="aviso-missao" role="status"></p>
+        <p>O país do dia chega numa próxima versão.</p>
       </section>
 
       <section data-tela="trilhas" aria-labelledby="t-trilhas" hidden>
         <h2 id="t-trilhas" tabindex="-1">Trilhas</h2>
-        <p>Aqui vão ficar as trilhas: missões curtas, de cerca de 3 minutos, respondidas no globo.</p>
-        <p>A primeira trilha, <b>Petróleo e gargalos</b>, está em preparação. Ela vai ter cinco missões:</p>
-        <ol class="lista">
-          <li>Quem tem e quem precisa</li>
-          <li>A porta do Golfo</li>
-          <li>O caminho até a Ásia</li>
-          <li>O atalho e a volta</li>
-          <li>E o Brasil?</li>
-        </ol>
+        <p>Cada trilha é uma sequência de missões curtas, de cerca de 3 minutos, respondidas no globo.</p>
+        <div id="trilhas-lista"></div>
+      </section>
+
+      <!-- Tela de missão (#missao=<id>): o motor (missao.js) desenha cada passo aqui. -->
+      <section data-tela="missao" aria-labelledby="t-missao" hidden>
+        <h2 id="t-missao" tabindex="-1">Missão</h2>
+        <div id="missao-corpo"></div>
       </section>
 
       <section data-tela="passaporte" aria-labelledby="t-passaporte" hidden>
@@ -97,11 +104,20 @@
     </main>
   </div>
 
+  <!-- Pontos tocáveis do globo como botões, para o teclado e o leitor de tela. Aparece ao receber o foco.
+       Fica depois da doca: com a tecla Tab, vem logo depois do enunciado do desafio. -->
+  <div id="marcadores" class="so-foco" hidden>
+    <p id="marcadores-titulo">Pontos no globo</p>
+    <div class="marcadores-lista" role="group" aria-labelledby="marcadores-titulo"></div>
+  </div>
+
   <script src="../vendor/globe.gl.min.js"></script>
   <script src="../vendor/topojson-client.min.js"></script>
   <script src="../js/data.js"></script>
   <script src="../js/busca.js"></script>
   <script src="estado.js"></script>
+  <script src="regras.js"></script>
   <script src="jogo.js"></script>
+  <script src="missao.js"></script>
 </body>
 </html>

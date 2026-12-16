@@ -16,6 +16,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { RECENTES_ORDEM, problemasRecente } from './recentes.mjs';
 import { RECORTES, problemasConflito, problemasFicha, mapaContornos, deslocarMes, FONTE_CONTEXTO } from './conflitos.mjs';
+import { conferirMissoes } from './check-missoes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, 'js', 'data.js');   // outro arquivo, para testar o verificador
@@ -563,6 +564,18 @@ const linhas = CAMPOS.map(k => {
   return `  ${k.padEnd(8)} ${String(n).padStart(4)}${nota}`;
 });
 
+/* ------------------------------------------------------- missões do jogo */
+/* As respostas dos desafios são calculadas nestes dados (atlas/jogo/regras.js). check-missoes.mjs refaz a conta de
+   cada roteiro de atlas/jogo/missoes/: um dado que mudou e deixou um desafio sem resposta, ou um texto sem número,
+   vira erro aqui, antes de a atualização dos dados ser publicada. */
+let missoesCob = null;   // linha do relatório
+{
+  const m = await conferirMissoes(D);
+  for (const e of m.erros) erro(e);
+  for (const a of m.avisos) aviso(a);
+  missoesCob = `${m.missoes} conferida(s), ${m.desafios} desafios com a resposta calculada nestes dados`;
+}
+
 /* ---------------------------------------------------------------- relatório */
 finish(linhas);
 
@@ -576,6 +589,7 @@ function finish(linhasCobertura) {
   if (linhasCobertura) console.log(`\nSéries históricas (países com gráfico):\n${Object.entries(serieCob).map(([k, n]) => `  ${k.padEnd(8)} ${String(n).padStart(4)}`).join('\n')}`);
   if (linhasCobertura && produtosCob) console.log(`\nProdutos das rotas: ${produtosCob}`);
   if (linhasCobertura && conflitosCob) console.log(`\nConflitos: ${conflitosCob}`);
+  if (linhasCobertura && missoesCob) console.log(`\nMissões do jogo: ${missoesCob}`);
   if (linhasCobertura) console.log(`\nMais recente no perfil (lido em ${D.meta?.recentes?.lidoEm || '—'}): ${D.paises.filter(p => p.rec).length} países, ${recN} valores`);
   if (avisos.length) console.log(`\n${avisos.map(a => `AVISO ${a}`).join('\n')}`);
   if (erros.length) {

@@ -1,0 +1,720 @@
+/*
+ * AtlasJogoRegras: as regras das missões do jogo. Módulo puro (sem tela, sem rede), usado pela página
+ * (missao.js) e pelo verificador no Node (atlas/tools/check-missoes.mjs), para as duas pontas calcularem a
+ * mesma resposta a partir de ATLAS (atlas/js/data.js). Script clássico (sem import), exposto no global e em
+ * module.exports, como atlas/js/busca.js e estado.js.
+ *
+ * Nenhuma resposta e nenhum número de dado é escrito no roteiro: o roteiro traz a regra, e daqui sai a conta.
+ *
+ * ROTEIRO DE UMA MISSÃO (atlas/jogo/missoes/<id>.json)
+ *
+ *   { "id": "petroleo-1", "trilha": "petroleo", "ordem": 1, "titulo": "...", "resumo": "...",
+ *     "passos": [ ...de 2 a 3 passos "historia" e de 4 a 6 desafios... ],
+ *     "fim": { "aprendeu": "...", "ressalva": "...", "convite": "..." } }
+ *
+ *   Passo de história:
+ *     { "tipo": "historia", "id": "quem-tem", "titulo": "Quem tem",            (titulo é opcional)
+ *       "texto": ["Um parágrafo.", "Outro, com {total:en.og} e {conta:en.og>1}."],   (texto ou lista de parágrafos)
+ *       "camera": { "pais": "JP" }  ou  { "lat": 25, "lng": 20, "altitude": 2.6 },     (opcional)
+ *       "pintar": { "campo": "en.og", "op": ">", "valor": 1,                         (opcional)
+ *                   "legenda": { "passa": "...", "naoPassa": "...", "semDado": "..." } } }
+ *     "pintar" pinta em dois tons quem passa e quem não passa na regra; quem não tem o dado fica sem cor.
+ *     As três legendas são obrigatórias: a cor nunca vale sem o texto.
+ *
+ *   Desafio "pais" (tocar no país):
+ *     { "tipo": "pais", "id": "produz-mais", "enunciado": "...", "explicacao": "...",
+ *       "regra": { "campo": "en.og", "op": ">", "valor": 1 },
+ *       "pista": { "campo": "comb.saldo", "op": "<", "valor": 0, "legenda": "Em destaque: ..." } }   (pista é opcional)
+ *     Regras: ">", "<", ">=", "<=" (com "valor"), "maior", "menor" (o extremo; empate vale para todos os
+ *     empatados) e "maiores" (com "n": entre os n maiores). País sem o dado não é resposta errada: o jogo avisa
+ *     e a pessoa tenta outro. "pista" destaca no globo quem passa numa regra e nunca pode esconder a resposta.
+ *
+ *   Desafio "ponto" (tocar no ponto):
+ *     { "tipo": "ponto", "id": "saida-do-golfo", "enunciado": "...", "explicacao": "...",
+ *       "marcadores": ["Suez", "Ormuz", "Malaca"], "certo": "Ormuz",
+ *       "fontes": [{ "texto": "...", "url": "https://...", "lidoEm": "2026-12-15", "conferir": true }] }
+ *     Os nomes são os de ATLAS.gargalos; os pontos aparecem sem nome. "fontes" é obrigatório aqui.
+ *
+ *   Desafio "maior" (maior ou menor):
+ *     { "tipo": "maior", "id": "brasil-catar", "enunciado": "...", "explicacao": "...",
+ *       "paises": ["BR", "QA"], "campo": "en.oil.p", "pede": "maior" }        ("pede": "maior" ou "menor")
+ *     Recusado quando um dos dois não tem o dado (ou só tem dado antigo) ou quando a diferença é menor que
+ *     10% do maior dos dois valores.
+ *
+ *   Em qualquer passo:
+ *     "camera"     para onde o globo vai.
+ *     "fontes"     fato que NÃO está nos dados do Atlas (geografia de um estreito, por exemplo) só entra com a
+ *                  fonte: texto, url e lidoEm (AAAA-MM-DD). "conferir": true marca fonte que ainda falta
+ *                  alguém abrir no navegador (vira aviso no verificador).
+ *     "premissas"  o que o texto escrito à mão supõe dos dados, para o verificador avisar quando deixar de
+ *                  valer: ["BR:en.oil.p > QA:en.oil.p", "JP:en.og < 0.1"]. Operadores: > < >= <=.
+ *                  Não é a resposta do desafio (essa é sempre calculada): é a trava do texto.
+ *
+ * CAMPOS que um roteiro pode citar (ver CAMPOS abaixo): en.og, en.oil.p, en.oil.c, en.gas.p, en.gas.c e
+ * comb.saldo. Produção marcada como antiga nos dados (pVelho) conta como "sem dado".
+ *
+ * MARCADORES DE TEXTO (em texto, enunciado, explicacao, legendas e fim). O texto do roteiro não pode ter
+ * algarismo fora de marcador: número de dado vem sempre dos dados; o resto se escreve por extenso.
+ *
+ *   {valor:PAIS:campo}     valor formatado, com unidade        {valor:BR:en.oil.p}  ->  182 Mtep
+ *   {ano:PAIS:campo}       ano do dado                         {ano:CN:comb.saldo}  ->  2025
+ *   {nome:PAIS}            nome do país (ou do ponto certo, em desafio "ponto")
+ *   {razao:A:B:campo}      valor de A ÷ valor de B, uma casa   {razao:BR:QA:en.oil.p}  ->  2,4
+ *   {conta:campo OP n}     quantos países passam               {conta:en.og>1}  ->  23
+ *   {total:campo}          quantos países têm o dado           {total:en.og}  ->  77
+ *
+ *   PAIS é o código de duas letras (BR), ou:
+ *     certo, errado        a resposta calculada do desafio. Só na explicação: "certo" quando há uma única
+ *                          resposta certa; "errado" só em desafio "maior" (o outro país).
+ *     maior(campo), menor(campo)   o país com o maior ou o menor valor do campo (sem empate).
+ *
+ * API
+ *   preparar(roteiro, ATLAS, { hoje })  -> { problemas: [texto], avisos: [texto], missao }   missao pronta para
+ *                                tocar (textos resolvidos, respostas calculadas), ou null se houver problema.
+ *                                hoje (AAAA-MM-DD, opcional): recusa fonte com data de leitura depois dela.
+ *   validarMissao(roteiro, ATLAS) -> [problemas]
+ *   validarIndice(indice, roteiros) -> [problemas]      roteiros: { id: roteiro } dos arquivos que existem;
+ *                                sem roteiros (na página), confere só o formato do index
+ *   avaliarRegra(regra, ATLAS)   -> { passam, naoPassam, semDado } (listas de códigos de país) ou null
+ *   avaliarDesafio(passo, ATLAS) -> { certas, erradas, semDado } ou null
+ *   resolverTexto(texto, ATLAS, contexto) -> { texto, numeros, problemas }
+ *   numeroDe(ATLAS, a2, campo)   -> { rotulo, valor, texto, frase, ano, obs, ... } ou { erro }
+ *                                obs, quando existe, traz os anos por extenso e entra no lugar do ano na tela
+ *   agruparNumeros(numeros, ATLAS) -> [{ campo, nome, unidade, fonte: { texto, url }, itens }]   ("de onde vem isso?")
+ *   fonteDoCampo(ATLAS, campo), fonteDosMarcadores(ATLAS) -> { texto, url } tirados de ATLAS.meta.fontes, ou null
+ *   vizinhas(indice, id) -> { trilha, missao, proxima } no index.json
+ */
+(function () {
+  'use strict';
+
+  const LIMITES = { historias: [2, 3], desafios: [4, 6] };
+  const DIFERENCA_MINIMA = 0.10;   // desafio "maior": diferença mínima, em relação ao maior dos dois valores
+  const OPS_LIMIAR = ['>', '<', '>=', '<='];
+  const OPS_EXTREMO = ['maior', 'menor'];
+  const OP_TEXTO = { '>': 'acima de', '<': 'abaixo de', '>=': 'a partir de', '<=': 'até' };
+  const TIPOS = ['historia', 'pais', 'ponto', 'maior'];
+  const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  const CHAVES = {
+    missao: ['id', 'trilha', 'ordem', 'titulo', 'resumo', 'passos', 'fim'],
+    fim: ['aprendeu', 'ressalva', 'convite'],
+    historia: ['tipo', 'id', 'titulo', 'texto', 'camera', 'pintar', 'fontes', 'premissas'],
+    pais: ['tipo', 'id', 'enunciado', 'explicacao', 'regra', 'pista', 'camera', 'fontes', 'premissas'],
+    ponto: ['tipo', 'id', 'enunciado', 'explicacao', 'marcadores', 'certo', 'camera', 'fontes', 'premissas'],
+    maior: ['tipo', 'id', 'enunciado', 'explicacao', 'paises', 'campo', 'pede', 'camera', 'fontes', 'premissas'],
+  };
+
+  const num = v => typeof v === 'number' && Number.isFinite(v);
+  const texto = s => typeof s === 'string' && s.trim() !== '';
+  const objeto = o => !!o && typeof o === 'object' && !Array.isArray(o);
+  const semMarcadores = s => s.replace(/\{[^{}]*\}/g, '');
+
+  /* ------------------------------------------------------------ formatação (a mesma do Atlas, app.js) */
+  const formatos = new Map();   // um formatador por número de casas (criar um a cada número é lento no celular)
+  const nf = (v, d = 0) => {
+    if (!formatos.has(d)) formatos.set(d, new Intl.NumberFormat('pt-BR', { maximumFractionDigits: d }));
+    return formatos.get(d).format(v);
+  };
+  const mtep = v => `${nf(v, v < 10 ? 1 : 0)} Mtep`;
+  const usd = bn => bn >= 1000 ? `US$ ${nf(bn / 1000, 2)} tri`
+    : bn >= 1 ? `US$ ${nf(bn, bn < 10 ? 1 : 0)} bi`
+    : `US$ ${nf(bn * 1000, bn < 0.01 ? 1 : 0)} mi`;
+  const usdSinal = v => (v > 0 ? '+' : v < 0 ? '−' : '') + usd(Math.abs(v));
+  // Produção ÷ consumo, dito para vir depois de "produz": "37% do que consome", "4,1 vezes o que consome".
+  const ogFmt = v => v < 0.005 ? 'menos de 1% do que consome'
+    : v < 1.05 ? `${nf(v * 100)}% do que consome`
+    : `${nf(v, 1)} vezes o que consome`;
+
+  /* ------------------------------------------------------------ campos que um roteiro pode citar */
+  // A fonte de cada campo é achada em ATLAS.meta.fontes pelo começo do texto "o" (o que a fonte cobre).
+  // Texto e endereço saem de lá, nunca daqui: se a fonte sumir dos dados, o verificador falha.
+  const FONTE_ENERGIA = 'Produção e consumo de petróleo, gás e carvão';
+  const FONTE_COMBUSTIVEIS = 'Combustíveis nas exportações e importações';
+  const FONTE_MARCADORES = 'gargalos marítimos';   // trecho do texto da curadoria dos gargalos
+  const UNIDADE_MTEP = 'Mtep: milhões de toneladas equivalentes de petróleo, por ano';
+
+  function fossil(k, lado, nome, verbo, de) {
+    const x = p => (p && p.en && p.en[k]) || null;
+    return {
+      nome, unidade: UNIDADE_MTEP, fonte: FONTE_ENERGIA,
+      // produção antiga (pVelho) não vale: conta como "sem dado", como nas camadas do Atlas
+      ler: p => { const e = x(p); return e && num(e[lado]) && !(lado === 'p' && e.pVelho) ? e[lado] : null; },
+      ano: p => { const e = x(p); return e && num(e[`${lado}Ano`]) ? e[`${lado}Ano`] : null; },
+      velho: p => { const e = x(p); return lado === 'p' && e && e.pVelho && num(e.p) ? e.pAno || true : null; },
+      fmt: mtep,
+      frase: v => `${verbo} ${mtep(v)} de ${de}`,
+    };
+  }
+  const CAMPOS = Object.freeze({
+    'en.og': Object.freeze({
+      nome: 'Produção ÷ consumo de petróleo e gás',
+      unidade: 'quanto o país produz para cada unidade que consome, com petróleo e gás somados',
+      fonte: FONTE_ENERGIA,
+      // O Atlas calcula a conta também com produção antiga (en.ogVelho) quando não há recente. No jogo isso
+      // conta como "sem dado": um país que passou a produzir depois daquele ano apareceria do lado errado.
+      ler: p => p && p.en && num(p.en.og) && !p.en.ogVelho ? p.en.og : null,
+      // petróleo e gás somados: o ano mais recente dos dois (como apAno, em app.js)
+      ano: p => {
+        const anos = [p && p.en && p.en.oil, p && p.en && p.en.gas].map(x => x && (x.cAno || x.pAno)).filter(num);
+        return anos.length ? Math.max(...anos) : null;
+      },
+      velho: p => {
+        if (!(p && p.en && p.en.ogVelho && num(p.en.og))) return null;
+        const anos = ['oil', 'gas'].map(k => p.en[k] && p.en[k].pVelho ? p.en[k].pAno : null).filter(num);
+        return anos.length ? Math.min(...anos) : true;
+      },
+      fmt: ogFmt,
+      frase: v => `produz ${ogFmt(v)}`,
+    }),
+    'en.oil.p': Object.freeze(fossil('oil', 'p', 'Produção de petróleo', 'produz', 'petróleo')),
+    'en.oil.c': Object.freeze(fossil('oil', 'c', 'Consumo de petróleo', 'consome', 'petróleo')),
+    'en.gas.p': Object.freeze(fossil('gas', 'p', 'Produção de gás natural', 'produz', 'gás natural')),
+    'en.gas.c': Object.freeze(fossil('gas', 'c', 'Consumo de gás natural', 'consome', 'gás natural')),
+    'comb.saldo': Object.freeze({
+      nome: 'Saldo comercial de combustíveis',
+      unidade: 'dólares por ano: exportações menos importações de combustíveis e produtos relacionados, como petróleo, gás e carvão (estimativa: a participação dos combustíveis no comércio, aplicada ao total de bens)',
+      fonte: FONTE_COMBUSTIVEIS,
+      ler: p => p && p.comb && num(p.comb.saldo) ? p.comb.saldo : null,
+      ano: p => p && p.ano && num(p.ano.comb) ? p.ano.comb : null,
+      velho: () => null,
+      // A estimativa aplica a participação de um ano ao total de bens, que pode ser de outro: aí o texto diz os dois.
+      obs: p => {
+        const totais = [p.ano.exp, p.ano.imp].filter(num);
+        if (!totais.length || totais.every(a => a === p.ano.comb)) return null;
+        const min = Math.min(...totais), max = Math.max(...totais);
+        return `participação de ${p.ano.comb} sobre o comércio de ${min === max ? min : min + ' a ' + max}`;
+      },
+      fmt: usdSinal,
+      frase: v => `tem saldo de ${usdSinal(v)} em combustíveis`,
+    }),
+  });
+  const temCampo = id => typeof id === 'string' && Object.prototype.hasOwnProperty.call(CAMPOS, id);
+
+  /* ------------------------------------------------------------ leitura dos dados */
+  // Países válidos de ATLAS e o índice por código, guardados por lista de países (a lista não muda depois de carregada).
+  const indices = new WeakMap();
+  function indiceDe(ATLAS) {
+    const bruto = objeto(ATLAS) && Array.isArray(ATLAS.paises) ? ATLAS.paises : null;
+    if (!bruto) return { lista: [], porA2: new Map() };
+    let i = indices.get(bruto);
+    if (!i || i.n !== bruto.length) {
+      const lista = bruto.filter(p => objeto(p) && texto(p.a2) && texto(p.nome));
+      i = { n: bruto.length, lista, porA2: new Map(lista.map(p => [p.a2, p])) };
+      indices.set(bruto, i);
+    }
+    return i;
+  }
+  const paisesDe = ATLAS => indiceDe(ATLAS).lista;
+  const paisDe = (ATLAS, a2) => indiceDe(ATLAS).porA2.get(a2) || null;
+  const gargalosDe = ATLAS => (objeto(ATLAS) && Array.isArray(ATLAS.gargalos) ? ATLAS.gargalos : []).filter(g => objeto(g) && texto(g.nome) && num(g.lat) && num(g.lng));
+  const fontesDe = ATLAS => (objeto(ATLAS) && objeto(ATLAS.meta) && Array.isArray(ATLAS.meta.fontes) ? ATLAS.meta.fontes : []).filter(f => objeto(f) && texto(f.o) && texto(f.f));
+  const comoFonte = f => f ? { texto: f.f, url: texto(f.u) && /^https?:\/\//.test(f.u) ? f.u : null } : null;
+
+  function fonteDoCampo(ATLAS, campoId) {
+    if (!temCampo(campoId)) return null;
+    // o texto tem de bater inteiro e uma vez só: com duas entradas parecidas, a fonte errada apareceria sem aviso
+    const achadas = fontesDe(ATLAS).filter(f => f.o === CAMPOS[campoId].fonte);
+    return achadas.length === 1 ? comoFonte(achadas[0]) : null;
+  }
+  const fonteDosMarcadores = ATLAS => {
+    const achadas = fontesDe(ATLAS).filter(f => f.o.includes(FONTE_MARCADORES));
+    return achadas.length === 1 ? comoFonte(achadas[0]) : null;
+  };
+
+  // Países com e sem o dado do campo.
+  function leitura(ATLAS, campoId) {
+    const c = CAMPOS[campoId], com = [], sem = [];
+    for (const p of paisesDe(ATLAS)) { const v = c.ler(p); if (v == null) sem.push(p); else com.push({ pais: p, v }); }
+    return { com, sem };
+  }
+  // "2024" ou "2023 a 2025"; null se algum país da lista não tiver o ano.
+  function anosDe(paises, campoId) {
+    const anos = paises.map(p => CAMPOS[campoId].ano(p));
+    if (!anos.length || anos.some(a => !num(a))) return null;
+    const min = Math.min(...anos), max = Math.max(...anos);
+    return min === max ? String(min) : `${min} a ${max}`;
+  }
+
+  /* Um número de um país, pronto para o texto e para "de onde vem isso?". Sem dado, dado antigo ou sem ano: { erro }. */
+  function numeroDe(ATLAS, a2, campoId) {
+    if (!temCampo(campoId)) return { erro: `campo desconhecido: ${campoId}` };
+    const p = paisDe(ATLAS, a2);
+    if (!p) return { erro: `país inexistente nos dados: ${a2}` };
+    const c = CAMPOS[campoId], v = c.ler(p);
+    if (v == null) {
+      const velho = c.velho(p);
+      return { erro: velho ? `${p.nome} só tem dado antigo de "${c.nome}"${num(velho) ? ` (de ${velho})` : ''}, que não vale` : `o Atlas não tem "${c.nome}" de ${p.nome}`, semDado: true };
+    }
+    const ano = c.ano(p);
+    if (!num(ano)) return { erro: `"${c.nome}" de ${p.nome} está sem o ano do dado` };
+    return { chave: `v|${campoId}|${p.a2}`, campo: campoId, a2: p.a2, rotulo: p.nome, valor: v, texto: c.fmt(v), frase: c.frase(v), ano: String(ano), obs: c.obs ? c.obs(p) : null };
+  }
+
+  /* ------------------------------------------------------------ regras */
+  function problemasDaRegra(regra) {
+    if (!objeto(regra)) return ['a regra precisa ser um objeto com "campo" e "op"'];
+    const l = [];
+    if (!temCampo(regra.campo)) l.push(`campo desconhecido: ${JSON.stringify(regra.campo)} (os campos aceitos são ${Object.keys(CAMPOS).join(', ')})`);
+    if (OPS_LIMIAR.includes(regra.op)) { if (!num(regra.valor)) l.push(`a regra "${regra.op}" precisa de "valor" numérico`); }
+    else if (regra.op === 'maiores') { if (!Number.isInteger(regra.n) || regra.n < 1) l.push('a regra "maiores" precisa de "n" inteiro, a partir de 1'); }
+    else if (!OPS_EXTREMO.includes(regra.op)) l.push(`operação desconhecida: ${JSON.stringify(regra.op)} (valem >, <, >=, <=, maior, menor e maiores)`);
+    return l;
+  }
+  const passaLimiar = (v, op, x) => op === '>' ? v > x : op === '<' ? v < x : op === '>=' ? v >= x : v <= x;
+
+  function avaliarRegra(regra, ATLAS) {
+    if (problemasDaRegra(regra).length) return null;
+    const { com, sem } = leitura(ATLAS, regra.campo);
+    let passa = () => false;
+    if (OPS_LIMIAR.includes(regra.op)) passa = o => passaLimiar(o.v, regra.op, regra.valor);
+    else if (com.length) {
+      const vs = com.map(o => o.v);
+      if (regra.op === 'maior') { const m = Math.max(...vs); passa = o => o.v === m; }
+      else if (regra.op === 'menor') { const m = Math.min(...vs); passa = o => o.v === m; }
+      else { const corte = vs.sort((a, b) => b - a)[Math.min(regra.n, vs.length) - 1]; passa = o => o.v >= corte; }
+    }
+    return {
+      passam: com.filter(passa).map(o => o.pais.a2),
+      naoPassam: com.filter(o => !passa(o)).map(o => o.pais.a2),
+      semDado: sem.map(p => p.a2),
+    };
+  }
+
+  // Registro de uma contagem, para "de onde vem isso?".
+  function numeroDaConta(ATLAS, campoId, op, valor) {
+    const { com } = leitura(ATLAS, campoId);
+    const ano = anosDe(com.map(o => o.pais), campoId);
+    if (!com.length) return { erro: `nenhum país tem "${CAMPOS[campoId].nome}"` };
+    if (!ano) return { erro: `há país com "${CAMPOS[campoId].nome}" sem o ano do dado` };
+    if (op == null) return { chave: `t|${campoId}`, campo: campoId, rotulo: 'Países com o dado', valor: com.length, texto: nf(com.length), ano, obs: null };
+    const n = com.filter(o => passaLimiar(o.v, op, valor)).length;
+    return { chave: `n|${campoId}|${op}|${valor}`, campo: campoId, rotulo: `Países com valor ${OP_TEXTO[op]} ${nf(valor, 2)}`, valor: n, texto: nf(n), ano, obs: null };
+  }
+
+  /* Resposta de um desafio: certas, erradas e sem dado (códigos de país; nomes de marcador no "ponto").
+     Devolve null quando o passo não tem o mínimo para a conta (a validação diz o que falta). */
+  function avaliarDesafio(passo, ATLAS) {
+    if (!objeto(passo)) return null;
+    if (passo.tipo === 'pais') {
+      const r = avaliarRegra(passo.regra, ATLAS);
+      return r && { certas: r.passam, erradas: r.naoPassam, semDado: r.semDado };
+    }
+    if (passo.tipo === 'ponto') {
+      if (!Array.isArray(passo.marcadores) || !texto(passo.certo)) return null;
+      const existe = new Set(gargalosDe(ATLAS).map(g => g.nome));
+      const lista = [...new Set(passo.marcadores.filter(texto))];
+      return {
+        certas: lista.filter(n => n === passo.certo && existe.has(n)),
+        erradas: lista.filter(n => n !== passo.certo && existe.has(n)),
+        semDado: lista.filter(n => !existe.has(n)),
+      };
+    }
+    if (passo.tipo === 'maior') {
+      if (!Array.isArray(passo.paises) || passo.paises.length !== 2 || !temCampo(passo.campo) || !OPS_EXTREMO.includes(passo.pede)) return null;
+      const lados = passo.paises.map(a2 => ({ a2, n: numeroDe(ATLAS, a2, passo.campo) }));
+      const semDado = lados.filter(l => l.n.erro).map(l => l.a2);
+      if (semDado.length || lados[0].n.valor === lados[1].n.valor) return { certas: [], erradas: [], semDado };
+      const maior = lados[0].n.valor > lados[1].n.valor ? 0 : 1, certo = passo.pede === 'maior' ? maior : 1 - maior;
+      return { certas: [lados[certo].a2], erradas: [lados[1 - certo].a2], semDado: [] };
+    }
+    return null;
+  }
+
+  /* ------------------------------------------------------------ marcadores de texto */
+  // PAIS de um marcador: código, "certo"/"errado" (resposta calculada) ou maior(campo)/menor(campo).
+  function resolverPais(token, ATLAS, ctx) {
+    if (/^[A-Z]{2}$/.test(token)) {
+      const p = paisDe(ATLAS, token);
+      return p ? { pais: p, numeros: [] } : { erro: `país inexistente nos dados: ${token}` };
+    }
+    if (token === 'certo' || token === 'errado') {
+      if (ctx.semResposta) return { erro: `"${token}" entregaria a resposta: só vale na explicação` };
+      const a2 = ctx[token];
+      if (!a2) return { erro: token === 'certo' ? '"certo" só vale em desafio com uma única resposta certa' : '"errado" só vale em desafio do tipo "maior"' };
+      const p = paisDe(ATLAS, a2);
+      return p ? { pais: p, numeros: [] } : { erro: `país inexistente nos dados: ${a2}` };
+    }
+    const m = /^(maior|menor)\(([^()]*)\)$/.exec(token);
+    if (m) {
+      const campoId = m[2].trim();
+      if (!temCampo(campoId)) return { erro: `campo desconhecido: ${campoId}` };
+      const r = avaliarRegra({ campo: campoId, op: m[1] }, ATLAS);
+      if (r.passam.length !== 1) return { erro: r.passam.length ? `há empate no ${m[1]} valor de "${CAMPOS[campoId].nome}"` : `nenhum país tem "${CAMPOS[campoId].nome}"` };
+      const n = numeroDe(ATLAS, r.passam[0], campoId);
+      return n.erro ? { erro: n.erro } : { pais: paisDe(ATLAS, r.passam[0]), numeros: [n] };
+    }
+    return { erro: `não sei que país é "${token}" (use o código de duas letras, certo, errado, maior(campo) ou menor(campo))` };
+  }
+
+  function resolverMarcador(dentro, ATLAS, ctx) {
+    const [tipo, ...args] = dentro.split(':').map(s => s.trim());
+    const falta = n => args.length !== n ? { erro: `"${tipo}" pede ${n} ${n === 1 ? 'parte' : 'partes'} depois do nome` } : null;
+    if (tipo === 'valor' || tipo === 'ano') {
+      const f = falta(2); if (f) return f;
+      const rp = resolverPais(args[0], ATLAS, ctx); if (rp.erro) return rp;
+      const n = numeroDe(ATLAS, rp.pais.a2, args[1]); if (n.erro) return n;
+      return { texto: tipo === 'valor' ? n.texto : n.ano, numeros: [...rp.numeros, n] };
+    }
+    if (tipo === 'nome') {
+      const f = falta(1); if (f) return f;
+      if (args[0] === 'certo' && ctx.certoNome && !ctx.semResposta) return { texto: ctx.certoNome, numeros: [] };
+      const rp = resolverPais(args[0], ATLAS, ctx); if (rp.erro) return rp;
+      return { texto: rp.pais.nome, numeros: rp.numeros };
+    }
+    if (tipo === 'razao') {
+      const f = falta(3); if (f) return f;
+      const numeros = [], lados = [];
+      for (const t of args.slice(0, 2)) {
+        const rp = resolverPais(t, ATLAS, ctx); if (rp.erro) return rp;
+        const n = numeroDe(ATLAS, rp.pais.a2, args[2]); if (n.erro) return n;
+        numeros.push(...rp.numeros, n);
+        lados.push(n);
+      }
+      if (!(lados[0].valor > 0) || !(lados[1].valor > 0)) return { erro: 'a razão só vale com os dois valores acima de zero' };
+      return { texto: nf(lados[0].valor / lados[1].valor, 1), numeros };
+    }
+    if (tipo === 'conta') {
+      const f = falta(1); if (f) return f;
+      const m = /^([\w.]+)\s*(>=|<=|>|<)\s*(-?\d+(?:\.\d+)?)$/.exec(args[0]);
+      if (!m) return { erro: 'a conta se escreve como campo, operador e número: {conta:en.og>1}' };
+      if (!temCampo(m[1])) return { erro: `campo desconhecido: ${m[1]}` };
+      const n = numeroDaConta(ATLAS, m[1], m[2], Number(m[3])); if (n.erro) return n;
+      return { texto: n.texto, numeros: [n] };
+    }
+    if (tipo === 'total') {
+      const f = falta(1); if (f) return f;
+      if (!temCampo(args[0])) return { erro: `campo desconhecido: ${args[0]}` };
+      const n = numeroDaConta(ATLAS, args[0]); if (n.erro) return n;
+      return { texto: n.texto, numeros: [n] };
+    }
+    return { erro: `marcador desconhecido: "${tipo}" (valem valor, ano, nome, razao, conta e total)` };
+  }
+
+  /* Troca os marcadores {…} de um texto pelos números dos dados. numeros: o que foi usado, para a fonte. */
+  function resolverTexto(txt, ATLAS, ctx = {}) {
+    const numeros = [], problemas = [];
+    const saida = String(txt ?? '').replace(/\{([^{}]*)\}/g, (tudo, dentro) => {
+      const r = resolverMarcador(dentro.trim(), ATLAS, ctx);
+      if (r.erro) { problemas.push(`o marcador ${tudo} não resolve: ${r.erro}`); return tudo; }
+      numeros.push(...r.numeros);
+      return r.texto;
+    });
+    if (/[{}]/.test(semMarcadores(String(txt ?? '')))) problemas.push('há uma chave { ou } solta no texto');
+    return { texto: saida, numeros, problemas };
+  }
+
+  /* Junta os números por campo, sem repetir, com a unidade e a fonte de cada campo. */
+  function agruparNumeros(numeros, ATLAS) {
+    const grupos = new Map();
+    for (const n of numeros || []) {
+      if (!n || n.erro || !temCampo(n.campo)) continue;
+      if (!grupos.has(n.campo)) grupos.set(n.campo, new Map());
+      if (!grupos.get(n.campo).has(n.chave)) grupos.get(n.campo).set(n.chave, n);
+    }
+    return [...grupos].map(([campo, itens]) => ({
+      campo, nome: CAMPOS[campo].nome, unidade: CAMPOS[campo].unidade, fonte: fonteDoCampo(ATLAS, campo),
+      itens: [...itens.values()].map(n => ({ rotulo: n.rotulo, texto: n.texto, ano: n.ano, obs: n.obs || null })),
+    }));
+  }
+
+  /* ------------------------------------------------------------ premissas do texto */
+  const PREMISSA = /^([A-Z]{2}):([\w.]+)\s*(>=|<=|>|<)\s*(?:([A-Z]{2}):([\w.]+)|(-?\d+(?:\.\d+)?))$/;
+  // Devolve o problema da premissa (texto), ou null quando ela vale nos dados.
+  function problemaDaPremissa(premissa, ATLAS) {
+    if (!texto(premissa)) return 'premissa vazia';
+    const m = PREMISSA.exec(premissa.trim());
+    if (!m) return `não entendi a premissa "${premissa}" (o formato é "BR:en.oil.p > QA:en.oil.p" ou "JP:en.og < 0.1")`;
+    const a = numeroDe(ATLAS, m[1], m[2]);
+    if (a.erro) return `premissa "${premissa}": ${a.erro}`;
+    let b = null, x = Number(m[6]);
+    if (m[4]) { b = numeroDe(ATLAS, m[4], m[5]); if (b.erro) return `premissa "${premissa}": ${b.erro}`; x = b.valor; }
+    if (passaLimiar(a.valor, m[3], x)) return null;
+    return `a premissa "${premissa}" não vale mais nos dados (${a.rotulo}: ${a.texto}${b ? `; ${b.rotulo}: ${b.texto}` : ''}): o texto do passo precisa ser revisto`;
+  }
+
+  /* ------------------------------------------------------------ validação e preparo de uma missão */
+  const dataValida = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s)
+    && Number.isFinite(Date.parse(`${s}T00:00:00Z`)) && new Date(`${s}T00:00:00Z`).toISOString().startsWith(s);
+
+  function preparar(roteiro, ATLAS, opcoes = {}) {
+    // opcoes.hoje (AAAA-MM-DD): com ela, data de leitura no futuro é problema. Só o verificador passa a data:
+    // na página, o relógio errado de um aparelho não pode derrubar a missão.
+    const hoje = dataValida(opcoes.hoje) ? opcoes.hoje : null;
+    const problemas = [], avisos = [];
+    const sair = () => ({ problemas, avisos, missao: null });
+    if (!objeto(roteiro)) { problemas.push('o roteiro não é um objeto'); return sair(); }
+    if (!paisesDe(ATLAS).length) { problemas.push('os dados do Atlas não têm países'); return sair(); }
+    const erro = (onde, msg) => problemas.push(onde ? `${onde}: ${msg}` : msg);
+    const chaves = (o, tipo, onde) => {
+      for (const k of Object.keys(o)) if (!CHAVES[tipo].includes(k)) erro(onde, `chave desconhecida: "${k}" (as aceitas são ${CHAVES[tipo].join(', ')})`);
+    };
+
+    // Texto do roteiro: obrigatório, sem algarismo fora de marcador, com todo marcador resolvido.
+    function txt(onde, nome, valor, ctx, numeros) {
+      if (!texto(valor)) { erro(onde, `"${nome}" ausente ou vazio`); return ''; }
+      if (/\d/.test(semMarcadores(valor))) erro(onde, `"${nome}" tem número escrito à mão: número de dado vem de marcador (por exemplo {valor:BR:en.oil.p}); o resto se escreve por extenso`);
+      const r = resolverTexto(valor, ATLAS, ctx);
+      for (const m of r.problemas) erro(onde, `"${nome}": ${m}`);
+      numeros.push(...r.numeros);
+      return r.texto;
+    }
+    function cameraDe(c, onde) {
+      if (c == null) return null;
+      if (!objeto(c)) { erro(onde, '"camera" precisa ser { "pais": "BR" } ou { "lat": 0, "lng": 0 }'); return null; }
+      const alt = c.altitude;
+      if (alt != null && !(num(alt) && alt >= 0.3 && alt <= 5)) { erro(onde, '"camera.altitude" precisa ficar entre 0.3 e 5'); return null; }
+      const extra = alt == null ? {} : { altitude: alt };
+      if (c.pais != null) {
+        if (!paisDe(ATLAS, c.pais)) { erro(onde, `"camera": país inexistente nos dados: ${JSON.stringify(c.pais)}`); return null; }
+        return { pais: c.pais, ...extra };
+      }
+      if (num(c.lat) && num(c.lng) && Math.abs(c.lat) <= 90 && Math.abs(c.lng) <= 180) return { lat: c.lat, lng: c.lng, ...extra };
+      erro(onde, '"camera" precisa de "pais" ou de "lat" e "lng" válidos');
+      return null;
+    }
+    // Fato que não está nos dados: texto, endereço e data de leitura.
+    function fontesDoPasso(lista, onde, obrigatorio) {
+      if (lista == null) { if (obrigatorio) erro(onde, 'falta "fontes": este passo afirma algo que não está nos dados do Atlas'); return []; }
+      if (!Array.isArray(lista) || !lista.length) { erro(onde, '"fontes" precisa ser uma lista com pelo menos uma fonte'); return []; }
+      const boas = [];
+      lista.forEach((f, i) => {
+        const aqui = `${onde}, fonte ${i + 1}`;
+        if (!objeto(f)) return erro(aqui, 'precisa ser um objeto com "texto", "url" e "lidoEm"');
+        let ok = true;
+        if (!texto(f.texto)) { erro(aqui, 'falta o "texto" (quem publica e o nome da página)'); ok = false; }
+        if (!texto(f.url) || !/^https?:\/\/[^\s/]+\.[^\s]+$/.test(f.url)) { erro(aqui, 'falta o endereço em "url" (começando por http:// ou https://)'); ok = false; }
+        if (!dataValida(f.lidoEm)) { erro(aqui, 'falta a data de leitura em "lidoEm" (AAAA-MM-DD)'); ok = false; }
+        else if (hoje && f.lidoEm > hoje) { erro(aqui, `a data de leitura (${f.lidoEm}) está no futuro`); ok = false; }
+        if (f.conferir != null && typeof f.conferir !== 'boolean') { erro(aqui, '"conferir" precisa ser true ou false'); ok = false; }
+        for (const k of Object.keys(f)) if (!['texto', 'url', 'lidoEm', 'conferir'].includes(k)) { erro(aqui, `chave desconhecida: "${k}"`); ok = false; }
+        if (!ok) return;
+        if (f.conferir) avisos.push(`${aqui}: marcada com "conferir" (abrir ${f.url} no navegador e tirar a marca)`);
+        boas.push({ texto: f.texto, url: f.url, lidoEm: f.lidoEm, conferir: !!f.conferir });
+      });
+      return boas;
+    }
+    function premissasDe(lista, onde) {
+      if (lista == null) return;
+      if (!Array.isArray(lista)) return erro(onde, '"premissas" precisa ser uma lista de textos');
+      for (const p of lista) { const m = problemaDaPremissa(p, ATLAS); if (m) erro(onde, m); }
+    }
+    // Regra de pintura (história: dois tons) ou de pista (desafio: destaque). Devolve quem passa e as legendas.
+    function pinturaDe(spec, onde, nome, numeros) {
+      if (!objeto(spec)) { erro(onde, `"${nome}" precisa ser um objeto com a regra e a legenda`); return null; }
+      const { legenda, ...regra } = spec;
+      const pr = problemasDaRegra(regra);
+      for (const m of pr) erro(onde, `"${nome}": ${m}`);
+      for (const k of Object.keys(regra)) if (!['campo', 'op', 'valor', 'n'].includes(k)) erro(onde, `"${nome}": chave desconhecida: "${k}"`);
+      let leg;
+      if (nome === 'pintar') {
+        if (!objeto(legenda)) { erro(onde, '"pintar" precisa de "legenda" com "passa", "naoPassa" e "semDado": a cor não vale sem o texto'); leg = null; }
+        else leg = { passa: txt(onde, 'pintar.legenda.passa', legenda.passa, { semResposta: true }, numeros), naoPassa: txt(onde, 'pintar.legenda.naoPassa', legenda.naoPassa, { semResposta: true }, numeros), semDado: txt(onde, 'pintar.legenda.semDado', legenda.semDado, { semResposta: true }, numeros) };
+      } else leg = txt(onde, 'pista.legenda', legenda, { semResposta: true }, numeros);
+      if (pr.length) return null;
+      const r = avaliarRegra(regra, ATLAS);
+      if (!r.passam.length) erro(onde, `"${nome}": nenhum país passa na regra, não há o que mostrar no globo`);
+      if (OPS_LIMIAR.includes(regra.op)) {
+        for (const n of [numeroDaConta(ATLAS, regra.campo, regra.op, regra.valor), numeroDaConta(ATLAS, regra.campo)]) {
+          if (n.erro) erro(onde, `"${nome}": ${n.erro}`); else numeros.push(n);
+        }
+      } else for (const a2 of r.passam.slice(0, 5)) { const n = numeroDe(ATLAS, a2, regra.campo); if (n.erro) erro(onde, `"${nome}": ${n.erro}`); else numeros.push(n); }
+      return { campo: regra.campo, passam: r.passam, naoPassam: r.naoPassam, legenda: leg };
+    }
+
+    /* ---- cabeçalho */
+    chaves(roteiro, 'missao', '');
+    for (const k of ['id', 'trilha']) if (!texto(roteiro[k]) || !ID.test(roteiro[k])) erro('', `"${k}" ausente ou fora do formato (letras minúsculas, números e hífen)`);
+    if (!Number.isInteger(roteiro.ordem) || roteiro.ordem < 1) erro('', '"ordem" precisa ser um número inteiro, a partir de 1');
+    const numerosDoTopo = [];
+    const titulo = txt('', 'titulo', roteiro.titulo, { semResposta: true }, numerosDoTopo);
+    const resumo = txt('', 'resumo', roteiro.resumo, { semResposta: true }, numerosDoTopo);
+
+    /* ---- passos */
+    const passos = [];
+    const ids = new Set();
+    if (!Array.isArray(roteiro.passos) || !roteiro.passos.length) erro('', '"passos" ausente ou vazio');
+    else roteiro.passos.forEach((passo, i) => {
+      const tipo = objeto(passo) ? passo.tipo : undefined;
+      const onde = `passo ${i + 1}${TIPOS.includes(tipo) ? ` (${tipo}${texto(passo.id) ? `, "${passo.id}"` : ''})` : ''}`;
+      if (!objeto(passo)) return erro(onde, 'precisa ser um objeto');
+      if (!TIPOS.includes(tipo)) return erro(onde, `tipo de passo desconhecido: ${JSON.stringify(tipo)} (valem ${TIPOS.join(', ')})`);
+      chaves(passo, tipo, onde);
+      if (!texto(passo.id) || !ID.test(passo.id)) erro(onde, '"id" ausente ou fora do formato (letras minúsculas, números e hífen)');
+      else if (ids.has(passo.id)) erro(onde, `"id" repetido na missão: ${passo.id}`);
+      else ids.add(passo.id);
+      const numeros = [];
+      const comum = { tipo, id: passo.id, camera: cameraDe(passo.camera, onde) };
+      premissasDe(passo.premissas, onde);
+
+      if (tipo === 'historia') {
+        const bruto = Array.isArray(passo.texto) ? passo.texto : [passo.texto];
+        if (!bruto.length) erro(onde, '"texto" vazio');
+        const paragrafos = bruto.map((t, k) => txt(onde, bruto.length > 1 ? `texto, parágrafo ${k + 1}` : 'texto', t, { semResposta: true }, numeros));
+        const tit = passo.titulo == null ? '' : txt(onde, 'titulo', passo.titulo, { semResposta: true }, numeros);
+        const pintura = passo.pintar == null ? null : pinturaDe(passo.pintar, onde, 'pintar', numeros);
+        passos.push({ ...comum, titulo: tit, paragrafos, pintura, numeros, fontes: fontesDoPasso(passo.fontes, onde, false) });
+        return;
+      }
+
+      const enunciado = txt(onde, 'enunciado', passo.enunciado, { semResposta: true }, numeros);
+      const r = avaliarDesafio(passo, ATLAS);
+      const ctx = {};
+      const pronto = { ...comum, enunciado, certas: r ? r.certas : [], erradas: r ? r.erradas : [], semDado: r ? r.semDado : [] };
+
+      if (tipo === 'pais') {
+        const pr = problemasDaRegra(passo.regra);
+        for (const m of pr) erro(onde, `"regra": ${m}`);
+        if (objeto(passo.regra)) for (const k of Object.keys(passo.regra)) if (!['campo', 'op', 'valor', 'n'].includes(k)) erro(onde, `"regra": chave desconhecida: "${k}"`);
+        if (r) {
+          if (!r.certas.length) erro(onde, 'a regra não tem nenhuma resposta certa nos dados atuais');
+          if (!r.erradas.length) erro(onde, 'a regra não tem nenhuma resposta errada nos dados atuais: todo país com o dado acertaria');
+          if (r.certas.length === 1) ctx.certo = r.certas[0];
+          pronto.campo = passo.regra.campo;
+          if (OPS_LIMIAR.includes(passo.regra.op)) {
+            for (const n of [numeroDaConta(ATLAS, pronto.campo, passo.regra.op, passo.regra.valor), numeroDaConta(ATLAS, pronto.campo)]) {
+              if (n.erro) erro(onde, `"regra": ${n.erro}`); else numeros.push(n);
+            }
+          }
+          if (r.certas.length <= 5) for (const a2 of r.certas) { const n = numeroDe(ATLAS, a2, pronto.campo); if (n.erro) erro(onde, `"regra": ${n.erro}`); else numeros.push(n); }
+          // até três respostas certas para citar de exemplo, das mais distantes do corte para as mais próximas
+          const sentido = ['<', '<=', 'menor'].includes(passo.regra.op) ? 1 : -1;
+          pronto.exemplos = r.certas.map(a2 => numeroDe(ATLAS, a2, pronto.campo)).filter(n => !n.erro)
+            .sort((a, b) => sentido * (a.valor - b.valor)).slice(0, 3).map(n => n.rotulo);
+        }
+        pronto.pista = passo.pista == null ? null : pinturaDe(passo.pista, onde, 'pista', numeros);
+        if (pronto.pista && r) {
+          const fora = r.certas.filter(a2 => !pronto.pista.passam.includes(a2));
+          if (fora.length) erro(onde, `"pista": a pista esconde resposta certa (${fora.slice(0, 5).join(', ')}${fora.length > 5 ? '…' : ''})`);
+        }
+      } else if (tipo === 'ponto') {
+        const lista = passo.marcadores;
+        if (!Array.isArray(lista) || lista.length < 2 || !lista.every(texto)) erro(onde, '"marcadores" precisa ser uma lista com pelo menos dois nomes de ATLAS.gargalos');
+        else {
+          if (new Set(lista).size !== lista.length) erro(onde, '"marcadores" tem nome repetido');
+          for (const n of r ? r.semDado : []) erro(onde, `marcador inexistente em ATLAS.gargalos: ${JSON.stringify(n)}`);
+        }
+        if (!texto(passo.certo)) erro(onde, 'falta "certo": o nome do marcador que responde ao desafio');
+        else if (Array.isArray(lista) && !lista.includes(passo.certo)) erro(onde, `"certo" (${JSON.stringify(passo.certo)}) não está em "marcadores"`);
+        if (r) {
+          if (r.certas.length && !r.erradas.length) erro(onde, 'o desafio não tem nenhuma resposta errada: é preciso pelo menos um outro marcador que exista nos dados');
+          const porNome = new Map(gargalosDe(ATLAS).map(g => [g.nome, g]));
+          pronto.marcadores = [...r.certas, ...r.erradas].sort((a, b) => lista.indexOf(a) - lista.indexOf(b)).map(n => ({ nome: n, lat: porNome.get(n).lat, lng: porNome.get(n).lng }));
+          pronto.certo = r.certas[0] || null;
+          if (pronto.certo) ctx.certoNome = pronto.certo;
+        }
+        pronto.fonteDosMarcadores = fonteDosMarcadores(ATLAS);
+        if (!pronto.fonteDosMarcadores) erro(onde, `a fonte dos marcadores não está em ATLAS.meta.fontes uma única vez (procurei "${FONTE_MARCADORES}")`);
+      } else {   // maior
+        const ps = passo.paises;
+        if (!Array.isArray(ps) || ps.length !== 2 || !ps.every(texto) || ps[0] === ps[1]) erro(onde, '"paises" precisa ter dois códigos de país diferentes');
+        else for (const a2 of ps) if (!paisDe(ATLAS, a2)) erro(onde, `país inexistente nos dados: ${JSON.stringify(a2)}`);
+        if (!temCampo(passo.campo)) erro(onde, `campo desconhecido: ${JSON.stringify(passo.campo)} (os campos aceitos são ${Object.keys(CAMPOS).join(', ')})`);
+        if (!OPS_EXTREMO.includes(passo.pede)) erro(onde, '"pede" precisa ser "maior" ou "menor"');
+        if (r) {
+          pronto.campo = passo.campo;
+          pronto.pede = passo.pede;
+          const lados = ps.map(a2 => numeroDe(ATLAS, a2, passo.campo));
+          for (const n of lados) if (n.erro && paisDe(ATLAS, ps[lados.indexOf(n)])) erro(onde, `comparação com dado antigo ou sem dado: ${n.erro}`);
+          if (lados.every(n => !n.erro)) {
+            const [a, b] = lados.map(n => n.valor), base = Math.max(Math.abs(a), Math.abs(b));
+            const dif = base ? Math.abs(a - b) / base : 0;
+            if (dif < DIFERENCA_MINIMA) erro(onde, `os dois valores estão perto demais para a pergunta ser justa (${lados[0].rotulo}: ${lados[0].texto}; ${lados[1].rotulo}: ${lados[1].texto}; diferença de ${nf(dif * 100, 1)}%, o mínimo é ${nf(DIFERENCA_MINIMA * 100)}%)`);
+            pronto.lados = lados;
+            numeros.push(...lados);
+            if (r.certas.length === 1) { ctx.certo = r.certas[0]; ctx.errado = r.erradas[0]; pronto.certo = r.certas[0]; }
+          }
+        }
+      }
+      pronto.explicacao = txt(onde, 'explicacao', passo.explicacao, ctx, numeros);
+      pronto.numeros = numeros;
+      pronto.fontes = fontesDoPasso(passo.fontes, onde, tipo === 'ponto');
+      passos.push(pronto);
+    });
+
+    const historias = passos.filter(p => p.tipo === 'historia').length, desafios = passos.length - historias;
+    if (Array.isArray(roteiro.passos) && roteiro.passos.length) {
+      if (historias < LIMITES.historias[0] || historias > LIMITES.historias[1]) erro('', `a missão tem ${historias} passo(s) de história; são de ${LIMITES.historias[0]} a ${LIMITES.historias[1]}`);
+      if (desafios < LIMITES.desafios[0] || desafios > LIMITES.desafios[1]) erro('', `a missão tem ${desafios} desafio(s); são de ${LIMITES.desafios[0]} a ${LIMITES.desafios[1]}`);
+    }
+
+    /* ---- fim */
+    let fim = null;
+    if (!objeto(roteiro.fim)) erro('', 'a missão está sem "fim": ela precisa fechar com "aprendeu", "ressalva" e "convite"');
+    else {
+      chaves(roteiro.fim, 'fim', 'fim');
+      const numeros = [];
+      fim = { numeros };
+      for (const k of CHAVES.fim) fim[k] = txt('fim', k, roteiro.fim[k], { semResposta: true }, numeros);
+    }
+
+    /* ---- todo número com fonte (o ano já foi exigido em cada número) */
+    const usados = new Set([...numerosDoTopo, ...passos.flatMap(p => p.numeros || []), ...(fim ? fim.numeros : [])].map(n => n.campo));
+    for (const campoId of usados) {
+      if (!fonteDoCampo(ATLAS, campoId)) erro('', `a fonte do campo ${campoId} não está em ATLAS.meta.fontes uma única vez (procurei "${CAMPOS[campoId].fonte}")`);
+    }
+
+    if (problemas.length) return sair();
+    return { problemas, avisos, missao: { id: roteiro.id, trilha: roteiro.trilha, ordem: roteiro.ordem, titulo, resumo, passos, fim, historias, desafios } };
+  }
+
+  const validarMissao = (roteiro, ATLAS, opcoes) => preparar(roteiro, ATLAS, opcoes).problemas;
+
+  /* ------------------------------------------------------------ index.json (trilhas e ordem das missões) */
+  // roteiros: { id: roteiro } com os arquivos de missão que existem na pasta. Sem ele (na página, que não vê a
+  // pasta), só o formato do index é conferido.
+  function validarIndice(indice, roteiros = null) {
+    const l = [];
+    if (!objeto(indice) || !Array.isArray(indice.trilhas) || !indice.trilhas.length) return ['index.json: falta a lista "trilhas"'];
+    const trilhas = new Set(), missoes = new Set();
+    indice.trilhas.forEach((t, i) => {
+      const onde = `index.json, trilha ${i + 1}`;
+      if (!objeto(t)) return l.push(`${onde}: precisa ser um objeto`);
+      if (!texto(t.id) || !ID.test(t.id)) l.push(`${onde}: "id" ausente ou fora do formato`);
+      else if (trilhas.has(t.id)) l.push(`${onde}: "id" repetido: ${t.id}`);
+      else trilhas.add(t.id);
+      if (!texto(t.titulo)) l.push(`${onde}: falta o "titulo"`);
+      if (!Array.isArray(t.missoes) || !t.missoes.length) return l.push(`${onde}: falta a lista "missoes"`);
+      t.missoes.forEach((m, k) => {
+        const aqui = `${onde}, missão ${k + 1}`;
+        if (!objeto(m)) return l.push(`${aqui}: precisa ser um objeto`);
+        if (!texto(m.id) || !ID.test(m.id)) return l.push(`${aqui}: "id" ausente ou fora do formato`);
+        if (missoes.has(m.id)) return l.push(`${aqui}: "id" repetido: ${m.id}`);
+        missoes.add(m.id);
+        if (!texto(m.titulo)) l.push(`${aqui}: falta o "titulo"`);
+        if (m.pronta != null && typeof m.pronta !== 'boolean') l.push(`${aqui}: "pronta" precisa ser true ou false`);
+        if (m.pronta === true && !texto(m.resumo)) l.push(`${aqui}: missão pronta precisa de "resumo"`);
+        if (!roteiros) return;
+        const existe = Object.prototype.hasOwnProperty.call(roteiros, m.id), r = existe ? roteiros[m.id] : null;
+        if (m.pronta === true) {
+          if (!existe) return l.push(`${aqui}: marcada como pronta, mas não há o roteiro ${m.id}.json`);
+          if (!objeto(r)) return;   // roteiro ilegível: o problema já foi dito por quem leu o arquivo
+          if (r.id !== m.id) l.push(`${aqui}: o roteiro ${m.id}.json traz outro "id" (${JSON.stringify(r.id)})`);
+          if (r.trilha !== t.id) l.push(`${aqui}: o roteiro diz trilha ${JSON.stringify(r.trilha)}, e o index, ${JSON.stringify(t.id)}`);
+          if (r.ordem !== k + 1) l.push(`${aqui}: o roteiro diz ordem ${JSON.stringify(r.ordem)}, e a posição no index é ${k + 1}`);
+          if (r.titulo !== m.titulo) l.push(`${aqui}: o título do index é diferente do título do roteiro`);
+          if (texto(m.resumo) && r.resumo !== m.resumo) l.push(`${aqui}: o resumo do index é diferente do resumo do roteiro`);
+        } else if (existe) l.push(`${aqui}: existe o roteiro ${m.id}.json, mas a missão não está marcada como pronta`);
+      });
+    });
+    for (const id of Object.keys(roteiros || {})) if (!missoes.has(id)) l.push(`index.json: o roteiro ${id}.json não está em nenhuma trilha`);
+    return l;
+  }
+
+  // Onde a missão está no index: a trilha, a entrada dela e a próxima da mesma trilha (ou null).
+  function vizinhas(indice, id) {
+    for (const t of objeto(indice) && Array.isArray(indice.trilhas) ? indice.trilhas : []) {
+      const lista = objeto(t) && Array.isArray(t.missoes) ? t.missoes : [];
+      const k = lista.findIndex(m => objeto(m) && m.id === id);
+      if (k >= 0) return { trilha: t, missao: lista[k], proxima: lista[k + 1] || null };
+    }
+    return null;
+  }
+
+  const api = Object.freeze({
+    CAMPOS, LIMITES, DIFERENCA_MINIMA,
+    preparar, validarMissao, validarIndice, vizinhas,
+    avaliarRegra, avaliarDesafio, problemasDaRegra, problemaDaPremissa,
+    resolverTexto, numeroDe, agruparNumeros, fonteDoCampo, fonteDosMarcadores,
+  });
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof globalThis !== 'undefined') globalThis.AtlasJogoRegras = api;
+})();

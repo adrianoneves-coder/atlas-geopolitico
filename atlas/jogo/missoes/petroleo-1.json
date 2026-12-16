@@ -1,0 +1,162 @@
+{
+  "id": "petroleo-1",
+  "trilha": "petroleo",
+  "ordem": 1,
+  "titulo": "Quem tem e quem precisa",
+  "resumo": "Poucos países vendem mais combustíveis do que compram. Descubra no globo quem tem de sobra e quem paga a conta.",
+  "passos": [
+    {
+      "tipo": "historia",
+      "id": "quem-tem",
+      "titulo": "Quem tem",
+      "texto": [
+        "Petróleo e gás movem carros, fábricas e usinas. A pergunta é simples: quem tem e quem precisa?",
+        "O Atlas tem o saldo do comércio de combustíveis (petróleo, gás, carvão e afins) de {total:comb.saldo} países. Só {conta:comb.saldo>0} vendem mais do que compram; {conta:comb.saldo<0} compram mais do que vendem."
+      ],
+      "camera": {
+        "lat": 25,
+        "lng": 20,
+        "altitude": 2.6
+      },
+      "pintar": {
+        "campo": "comb.saldo",
+        "op": ">",
+        "valor": 0,
+        "legenda": {
+          "passa": "Vende mais do que compra",
+          "naoPassa": "Compra mais do que vende, ou empata",
+          "semDado": "Sem dado"
+        }
+      }
+    },
+    {
+      "tipo": "pais",
+      "id": "vende-mais",
+      "enunciado": "Toque num país que vende mais combustíveis do que compra.",
+      "regra": {
+        "campo": "comb.saldo",
+        "op": ">",
+        "valor": 0
+      },
+      "explicacao": "Entre os {total:comb.saldo} países com dado, {conta:comb.saldo>0} vendem mais combustíveis do que compram. Um exemplo de folga: somando petróleo e gás, a Noruega produz {valor:NO:en.og}.",
+      "premissas": [
+        "NO:comb.saldo > 0",
+        "NO:en.og > 1"
+      ]
+    },
+    {
+      "tipo": "maior",
+      "id": "brasil-catar",
+      "enunciado": "Quem produz mais petróleo: Brasil ou Catar?",
+      "paises": [
+        "BR",
+        "QA"
+      ],
+      "campo": "en.oil.p",
+      "pede": "maior",
+      "explicacao": "O Brasil produz {razao:BR:QA:en.oil.p} vezes o petróleo do Catar. O forte do Catar é o gás: {valor:QA:en.gas.p}, contra {valor:BR:en.gas.p} do Brasil. Mtep quer dizer milhões de toneladas equivalentes de petróleo, a régua que põe petróleo e gás na mesma medida.",
+      "premissas": [
+        "BR:en.oil.p > QA:en.oil.p",
+        "QA:en.gas.p > BR:en.gas.p",
+        "QA:en.gas.p > QA:en.oil.p"
+      ]
+    },
+    {
+      "tipo": "historia",
+      "id": "quem-precisa",
+      "titulo": "Quem precisa",
+      "texto": [
+        "Do outro lado do balcão está quem compra. O Japão consome {valor:JP:en.oil.c} de petróleo por ano e fecha a conta dos combustíveis com saldo de {valor:JP:comb.saldo}.",
+        "Não é caso isolado: {conta:comb.saldo<0} dos {total:comb.saldo} países com dado compram mais combustíveis do que vendem."
+      ],
+      "camera": {
+        "pais": "JP"
+      },
+      "pintar": {
+        "campo": "comb.saldo",
+        "op": ">",
+        "valor": 0,
+        "legenda": {
+          "passa": "Vende mais do que compra",
+          "naoPassa": "Compra mais do que vende, ou empata",
+          "semDado": "Sem dado"
+        }
+      },
+      "premissas": [
+        "JP:comb.saldo < 0"
+      ]
+    },
+    {
+      "tipo": "maior",
+      "id": "japao-brasil",
+      "enunciado": "Quem consome mais petróleo: Japão ou Brasil?",
+      "paises": [
+        "JP",
+        "BR"
+      ],
+      "campo": "en.oil.c",
+      "pede": "maior",
+      "explicacao": "O que separa os dois vem depois do consumo: o Brasil produz {valor:BR:en.oil.p}, mais do que consome. O Japão fecha a conta dos combustíveis no vermelho, com saldo de {valor:JP:comb.saldo}.",
+      "premissas": [
+        "JP:en.oil.c > BR:en.oil.c",
+        "BR:en.oil.p > BR:en.oil.c",
+        "JP:comb.saldo < 0"
+      ]
+    },
+    {
+      "tipo": "pais",
+      "id": "maior-comprador",
+      "enunciado": "Toque no país que mais gasta com combustíveis de fora, já descontado o que ele mesmo vende.",
+      "regra": {
+        "campo": "comb.saldo",
+        "op": "menor"
+      },
+      "camera": {
+        "lat": 30,
+        "lng": 80,
+        "altitude": 3.2
+      },
+      "pista": {
+        "campo": "comb.saldo",
+        "op": "<",
+        "valor": 0,
+        "legenda": "Pista: em destaque no globo, os países que compram mais combustíveis do que vendem."
+      },
+      "explicacao": "{nome:certo}: saldo de {valor:certo:comb.saldo} no comércio de combustíveis e produtos relacionados. Entre os {total:comb.saldo} países com dado, nenhum compra tanto a mais do que vende. O valor é uma estimativa."
+    },
+    {
+      "tipo": "ponto",
+      "id": "saida-do-golfo",
+      "enunciado": "Os navios que saem do Golfo Pérsico passam por um estreito entre o Irã e Omã. Toque nele.",
+      "marcadores": [
+        "Suez",
+        "Bab el-Mandeb",
+        "Ormuz",
+        "Malaca",
+        "Bosforo",
+        "Gibraltar",
+        "Panama",
+        "Boa Esperanca"
+      ],
+      "certo": "Ormuz",
+      "camera": {
+        "lat": 24,
+        "lng": 45,
+        "altitude": 1.9
+      },
+      "explicacao": "É o estreito de Ormuz. Ele fica entre o Irã e Omã e liga o Golfo Pérsico ao golfo de Omã e ao mar Arábico: é por ali que o Golfo encontra o mar aberto.",
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints",
+          "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    }
+  ],
+  "fim": {
+    "aprendeu": "Dos {total:comb.saldo} países com dado, só {conta:comb.saldo>0} vendem mais combustíveis do que compram. E quem mais gasta com combustíveis de fora, já descontado o que vende ({nome:menor(comb.saldo)}), produz {valor:menor(comb.saldo):en.og}, somando petróleo e gás.",
+    "ressalva": "O saldo é em dinheiro, junta todos os combustíveis e produtos relacionados (petróleo, gás e carvão, entre outros) e é uma estimativa. O mapa mostra quem vende e quem compra, não o caminho de cada carga. E país sem cor é país sem dado, não país sem petróleo.",
+    "convite": "A próxima missão olha de perto o estreito que você acabou de achar."
+  }
+}

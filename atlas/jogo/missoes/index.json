@@ -1,0 +1,33 @@
+{
+  "trilhas": [
+    {
+      "id": "petroleo",
+      "titulo": "Petróleo e gargalos",
+      "resumo": "Quem produz, quem compra e por onde o petróleo passa.",
+      "missoes": [
+        {
+          "id": "petroleo-1",
+          "titulo": "Quem tem e quem precisa",
+          "resumo": "Poucos países vendem mais combustíveis do que compram. Descubra no globo quem tem de sobra e quem paga a conta.",
+          "pronta": true
+        },
+        {
+          "id": "petroleo-2",
+          "titulo": "A porta do Golfo"
+        },
+        {
+          "id": "petroleo-3",
+          "titulo": "O caminho até a Ásia"
+        },
+        {
+          "id": "petroleo-4",
+          "titulo": "O atalho e a volta"
+        },
+        {
+          "id": "petroleo-5",
+          "titulo": "E o Brasil?"
+        }
+      ]
+    }
+  ]
+}

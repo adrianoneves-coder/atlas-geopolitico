@@ -15,16 +15,21 @@
  *     Devolve a função que desliga o modo. Só um pedido por vez: um pedido novo substitui o anterior.
  *       const parar = AtlasJogo.globo.pedirPais({ aoConfirmar: p => console.log(p.a2) });
  *
- *   AtlasJogo.globo.mostrarMarcadores(lista, { aoTocar, confirmar = true, nomes = true })
+ *   AtlasJogo.globo.mostrarMarcadores(lista, { aoTocar, confirmar = true, nomes = true, cor })
  *     lista no formato de ATLAS.gargalos: [{ nome, lat, lng, desc? }]. Com aoTocar, os pontos ficam tocáveis
  *     (com folga) e ganham uma lista de botões para o teclado. confirmar: pede confirmação antes de chamar
  *     aoTocar(marcador). nomes: false esconde o nome no globo e na confirmação ("Ponto 1", "Ponto 2"...),
- *     para desafio em que o nome é a resposta. Devolve a função que tira os marcadores.
+ *     para desafio em que o nome é a resposta. cor(marcador) devolve 'certo', 'errado', 'destaque' ou null
+ *     (a cor comum); como na pintura, quem usa a cor diz o mesmo em texto. Devolve a função que tira os marcadores.
  *       AtlasJogo.globo.mostrarMarcadores(ATLAS.gargalos, { aoTocar: m => console.log(m.nome) });
  *
  *   AtlasJogo.globo.irPara({ pais: 'QA' } | { lat, lng }, { altitude, duracao })
  *     Leva a câmera. Com redução de movimento, troca sem voar. Devolve false se o alvo não existe.
  *       AtlasJogo.globo.irPara({ pais: 'QA' }); AtlasJogo.globo.irPara({ lat: 26.5, lng: 56.4 }, { altitude: 1.2 });
+ *
+ *   AtlasJogo.globo.enquadrar(['BR', 'QA'], { duracao })
+ *     Leva a câmera para onde os países da lista aparecem juntos na parte livre da tela. Devolve false, sem
+ *     mover nada, quando eles ficam longe demais um do outro (Japão e Brasil, por exemplo).
  *
  *   AtlasJogo.globo.pintar(regra)
  *     regra(pais) devolve 'certo', 'errado', 'destaque', null (cor neutra) ou uma cor CSS. null tira a pintura.
@@ -36,10 +41,19 @@
  *     de resposta, sem chamar nenhuma função de retorno (nem aoCancelar, nem aoSair).
  *
  *   AtlasJogo.telas.ir('hoje' | 'trilhas' | 'passaporte')   troca a aba (pelo endereço).
- *   AtlasJogo.telas.atual()                                  aba atual.
- *   AtlasJogo.telas.modoResposta(ligado, enunciado, { aoSair })
+ *   AtlasJogo.telas.ir('missao', 'petroleo-1')               abre a tela de missão (endereço #missao=petroleo-1).
+ *   AtlasJogo.telas.ir('hoje', null, { substituir: true })   troca de tela sem deixar a anterior no histórico do
+ *     navegador (para sair de um endereço que não abre, sem prender o botão de voltar).
+ *   AtlasJogo.telas.atual()                                  tela atual: a aba, ou 'missao'.
+ *   AtlasJogo.telas.rota()                                   { tela, missao }: missao é o id do endereço, ou null.
+ *   AtlasJogo.telas.aoMudar(fn)                              fn({ tela, missao }) a cada troca de tela (clique,
+ *     voltar e avançar do navegador). Devolve como parar de ouvir. A tela de missão é do motor (missao.js).
+ *   AtlasJogo.telas.modoResposta(ligado, enunciado, { aoSair, nota, dica })
  *     Resposta no globo: o painel da aba encolhe para uma faixa com o enunciado (e "Sair", se houver aoSair).
+ *     nota (texto ou lista) aparece antes do enunciado (um aviso sobre a última tentativa, por exemplo) e
+ *     dica (texto ou lista), depois dele (a legenda de uma pista, por exemplo). Chamar de novo troca os textos.
  *       AtlasJogo.telas.modoResposta(true, 'Toque no Catar.', { aoSair: () => AtlasJogo.telas.modoResposta(false) });
+ *   AtlasJogo.telas.anunciar(texto)                          diz o texto uma vez para o leitor de tela.
  *
  * Depuração no console: window.__jogo.
  *
@@ -58,7 +72,8 @@
   const semMovimento = () => reduzir.matches;
 
   const ABAS = ['hoje', 'trilhas', 'passaporte'];
-  const TITULOS = { hoje: 'Hoje', trilhas: 'Trilhas', passaporte: 'Passaporte' };
+  const TITULOS = { hoje: 'Hoje', trilhas: 'Trilhas', passaporte: 'Passaporte', missao: 'Missão' };
+  const ROTA_MISSAO = /^missao=([a-z0-9]+(?:-[a-z0-9]+)*)$/;   // endereço de uma missão: #missao=petroleo-1
   const TREMOR = 10;            // px que o dedo pode tremer sem virar arrasto
   const FOLGA_DEDO = 24;        // px: folga do toque com o dedo (país no mar, pontos de país pequeno)
   const FOLGA_MOUSE = 14;       // px: folga do clique com mouse ou caneta
@@ -207,14 +222,33 @@
   const alturaDoPoligono = f => { const p = paisDaFeature(f); return selecionado(p) ? 0.03 : estadoPintado(p) ? 0.012 : 0.006; };
   const corDoContorno = f => selecionado(paisDaFeature(f)) ? cores.selecao : cores.contorno;
   const marcadorEscolhido = m => !!(escolha && escolha.tipo === 'marcador' && escolha.marcador === m);
+  // Estado pedido para o marcador ('certo', 'errado', 'destaque') por quem chamou mostrarMarcadores, ou null.
+  function estadoDoMarcador(m) {
+    if (!marcadores || !marcadores.cor) return null;
+    let r = null;
+    try { r = marcadores.cor(m); } catch (e) { console.error(e); }
+    return r === 'certo' || r === 'errado' || r === 'destaque' ? r : null;
+  }
 
   function repintar() {
     if (!globo) return;
     globo.polygonCapColor(corDoPoligono).polygonAltitude(alturaDoPoligono).polygonStrokeColor(corDoContorno)
       .pointColor(i => { const c = corDoPais(i.pais); return c === cores.terra ? cores.ponto : c; }).pointAltitude(i => selecionado(i.pais) ? 0.035 : ALT_PONTO)
       .pointRadius(i => selecionado(i.pais) ? 0.6 : 0.42)
-      .labelColor(m => marcadorEscolhido(m) ? cores.destaque : cores.marcador)
-      .labelDotRadius(m => marcadorEscolhido(m) ? 0.55 : 0.35);
+      .labelColor(m => marcadorEscolhido(m) ? cores.destaque : cores[estadoDoMarcador(m)] || cores.marcador)
+      .labelDotRadius(m => marcadorEscolhido(m) ? 0.8 : estadoDoMarcador(m) || (marcadores && marcadores.aoTocar) ? 0.55 : 0.35);
+    atualizarPontos();
+  }
+  // Os pontos dos países pequenos só aparecem quando há um país para tocar ou quando o país está pintado.
+  // Fora disso somem: num desafio de tocar no ponto, eles se confundiam com os marcadores.
+  let pontosAgora = '';
+  function atualizarPontos() {
+    if (!globo) return;
+    const lista = pequenos.filter(i => pedido || selecionado(i.pais) || corDoPais(i.pais) !== cores.terra);
+    const chave = lista.map(i => i.pais.a2).join(' ');
+    if (chave === pontosAgora) return;
+    pontosAgora = chave;
+    globo.pointsData(lista);
   }
 
   async function iniciarGlobo() {
@@ -242,7 +276,7 @@
         if (celular.matches) return;
         document.body.style.cursor = f && pedido && paisDaFeature(f) ? 'pointer' : '';
       })
-      .pointsData(pequenos)
+      .pointsData([])
       .pointLat(i => i.centro.lat).pointLng(i => i.centro.lng)
       .pointsMerge(false).pointsTransitionDuration(0).pointResolution(16)
       .pointLabel(() => '')
@@ -267,6 +301,7 @@
     ouvirToque();
     addEventListener('resize', agendarPosicao);
     posicionarGlobo();
+    repintar();
     $('#carregando').remove();
   }
 
@@ -280,7 +315,7 @@
       x = Math.round($('#doca').getBoundingClientRect().right / 2);
       y = Math.round($('#topo').getBoundingClientRect().top / 2 - innerHeight / 2);
     } else if (celular.matches) {
-      const partes = ['#resposta', '#painel'].map(s => $(s)).filter(el => !el.hidden && el.offsetHeight);
+      const partes = ['#missao-faixa', '#resposta', '#painel'].map(s => $(s)).filter(el => !el.hidden && el.offsetHeight);
       const base = partes.length ? Math.min(...partes.map(el => el.getBoundingClientRect().top)) : $('#topo').getBoundingClientRect().top;
       y = Math.round(base / 2 - innerHeight / 2);
     } else {
@@ -452,7 +487,7 @@
     limparEscolha();
     if (it.tipo === 'pais' && pedido) {
       const p = pedido;
-      if (p.umaVez) desligarPedido(p);
+      if (p.umaVez) desligarPedido(p); else fecharBusca(true);
       if (p.aoConfirmar) p.aoConfirmar(it.pais);
     } else if (it.tipo === 'marcador' && marcadores && marcadores.aoTocar) {
       marcadores.aoTocar(it.marcador);
@@ -484,6 +519,7 @@
     if (pedido) desligarPedido(pedido);
     const p = { aoConfirmar, aoCancelar, umaVez: !!umaVez };
     pedido = p;
+    atualizarPontos();
     atualizarFerramentas();
     return () => desligarPedido(p);
   }
@@ -492,17 +528,19 @@
     pedido = null;
     if (escolha && escolha.tipo === 'pais') limparEscolha();
     fecharBusca(true);
+    atualizarPontos();
     atualizarFerramentas();
   }
 
-  function mostrarMarcadores(lista, { aoTocar, confirmar: comConfirmacao = true, nomes = true } = {}) {
+  function mostrarMarcadores(lista, { aoTocar, confirmar: comConfirmacao = true, nomes = true, cor } = {}) {
     if (lista == null || (Array.isArray(lista) && !lista.length)) { tirarMarcadores(); return () => {}; }
     if (!Array.isArray(lista) || !lista.every(m => m && textoValido(m.nome) && Number.isFinite(m.lat) && Number.isFinite(m.lng))) {
       throw new TypeError('Marcadores precisam de nome, lat e lng.');
     }
     if (aoTocar != null && typeof aoTocar !== 'function') throw new TypeError('aoTocar precisa ser uma função.');
+    if (cor != null && typeof cor !== 'function') throw new TypeError('cor precisa ser uma função.');
     if (escolha && escolha.tipo === 'marcador') limparEscolha();
-    const atual = { lista: lista.slice(), aoTocar: aoTocar || null, confirmar: !!comConfirmacao, nomes: !!nomes };
+    const atual = { lista: lista.slice(), aoTocar: aoTocar || null, confirmar: !!comConfirmacao, nomes: !!nomes, cor: cor || null };
     marcadores = atual;
     if (globo) globo.labelsData(atual.lista).labelText(m => atual.nomes ? m.nome : '');
     repintar();
@@ -542,6 +580,38 @@
     return true;
   }
 
+  // Parte da tela que o globo tem só para ele: acima da folha (celular) ou à direita da coluna (computador).
+  function areaLivre() {
+    if (deitado.matches) return { largura: innerWidth - $('#doca').getBoundingClientRect().right, altura: $('#topo').getBoundingClientRect().top };
+    if (celular.matches) {
+      const partes = ['#missao-faixa', '#resposta', '#painel'].map(s => $(s)).filter(el => !el.hidden && el.offsetHeight);
+      const base = partes.length ? Math.min(...partes.map(el => el.getBoundingClientRect().top)) : $('#topo').getBoundingClientRect().top;
+      return { largura: innerWidth, altura: base };
+    }
+    return { largura: innerWidth - $('#doca').getBoundingClientRect().right, altura: innerHeight - $('#topo').getBoundingClientRect().bottom };
+  }
+  // Leva a câmera para onde os países da lista aparecem juntos. Devolve false, sem mover nada, quando eles
+  // ficam longe demais um do outro para caberem na mesma face do globo.
+  function enquadrar(lista, { duracao = 900 } = {}) {
+    const rad = Math.PI / 180;
+    const vetores = (Array.isArray(lista) ? lista : []).map(a => { const i = infoDe(a); return i && i.centro; }).filter(Boolean)
+      .map(c => [Math.cos(c.lat * rad) * Math.cos(c.lng * rad), Math.cos(c.lat * rad) * Math.sin(c.lng * rad), Math.sin(c.lat * rad)]);
+    if (vetores.length < 2) return false;
+    const soma = vetores.reduce((s, v) => [s[0] + v[0], s[1] + v[1], s[2] + v[2]], [0, 0, 0]);
+    const tamanho = Math.hypot(soma[0], soma[1], soma[2]);
+    if (tamanho < 1e-6) return false;
+    const meio = soma.map(x => x / tamanho);
+    const abertura = Math.max(...vetores.map(v => Math.acos(Math.max(-1, Math.min(1, v[0] * meio[0] + v[1] * meio[1] + v[2] * meio[2])))));
+    if (abertura > 62 * rad) return false;
+    // a câmera do globo abre 50 graus na vertical; os centros ficam a no máximo 40% da menor medida livre
+    const livre = areaLivre();
+    const meia = Math.max(60, 0.4 * Math.min(livre.largura, livre.altura));
+    const foco = (innerHeight / 2) / Math.tan(25 * rad);
+    const distancia = Math.max(Math.cos(abertura) + Math.sin(abertura) * foco / meia, 1.15 / Math.cos(abertura));
+    const altitude = Math.min(6, Math.max(celular.matches ? 2 : 1.7, distancia - 1));
+    return irPara({ lat: Math.asin(meio[2]) / rad, lng: Math.atan2(meio[1], meio[0]) / rad }, { altitude, duracao });
+  }
+
   function pintar(regra) {
     if (regra != null && typeof regra !== 'function') throw new TypeError('A regra precisa ser uma função.');
     regraPintura = regra || null;
@@ -553,6 +623,7 @@
     fecharBusca(true);
     tirarMarcadores();
     limparEscolha();
+    repintar();
     if (resposta) modoResposta(false); else atualizarFerramentas();
     repintar();
   }
@@ -647,7 +718,19 @@
 
   /* ------------------------------------------------------------ telas e abas */
   let resposta = null;   // { aoSair } com o modo resposta ligado
-  const abaAtual = () => { const h = location.hash.slice(1); return ABAS.includes(h) ? h : 'hoje'; };
+  // Tela do endereço: uma das abas, ou a tela de missão (#missao=<id>). Endereço desconhecido cai em Hoje.
+  function rota() {
+    const h = location.hash.slice(1);
+    const m = ROTA_MISSAO.exec(h);
+    return m ? { tela: 'missao', missao: m[1] } : { tela: ABAS.includes(h) ? h : 'hoje', missao: null };
+  }
+  const abaAtual = () => rota().tela;
+  const ouvintesDeTela = new Set();
+  function aoMudarTela(fn) {
+    if (typeof fn !== 'function') throw new TypeError('Informe uma função.');
+    ouvintesDeTela.add(fn);
+    return () => ouvintesDeTela.delete(fn);
+  }
 
   function mostrarAba(focar) {
     const aba = abaAtual();
@@ -659,11 +742,20 @@
     document.title = aba === 'hoje' ? 'Atlas · Jogo' : `${TITULOS[aba]} · Atlas · Jogo`;
     if (focar) $(`#t-${aba}`).focus({ preventScroll: true });
     agendarPosicao();
+    const r = rota();
+    for (const fn of ouvintesDeTela) { try { fn(r); } catch (e) { console.error(e); } }
   }
-  function irParaAba(aba) {
+  function irParaAba(aba, id, { substituir = false } = {}) {
+    // o hashchange desenha a tela; voltar e avançar do navegador também
+    const mudar = h => { if (substituir) location.replace(`#${h}`); else location.hash = h; };
+    if (aba === 'missao') {
+      if (typeof id !== 'string' || !ROTA_MISSAO.test(`missao=${id}`)) throw new RangeError('Missão sem identificador válido.');
+      mudar(`missao=${id}`);
+      return;
+    }
     if (!ABAS.includes(aba)) throw new RangeError(`Aba desconhecida: ${aba}.`);
     if (abaAtual() === aba && location.hash) return;
-    location.hash = aba;   // o hashchange desenha a aba; voltar e avançar do navegador também
+    mudar(aba);
   }
 
   function atualizarFerramentas() {
@@ -677,18 +769,27 @@
     if (!globo) return;
     agendarPosicao();
   }
-  function modoResposta(ligado, enunciado = '', { aoSair } = {}) {
+  // Linhas de texto (uma por parágrafo) num bloco da faixa de resposta; devolve as linhas mostradas.
+  function linhasEm(seletor, valor) {
+    const linhas = (valor == null ? [] : Array.isArray(valor) ? valor : [valor]).map(t => String(t ?? '').trim()).filter(Boolean);
+    $(seletor).replaceChildren(...linhas.map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
+    return linhas;
+  }
+  function modoResposta(ligado, enunciado = '', { aoSair, nota, dica } = {}) {
     if (aoSair != null && typeof aoSair !== 'function') throw new TypeError('aoSair precisa ser uma função.');
     const painel = $('#painel');
     const focoNoPainel = painel.contains(document.activeElement);
     resposta = ligado ? { aoSair: aoSair || null } : null;
     $('#resposta-texto').textContent = ligado ? String(enunciado ?? '') : '';
+    const notas = linhasEm('#resposta-nota', ligado ? nota : null);
+    const dicas = linhasEm('#resposta-dica', ligado ? dica : null);
     $('#resposta-sair').hidden = !(ligado && aoSair);
     painel.hidden = !!ligado;
     atualizarFerramentas();
     if (ligado) {
       if (focoNoPainel || document.activeElement === document.body) $('#resposta').focus({ preventScroll: true });
-      if (enunciado) anunciar(String(enunciado));
+      const dito = [...notas, String(enunciado ?? '').trim(), ...dicas].filter(Boolean).join(' ');
+      if (dito) anunciar(dito);
     } else if ($('#resposta').contains(document.activeElement) || document.activeElement === document.body) {
       devolverFoco();
     }
@@ -699,26 +800,6 @@
     if (!r) return;
     if (r.aoSair) r.aoSair();
     if (resposta === r) modoResposta(false);
-  }
-
-  /* ------------------------------------------------------------ demonstração da aba Hoje */
-  function configurarDemonstracao() {
-    const botao = $('#experimentar'), saida = $('#experimento');
-    let parar = null;
-    const encerrar = () => { if (parar) { parar(); parar = null; } };
-    botao.addEventListener('click', () => {
-      saida.textContent = '';
-      encerrar();
-      parar = pedirPais({
-        aoConfirmar: p => {
-          parar = null;
-          modoResposta(false);
-          botao.focus({ preventScroll: true });
-          requestAnimationFrame(() => { saida.textContent = `Você escolheu: ${p.nome}`; });
-        },
-      });
-      modoResposta(true, 'Toque num país do globo ou busque pelo nome.', { aoSair: () => { encerrar(); modoResposta(false); botao.focus({ preventScroll: true }); } });
-    });
   }
 
   /* ------------------------------------------------------------ início */
@@ -739,10 +820,9 @@
   if (celular.addEventListener) celular.addEventListener('change', aoMudarLargura);
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver(agendarPosicao);
-    ['#painel', '#resposta', '#topo'].forEach(s => ro.observe($(s)));
+    ['#painel', '#resposta', '#missao-faixa', '#topo'].forEach(s => ro.observe($(s)));
   }
   configurarBusca();
-  configurarDemonstracao();
   mostrarAba(false);
 
   const pronto = iniciarGlobo().catch(err => {
@@ -753,8 +833,8 @@
   });
   pronto.catch(() => {});   // o erro já foi mostrado; quem esperar por "pronto" ainda recebe a rejeição
 
-  const globoApi = Object.freeze({ pedirPais, mostrarMarcadores, irPara, pintar, limpar });
-  const telas = Object.freeze({ ir: irParaAba, atual: abaAtual, modoResposta });
+  const globoApi = Object.freeze({ pedirPais, mostrarMarcadores, irPara, enquadrar, pintar, limpar });
+  const telas = Object.freeze({ ir: irParaAba, atual: abaAtual, rota, aoMudar: aoMudarTela, modoResposta, anunciar });
   window.AtlasJogo = Object.freeze({
     pronto, estado, globo: globoApi, telas,
     paises: Object.freeze({ lista: paises, porA2: a2 => porA2.get(a2) || null, buscar: buscarPaises }),
