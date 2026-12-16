@@ -19,6 +19,9 @@
  *     memória até fechar a página. Acima do limite: false, aviso 'bloqueado', e fica o valor anterior
  *     (o novo é recusado, para não travar a gravação das outras seções).
  *   estado.apagarTudo()          -> remove só a chave do jogo (nunca atlas.prefs nem atlas.aparencia).
+ *   estado.secoes()              -> nomes das seções que esta aba tem guardadas (lidas válidas, gravadas, ou de
+ *     versão mais nova e ainda não registradas), em ordem alfabética. Vazio para quem nunca jogou ou apagou tudo.
+ *     Gravação negada conta: o valor vale na memória até fechar a página.
  *   estado.aviso()               -> null | 'invalidos' | 'bloqueado'
  *   estado.aoMudarAviso(fn)      -> fn(aviso) a cada troca de aviso; devolve como parar de ouvir.
  *   estado.recarregar()          -> relê a chave do armazenamento e valida de novo todas as seções. Devolve
@@ -214,6 +217,10 @@
       return ok;
     }
 
+    function secoesGuardadas() {
+      return [...new Set([...bruto.keys(), ...memoria.keys()])].sort();
+    }
+
     function aoMudarAviso(fn) {
       if (typeof fn !== 'function') throw new TypeError('Informe uma função.');
       ouvintes.add(fn);
@@ -234,7 +241,7 @@
       });
     }
 
-    return Object.freeze({ registrar, ler, gravar, apagarTudo, recarregar, aviso: () => aviso, aoMudarAviso, aoRecarregar, chave });
+    return Object.freeze({ registrar, ler, gravar, apagarTudo, recarregar, secoes: secoesGuardadas, aviso: () => aviso, aoMudarAviso, aoRecarregar, chave });
   }
 
   const api = Object.freeze({ criar, VERSAO, CHAVE });

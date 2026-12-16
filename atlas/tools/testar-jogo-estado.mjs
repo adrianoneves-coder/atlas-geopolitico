@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import modulo from '../jogo/estado.js';
+import primeiraVisita from '../jogo/primeira-visita.js';
 
 const { criar, CHAVE } = modulo;
 assert.equal(CHAVE, 'atlas.jogo');
@@ -267,6 +268,118 @@ for (const txt of ['{quebrado', '[1,2]', '"texto"', 'null', '42', '{"v":2,"carim
   assert.equal(typeof contexto.AtlasJogoEstado.criar, 'function');
 }
 
+// 13. secoes(): o que esta aba tem guardado (lido, gravado, ou de versão mais nova), sem o padrão.
+{
+  const arm = falso(), e = comSecao(arm);
+  assert.deepEqual(e.secoes(), [], 'quem nunca jogou não tem nada guardado');
+  e.ler('carimbos');
+  assert.deepEqual(e.secoes(), [], 'ler o padrão não conta');
+  e.gravar('carimbos', ['BR']);
+  assert.deepEqual(e.secoes(), ['carimbos']);
+  // seção de versão mais nova (não registrada) conta; seção inválida não
+  const arm2 = falso({ 'atlas.jogo': JSON.stringify({ v: 1, futura: 1, carimbos: ['A', 'B', 'C', 'D'] }) });
+  const e2 = comSecao(arm2);
+  assert.deepEqual(e2.secoes(), ['futura']);
+  // apagar tudo esvazia
+  e.apagarTudo();
+  assert.deepEqual(e.secoes(), []);
+  // gravação negada: o valor vale na memória, e conta como guardado nesta aba
+  const arm3 = falso(), e3 = comSecao(arm3);
+  arm3.negarGravacao = true;
+  e3.gravar('carimbos', ['JP']);
+  assert.deepEqual(e3.secoes(), ['carimbos']);
+  // quem lê a lista não mexe no estado
+  e3.secoes().push('x');
+  assert.deepEqual(e3.secoes(), ['carimbos']);
+}
+
+// 14. Seção 'abertura' (primeira-visita.js): só true vale; o resto é ignorado com aviso, como nas outras seções.
+{
+  const { SECAO, PADRAO, PRIMEIRA_MISSAO, validar, decidir } = primeiraVisita;
+  assert.equal(SECAO, 'abertura');
+  assert.equal(PADRAO, false);
+  assert.equal(PRIMEIRA_MISSAO, 'petroleo-1');
+  const comAbertura = arm => { const e = criar({ armazenamento: arm }); e.registrar(SECAO, validar, PADRAO); return e; };
+
+  // a) validação na gravação: só true
+  assert.equal(validar(true), true);
+  for (const ruim of [false, 'sim', 1, 0, null, {}, [], { vista: true }]) assert.equal(validar(ruim), undefined, JSON.stringify(ruim));
+  {
+    const arm = falso(), e = comAbertura(arm);
+    assert.equal(e.ler(SECAO), false, 'quem nunca viu: padrão false');
+    assert.equal(e.gravar(SECAO, 'sim'), false, 'valor inválido não grava');
+    assert.equal(arm.dados.size, 0);
+    assert.equal(e.gravar(SECAO, true), true);
+    assert.deepEqual(guardado(arm), { v: 1, abertura: true });
+    assert.equal(comAbertura(arm).ler(SECAO), true, 'na próxima visita a marca continua');
+  }
+
+  // b) validação na leitura: valor guardado com defeito é ignorado (vale false) e liga o aviso 'invalidos'
+  for (const ruim of ['"sim"', '1', '{"vista":true}', 'false', 'null']) {
+    const arm = falso({ 'atlas.jogo': `{"v":1,"abertura":${ruim},"carimbos":["BR"]}` });
+    const e = criar({ armazenamento: arm });
+    e.registrar('carimbos', validarLista, []);
+    e.registrar(SECAO, validar, PADRAO);
+    assert.equal(e.ler(SECAO), false, ruim);
+    assert.equal(e.aviso(), 'invalidos', ruim);
+    assert.deepEqual(e.ler('carimbos'), ['BR'], 'as outras seções continuam valendo');
+    assert.deepEqual(e.secoes(), ['carimbos']);
+    // com progresso e sem marca válida: grava a marca, sem tocar
+    assert.equal(decidir({ tela: 'hoje', vista: e.ler(SECAO), secoes: e.secoes() }), 'marcar');
+  }
+
+  // c) quando tocar: só em Hoje, sem marca e sem nada guardado
+  assert.equal(decidir({ tela: 'hoje', vista: false, secoes: [] }), 'tocar');
+  assert.equal(decidir({ tela: 'hoje', vista: false, secoes: ['abertura'] }), 'tocar', 'a própria seção não é progresso');
+  for (const tela of ['dia', 'missao', 'trilhas', 'passaporte']) {
+    assert.equal(decidir({ tela, vista: false, secoes: [] }), 'nada', `endereço direto (${tela}) vai para o que pediu`);
+  }
+  assert.equal(decidir({ tela: 'hoje', vista: true, secoes: [] }), 'nada', 'na segunda visita não repete');
+  assert.equal(decidir({ tela: 'hoje', vista: true, secoes: ['dia'] }), 'nada');
+  // progresso de antes desta seção existir: grava a marca e não toca, em qualquer tela
+  for (const tela of ['hoje', 'dia', 'missao']) {
+    assert.equal(decidir({ tela, vista: false, secoes: ['dia'] }), 'marcar', tela);
+    assert.equal(decidir({ tela, vista: false, secoes: ['missoes', 'sequencia'] }), 'marcar', tela);
+  }
+  assert.equal(decidir({}), 'nada', 'sem informação, não toca');
+  assert.equal(decidir({ tela: 'hoje', vista: false, secoes: [], defeito: true }), 'nada', 'dado guardado ilegível: não toca');
+  assert.equal(decidir({ tela: 'dia', vista: false, secoes: ['dia'], defeito: true }), 'nada', 'dado com defeito: não grava a marca');
+  assert.equal(decidir({ tela: 'hoje', vista: false, secoes: 'dia' }), 'tocar', 'lista estranha conta como vazia');
+
+  // d) "apagar meu progresso" apaga a marca também: a abertura volta a tocar em Hoje
+  {
+    const arm = falso(), e = comAbertura(arm);
+    e.registrar('carimbos', validarLista, []);
+    e.gravar(SECAO, true);
+    e.gravar('carimbos', ['QA']);
+    assert.equal(decidir({ tela: 'hoje', vista: e.ler(SECAO), secoes: e.secoes() }), 'nada');
+    e.apagarTudo();
+    assert.equal(e.ler(SECAO), false);
+    assert.equal(decidir({ tela: 'hoje', vista: e.ler(SECAO), secoes: e.secoes() }), 'tocar');
+  }
+
+  // e) gravação negada: a marca vale na memória e a abertura não volta na mesma sessão
+  {
+    const arm = falso(), e = comAbertura(arm);
+    arm.negarGravacao = true;
+    assert.equal(e.gravar(SECAO, true), false);
+    assert.equal(e.aviso(), 'bloqueado');
+    assert.equal(e.ler(SECAO), true);
+    assert.equal(decidir({ tela: 'hoje', vista: e.ler(SECAO), secoes: e.secoes() }), 'nada');
+    // sem armazenamento nenhum, o mesmo
+    const sem = comAbertura(null);
+    sem.gravar(SECAO, true);
+    assert.equal(decidir({ tela: 'hoje', vista: sem.ler(SECAO), secoes: sem.secoes() }), 'nada');
+  }
+
+  // f) script clássico, sem página (Node): expõe a regra no global e não tenta abrir nada
+  {
+    const contexto = {};
+    runInNewContext(readFileSync(new URL('../jogo/primeira-visita.js', import.meta.url), 'utf8'), contexto);
+    assert.equal(typeof contexto.AtlasJogoPrimeiraVisita.decidir, 'function');
+  }
+}
+
 console.warn = silenciar;
 assert.ok(avisos.length >= 2, 'gravação inválida avisa no console');
-console.log('OK: estado do jogo (vazio, quebrado, versão, seção inválida, gravação e leitura negadas, apagar, seção preservada, duas abas)');
+console.log('OK: estado do jogo (vazio, quebrado, versão, seção inválida, gravação e leitura negadas, apagar, seção preservada, duas abas, seções guardadas, abertura da primeira visita)');

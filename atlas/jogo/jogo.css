@@ -1,20 +1,25 @@
-/* Atlas · Jogo. Visual provisório, derivado do tema Escuro do Atlas (atlas/css/styles.css).
-   Cores e medidas ficam em variáveis: o visual definitivo vem numa tarefa própria.
-   O globo lê as cores --globo-* e --cor-* daqui (jogo.js, lerCores). */
+/* Atlas · Jogo. Visual do guia de estilo do jogo (codex/entregas/C-32-guia-de-estilo.md): tema escuro, cartões
+   sólidos, botões de 48 px e foco em anel. O globo lê as cores --globo-* e --cor-* daqui (jogo.js, lerCores).
+   Contraste dos pares de texto e fundo usados aqui: conferido por script na A-94 (relato da tarefa). */
 :root {
   color-scheme: dark;
-  /* página (do :root do Atlas) */
-  --bg: #05070c;
-  --panel: rgba(13, 17, 26, 0.88);
+  /* página (guia de estilo, "Cores do tema escuro") */
+  --bg: #05070c;               /* fundo e tinta do botão principal */
+  --panel: #0d111a;            /* cartão e barra de abas: sólido, sem transparência sobre o mapa */
   --panel-solid: #0d111a;
-  --border: rgba(255, 255, 255, 0.10);
-  --hair: rgba(255, 255, 255, 0.07);
+  --interno: #182334;          /* superfície interna, pista e botão secundário */
+  --contorno: #7288a4;         /* contorno de controle (nunca texto) */
+  --border: rgba(255, 255, 255, 0.12);
+  --hair: rgba(255, 255, 255, 0.08);
   --text: #f0efec;
   --text-2: #c3c2b7;
-  --muted: #898781;
-  --accent: #3987e5;
+  --muted: #aab6c8;            /* nota, fonte e rótulo indisponível */
+  --accent: #74b9ff;           /* destaque, link sublinhado e botão principal */
+  --accent-pressionado: #559ff0;
+  --ui-certo: #56dcb1;         /* acerto no cartão (ícone e borda); no globo valem --cor-certo e --cor-errado */
+  --ui-errado: #ff9978;        /* erro no cartão */
   --warning: #fab219;
-  --foco: #9ec5f4;
+  --foco: #ffe09a;
   /* globo (aparência Escuro do Atlas) */
   --globo-fundo: #05070c;
   --globo-oceano: #0a1220;
@@ -33,15 +38,17 @@
   --cor-errado: #d95926;
   --cor-destaque: #fab219;
   --cor-selecao: #f0efec;
-  /* medidas */
-  --raio: 14px;
+  /* medidas (guia: alvo de 44 px, botões de 48, cartão de raio 16, abas de 64 no celular e 56 no computador) */
+  --raio: 16px;
+  --raio-controle: 12px;
   --gap: 12px;
   --alvo: 44px;
-  --abas-altura: 60px;
+  --botao: 48px;
+  --abas-altura: 64px;
   --topo-altura: 56px;
-  --coluna: 360px;
-  --fonte: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --transicao: 160ms;
+  --coluna: 384px;
+  --fonte: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;   /* fala e explicação: 16/24 */
+  --transicao: 90ms;
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --transicao: 0ms; }
@@ -68,7 +75,8 @@ button, input { font: inherit; color: inherit; }
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
-:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+/* foco de teclado: anel de 3 px na cor de foco, separado por 3 px de fundo escuro */
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
 
 /* ---------- globo ---------- */
 #globo { position: fixed; inset: 0; }
@@ -77,20 +85,30 @@ button, input { font: inherit; color: inherit; }
   position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center;
   color: var(--muted); pointer-events: none;
 }
-#carregando.erro { color: var(--cor-errado); }
+#carregando.erro { color: var(--ui-errado); }
 
-/* ---------- botões ---------- */
+/* ---------- botões (guia: "Componentes e estados") ---------- */
+/* secundário: superfície interna com borda de 1 px; pressionado, borda azul e fundo de cartão */
 button {
-  min-height: var(--alvo); padding: 0 16px; border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
-  cursor: pointer; transition: background var(--transicao);
+  min-height: var(--botao); padding: 0 16px; border-radius: var(--raio-controle);
+  background: var(--interno); border: 1px solid var(--contorno);
+  font-weight: 650; line-height: 1.25; cursor: pointer;
+  transition: background var(--transicao), border-color var(--transicao), transform var(--transicao);
 }
-button:hover { background: rgba(255, 255, 255, 0.12); }
-button.primario { background: var(--accent); border-color: transparent; color: #fff; font-weight: 600; }
-button.primario:hover { background: #256abf; }
-/* botão que ainda não vale (o texto ao lado diz o que falta) */
-button:disabled, button:disabled:hover { opacity: 0.45; cursor: default; }
-button.primario:disabled:hover { background: var(--accent); }
+button:hover { border-color: var(--accent); }
+button:active { border-color: var(--accent); background: var(--panel-solid); transform: translateY(1px); }
+/* principal: azul com tinta escura; pressionado, azul mais fundo */
+button.primario { background: var(--accent); border-color: transparent; color: var(--bg); }
+button.primario:hover, button.primario:active { background: var(--accent-pressionado); }
+/* desligado: rótulo de nota sobre a superfície interna, sem opacidade reduzida e sem deslocamento
+   (o texto ao lado diz o que falta) */
+button:disabled, button:disabled:hover, button:disabled:active,
+button.primario:disabled, button.primario:disabled:hover, button.primario:disabled:active {
+  background: var(--interno); border-color: var(--hair); color: var(--muted); cursor: default; transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active { transform: none; }
+}
 
 /* ---------- abas (celular: embaixo) ---------- */
 #topo {
@@ -102,19 +120,21 @@ button.primario:disabled:hover { background: var(--accent); }
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
 #abas { display: flex; height: var(--abas-altura); }
+/* abas: quatro áreas iguais, ícone de 20 e rótulo com 4 px entre eles (fonte e abas: 13/18, peso 500) */
 #abas a {
   flex: 1 1 0; min-width: 0; min-height: var(--alvo);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  color: var(--text-2); text-decoration: none; font-size: 12px; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  color: var(--text-2); text-decoration: none; font-size: 0.8125rem; line-height: 1.125rem; font-weight: 500; position: relative;
 }
-#abas a svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#abas a svg { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #abas a:hover { color: var(--text); }
+#abas a:active { background: var(--interno); }
 /* aba atual: cor, negrito e um traço (não só a cor) */
 #abas a[aria-current="page"] { color: var(--text); font-weight: 700; }
 #abas a[aria-current="page"]::before {
   content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent);
 }
-#abas a:focus-visible { outline-offset: -3px; }
+#abas a:focus-visible { outline-offset: -6px; }   /* anel interno: a aba encosta na borda da tela */
 
 /* ---------- doca: escolha, resposta e painel (celular: folha embaixo) ---------- */
 #doca {
@@ -124,10 +144,10 @@ button.primario:disabled:hover { background: var(--accent); }
   max-height: calc(100% - var(--abas-altura) - env(safe-area-inset-bottom) - 72px);
   pointer-events: none;
 }
+/* cartão do desafio: sólido (nunca texto sobre a textura do globo), raio 16, preenchimento 16 e intervalo 12 */
 #doca > * {
   pointer-events: auto; min-height: 0;
   background: var(--panel); border: 1px solid var(--border); border-radius: var(--raio);
-  backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
   box-shadow: 0 10px 32px rgba(0, 0, 0, .45);
 }
 #painel {
@@ -136,97 +156,106 @@ button.primario:disabled:hover { background: var(--accent); }
   max-height: min(42vh, 360px); flex: 0 1 auto;
 }
 #painel:focus { outline: none; }
-#painel section { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-#painel h2 { font-size: 20px; line-height: 1.2; }
+#painel section { display: flex; flex-direction: column; gap: var(--gap); align-items: flex-start; }
+/* título de missão: 26/32 no celular, 32/40 no computador */
+#painel h2 { font-size: 1.625rem; line-height: 2rem; font-weight: 700; }
 #painel h2:focus { outline: none; }
-#painel h2:focus-visible { outline: 2px solid var(--foco); }
+#painel h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
 #painel p { color: var(--text-2); max-width: 60ch; }
 #painel .lista { padding-left: 1.4em; color: var(--text-2); display: grid; gap: 4px; }
 #aviso-estado:empty, #aviso-missao:empty { display: none; }
-#aviso-estado { margin-bottom: 12px; font-size: 13px; color: var(--text-2); border-bottom: 1px solid var(--hair); padding-bottom: 10px; }
+#aviso-estado { margin-bottom: 12px; font-size: 0.8125rem; line-height: 1.125rem; color: var(--text-2); border-bottom: 1px solid var(--hair); padding-bottom: 10px; }
 /* no meio de uma missão ou do país do dia o painel é curto: o aviso continua para o leitor de tela e volta a aparecer nas abas */
 #painel:has(> section:is([data-tela="missao"], [data-tela="dia"]):not([hidden])) #aviso-estado {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; padding: 0; margin: 0;
 }
 
-#escolha, #resposta { padding: 12px; display: flex; flex-direction: column; gap: 10px; flex: 0 0 auto; }
-.escolha-titulo { font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+/* escolha em aberto: contorno azul de 2 px, o nome do país e a confirmação */
+#escolha, #resposta { padding: 12px 16px; display: flex; flex-direction: column; gap: var(--gap); flex: 0 0 auto; }
+#escolha { border: 2px solid var(--accent); }
+.escolha-titulo { font-size: 1.25rem; line-height: 1.625rem; font-weight: 700; overflow-wrap: anywhere; }
 .escolha-botoes { display: flex; gap: 8px; }
 .escolha-botoes button { flex: 1 1 0; }
-#escolha-outros { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--text-2); }
-.escolha-lista { display: flex; flex-wrap: wrap; gap: 6px; }
+#escolha-outros { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text-2); }
+.escolha-lista { display: flex; flex-wrap: wrap; gap: 8px; }
 .escolha-lista button { min-height: var(--alvo); }
 
-#resposta-texto { font-weight: 600; }
+/* pergunta: 20/26 no celular, 24/32 no computador, peso 650 */
+#resposta-texto { font-size: 1.25rem; line-height: 1.625rem; font-weight: 650; color: var(--text); }
 #resposta-texto:empty, #resposta-nota:empty, #resposta-dica:empty { display: none; }
 /* nota: aviso sobre a última tentativa, antes do enunciado. dica: legenda da pista, depois dele. */
-#resposta-nota { display: grid; gap: 4px; font-size: 14px; border-left: 3px solid var(--warning); padding-left: 10px; }
-#resposta-dica { display: grid; gap: 4px; font-size: 13px; color: var(--text-2); }
+#resposta-nota { display: grid; gap: 4px; font-size: 0.875rem; border-left: 3px solid var(--warning); padding-left: 10px; }
+#resposta-dica { display: grid; gap: 4px; font-size: 0.8125rem; line-height: 1.125rem; color: var(--text-2); }
 #busca { position: relative; }
 #busca-campo {
-  width: 100%; min-height: var(--alvo); padding: 0 12px; border-radius: 10px;
-  background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border);
+  width: 100%; min-height: var(--botao); padding: 0 12px; border-radius: var(--raio-controle);
+  background: var(--interno); border: 1px solid var(--contorno);
 }
+#busca-campo::placeholder { color: var(--muted); opacity: 1; }
 #busca-lista {
   list-style: none; padding: 4px; margin: 6px 0 0; max-height: min(30vh, 240px); overflow-y: auto;
-  background: var(--panel-solid); border: 1px solid var(--border); border-radius: 10px;
+  background: var(--panel-solid); border: 1px solid var(--contorno); border-radius: var(--raio-controle);
 }
 #busca-lista li {
   min-height: var(--alvo); display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 8px; cursor: pointer;
 }
-#busca-lista li[aria-selected="true"] { background: rgba(57, 135, 229, 0.28); outline: 1px solid var(--accent); }
-#busca-lista li:hover { background: rgba(255, 255, 255, 0.08); }
+#busca-lista li[aria-selected="true"] { background: var(--interno); outline: 2px solid var(--accent); outline-offset: -2px; }
+#busca-lista li:hover { background: var(--interno); }
 #busca-lista mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; }
-#busca-lista .alias { color: var(--muted); font-size: 13px; }
+#busca-lista .alias { color: var(--muted); font-size: 0.8125rem; }
 #busca-lista .vazio { color: var(--muted); cursor: default; }
 #resposta-sair { align-self: flex-start; }
 
 /* ---------- missão: faixa de andamento, cartões de entrada, passos e resultado ---------- */
 #missao-faixa { padding: 6px 6px 6px 12px; display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
 .missao-andamento { flex: 1 1 auto; min-width: 0; display: grid; gap: 5px; }
-#missao-progresso { font-size: 13px; font-weight: 600; color: var(--text-2); }
+#missao-progresso { font-size: 0.8125rem; line-height: 1.125rem; font-weight: 500; color: var(--text-2); font-variant-numeric: tabular-nums; }
+/* barra de andamento: trilho na superfície interna, avanço em azul */
 #missao-barra {
   -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 6px;
-  border: 0; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, 0.14); color: var(--accent);
+  border: 0; border-radius: 3px; overflow: hidden; background: var(--interno); color: var(--accent);
 }
-#missao-barra::-webkit-progress-bar { background: rgba(255, 255, 255, 0.14); }
+#missao-barra::-webkit-progress-bar { background: var(--interno); }
 #missao-barra::-webkit-progress-value { background: var(--accent); }
 #missao-barra::-moz-progress-bar { background: var(--accent); }
+#missao-sair { min-height: var(--alvo); }
 
 /* na missão, o título do painel vira um rótulo pequeno: o espaço é do passo */
 /* No celular o nome da missão fica só para o leitor de tela: a folha é baixa e o espaço é do passo. */
 #painel #t-missao, #painel #t-dia {
-  font-size: 13px; font-weight: 600; color: var(--muted);
+  font-size: 0.8125rem; line-height: 1.125rem; font-weight: 500; color: var(--muted);
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
-#painel h3 { font-size: 17px; line-height: 1.25; }
-#painel h4 { font-size: 13px; line-height: 1.3; }
-#painel .miudo { font-size: 13px; color: var(--muted); }
+#painel h3 { font-size: 1.0625rem; line-height: 1.375rem; font-weight: 700; color: var(--text); }
+#painel h4 { font-size: 0.8125rem; line-height: 1.125rem; font-weight: 650; color: var(--text); }
+/* fonte e notas: 13/18, peso 500 */
+#painel .miudo { font-size: 0.8125rem; line-height: 1.125rem; font-weight: 500; color: var(--muted); }
 #aviso-missao { border-left: 3px solid var(--warning); padding-left: 10px; }
 #painel #aviso-missao { color: var(--text); }
 .cartao {
   align-self: stretch; display: flex; flex-direction: column; gap: 8px; align-items: flex-start;
-  padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255, 255, 255, 0.04);
+  padding: 16px; border: 1px solid var(--hair); border-radius: var(--raio); background: var(--interno);
 }
-#trilhas-lista { align-self: stretch; display: grid; gap: 14px; }
+#trilhas-lista { align-self: stretch; display: grid; gap: 16px; }
 .trilha { display: grid; gap: 8px; }
-.trilha-missoes { list-style: none; padding: 0; display: grid; gap: 6px; }
+.trilha-missoes { list-style: none; padding: 0; display: grid; gap: 8px; }
 .trilha-missoes li {
-  display: flex; align-items: center; gap: 10px; min-height: var(--alvo);
-  padding: 4px 4px 4px 12px; border: 1px solid var(--hair); border-radius: 10px;
+  display: flex; align-items: center; gap: 10px; min-height: var(--botao);
+  padding: 4px 4px 4px 12px; border: 1px solid var(--hair); border-radius: var(--raio-controle); background: var(--interno);
 }
 .trilha-missoes .nome { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-.trilha-missoes .preparo { flex: 0 0 auto; padding-right: 8px; font-size: 13px; color: var(--muted); }
+.trilha-missoes .preparo { flex: 0 0 auto; padding-right: 8px; font-size: 0.8125rem; color: var(--muted); }
 .trilha-missoes button { flex: 0 0 auto; }
 
 #missao-corpo { align-self: stretch; }
-.passo, .resultado { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.passo, .resultado { display: flex; flex-direction: column; gap: var(--gap); align-items: flex-start; }
 .passo:focus, .resultado:focus { outline: none; }
-.passo:focus-visible, .resultado:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; }
-#painel .enunciado { font-size: 17px; font-weight: 600; color: var(--text); }
-#painel .revisao-nota { font-size: 14px; color: var(--text); border-left: 3px solid var(--warning); padding-left: 10px; }
+.passo:focus-visible, .resultado:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+/* pergunta: 20/26 no celular, 24/32 no computador, peso 650 */
+#painel .enunciado { font-size: 1.25rem; line-height: 1.625rem; font-weight: 650; color: var(--text); }
+#painel .revisao-nota { font-size: 0.875rem; color: var(--text); border-left: 3px solid var(--warning); padding-left: 10px; }
 /* legenda do que está pintado no globo: a amostra de cor vem sempre com o texto */
-.legenda { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: 13px; color: var(--text-2); }
+.legenda { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: 0.8125rem; line-height: 1.125rem; color: var(--text-2); }
 .legenda li, .respostas li { display: flex; align-items: flex-start; gap: 8px; }
 .amostra {
   flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; border-radius: 5px;
@@ -238,16 +267,23 @@ button.primario:disabled:hover { background: var(--accent); }
 .amostra.destaque { background: var(--cor-destaque); }
 /* maior ou menor: dois botões grandes, lado a lado */
 .dupla { align-self: stretch; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.dupla button { min-height: 68px; padding: 8px 10px; font-size: 17px; font-weight: 700; white-space: normal; overflow-wrap: anywhere; }
-/* resultado: ícone e texto dizem certo ou errado; a cor da borda só acompanha */
+.dupla button { min-height: 68px; padding: 8px 10px; font-size: 1.0625rem; font-weight: 700; white-space: normal; overflow-wrap: anywhere; }
+/* resultado: ícone e texto dizem certo ou errado (✓ Acertou, × Ainda não); a cor do ícone e da borda só acompanha.
+   No cartão, verde e coral do guia; no globo e nas amostras de cor, o par azul e laranja validado (--cor-*). */
 .resultado { border-left: 4px solid var(--border); padding-left: 12px; }
-.resultado.certo { border-left-color: var(--cor-certo); }
-.resultado.errado { border-left-color: var(--cor-errado); }
-#painel .resultado-titulo { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 700; color: var(--text); }
+.resultado.certo { border-left-color: var(--ui-certo); }
+.resultado.errado { border-left-color: var(--ui-errado); }
+#painel .resultado-titulo { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; line-height: 1.625rem; font-weight: 700; color: var(--text); }
 .resultado-titulo .icone {
   flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor;
   display: grid; place-items: center; font-size: 17px; line-height: 1;
 }
+.resultado.certo .resultado-titulo .icone { color: var(--ui-certo); }
+.resultado.errado .resultado-titulo .icone { color: var(--ui-errado); }
+/* Rumo, o guia: pequeno ao lado do título (o bico aponta para o texto). Largura e altura vêm declaradas no HTML. */
+img.guia { flex: 0 0 auto; display: block; width: 48px; height: 48px; object-fit: contain; }
+.fim-titulo { display: flex; align-items: center; gap: 12px; }
+.fim-titulo img.guia { width: 64px; height: 64px; }
 .respostas { list-style: none; padding: 0; display: grid; gap: 6px; color: var(--text-2); }
 #painel .explicacao { color: var(--text); }
 .acoes { align-self: stretch; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -261,14 +297,16 @@ button.primario:disabled:hover { background: var(--accent); }
 /* "De onde vem isso?": cada número com o ano e a fonte */
 .acoes.fixas + .fontes { margin-top: var(--painel-respiro); }   /* a faixa de botões tem margem negativa embaixo */
 .fontes {
-  align-self: stretch; display: grid; gap: 12px; padding: 12px; font-size: 13px;
-  border: 1px solid var(--hair); border-radius: 10px; background: rgba(0, 0, 0, 0.25);
+  align-self: stretch; display: grid; gap: 12px; padding: 12px; font-size: 0.8125rem; line-height: 1.125rem; font-weight: 500;
+  border: 1px solid var(--hair); border-radius: var(--raio-controle); background: var(--interno);
 }
 .fonte-grupo { display: grid; gap: 4px; }
 .dupla > .fonte-grupo { align-content: start; }   /* duas listas lado a lado começam na mesma linha */
 .fontes ul { padding-left: 1.2em; display: grid; gap: 2px; color: var(--text-2); }
-.fontes a { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--foco); overflow-wrap: anywhere; }
+/* link: azul de destaque e sublinhado (não só cor) */
+.fontes a { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--accent); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: no-preference) {
+  /* expressão e explicação entram em 180 ms, sem mudar a posição das ações; com redução de movimento, troca seca */
   .passo, .resultado { animation: entrar 180ms ease-out; }
   @keyframes entrar { from { opacity: 0; transform: translateY(6px); } }
 }
@@ -277,53 +315,56 @@ button.primario:disabled:hover { background: var(--accent); }
 #dia-corpo { align-self: stretch; }
 #dia-corpo [role="status"]:empty, #dia-andamento:empty { display: none; }
 .dia { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
-#painel .dia-nota { color: var(--text); font-size: 14px; border-left: 3px solid var(--warning); padding-left: 10px; }
+#painel .dia-nota { color: var(--text); font-size: 0.875rem; border-left: 3px solid var(--warning); padding-left: 10px; }
 .dia-pistas { list-style: none; padding: 0; display: grid; gap: 8px; }
-.dia-pista { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--hair); border-radius: 10px; }
+/* pista: superfície interna, raio 12, preenchimento 12, intervalo 8 */
+.dia-pista { display: grid; gap: 8px; min-height: 56px; padding: 12px; border: 1px solid var(--hair); border-radius: var(--raio-controle); background: var(--interno); }
 /* pista nova: borda mais forte e o selo "nova" (texto, não só cor) */
 .dia-pista.nova { border-color: var(--warning); }
 .dia-pista h4 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.dia-pista ul { padding-left: 1.2em; display: grid; gap: 2px; color: var(--text-2); font-size: 14px; }
+.dia-pista ul { padding-left: 1.2em; display: grid; gap: 2px; color: var(--text-2); font-size: 0.875rem; }
 .selo { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 6px; background: var(--warning); color: var(--bg); }
 .dia-contorno svg { display: block; width: 140px; height: 140px; }
 .dia-contorno path { fill: var(--cor-ponto); stroke: var(--text); stroke-width: 0.6; stroke-linejoin: round; }
 .dia-bandeira img { display: block; width: 160px; height: auto; border: 1px solid var(--border); border-radius: 4px; }
-#painel .dia-falta { font-size: 13px; color: var(--text-2); }
+#painel .dia-falta { font-size: 0.8125rem; color: var(--text-2); }
 .dia-tentativas li { align-items: center; }
 .dia-tentativas .seta { flex: 0 0 auto; margin-left: auto; font-size: 20px; line-height: 1; color: var(--text); }
 #painel .dia-alvo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .dia-bandeira-mini { width: 48px; height: auto; border: 1px solid var(--border); border-radius: 3px; }
 .dia-fatos { padding-left: 1.2em; display: grid; gap: 3px; color: var(--text-2); }
+/* link com cara de botão secundário */
 a.botao {
-  display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 16px; border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text); text-decoration: none;
+  display: inline-flex; align-items: center; min-height: var(--botao); padding: 0 16px; border-radius: var(--raio-controle);
+  background: var(--interno); border: 1px solid var(--contorno); color: var(--text); text-decoration: none; font-weight: 650;
 }
-a.botao:hover { background: rgba(255, 255, 255, 0.12); }
+a.botao:hover { border-color: var(--accent); }
+a.botao:active { border-color: var(--accent); background: var(--panel-solid); }
 /* atalho de teclado: fora do foco, só o leitor de tela o encontra */
 .atalho { align-self: flex-start; }
 .atalho:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .dia-previa { margin: 0; display: grid; gap: 6px; }
-.dia-previa img { display: block; width: 100%; max-width: 240px; height: auto; border: 1px solid var(--border); border-radius: 10px; }
+.dia-previa img { display: block; width: 100%; max-width: 240px; height: auto; border: 1px solid var(--border); border-radius: var(--raio-controle); }
 /* celular em pé: durante o jogo a folha fica mais baixa, para sobrar globo acima da busca */
 @media (max-width: 900px) and (min-height: 521px) {
   #painel.dia-jogando { max-height: min(40vh, 330px); }
 }
 
-/* ---------- progresso: sequência (Hoje), passaporte e "apagar meu progresso" (só arranjo; cores e estilos de sempre) ---------- */
+/* ---------- progresso: sequência (Hoje), passaporte e "apagar meu progresso" ---------- */
 #painel #hoje-sequencia { color: var(--text); }
-#passaporte-corpo, #apagar-confirmar { align-self: stretch; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+#passaporte-corpo, #apagar-confirmar { align-self: stretch; display: flex; flex-direction: column; gap: var(--gap); align-items: flex-start; }
 #apagar-pergunta:focus { outline: none; }
-#apagar-pergunta:focus-visible { outline: 2px solid var(--foco); }
+#apagar-pergunta:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
 #apagar-status:empty { display: none; }
 
 /* lista de pontos do globo: só aparece com o foco do teclado, no alto da tela */
 #marcadores:focus-within {
   position: fixed; z-index: 30; top: 8px; left: 8px; right: 8px; max-height: 40vh; overflow-y: auto;
-  display: flex; flex-direction: column; gap: 6px; padding: 12px;
+  display: flex; flex-direction: column; gap: 8px; padding: 12px;
   background: var(--panel-solid); border: 1px solid var(--border); border-radius: var(--raio);
 }
-#marcadores-titulo { color: var(--text-2); font-size: 13px; }
-.marcadores-lista { display: flex; flex-wrap: wrap; gap: 6px; }
+#marcadores-titulo { color: var(--text-2); font-size: 0.8125rem; }
+.marcadores-lista { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ---------- computador: abas no topo, doca em coluna à esquerda ---------- */
 /* celular deitado: a folha vira uma coluna à esquerda que rola, para nada ficar atrás das abas */
@@ -341,15 +382,20 @@ a.botao:hover { background: rgba(255, 255, 255, 0.12); }
     top: 0; bottom: auto; height: var(--topo-altura); padding: 0 16px;
     display: flex; align-items: center; gap: 24px;
     border-top: 0; border-bottom: 1px solid var(--border); background: var(--panel);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   }
   #topo .marca {
     position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none;
-    font-size: 16px; letter-spacing: .02em;
+    font-size: 1rem; letter-spacing: .02em;
   }
   #abas { height: 100%; gap: 4px; }
-  #abas a { flex: 0 0 auto; flex-direction: row; gap: 8px; padding: 0 14px; font-size: 14px; }
-  #abas a svg { width: 18px; height: 18px; }
+  #abas a { flex: 0 0 auto; flex-direction: row; gap: 8px; padding: 0 14px; font-size: 0.875rem; line-height: 1.25rem; }
+  /* tipografia do computador: fala 17/26, pergunta 24/32, título 32/40 */
+  #painel, #resposta, #escolha { font-size: 1.0625rem; line-height: 1.625rem; }
+  #painel h2 { font-size: 2rem; line-height: 2.5rem; }
+  #painel .enunciado, #resposta-texto { font-size: 1.5rem; line-height: 2rem; }
+  #painel .resultado-titulo { font-size: 1.375rem; line-height: 1.75rem; }
+  #escolha, #resposta { padding: 16px 20px; }
+  .cartao { padding: 20px; }
   #abas a[aria-current="page"]::before { top: auto; bottom: 0; left: 10px; right: 10px; border-radius: 3px 3px 0 0; }
   #abas .explorar { margin-left: 12px; }
   #doca {
