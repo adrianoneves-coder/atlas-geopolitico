@@ -1,0 +1,538 @@
+{
+  "geradoEmAtlas": "2026-12-07",
+  "paises": 173,
+  "comtrade": {
+    "declarantesPorAno": {
+      "2021": 3,
+      "2022": 5,
+      "2023": 136
+    },
+    "coleta": {
+      "consultasWits": {
+        "expTotal": 415,
+        "impTotal": 144,
+        "expSetoresMundo": 144,
+        "produtosRotas": 288
+      },
+      "respostasExpTotalVaziasInferidas": 271,
+      "amostraWitsBrasil2023": {
+        "parceiros": 235,
+        "produtos": 29,
+        "observacoes": 5760,
+        "produtosMundo": 29,
+        "linhasRetidas": 3291
+      },
+      "observacoesWitsBaixadasEstimativaComRepeticoes": {
+        "expTotal": 33840,
+        "impTotal": 33840,
+        "expSetoresMundo": 4176,
+        "produtosRotas": 1658880,
+        "total": 1730736
+      },
+      "observacoesWitsGuardadasEstimativaComRepeticoes": 1019664,
+      "witsProdutosRotasGuardadosEstimativa": 947808,
+      "registrosOriginaisComtradeBaixadosDiretoDaApiWdi": 0,
+      "wdiIndicadores": {
+        "fuelx": "TX.VAL.FUEL.ZS.UN",
+        "fuelm": "TM.VAL.FUEL.ZS.UN",
+        "exp": "TX.VAL.MRCH.CD.WT",
+        "imp": "TM.VAL.MRCH.CD.WT"
+      },
+      "wdiEconomiasNoCatalogo": 296,
+      "wdiPercentuaisCombustiveisEstimativaMaximaDeLinhas": 592,
+      "wdiTotaisOmcEstimativaMaximaDeLinhas": 592
+    },
+    "distribuido": {
+      "prod": {
+        "valores": 720,
+        "percentuais": 720
+      },
+      "parcExp": {
+        "valores": 1032,
+        "valoresX": 0,
+        "percentuais": 864,
+        "percentuaisX": 0
+      },
+      "parcImp": {
+        "valores": 1032,
+        "valoresX": 854,
+        "percentuais": 168,
+        "percentuaisX": 854
+      },
+      "fluxos": {
+        "valores": 70,
+        "valoresX": 0,
+        "percentuais": 70,
+        "percentuaisX": 0
+      },
+      "produtosRotas": {
+        "valores": 10122,
+        "percentuais": 10122,
+        "somasOutros": 1959,
+        "rotasSemDivisao": 0
+      },
+      "comb": {
+        "x": 140,
+        "m": 141,
+        "xPct": 140,
+        "mPct": 141,
+        "saldo": 140,
+        "ano": 141
+      },
+      "bilateraisOriginaisDistintos": 2767,
+      "totaisBensProvenienciaAConferir": [
+        {
+          "pais": "FK",
+          "campo": "exp",
+          "ano": 2023,
+          "espelhoPossivel": true,
+          "entraEmSaldo": false
+        },
+        {
+          "pais": "FK",
+          "campo": "imp",
+          "ano": 2023,
+          "espelhoPossivel": true,
+          "entraEmSaldo": false
+        },
+        {
+          "pais": "PS",
+          "campo": "exp",
+          "ano": 2023,
+          "espelhoPossivel": false,
+          "entraEmSaldo": true
+        },
+        {
+          "pais": "PS",
+          "campo": "imp",
+          "ano": 2023,
+          "espelhoPossivel": false,
+          "entraEmSaldo": true
+        },
+        {
+          "pais": "EH",
+          "campo": "exp",
+          "ano": 2023,
+          "espelhoPossivel": true,
+          "entraEmSaldo": false
+        },
+        {
+          "pais": "EH",
+          "campo": "imp",
+          "ano": 2023,
+          "espelhoPossivel": true,
+          "entraEmSaldo": false
+        },
+        {
+          "pais": "TW",
+          "campo": "exp",
+          "ano": 2023,
+          "espelhoPossivel": false,
+          "entraEmSaldo": false
+        },
+        {
+          "pais": "TW",
+          "campo": "imp",
+          "ano": 2023,
+          "espelhoPossivel": false,
+          "entraEmSaldo": false
+        },
+        {
+          "pais": "TF",
+          "campo": "exp",
+          "ano": 2023,
+          "espelhoPossivel": true,
+          "entraEmSaldo": false
+        },
+        {
+          "pais": "TF",
+          "campo": "imp",
+          "ano": 2023,
+          "espelhoPossivel": true,
+          "entraEmSaldo": false
+        }
+      ]
+    },
+    "cenarios": {
+      "limiteOriginalEstrito": 100000,
+      "originaisWitsDistintosIdentificadosNoPacoteServido": 13609,
+      "atlas": {
+        "copiasWitsIdentificadas": 13609,
+        "totaisPossiveisWitsOuEspelho": 10
+      },
+      "jogoRecortado": {
+        "paisesDoDia": 140,
+        "copiasWitsIdentificadas": 700,
+        "setoresMundoEstimativa": 4060,
+        "setoresMundoAte16PorDeclarante": 2240,
+        "porcentagensWdiQueAlimentamSaldos": 280,
+        "parcelasWitsPossiveis": 2,
+        "parcelasEspelhoPossiveis": 0
+      },
+      "trilha1RecortadaAtual": {
+        "copiasWitsIdentificadas": 0,
+        "saldos": 140,
+        "porcentagensWdiQueAlimentamSaldos": 280,
+        "parcelasWitsPossiveis": 2,
+        "parcelasEspelhoPossiveis": 0
+      }
+    }
+  },
+  "energia": {
+    "series": {
+      "en.pc": {
+        "colunas": [
+          "energy_per_capita"
+        ],
+        "valores": 172,
+        "porAno": {
+          "2023": 95,
+          "2024": 77
+        },
+        "porOrigem": {
+          "EIA 2025 ou Energy Institute 2025, com população OWID 2024": 172
+        },
+        "calculado": false
+      },
+      "en.elec.twh": {
+        "colunas": [
+          "electricity_generation"
+        ],
+        "valores": 171,
+        "porAno": {
+          "2022": 2,
+          "2023": 3,
+          "2024": 78,
+          "2025": 88
+        },
+        "porOrigem": {
+          "Ember 2026 ou Energy Institute 2025, origem por célula não confirmada": 83,
+          "Ember, edições global/europeia 2026 (inferência pelo ano)": 88
+        },
+        "calculado": false
+      },
+      "en.elec.limpa": {
+        "colunas": [
+          "low_carbon_share_elec"
+        ],
+        "valores": 171,
+        "porAno": {
+          "2022": 2,
+          "2023": 3,
+          "2024": 78,
+          "2025": 88
+        },
+        "porOrigem": {
+          "Ember 2026 ou Energy Institute 2025, origem por célula não confirmada": 83,
+          "Ember, edições global/europeia 2026 (inferência pelo ano)": 88
+        },
+        "calculado": false
+      },
+      "en.elec.mix.hydro.pct": {
+        "colunas": [
+          "hydro_electricity",
+          "electricity_generation"
+        ],
+        "valores": 137,
+        "porAno": {
+          "2022": 2,
+          "2023": 2,
+          "2024": 54,
+          "2025": 79
+        },
+        "porOrigem": {
+          "Ember 2026 ou Energy Institute 2025, origem por célula não confirmada": 58,
+          "Ember, edições global/europeia 2026 (inferência pelo ano)": 79
+        },
+        "calculado": true
+      },
+      "en.elec.mix.solar.pct": {
+        "colunas": [
+          "solar_electricity",
+          "electricity_generation"
+        ],
+        "valores": 128,
+        "porAno": {
+          "2022": 1,
+          "2023": 1,
+          "2024": 51,
+          "2025": 75
+        },
+        "porOrigem": {
+          "Ember 2026 ou Energy Institute 2025, origem por célula não confirmada": 53,
+          "Ember, edições global/europeia 2026 (inferência pelo ano)": 75
+        },
+        "calculado": true
+      },
+      "en.elec.mix.oil.pct": {
+        "colunas": [
+          "oil_electricity",
+          "electricity_generation"
+        ],
+        "valores": 132,
+        "porAno": {
+          "2022": 1,
+          "2023": 2,
+          "2024": 63,
+          "2025": 66
+        },
+        "porOrigem": {
+          "Ember 2026 ou Energy Institute 2025, origem por célula não confirmada": 66,
+          "Ember, edições global/europeia 2026 (inferência pelo ano)": 66
+        },
+        "calculado": true
+      },
+      "en.elec.mix.coal.pct": {
+        "colunas": [
+          "coal_electricity",
+          "electricity_generation"
+        ],
+        "valores": 72,
+        "porAno": {
+          "2022": 1,
+          "2024": 19,
+          "2025": 52
+        },
+        "porOrigem": {
+          "Ember 2026 ou Energy Institute 2025, origem por célula não confirmada": 20,
+          "Ember, edições global/europeia 2026 (inferência pelo ano)": 52
+        },
+        "calculado": true
+      },
+      "en.oil.p": {
+        "colunas": [
+          "oil_production"
+        ],
+        "valores": 91,
+        "porAno": {
+          "2016": 41,
+          "2024": 50
+        },
+        "porOrigem": {
+          "The Shift Data Portal, série de 2019": 41,
+          "Energy Institute, Statistical Review 2025": 50
+        },
+        "calculado": false
+      },
+      "en.oil.c": {
+        "colunas": [
+          "oil_consumption"
+        ],
+        "valores": 77,
+        "porAno": {
+          "2024": 77
+        },
+        "porOrigem": {
+          "Energy Institute, Statistical Review 2025": 77
+        },
+        "calculado": false
+      },
+      "en.gas.p": {
+        "colunas": [
+          "gas_production"
+        ],
+        "valores": 83,
+        "porAno": {
+          "2016": 35,
+          "2024": 48
+        },
+        "porOrigem": {
+          "The Shift Data Portal, série de 2019": 35,
+          "Energy Institute, Statistical Review 2025": 48
+        },
+        "calculado": false
+      },
+      "en.gas.c": {
+        "colunas": [
+          "gas_consumption"
+        ],
+        "valores": 77,
+        "porAno": {
+          "2024": 77
+        },
+        "porOrigem": {
+          "Energy Institute, Statistical Review 2025": 77
+        },
+        "calculado": false
+      },
+      "en.coal.p": {
+        "colunas": [
+          "coal_production"
+        ],
+        "valores": 80,
+        "porAno": {
+          "2016": 46,
+          "2024": 34
+        },
+        "porOrigem": {
+          "Energy Institute, Statistical Review 2025": 34,
+          "The Shift Data Portal, série de 2019": 46
+        },
+        "calculado": false
+      },
+      "en.coal.c": {
+        "colunas": [
+          "coal_consumption"
+        ],
+        "valores": 77,
+        "porAno": {
+          "2024": 77
+        },
+        "porOrigem": {
+          "Energy Institute, Statistical Review 2025": 77
+        },
+        "calculado": false
+      },
+      "en.coal.mundo": {
+        "colunas": [
+          "coal_production"
+        ],
+        "valores": 34,
+        "porAno": {
+          "2024": 34
+        },
+        "porOrigem": {
+          "Energy Institute, Statistical Review 2025": 34
+        },
+        "calculado": true
+      },
+      "en.og": {
+        "colunas": [
+          "oil_production",
+          "gas_production",
+          "oil_consumption",
+          "gas_consumption"
+        ],
+        "valores": 77,
+        "porAno": {
+          "2024": 35,
+          "2016+2024": 42
+        },
+        "porOrigem": {
+          "Energy Institute 2025 + Shift 2019": 42,
+          "Energy Institute, Statistical Review 2025": 35
+        },
+        "calculado": true
+      },
+      "en.elec.mix.wind.pct": {
+        "colunas": [
+          "wind_electricity",
+          "electricity_generation"
+        ],
+        "valores": 85,
+        "porAno": {
+          "2022": 1,
+          "2024": 13,
+          "2025": 71
+        },
+        "porOrigem": {
+          "Ember, edições global/europeia 2026 (inferência pelo ano)": 71,
+          "Ember 2026 ou Energy Institute 2025, origem por célula não confirmada": 14
+        },
+        "calculado": true
+      },
+      "en.elec.mix.nuclear.pct": {
+        "colunas": [
+          "nuclear_electricity",
+          "electricity_generation"
+        ],
+        "valores": 32,
+        "porAno": {
+          "2022": 1,
+          "2024": 1,
+          "2025": 30
+        },
+        "porOrigem": {
+          "Ember, edições global/europeia 2026 (inferência pelo ano)": 30,
+          "Ember 2026 ou Energy Institute 2025, origem por célula não confirmada": 2
+        },
+        "calculado": true
+      },
+      "en.gas.mundo": {
+        "colunas": [
+          "gas_production"
+        ],
+        "valores": 48,
+        "porAno": {
+          "2024": 48
+        },
+        "porOrigem": {
+          "Energy Institute, Statistical Review 2025": 48
+        },
+        "calculado": true
+      },
+      "en.elec.mix.gas.pct": {
+        "colunas": [
+          "gas_electricity",
+          "electricity_generation"
+        ],
+        "valores": 107,
+        "porAno": {
+          "2022": 1,
+          "2024": 33,
+          "2025": 73
+        },
+        "porOrigem": {
+          "Ember, edições global/europeia 2026 (inferência pelo ano)": 73,
+          "Ember 2026 ou Energy Institute 2025, origem por célula não confirmada": 34
+        },
+        "calculado": true
+      },
+      "en.elec.mix.other_renewable.pct": {
+        "colunas": [
+          "other_renewable_electricity",
+          "electricity_generation"
+        ],
+        "valores": 92,
+        "porAno": {
+          "2022": 1,
+          "2024": 31,
+          "2025": 60
+        },
+        "porOrigem": {
+          "Ember, edições global/europeia 2026 (inferência pelo ano)": 60,
+          "Ember 2026 ou Energy Institute 2025, origem por célula não confirmada": 32
+        },
+        "calculado": true
+      },
+      "en.oil.mundo": {
+        "colunas": [
+          "oil_production"
+        ],
+        "valores": 50,
+        "porAno": {
+          "2024": 50
+        },
+        "porOrigem": {
+          "Energy Institute, Statistical Review 2025": 50
+        },
+        "calculado": true
+      }
+    },
+    "valoresPorOrigem": {
+      "EIA 2025 ou Energy Institute 2025, com população OWID 2024": 172,
+      "Ember 2026 ou Energy Institute 2025, origem por célula não confirmada": 445,
+      "The Shift Data Portal, série de 2019": 122,
+      "Energy Institute, Statistical Review 2025": 530,
+      "Energy Institute 2025 + Shift 2019": 42,
+      "Ember, edições global/europeia 2026 (inferência pelo ano)": 682
+    },
+    "metadados": {
+      "en.pcAno": 172,
+      "en.elec.ano": 171,
+      "en.elec.mix.nome": 785,
+      "en.oil.pAno": 91,
+      "en.oil.cAno": 77,
+      "en.oil.pVelho": 41,
+      "en.gas.pAno": 83,
+      "en.gas.cAno": 77,
+      "en.gas.pVelho": 35,
+      "en.coal.pAno": 80,
+      "en.coal.cAno": 77,
+      "en.ogVelho": 42,
+      "en.coal.pVelho": 46
+    },
+    "total": 1993,
+    "anoMinColetor": 2019
+  }
+}
