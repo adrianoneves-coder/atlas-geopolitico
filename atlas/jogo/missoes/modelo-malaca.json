@@ -1,0 +1,555 @@
+{
+  "id": "modelo-malaca",
+  "trilha": "petroleo",
+  "ordem": 3,
+  "modelo": true,
+  "titulo": "O caminho até a Ásia (missão modelo)",
+  "resumo": "A terceira missão da trilha num formato novo, em teste: lugares com nome no globo, mapinhas, uma foto de perto e som.",
+  "passos": [
+    {
+      "tipo": "historia",
+      "id": "para-onde-vai",
+      "titulo": "Para onde vai",
+      "texto": [
+        "Depois de Ormuz, o petróleo bruto vira para o leste: no primeiro semestre de 2025, quase nove de cada dez barris de petróleo bruto e condensado que cruzaram o estreito foram para a Ásia.",
+        "No caminho até o leste da Ásia, os navios passam por um estreito apertado, ao lado de Singapura."
+      ],
+      "camera": {
+        "lat": 15,
+        "lng": 80,
+        "altitude": 2.8
+      },
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): More than 30% of global maritime crude oil trade moves through the South China Sea, agosto de 2018",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=36952",
+          "lidoEm": "2026-12-15"
+        }
+      ],
+      "lugares": [
+        "Ormuz"
+      ],
+      "linhas": [
+        {
+          "pontos": [
+            "Ormuz",
+            [
+              26.2,
+              56.7
+            ],
+            [
+              25.3,
+              57.3
+            ],
+            [
+              24.2,
+              58.8
+            ],
+            [
+              23,
+              60.5
+            ],
+            [
+              18,
+              64
+            ],
+            [
+              10,
+              72
+            ],
+            [
+              4.6,
+              78
+            ],
+            [
+              4.6,
+              83
+            ],
+            [
+              5.6,
+              88
+            ],
+            [
+              5.9,
+              91
+            ]
+          ],
+          "estilo": "cheia",
+          "legenda": "rota possível pelo mar"
+        }
+      ]
+    },
+    {
+      "tipo": "ponto",
+      "id": "ao-lado-de-singapura",
+      "enunciado": "Toque no estreito, ao lado de Singapura, por onde os navios chegam ao mar do Sul da China.",
+      "marcadores": [
+        "Suez",
+        "Bab el-Mandeb",
+        "Ormuz",
+        "Malaca",
+        "Bosforo",
+        "Gibraltar",
+        "Panama",
+        "Boa Esperanca"
+      ],
+      "certo": "Malaca",
+      "camera": {
+        "lat": 10,
+        "lng": 85,
+        "altitude": 2.4
+      },
+      "explicacao": "É o estreito de Malaca. No trecho mais apertado do corredor de Malaca e Singapura, o canal Phillips, a passagem tem cerca de 2,7 km de largura, segundo a EIA (2017).",
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): The Strait of Malacca, a key oil trade chokepoint, agosto de 2017",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=32452",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): More than 30% of global maritime crude oil trade moves through the South China Sea, agosto de 2018",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=36952",
+          "lidoEm": "2026-12-15"
+        }
+      ],
+      "lugares": [
+        {
+          "nome": "Malaca",
+          "lado": "esquerda"
+        },
+        {
+          "nome": "Singapura",
+          "lado": "cima"
+        },
+        {
+          "nome": "Canal Phillips",
+          "lado": "esquerda",
+          "so": "mapa"
+        }
+      ],
+      "mapinhaExplicacao": "malaca-singapura"
+    },
+    {
+      "tipo": "historia",
+      "id": "de-perto",
+      "titulo": "De perto",
+      "texto": [
+        "Este é o lugar, visto do espaço. Na foto, tirada da Estação Espacial Internacional em 26 de janeiro de 2024, portos iluminam a costa e barcos pontilham o estreito de Singapura."
+      ],
+      "lugares": [
+        {
+          "nome": "Singapura",
+          "lado": "cima"
+        }
+      ],
+      "imagem": {
+        "arquivo": "img/lugares/singapura-noite.jpg",
+        "alt": "Foto noturna tirada do espaço: as luzes de Singapura e do sul da Malásia, os portos acesos na costa e pontos de luz de barcos no estreito de Singapura, com rótulos em inglês.",
+        "legenda": "Singapura e o sul da Malásia à noite. Os rótulos em inglês são da NASA.",
+        "credito": "NASA Earth Observatory · foto de astronauta ISS070-E-80842",
+        "url": "https://science.nasa.gov/earth/earth-observatory/singapore-and-malaysia-at-night-154170/"
+      },
+      "fontes": [
+        {
+          "texto": "NASA Earth Observatory: Singapore and Malaysia at Night",
+          "url": "https://science.nasa.gov/earth/earth-observatory/singapore-and-malaysia-at-night-154170/",
+          "lidoEm": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "tipo": "rota",
+      "id": "golfo-china",
+      "enunciado": "Leve a carga do Golfo até a costa da China. Toque nos pontos de passagem, na ordem da viagem.",
+      "origem": "Golfo Pérsico",
+      "destino": "costa da China, no mar do Sul da China",
+      "pontos": [
+        "Ormuz",
+        "Malaca",
+        "Bab el-Mandeb",
+        "Suez",
+        "Boa Esperanca"
+      ],
+      "caminho": [
+        "Ormuz",
+        "Malaca"
+      ],
+      "explicacao": "O navio sai do Golfo por Ormuz e passa por Malaca até o mar do Sul da China. Os outros pontos ficam a oeste, no caminho de quem vai para a Europa.",
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): More than 30% of global maritime crude oil trade moves through the South China Sea, agosto de 2018",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=36952",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        }
+      ],
+      "lugares": [
+        "Ormuz",
+        {
+          "nome": "Malaca",
+          "lado": "esquerda"
+        }
+      ],
+      "linhas": [
+        {
+          "pontos": [
+            "Ormuz",
+            [
+              26.2,
+              56.7
+            ],
+            [
+              25.3,
+              57.3
+            ],
+            [
+              24.2,
+              58.8
+            ],
+            [
+              23,
+              60.5
+            ],
+            [
+              18,
+              64
+            ],
+            [
+              10,
+              72
+            ],
+            [
+              4.6,
+              78
+            ],
+            [
+              4.6,
+              83
+            ],
+            [
+              5.6,
+              88
+            ],
+            [
+              6.3,
+              93.5
+            ],
+            [
+              6,
+              97.5
+            ],
+            [
+              4,
+              99.5
+            ],
+            "Malaca",
+            [
+              1.6,
+              103
+            ],
+            [
+              1.15,
+              103.55
+            ],
+            [
+              1.13,
+              103.75
+            ],
+            "Estreito de Singapura",
+            [
+              1.28,
+              104.4
+            ],
+            [
+              2,
+              105
+            ],
+            [
+              3.8,
+              105.2
+            ],
+            [
+              5.5,
+              107.5
+            ],
+            [
+              9,
+              111
+            ]
+          ],
+          "estilo": "cheia",
+          "legenda": "rota possível pelo mar"
+        }
+      ]
+    },
+    {
+      "tipo": "maior",
+      "id": "china-japao",
+      "enunciado": "Quem consome mais petróleo: China ou Japão?",
+      "paises": [
+        "CN",
+        "JP"
+      ],
+      "campo": "en.oil.c",
+      "pede": "maior",
+      "explicacao": "A China consome {valor:CN:en.oil.c} de petróleo; o Japão, {valor:JP:en.oil.c}. A China também foi o destino de quase metade do petróleo bruto que cruzou Malaca no primeiro semestre de 2025.",
+      "premissas": [
+        "CN:en.oil.c > JP:en.oil.c"
+      ],
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        }
+      ],
+      "lugares": [
+        "Malaca"
+      ]
+    },
+    {
+      "tipo": "historia",
+      "id": "outros-caminhos",
+      "titulo": "Há outros caminhos",
+      "texto": [
+        "Por Malaca passa muita carga: no primeiro semestre de 2025, quase três de cada dez barris de petróleo e derivados negociados por mar.",
+        "Se for preciso evitar o estreito, dá para contornar pelos estreitos de Sunda ou de Lombok, na Indonésia. O desvio custa mais tempo e mais dinheiro."
+      ],
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): The Strait of Malacca, a key oil trade chokepoint, agosto de 2017",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=32452",
+          "lidoEm": "2026-12-15"
+        }
+      ],
+      "lugares": [
+        "Malaca",
+        {
+          "nome": "Sunda",
+          "lado": "esquerda"
+        },
+        {
+          "nome": "Lombok",
+          "lado": "esquerda"
+        }
+      ],
+      "linhas": [
+        {
+          "pontos": [
+            [
+              6.3,
+              93.5
+            ],
+            [
+              6,
+              97.5
+            ],
+            [
+              4,
+              99.5
+            ],
+            "Malaca",
+            [
+              1.6,
+              103
+            ],
+            [
+              1.15,
+              103.55
+            ],
+            [
+              1.13,
+              103.75
+            ],
+            "Estreito de Singapura",
+            [
+              1.28,
+              104.4
+            ],
+            [
+              2,
+              105
+            ],
+            [
+              3.8,
+              105.2
+            ],
+            [
+              5.5,
+              107.5
+            ],
+            [
+              9,
+              111
+            ]
+          ],
+          "estilo": "cheia",
+          "legenda": "rota possível por Malaca"
+        },
+        {
+          "pontos": [
+            [
+              6.3,
+              93.5
+            ],
+            [
+              -1,
+              96.5
+            ],
+            [
+              -5,
+              101
+            ],
+            [
+              -6.5,
+              104.5
+            ],
+            "Sunda",
+            [
+              -5,
+              106.5
+            ],
+            [
+              -4,
+              107
+            ],
+            [
+              -2,
+              107.3
+            ],
+            [
+              1,
+              107.5
+            ],
+            [
+              5.5,
+              107.5
+            ],
+            [
+              9,
+              111
+            ]
+          ],
+          "estilo": "tracejada",
+          "legenda": "desvio possível por Sunda"
+        },
+        {
+          "pontos": [
+            [
+              -5,
+              101
+            ],
+            [
+              -9.8,
+              110
+            ],
+            [
+              -9.5,
+              115.75
+            ],
+            "Lombok",
+            [
+              -7.5,
+              115.9
+            ],
+            [
+              -6.5,
+              116.5
+            ],
+            [
+              -3.5,
+              117.8
+            ],
+            [
+              0,
+              118.6
+            ],
+            [
+              1.5,
+              119.4
+            ],
+            [
+              3.5,
+              119.6
+            ],
+            [
+              4.8,
+              119.55
+            ],
+            [
+              5.6,
+              119.5
+            ],
+            [
+              6.2,
+              118.8
+            ],
+            [
+              7,
+              118
+            ],
+            [
+              7.05,
+              117.1
+            ],
+            [
+              7.6,
+              116
+            ],
+            [
+              9,
+              111
+            ]
+          ],
+          "estilo": "tracejada",
+          "legenda": "desvio possível por Lombok"
+        }
+      ],
+      "mapinha": "malaca-desvios"
+    },
+    {
+      "tipo": "afirmacao",
+      "id": "japao-vende",
+      "afirmacao": "O Japão vende mais combustíveis ao exterior do que compra.",
+      "regra": {
+        "pais": "JP",
+        "campo": "comb.saldo",
+        "op": ">",
+        "valor": 0
+      },
+      "pintar": {
+        "campo": "comb.saldo",
+        "op": ">",
+        "valor": 50,
+        "legenda": {
+          "passa": "Vende bem mais do que compra: cinquenta bilhões de dólares ou mais",
+          "naoPassa": "Os outros países com dado",
+          "semDado": "Sem dado"
+        }
+      },
+      "explicacao": "O saldo estimado do Japão no comércio de combustíveis é {valor:JP:comb.saldo}: compra bem mais do que vende. A conta soma petróleo, gás, carvão e produtos relacionados, em dinheiro.",
+      "premissas": [
+        "JP:comb.saldo < 0"
+      ]
+    }
+  ],
+  "fim": {
+    "aprendeu": "Os grandes compradores ficam longe do Golfo: a China consome {valor:CN:en.oil.c} de petróleo por ano e o Japão, {valor:JP:en.oil.c}. Entre eles e o Golfo, o caminho pelo mar passa por Ormuz e por Malaca.",
+    "ressalva": "O mapa mostra quem produz e quem consome. A linha desenhada é uma rota possível, não o caminho de cada carga. E o saldo de combustíveis é em dinheiro, junta todos os combustíveis e é uma estimativa.",
+    "convite": "Agora vire o globo para o oeste: a próxima missão leva a carga do Golfo até a Europa."
+  }
+}

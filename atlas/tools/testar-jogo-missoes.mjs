@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
+import { createRequire } from 'node:module';
 import regras from '../jogo/regras.js';
 import { conferirMissoes, PASTA_MISSOES } from './check-missoes.mjs';
 
@@ -670,4 +671,313 @@ try {
   }
 }
 
-console.log('OK: missões do jogo (campos e dado antigo, regras, respostas dos cinco desafios, marcadores de texto, roteiro são, roteiros quebrados, rota e afirmação, demonstração, index, verificador pela pasta e pela linha de comando, formato da trilha 1)');
+/* ------------------------------------------------------------ 11. missão modelo: lugares, linhas, mapinha e foto */
+const LUGARES = {
+  'Lugar A': { nome: 'Lugar de teste A', lat: 1.5, lng: 1.5, fonte: { texto: 'Fonte do lugar', url: 'https://exemplo.org/lugar', lidoEm: '2026-01-02', licenca: 'CC0' } },
+};
+const OPCOES = { ...HOJE, lugares: LUGARES, mapas: ['mapa-teste'], imagens: ['img/lugares/foto-teste.jpg'] };
+const IMAGEM = { arquivo: 'img/lugares/foto-teste.jpg', alt: 'Uma foto.', legenda: 'A legenda.', credito: 'Quem fez', url: 'https://exemplo.org/foto' };
+// BASE com os campos novos numa história e num desafio
+function comCamposNovos() {
+  const r = copia(BASE);
+  Object.assign(passo(r, 'abre'), {
+    lugares: ['Um', { nome: 'Lugar A', lado: 'cima' }],
+    linhas: [{ pontos: ['Um', [1.2, 1.3], 'Lugar A'], estilo: 'cheia', legenda: 'rota de teste' }, { pontos: [[0, 0], 'Dois'], estilo: 'tracejada' }],
+    mapinha: 'mapa-teste', imagem: { ...IMAGEM },
+  });
+  Object.assign(passo(r, 'passagem'), { lugares: ['Dois', { nome: 'Lugar A', so: 'mapa' }], linhas: [{ pontos: ['Um', 'Dois'], estilo: 'cheia' }], mapinhaExplicacao: 'mapa-teste' });
+  return r;
+}
+function quebrado3(nome, mudar, esperado, opcoes = OPCOES) {
+  const r = comCamposNovos();
+  mudar(r);
+  const problemas = regras.validarMissao(r, ATLAS, opcoes);
+  assert.ok(problemas.some(p => esperado.test(p)), `${nome}: esperava ${esperado}, veio:\n  ${problemas.join('\n  ') || '(nenhum problema)'}`);
+}
+{
+  // roteiro são com os campos novos
+  const { problemas, missao } = regras.preparar(comCamposNovos(), ATLAS, OPCOES);
+  assert.deepEqual(problemas, []);
+  const h = missao.passos.find(p => p.id === 'abre'), d = missao.passos.find(p => p.id === 'passagem');
+  assert.deepEqual(h.lugares.map(l => [l.chave, l.nome, l.lat, l.lng, l.lado, l.gargalo]), [['Um', 'Um', 1, 1, 'direita', true], ['Lugar A', 'Lugar de teste A', 1.5, 1.5, 'cima', false]]);
+  assert.equal(h.lugares[1].fonte.url, 'https://exemplo.org/lugar', 'o lugar leva a fonte da posição');
+  assert.deepEqual(h.linhas[0].pontos, [{ lat: 1, lng: 1 }, { lat: 1.2, lng: 1.3 }, { lat: 1.5, lng: 1.5 }], 'nome de lugar vira a posição dele');
+  assert.equal(h.linhas[0].legenda, 'rota de teste');
+  assert.equal(h.linhas[1].estilo, 'tracejada');
+  assert.equal(h.mapinha, 'mapa-teste');
+  assert.deepEqual(h.imagem, IMAGEM);
+  assert.equal(d.mapinha, 'mapa-teste', 'o mapinha da explicação');
+  assert.deepEqual(d.lugares.map(l => l.chave), ['Dois', 'Lugar A']);
+  assert.deepEqual(d.lugares.map(l => l.so || null), [null, 'mapa'], '"so": "mapa" passa adiante; sem ele, o lugar vai também ao globo');
+  // missões sem os campos novos continuam iguais (listas vazias, sem mapinha)
+  const velho = regras.preparar(copia(BASE), ATLAS, HOJE).missao.passos[0];
+  assert.deepEqual([velho.lugares, velho.linhas, velho.mapinha, velho.imagem], [[], [], null, null]);
+  // sem lugares.json, só os gargalos valem; sem a lista de mapas e de imagens (na página), só o formato
+  assert.match(regras.validarMissao(comCamposNovos(), ATLAS, HOJE).join(' | '), /lugar inexistente: "Lugar A"/);
+  assert.deepEqual(regras.validarMissao(comCamposNovos(), ATLAS, { ...HOJE, lugares: LUGARES }), []);
+
+  quebrado3('lugar que não existe', r => { passo(r, 'abre').lugares.push('Atlantida'); }, /passo 1 .*"lugares", item 3: lugar inexistente: "Atlantida"/);
+  quebrado3('lugar repetido', r => { passo(r, 'abre').lugares.push('Um'); }, /lugar repetido: "Um"/);
+  quebrado3('lado desconhecido', r => { passo(r, 'abre').lugares[1].lado = 'acima'; }, /"lado" desconhecido: "acima"/);
+  quebrado3('"so" com outro valor', r => { passo(r, 'abre').lugares[1].so = 'globo'; }, /"so" só aceita "mapa"/);
+  quebrado3('lugar só no mapa sem mapinha', r => { delete passo(r, 'passagem').mapinhaExplicacao; }, /passo 6 .*lugar só no mapa sem mapinha no passo: Lugar A/);
+  quebrado3('lugar só no mapa numa história sem mapinha', r => { const h = passo(r, 'abre'); delete h.mapinha; h.lugares[1].so = 'mapa'; }, /passo 1 .*lugar só no mapa sem mapinha no passo: Lugar A/);
+  quebrado3('lugares vazio', r => { passo(r, 'abre').lugares = []; }, /"lugares" precisa ser uma lista com pelo menos um lugar/);
+  quebrado3('mapa que não existe', r => { passo(r, 'abre').mapinha = 'outro-mapa'; }, /"mapinha": mapa inexistente: "outro-mapa"/);
+  quebrado3('mapa da explicação que não existe', r => { passo(r, 'passagem').mapinhaExplicacao = 'outro-mapa'; }, /passo 6 .*"mapinhaExplicacao": mapa inexistente/);
+  quebrado3('mapa fora do formato', r => { passo(r, 'abre').mapinha = 'Mapa Grande'; }, /"mapinha" precisa ser o id de um mapa/);
+  quebrado3('mapinha da história num desafio', r => { passo(r, 'passagem').mapinha = 'mapa-teste'; }, /passo 6 .*chave desconhecida: "mapinha"/);
+  quebrado3('foto num desafio', r => { passo(r, 'passagem').imagem = { ...IMAGEM }; }, /passo 6 .*chave desconhecida: "imagem"/);
+  quebrado3('imagem sem legenda', r => { delete passo(r, 'abre').imagem.legenda; }, /a imagem está sem "legenda"/);
+  quebrado3('imagem sem crédito', r => { passo(r, 'abre').imagem.credito = ' '; }, /a imagem está sem o crédito/);
+  quebrado3('imagem sem fonte', r => { delete passo(r, 'abre').imagem.url; }, /a imagem está sem a fonte/);
+  quebrado3('imagem sem texto alternativo', r => { delete passo(r, 'abre').imagem.alt; }, /sem o texto alternativo/);
+  quebrado3('imagem que não existe', r => { passo(r, 'abre').imagem.arquivo = 'img/lugares/outra.jpg'; }, /"imagem": arquivo inexistente: img\/lugares\/outra\.jpg/);
+  quebrado3('imagem fora da pasta', r => { passo(r, 'abre').imagem.arquivo = '../segredo.jpg'; }, /"arquivo" precisa ficar em img\/lugares\//);
+  quebrado3('linha com um ponto só', r => { passo(r, 'abre').linhas[0].pontos = ['Um']; }, /"linhas", linha 1: a linha precisa de pelo menos dois pontos/);
+  quebrado3('linha com estilo desconhecido', r => { passo(r, 'abre').linhas[0].estilo = 'pontilhada'; }, /"linhas", linha 1: estilo desconhecido: "pontilhada"/);
+  quebrado3('linha sem estilo', r => { delete passo(r, 'abre').linhas[1].estilo; }, /"linhas", linha 2: estilo desconhecido/);
+  quebrado3('linha com lugar que não existe', r => { passo(r, 'abre').linhas[0].pontos.push('Atlantida'); }, /linha 1, ponto 4: lugar inexistente: "Atlantida"/);
+  quebrado3('linha com coordenada quebrada', r => { passo(r, 'abre').linhas[0].pontos[1] = [95, 10]; }, /linha 1, ponto 2: precisa ser \[lat, lng\]/);
+  quebrado3('legenda da linha com número', r => { passo(r, 'abre').linhas[0].legenda = 'rota 2'; }, /legenda" tem número escrito à mão/);
+
+  // lugares.json
+  assert.deepEqual(regras.validarLugares(LUGARES, ATLAS), []);
+  const semFonte = copia(LUGARES); delete semFonte['Lugar A'].fonte.url;
+  assert.match(regras.validarLugares(semFonte, ATLAS).join(' | '), /"Lugar A", fonte: falta o endereço em "url"/);
+  assert.match(regras.validarLugares({ Um: LUGARES['Lugar A'] }, ATLAS).join(' | '), /já é de um ponto de ATLAS\.gargalos/);
+  assert.match(regras.validarLugares({ X: { ...LUGARES['Lugar A'], lat: 'norte' } }, ATLAS).join(' | '), /"lat" e "lng" precisam ser números válidos/);
+  // lugar com defeito no arquivo não vale nos roteiros
+  assert.match(regras.validarMissao(comCamposNovos(), ATLAS, { ...OPCOES, lugares: semFonte }).join(' | '), /lugar inexistente: "Lugar A"/);
+}
+{
+  // a missão modelo: fora da trilha e do progresso
+  const modelo = { ...comCamposNovos(), id: 'modelo-1', modelo: true };
+  const pm = regras.preparar(modelo, ATLAS, OPCOES);
+  assert.deepEqual(pm.problemas, []);
+  assert.equal(pm.missao.modelo, true);
+  assert.equal(regras.contaParaProgresso(pm.missao), false, 'a missão modelo não conta para o progresso');
+  assert.equal(regras.contaParaProgresso(regras.preparar({ ...copia(BASE2), id: 'demo-1', demonstracao: true }, ATLAS, HOJE).missao), false, 'a demonstração também não');
+  assert.equal(regras.contaParaProgresso(regras.preparar(copia(BASE), ATLAS, HOJE).missao), true, 'missão de trilha conta');
+  quebrado3('modelo com valor errado', r => { r.modelo = 'sim'; }, /"modelo" só aceita true/);
+  quebrado3('modelo e demonstração juntos', r => { r.modelo = true; r.demonstracao = true; }, /não pode ser "demonstracao" e "modelo"/);
+
+  const trilha = { id: 'teste', titulo: 'Trilha de teste', missoes: [{ id: 'teste-1', titulo: 'Missão de teste', resumo: 'Um resumo.', pronta: true }] };
+  const indice = { trilhas: [trilha], modelos: [{ id: 'modelo-1', titulo: modelo.titulo, resumo: modelo.resumo }] };
+  assert.deepEqual(regras.validarIndice(indice, { 'teste-1': BASE, 'modelo-1': modelo }), [], 'a missão modelo fica em "modelos" sem erro');
+  assert.deepEqual(regras.validarIndice(indice), [], 'na página, só o formato');
+  assert.equal(regras.modeloDoIndice(indice, 'modelo-1').id, 'modelo-1');
+  assert.equal(regras.modeloDoIndice(indice, 'teste-1'), null);
+  assert.equal(regras.vizinhas(indice, 'modelo-1'), null, 'a missão modelo não está em trilha nenhuma');
+  const ruim = (mudar, roteiros, esperado) => { const i = copia(indice); mudar(i); assert.match(regras.validarIndice(i, roteiros).join(' | '), esperado); };
+  ruim(i => { delete i.modelos; }, { 'teste-1': BASE, 'modelo-1': modelo }, /o roteiro modelo-1\.json é de missão modelo e não está em "modelos"/);
+  ruim(i => { i.trilhas[0].missoes.push({ id: 'modelo-1', titulo: modelo.titulo, resumo: modelo.resumo, pronta: true }); i.modelos = []; }, { 'teste-1': BASE, 'modelo-1': modelo }, /é de missão modelo: fica em "modelos", não em trilha/);
+  ruim(() => {}, { 'teste-1': BASE, 'modelo-1': { ...modelo, modelo: undefined } }, /não está marcado com "modelo": true/);
+  ruim(i => { i.modelos[0].titulo = 'Outro'; }, { 'teste-1': BASE, 'modelo-1': modelo }, /modelo 1: o título do index é diferente/);
+  ruim(i => { i.modelos.push({ id: 'teste-1', titulo: 'x', resumo: 'y' }); }, { 'teste-1': BASE, 'modelo-1': modelo }, /modelo 2: "id" repetido: teste-1/);
+  ruim(() => {}, { 'teste-1': BASE }, /modelo 1: não há o roteiro modelo-1\.json/);
+  ruim(i => { i.modelos = {}; }, null, /"modelos" precisa ser uma lista/);
+
+  // o progresso só olha as trilhas: a próxima missão de Hoje e a trilha concluída ignoram a missão modelo
+  const progresso = (await import('../jogo/progresso.js')).default;
+  const px = progresso.proximaMissao(indice, new Set(['teste-1']));
+  assert.equal(px.proxima, null, 'com a trilha feita, a missão modelo não vira "próxima"');
+  assert.equal(px.primeira.missao.id, 'teste-1');
+  assert.equal(progresso.trilhaConcluida(trilha, ['teste-1']), true, 'a trilha se conclui sem a missão modelo');
+}
+{
+  // a missão modelo de verdade: mesmos textos, números, fontes, regras e premissas da missão 3, mais os campos novos
+  const ler = nome => JSON.parse(readFileSync(path.join(PASTA_MISSOES, nome), 'utf8'));
+  const indice = ler('index.json');
+  assert.deepEqual(indice.modelos.map(m => m.id), ['modelo-malaca']);
+  assert.ok(!indice.trilhas.some(t => t.missoes.some(m => m.id === 'modelo-malaca')), 'fora das trilhas');
+  const m3 = ler('petroleo-3.json'), mm = ler('modelo-malaca.json');
+  assert.equal(mm.modelo, true);
+  assert.deepEqual(mm.fim, m3.fim, 'o fim é o da missão 3');
+  const NOVOS = ['lugares', 'linhas', 'mapinha', 'mapinhaExplicacao', 'imagem', 'camera'];
+  const semNovos = p => Object.fromEntries(Object.entries(p).filter(([k]) => !NOVOS.includes(k)));
+  for (const p of m3.passos) {
+    const q = mm.passos.find(x => x.id === p.id);
+    assert.ok(q, `o passo ${p.id} da missão 3 está na missão modelo`);
+    assert.deepEqual(semNovos(q), semNovos(p), `${p.id}: mesmos textos, números, fontes, regras e premissas`);
+  }
+  const novos = mm.passos.filter(p => !m3.passos.some(x => x.id === p.id));
+  assert.deepEqual(novos.map(p => p.id), ['de-perto'], 'só uma história nova');
+  assert.equal(mm.passos.indexOf(novos[0]), mm.passos.findIndex(p => p.tipo === 'ponto') + 1, 'logo depois do desafio do ponto');
+  assert.equal(novos[0].imagem.arquivo, 'img/lugares/singapura-noite.jpg');
+  assert.match(novos[0].fontes[0].url, /^https:\/\/science\.nasa\.gov\//);
+  // Malaca, Singapura, Sunda e Lombok aparecem; as posições novas são as de lugares.json (Wikidata)
+  const lugares = JSON.parse(readFileSync(path.join(PASTA_MISSOES, '..', 'lugares.json'), 'utf8'));
+  for (const [k, l] of Object.entries(lugares)) assert.match(l.fonte.url, /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/, `${k}: posição do Wikidata`);
+  const marcados = new Set(mm.passos.flatMap(p => (p.lugares || []).map(l => typeof l === 'string' ? l : l.nome)));
+  for (const k of ['Malaca', 'Singapura', 'Sunda', 'Lombok']) assert.ok(marcados.has(k), `${k} é marcado no globo`);
+  const desvios = mm.passos.find(p => p.id === 'outros-caminhos');
+  assert.deepEqual(desvios.linhas.map(l => l.estilo), ['cheia', 'tracejada', 'tracejada'], 'Malaca cheia, os dois desvios tracejados');
+  assert.ok(desvios.linhas[1].pontos.includes('Sunda') && desvios.linhas[2].pontos.includes('Lombok'), 'os desvios passam por Sunda e por Lombok');
+  assert.deepEqual(desvios.linhas.map(l => l.legenda), ['rota possível por Malaca', 'desvio possível por Sunda', 'desvio possível por Lombok']);
+  const fim = desvios.linhas.map(l => JSON.stringify(l.pontos[l.pontos.length - 1]));
+  assert.ok(fim.every(f => f === fim[0]), `as três linhas terminam no mesmo ponto: ${fim.join(' ')}`);
+  const [latFim, lngFim] = JSON.parse(fim[0]);
+  assert.ok(latFim > 4 && latFim < 15 && lngFim > 106 && lngFim < 116, 'o ponto de chegada fica no mar do Sul da China');
+  const nomes = p => (p.lugares || []).map(l => typeof l === 'string' ? { nome: l } : l);
+  const so = id => nomes(mm.passos.find(p => p.id === id));
+  // a primeira história não entrega a resposta do desafio seguinte: só Ormuz, a linha para antes de Sumatra
+  const abre = mm.passos.find(p => p.id === 'para-onde-vai');
+  assert.deepEqual(so('para-onde-vai').map(l => l.nome), ['Ormuz'], 'a primeira história marca só Ormuz');
+  assert.equal(abre.mapinha, undefined, 'a primeira história não tem mapinha');
+  assert.equal(abre.linhas.length, 1);
+  const pontosAbre = abre.linhas[0].pontos;
+  assert.ok(!pontosAbre.includes('Malaca') && !pontosAbre.includes('Estreito de Singapura'), 'a linha não passa por Malaca');
+  assert.ok(pontosAbre.slice(1).every(p => Array.isArray(p) && p[1] < 94), 'a linha termina em mar aberto, antes de Sumatra');
+  // ao sul do Sri Lanka e da ponta da Índia: entre 78 e 83 graus leste, a linha fica a 5 graus de latitude ou menos
+  const ptsAbre = pontosAbre.map(p => Array.isArray(p) ? p : [26.5, 56.4]);
+  for (let k = 0; k < ptsAbre.length - 1; k++) {
+    const [a, b] = [ptsAbre[k], ptsAbre[k + 1]];
+    for (let t = 0; t <= 100; t++) {
+      const lat = a[0] + (b[0] - a[0]) * t / 100, lng = a[1] + (b[1] - a[1]) * t / 100;
+      if (lng >= 78 && lng <= 83) assert.ok(lat <= 5, `a linha passa ao sul do Sri Lanka (${lat.toFixed(2)}, ${lng.toFixed(2)})`);
+    }
+  }
+  // explicação do ponto: Malaca e Singapura no globo e no mapa, o canal Phillips só no mapa
+  assert.deepEqual(so('ao-lado-de-singapura').map(l => [l.nome, l.so || 'globo e mapa']), [['Malaca', 'globo e mapa'], ['Singapura', 'globo e mapa'], ['Canal Phillips', 'mapa']]);
+  assert.deepEqual(so('de-perto').map(l => l.nome), ['Singapura'], '"De perto" marca só Singapura no globo');
+  assert.match(mm.passos.find(p => p.id === 'de-perto').texto.join(' '), /portos iluminam a costa e barcos pontilham o estreito de Singapura/);
+  // explicação da rota: a linha pelo mar no globo, sem mapinha
+  const rota = mm.passos.find(p => p.id === 'golfo-china');
+  assert.equal(rota.mapinhaExplicacao, undefined, 'a explicação da rota não tem mapinha');
+  assert.ok(rota.linhas.length === 1 && rota.linhas[0].estilo === 'cheia' && rota.linhas[0].pontos.includes('Malaca'), 'a rota pelo mar passa por Malaca, em linha cheia');
+  // "Quem consome mais" marca Malaca; a afirmação do Japão, nada
+  assert.deepEqual(so('china-japao').map(l => l.nome), ['Malaca']);
+  assert.equal(mm.passos.find(p => p.id === 'japao-vende').lugares, undefined);
+  // os mapas usados são os dois que existem
+  assert.deepEqual([...new Set(mm.passos.map(p => p.mapinha || p.mapinhaExplicacao).filter(Boolean))].sort(), ['malaca-desvios', 'malaca-singapura']);
+}
+{
+  // o recorte dos mapas: os dois existem, cabem no limite, vêm da fonte registrada, e os estreitos ficam abertos
+  const { MAPAS, LIMITE_BYTES, PASTA_MAPAS, ORIGEM, gerar } = await import('./recortar-mapa.mjs');
+  const mapas = {};
+  for (const { id, caixa } of MAPAS) {
+    const arquivo = path.join(PASTA_MAPAS, `${id}.json`);
+    const texto = readFileSync(arquivo, 'utf8');
+    assert.ok(Buffer.byteLength(texto) <= LIMITE_BYTES, `${id}: até ${LIMITE_BYTES} bytes`);
+    const m = JSON.parse(texto);
+    assert.equal(m.id, id);
+    assert.deepEqual(m.caixa, caixa);
+    assert.equal(m.fonte.sha256, ORIGEM.sha256);
+    assert.ok(m.terra.length > 0 && m.terra.every(a => a.length >= 3 && a.every(([x, y]) => x >= caixa[0] && x <= caixa[2] && y >= caixa[1] && y <= caixa[3])), `${id}: anéis dentro da caixa`);
+    mapas[id] = m;
+  }
+  assert.deepEqual(MAPAS.map(m => m.id).sort(), ['malaca-desvios', 'malaca-singapura'], 'só os mapas que a missão usa');
+  // proporção pensada para o palco do celular: largura sobre altura entre 1,1 e 1,2, já com o cosseno
+  for (const { id, caixa } of MAPAS) {
+    const razao = (caixa[2] - caixa[0]) * Math.cos((caixa[1] + caixa[3]) / 2 * Math.PI / 180) / (caixa[3] - caixa[1]);
+    assert.ok(razao >= 1.1 && razao <= 1.2, `${id}: largura sobre altura ${razao.toFixed(3)}`);
+  }
+  const dentro = (x, y, a) => { let d = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) { const [xi, yi] = a[i], [xj, yj] = a[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d; } return d; };
+  const naCaixa = (m, lat, lng) => lng >= m.caixa[0] && lng <= m.caixa[2] && lat >= m.caixa[1] && lat <= m.caixa[3];
+  const terra = (m, lat, lng) => m.terra.reduce((d, a) => dentro(lng, lat, a) ? !d : d, false);
+  // em água e entre dois pedaços de terra: numa mesma direção, há terra dos dois lados, a menos de um grau
+  function entreTerras(m, lat, lng) {
+    for (let g = 0; g < 180; g += 5) {
+      const dx = Math.cos(g * Math.PI / 180), dy = Math.sin(g * Math.PI / 180);
+      const acha = s => { for (let t = 0.01; t <= 1; t += 0.01) if (terra(m, lat + s * dy * t, lng + s * dx * t)) return true; return false; };
+      if (acha(1) && acha(-1)) return true;
+    }
+    return false;
+  }
+  const lugares = JSON.parse(readFileSync(path.join(PASTA_MISSOES, '..', 'lugares.json'), 'utf8'));
+  for (const k of ['Sunda', 'Lombok']) {
+    const { lat, lng } = lugares[k];
+    for (const id of ['malaca-desvios']) {
+      assert.ok(naCaixa(mapas[id], lat, lng), `${k} cabe em ${id}`);
+      assert.equal(terra(mapas[id], lat, lng), false, `${k} cai em água em ${id}`);
+      assert.ok(entreTerras(mapas[id], lat, lng), `${k} fica entre dois pedaços de terra em ${id}`);
+    }
+  }
+  // as linhas da missão modelo: nenhum ponto de passagem e nenhum trecho reto entre dois pontos cai em terra
+  const mm = JSON.parse(readFileSync(path.join(PASTA_MISSOES, 'modelo-malaca.json'), 'utf8'));
+  const D = { ...ATLAS, gargalos: [{ nome: 'Ormuz', lat: 26.5, lng: 56.4 }, { nome: 'Malaca', lat: 2.5, lng: 101.3 }] };
+  const posicao = p => typeof p === 'string' ? (lugares[p] || D.gargalos.find(g => g.nome === p)) : { lat: p[0], lng: p[1] };
+  const ordem = ['malaca-singapura', 'malaca-desvios'];   // o mais detalhado primeiro
+  // fora das caixas dos mapas, a terra do Natural Earth 1:50m inteiro (só com o contorno no cache)
+  let terraToda = null;
+  try {
+    const topo = JSON.parse(readFileSync(path.join(AQUI, '..', 'data', 'cache', 'natural-earth', 'land-50m.json'), 'utf8'));
+    const topojson = createRequire(import.meta.url)(path.join(AQUI, '..', 'vendor', 'topojson-client.min.js'));
+    const fc = topojson.feature(topo, topo.objects.land);
+    const geos = (fc.features || [fc]).map(f => f.geometry);
+    terraToda = geos.flatMap(g => g.type === 'Polygon' ? g.coordinates : g.type === 'MultiPolygon' ? g.coordinates.flat() : [])
+      .map(a => ({ a, b: [Math.min(...a.map(p => p[0])), Math.min(...a.map(p => p[1])), Math.max(...a.map(p => p[0])), Math.max(...a.map(p => p[1]))] }));
+  } catch { console.log('aviso: sem o contorno no cache, as linhas fora das caixas dos mapas não foram conferidas contra a terra'); }
+  const emTerraToda = (lat, lng) => !!terraToda && terraToda.reduce((d, { a, b }) => lng >= b[0] && lng <= b[2] && lat >= b[1] && lat <= b[3] && dentro(lng, lat, a) ? !d : d, false);
+  const emTerra = (lat, lng) => { const m = ordem.map(id => mapas[id]).find(x => naCaixa(x, lat, lng)); return m ? terra(m, lat, lng) : emTerraToda(lat, lng); };
+  // o que cada mapinha mostra cabe na caixa dele: lugares (também os só do mapa) e linhas
+  for (const p of mm.passos) {
+    const id = p.mapinha || p.mapinhaExplicacao;
+    if (!id) continue;
+    for (const l of (p.lugares || [])) { const q = posicao(typeof l === 'string' ? l : l.nome); assert.ok(naCaixa(mapas[id], q.lat, q.lng), `${p.id}: o lugar ${typeof l === 'string' ? l : l.nome} cabe em ${id}`); }
+    for (const l of (p.linhas || [])) for (const q of l.pontos.map(posicao)) assert.ok(naCaixa(mapas[id], q.lat, q.lng), `${p.id}: a linha cabe em ${id}`);
+  }
+  for (const p of mm.passos) for (const [i, l] of (p.linhas || []).entries()) {
+    const pts = l.pontos.map(posicao);
+    assert.ok(pts.every(Boolean), `${p.id}, linha ${i + 1}: todo ponto tem posição`);
+    for (const [k, q] of pts.entries()) if (Array.isArray(l.pontos[k])) assert.equal(emTerra(q.lat, q.lng), false, `${p.id}, linha ${i + 1}: o ponto ${k + 1} cai em terra`);
+    for (let k = 0; k < pts.length - 1; k++) {
+      const [a, b] = [pts[k], pts[k + 1]], n = Math.ceil(Math.hypot(b.lat - a.lat, b.lng - a.lng) / 0.01);
+      for (let t = 0; t <= n; t++) assert.equal(emTerra(a.lat + (b.lat - a.lat) * t / n, a.lng + (b.lng - a.lng) * t / n), false, `${p.id}, linha ${i + 1}: o trecho ${k + 1} cruza terra`);
+    }
+  }
+  // as posições dos gargalos usadas acima são as dos dados (o teste não inventa posição)
+  const dados = path.join(AQUI, '..', 'js', 'data.js');
+  let ATLAS_REAL = null;
+  try { const s = { window: {} }; runInNewContext(readFileSync(dados, 'utf8'), s); ATLAS_REAL = s.window.ATLAS; } catch { /* sem data.js: o resto vale */ }
+  if (ATLAS_REAL) for (const g of D.gargalos) assert.deepEqual(ATLAS_REAL.gargalos.find(x => x.nome === g.nome) && [ATLAS_REAL.gargalos.find(x => x.nome === g.nome).lat, ATLAS_REAL.gargalos.find(x => x.nome === g.nome).lng], [g.lat, g.lng], `${g.nome}: posição dos dados`);
+  // rodar de novo dá o mesmo arquivo, byte a byte (só com o contorno no cache: o teste não baixa nada)
+  let cache = true;
+  try { readFileSync(path.join(AQUI, '..', 'data', 'cache', 'natural-earth', 'land-50m.json')); } catch { cache = false; }
+  // (o git deste computador pode trocar o fim de linha na cópia de trabalho: a comparação ignora \r)
+  if (cache) for (const f of await gerar({ gravar: false })) assert.equal(f.texto, readFileSync(path.join(PASTA_MAPAS, `${f.id}.json`), 'utf8').replace(/\r\n/g, '\n'), `${f.id}: o recorte de novo dá o mesmo arquivo`);
+  else console.log('aviso: sem o contorno no cache, o teste não refez o recorte (node atlas/tools/recortar-mapa.mjs baixa e confere)');
+}
+{
+  // a escala do mapinha (mapinha.js, no navegador): projeção com o cosseno do centro e um número redondo de quilômetros
+  const contexto = { window: {}, addEventListener() {}, Intl };
+  runInNewContext(readFileSync(new URL('../jogo/mapinha.js', import.meta.url), 'utf8'), contexto);
+  const M = contexto.window.AtlasJogoMapinha;
+  const md = M.medidas([93, -10, 121, 7], 320);
+  assert.equal(md.largura, 320);
+  assert.ok(Math.abs(md.x(121) - 320) < 1e-9 && md.x(93) === 0 && md.y(7) === 0);
+  assert.equal(md.altura, Math.round(17 * 320 / (28 * Math.cos(-1.5 * Math.PI / 180))));
+  const { MAPAS } = await import('./recortar-mapa.mjs');
+  for (const caixa of [...MAPAS.map(m => m.caixa), [93, -10, 121, 7]]) {
+    const e = M.escala(M.medidas(caixa).kmPorPx);
+    assert.match(String(e.km), /^[125]0*$/, `escala redonda: ${e.km} km`);
+    assert.ok(e.px > 30 && e.px <= 80, `barra de escala de tamanho razoável: ${e.px} px`);
+  }
+}
+{
+  // o som: escolha guardada na seção "som", padrão ligado, valor inválido cai no padrão
+  const { default: Estado } = await import('../jogo/estado.js');
+  const guardado = new Map();
+  const armazenamento = { getItem: k => guardado.has(k) ? guardado.get(k) : null, setItem: (k, v) => guardado.set(k, v), removeItem: k => guardado.delete(k) };
+  const carregar = () => {
+    const estado = Estado.criar({ armazenamento });
+    const doc = { addEventListener() {}, getElementById: () => null };
+    const contexto = { window: { AtlasJogo: { estado } }, document: doc, console };
+    runInNewContext(readFileSync(new URL('../jogo/som.js', import.meta.url), 'utf8'), contexto);
+    return { som: contexto.window.AtlasJogoSom, estado };
+  };
+  let { som } = carregar();
+  assert.equal(som.ligado(), true, 'padrão: ligado');
+  som.tocar('certo');   // sem Web Audio (no Node): calado, sem erro
+  assert.equal(som.alternar(), false);
+  assert.equal(JSON.parse(guardado.get('atlas.jogo')).som.ligado, false, 'a escolha fica no aparelho');
+  ({ som } = carregar());
+  assert.equal(som.ligado(), false, 'a escolha vale na próxima visita');
+  guardado.set('atlas.jogo', JSON.stringify({ v: 1, som: { ligado: 'talvez' } }));
+  const outra = carregar();
+  assert.equal(outra.som.ligado(), true, 'valor inválido cai no padrão');
+  assert.equal(outra.estado.aviso(), 'invalidos');
+}
+
+console.log('OK: missões do jogo (campos e dado antigo, regras, respostas dos cinco desafios, marcadores de texto, roteiro são, roteiros quebrados, rota e afirmação, demonstração, index, verificador pela pasta e pela linha de comando, formato da trilha 1, missão modelo com lugares (também só no mapa), linhas, mapinha e foto, recorte dos mapas e proporção do palco, escala do mapinha e som)');

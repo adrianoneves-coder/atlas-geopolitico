@@ -13,8 +13,25 @@
  *
  * Demonstração: roteiro com "demonstracao": true (missoes/demo-tipos.json). Não está no index.json, abre só em
  * localhost (#missao=demo-tipos) e não avisa aoResponder nem aoTerminar: não conta para o progresso.
+ * Missão modelo: roteiro com "modelo": true, listado em "modelos" no index.json (fora das trilhas). Abre sempre por
+ * #missao=<id> (nunca fica fechada), aparece em Trilhas numa seção "Em teste", não avisa aoResponder nem aoTerminar
+ * (não conta para sequência, passaporte, missões concluídas nem revisão do dia) e tem um fim próprio: o que se
+ * aprendeu, a ressalva, o aviso de que é exemplo e os botões "Jogar de novo" e "Voltar para Hoje".
+ *
+ * Lugares, linhas, mapinha e foto (campos opcionais do passo; formato em regras.js): em história, os lugares e as
+ * linhas aparecem no globo assim que ela abre (sem "camera", o globo enquadra os lugares, sem descer de altitude
+ * 1,1); em desafio, só com a explicação. Lugar com "so": "mapa" fica só no mapinha. Na explicação do desafio de
+ * tocar no ponto, os nomes do desafio no globo dão lugar aos lugares (a resposta certa e a da pessoa entram como
+ * lugares também) e o globo os enquadra; nos outros desafios a câmera fica onde estava. Na rota com "linhas", elas
+ * substituem a reta entre os pontos do caminho certo. O mapinha e a foto (mapinha.js) entram no cartão, antes dos
+ * botões; no celular em pé, a primeira figura do passo (a foto, se houver) vai para o palco, por cima do globo, e
+ * sai do cartão. O palco esvazia a cada passo, ao terminar e ao sair da missão. Os nomes dos lugares marcados no
+ * globo também vão em texto para o leitor de tela. lugares.json só é pedido quando o roteiro marca lugares.
+ *
+ * Som (som.js): acerto e erro em toda resposta (também na revisão), fim ao terminar a missão ou a revisão do dia.
+ *
  * Lê window.ATLAS (../js/data.js), AtlasJogoRegras (regras.js), AtlasJogoProgresso (progresso.js, só para escolher
- * a próxima missão) e AtlasJogo (jogo.js). Carrega depois de jogo.js.
+ * a próxima missão), AtlasJogo (jogo.js), AtlasJogoSom (som.js) e AtlasJogoMapinha (mapinha.js). Carrega depois deles.
  *
  * Endereço: #missao=<id>. Entrar nele abre a missão do começo; sair dele (botão "Sair", outra aba, voltar do
  * navegador) limpa o globo. Nada é gravado no aparelho aqui: o progresso ouve aoResponder e aoTerminar.
@@ -129,12 +146,24 @@
     return j;
   });
   const prontas = new Map();   // id -> missão preparada (textos resolvidos, respostas calculadas)
+  // Lugares com posição de fonte pública (lugares.json): só são pedidos quando um roteiro marca lugares.
+  let lugaresPedidos = null;
+  const carregarLugares = () => lugaresPedidos || (lugaresPedidos = fetch('lugares.json').then(r => {
+    if (!r.ok) throw new Error(`lugares.json: resposta ${r.status}`);
+    return r.json();
+  }).catch(e => { lugaresPedidos = null; throw e; }));
+  const usaLugares = roteiro => !!roteiro && Array.isArray(roteiro.passos) && roteiro.passos.some(p => p && (p.lugares != null || p.linhas != null));
   async function carregarMissao(id) {
     if (prontas.has(id)) return prontas.get(id);
     const roteiro = await carregarJSON(`${id}.json`);
-    const { problemas, missao } = Regras.preparar(roteiro, D);
+    const lugares = usaLugares(roteiro) ? await carregarLugares() : null;
+    const { problemas, missao } = Regras.preparar(roteiro, D, { lugares });
     if (missao && missao.id !== id) problemas.push(`o roteiro traz outro id (${missao.id})`);
     if (!missao || problemas.length) throw Object.assign(new Error(`roteiro ${id} inválido`), { problemas });
+    // os mapinhas da missão vêm antes do primeiro passo; mapa que não carrega só deixa de aparecer
+    const Mapinha = window.AtlasJogoMapinha;
+    const ids = [...new Set(missao.passos.map(p => p.mapinha).filter(Boolean))];
+    if (Mapinha && ids.length) await Promise.all(ids.map(m => Mapinha.carregar(m)));
     prontas.set(id, missao);
     return missao;
   }
@@ -224,6 +253,15 @@
       botao.onclick = () => abrir(primeira.missao.id);
       $('#hoje-missao').hidden = false;
     } else $('#hoje-missao').hidden = true;
+    // missões modelo (formato novo em teste): depois das trilhas, sempre abertas, fora da sequência e do passaporte
+    const modelos = Array.isArray(indice.modelos) ? indice.modelos : [];
+    const emTeste = modelos.length > 0 && el('section', { class: 'trilha em-teste' },
+      el('h3', { text: 'Em teste' }),
+      el('p', { text: 'Missões de exemplo, com um formato novo. Não contam para a trilha, a sequência nem o passaporte.' }),
+      el('ul', { class: 'trilha-missoes' }, modelos.map(m => el('li', null,
+        el('span', { class: 'nome', text: m.titulo }),
+        m.resumo && el('span', { class: 'preparo', text: m.resumo }),
+        el('button', { type: 'button', text: 'Jogar', 'aria-label': `Jogar a missão de exemplo: ${m.titulo}`, onclick: () => abrir(m.id) })))));
     $('#trilhas-lista').replaceChildren(...trilhas.map(t => {
       const s = situacoes(t, feitas), proximaAqui = s.indexOf('aberta');
       return el('section', { class: 'trilha' },
@@ -246,7 +284,7 @@
         P && P.trilhaConcluida(t, feitas) && typeof t.id === 'string' && el('div', { class: 'acoes' },
           el('button', { type: 'button', text: 'Ver a conclusão da trilha', 'aria-label': `Ver a conclusão da trilha ${t.titulo}`,
             onclick: () => telas.ir('trilha', t.id) })));
-    }));
+    }), ...(emTeste ? [emTeste] : []));
   }
   function usarConcluidas(fn) {
     if (typeof fn !== 'function') throw new TypeError('Informe uma função.');
@@ -278,6 +316,11 @@
   let revisaoDe = () => [];             // quem diz o que espera revisão (definirRevisao)
 
   const abrir = id => telas.ir('missao', id);
+  // Limpa o globo e esvazia o palco do mapinha: nada de um passo passa para o seguinte nem sai da missão.
+  function limparGlobo() {
+    globo.limpar();
+    if (window.AtlasJogoMapinha) window.AtlasJogoMapinha.palco.esvaziar();
+  }
   function sair() {
     if (telas.atual() === 'missao') telas.ir('hoje');   // a troca de tela chama encerrar()
     else encerrar();
@@ -290,8 +333,8 @@
     partida = null;
     // o foco que estava na missão (ou que se perdeu com ela) vai para o título da tela de destino
     const ativo = document.activeElement;
-    const focoNaMissao = !ativo || ativo === document.body || $('#doca').contains(ativo) || $('#marcadores').contains(ativo);
-    globo.limpar();
+    const focoNaMissao = !ativo || ativo === document.body || $('#doca').contains(ativo) || $('#marcadores').contains(ativo) || $('#palco').contains(ativo);
+    limparGlobo();
     $('#missao-faixa').hidden = true;
     $('#missao-corpo').replaceChildren();
     $('#t-missao').textContent = 'Missão';
@@ -312,7 +355,13 @@
       const ind = await indicePronto.catch(e => { throw Object.assign(e, { indice: true }); });
       if (minha !== vez) return;
       const v = ID_MISSAO.test(id) ? Regras.vizinhas(ind, id) : null;
-      if (!v) {
+      const modelo = ID_MISSAO.test(id) ? Regras.modeloDoIndice(ind, id) : null;
+      if (modelo) {
+        // missão modelo: abre sempre pelo endereço (nunca fechada), fora da trilha
+        [missao] = await Promise.all([carregarMissao(id), mapaPronto()]);
+        if (minha !== vez) return;
+        if (!missao.modelo) return falhar('inexistente');
+      } else if (!v) {
         // fora do índice, só o roteiro de demonstração, e só em localhost
         if (!ID_MISSAO.test(id) || !LOCAL) return falhar('inexistente');
         try { [missao] = await Promise.all([carregarMissao(id), mapaPronto()]); }
@@ -353,10 +402,10 @@
   }
 
   function comecar(missao) {
-    globo.limpar();
+    limparGlobo();
     partida = { missao, pos: 0, revisao: [], posRevisao: -1, acertos: [], erros: [], passo: null, terminou: false, diaria: false, origem: null,
-      demo: !!missao.demonstracao };
-    $('#t-missao').textContent = missao.demonstracao ? `Demonstração · ${missao.titulo}` : `Missão ${missao.ordem} · ${missao.titulo}`;
+      demo: !!missao.demonstracao, modelo: !!missao.modelo };
+    $('#t-missao').textContent = missao.demonstracao ? `Demonstração · ${missao.titulo}` : missao.modelo ? `Em teste · ${missao.titulo}` : `Missão ${missao.ordem} · ${missao.titulo}`;
     document.title = `${missao.titulo} · Atlas · Jogo`;
     $('#missao-faixa').hidden = false;
     mostrarPasso();
@@ -414,7 +463,7 @@
     try { comecarRevisao(itens); } catch (e) { falhar('defeito', e); }
   }
   function comecarRevisao(itens) {
-    globo.limpar();
+    limparGlobo();
     const lista = { id: null, ordem: 0, titulo: 'Revisão', passos: itens.map(i => i.passo), desafios: itens.length, fim: null };
     partida = { missao: lista, pos: 0, revisao: [], posRevisao: -1, acertos: [], erros: [], passo: null, terminou: false,
       diaria: true, origem: new Map(itens.map(i => [i.passo, i.missao.id])) };
@@ -464,7 +513,7 @@
     const emRevisao = p.posRevisao >= 0;
     const passo = emRevisao ? p.revisao[p.posRevisao] : p.missao.passos[p.pos];
     p.passo = passo;
-    globo.limpar();
+    limparGlobo();
     atualizarAndamento();
     irPara(passo.camera);
     if (passo.tipo === 'historia') historia(passo);
@@ -498,9 +547,13 @@
     return el('a', { href: f.url, target: '_blank', rel: 'noopener' }, f.texto, el('span', { class: 'so-leitor', text: ' (abre em nova aba)' }));
   }
   // Botão e lista: cada número usado, com o que é, o valor, a unidade, o ano e a fonte. Vazio se não há o que citar.
-  function blocoDeFontes(numeros, fontes, fonteDosMarcadores) {
+  // lugares: os lugares marcados no passo; os de lugares.json entram com a fonte da posição, e os gargalos trazem a
+  // fonte dos pontos do Atlas.
+  function blocoDeFontes(numeros, fontes, fonteDosMarcadores, lugares) {
     const grupos = Regras.agruparNumeros(numeros, D);
-    if (!grupos.length && !(fontes && fontes.length) && !fonteDosMarcadores) return [];
+    const comFonte = (lugares || []).filter(l => l.fonte);
+    if (!fonteDosMarcadores && (lugares || []).some(l => l.gargalo)) fonteDosMarcadores = Regras.fonteDosMarcadores(D);
+    if (!grupos.length && !(fontes && fontes.length) && !fonteDosMarcadores && !comFonte.length) return [];
     const id = `fontes-${++serieFontes}`;
     const painel = el('div', { class: 'fontes', id, hidden: true },
       grupos.map(g => el('div', { class: 'fonte-grupo' },
@@ -511,6 +564,9 @@
       fonteDosMarcadores && el('div', { class: 'fonte-grupo' },
         el('h4', { text: 'Posição dos pontos no globo' }),
         el('p', null, 'Fonte: ', linkDaFonte(fonteDosMarcadores))),
+      comFonte.length > 0 && el('div', { class: 'fonte-grupo' },
+        el('h4', { text: 'Posição dos lugares marcados' }),
+        el('ul', null, comFonte.map(l => el('li', null, `${l.nome}: `, linkDaFonte(l.fonte), `, lida em ${dataBR(l.fonte.lidoEm)} (licença ${l.fonte.licenca}).`)))),
       (fontes || []).map(f => el('div', { class: 'fonte-grupo' },
         el('h4', { text: 'O que não está nos dados do Atlas' }),
         el('p', null, 'Fonte: ', linkDaFonte(f), `, lida em ${dataBR(f.lidoEm)}.`))));
@@ -523,8 +579,8 @@
     return [botao, painel];
   }
   // "Continuar" e "De onde vem isso?" lado a lado, numa faixa que fica à vista quando o texto rola; a lista abre abaixo.
-  function acoesDoPasso(numeros, fontes, fonteDosMarcadores) {
-    const [botao, painel] = blocoDeFontes(numeros, fontes, fonteDosMarcadores);
+  function acoesDoPasso(numeros, fontes, fonteDosMarcadores, lugares) {
+    const [botao, painel] = blocoDeFontes(numeros, fontes, fonteDosMarcadores, lugares);
     return [el('div', { class: 'acoes fixas' }, el('button', { type: 'button', class: 'primario', text: 'Continuar', onclick: seguir }), botao), painel];
   }
 
@@ -548,12 +604,63 @@
       pintarPintura(passo.pintura);
       legenda = legendaDe(passo.pintura);
     }
+    // os lugares aparecem assim que a história abre; com "camera" no roteiro, ela vale e os lugares só são desenhados
+    const noGlobo = mostrarLugares(passo, { enquadrar: !passo.camera });
+    if ((passo.linhas || []).length) globo.linhas(linhasDoGlobo(passo));
+    const ls = lugaresDe(passo);
+    const dito = ditoDosLugares(noGlobo);
     trocarCorpo(el('div', { class: 'passo', tabindex: '-1' },
       passo.titulo && el('h3', { text: passo.titulo }),
       passo.paragrafos.map(t => el('p', { text: t })),
+      dito && el('p', { class: 'so-leitor', text: dito }),
       legenda,
-      acoesDoPasso(passo.numeros, passo.fontes)),
-    [passo.titulo, ...passo.paragrafos].filter(Boolean).join(' '));
+      figuras(passo),
+      acoesDoPasso(passo.numeros, passo.fontes, null, ls)),
+    [passo.titulo, ...passo.paragrafos, dito].filter(Boolean).join(' '));
+  }
+
+  /* ------------------------------------------------------------ lugares, linhas, mapinha e foto (missão modelo) */
+  // Nome de tela: os gargalos vêm com o nome curto dos dados ("Malaca"), os de lugares.json já por extenso.
+  const lugaresDe = passo => (passo.lugares || []).map(l => ({ ...l, nome: l.gargalo ? nomeDoPonto(l.chave) : l.nome }));
+  const linhasDoGlobo = passo => (passo.linhas || []).map(l => ({ pontos: l.pontos, estado: 'destaque', estilo: l.estilo }));
+  const ditoDosLugares = ls => ls.length ? `Marcados no globo: ${lista(ls.map(l => l.nome))}.` : null;
+  const ALTITUDE_MINIMA_LUGARES = 1.1;   // o contorno do globo é grosso de perto: o detalhe fica com o mapinha
+  // Câmera para os lugares: o meio deles (altitude pela distância do mais afastado ao meio, nunca abaixo de 1,1).
+  function enquadrarLugares(ls) {
+    if (!ls.length) return;
+    const rad = Math.PI / 180;
+    const v = ls.map(l => [Math.cos(l.lat * rad) * Math.cos(l.lng * rad), Math.cos(l.lat * rad) * Math.sin(l.lng * rad), Math.sin(l.lat * rad)]);
+    const soma = v.reduce((s, x) => [s[0] + x[0], s[1] + x[1], s[2] + x[2]], [0, 0, 0]);
+    const t = Math.hypot(...soma);
+    if (t < 1e-6) return;
+    const meio = soma.map(x => x / t);
+    const abertura = Math.max(...v.map(x => Math.acos(Math.max(-1, Math.min(1, x[0] * meio[0] + x[1] * meio[1] + x[2] * meio[2]))))) / rad;
+    globo.irPara({ lat: Math.asin(meio[2]) / rad, lng: Math.atan2(meio[1], meio[0]) / rad }, { altitude: Math.min(2.5, Math.max(ALTITUDE_MINIMA_LUGARES, 0.4 + abertura / 10)) });
+  }
+  // Desenha no globo os lugares do passo (menos os "so": "mapa" e os de fora) mais os extras, enquadra se pedido e
+  // devolve a lista dos que estão no globo, com o nome de tela.
+  function mostrarLugares(passo, { fora = [], extras = [], enquadrar = true } = {}) {
+    const ls = lugaresDe(passo).filter(l => l.so !== 'mapa' && !fora.includes(l.chave));
+    const todos = [...ls, ...extras.filter(x => !ls.some(l => l.chave === x.chave))];
+    globo.lugares(todos);
+    if (enquadrar) enquadrarLugares(todos);
+    return todos;
+  }
+  // Foto de perto e mapinha do passo (o mapa já foi carregado com a missão; se não veio, o cartão segue sem ele).
+  // A primeira figura (a foto, se houver) também vai para o palco, que só aparece no celular em pé; lá, ela some do
+  // cartão (classe no-palco, pelo CSS).
+  function figuras(passo) {
+    const M = window.AtlasJogoMapinha;
+    if (!M) return null;
+    const nos = [];
+    const mapa = passo.mapinha ? M.mapa(passo.mapinha) : null;
+    const doMapa = mapa && { mapa, lugares: lugaresDe(passo), linhas: passo.linhas || [] };
+    if (passo.imagem) nos.push(M.foto(passo.imagem));
+    if (doMapa) nos.push(M.criar(mapa, doMapa));
+    if (!nos.length) return null;
+    nos[0].classList.add('no-palco');
+    M.palco.mostrar(passo.imagem ? { imagem: passo.imagem } : doMapa);
+    return el('div', { class: 'figuras' }, nos);
   }
 
   /* ------------------------------------------------------------ desafios */
@@ -747,11 +854,13 @@
           comparar && el('span', { class: 'so-leitor', text: ok ? ' (certo nesta posição)' : ' (errado nesta posição)' }));
       })));
     const fora = passo.fora.map(nomeDoPonto);
+    const comLinhas = (passo.linhas || []).length > 0;   // a rota pelo mar do roteiro substitui a reta entre os pontos
     const no = el('div', { class: 'passo' },
       r.certo ? coluna('Seu caminho', seu, false)
         : el('div', { class: 'dupla' }, coluna('Seu caminho', seu, true), coluna('Caminho certo', certo, false)),
       fora.length > 0 && el('p', { class: 'miudo', text: `Fora do caminho: ${lista(fora)}.` }),
-      el('p', { class: 'miudo', text: 'A linha no globo liga os pontos do caminho certo, na ordem; não é o traçado exato do navio.' }));
+      el('p', { class: 'miudo', text: comLinhas ? 'A linha no globo é uma rota possível pelo mar; não é o traçado exato do navio.'
+        : 'A linha no globo liga os pontos do caminho certo, na ordem; não é o traçado exato do navio.' }));
     const dito = [
       `Seu caminho: ${seu.map((n, i) => `${ordinal(i + 1)} ${nomeDoPonto(n)}`).join(', ')}.`,
       r.certo ? '' : `Caminho certo: ${certo.map((n, i) => `${ordinal(i + 1)} ${nomeDoPonto(n)}`).join(', ')}.`,
@@ -759,7 +868,8 @@
     ].filter(Boolean).join(' ');
     // no globo: a linha certa, os pontos do caminho com o número e os outros com "fora do caminho"
     const porNome = new Map(passo.pontos.map(m => [m.nome, m]));
-    globo.linhas([{ pontos: certo.map(n => porNome.get(n)), estado: 'certo' }]);
+    globo.linhas(comLinhas ? passo.linhas.map(l => ({ pontos: l.pontos, estado: 'certo', estilo: l.estilo }))
+      : [{ pontos: certo.map(n => porNome.get(n)), estado: 'certo' }]);
     globo.mostrarMarcadores(passo.pontos.map(m => {
       const k = certo.indexOf(m.nome);
       return { nome: k < 0 ? `${noGlobo(m.nome)} (fora do caminho)` : noGlobo(m.nome, k + 1), lat: m.lat, lng: m.lng,
@@ -783,7 +893,7 @@
   /* ------------------------------------------------------------ resultado */
   function responder(passo, emRevisao, r) {
     const p = partida;
-    globo.limpar();   // desliga o pedido de país e os pontos, tira a pista e devolve o painel
+    limparGlobo();   // desliga o pedido de país e os pontos, tira a pista e devolve o painel
     if (!emRevisao) {
       (r.certo ? p.acertos : p.erros).push(passo.id);
       if (!r.certo && !p.diaria) p.revisao.push(passo);   // volta uma vez, no fim da missão (na revisão do dia, não)
@@ -793,7 +903,7 @@
 
     // O que dizer de cada resposta (texto) e o que mostrar no globo (cor): os dois dizem o mesmo.
     const linhas = [], numeros = [...passo.numeros];
-    let extra = null;
+    let extra = null, extras = [];
     const frase = a2 => {
       const n = Regras.numeroDe(D, a2, passo.campo);
       if (n.erro) return (Jogo.paises.porA2(a2) || {}).nome || a2;
@@ -804,8 +914,11 @@
       linhas.push({ estado: r.certo ? 'certo' : 'errado', texto: `Sua resposta: ${nomeDoPonto(r.marcador)}.` });
       if (!r.certo) linhas.push({ estado: 'certo', texto: `Resposta certa: ${nomeDoPonto(passo.certo)}.` });
       const mostrar = passo.marcadores.filter(m => m.nome === passo.certo || m.nome === r.marcador)
-        .map(m => ({ nome: nomeDoPonto(m.nome), lat: m.lat, lng: m.lng, certo: m.nome === passo.certo }));
-      globo.mostrarMarcadores(mostrar, { nomes: true, cor: m => m.certo ? 'certo' : 'errado' });
+        .map(m => ({ nome: nomeDoPonto(m.nome), lat: m.lat, lng: m.lng, certo: m.nome === passo.certo, chave: m.nome }));
+      // com lugares no passo, os nomes do desafio (rótulos do globo) saem: tudo fica no estilo dos lugares
+      const comLugares = (passo.lugares || []).length > 0;
+      globo.mostrarMarcadores(mostrar, { nomes: !comLugares, cor: m => m.certo ? 'certo' : 'errado' });
+      if (comLugares) extras = mostrar.map(m => ({ chave: m.chave, nome: m.nome, lat: m.lat, lng: m.lng, lado: 'direita' }));
       const alvo = passo.marcadores.find(m => m.nome === passo.certo);
       if (alvo) globo.irPara({ lat: alvo.lat, lng: alvo.lng });
     } else if (passo.tipo === 'rota') {
@@ -834,6 +947,15 @@
       globo.pintar(pais => pais.a2 === r.a2 ? (r.certo ? 'certo' : 'errado') : !r.certo && certas.has(pais.a2) ? 'certo' : null);
       if (!r.certo && passo.certas.length === 1) globo.irPara({ pais: passo.certas[0] });
     }
+    // lugares e linhas do passo: só agora, com a explicação (antes entregariam a resposta). No ponto, a resposta certa
+    // e a da pessoa entram como lugares e o globo enquadra todos; na rota, os pontos do caminho já têm nome no globo
+    // e a linha é a do resultado; nos outros, a câmera fica onde o desafio a deixou.
+    const jaNoGlobo = passo.tipo === 'rota' ? passo.pontos.map(m => m.nome) : [];
+    const noGlobo = mostrarLugares(passo, { fora: jaNoGlobo, extras, enquadrar: passo.tipo === 'ponto' });
+    if (passo.tipo !== 'rota' && (passo.linhas || []).length) globo.linhas(linhasDoGlobo(passo));
+    const ls = lugaresDe(passo);
+    const dito = ditoDosLugares(noGlobo);
+    if (window.AtlasJogoSom) window.AtlasJogoSom.tocar(r.certo ? 'certo' : 'errado');
 
     const titulo = r.certo ? 'Acertou' : 'Ainda não';
     const nota = p.diaria ? (r.certo ? 'Saiu da sua lista de revisão.' : 'Ele continua na sua lista de revisão e volta amanhã.')
@@ -849,13 +971,16 @@
         el('span', { text: l.texto })))),
       extra && extra.no,
       el('p', { class: 'explicacao', text: passo.explicacao }),
-      acoesDoPasso(numeros, passo.fontes, passo.tipo === 'ponto' || passo.tipo === 'rota' ? passo.fonteDosMarcadores : null)),
-    [`${titulo}.`, nota, ...linhas.map(l => l.texto), extra && extra.dito, passo.explicacao].filter(Boolean).join(' '));
+      dito && el('p', { class: 'so-leitor', text: dito }),
+      figuras(passo),
+      acoesDoPasso(numeros, passo.fontes, passo.tipo === 'ponto' || passo.tipo === 'rota' ? passo.fonteDosMarcadores : null, ls)),
+    [`${titulo}.`, nota, ...linhas.map(l => l.texto), extra && extra.dito, passo.explicacao, dito].filter(Boolean).join(' '));
   }
 
   // Aviso de cada resposta para o progresso. O país "sobre" o qual o desafio é sai dos dados do próprio desafio.
   function avisarResposta(p, passo, emRevisao, r) {
-    if (!ouvintesDaResposta.size || p.demo) return;   // a demonstração não conta para o progresso
+    // a demonstração e a missão modelo não contam para o progresso (na revisão do dia, a lista não é roteiro)
+    if (!ouvintesDaResposta.size || (!p.diaria && !Regras.contaParaProgresso(p.missao))) return;
     const pais = !r.certo ? null : passo.tipo === 'pais' ? r.a2 || null : passo.tipo === 'maior' ? passo.certo || null : null;
     const ev = {
       missao: p.diaria ? p.origem.get(passo) : p.missao.id, desafio: passo.id, tipo: passo.tipo, certo: !!r.certo,
@@ -874,8 +999,9 @@
     const p = partida, total = p.missao.passos.length, errados = p.erros.length;
     p.terminou = true;
     p.passo = null;
-    globo.limpar();
+    limparGlobo();
     atualizarAndamento();
+    if (window.AtlasJogoSom) window.AtlasJogoSom.tocar('fim');
     const placar = `Você acertou ${p.acertos.length} de ${plural(total, 'desafio', 'desafios')}.`;
     const resto = errados
       ? `${plural(errados, 'desafio continua', 'desafios continuam')} na sua lista e ${errados === 1 ? 'volta' : 'voltam'} amanhã.`
@@ -895,16 +1021,33 @@
     const p = partida, m = p.missao;
     p.terminou = true;
     p.passo = null;
-    globo.limpar();
+    limparGlobo();
     atualizarAndamento();
+    if (window.AtlasJogoSom) window.AtlasJogoSom.tocar('fim');
     const placar = `Você acertou ${p.acertos.length} de ${plural(m.desafios, 'desafio', 'desafios')} de primeira.`;
+    const linha = (rotulo, texto, extra) => el('div', { class: 'fonte-grupo' }, el('h4', { text: rotulo }), el('p', { text: texto }), extra);
+    if (p.modelo) {
+      // missão modelo: o que se aprendeu, o aviso de que não conta e só jogar de novo ou voltar (nada vai ao progresso)
+      const aviso = 'Esta é uma missão de exemplo: ela mostra um formato novo e não conta para a trilha.';
+      trocarCorpo(el('div', { class: 'passo', tabindex: '-1' },
+        el('div', { class: 'fim-titulo' }, guia('comemora', 64), el('h3', { text: 'Missão concluída' })),
+        el('p', { class: 'explicacao', text: placar }),
+        linha('O que você aprendeu', m.fim.aprendeu),
+        linha('Uma ressalva', m.fim.ressalva),
+        el('p', { class: 'fechada-aviso', text: aviso }),
+        blocoDeFontes(m.fim.numeros, []),
+        el('div', { class: 'acoes fixas' },
+          el('button', { type: 'button', class: 'primario', text: 'Jogar de novo', onclick: firme(() => comecar(m)) }),
+          el('button', { type: 'button', text: 'Voltar para Hoje', onclick: firme(() => sair()) }))),
+      `Missão concluída. ${placar} ${aviso}`);
+      return;
+    }
     const v = indice ? Regras.vizinhas(indice, m.id) : null;
     const proxima = v && v.proxima;
     // última missão da trilha, com todas as outras (e esta) concluídas: o fim leva à conclusão da trilha. O progresso
     // grava esta missão depois de desenhar o fim (ouvintes abaixo), por isso ela entra na conta aqui.
     const PR = window.AtlasJogoProgresso;
     const fimDaTrilha = !!(v && !proxima && !p.demo && PR && PR.trilhaConcluida(v.trilha, new Set([...concluidas(), m.id])));
-    const linha = (rotulo, texto, extra) => el('div', { class: 'fonte-grupo' }, el('h4', { text: rotulo }), el('p', { text: texto }), extra);
     trocarCorpo(el('div', { class: 'passo', tabindex: '-1' },
       el('div', { class: 'fim-titulo' }, guia('comemora', 64), el('h3', { text: 'Missão concluída' })),
       el('p', { class: 'explicacao', text: placar }),
@@ -920,7 +1063,7 @@
         el('button', { type: 'button', class: (proxima && proxima.pronta) || fimDaTrilha ? null : 'primario', text: 'Voltar para Hoje', onclick: firme(() => sair()) }),
         el('button', { type: 'button', text: 'Jogar de novo', onclick: firme(() => comecar(m)) }))),
     `Missão concluída. ${placar}`);
-    if (p.demo) return;   // a demonstração não conta para o progresso
+    if (!Regras.contaParaProgresso(m)) return;   // a demonstração (e a missão modelo, acima) não conta para o progresso
     const resumo = { missao: m.id, acertos: [...p.acertos], erros: [...p.erros] };
     for (const fn of ouvintesDoFim) { try { fn({ ...resumo, acertos: [...resumo.acertos], erros: [...resumo.erros] }); } catch (e) { console.error(e); } }
   }
@@ -956,7 +1099,7 @@
     redesenharEntradas: desenharEntradas, indice: () => indicePronto,
     atual: () => partida && {
       missao: partida.missao.id, passo: partida.passo ? partida.passo.id : null, total: partida.missao.passos.length,
-      emRevisao: partida.posRevisao >= 0, revisaoDoDia: partida.diaria, terminou: partida.terminou, demonstracao: !!partida.demo,
+      emRevisao: partida.posRevisao >= 0, revisaoDoDia: partida.diaria, terminou: partida.terminou, demonstracao: !!partida.demo, modelo: !!partida.modelo,
     },
   });
   if (window.__jogo) window.__jogo.missao = { get partida() { return partida; }, prontas, get indice() { return indice; } };

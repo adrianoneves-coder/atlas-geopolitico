@@ -375,6 +375,129 @@ a.botao:active { border-color: var(--accent); background: var(--panel-solid); }
 .interesse-status:empty { display: none; }
 #painel .interesse-status { color: var(--text); border-left: 3px solid var(--ui-certo); padding-left: 10px; }
 
+/* ---------- missão modelo: botão de som, lugares no globo, mapinha, foto e camada ampliada ---------- */
+/* som: ícone de alto-falante com ondas (ligado) ou com um x (desligado); aria-pressed diz se está ligado */
+#missao-som { min-height: var(--alvo); min-width: var(--alvo); padding: 0 10px; display: grid; place-items: center; flex: 0 0 auto; }
+#missao-som svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#missao-som .alto-falante { fill: currentColor; }
+#missao-som .mudo { display: none; }
+#missao-som.desligado { color: var(--muted); }
+#missao-som.desligado .ondas { display: none; }
+#missao-som.desligado .mudo { display: inline; }
+/* lugar marcado no globo: ponto e nome sempre à vista (elemento da página, preso à coordenada; não é tocável) */
+.lugar-globo { position: relative; width: 0; height: 0; pointer-events: none; }
+.lugar-globo .ponto {
+  position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--text); border: 2px solid var(--bg); box-shadow: 0 0 0 2px var(--cor-destaque);
+}
+.lugar-globo .nome {
+  position: absolute; white-space: nowrap; font-size: 0.8125rem; line-height: 1.125rem; font-weight: 650; color: var(--text);
+  background: var(--panel-solid); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px;
+}
+.lugar-globo.direita .nome { left: 11px; top: 0; transform: translateY(-50%); }
+.lugar-globo.esquerda .nome { right: 11px; top: 0; transform: translateY(-50%); }
+.lugar-globo.cima .nome { bottom: 11px; left: 0; transform: translateX(-50%); }
+.lugar-globo.baixo .nome { top: 11px; left: 0; transform: translateX(-50%); }
+/* mapinha do cartão (mapinha.js): mar na superfície interna, terra na cor da terra do globo, rotas no amarelo de
+   destaque (cheia ou tracejada) e nomes claros com contorno escuro, legíveis sobre terra e mar */
+.figuras { align-self: stretch; display: grid; gap: var(--gap); }
+.mapinha, .foto { align-self: stretch; margin: 0; display: grid; gap: 6px; }
+/* o botão que amplia: sem cara de botão, só a figura (o foco ganha o anel de sempre) */
+button.ampliar, button.palco-quadro {
+  display: block; width: 100%; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: var(--raio-controle);
+  background: none; cursor: zoom-in; overflow: hidden;
+}
+button.ampliar:active, button.palco-quadro:active { transform: none; background: none; }
+.mapinha-svg { display: block; width: 100%; height: auto; max-height: 300px; border-radius: var(--raio-controle); }
+.mapinha-svg .mar { fill: var(--interno); }
+.mapinha-svg .terra { fill: var(--cor-terra); stroke: var(--text-2); stroke-width: 0.4; stroke-opacity: 0.5; }
+.mapinha-svg .linha, .mapinha-svg .linha-fundo { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mapinha-svg .linha-fundo { stroke: var(--bg); stroke-width: 4.5; stroke-opacity: 0.7; }
+.mapinha-svg .linha { stroke: var(--cor-destaque); stroke-width: 2.2; }
+.mapinha-svg .linha.tracejada { stroke-dasharray: 5 4; stroke-linecap: butt; }
+.mapinha-svg .lugar-ponto { fill: var(--text); stroke: var(--bg); stroke-width: 1.5; }
+.mapinha-svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.mapinha-svg .lugar-nome {
+  font-size: 12.5px; font-weight: 650; fill: var(--text);
+  paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round;
+}
+.mapinha-svg .mapa-legenda { font-size: 11px; fill: var(--text-2); }
+.mapinha-svg .mapa-credito { font-size: 9.5px; fill: var(--muted); }
+.mapinha-svg .escala { fill: none; stroke: var(--text-2); stroke-width: 1.4; }
+.foto img { display: block; width: 100%; height: auto; max-height: 220px; object-fit: contain; background: var(--bg); border-radius: var(--raio-controle); }
+.foto figcaption { display: grid; gap: 2px; font-size: 0.8125rem; line-height: 1.125rem; color: var(--text-2); }
+.foto .foto-credito { color: var(--muted); font-size: 0.75rem; }
+.foto .foto-credito a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+button.ampliar:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+
+/* palco (mapinha.js): no celular em pé, mapa ou foto por cima da parte do globo acima da doca. No computador e no
+   celular deitado ele não aparece, e a figura fica no cartão. */
+#palco { display: none; }
+@media (max-width: 900px) and (min-height: 521px) {
+  #palco:not([hidden]) {
+    position: fixed; z-index: 5; left: 0; right: 0; top: 0; height: var(--palco-altura, 50%);
+    display: grid; grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
+    padding-top: env(safe-area-inset-top); background: var(--interno);
+    overflow: hidden;   /* a entrada em escala não pode passar da borda da tela */
+  }
+  #palco.foto { background: var(--bg); }
+  /* a figura que está no palco não se repete no cartão */
+  .figuras .no-palco { display: none; }
+  .figuras:not(:has(> :not(.no-palco))) { display: none; }
+}
+#palco .palco-quadro { grid-row: 1; grid-column: 1; height: 100%; border-radius: 0; }
+#palco .palco-quadro:focus-visible { outline-offset: -5px; }
+#palco .palco-quadro .mapinha-svg { width: 100%; height: 100%; max-height: none; border-radius: 0; }   /* contain: o viewBox centra */
+/* a legenda e o crédito ficam abaixo da foto, sem cobrir o que ela mostra */
+#palco.foto .palco-rodape { background: var(--bg); padding-top: 8px; }
+#palco.foto .palco-quadro img { display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 0; }
+/* faixa de baixo: letra pequena sobre um degradê escuro; no mapa ela fica abaixo do desenho, sem cobrir nomes */
+.palco-rodape {
+  grid-row: 2; grid-column: 1; z-index: 1; display: grid; gap: 2px; padding: 14px 12px 8px;
+  font-size: 0.75rem; line-height: 1rem; color: var(--text-2);
+  background: linear-gradient(to bottom, rgba(5, 7, 12, 0), rgba(5, 7, 12, 0.88) 45%);
+}
+.palco-linhas { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.palco-linhas li { display: flex; align-items: center; gap: 6px; }
+.palco-linhas .amostra-linha { width: 24px; height: 8px; flex: 0 0 auto; border-radius: 0; }
+.palco-escala { display: flex; align-items: center; gap: 6px; }
+.palco-barra { display: inline-block; height: 6px; border: 1.5px solid var(--text-2); border-top: 0; }
+.palco-escala .mapa-credito { margin-left: auto; color: var(--muted); font-size: 0.6875rem; }
+.palco-rodape .foto-credito { color: var(--muted); }
+.palco-rodape a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.palco-alternar {
+  /* no canto de baixo da figura, acima da faixa: o alto dos mapas é onde as rotas chegam */
+  grid-row: 1; grid-column: 1; align-self: end; justify-self: end; z-index: 2; margin: 0 8px 8px 0;
+  min-height: var(--alvo); padding: 0 12px; font-size: 0.875rem; background: var(--panel-solid);
+}
+/* vendo o globo: só o botão fica, e o toque passa para o globo */
+#palco.vendo-globo { background: transparent; pointer-events: none; }
+#palco.vendo-globo .palco-quadro, #palco.vendo-globo .palco-rodape { visibility: hidden; }
+#palco .palco-alternar { pointer-events: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  /* chega perto: entra com a opacidade e uma leve redução de escala, depois do voo da câmera */
+  #palco:not([hidden]) { animation: surgir 350ms ease-out; }
+  #palco:not([hidden]) .palco-quadro { animation: chegar 350ms ease-out; transform-origin: 50% 50%; }
+  @keyframes surgir { from { opacity: 0; } }
+  @keyframes chegar { from { transform: scale(1.06); } }
+}
+/* camada ampliada: por cima de tudo, com "Fechar" sempre à vista */
+.ampliado {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 12px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom)); background: rgba(5, 7, 12, 0.9);
+}
+.ampliado-caixa {
+  width: min(100%, 980px); max-height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 12px;
+  background: var(--panel-solid); border: 1px solid var(--border); border-radius: var(--raio);
+}
+.ampliado-conteudo { min-height: 0; overflow: auto; display: grid; place-items: center; }
+.ampliado-conteudo svg, .ampliado-conteudo img { display: block; width: 100%; height: auto; max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); object-fit: contain; }
+.ampliado-caixa > button { align-self: flex-end; flex: 0 0 auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .ampliado { animation: aparecer 150ms ease-out; }
+  @keyframes aparecer { from { opacity: 0; } }
+}
+
 /* lista de pontos do globo: só aparece com o foco do teclado, no alto da tela */
 #marcadores:focus-within {
   position: fixed; z-index: 30; top: 8px; left: 8px; right: 8px; max-height: 40vh; overflow-y: auto;

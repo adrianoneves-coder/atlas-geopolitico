@@ -1,0 +1,57 @@
+{
+  "Sunda": {
+    "nome": "Estreito de Sunda",
+    "lat": -5.9703,
+    "lng": 105.7697,
+    "fonte": {
+      "texto": "Wikidata: Estreito de Sunda (Q192790), coordenadas (P625)",
+      "url": "https://www.wikidata.org/wiki/Q192790",
+      "lidoEm": "2026-12-16",
+      "licenca": "CC0"
+    }
+  },
+  "Lombok": {
+    "nome": "Estreito de Lombok",
+    "lat": -8.5,
+    "lng": 115.8333,
+    "fonte": {
+      "texto": "Wikidata: Estreito de Lombok (Q745025), coordenadas (P625)",
+      "url": "https://www.wikidata.org/wiki/Q745025",
+      "lidoEm": "2026-12-16",
+      "licenca": "CC0"
+    }
+  },
+  "Singapura": {
+    "nome": "Singapura",
+    "lat": 1.3,
+    "lng": 103.8,
+    "fonte": {
+      "texto": "Wikidata: Singapura (Q334), coordenadas (P625)",
+      "url": "https://www.wikidata.org/wiki/Q334",
+      "lidoEm": "2026-12-16",
+      "licenca": "CC0"
+    }
+  },
+  "Estreito de Singapura": {
+    "nome": "Estreito de Singapura",
+    "lat": 1.22,
+    "lng": 103.92,
+    "fonte": {
+      "texto": "Wikidata: Estreito de Singapura (Q205655), coordenadas (P625)",
+      "url": "https://www.wikidata.org/wiki/Q205655",
+      "lidoEm": "2026-12-16",
+      "licenca": "CC0"
+    }
+  },
+  "Canal Phillips": {
+    "nome": "Canal Phillips",
+    "lat": 1.0833,
+    "lng": 103.7,
+    "fonte": {
+      "texto": "Wikidata: Canal Phillips (Q11816200), coordenadas (P625)",
+      "url": "https://www.wikidata.org/wiki/Q11816200",
+      "lidoEm": "2026-12-16",
+      "licenca": "CC0"
+    }
+  }
+}

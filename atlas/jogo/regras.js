@@ -13,6 +13,9 @@
  *     "fim": { "aprendeu": "...", "ressalva": "...", "convite": "..." } }
  *   "demonstracao": true (opcional) marca o roteiro de demonstração: fora das trilhas, só em localhost, fora do
  *   progresso (missao.js).
+ *   "modelo": true (opcional) marca a missão modelo: um formato novo em teste. Fica na lista "modelos" do
+ *   index.json (não numa trilha), abre por #missao=<id> sempre e não conta para o progresso (contaParaProgresso).
+ *   Um roteiro não pode ser "demonstracao" e "modelo" ao mesmo tempo.
  *
  *   Passo de história:
  *     { "tipo": "historia", "id": "quem-tem", "titulo": "Quem tem",            (titulo é opcional)
@@ -83,6 +86,30 @@
  *     A afirmação e as legendas da pista não podem ter os marcadores {valor}, {razao} nem {conta}: um número
  *     ali decidiria a resposta antes da hora.
  *
+ *   Lugares, linhas, mapinha e foto (opcionais; formato da missão modelo):
+ *     "lugares"    [ "Malaca", { "nome": "Singapura", "lado": "cima" }, { "nome": "Canal Phillips", "so": "mapa" } ]
+ *                  o que o passo marca no globo e no mapinha, com o nome escrito ao lado. Valem as chaves de
+ *                  atlas/jogo/lugares.json (posição com fonte pública) e os nomes de ATLAS.gargalos. "lado"
+ *                  (direita, esquerda, cima ou baixo; padrão direita) diz de que lado do ponto vai o nome.
+ *                  "so": "mapa" deixa o lugar só no mapinha (detalhe que o contorno do globo não mostra); o passo
+ *                  precisa ter mapinha. Em história, aparecem quando ela abre; em desafio, só junto com a
+ *                  explicação, depois da resposta (antes, entregariam a resposta). Na explicação do desafio "ponto",
+ *                  os nomes do desafio no globo dão lugar aos lugares, e o globo enquadra os lugares (altitude de
+ *                  pelo menos 1,1); nos outros desafios a câmera continua onde o desafio a deixou.
+ *     "linhas"     [ { "pontos": ["Ormuz", [24.2, 58.8], "Malaca"], "estilo": "cheia", "legenda": "rota por Malaca" } ]
+ *                  rotas desenhadas no globo e no mapinha, na mesma hora que os lugares (no desafio "rota", elas
+ *                  substituem na explicação a reta entre os pontos do caminho). Cada ponto é [lat, lng]
+ *                  ou o nome de um lugar (acima); pelo menos dois pontos. "estilo": "cheia" ou "tracejada".
+ *                  "legenda" (opcional, texto sem algarismo) entra na legenda e no texto alternativo do mapinha.
+ *                  Linha é rota possível, não o caminho de cada navio: quem mostra diz isso em texto.
+ *     "mapinha"    (história) e "mapinhaExplicacao" (desafio): o id de um mapa de atlas/jogo/mapas/ (gerado por
+ *                  atlas/tools/recortar-mapa.mjs). O mapa sai com os lugares e as linhas do passo: no computador,
+ *                  dentro do cartão; no celular em pé, no palco, por cima da parte do globo que fica acima da doca.
+ *     "imagem"     (só história) { "arquivo": "img/lugares/x.jpg", "alt": "...", "legenda": "...",
+ *                  "credito": "...", "url": "https://..." }: foto de perto, com legenda e crédito; url é a página
+ *                  de origem da foto. Todos os campos são obrigatórios. No celular em pé, ela vai para o palco,
+ *                  como o mapinha (com os dois no mesmo passo, a foto vai ao palco e o mapinha fica no cartão).
+ *
  *   Em qualquer passo:
  *     "camera"     para onde o globo vai.
  *     "fontes"     fato que NÃO está nos dados do Atlas (geografia de um estreito, por exemplo) só entra com a
@@ -116,12 +143,20 @@
  *     maior(campo), menor(campo)   o país com o maior ou o menor valor do campo (sem empate).
  *
  * API
- *   preparar(roteiro, ATLAS, { hoje })  -> { problemas: [texto], avisos: [texto], missao }   missao pronta para
- *                                tocar (textos resolvidos, respostas calculadas), ou null se houver problema.
- *                                hoje (AAAA-MM-DD, opcional): recusa fonte com data de leitura depois dela.
+ *   preparar(roteiro, ATLAS, { hoje, lugares, mapas, imagens })  -> { problemas: [texto], avisos: [texto], missao }
+ *                                missao pronta para tocar (textos resolvidos, respostas calculadas), ou null se
+ *                                houver problema. hoje (AAAA-MM-DD, opcional): recusa fonte com data de leitura
+ *                                depois dela. lugares: o conteúdo de lugares.json (sem ele, só os gargalos valem).
+ *                                mapas e imagens (opcionais): ids de mapa e arquivos de imagem que existem; sem eles
+ *                                (na página), só o formato é conferido.
+ *   validarLugares(lugares, ATLAS) -> [problemas] do lugares.json
+ *   contaParaProgresso(missao)   -> false para a demonstração e a missão modelo
+ *   modeloDoIndice(indice, id)   -> a entrada de "modelos" do index.json com esse id, ou null
  *   validarMissao(roteiro, ATLAS) -> [problemas]
  *   validarIndice(indice, roteiros) -> [problemas]      roteiros: { id: roteiro } dos arquivos que existem;
- *                                sem roteiros (na página), confere só o formato do index
+ *                                sem roteiros (na página), confere só o formato do index. O index pode ter, ao
+ *                                lado de "trilhas", a lista "modelos": [{ "id", "titulo", "resumo" }] das missões
+ *                                modelo (roteiro com "modelo": true, título e resumo iguais aos do roteiro).
  *   avaliarRegra(regra, ATLAS)   -> { passam, naoPassam, semDado } (listas de códigos de país) ou null
  *   avaliarDesafio(passo, ATLAS) -> { certas, erradas, semDado } ou null
  *                                rota: certas é o caminho (na ordem), erradas os pontos fora dele, semDado os
@@ -152,15 +187,20 @@
   const TIPOS = ['historia', 'pais', 'ponto', 'maior', 'rota', 'afirmacao'];
   const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   const CHAVES = {
-    missao: ['id', 'trilha', 'ordem', 'titulo', 'resumo', 'passos', 'fim', 'demonstracao'],
+    missao: ['id', 'trilha', 'ordem', 'titulo', 'resumo', 'passos', 'fim', 'demonstracao', 'modelo'],
     fim: ['aprendeu', 'ressalva', 'convite'],
-    historia: ['tipo', 'id', 'titulo', 'texto', 'camera', 'pintar', 'fontes', 'premissas'],
+    historia: ['tipo', 'id', 'titulo', 'texto', 'camera', 'pintar', 'fontes', 'premissas', 'lugares', 'linhas', 'mapinha', 'imagem'],
     pais: ['tipo', 'id', 'enunciado', 'explicacao', 'regra', 'pista', 'camera', 'fontes', 'premissas'],
     ponto: ['tipo', 'id', 'enunciado', 'explicacao', 'marcadores', 'certo', 'camera', 'fontes', 'premissas'],
     maior: ['tipo', 'id', 'enunciado', 'explicacao', 'paises', 'campo', 'pede', 'camera', 'fontes', 'premissas'],
     rota: ['tipo', 'id', 'enunciado', 'explicacao', 'origem', 'destino', 'pontos', 'caminho', 'camera', 'fontes', 'premissas'],
     afirmacao: ['tipo', 'id', 'afirmacao', 'explicacao', 'regra', 'pintar', 'camera', 'fontes', 'premissas'],
   };
+  // lugares, linhas e o mapinha da explicação valem em todo desafio
+  for (const t of ['pais', 'ponto', 'maior', 'rota', 'afirmacao']) CHAVES[t].push('lugares', 'linhas', 'mapinhaExplicacao');
+  const LADOS = ['direita', 'esquerda', 'cima', 'baixo'];
+  const ESTILOS = ['cheia', 'tracejada'];
+  const ARQUIVO_IMAGEM = /^img\/lugares\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:jpg|jpeg|png|webp)$/;
   const CHAVES_AFIRMACAO = ['pais', 'campo', 'op', 'valor', 'n', 'outro', 'outroCampo', 'conta', 'outraConta'];
 
   const num = v => typeof v === 'number' && Number.isFinite(v);
@@ -279,6 +319,43 @@
     const achadas = fontesDe(ATLAS).filter(f => f.o.includes(FONTE_MARCADORES));
     return achadas.length === 1 ? comoFonte(achadas[0]) : null;
   };
+
+  /* ------------------------------------------------------------ lugares (lugares.json e gargalos) */
+  const dataIso = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  const urlValida = s => texto(s) && /^https?:\/\/[^\s/]+\.[^\s]+$/.test(s);
+  // Problemas do lugares.json: { chave: { nome, lat, lng, fonte: { texto, url, lidoEm, licenca } } }.
+  function validarLugares(lugares, ATLAS) {
+    if (!objeto(lugares)) return ['lugares.json precisa ser um objeto { chave: lugar }'];
+    const l = [], gargalos = new Set(gargalosDe(ATLAS).map(g => g.nome));
+    for (const [chave, x] of Object.entries(lugares)) {
+      const onde = `lugares.json, "${chave}"`;
+      if (!texto(chave)) { l.push('lugares.json: chave vazia'); continue; }
+      if (gargalos.has(chave)) l.push(`${onde}: o nome já é de um ponto de ATLAS.gargalos (use o ponto, não repita)`);
+      if (!objeto(x)) { l.push(`${onde}: precisa ser um objeto com "nome", "lat", "lng" e "fonte"`); continue; }
+      for (const k of Object.keys(x)) if (!['nome', 'lat', 'lng', 'fonte'].includes(k)) l.push(`${onde}: chave desconhecida: "${k}"`);
+      if (!texto(x.nome)) l.push(`${onde}: falta o "nome" a mostrar`);
+      if (!num(x.lat) || Math.abs(x.lat) > 90 || !num(x.lng) || Math.abs(x.lng) > 180) l.push(`${onde}: "lat" e "lng" precisam ser números válidos`);
+      const f = x.fonte;
+      if (!objeto(f)) { l.push(`${onde}: falta a "fonte" da posição`); continue; }
+      for (const k of Object.keys(f)) if (!['texto', 'url', 'lidoEm', 'licenca'].includes(k)) l.push(`${onde}, fonte: chave desconhecida: "${k}"`);
+      if (!texto(f.texto)) l.push(`${onde}, fonte: falta o "texto"`);
+      if (!urlValida(f.url)) l.push(`${onde}, fonte: falta o endereço em "url"`);
+      if (!dataIso(f.lidoEm)) l.push(`${onde}, fonte: falta a data de leitura em "lidoEm" (AAAA-MM-DD)`);
+      if (!texto(f.licenca)) l.push(`${onde}, fonte: falta a "licenca"`);
+    }
+    return l;
+  }
+  // Lugares que um passo pode citar: os de lugares.json que passam na validação e os gargalos (com o nome curto).
+  function lugaresConhecidos(ATLAS, lugares) {
+    const m = new Map();
+    for (const g of gargalosDe(ATLAS)) m.set(g.nome, { chave: g.nome, nome: g.nome, lat: g.lat, lng: g.lng, gargalo: true, fonte: null });
+    if (objeto(lugares)) for (const [chave, x] of Object.entries(lugares)) {
+      if (m.has(chave) || validarLugares({ [chave]: x }, ATLAS).length) continue;
+      m.set(chave, { chave, nome: x.nome, lat: x.lat, lng: x.lng, gargalo: false, fonte: { texto: x.fonte.texto, url: x.fonte.url, lidoEm: x.fonte.lidoEm, licenca: x.fonte.licenca } });
+    }
+    return m;
+  }
+  const contaParaProgresso = missao => !!missao && missao.demonstracao !== true && missao.modelo !== true;
 
   // Países com e sem o dado do campo.
   function leitura(ATLAS, campoId) {
@@ -702,6 +779,75 @@
       if (!Array.isArray(lista)) return erro(onde, '"premissas" precisa ser uma lista de textos');
       for (const p of lista) { const m = problemaDaPremissa(p, ATLAS); if (m) erro(onde, m); }
     }
+    // Lugares, linhas, mapinha e foto (formato no cabeçalho).
+    const conhecidos = lugaresConhecidos(ATLAS, opcoes.lugares);
+    const mapas = Array.isArray(opcoes.mapas) ? opcoes.mapas : null;
+    const imagens = Array.isArray(opcoes.imagens) ? opcoes.imagens : null;
+    const naoExiste = nome => `lugar inexistente: ${JSON.stringify(nome)} (valem as chaves de lugares.json e os pontos de ATLAS.gargalos)`;
+    function lugaresDe(lista, onde) {
+      if (lista == null) return [];
+      if (!Array.isArray(lista) || !lista.length) { erro(onde, '"lugares" precisa ser uma lista com pelo menos um lugar'); return []; }
+      const vistos = new Set(), saida = [];
+      lista.forEach((x, i) => {
+        const item = typeof x === 'string' ? { nome: x } : x;
+        const aqui = `"lugares", item ${i + 1}`;
+        if (!objeto(item) || !texto(item.nome)) return erro(onde, `${aqui}: precisa ser o nome do lugar ou { "nome", "lado", "so" }`);
+        for (const k of Object.keys(item)) if (!['nome', 'lado', 'so'].includes(k)) erro(onde, `${aqui}: chave desconhecida: "${k}"`);
+        if (item.so != null && item.so !== 'mapa') erro(onde, `${aqui}: "so" só aceita "mapa" (ou fica de fora): ${JSON.stringify(item.so)}`);
+        if (item.lado != null && !LADOS.includes(item.lado)) erro(onde, `${aqui}: "lado" desconhecido: ${JSON.stringify(item.lado)} (valem ${LADOS.join(', ')})`);
+        const l = conhecidos.get(item.nome);
+        if (!l) return erro(onde, `${aqui}: ${naoExiste(item.nome)}`);
+        if (vistos.has(item.nome)) return erro(onde, `${aqui}: lugar repetido: ${JSON.stringify(item.nome)}`);
+        vistos.add(item.nome);
+        saida.push({ ...l, fonte: l.fonte && { ...l.fonte }, lado: LADOS.includes(item.lado) ? item.lado : 'direita', ...(item.so === 'mapa' ? { so: 'mapa' } : {}) });
+      });
+      return saida;
+    }
+    function linhasDe(lista, onde, numeros) {
+      if (lista == null) return [];
+      if (!Array.isArray(lista) || !lista.length) { erro(onde, '"linhas" precisa ser uma lista com pelo menos uma linha'); return []; }
+      const saida = [];
+      lista.forEach((x, i) => {
+        const aqui = `"linhas", linha ${i + 1}`;
+        if (!objeto(x)) return erro(onde, `${aqui}: precisa ser um objeto com "pontos" e "estilo"`);
+        for (const k of Object.keys(x)) if (!['pontos', 'estilo', 'legenda'].includes(k)) erro(onde, `${aqui}: chave desconhecida: "${k}"`);
+        let ok = true;
+        if (!ESTILOS.includes(x.estilo)) { erro(onde, `${aqui}: estilo desconhecido: ${JSON.stringify(x.estilo)} (valem ${ESTILOS.join(' e ')})`); ok = false; }
+        if (!Array.isArray(x.pontos) || x.pontos.length < 2) { erro(onde, `${aqui}: a linha precisa de pelo menos dois pontos`); return; }
+        const pontos = x.pontos.map((p, k) => {
+          if (typeof p === 'string') {
+            const l = conhecidos.get(p);
+            if (!l) { erro(onde, `${aqui}, ponto ${k + 1}: ${naoExiste(p)}`); return null; }
+            return { lat: l.lat, lng: l.lng };
+          }
+          if (Array.isArray(p) && p.length === 2 && num(p[0]) && num(p[1]) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180) return { lat: p[0], lng: p[1] };
+          erro(onde, `${aqui}, ponto ${k + 1}: precisa ser [lat, lng] ou o nome de um lugar`);
+          return null;
+        });
+        const legenda = x.legenda == null ? null : txt(onde, `${aqui}, legenda`, x.legenda, { semResposta: true }, numeros);
+        if (ok && pontos.every(Boolean)) saida.push({ pontos, estilo: x.estilo, legenda });
+      });
+      return saida;
+    }
+    function mapinhaDe(id, onde, nome) {
+      if (id == null) return null;
+      if (!texto(id) || !ID.test(id)) { erro(onde, `"${nome}" precisa ser o id de um mapa de atlas/jogo/mapas/ (letras minúsculas, números e hífen)`); return null; }
+      if (mapas && !mapas.includes(id)) { erro(onde, `"${nome}": mapa inexistente: ${JSON.stringify(id)} (os mapas saem de atlas/tools/recortar-mapa.mjs)`); return null; }
+      return id;
+    }
+    function imagemDe(img, onde) {
+      if (img == null) return null;
+      if (!objeto(img)) { erro(onde, '"imagem" precisa ser um objeto com "arquivo", "alt", "legenda", "credito" e "url"'); return null; }
+      let ok = true;
+      for (const k of Object.keys(img)) if (!['arquivo', 'alt', 'legenda', 'credito', 'url'].includes(k)) { erro(onde, `"imagem": chave desconhecida: "${k}"`); ok = false; }
+      if (!texto(img.arquivo) || !ARQUIVO_IMAGEM.test(img.arquivo)) { erro(onde, '"imagem": "arquivo" precisa ficar em img/lugares/ (jpg, png ou webp)'); ok = false; }
+      else if (imagens && !imagens.includes(img.arquivo)) { erro(onde, `"imagem": arquivo inexistente: ${img.arquivo}`); ok = false; }
+      if (!texto(img.alt)) { erro(onde, 'a imagem está sem o texto alternativo em "alt"'); ok = false; }
+      if (!texto(img.legenda)) { erro(onde, 'a imagem está sem "legenda"'); ok = false; }
+      if (!texto(img.credito)) { erro(onde, 'a imagem está sem o crédito em "credito"'); ok = false; }
+      if (!urlValida(img.url)) { erro(onde, 'a imagem está sem a fonte: falta a página de origem em "url"'); ok = false; }
+      return ok ? { arquivo: img.arquivo, alt: img.alt, legenda: img.legenda, credito: img.credito, url: img.url } : null;
+    }
     // Regra de pintura (história: dois tons) ou de pista (desafio: destaque). Devolve quem passa e as legendas.
     function pinturaDe(spec, onde, nome, numeros) {
       if (!objeto(spec)) { erro(onde, `"${nome}" precisa ser um objeto com a regra e a legenda`); return null; }
@@ -730,6 +876,8 @@
     for (const k of ['id', 'trilha']) if (!texto(roteiro[k]) || !ID.test(roteiro[k])) erro('', `"${k}" ausente ou fora do formato (letras minúsculas, números e hífen)`);
     if (!Number.isInteger(roteiro.ordem) || roteiro.ordem < 1) erro('', '"ordem" precisa ser um número inteiro, a partir de 1');
     if (roteiro.demonstracao != null && roteiro.demonstracao !== true) erro('', '"demonstracao" só aceita true (ou fica de fora)');
+    if (roteiro.modelo != null && roteiro.modelo !== true) erro('', '"modelo" só aceita true (ou fica de fora)');
+    if (roteiro.modelo === true && roteiro.demonstracao === true) erro('', 'o roteiro não pode ser "demonstracao" e "modelo" ao mesmo tempo');
     const numerosDoTopo = [];
     const titulo = txt('', 'titulo', roteiro.titulo, { semResposta: true }, numerosDoTopo);
     const resumo = txt('', 'resumo', roteiro.resumo, { semResposta: true }, numerosDoTopo);
@@ -748,7 +896,13 @@
       else if (ids.has(passo.id)) erro(onde, `"id" repetido na missão: ${passo.id}`);
       else ids.add(passo.id);
       const numeros = [];
-      const comum = { tipo, id: passo.id, camera: cameraDe(passo.camera, onde) };
+      const comum = { tipo, id: passo.id, camera: cameraDe(passo.camera, onde),
+        lugares: lugaresDe(passo.lugares, onde), linhas: linhasDe(passo.linhas, onde, numeros) };
+      if (tipo === 'historia') { comum.mapinha = mapinhaDe(passo.mapinha, onde, 'mapinha'); comum.imagem = imagemDe(passo.imagem, onde); }
+      else comum.mapinha = mapinhaDe(passo.mapinhaExplicacao, onde, 'mapinhaExplicacao');
+      // lugar "so": "mapa" precisa de um mapinha no passo (no globo ele não aparece)
+      const soNoMapa = comum.lugares.filter(l => l.so === 'mapa').map(l => l.chave);
+      if (soNoMapa.length && passo[tipo === 'historia' ? 'mapinha' : 'mapinhaExplicacao'] == null) erro(onde, `lugar só no mapa sem mapinha no passo: ${soNoMapa.join(', ')}`);
       premissasDe(passo.premissas, onde);
 
       if (tipo === 'historia') {
@@ -927,7 +1081,7 @@
     }
 
     if (problemas.length) return sair();
-    return { problemas, avisos, missao: { id: roteiro.id, trilha: roteiro.trilha, ordem: roteiro.ordem, titulo, resumo, passos, fim, historias, desafios, demonstracao: roteiro.demonstracao === true } };
+    return { problemas, avisos, missao: { id: roteiro.id, trilha: roteiro.trilha, ordem: roteiro.ordem, titulo, resumo, passos, fim, historias, desafios, demonstracao: roteiro.demonstracao === true, modelo: roteiro.modelo === true } };
   }
 
   const validarMissao = (roteiro, ATLAS, opcoes) => preparar(roteiro, ATLAS, opcoes).problemas;
@@ -962,6 +1116,7 @@
           if (!existe) return l.push(`${aqui}: marcada como pronta, mas não há o roteiro ${m.id}.json`);
           if (!objeto(r)) return;   // roteiro ilegível: o problema já foi dito por quem leu o arquivo
           if (r.demonstracao === true) l.push(`${aqui}: o roteiro ${m.id}.json é de demonstração e não entra em trilha`);
+          if (r.modelo === true) l.push(`${aqui}: o roteiro ${m.id}.json é de missão modelo: fica em "modelos", não em trilha`);
           if (r.id !== m.id) l.push(`${aqui}: o roteiro ${m.id}.json traz outro "id" (${JSON.stringify(r.id)})`);
           if (r.trilha !== t.id) l.push(`${aqui}: o roteiro diz trilha ${JSON.stringify(r.trilha)}, e o index, ${JSON.stringify(t.id)}`);
           if (r.ordem !== k + 1) l.push(`${aqui}: o roteiro diz ordem ${JSON.stringify(r.ordem)}, e a posição no index é ${k + 1}`);
@@ -970,9 +1125,42 @@
         } else if (existe) l.push(`${aqui}: existe o roteiro ${m.id}.json, mas a missão não está marcada como pronta`);
       });
     });
+    // missões modelo: fora das trilhas, numa lista própria
+    const modelos = new Set();
+    if (indice.modelos != null) {
+      if (!Array.isArray(indice.modelos)) l.push('index.json: "modelos" precisa ser uma lista');
+      else indice.modelos.forEach((m, k) => {
+        const aqui = `index.json, modelo ${k + 1}`;
+        if (!objeto(m)) return l.push(`${aqui}: precisa ser um objeto`);
+        for (const c of Object.keys(m)) if (!['id', 'titulo', 'resumo'].includes(c)) l.push(`${aqui}: chave desconhecida: "${c}"`);
+        if (!texto(m.id) || !ID.test(m.id)) return l.push(`${aqui}: "id" ausente ou fora do formato`);
+        if (missoes.has(m.id) || modelos.has(m.id)) return l.push(`${aqui}: "id" repetido: ${m.id}`);
+        modelos.add(m.id);
+        if (!texto(m.titulo)) l.push(`${aqui}: falta o "titulo"`);
+        if (!texto(m.resumo)) l.push(`${aqui}: falta o "resumo"`);
+        if (!roteiros) return;
+        if (!Object.prototype.hasOwnProperty.call(roteiros, m.id)) return l.push(`${aqui}: não há o roteiro ${m.id}.json`);
+        const r = roteiros[m.id];
+        if (!objeto(r)) return;
+        if (r.modelo !== true) l.push(`${aqui}: o roteiro ${m.id}.json não está marcado com "modelo": true`);
+        if (r.id !== m.id) l.push(`${aqui}: o roteiro ${m.id}.json traz outro "id" (${JSON.stringify(r.id)})`);
+        if (r.titulo !== m.titulo) l.push(`${aqui}: o título do index é diferente do título do roteiro`);
+        if (texto(m.resumo) && r.resumo !== m.resumo) l.push(`${aqui}: o resumo do index é diferente do resumo do roteiro`);
+      });
+    }
     // o roteiro de demonstração ("demonstracao": true) fica de fora das trilhas de propósito
-    for (const id of Object.keys(roteiros || {})) if (!missoes.has(id) && !(objeto(roteiros[id]) && roteiros[id].demonstracao === true)) l.push(`index.json: o roteiro ${id}.json não está em nenhuma trilha`);
+    for (const id of Object.keys(roteiros || {})) {
+      if (missoes.has(id) || modelos.has(id)) continue;
+      const r = objeto(roteiros[id]) ? roteiros[id] : null;
+      if (r && r.modelo === true) l.push(`index.json: o roteiro ${id}.json é de missão modelo e não está em "modelos"`);
+      else if (!(r && r.demonstracao === true)) l.push(`index.json: o roteiro ${id}.json não está em nenhuma trilha`);
+    }
     return l;
+  }
+  // A entrada de "modelos" com esse id, ou null.
+  function modeloDoIndice(indice, id) {
+    const lista = objeto(indice) && Array.isArray(indice.modelos) ? indice.modelos : [];
+    return lista.find(m => objeto(m) && m.id === id) || null;
   }
 
   // Onde a missão está no index: a trilha, a entrada dela e a próxima da mesma trilha (ou null).
@@ -987,7 +1175,7 @@
 
   const api = Object.freeze({
     CAMPOS, LIMITES, DIFERENCA_MINIMA, CAMINHO,
-    preparar, validarMissao, validarIndice, vizinhas,
+    preparar, validarMissao, validarIndice, vizinhas, modeloDoIndice, validarLugares, contaParaProgresso, LADOS, ESTILOS,
     avaliarRegra, avaliarDesafio, avaliarAfirmacao, acertouRota, acertouAfirmacao, problemasDaRegra, problemaDaPremissa,
     resolverTexto, numeroDe, agruparNumeros, fonteDoCampo, fonteDosMarcadores,
   });
