@@ -89,6 +89,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-35 · Licenças das fontes de dados: o que pode em produto pago — `codex/C-35-licencas-das-fontes.md` — PR 102 mesclado em 2026-12-16 (revisado pela orquestradora: termos de UN Comtrade, SIPRI, V-Dem, Banco Mundial e FRED conferidos nas páginas; FMI e Energy Institute não abriram para ela; o dono autorizou o merge pelo chat: "Sim, pode mesclar")
 - C-36 · Medir o que o Atlas usa do UN Comtrade e do Energy Institute — `codex/C-36-medir-comtrade-e-energia.md` — PR 104 mesclado em 2026-12-16 pelo dono (revisado pela orquestradora, sem achados que bloqueassem: script reproduzido com o mesmo resultado; no cache deste computador a coleta tem 54.537 observações distintas do WITS sem a família de produtos por rota)
 - C-37 · Jogo: versões leves das imagens do Rumo — `codex/C-37-imagens-leves-do-guia.md` — PR 106 mesclado em 2026-12-16 pelo dono (revisado pela orquestradora, sem achados: cinco PNG de 128 px com transparência, de 23 a 25 KB)
+- C-39 · Jogo: lugares e imagens de perto para a trilha do petróleo — `codex/C-39-lugares-e-imagens-de-perto.md` — na fila desde 2026-12-16 (PR 110 de fila aprovado pelo dono: "Aprova o PR 110"). Pesquisa: posição de cada lugar citado nas cinco missões e imagens de uso livre de cada um, sem baixar nada.
 
 ## Ideias
 
