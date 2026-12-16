@@ -48,7 +48,11 @@
  *   definirRevisao(fn)    fn() devolve a lista [{ missao, desafio }] que espera revisão agora; usada quando a
  *                    pessoa chega em #revisao sem passar por revisar() (recarga, voltar, avançar).
  *   usarConcluidas(fn)    fn() devolve os ids das missões concluídas (Set ou lista). O cartão de Hoje mostra a
- *                    próxima não concluída, e Trilhas marca as concluídas. Chamar de novo redesenha os dois.
+ *                    próxima não concluída (ou, com a trilha toda feita, oferece jogar de novo). Trilhas mostra,
+ *                    na ordem: as concluídas ("✓ concluída", jogáveis de novo), a primeira não concluída como a
+ *                    próxima e as seguintes fechadas (cadeado e "Abre depois da missão N", sem botão). A primeira
+ *                    da trilha nunca fecha. Missão fechada aberta pelo endereço (#missao=<id>) mostra qual fazer
+ *                    antes, com um botão que leva a ela. Chamar de novo redesenha os dois.
  *   redesenharEntradas()  redesenha o cartão de Hoje e a lista de Trilhas (depois que o progresso mudou).
  *   desafiosProntos()     Promise de { idDaMissao: [ids dos desafios] | null } das missões prontas do índice
  *                    (null: o roteiro não carregou agora). Para o progresso tirar da fila o que sumiu.
@@ -155,10 +159,30 @@
     try { const c = concluidasDe(); return c instanceof Set ? c : new Set(Array.isArray(c) ? c : []); }
     catch (e) { console.error(e); return new Set(); }
   }
+  // Situação de cada missão na trilha: 'feita' (concluída, joga de novo), 'aberta' (dá para jogar), 'fechada' (abre
+  // depois da anterior) ou 'preparo' (sem roteiro pronto). A primeira da trilha nunca fecha; as outras abrem quando a
+  // anterior foi concluída. Missão já concluída continua aberta, mesmo que a anterior tenha saído do progresso.
+  function situacoes(trilha, feitas) {
+    const lista = Array.isArray(trilha.missoes) ? trilha.missoes : [];
+    return lista.map((m, k) => {
+      if (!m.pronta) return 'preparo';
+      if (feitas.has(m.id)) return 'feita';
+      return k === 0 || feitas.has(lista[k - 1].id) ? 'aberta' : 'fechada';
+    });
+  }
+  // Missão fechada: a anterior (que abre esta) e a que dá para jogar agora (a primeira aberta antes dela), cada uma
+  // { missao, n } ou null. null quando a missão não está fechada.
+  function fechadaPor(trilha, id, feitas) {
+    const s = situacoes(trilha, feitas), k = trilha.missoes.findIndex(m => m.id === id);
+    if (k < 0 || s[k] !== 'fechada') return null;
+    const j = s.slice(0, k).indexOf('aberta');
+    return { anterior: { missao: trilha.missoes[k - 1], n: k }, agora: j >= 0 ? { missao: trilha.missoes[j], n: j + 1 } : null, n: k + 1 };
+  }
   function desenharEntradas() {
     if (!indice) return;
     const trilhas = indice.trilhas, feitas = concluidas();
-    // Hoje: a primeira missão pronta ainda não concluída; com todas as prontas feitas, a próxima em preparo
+    // Hoje: a primeira missão pronta ainda não concluída; com todas as prontas feitas, a próxima em preparo ou, sem
+    // nenhuma em preparo, o aviso de trilha terminada (a tela de fim de trilha é outra)
     const P = window.AtlasJogoProgresso;
     const { proxima, emPreparo, primeira } = P ? P.proximaMissao(indice, feitas) : { proxima: null, emPreparo: null, primeira: null };
     const botao = $('#hoje-missao-comecar');
@@ -171,29 +195,40 @@
       botao.onclick = () => abrir(proxima.missao.id);
       $('#hoje-missao').hidden = false;
     } else if (primeira) {
-      $('#hoje-missao-titulo').textContent = 'Você fez todas as missões prontas';
-      $('#hoje-missao-resumo').textContent = emPreparo
-        ? `A próxima, Missão ${emPreparo.n} · ${emPreparo.missao.titulo}, ainda está em preparo.`
-        : 'As próximas missões ainda estão em preparo.';
-      $('#hoje-missao-miudo').textContent = `Enquanto isso, dá para jogar de novo a Missão ${primeira.n} · ${primeira.missao.titulo}.`;
+      if (emPreparo) {
+        $('#hoje-missao-titulo').textContent = 'Você fez todas as missões prontas';
+        $('#hoje-missao-resumo').textContent = `A próxima, Missão ${emPreparo.n} · ${emPreparo.missao.titulo}, ainda está em preparo.`;
+        $('#hoje-missao-miudo').textContent = `Enquanto isso, dá para jogar de novo a Missão ${primeira.n} · ${primeira.missao.titulo}.`;
+      } else {
+        const t = primeira.trilha, n = Array.isArray(t.missoes) ? t.missoes.length : 0;
+        $('#hoje-missao-titulo').textContent = `Trilha concluída: ${t.titulo}`;
+        $('#hoje-missao-resumo').textContent = `Você terminou as ${plural(n, 'missão', 'missões')} da trilha.`;
+        $('#hoje-missao-miudo').textContent = `Dá para jogar de novo, a começar pela Missão ${primeira.n} · ${primeira.missao.titulo}. As outras estão em Trilhas.`;
+      }
       botao.textContent = 'Jogar de novo';
       botao.setAttribute('aria-label', `Jogar de novo a missão ${primeira.n}: ${primeira.missao.titulo}`);
       botao.onclick = () => abrir(primeira.missao.id);
       $('#hoje-missao').hidden = false;
     } else $('#hoje-missao').hidden = true;
-    $('#trilhas-lista').replaceChildren(...trilhas.map(t => el('section', { class: 'trilha' },
-      el('h3', { text: t.titulo }),
-      t.resumo && el('p', { text: t.resumo }),
-      el('ol', { class: 'trilha-missoes' }, t.missoes.map((m, k) => {
-        const feita = !!m.pronta && feitas.has(m.id);
-        return el('li', null,
-          el('span', { class: 'nome', text: `${k + 1}. ${m.titulo}` }),
-          feita && el('span', { class: 'preparo', text: '✓ concluída' }),
-          m.pronta
-            ? el('button', { type: 'button', class: feita ? null : 'primario', text: feita ? 'Jogar de novo' : 'Jogar',
-              'aria-label': `${feita ? 'Jogar de novo' : 'Jogar'} a missão ${k + 1}: ${m.titulo}`, onclick: () => abrir(m.id) })
-            : el('span', { class: 'preparo', text: 'em preparo' }));
-      })))));
+    $('#trilhas-lista').replaceChildren(...trilhas.map(t => {
+      const s = situacoes(t, feitas), proximaAqui = s.indexOf('aberta');
+      return el('section', { class: 'trilha' },
+        el('h3', { text: t.titulo }),
+        t.resumo && el('p', { text: t.resumo }),
+        el('ol', { class: 'trilha-missoes' }, t.missoes.map((m, k) => {
+          const nome = el('span', { class: 'nome', text: `${k + 1}. ${m.titulo}` });
+          if (s[k] === 'preparo') return el('li', null, nome, el('span', { class: 'preparo', text: 'em preparo' }));
+          // fechada: texto e cadeado (não só cor), sem botão: não abre por toque
+          if (s[k] === 'fechada') return el('li', { class: 'fechada' }, nome,
+            el('span', { class: 'preparo' }, el('span', { 'aria-hidden': 'true', text: '🔒 ' }), `Abre depois da missão ${k}`));
+          const feita = s[k] === 'feita', ehProxima = k === proximaAqui;
+          return el('li', ehProxima ? { class: 'proxima' } : null, nome,
+            feita && el('span', { class: 'preparo', text: '✓ concluída' }),
+            ehProxima && el('span', { class: 'preparo', text: 'próxima' }),
+            el('button', { type: 'button', class: ehProxima ? 'primario' : null, text: feita ? 'Jogar de novo' : 'Jogar',
+              'aria-label': `${feita ? 'Jogar de novo' : 'Jogar'} a missão ${k + 1}${ehProxima ? ', a próxima' : ''}: ${m.titulo}`, onclick: () => abrir(m.id) }));
+        })));
+    }));
   }
   function usarConcluidas(fn) {
     if (typeof fn !== 'function') throw new TypeError('Informe uma função.');
@@ -268,6 +303,9 @@
         if (!missao.demonstracao) return falhar('inexistente');
       } else {
         if (!v.missao.pronta) return falhar('preparo');
+        // fechada (a anterior ainda não foi concluída): pelo endereço direto, diz qual fazer antes
+        const fecho = fechadaPor(v.trilha, id, concluidas());
+        if (fecho) return mostrarFechada(v.missao, fecho);
         [missao] = await Promise.all([carregarMissao(id), mapaPronto()]);
       }
     } catch (e) {
@@ -276,6 +314,24 @@
     }
     if (minha !== vez) return;
     try { comecar(missao); } catch (e) { falhar('defeito', e); }   // defeito ao montar o primeiro passo: aviso, não tela parada
+  }
+
+  // Missão fechada aberta pelo endereço: o que fazer antes e um botão que leva à missão que dá para jogar agora.
+  function mostrarFechada(m, fecho) {
+    const { anterior, agora } = fecho;
+    $('#t-missao').textContent = `Missão ${fecho.n} · ${m.titulo}`;
+    $('#missao-progresso').textContent = '';   // sem partida: o rótulo da missão anterior não vale aqui
+    document.title = `${m.titulo} · Atlas · Jogo`;
+    const texto = `Esta missão ainda está fechada. Ela abre quando você concluir a Missão ${anterior.n} · ${anterior.missao.titulo}.`;
+    const falta = agora && agora.n !== anterior.n ? `As missões da trilha abrem em ordem. A primeira que falta é a Missão ${agora.n} · ${agora.missao.titulo}.` : null;
+    trocarCorpo(el('div', { class: 'passo', tabindex: '-1' },
+      el('p', { class: 'fechada-aviso' }, el('span', { 'aria-hidden': 'true', text: '🔒 ' }), texto),
+      falta && el('p', { text: falta }),
+      el('div', { class: 'acoes' },
+        agora && el('button', { type: 'button', class: 'primario', text: `Jogar a missão ${agora.n}`,
+          'aria-label': `Jogar a missão ${agora.n}: ${agora.missao.titulo}`, onclick: firme(() => abrir(agora.missao.id)) }),
+        el('button', { type: 'button', class: agora ? null : 'primario', text: 'Voltar para Hoje', onclick: firme(() => sair()) }))),
+    [texto, falta].filter(Boolean).join(' '));
   }
 
   function comecar(missao) {

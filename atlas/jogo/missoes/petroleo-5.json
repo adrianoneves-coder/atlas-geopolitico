@@ -1,0 +1,162 @@
+{
+  "id": "petroleo-5",
+  "trilha": "petroleo",
+  "ordem": 5,
+  "titulo": "E o Brasil?",
+  "resumo": "O Brasil produz mais petróleo do que consome e ainda compra combustível de fora. Veja como as duas coisas cabem juntas.",
+  "passos": [
+    {
+      "tipo": "historia",
+      "id": "sai-e-entra",
+      "titulo": "Petróleo que sai, combustível que entra",
+      "texto": [
+        "O Brasil produz {valor:BR:en.oil.p} de petróleo por ano e consome {valor:BR:en.oil.c}. Sobra petróleo para vender: em 2024, a China foi o maior destino, com 44% do volume exportado.",
+        "No mesmo ano, o Brasil comprou diesel e gasolina de fora. A gasolina chegou ainda sem a mistura de etanol."
+      ],
+      "camera": {
+        "pais": "BR",
+        "altitude": 2.2
+      },
+      "premissas": [
+        "BR:en.oil.p > BR:en.oil.c"
+      ],
+      "fontes": [
+        {
+          "texto": "ANP (Agência Nacional do Petróleo): Anuário Estatístico 2025, seção 2, exportação e importação de petróleo e derivados",
+          "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "pais",
+      "id": "dez-maiores",
+      "enunciado": "Toque num dos dez países que mais produzem petróleo, entre os que têm dado no Atlas.",
+      "regra": {
+        "campo": "en.oil.p",
+        "op": "maiores",
+        "n": 10
+      },
+      "camera": {
+        "pais": "BR",
+        "altitude": 3
+      },
+      "explicacao": "No topo da lista: {nome:maior(en.oil.p)}, com {valor:maior(en.oil.p):en.oil.p}. O Brasil produz {valor:BR:en.oil.p}. A lista só conta países com dado recente de produção."
+    },
+    {
+      "tipo": "afirmacao",
+      "id": "brasil-petroleo-e-gas",
+      "afirmacao": "Somando petróleo e gás, o Brasil produz mais do que consome.",
+      "regra": {
+        "pais": "BR",
+        "campo": "en.og",
+        "op": ">",
+        "valor": 1
+      },
+      "pintar": {
+        "campo": "en.og",
+        "op": ">",
+        "valor": 2,
+        "legenda": {
+          "passa": "Produz mais que o dobro do que consome, somando petróleo e gás",
+          "naoPassa": "Produz menos que o dobro do que consome",
+          "semDado": "Sem dado"
+        }
+      },
+      "explicacao": "Somando petróleo e gás, o Brasil produz {valor:BR:en.og}. Sobrar no total não quer dizer sobrar de cada combustível: diesel e gasolina são outra conta.",
+      "premissas": [
+        "BR:en.og > 1"
+      ]
+    },
+    {
+      "tipo": "historia",
+      "id": "do-barril-ao-posto",
+      "titulo": "Do barril ao posto",
+      "texto": [
+        "O petróleo bruto passa por refinarias para virar diesel e gasolina. As refinarias do Brasil não produzem todo o diesel que o país consome, e a projeção oficial é de que continue assim. O resto vem de fora.",
+        "No posto, o preço sente a cotação do petróleo lá fora e o câmbio, mesmo num país que exporta petróleo. E ainda somam-se tributos, a mistura com biocombustível, fretes e as margens de quem distribui e revende."
+      ],
+      "camera": {
+        "pais": "BR",
+        "altitude": 2.2
+      },
+      "fontes": [
+        {
+          "texto": "EPE e Ministério de Minas e Energia: PDE 2036, caderno de refino e infraestrutura de abastecimento, página 35",
+          "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/sntep/publicacoes/plano-decenal-de-expansao-de-energia/pde-2036/cadernos/pde-2036_caderno-de-refino-e-infraestrutura-de-abastecimento.pdf/%40%40download/file#page=35",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "Ministério de Minas e Energia: nota de esclarecimento sobre a prática de preços de mercado para os combustíveis, 2021",
+          "url": "https://www.gov.br/mme/pt-br/assuntos/noticias/nota-de-esclarecimento-sobre-a-pratica-de-precos-de-mercado-para-os-combustiveis-no-brasil",
+          "lidoEm": "2026-12-15"
+        },
+        {
+          "texto": "ANP (Agência Nacional do Petróleo): composição e estruturas de formação dos preços dos combustíveis",
+          "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/composicao-e-estruturas-de-formacao-dos-precos",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "maior",
+      "id": "brasil-mexico",
+      "enunciado": "Quem produz mais petróleo: Brasil ou México?",
+      "paises": [
+        "BR",
+        "MX"
+      ],
+      "campo": "en.oil.p",
+      "pede": "maior",
+      "explicacao": "O Brasil produz {valor:BR:en.oil.p} de petróleo; o México, {valor:MX:en.oil.p}. O Brasil consome {valor:BR:en.oil.c}: produz mais do que consome.",
+      "premissas": [
+        "BR:en.oil.p > MX:en.oil.p",
+        "BR:en.oil.p > BR:en.oil.c"
+      ],
+      "fontes": [
+        {
+          "texto": "ANP (Agência Nacional do Petróleo): Anuário Estatístico 2025, seção 2, exportação e importação de petróleo e derivados",
+          "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "afirmacao",
+      "id": "brasil-saldo",
+      "afirmacao": "O Brasil vende mais combustíveis do que compra, em dinheiro.",
+      "regra": {
+        "pais": "BR",
+        "campo": "comb.saldo",
+        "op": ">",
+        "valor": 0
+      },
+      "pintar": {
+        "campo": "comb.saldo",
+        "op": "<",
+        "valor": -50,
+        "legenda": {
+          "passa": "Compra bem mais do que vende: cinquenta bilhões de dólares ou mais",
+          "naoPassa": "Os outros países com dado",
+          "semDado": "Sem dado"
+        }
+      },
+      "explicacao": "O saldo estimado do Brasil é {valor:BR:comb.saldo}. Dá para vender mais no total e ainda comprar diesel e gasolina: a conta junta todos os combustíveis e produtos relacionados.",
+      "premissas": [
+        "BR:comb.saldo > 0"
+      ],
+      "fontes": [
+        {
+          "texto": "ANP (Agência Nacional do Petróleo): Anuário Estatístico 2025, seção 2, exportação e importação de petróleo e derivados",
+          "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    }
+  ],
+  "fim": {
+    "aprendeu": "O Brasil produz {valor:BR:en.oil.p} de petróleo por ano, consome {valor:BR:en.oil.c} e tem saldo de {valor:BR:comb.saldo} no comércio de combustíveis. Mesmo assim, compra diesel e gasolina de fora, e o preço no posto sente a cotação do petróleo lá fora e o câmbio.",
+    "ressalva": "O mapa mostra quem produz e quem consome, não o caminho de cada carga. E o saldo de combustíveis é em dinheiro, junta todos os combustíveis e é uma estimativa.",
+    "convite": "Com esta, você fechou a trilha Petróleo e gargalos. Abra o Passaporte para ver o que juntou no caminho."
+  }
+}

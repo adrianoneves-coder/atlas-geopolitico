@@ -1,0 +1,148 @@
+{
+  "id": "petroleo-2",
+  "trilha": "petroleo",
+  "ordem": 2,
+  "titulo": "A porta do Golfo",
+  "resumo": "O Golfo Pérsico tem uma saída só para o mar aberto. Ache a porta e veja quem produz do lado de dentro.",
+  "passos": [
+    {
+      "tipo": "historia",
+      "id": "o-funil",
+      "titulo": "O funil",
+      "texto": [
+        "Um navio carregado sai do Catar. Para chegar ao oceano, ele precisa passar pela única saída do Golfo Pérsico para o mar.",
+        "É uma porta movimentada: no primeiro semestre de 2025, passou por ela cerca de um quarto do petróleo e dos derivados negociados por mar no mundo."
+      ],
+      "camera": {
+        "lat": 26,
+        "lng": 52,
+        "altitude": 1.6
+      },
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "ponto",
+      "id": "porta-do-golfo",
+      "enunciado": "Toque no estreito por onde o navio que sai do Catar deixa o Golfo Pérsico.",
+      "marcadores": [
+        "Suez",
+        "Bab el-Mandeb",
+        "Ormuz",
+        "Malaca",
+        "Bosforo",
+        "Gibraltar",
+        "Panama",
+        "Boa Esperanca"
+      ],
+      "certo": "Ormuz",
+      "camera": {
+        "lat": 24,
+        "lng": 45,
+        "altitude": 1.9
+      },
+      "explicacao": "É o estreito de Ormuz, entre o Irã e Omã. Ele leva ao golfo de Omã e, dali, ao mar Arábico.",
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "maior",
+      "id": "catar-kuwait-gas",
+      "enunciado": "Quem produz mais gás natural: Catar ou Kuwait?",
+      "paises": [
+        "QA",
+        "KW"
+      ],
+      "campo": "en.gas.p",
+      "pede": "maior",
+      "explicacao": "O Catar produz {valor:QA:en.gas.p} de gás natural; o Kuwait, {valor:KW:en.gas.p}. O gás resfriado até virar líquido, o GNL, também sai por Ormuz: no primeiro semestre de 2025, mais de um quinto do GNL negociado no mundo cruzou o estreito, a maior parte vinda do Catar.",
+      "premissas": [
+        "QA:en.gas.p > KW:en.gas.p"
+      ],
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints, março de 2026",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "historia",
+      "id": "por-terra",
+      "titulo": "Petróleo por terra",
+      "texto": [
+        "Há petróleo do Golfo que chega ao mar sem passar por Ormuz. A Arábia Saudita tem o oleoduto Leste-Oeste, que leva petróleo até Yanbu, no mar Vermelho.",
+        "Os Emirados Árabes Unidos têm outro, que termina em Fujairah, já no golfo de Omã, do lado de fora do estreito."
+      ],
+      "camera": {
+        "lat": 24,
+        "lng": 47,
+        "altitude": 1.8
+      },
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): Amid regional conflict, the Strait of Hormuz remains critical oil chokepoint, junho de 2025",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "maior",
+      "id": "sauditas-emirados",
+      "enunciado": "Quem produz mais petróleo: Arábia Saudita ou Emirados Árabes Unidos?",
+      "paises": [
+        "SA",
+        "AE"
+      ],
+      "campo": "en.oil.p",
+      "pede": "maior",
+      "explicacao": "A Arábia Saudita produz {valor:SA:en.oil.p} de petróleo; os Emirados, {valor:AE:en.oil.p}. Os dois têm oleodutos que chegam ao mar sem passar por Ormuz, mas a capacidade de um oleoduto e a produção do país são medidas diferentes.",
+      "premissas": [
+        "SA:en.oil.p > AE:en.oil.p"
+      ],
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): Amid regional conflict, the Strait of Hormuz remains critical oil chokepoint, junho de 2025",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "pais",
+      "id": "produz-mais-que-consome",
+      "enunciado": "Toque num país que produz mais petróleo e gás do que consome, somando os dois.",
+      "regra": {
+        "campo": "en.og",
+        "op": ">",
+        "valor": 1
+      },
+      "camera": {
+        "lat": 25,
+        "lng": 50,
+        "altitude": 2.6
+      },
+      "explicacao": "Somando petróleo e gás, {conta:en.og>1} dos {total:en.og} países com dado produzem mais do que consomem. No Golfo, o Catar produz {valor:QA:en.og}.",
+      "premissas": [
+        "QA:en.og > 1"
+      ]
+    }
+  ],
+  "fim": {
+    "aprendeu": "Quem embarca petróleo ou gás no Golfo passa por Ormuz, a saída para o mar aberto; os oleodutos da Arábia Saudita e dos Emirados são o caminho por terra. Lá dentro, o Catar produz {valor:QA:en.og} e o Kuwait, {valor:KW:en.og}, somando petróleo e gás.",
+    "ressalva": "O mapa mostra quem produz e quem consome, não o caminho de cada carga.",
+    "convite": "Na próxima missão, siga o petróleo que sai de Ormuz até a Ásia."
+  }
+}

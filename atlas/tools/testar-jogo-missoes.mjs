@@ -267,6 +267,18 @@ const passo = (r, id) => r.passos.find(p => p.id === id);
   quebrado('fim pela metade', r => { delete r.fim.ressalva; }, /fim: "ressalva" ausente ou vazio/);
   // número escrito à mão no texto
   quebrado('número à mão', r => { passo(r, 'meio').texto = 'Gama consome 60 Mtep.'; }, /passo 4 .*número escrito à mão/);
+  // com fonte externa no passo, a história e a explicação podem ter número escrito (ano, data, parte)
+  {
+    const fonte = [{ texto: 'Órgão: página', url: 'https://exemplo.org/pagina', lidoEm: '2026-12-15' }];
+    const r = copia(BASE);
+    passo(r, 'meio').texto = 'Em 2021, a passagem ficou bloqueada por 6 dias.';
+    passo(r, 'meio').fontes = fonte;
+    passo(r, 'passagem').explicacao = 'Ficou fechada de 1967 a 1975.';
+    assert.deepEqual(problemasDe(r, ATLAS).filter(p => /número escrito à mão/.test(p)), [], 'passo com fonte aceita número escrito');
+  }
+  quebrado('número à mão no enunciado, mesmo com fonte', r => { passo(r, 'passagem').enunciado = 'Toque na passagem de 2021.'; }, /passo 6 .*"enunciado" tem número escrito à mão/);
+  quebrado('número à mão no fim', r => { r.fim.aprendeu = 'Em 2021 foi assim.'; }, /fim: "aprendeu" tem número escrito à mão/);
+  quebrado('número à mão na explicação de passo sem fonte', r => { delete passo(r, 'alfa-beta').fontes; passo(r, 'alfa-beta').explicacao = 'Alfa produz 100 Mtep.'; }, /"explicacao" tem número escrito à mão/);
   // fato de fora dos dados sem fonte completa
   quebrado('ponto sem fontes', r => { delete passo(r, 'passagem').fontes; }, /passo 6 .*falta "fontes"/);
   quebrado('fonte sem data', r => { delete passo(r, 'passagem').fontes[0].lidoEm; }, /passo 6 .*fonte 1: falta a data de leitura/);
@@ -604,4 +616,58 @@ try {
   assert.deepEqual(Object.keys(contexto.AtlasJogoRegras.CAMPOS), ['en.og', 'en.oil.p', 'en.oil.c', 'en.gas.p', 'en.gas.c', 'comb.saldo']);
 }
 
-console.log('OK: missões do jogo (campos e dado antigo, regras, respostas dos cinco desafios, marcadores de texto, roteiro são, roteiros quebrados, rota e afirmação, demonstração, index, verificador pela pasta e pela linha de comando)');
+/* ------------------------------------------------------------ 10. a trilha 1 de verdade (formato, sem os dados do mês) */
+// As respostas contra os dados do mês são do check-missoes.mjs; aqui, o que não depende deles.
+{
+  const ler = nome => JSON.parse(readFileSync(path.join(PASTA_MISSOES, nome), 'utf8'));
+  const indice = ler('index.json');
+  const trilha = indice.trilhas.find(t => t.id === 'petroleo');
+  assert.deepEqual(trilha.missoes.map(m => m.id), ['petroleo-1', 'petroleo-2', 'petroleo-3', 'petroleo-4', 'petroleo-5'], 'as cinco missões, na ordem');
+  assert.ok(trilha.missoes.every(m => m.pronta === true), 'as cinco estão prontas');
+  assert.ok(!indice.trilhas.some(t => t.missoes.some(m => m.id === 'demo-tipos')), 'a demonstração continua fora do índice');
+  const roteiros = Object.fromEntries(trilha.missoes.map(m => [m.id, ler(`${m.id}.json`)]));
+  const tipos = new Set();
+  for (const [id, r] of Object.entries(roteiros)) {
+    const historias = r.passos.filter(p => p.tipo === 'historia').length, desafios = r.passos.length - historias;
+    assert.ok(historias >= 2 && historias <= 3, `${id}: de 2 a 3 histórias`);
+    assert.ok(desafios >= 4 && desafios <= 6, `${id}: de 4 a 6 desafios`);
+    for (const p of r.passos) tipos.add(p.tipo);
+    if (id === 'petroleo-1') continue;
+    // a ressalva da trilha, no fim de cada missão nova
+    // missão com rota desenhada fala da linha; as outras dizem só que o mapa não mostra o caminho de cada carga
+    const temRota = r.passos.some(p => p.tipo === 'rota');
+    assert.match(r.fim.ressalva, temRota
+      ? /O mapa mostra quem produz e quem consome\. A linha desenhada é uma rota possível, não o caminho de cada carga\./
+      : /O mapa mostra quem produz e quem consome, não o caminho de cada carga\./, `${id}: ressalva da trilha`);
+    // toda fonte de fora dos dados com endereço e data de leitura
+    for (const p of r.passos) for (const f of p.fontes || []) {
+      assert.match(f.url, /^https:\/\//, `${id}/${p.id}: endereço da fonte`);
+      assert.match(f.lidoEm, /^\d{4}-\d{2}-\d{2}$/, `${id}/${p.id}: data de leitura`);
+    }
+  }
+  assert.deepEqual([...tipos].filter(t => t !== 'historia').sort(), ['afirmacao', 'maior', 'pais', 'ponto', 'rota'], 'a trilha usa os cinco tipos de desafio');
+  assert.equal(roteiros['petroleo-3'].passos.filter(p => p.tipo === 'rota').length, 1, 'missão 3: uma rota só (as duas da proposta tinham a mesma resposta)');
+  // fatos que ficam fora da tela (fonte que não abriu na conferência ou uso comercial não confirmado)
+  const textos = Object.entries(roteiros).filter(([id]) => id !== 'petroleo-1').map(([, r]) => JSON.stringify([r.passos.map(p => [p.texto, p.explicacao, p.enunciado, p.afirmacao]), r.fim]));
+  for (const t of textos) {
+    assert.doesNotMatch(t, /Bahrein|quil[ôo]metros de largura.*Ormuz|milhas/i, 'largura de Ormuz, dependência do Bahrein e distâncias de Sunda e Lombok ficam fora');
+    assert.doesNotMatch(t, /iea\.org|pemsea\.org/, 'fontes que não abriram ou sem uso comercial confirmado ficam fora');
+  }
+  // as fontes copiadas da ficha do Codex (C-34): mesmo endereço e mesma data de leitura
+  const ficha = path.join(AQUI, '..', '..', 'codex', 'entregas', 'C-34-fatos.json');
+  let fatos = null;
+  try { fatos = JSON.parse(readFileSync(ficha, 'utf8')); } catch { /* ficha fora desta cópia: o resto do teste vale */ }
+  if (fatos) {
+    const daFicha = new Map([...fatos.fatos, ...fatos.rotas].map(f => [f.fonte.url, f.fonte.lido_em]));
+    for (const m of [...fatos.fatos, ...fatos.rotas]) for (const u of (m.obs || '').match(/https:\/\/\S+?(?=[\s)]|$)/g) || []) if (!daFicha.has(u)) daFicha.set(u, '2026-12-15');
+    for (const [id, r] of Object.entries(roteiros)) {
+      if (id === 'petroleo-1') continue;
+      for (const p of r.passos) for (const f of p.fontes || []) {
+        assert.ok(daFicha.has(f.url), `${id}/${p.id}: fonte fora da ficha C-34: ${f.url}`);
+        assert.equal(f.lidoEm, daFicha.get(f.url), `${id}/${p.id}: data de leitura diferente da ficha`);
+      }
+    }
+  }
+}
+
+console.log('OK: missões do jogo (campos e dado antigo, regras, respostas dos cinco desafios, marcadores de texto, roteiro são, roteiros quebrados, rota e afirmação, demonstração, index, verificador pela pasta e pela linha de comando, formato da trilha 1)');

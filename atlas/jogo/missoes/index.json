@@ -13,19 +13,27 @@
         },
         {
           "id": "petroleo-2",
-          "titulo": "A porta do Golfo"
+          "titulo": "A porta do Golfo",
+          "resumo": "O Golfo Pérsico tem uma saída só para o mar aberto. Ache a porta e veja quem produz do lado de dentro.",
+          "pronta": true
         },
         {
           "id": "petroleo-3",
-          "titulo": "O caminho até a Ásia"
+          "titulo": "O caminho até a Ásia",
+          "resumo": "Os grandes compradores de petróleo ficam longe do Golfo. Siga a carga até a Ásia e ache o estreito do caminho.",
+          "pronta": true
         },
         {
           "id": "petroleo-4",
-          "titulo": "O atalho e a volta"
+          "titulo": "O atalho e a volta",
+          "resumo": "Do Golfo à Europa há um atalho pelo mar Vermelho e uma volta longa pela África. Descubra por onde passa cada um.",
+          "pronta": true
         },
         {
           "id": "petroleo-5",
-          "titulo": "E o Brasil?"
+          "titulo": "E o Brasil?",
+          "resumo": "O Brasil produz mais petróleo do que consome e ainda compra combustível de fora. Veja como as duas coisas cabem juntas.",
+          "pronta": true
         }
       ]
     }
