@@ -26,16 +26,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-92 · Jogo: trilha 1 completa, missões 2 a 5
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
-As quatro missões que faltam em "Petróleo e gargalos": A porta do Golfo, O caminho até a Ásia, O atalho e a volta, E o Brasil?
-- [ ] Depende de A-91 na main.
-- [ ] Depende de C-34 na main.
-- [ ] Cada missão tem 2 ou 3 passos de história e 4 a 6 desafios, e a trilha usa os cinco tipos de desafio. A ressalva da trilha aparece: o mapa mostra quem produz e quem consome, não o caminho de cada carga.
-- [ ] Fato que não está nos dados (rota de navio, parte do petróleo que passa num estreito, fechamento de canal) só entra com fonte pública aberta, registrada no roteiro com endereço e data de leitura. A orquestradora abre cada uma no navegador antes de mesclar. Sem fonte, a frase sai.
-- [ ] O verificador das missões passa. A aba Trilhas mostra as cinco missões na ordem, com feita, próxima e fechada.
-- [ ] As quatro missões jogadas do começo ao fim em 375 × 812, e a trilha inteira conferida em 1280 × 720.
-
 ### A-93 · Jogo: fim de trilha
 - **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** Jogo 1
 A tela que aparece ao terminar a missão 5, com as próximas trilhas fechadas e o botão "Quero a próxima trilha".
@@ -81,9 +71,14 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-34 · Jogo: fatos com fonte para as missões 2 a 5 — `codex/C-34-fatos-trilha-petroleo.md` — PR 98 mesclado em 2026-12-16 (revisado pela orquestradora, 15 dos 31 fatos e 2 das 4 rotas conferidos nas fontes; o dono autorizou o merge pelo chat: "Sim, pode mesclar")
 - C-35 · Licenças das fontes de dados: o que pode em produto pago — `codex/C-35-licencas-das-fontes.md` — PR 102 mesclado em 2026-12-16 (revisado pela orquestradora: termos de UN Comtrade, SIPRI, V-Dem, Banco Mundial e FRED conferidos nas páginas; FMI e Energy Institute não abriram para ela; o dono autorizou o merge pelo chat: "Sim, pode mesclar")
 - C-36 · Medir o que o Atlas usa do UN Comtrade e do Energy Institute — `codex/C-36-medir-comtrade-e-energia.md` — PR 104 aberto (revisado pela orquestradora em 2026-12-16, sem achados que bloqueiem: script reproduzido com o mesmo resultado; no cache deste computador a coleta tem 54.537 observações distintas do WITS sem a família de produtos por rota, que segue estimada; pedido P-0027 fechado; espera a aprovação do dono)
-- C-37 · Jogo: versões leves das imagens do Rumo — `codex/C-37-imagens-leves-do-guia.md` — livre (tarefa criada em 2026-12-16, PR 105; pedido P-0028 na caixa)
+- C-37 · Jogo: versões leves das imagens do Rumo — `codex/C-37-imagens-leves-do-guia.md` — PR 106 aberto (entrega avisada pelo pedido P-0029 em 2026-12-16; em revisão pela orquestradora)
 
 ## Ideias
+
+- **Jogo: fatos que ficaram fora da trilha 1 por falta de fonte aberta à conferência** (A-92, 2026-12-16). O nome do navio que bloqueou Suez em 2021 e Gibraltar na rota para a costa atlântica da Europa dependem de um PDF do governo britânico grande demais para a leitura automática; a largura de Ormuz e a dependência de Catar, Bahrein e Kuwait dependem de uma página da IEA com verificação anti-robô. Entram se o dono abrir as páginas e confirmar, ou com outra fonte aberta.
+- **Jogo: pista de mapa das afirmações de saldo** (A-92). O verificador não deixa pintar a própria condição da afirmação, então a pista destaca só os países com saldo muito grande e ajuda pouco. Rever: trocar a afirmação por comparação entre dois países, ou aceitar afirmação sem pista.
+- **Jogo: três botões no fim da missão** (A-92). "Jogar a próxima", "Voltar para Hoje" e "Jogar de novo" ocupam duas linhas no celular e tomam espaço do texto.
+- **Jogo: teste automático da regra de concluída, próxima e fechada** (A-92). Hoje a regra só é conferida no navegador.
 
 - **Jogo: o que ficou de fora do guia de estilo na A-94** (2026-12-15; decisão do dono). (1) No globo, certo e errado seguem em azul e laranja, o par validado para daltonismo; o guia pede verde e coral, que hoje ficam só no cartão do resultado. (2) No computador a coluna do jogo continua à esquerda; o guia a põe à direita. (3) Selos de 80 px no passaporte, pista que expande e cartão de fim de missão do guia não foram feitos. (4) As falas do Rumo da tabela "Voz do guia" não foram ligadas. (5) O Rumo não aparece no resultado do país do dia.
 - **Jogo: imagens menores do Rumo** (A-94). As poses têm cerca de 250 KB cada e aparecem com 48 ou 64 px; no celular com rede lenta demoram a chegar. Versões de 128 px resolveriam. Imagem nova só pelo chat do Codex.
@@ -143,6 +138,21 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-92 · Jogo: trilha 1 completa, missões 2 a 5
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
+As quatro missões que faltam em "Petróleo e gargalos": A porta do Golfo, O caminho até a Ásia, O atalho e a volta, E o Brasil?
+- [x] Depende de A-91 na main.
+- [x] Depende de C-34 na main.
+- [x] Cada missão tem 2 ou 3 passos de história e 4 a 6 desafios, e a trilha usa os cinco tipos de desafio. A ressalva da trilha aparece: o mapa mostra quem produz e quem consome, não o caminho de cada carga.
+- [x] Fato que não está nos dados (rota de navio, parte do petróleo que passa num estreito, fechamento de canal) só entra com fonte pública aberta, registrada no roteiro com endereço e data de leitura. A orquestradora abre cada uma no navegador antes de mesclar. Sem fonte, a frase sai.
+- [x] O verificador das missões passa. A aba Trilhas mostra as cinco missões na ordem, com feita, próxima e fechada.
+- [x] As quatro missões jogadas do começo ao fim em 375 × 812, e a trilha inteira conferida em 1280 × 720.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/107
+- **Resumo:** A trilha Petróleo e gargalos fica completa: missões 2 a 5 (A porta do Golfo, O caminho até a Ásia, O atalho e a volta, E o Brasil?), com as respostas calculadas nos dados e os fatos externos com fonte aberta. Trilhas mostra as cinco como concluída, próxima ou fechada.
+- **Como testar:** No preview: /jogo/#trilhas com o progresso apagado; jogar as missões na ordem (as respostas certas estão no PR 107). `node atlas/tools/check-missoes.mjs --respostas` mostra a resposta calculada de cada desafio.
+- **Feito por:** Claude Opus 5.5 (dev-m), com ajustes da orquestradora (Claude Fable 5.2), que abriu todas as fontes no navegador; revisão do Claude Sonnet 5.5 (revisor): nenhum defeito que bloqueasse, seis pontos menores corrigidos
+- **Mesclado:** PR 107 mesclado em 2026-12-16 pela orquestradora (exceção do jogo)
 
 ### A-94 · Jogo: guia, visual definitivo e abertura
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
