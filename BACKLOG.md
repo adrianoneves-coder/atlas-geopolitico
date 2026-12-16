@@ -39,6 +39,7 @@ Os dois tipos de desafio que faltam, no motor da A-88.
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
 As quatro missões que faltam em "Petróleo e gargalos": A porta do Golfo, O caminho até a Ásia, O atalho e a volta, E o Brasil?
 - [ ] Depende de A-91 na main.
+- [ ] Depende de C-34 na main.
 - [ ] Cada missão tem 2 ou 3 passos de história e 4 a 6 desafios, e a trilha usa os cinco tipos de desafio. A ressalva da trilha aparece: o mapa mostra quem produz e quem consome, não o caminho de cada carga.
 - [ ] Fato que não está nos dados (rota de navio, parte do petróleo que passa num estreito, fechamento de canal) só entra com fonte pública aberta, registrada no roteiro com endereço e data de leitura. A orquestradora abre cada uma no navegador antes de mesclar. Sem fonte, a frase sai.
 - [ ] O verificador das missões passa. A aba Trilhas mostra as cinco missões na ordem, com feita, próxima e fechada.
@@ -97,6 +98,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-31 · Homologação técnica de acessibilidade e desempenho (era a A-60, porte M, meta 1.3) — `codex/C-31-homologacao.md` — guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14
 - C-32 · Jogo: direção visual e personagem-guia — `codex/C-32-jogo-direcao-visual.md` — PR 90 mesclado em 2026-12-14 (revisado pela orquestradora sem achados; em 2026-12-15 o dono escolheu o tucano, com o nome Rumo). Ajuste da comemoração (asas recolhidas e sorriso discreto): PR 92 mesclado em 2026-12-15
 - C-33 · Jogo: abertura da primeira visita — `codex/C-33-jogo-abertura.md` — PR 93 mesclado em 2026-12-15 (conferido no navegador pela orquestradora, sem achados)
+- C-34 · Jogo: fatos com fonte para as missões 2 a 5 — `codex/C-34-fatos-trilha-petroleo.md` — livre (tarefa criada em 2026-12-15, PR 97; pedido P-0022 na caixa)
 
 ## Ideias
 
