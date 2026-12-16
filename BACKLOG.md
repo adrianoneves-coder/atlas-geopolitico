@@ -80,7 +80,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-33 · Jogo: abertura da primeira visita — `codex/C-33-jogo-abertura.md` — PR 93 mesclado em 2026-12-15 (conferido no navegador pela orquestradora, sem achados)
 - C-34 · Jogo: fatos com fonte para as missões 2 a 5 — `codex/C-34-fatos-trilha-petroleo.md` — PR 98 mesclado em 2026-12-16 (revisado pela orquestradora, 15 dos 31 fatos e 2 das 4 rotas conferidos nas fontes; o dono autorizou o merge pelo chat: "Sim, pode mesclar")
 - C-35 · Licenças das fontes de dados: o que pode em produto pago — `codex/C-35-licencas-das-fontes.md` — PR 102 mesclado em 2026-12-16 (revisado pela orquestradora: termos de UN Comtrade, SIPRI, V-Dem, Banco Mundial e FRED conferidos nas páginas; FMI e Energy Institute não abriram para ela; o dono autorizou o merge pelo chat: "Sim, pode mesclar")
-- C-36 · Medir o que o Atlas usa do UN Comtrade e do Energy Institute — `codex/C-36-medir-comtrade-e-energia.md` — PR 104 aberto (entrega avisada pelo pedido P-0027 em 2026-12-16; em revisão pela orquestradora)
+- C-36 · Medir o que o Atlas usa do UN Comtrade e do Energy Institute — `codex/C-36-medir-comtrade-e-energia.md` — PR 104 aberto (revisado pela orquestradora em 2026-12-16, sem achados que bloqueiem: script reproduzido com o mesmo resultado; no cache deste computador a coleta tem 54.537 observações distintas do WITS sem a família de produtos por rota, que segue estimada; pedido P-0027 fechado; espera a aprovação do dono)
 
 ## Ideias
 
