@@ -15,9 +15,10 @@
  *     Devolve a função que desliga o modo. Só um pedido por vez: um pedido novo substitui o anterior.
  *       const parar = AtlasJogo.globo.pedirPais({ aoConfirmar: p => console.log(p.a2) });
  *
- *   AtlasJogo.globo.mostrarMarcadores(lista, { aoTocar, confirmar = true, nomes = true, cor })
+ *   AtlasJogo.globo.mostrarMarcadores(lista, { aoTocar, confirmar = true, nomes = true, cor, teclado = true })
  *     lista no formato de ATLAS.gargalos: [{ nome, lat, lng, desc? }]. Com aoTocar, os pontos ficam tocáveis
- *     (com folga) e ganham uma lista de botões para o teclado. confirmar: pede confirmação antes de chamar
+ *     (com folga) e ganham uma lista de botões para o teclado (teclado: false quando quem chama já mostra a
+ *     sua própria lista, como o desafio de rota). confirmar: pede confirmação antes de chamar
  *     aoTocar(marcador). nomes: false esconde o nome no globo e na confirmação ("Ponto 1", "Ponto 2"...),
  *     para desafio em que o nome é a resposta. cor(marcador) devolve 'certo', 'errado', 'destaque' ou null
  *     (a cor comum); como na pintura, quem usa a cor diz o mesmo em texto. Devolve a função que tira os marcadores.
@@ -29,7 +30,14 @@
  *
  *   AtlasJogo.globo.enquadrar(['BR', 'QA'], { duracao })
  *     Leva a câmera para onde os países da lista aparecem juntos na parte livre da tela. Devolve false, sem
- *     mover nada, quando eles ficam longe demais um do outro (Japão e Brasil, por exemplo).
+ *     mover nada, quando eles ficam longe demais um do outro (Japão e Brasil, por exemplo). A lista também
+ *     aceita coordenadas ({ lat, lng }), para enquadrar marcadores.
+ *
+ *   AtlasJogo.globo.linhas([{ pontos: [{ lat, lng }, ...], estado }])
+ *     Desenha linhas no globo ligando os pontos na ordem (pelo arco mais curto entre um e outro). estado:
+ *     'certo', 'errado', 'destaque' ou null (a cor dos marcadores). Sem redução de movimento, a linha corre
+ *     tracejada; com ela, fica contínua e parada. Lista vazia (ou null) tira as linhas. A linha liga pontos:
+ *     não é o traçado real de uma rota, e quem a mostra diz isso em texto.
  *
  *   AtlasJogo.globo.pintar(regra)
  *     regra(pais) devolve 'certo', 'errado', 'destaque', null (cor neutra) ou uma cor CSS. null tira a pintura.
@@ -37,7 +45,7 @@
  *     quem pinta mostra também texto e ícone.
  *       AtlasJogo.globo.pintar(p => p.a2 === 'BR' ? 'certo' : null);
  *
- *   AtlasJogo.globo.limpar()              tira pintura, marcadores, escolha em aberto, o pedido de país e a faixa
+ *   AtlasJogo.globo.limpar()              tira pintura, marcadores, linhas, escolha em aberto, o pedido de país e a faixa
  *     de resposta, sem chamar nenhuma função de retorno (nem aoCancelar, nem aoSair).
  *
  *   AtlasJogo.telas.ir('hoje' | 'trilhas' | 'passaporte')   troca a aba (pelo endereço).
@@ -89,6 +97,7 @@
   const MAX_OUTROS = 3;
   const ALT_PONTO = 0.012;      // altura dos pontos de país pequeno
   const ALT_MARCADOR = 0.045;
+  const ALT_LINHA = 0.02;       // altura das linhas de rota (acima dos países pintados)
 
   const AVISOS = {
     invalidos: 'Parte do progresso guardado neste aparelho estava com defeito e foi deixada de lado. O jogo segue normalmente; só essa parte recomeça do zero.',
@@ -290,7 +299,13 @@
       .labelLat('lat').labelLng('lng')
       .labelText(m => marcadores && !marcadores.nomes ? '' : m.nome)
       .labelSize(0.72).labelAltitude(ALT_MARCADOR).labelResolution(2)
-      .labelLabel(() => '');
+      .labelLabel(() => '')
+      .pathsData([])
+      .pathPoints('pontos').pathPointLat('lat').pathPointLng('lng').pathPointAlt(ALT_LINHA)
+      .pathColor(l => cores[l.estado] || cores.marcador)
+      .pathStroke(3).pathResolution(2).pathTransitionDuration(0)
+      .pathLabel(() => '');
+    desenharLinhas();
     repintar();
 
     const mat = globo.globeMaterial();
@@ -538,7 +553,7 @@
     atualizarFerramentas();
   }
 
-  function mostrarMarcadores(lista, { aoTocar, confirmar: comConfirmacao = true, nomes = true, cor } = {}) {
+  function mostrarMarcadores(lista, { aoTocar, confirmar: comConfirmacao = true, nomes = true, cor, teclado = true } = {}) {
     if (lista == null || (Array.isArray(lista) && !lista.length)) { tirarMarcadores(); return () => {}; }
     if (!Array.isArray(lista) || !lista.every(m => m && textoValido(m.nome) && Number.isFinite(m.lat) && Number.isFinite(m.lng))) {
       throw new TypeError('Marcadores precisam de nome, lat e lng.');
@@ -546,12 +561,12 @@
     if (aoTocar != null && typeof aoTocar !== 'function') throw new TypeError('aoTocar precisa ser uma função.');
     if (cor != null && typeof cor !== 'function') throw new TypeError('cor precisa ser uma função.');
     if (escolha && escolha.tipo === 'marcador') limparEscolha();
-    const atual = { lista: lista.slice(), aoTocar: aoTocar || null, confirmar: !!comConfirmacao, nomes: !!nomes, cor: cor || null };
+    const atual = { lista: lista.slice(), aoTocar: aoTocar || null, confirmar: !!comConfirmacao, nomes: !!nomes, cor: cor || null, teclado: !!teclado };
     marcadores = atual;
     if (globo) globo.labelsData(atual.lista).labelText(m => atual.nomes ? m.nome : '');
     repintar();
     // lista de botões equivalente, para o teclado e o leitor de tela
-    $('#marcadores .marcadores-lista').replaceChildren(...(atual.aoTocar ? atual.lista.map(m => {
+    $('#marcadores .marcadores-lista').replaceChildren(...(atual.aoTocar && atual.teclado ? atual.lista.map(m => {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = nomeDoMarcador(m);
@@ -600,7 +615,8 @@
   // ficam longe demais um do outro para caberem na mesma face do globo.
   function enquadrar(lista, { duracao = 900 } = {}) {
     const rad = Math.PI / 180;
-    const vetores = (Array.isArray(lista) ? lista : []).map(a => { const i = infoDe(a); return i && i.centro; }).filter(Boolean)
+    const coordenada = a => a && typeof a === 'object' && a.a2 == null && Number.isFinite(a.lat) && Number.isFinite(a.lng);
+    const vetores = (Array.isArray(lista) ? lista : []).map(a => { if (coordenada(a)) return a; const i = infoDe(a); return i && i.centro; }).filter(Boolean)
       .map(c => [Math.cos(c.lat * rad) * Math.cos(c.lng * rad), Math.cos(c.lat * rad) * Math.sin(c.lng * rad), Math.sin(c.lat * rad)]);
     if (vetores.length < 2) return false;
     const soma = vetores.reduce((s, v) => [s[0] + v[0], s[1] + v[1], s[2] + v[2]], [0, 0, 0]);
@@ -618,6 +634,23 @@
     return irPara({ lat: Math.asin(meio[2]) / rad, lng: Math.atan2(meio[1], meio[0]) / rad }, { altitude, duracao });
   }
 
+  /* ------------------------------------------------------------ linhas (rota) */
+  let linhasAgora = [];
+  // Tracejado que corre sem redução de movimento; contínuo e parado com ela (lido a cada desenho).
+  function desenharLinhas() {
+    if (!globo) return;
+    const parado = semMovimento();
+    globo.pathDashLength(parado ? 1 : 0.06).pathDashGap(parado ? 0 : 0.025).pathDashAnimateTime(parado ? 0 : 6000)
+      .pathsData(linhasAgora);
+  }
+  function linhas(lista) {
+    if (lista != null && !Array.isArray(lista)) throw new TypeError('Informe uma lista de linhas.');
+    const ponto = p => p && Number.isFinite(p.lat) && Number.isFinite(p.lng);
+    linhasAgora = (lista || []).filter(l => l && Array.isArray(l.pontos) && l.pontos.length >= 2 && l.pontos.every(ponto))
+      .map(l => ({ pontos: l.pontos.map(p => ({ lat: p.lat, lng: p.lng })), estado: ['certo', 'errado', 'destaque'].includes(l.estado) ? l.estado : null }));
+    desenharLinhas();
+  }
+
   function pintar(regra) {
     if (regra != null && typeof regra !== 'function') throw new TypeError('A regra precisa ser uma função.');
     regraPintura = regra || null;
@@ -628,6 +661,7 @@
     pedido = null;
     fecharBusca(true);
     tirarMarcadores();
+    linhas([]);
     limparEscolha();
     repintar();
     if (resposta) modoResposta(false); else atualizarFerramentas();
@@ -770,7 +804,7 @@
   function atualizarFerramentas() {
     const tocaveis = !!(marcadores && marcadores.aoTocar);
     $('#busca').hidden = !pedido;
-    $('#marcadores').hidden = !tocaveis;
+    $('#marcadores').hidden = !(tocaveis && marcadores.teclado);
     const resp = $('#resposta');
     const mostrar = !!(resposta || pedido);
     if (!mostrar && resp.contains(document.activeElement)) { resp.hidden = true; devolverFoco(); }
@@ -842,7 +876,7 @@
   });
   pronto.catch(() => {});   // o erro já foi mostrado; quem esperar por "pronto" ainda recebe a rejeição
 
-  const globoApi = Object.freeze({ pedirPais, mostrarMarcadores, irPara, enquadrar, pintar, limpar });
+  const globoApi = Object.freeze({ pedirPais, mostrarMarcadores, irPara, enquadrar, pintar, linhas, limpar });
   const telas = Object.freeze({ ir: irParaAba, atual: abaAtual, rota, aoMudar: aoMudarTela, modoResposta, anunciar });
   window.AtlasJogo = Object.freeze({
     pronto, estado, globo: globoApi, telas,

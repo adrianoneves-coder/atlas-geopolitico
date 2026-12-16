@@ -11,6 +11,8 @@
  *   { "id": "petroleo-1", "trilha": "petroleo", "ordem": 1, "titulo": "...", "resumo": "...",
  *     "passos": [ ...de 2 a 3 passos "historia" e de 4 a 6 desafios... ],
  *     "fim": { "aprendeu": "...", "ressalva": "...", "convite": "..." } }
+ *   "demonstracao": true (opcional) marca o roteiro de demonstração: fora das trilhas, só em localhost, fora do
+ *   progresso (missao.js).
  *
  *   Passo de história:
  *     { "tipo": "historia", "id": "quem-tem", "titulo": "Quem tem",            (titulo é opcional)
@@ -40,6 +42,46 @@
  *       "paises": ["BR", "QA"], "campo": "en.oil.p", "pede": "maior" }        ("pede": "maior" ou "menor")
  *     Recusado quando um dos dois não tem o dado (ou só tem dado antigo) ou quando a diferença é menor que
  *     10% do maior dos dois valores.
+ *
+ *   Desafio "rota" (ligar origem e destino):
+ *     { "tipo": "rota", "id": "golfo-europa", "enunciado": "...", "explicacao": "...",
+ *       "origem": "Golfo Pérsico", "destino": "portos da Europa",
+ *       "pontos": ["Ormuz", "Malaca", "Bab el-Mandeb", "Suez", "Gibraltar"],      (oferecidos: de 3 em diante)
+ *       "caminho": ["Ormuz", "Bab el-Mandeb", "Suez"],                            (a ordem certa: de 2 a 5)
+ *       "fontes": [{ "texto": "...", "url": "https://...", "lidoEm": "2026-12-15" }] }
+ *     Os nomes são os de ATLAS.gargalos. "caminho" é um subconjunto ordenado de "pontos", sem repetição, e
+ *     "pontos" oferece pelo menos um ponto fora do caminho. A ordem é fato de geografia que não está nos dados:
+ *     "fontes" é obrigatório. Origem e destino são texto (o jogo não inventa coordenada de porto). Certa só com
+ *     a sequência exata (acertouRota).
+ *
+ *   Desafio "afirmacao" (certo ou errado no mapa):
+ *     { "tipo": "afirmacao", "id": "brasil-catar", "afirmacao": "O Brasil produz mais petróleo do que o Catar.",
+ *       "explicacao": "...", "regra": { ...uma das formas abaixo... },
+ *       "pintar": { "campo": "en.oil.p", "op": ">", "valor": 50,
+ *                   "legenda": { "passa": "...", "naoPassa": "...", "semDado": "..." } } }
+ *     A resposta (certo ou errado) sai da regra, calculada nos dados; nunca é escrita no roteiro.
+ *     Formas da regra (ops de limiar: >, <, >=, <=):
+ *       país contra número       { "pais": "BR", "campo": "en.oil.p", "op": ">", "valor": 100 }
+ *       país contra país         { "pais": "BR", "campo": "en.oil.p", "op": ">", "outro": "QA" }
+ *       país contra outro campo  { "pais": "BR", "campo": "en.oil.p", "op": ">", "outroCampo": "en.oil.c" }
+ *                                ("outro" e "outroCampo" juntos também valem; os dois campos precisam ter a
+ *                                mesma unidade; os dois lados não podem ser o mesmo número)
+ *       posição do país          { "pais": "CN", "campo": "comb.saldo", "op": "menor" }       (o menor valor)
+ *                                { "pais": "BR", "campo": "en.oil.p", "op": "maiores", "n": 10 }  (entre os n maiores)
+ *       contagem contra número   { "conta": { "campo": "comb.saldo", "op": "<", "valor": 0 }, "op": ">", "valor": 100 }
+ *       contagem contra contagem { "conta": { "campo": "comb.saldo", "op": "<", "valor": 0 }, "op": ">",
+ *                                  "outraConta": { "campo": "comb.saldo", "op": ">", "valor": 0 } }
+ *     Recusado: forma desconhecida; país inexistente, campo desconhecido ou país sem o dado (a afirmação não
+ *     pode ser decidida); comparação com os dois lados a menos de 10% um do outro (como no "maior").
+ *     "pintar" (a pista, obrigatória) tem o formato do passo de história e o verificador confere que ela:
+ *       - mostra os dois tons (alguém passa e alguém não passa);
+ *       - pinta um dos campos de que a afirmação fala (não esconde o dado que decide);
+ *       - não entrega a resposta: nas formas de um país (contra número ou posição), entre os países com o mesmo
+ *         tom do país da afirmação há quem torne a afirmação certa e quem a torne errada; na forma país contra
+ *         país com o mesmo campo, os dois países ficam com o mesmo tom. Nas formas de contagem, a pista pode
+ *         pintar a própria condição: contar os países no globo é a tarefa.
+ *     A afirmação e as legendas da pista não podem ter os marcadores {valor}, {razao} nem {conta}: um número
+ *     ali decidiria a resposta antes da hora.
  *
  *   Em qualquer passo:
  *     "camera"     para onde o globo vai.
@@ -77,6 +119,14 @@
  *                                sem roteiros (na página), confere só o formato do index
  *   avaliarRegra(regra, ATLAS)   -> { passam, naoPassam, semDado } (listas de códigos de país) ou null
  *   avaliarDesafio(passo, ATLAS) -> { certas, erradas, semDado } ou null
+ *                                rota: certas é o caminho (na ordem), erradas os pontos fora dele, semDado os
+ *                                nomes que não existem. afirmacao: certas ['certo'] ou ['errado'] (o botão certo).
+ *   avaliarAfirmacao(regra, ATLAS) -> { problemas, verdadeira, numeros, decisao, campos, paises, forma }
+ *                                decisao: linhas de texto com os números que decidem (com ano).
+ *   acertouRota(passo, nomes)    -> true só com a sequência exata do caminho
+ *   acertouAfirmacao(passo, 'certo' | 'errado') -> true se a escolha bate com a resposta calculada
+ *   A missão de demonstração ("demonstracao": true no roteiro) não entra no index.json (validarIndice recusa)
+ *   e a página só a abre em localhost.
  *   resolverTexto(texto, ATLAS, contexto) -> { texto, numeros, problemas }
  *   numeroDe(ATLAS, a2, campo)   -> { rotulo, valor, texto, frase, ano, obs, ... } ou { erro }
  *                                obs, quando existe, traz os anos por extenso e entra no lugar do ano na tela
@@ -92,16 +142,21 @@
   const OPS_LIMIAR = ['>', '<', '>=', '<='];
   const OPS_EXTREMO = ['maior', 'menor'];
   const OP_TEXTO = { '>': 'acima de', '<': 'abaixo de', '>=': 'a partir de', '<=': 'até' };
-  const TIPOS = ['historia', 'pais', 'ponto', 'maior'];
+  const OPS_POSICAO = ['maior', 'menor', 'maiores'];
+  const CAMINHO = [2, 5];        // desafio "rota": quantos pontos o caminho certo tem
+  const TIPOS = ['historia', 'pais', 'ponto', 'maior', 'rota', 'afirmacao'];
   const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   const CHAVES = {
-    missao: ['id', 'trilha', 'ordem', 'titulo', 'resumo', 'passos', 'fim'],
+    missao: ['id', 'trilha', 'ordem', 'titulo', 'resumo', 'passos', 'fim', 'demonstracao'],
     fim: ['aprendeu', 'ressalva', 'convite'],
     historia: ['tipo', 'id', 'titulo', 'texto', 'camera', 'pintar', 'fontes', 'premissas'],
     pais: ['tipo', 'id', 'enunciado', 'explicacao', 'regra', 'pista', 'camera', 'fontes', 'premissas'],
     ponto: ['tipo', 'id', 'enunciado', 'explicacao', 'marcadores', 'certo', 'camera', 'fontes', 'premissas'],
     maior: ['tipo', 'id', 'enunciado', 'explicacao', 'paises', 'campo', 'pede', 'camera', 'fontes', 'premissas'],
+    rota: ['tipo', 'id', 'enunciado', 'explicacao', 'origem', 'destino', 'pontos', 'caminho', 'camera', 'fontes', 'premissas'],
+    afirmacao: ['tipo', 'id', 'afirmacao', 'explicacao', 'regra', 'pintar', 'camera', 'fontes', 'premissas'],
   };
+  const CHAVES_AFIRMACAO = ['pais', 'campo', 'op', 'valor', 'n', 'outro', 'outroCampo', 'conta', 'outraConta'];
 
   const num = v => typeof v === 'number' && Number.isFinite(v);
   const texto = s => typeof s === 'string' && s.trim() !== '';
@@ -290,6 +345,133 @@
     return { chave: `n|${campoId}|${op}|${valor}`, campo: campoId, rotulo: `Países com valor ${OP_TEXTO[op]} ${nf(valor, 2)}`, valor: n, texto: nf(n), ano, obs: null };
   }
 
+  /* ------------------------------------------------------------ afirmação (certo ou errado no mapa) */
+  // Limite escrito na regra, com a unidade do campo ("100 Mtep"); zero por extenso.
+  const limiteDe = (campoId, v) => v === 0 ? 'zero' : CAMPOS[campoId].fmt(v);
+  const linhaDoNumero = n => `${n.rotulo}: ${n.frase} (${n.obs || n.ano})`;
+  // Os dois lados de uma comparação perto demais um do outro: a pergunta não é justa (a mesma régua do "maior").
+  function pertoDemais(a, b) {
+    const base = Math.max(Math.abs(a), Math.abs(b));
+    return base ? Math.abs(a - b) / base < DIFERENCA_MINIMA : true;
+  }
+  // Uma contagem da regra: { campo, op (de limiar), valor }.
+  function contaDaRegra(spec, nome, ATLAS, problemas) {
+    if (!objeto(spec)) { problemas.push(`"${nome}" precisa ser um objeto com "campo", "op" e "valor"`); return null; }
+    for (const k of Object.keys(spec)) if (!['campo', 'op', 'valor'].includes(k)) problemas.push(`"${nome}": chave desconhecida: "${k}"`);
+    if (!temCampo(spec.campo)) { problemas.push(`"${nome}": campo desconhecido: ${JSON.stringify(spec.campo)} (os campos aceitos são ${Object.keys(CAMPOS).join(', ')})`); return null; }
+    if (!OPS_LIMIAR.includes(spec.op) || !num(spec.valor)) { problemas.push(`"${nome}" precisa de "op" (>, <, >= ou <=) e "valor" numérico`); return null; }
+    const n = numeroDaConta(ATLAS, spec.campo, spec.op, spec.valor);
+    if (n.erro) { problemas.push(`"${nome}": ${n.erro}`); return null; }
+    n.linha = `${CAMPOS[spec.campo].nome} ${OP_TEXTO[spec.op]} ${limiteDe(spec.campo, spec.valor)}: ${nf(n.valor)} ${n.valor === 1 ? 'país' : 'países'} (${n.ano})`;
+    return n;
+  }
+  // Número de um país para a afirmação: sem ele, a afirmação não pode ser decidida.
+  function ladoDoPais(ATLAS, a2, campoId, problemas) {
+    if (typeof a2 !== 'string' || !paisDe(ATLAS, a2)) { problemas.push(`país inexistente nos dados: ${JSON.stringify(a2)}`); return null; }
+    if (!temCampo(campoId)) { problemas.push(`campo desconhecido: ${JSON.stringify(campoId)} (os campos aceitos são ${Object.keys(CAMPOS).join(', ')})`); return null; }
+    const n = numeroDe(ATLAS, a2, campoId);
+    if (n.erro) { problemas.push(`a afirmação não pode ser decidida: ${n.erro}`); return null; }
+    return n;
+  }
+  function formaDaAfirmacao(r) {
+    const sem = (...ks) => ks.every(k => r[k] == null);
+    if (r.pais != null && r.conta == null && sem('outraConta')) {
+      if (OPS_LIMIAR.includes(r.op) && r.valor != null && sem('outro', 'outroCampo', 'n')) return 'pais-valor';
+      if (OPS_LIMIAR.includes(r.op) && r.valor == null && sem('n') && (r.outro != null || r.outroCampo != null)) return 'pais-outro';
+      if (OPS_POSICAO.includes(r.op) && sem('valor', 'outro', 'outroCampo') && (r.op === 'maiores') === (r.n != null)) return 'pais-posicao';
+    }
+    if (r.conta != null && sem('pais', 'campo', 'outro', 'outroCampo', 'n') && OPS_LIMIAR.includes(r.op)) {
+      if (r.valor != null && r.outraConta == null) return 'conta-valor';
+      if (r.valor == null && r.outraConta != null) return 'conta-conta';
+    }
+    return null;
+  }
+
+  /* Decide uma afirmação nos dados. verdadeira: true ou false (null se houver problema). decisao: as linhas
+     de texto com os números que decidiram. campos e paises: o que a afirmação cita (para conferir a pista). */
+  function avaliarAfirmacao(regra, ATLAS) {
+    const problemas = [], numeros = [], decisao = [], campos = [], paises = [];
+    const fora = () => ({ problemas, verdadeira: null, numeros: [], decisao: [], campos, paises, forma: null, condicao: null });
+    if (!objeto(regra)) { problemas.push('a regra da afirmação precisa ser um objeto (as formas estão no cabeçalho de regras.js)'); return fora(); }
+    for (const k of Object.keys(regra)) if (!CHAVES_AFIRMACAO.includes(k)) problemas.push(`"regra": chave desconhecida: "${k}"`);
+    const forma = formaDaAfirmacao(regra);
+    if (!forma) {
+      problemas.push('forma de regra desconhecida: valem país contra número, país contra país ou outro campo, posição do país (maior, menor, maiores com "n"), contagem contra número e contagem contra contagem');
+      return fora();
+    }
+    let verdadeira = null, condicao = null;
+    if (forma.startsWith('pais')) {
+      const a = ladoDoPais(ATLAS, regra.pais, regra.campo, problemas);
+      if (!a) return fora();
+      paises.push(a.a2); campos.push(regra.campo);
+      numeros.push(a);
+      decisao.push(linhaDoNumero(a));
+      if (forma === 'pais-valor') {
+        if (!num(regra.valor)) { problemas.push('"valor" precisa ser um número'); return fora(); }
+        verdadeira = passaLimiar(a.valor, regra.op, regra.valor);
+        decisao.push(`Limite da afirmação: ${OP_TEXTO[regra.op]} ${limiteDe(regra.campo, regra.valor)}`);
+        if (pertoDemais(a.valor, regra.valor)) problemas.push(`o valor e o limite estão perto demais para a afirmação ser justa (${a.rotulo}: ${a.texto}; limite: ${limiteDe(regra.campo, regra.valor)}; o mínimo de diferença é ${nf(DIFERENCA_MINIMA * 100)}%)`);
+        condicao = { campo: regra.campo, op: regra.op, valor: regra.valor };
+      } else if (forma === 'pais-outro') {
+        const outro = regra.outro == null ? regra.pais : regra.outro;
+        const outroCampo = regra.outroCampo == null ? regra.campo : regra.outroCampo;
+        if (outro === regra.pais && outroCampo === regra.campo) { problemas.push('os dois lados da comparação são o mesmo número: mude "outro" ou "outroCampo"'); return fora(); }
+        const b = ladoDoPais(ATLAS, outro, outroCampo, problemas);
+        if (!b) return fora();
+        if (CAMPOS[outroCampo].unidade !== CAMPOS[regra.campo].unidade) { problemas.push(`os campos ${regra.campo} e ${outroCampo} têm unidades diferentes: não dá para comparar`); return fora(); }
+        if (!paises.includes(b.a2)) paises.push(b.a2);
+        if (!campos.includes(outroCampo)) campos.push(outroCampo);
+        numeros.push(b);
+        decisao.push(linhaDoNumero(b));
+        verdadeira = passaLimiar(a.valor, regra.op, b.valor);
+        if (pertoDemais(a.valor, b.valor)) problemas.push(`os dois lados estão perto demais para a afirmação ser justa (${a.rotulo}: ${a.texto}; ${b.rotulo}: ${b.texto}; o mínimo de diferença é ${nf(DIFERENCA_MINIMA * 100)}%)`);
+        condicao = { outro, outroCampo };
+      } else {   // posição
+        const { com } = leitura(ATLAS, regra.campo);
+        if (regra.op === 'maiores' && (!Number.isInteger(regra.n) || regra.n < 1 || regra.n >= com.length)) {
+          problemas.push(`"maiores" precisa de "n" inteiro, de 1 até menos que os ${com.length} países com o dado`); return fora();
+        }
+        const r = avaliarRegra({ campo: regra.campo, op: regra.op, n: regra.n }, ATLAS);
+        verdadeira = r.passam.includes(a.a2);
+        const sentido = regra.op === 'menor' ? 1 : -1;
+        const posicao = 1 + com.filter(o => sentido * (o.v - a.valor) < 0).length;
+        decisao.push(`Posição: ${a.rotulo} em ${posicao}º lugar entre ${com.length} países com o dado, do ${regra.op === 'menor' ? 'menor' : 'maior'} para o ${regra.op === 'menor' ? 'maior' : 'menor'} valor`);
+        if (regra.op !== 'maiores' && !r.passam.includes(a.a2) && r.passam.length) {
+          const lider = numeroDe(ATLAS, r.passam[0], regra.campo);
+          if (!lider.erro) { numeros.push(lider); decisao.push(`${regra.op === 'menor' ? 'O menor valor' : 'O maior valor'}: ${linhaDoNumero(lider)}`); }
+        }
+        condicao = { campo: regra.campo, op: regra.op, n: regra.n };
+      }
+    } else {
+      const a = contaDaRegra(regra.conta, 'conta', ATLAS, problemas);
+      if (!a) return fora();
+      campos.push(regra.conta.campo);
+      numeros.push(a);
+      decisao.push(a.linha);
+      if (forma === 'conta-valor') {
+        if (!Number.isInteger(regra.valor) || regra.valor < 0) { problemas.push('na contagem, "valor" precisa ser um número inteiro de países, a partir de zero'); return fora(); }
+        verdadeira = passaLimiar(a.valor, regra.op, regra.valor);
+        decisao.push(`Limite da afirmação: ${OP_TEXTO[regra.op]} ${nf(regra.valor)} ${regra.valor === 1 ? 'país' : 'países'}`);
+        if (pertoDemais(a.valor, regra.valor)) problemas.push(`a contagem e o limite estão perto demais para a afirmação ser justa (${nf(a.valor)} contra ${nf(regra.valor)}; o mínimo de diferença é ${nf(DIFERENCA_MINIMA * 100)}%)`);
+      } else {
+        const b = contaDaRegra(regra.outraConta, 'outraConta', ATLAS, problemas);
+        if (!b) return fora();
+        if (b.chave === a.chave) { problemas.push('"conta" e "outraConta" são a mesma contagem'); return fora(); }
+        if (!campos.includes(regra.outraConta.campo)) campos.push(regra.outraConta.campo);
+        numeros.push(b);
+        decisao.push(b.linha);
+        verdadeira = passaLimiar(a.valor, regra.op, b.valor);
+        if (pertoDemais(a.valor, b.valor)) problemas.push(`as duas contagens estão perto demais para a afirmação ser justa (${nf(a.valor)} contra ${nf(b.valor)}; o mínimo de diferença é ${nf(DIFERENCA_MINIMA * 100)}%)`);
+      }
+    }
+    if (problemas.length) return fora();
+    return { problemas, verdadeira, numeros, decisao, campos, paises, forma, condicao };
+  }
+
+  const acertouRota = (passo, nomes) => !!passo && Array.isArray(passo.caminho) && Array.isArray(nomes)
+    && nomes.length === passo.caminho.length && nomes.every((n, i) => n === passo.caminho[i]);
+  const acertouAfirmacao = (passo, escolha) => !!passo && (escolha === 'certo' || escolha === 'errado') && escolha === passo.certo;
+
   /* Resposta de um desafio: certas, erradas e sem dado (códigos de país; nomes de marcador no "ponto").
      Devolve null quando o passo não tem o mínimo para a conta (a validação diz o que falta). */
   function avaliarDesafio(passo, ATLAS) {
@@ -315,6 +497,22 @@
       if (semDado.length || lados[0].n.valor === lados[1].n.valor) return { certas: [], erradas: [], semDado };
       const maior = lados[0].n.valor > lados[1].n.valor ? 0 : 1, certo = passo.pede === 'maior' ? maior : 1 - maior;
       return { certas: [lados[certo].a2], erradas: [lados[1 - certo].a2], semDado: [] };
+    }
+    if (passo.tipo === 'rota') {
+      if (!Array.isArray(passo.pontos) || !Array.isArray(passo.caminho)) return null;
+      const existe = new Set(gargalosDe(ATLAS).map(g => g.nome));
+      const pontos = [...new Set(passo.pontos.filter(texto))];
+      const caminho = passo.caminho.filter(texto);
+      return {
+        certas: caminho.filter(n => existe.has(n) && pontos.includes(n)),
+        erradas: pontos.filter(n => existe.has(n) && !caminho.includes(n)),
+        semDado: pontos.filter(n => !existe.has(n)),
+      };
+    }
+    if (passo.tipo === 'afirmacao') {
+      const r = avaliarAfirmacao(passo.regra, ATLAS);
+      if (r.verdadeira == null) return null;
+      return r.verdadeira ? { certas: ['certo'], erradas: ['errado'], semDado: [] } : { certas: ['errado'], erradas: ['certo'], semDado: [] };
     }
     return null;
   }
@@ -524,6 +722,7 @@
     chaves(roteiro, 'missao', '');
     for (const k of ['id', 'trilha']) if (!texto(roteiro[k]) || !ID.test(roteiro[k])) erro('', `"${k}" ausente ou fora do formato (letras minúsculas, números e hífen)`);
     if (!Number.isInteger(roteiro.ordem) || roteiro.ordem < 1) erro('', '"ordem" precisa ser um número inteiro, a partir de 1');
+    if (roteiro.demonstracao != null && roteiro.demonstracao !== true) erro('', '"demonstracao" só aceita true (ou fica de fora)');
     const numerosDoTopo = [];
     const titulo = txt('', 'titulo', roteiro.titulo, { semResposta: true }, numerosDoTopo);
     const resumo = txt('', 'resumo', roteiro.resumo, { semResposta: true }, numerosDoTopo);
@@ -555,7 +754,9 @@
         return;
       }
 
-      const enunciado = txt(onde, 'enunciado', passo.enunciado, { semResposta: true }, numeros);
+      const enunciado = tipo === 'afirmacao'
+        ? txt(onde, 'afirmacao', passo.afirmacao, { semResposta: true }, numeros)
+        : txt(onde, 'enunciado', passo.enunciado, { semResposta: true }, numeros);
       const r = avaliarDesafio(passo, ATLAS);
       const ctx = {};
       const pronto = { ...comum, enunciado, certas: r ? r.certas : [], erradas: r ? r.erradas : [], semDado: r ? r.semDado : [] };
@@ -603,6 +804,72 @@
         }
         pronto.fonteDosMarcadores = fonteDosMarcadores(ATLAS);
         if (!pronto.fonteDosMarcadores) erro(onde, `a fonte dos marcadores não está em ATLAS.meta.fontes uma única vez (procurei "${FONTE_MARCADORES}")`);
+      } else if (tipo === 'rota') {
+        pronto.origem = txt(onde, 'origem', passo.origem, { semResposta: true }, numeros);
+        pronto.destino = txt(onde, 'destino', passo.destino, { semResposta: true }, numeros);
+        const pts = passo.pontos, cam = passo.caminho;
+        const porNome = new Map(gargalosDe(ATLAS).map(g => [g.nome, g]));
+        let bom = true;
+        const pontosOk = Array.isArray(pts) && pts.length >= 3 && pts.every(texto);
+        if (!pontosOk) { erro(onde, '"pontos" precisa ser uma lista com pelo menos três nomes de ATLAS.gargalos (o caminho e pelo menos um ponto fora dele)'); bom = false; }
+        else {
+          const repetidos = pts.filter((n, i) => pts.indexOf(n) !== i);
+          if (repetidos.length) { erro(onde, `"pontos" tem nome repetido: ${JSON.stringify(repetidos[0])}`); bom = false; }
+          for (const n of pts) if (!porNome.has(n)) { erro(onde, `ponto inexistente em ATLAS.gargalos: ${JSON.stringify(n)}`); bom = false; }
+        }
+        if (!Array.isArray(cam) || !cam.every(texto)) { erro(onde, '"caminho" precisa ser a lista, na ordem, dos pontos por onde a rota passa'); bom = false; }
+        else {
+          if (cam.length < CAMINHO[0] || cam.length > CAMINHO[1]) { erro(onde, `"caminho" tem ${cam.length} ponto(s); são de ${CAMINHO[0]} a ${CAMINHO[1]}`); bom = false; }
+          const repetidos = cam.filter((n, i) => cam.indexOf(n) !== i);
+          if (repetidos.length) { erro(onde, `"caminho" tem ponto repetido: ${JSON.stringify(repetidos[0])}`); bom = false; }
+          if (Array.isArray(pts)) for (const n of cam) if (!pts.includes(n)) { erro(onde, `o ponto ${JSON.stringify(n)} do caminho não está em "pontos"`); bom = false; }
+          if (pontosOk && new Set(pts).size < new Set(cam).size + 1) { erro(onde, '"pontos" precisa oferecer pelo menos um ponto fora do caminho, para haver escolha'); bom = false; }
+        }
+        if (bom) {
+          pronto.pontos = pts.map(n => ({ nome: n, lat: porNome.get(n).lat, lng: porNome.get(n).lng }));
+          pronto.caminho = cam.slice();
+          pronto.fora = pts.filter(n => !cam.includes(n));
+        }
+        pronto.fonteDosMarcadores = fonteDosMarcadores(ATLAS);
+        if (!pronto.fonteDosMarcadores) erro(onde, `a fonte dos marcadores não está em ATLAS.meta.fontes uma única vez (procurei "${FONTE_MARCADORES}")`);
+      } else if (tipo === 'afirmacao') {
+        const a = avaliarAfirmacao(passo.regra, ATLAS);
+        for (const m of a.problemas) erro(onde, `"regra": ${m}`);
+        // um número na afirmação ou na legenda decidiria a resposta antes da hora
+        const legendas = objeto(passo.pintar) && objeto(passo.pintar.legenda) ? passo.pintar.legenda : {};
+        for (const [nome, valor] of [['afirmacao', passo.afirmacao], ...['passa', 'naoPassa', 'semDado'].map(k => [`pintar.legenda.${k}`, legendas[k]])]) {
+          if (typeof valor === 'string' && /\{\s*(valor|razao|conta)\s*:/.test(valor)) erro(onde, `"${nome}" não pode ter os marcadores {valor}, {razao} nem {conta}: o número decidiria a resposta antes da hora`);
+          // o nome do primeiro ou do último colocado também entrega ("{nome:menor(campo)} é quem mais gasta")
+          if (typeof valor === 'string' && /\{\s*nome\s*:\s*(maior|menor)\s*\(/.test(valor)) erro(onde, `"${nome}" não pode ter o marcador {nome:maior(...)} nem {nome:menor(...)}: o nome decidiria a resposta antes da hora`);
+        }
+        let pintura = null;
+        if (passo.pintar == null) erro(onde, 'falta "pintar": a afirmação vem com a camada ligada como pista, com as três legendas');
+        else pintura = pinturaDe(passo.pintar, onde, 'pintar', numeros);
+        if (pintura && a.verdadeira != null) {
+          if (!pintura.naoPassam.length) erro(onde, '"pintar": todo país com o dado passa na regra; a pista precisa mostrar os dois tons');
+          if (!a.campos.includes(pintura.campo)) erro(onde, `"pintar": a pista pinta ${pintura.campo}, mas a afirmação fala de ${a.campos.join(' e ')}; ela precisa mostrar o dado que decide`);
+          else {
+            const tom = a2 => pintura.passam.includes(a2) ? 'passa' : pintura.naoPassam.includes(a2) ? 'naoPassa' : null;
+            if (a.forma === 'pais-valor' || a.forma === 'pais-posicao') {
+              const c = a.condicao;
+              const vale = a.forma === 'pais-valor'
+                ? (() => { const { com } = leitura(ATLAS, c.campo); const m = new Map(com.map(o => [o.pais.a2, o.v])); return a2 => passaLimiar(m.get(a2), c.op, c.valor); })()
+                : (() => { const s = new Set(avaliarRegra(c, ATLAS).passam); return a2 => s.has(a2); })();
+              const mesmoTom = (tom(a.paises[0]) === 'passa' ? pintura.passam : pintura.naoPassam).filter(x => leitura(ATLAS, c.campo).com.some(o => o.pais.a2 === x));
+              if (pintura.campo === c.campo && new Set(mesmoTom.map(vale)).size < 2) erro(onde, '"pintar": a pista entrega a resposta: o tom do país da afirmação, sozinho, já diz se ela é certa ou errada');
+            } else if (a.forma === 'pais-outro' && a.paises.length === 2 && a.condicao.outroCampo === passo.regra.campo && pintura.campo === passo.regra.campo) {
+              if (tom(a.paises[0]) !== tom(a.paises[1])) erro(onde, '"pintar": a pista entrega a resposta: os dois países da afirmação ficam com tons diferentes');
+            }
+          }
+        }
+        if (a.verdadeira != null) {
+          pronto.verdadeira = a.verdadeira;
+          pronto.certo = a.verdadeira ? 'certo' : 'errado';
+          pronto.decisao = a.decisao;
+          pronto.paises = a.paises;
+          numeros.push(...a.numeros);
+        }
+        pronto.pintura = pintura;
       } else {   // maior
         const ps = passo.paises;
         if (!Array.isArray(ps) || ps.length !== 2 || !ps.every(texto) || ps[0] === ps[1]) erro(onde, '"paises" precisa ter dois códigos de país diferentes');
@@ -626,7 +893,7 @@
       }
       pronto.explicacao = txt(onde, 'explicacao', passo.explicacao, ctx, numeros);
       pronto.numeros = numeros;
-      pronto.fontes = fontesDoPasso(passo.fontes, onde, tipo === 'ponto');
+      pronto.fontes = fontesDoPasso(passo.fontes, onde, tipo === 'ponto' || tipo === 'rota');
       passos.push(pronto);
     });
 
@@ -653,7 +920,7 @@
     }
 
     if (problemas.length) return sair();
-    return { problemas, avisos, missao: { id: roteiro.id, trilha: roteiro.trilha, ordem: roteiro.ordem, titulo, resumo, passos, fim, historias, desafios } };
+    return { problemas, avisos, missao: { id: roteiro.id, trilha: roteiro.trilha, ordem: roteiro.ordem, titulo, resumo, passos, fim, historias, desafios, demonstracao: roteiro.demonstracao === true } };
   }
 
   const validarMissao = (roteiro, ATLAS, opcoes) => preparar(roteiro, ATLAS, opcoes).problemas;
@@ -687,6 +954,7 @@
         if (m.pronta === true) {
           if (!existe) return l.push(`${aqui}: marcada como pronta, mas não há o roteiro ${m.id}.json`);
           if (!objeto(r)) return;   // roteiro ilegível: o problema já foi dito por quem leu o arquivo
+          if (r.demonstracao === true) l.push(`${aqui}: o roteiro ${m.id}.json é de demonstração e não entra em trilha`);
           if (r.id !== m.id) l.push(`${aqui}: o roteiro ${m.id}.json traz outro "id" (${JSON.stringify(r.id)})`);
           if (r.trilha !== t.id) l.push(`${aqui}: o roteiro diz trilha ${JSON.stringify(r.trilha)}, e o index, ${JSON.stringify(t.id)}`);
           if (r.ordem !== k + 1) l.push(`${aqui}: o roteiro diz ordem ${JSON.stringify(r.ordem)}, e a posição no index é ${k + 1}`);
@@ -695,7 +963,8 @@
         } else if (existe) l.push(`${aqui}: existe o roteiro ${m.id}.json, mas a missão não está marcada como pronta`);
       });
     });
-    for (const id of Object.keys(roteiros || {})) if (!missoes.has(id)) l.push(`index.json: o roteiro ${id}.json não está em nenhuma trilha`);
+    // o roteiro de demonstração ("demonstracao": true) fica de fora das trilhas de propósito
+    for (const id of Object.keys(roteiros || {})) if (!missoes.has(id) && !(objeto(roteiros[id]) && roteiros[id].demonstracao === true)) l.push(`index.json: o roteiro ${id}.json não está em nenhuma trilha`);
     return l;
   }
 
@@ -710,9 +979,9 @@
   }
 
   const api = Object.freeze({
-    CAMPOS, LIMITES, DIFERENCA_MINIMA,
+    CAMPOS, LIMITES, DIFERENCA_MINIMA, CAMINHO,
     preparar, validarMissao, validarIndice, vizinhas,
-    avaliarRegra, avaliarDesafio, problemasDaRegra, problemaDaPremissa,
+    avaliarRegra, avaliarDesafio, avaliarAfirmacao, acertouRota, acertouAfirmacao, problemasDaRegra, problemaDaPremissa,
     resolverTexto, numeroDe, agruparNumeros, fonteDoCampo, fonteDosMarcadores,
   });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

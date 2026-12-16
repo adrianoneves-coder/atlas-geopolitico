@@ -1,0 +1,163 @@
+{
+  "id": "demo-tipos",
+  "trilha": "demo",
+  "ordem": 1,
+  "demonstracao": true,
+  "titulo": "Demonstração: rota e certo ou errado",
+  "resumo": "Missão de demonstração dos desafios de ligar origem e destino e de certo ou errado no mapa. Não conta para o progresso.",
+  "passos": [
+    {
+      "tipo": "historia",
+      "id": "abre",
+      "titulo": "Dois desafios novos",
+      "texto": [
+        "Esta missão serve só para experimentar os dois tipos de desafio novos. Nada daqui conta para a sequência, o passaporte ou a revisão.",
+        "No primeiro, você leva um navio de um mar a outro tocando nos pontos de passagem, na ordem. Depois, diz se uma frase sobre o mapa é certa ou errada."
+      ],
+      "camera": {
+        "lat": 20,
+        "lng": 45,
+        "altitude": 2.4
+      }
+    },
+    {
+      "tipo": "rota",
+      "id": "golfo-mediterraneo",
+      "enunciado": "Leve um petroleiro do Golfo Pérsico ao mar Mediterrâneo pelo mar Vermelho. Toque nos pontos de passagem, na ordem em que ele passa por eles.",
+      "origem": "Golfo Pérsico",
+      "destino": "Mar Mediterrâneo, na Europa",
+      "pontos": [
+        "Malaca",
+        "Suez",
+        "Ormuz",
+        "Boa Esperanca",
+        "Bab el-Mandeb"
+      ],
+      "caminho": [
+        "Ormuz",
+        "Bab el-Mandeb",
+        "Suez"
+      ],
+      "camera": {
+        "lat": 8,
+        "lng": 52,
+        "altitude": 2.6
+      },
+      "explicacao": "O navio sai do Golfo por Ormuz, entre o Irã e Omã, rumo ao mar Arábico. Entra no mar Vermelho pelo estreito de Bab el-Mandeb e chega ao Mediterrâneo pelo canal de Suez. Malaca é o caminho para a Ásia; o cabo da Boa Esperança é a volta pela África, usada quando o mar Vermelho ou Suez fecham.",
+      "fontes": [
+        {
+          "texto": "EIA (agência de energia dos Estados Unidos): World Oil Transit Chokepoints",
+          "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+          "lidoEm": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "tipo": "afirmacao",
+      "id": "noruega-brasil",
+      "afirmacao": "A Noruega produz mais petróleo do que o Brasil.",
+      "regra": {
+        "pais": "NO",
+        "campo": "en.oil.p",
+        "op": ">",
+        "outro": "BR"
+      },
+      "pintar": {
+        "campo": "en.oil.p",
+        "op": ">",
+        "valor": 50,
+        "legenda": {
+          "passa": "Produz mais de cinquenta Mtep de petróleo por ano (milhões de toneladas equivalentes)",
+          "naoPassa": "Produz menos do que isso",
+          "semDado": "Sem dado"
+        }
+      },
+      "explicacao": "A Noruega produz {valor:NO:en.oil.p} de petróleo por ano; o Brasil, {valor:BR:en.oil.p}. A Noruega consome {valor:NO:en.oil.c}, menos do que produz.",
+      "premissas": [
+        "BR:en.oil.p > NO:en.oil.p",
+        "NO:en.oil.c < NO:en.oil.p"
+      ]
+    },
+    {
+      "tipo": "historia",
+      "id": "quem-compra",
+      "titulo": "Quem compra",
+      "texto": "Agora o saldo do comércio de combustíveis: quem vende mais do que compra e quem compra mais do que vende.",
+      "camera": {
+        "lat": 25,
+        "lng": 20,
+        "altitude": 2.6
+      },
+      "pintar": {
+        "campo": "comb.saldo",
+        "op": ">",
+        "valor": 0,
+        "legenda": {
+          "passa": "Vende mais do que compra",
+          "naoPassa": "Compra mais do que vende, ou empata",
+          "semDado": "Sem dado"
+        }
+      }
+    },
+    {
+      "tipo": "afirmacao",
+      "id": "mais-compram",
+      "afirmacao": "Mais países compram combustíveis de fora do que vendem.",
+      "regra": {
+        "conta": {
+          "campo": "comb.saldo",
+          "op": "<",
+          "valor": 0
+        },
+        "op": ">",
+        "outraConta": {
+          "campo": "comb.saldo",
+          "op": ">",
+          "valor": 0
+        }
+      },
+      "pintar": {
+        "campo": "comb.saldo",
+        "op": ">",
+        "valor": 0,
+        "legenda": {
+          "passa": "Vende mais do que compra",
+          "naoPassa": "Compra mais do que vende, ou empata",
+          "semDado": "Sem dado"
+        }
+      },
+      "explicacao": "Dos {total:comb.saldo} países com dado, {conta:comb.saldo<0} compram mais combustíveis do que vendem, e {conta:comb.saldo>0} vendem mais do que compram."
+    },
+    {
+      "tipo": "afirmacao",
+      "id": "japao-maior-comprador",
+      "afirmacao": "O Japão é o país que mais gasta com combustíveis de fora, já descontado o que ele mesmo vende.",
+      "regra": {
+        "pais": "JP",
+        "campo": "comb.saldo",
+        "op": "menor"
+      },
+      "pintar": {
+        "campo": "comb.saldo",
+        "op": "<",
+        "valor": 0,
+        "legenda": {
+          "passa": "Compra mais combustíveis do que vende",
+          "naoPassa": "Vende mais do que compra, ou empata",
+          "semDado": "Sem dado"
+        }
+      },
+      "camera": {
+        "lat": 30,
+        "lng": 100,
+        "altitude": 3
+      },
+      "explicacao": "Quem mais gasta: {nome:menor(comb.saldo)}, com saldo de {valor:menor(comb.saldo):comb.saldo}. O Japão fecha com {valor:JP:comb.saldo}. O saldo é uma estimativa."
+    }
+  ],
+  "fim": {
+    "aprendeu": "Os dois desafios novos funcionam do mesmo jeito dos outros: a resposta sai dos dados ou de uma fonte pública registrada.",
+    "ressalva": "A linha no globo liga os pontos na ordem; ela não é o traçado exato que o navio faz no mar.",
+    "convite": "Esta demonstração não conta para o progresso. As missões de verdade ficam em Trilhas."
+  }
+}

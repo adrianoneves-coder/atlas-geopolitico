@@ -37,7 +37,7 @@ const ATLAS = {
     pais('EE', 'Épsilon', null, null),
     pais('FF', 'Zeta', { og: 3, oil: fossil(210, 60), gas: fossil(30, 20) }, 80),
   ],
-  gargalos: [{ nome: 'Um', lat: 1, lng: 1 }, { nome: 'Dois', lat: 2, lng: 2 }, { nome: 'Tres', lat: 3, lng: 3 }],
+  gargalos: [{ nome: 'Um', lat: 1, lng: 1 }, { nome: 'Dois', lat: 2, lng: 2 }, { nome: 'Tres', lat: 3, lng: 3 }, { nome: 'Quatro', lat: 4, lng: 4 }],
 };
 const FONTE_DE_FORA = { texto: 'Página de teste', url: 'https://exemplo.org/estreito', lidoEm: '2026-01-02' };
 const HOJE = { hoje: '2026-12-31' };
@@ -262,7 +262,7 @@ const passo = (r, id) => r.passos.find(p => p.id === id);
   quebrado('pede', r => { passo(r, 'alfa-beta').pede = 'igual'; }, /"pede" precisa ser "maior" ou "menor"/);
   quebrado('dois países iguais', r => { passo(r, 'alfa-beta').paises = ['AA', 'AA']; }, /dois códigos de país diferentes/);
   // tipo de passo desconhecido e missão sem fim
-  quebrado('tipo de passo', r => { r.passos[1].tipo = 'ordenar'; }, /passo 2: tipo de passo desconhecido: "ordenar" \(valem historia, pais, ponto, maior\)/);
+  quebrado('tipo de passo', r => { r.passos[1].tipo = 'ordenar'; }, /passo 2: tipo de passo desconhecido: "ordenar" \(valem historia, pais, ponto, maior, rota, afirmacao\)/);
   quebrado('sem fim', r => { delete r.fim; }, /a missão está sem "fim"/);
   quebrado('fim pela metade', r => { delete r.fim.ressalva; }, /fim: "ressalva" ausente ou vazio/);
   // número escrito à mão no texto
@@ -325,6 +325,190 @@ const passo = (r, id) => r.passos.find(p => p.id === id);
   assert.equal(regras.vizinhas(indice, 'nenhuma'), null);
 }
 
+/* ------------------------------------------------------------ 7b. rota e afirmação */
+// Roteiro são com os dois tipos novos: 2 histórias, uma rota e quatro afirmações (uma de cada forma).
+const LEG = { passa: 'Passa', naoPassa: 'Não passa', semDado: 'Sem dado' };
+const BASE2 = {
+  id: 'teste-2', trilha: 'teste', ordem: 2, titulo: 'Rota e afirmação', resumo: 'Os dois tipos novos.',
+  passos: [
+    { tipo: 'historia', id: 'abre', texto: 'Começa aqui.' },
+    { tipo: 'rota', id: 'caminho', enunciado: 'Leve o navio de cá para lá, na ordem.', origem: 'Cá', destino: 'Lá',
+      pontos: ['Um', 'Dois', 'Tres', 'Quatro'], caminho: ['Tres', 'Um'], fontes: [FONTE_DE_FORA],
+      explicacao: 'Passa por Tres e depois por Um.' },
+    { tipo: 'afirmacao', id: 'af-pais', afirmacao: 'Alfa produz mais petróleo do que Zeta.',
+      regra: { pais: 'AA', campo: 'en.oil.p', op: '>', outro: 'FF' },
+      pintar: { campo: 'en.oil.p', op: '>', valor: 50, legenda: LEG },
+      explicacao: '{nome:AA}: {valor:AA:en.oil.p}; {nome:FF}: {valor:FF:en.oil.p}.' },
+    { tipo: 'historia', id: 'meio', texto: 'Agora o saldo.' },
+    { tipo: 'afirmacao', id: 'af-conta', afirmacao: 'Mais países vendem do que compram.',
+      regra: { conta: { campo: 'comb.saldo', op: '>', valor: 0 }, op: '>', outraConta: { campo: 'comb.saldo', op: '<', valor: 0 } },
+      pintar: { campo: 'comb.saldo', op: '>', valor: 0, legenda: LEG },
+      explicacao: 'Vendem {conta:comb.saldo>0}; compram {conta:comb.saldo<0}.' },
+    { tipo: 'afirmacao', id: 'af-posicao', afirmacao: 'Gama é quem mais compra.',
+      regra: { pais: 'CC', campo: 'comb.saldo', op: 'menor' },
+      pintar: { campo: 'comb.saldo', op: '<', valor: 0, legenda: LEG },
+      explicacao: 'É {nome:menor(comb.saldo)}.' },
+    { tipo: 'afirmacao', id: 'af-valor', afirmacao: 'Alfa consome menos de sessenta Mtep de petróleo.',
+      regra: { pais: 'AA', campo: 'en.oil.c', op: '<', valor: 60 },
+      pintar: { campo: 'en.oil.c', op: '>', valor: 70, legenda: LEG },
+      explicacao: 'Alfa consome {valor:AA:en.oil.c}.' },
+  ],
+  fim: { aprendeu: 'Rota e afirmação.', ressalva: 'É um teste.', convite: 'Fim.' },
+};
+const problemasDe2 = (roteiro, atlas = ATLAS) => regras.validarMissao(roteiro, atlas, HOJE);
+function quebrado2(nome, mudar, esperado, atlas = ATLAS) {
+  const r = copia(BASE2);
+  const dados = mudar(r, atlas) || atlas;
+  const problemas = problemasDe2(r, dados);
+  assert.ok(problemas.some(p => esperado.test(p)), `${nome}: esperava ${esperado}, veio:\n  ${problemas.join('\n  ') || '(nenhum problema)'}`);
+  return problemas;
+}
+{
+  // roteiro são, preparado
+  const { problemas, avisos, missao } = regras.preparar(copia(BASE2), ATLAS, HOJE);
+  assert.deepEqual(problemas, []);
+  assert.deepEqual(avisos, []);
+  assert.equal(missao.desafios, 5);
+  assert.equal(missao.demonstracao, false);
+  const p = id => missao.passos.find(x => x.id === id);
+  const rota = p('caminho');
+  assert.equal(rota.origem, 'Cá');
+  assert.equal(rota.destino, 'Lá');
+  assert.deepEqual(rota.caminho, ['Tres', 'Um']);
+  assert.deepEqual(rota.fora, ['Dois', 'Quatro']);
+  assert.deepEqual(rota.pontos.map(m => [m.nome, m.lat, m.lng]), [['Um', 1, 1], ['Dois', 2, 2], ['Tres', 3, 3], ['Quatro', 4, 4]]);
+  assert.deepEqual(rota.fontes, [{ ...FONTE_DE_FORA, conferir: false }]);
+  assert.deepEqual(rota.fonteDosMarcadores, { texto: 'Curadoria do teste', url: null });
+  // afirmações: a resposta sai dos dados
+  assert.equal(p('af-pais').verdadeira, false);
+  assert.equal(p('af-pais').certo, 'errado');
+  assert.deepEqual(p('af-pais').decisao, ['Alfa: produz 100 Mtep de petróleo (2024)', 'Zeta: produz 210 Mtep de petróleo (2024)']);
+  assert.deepEqual(p('af-pais').paises, ['AA', 'FF']);
+  assert.equal(p('af-conta').verdadeira, true);
+  assert.deepEqual(p('af-conta').decisao, [
+    'Saldo comercial de combustíveis acima de zero: 3 países (2023 a 2025)',
+    'Saldo comercial de combustíveis abaixo de zero: 2 países (2023 a 2025)',
+  ]);
+  assert.equal(p('af-posicao').verdadeira, true);
+  assert.equal(p('af-posicao').decisao[1], 'Posição: Gama em 1º lugar entre 5 países com o dado, do menor para o maior valor');
+  assert.equal(p('af-valor').verdadeira, true);
+  assert.deepEqual(p('af-valor').decisao, ['Alfa: consome 40 Mtep de petróleo (2024)', 'Limite da afirmação: abaixo de 60 Mtep']);
+  assert.equal(p('af-valor').enunciado, 'Alfa consome menos de sessenta Mtep de petróleo.');
+  assert.deepEqual(p('af-valor').pintura.passam, ['BB']);
+  // os números que decidiram vão para "de onde vem isso?", com fonte e ano
+  for (const id of ['af-pais', 'af-conta', 'af-posicao', 'af-valor']) {
+    const grupos = regras.agruparNumeros(p(id).numeros, ATLAS);
+    assert.ok(grupos.length, `${id}: há números com fonte`);
+    for (const g of grupos) { assert.ok(g.fonte && g.fonte.texto); for (const i of g.itens) assert.match(i.ano, /^\d{4}( a \d{4})?$/); }
+  }
+
+  // avaliarDesafio dos dois tipos
+  assert.deepEqual(regras.avaliarDesafio(passo(BASE2, 'caminho'), ATLAS), { certas: ['Tres', 'Um'], erradas: ['Dois', 'Quatro'], semDado: [] });
+  assert.deepEqual(regras.avaliarDesafio(passo(BASE2, 'af-pais'), ATLAS), { certas: ['errado'], erradas: ['certo'], semDado: [] });
+  assert.deepEqual(regras.avaliarDesafio(passo(BASE2, 'af-conta'), ATLAS), { certas: ['certo'], erradas: ['errado'], semDado: [] });
+  assert.equal(regras.avaliarDesafio({ tipo: 'afirmacao', regra: { pais: 'EE', campo: 'en.og', op: '>', valor: 1 } }, ATLAS), null);
+
+  // acerto e erro da rota: só a sequência exata
+  assert.equal(regras.acertouRota(rota, ['Tres', 'Um']), true);
+  assert.equal(regras.acertouRota(rota, ['Um', 'Tres']), false, 'ordem trocada');
+  assert.equal(regras.acertouRota(rota, ['Tres']), false, 'caminho pela metade');
+  assert.equal(regras.acertouRota(rota, ['Tres', 'Um', 'Dois']), false, 'ponto a mais');
+  assert.equal(regras.acertouRota(rota, ['Tres', 'Dois']), false, 'ponto fora do caminho');
+  assert.equal(regras.acertouRota(rota, []), false);
+  assert.equal(regras.acertouRota(rota, null), false);
+  // acerto e erro da afirmação
+  assert.equal(regras.acertouAfirmacao(p('af-pais'), 'errado'), true);
+  assert.equal(regras.acertouAfirmacao(p('af-pais'), 'certo'), false);
+  assert.equal(regras.acertouAfirmacao(p('af-conta'), 'certo'), true);
+  assert.equal(regras.acertouAfirmacao(p('af-conta'), 'errado'), false);
+  assert.equal(regras.acertouAfirmacao(p('af-conta'), 'talvez'), false);
+
+  // cada forma da regra, certa e errada
+  const af = regra => regras.avaliarAfirmacao(regra, ATLAS);
+  assert.equal(af({ pais: 'FF', campo: 'en.oil.p', op: '>', outro: 'AA' }).verdadeira, true);
+  assert.equal(af({ pais: 'AA', campo: 'en.oil.p', op: '>', outroCampo: 'en.oil.c' }).verdadeira, true);
+  assert.equal(af({ pais: 'BB', campo: 'en.oil.p', op: '>', outroCampo: 'en.oil.c' }).verdadeira, false);
+  assert.equal(af({ pais: 'BB', campo: 'en.oil.c', op: '>', outro: 'AA', outroCampo: 'en.oil.p' }).verdadeira, false);
+  assert.equal(af({ pais: 'AA', campo: 'en.oil.p', op: '>=', valor: 50 }).verdadeira, true);
+  assert.equal(af({ pais: 'BB', campo: 'en.oil.p', op: '>=', valor: 50 }).verdadeira, false);
+  assert.equal(af({ pais: 'FF', campo: 'en.og', op: 'maior' }).verdadeira, true);
+  assert.equal(af({ pais: 'AA', campo: 'en.og', op: 'maior' }).verdadeira, false);
+  assert.match(af({ pais: 'AA', campo: 'en.og', op: 'maior' }).decisao.join(' | '), /O maior valor: Zeta: produz 3 vezes o que consome/);
+  assert.equal(af({ pais: 'AA', campo: 'en.oil.p', op: 'maiores', n: 2 }).verdadeira, true);
+  assert.equal(af({ pais: 'DD', campo: 'en.oil.p', op: 'maiores', n: 2 }).verdadeira, false);
+  assert.equal(af({ conta: { campo: 'comb.saldo', op: '<', valor: 0 }, op: '<', valor: 4 }).verdadeira, true);
+  assert.equal(af({ conta: { campo: 'comb.saldo', op: '<', valor: 0 }, op: '>', valor: 4 }).verdadeira, false);
+  assert.equal(af({ conta: { campo: 'comb.saldo', op: '<', valor: 0 }, op: '>', outraConta: { campo: 'comb.saldo', op: '>', valor: 0 } }).verdadeira, false);
+  // sem dado, forma desconhecida: não decide
+  assert.equal(af({ pais: 'EE', campo: 'en.og', op: '>', valor: 1 }).verdadeira, null);
+  assert.equal(af({ pais: 'AA', campo: 'en.og', op: 'perto' }).verdadeira, null);
+  assert.equal(af(null).verdadeira, null);
+}
+{
+  // rota quebrada
+  quebrado2('rota: ponto inexistente', r => { passo(r, 'caminho').pontos = ['Um', 'Dois', 'Tres', 'Atlantida']; }, /passo 2 \(rota, "caminho"\): ponto inexistente em ATLAS\.gargalos: "Atlantida"/);
+  quebrado2('rota: ponto repetido no caminho', r => { passo(r, 'caminho').caminho = ['Tres', 'Um', 'Tres']; }, /"caminho" tem ponto repetido: "Tres"/);
+  quebrado2('rota: caminho fora da lista', r => { passo(r, 'caminho').pontos = ['Um', 'Dois', 'Quatro']; }, /o ponto "Tres" do caminho não está em "pontos"/);
+  quebrado2('rota: caminho curto', r => { passo(r, 'caminho').caminho = ['Tres']; }, /"caminho" tem 1 ponto\(s\); são de 2 a 5/);
+  quebrado2('rota: caminho longo', r => { passo(r, 'caminho').caminho = ['Um', 'Dois', 'Tres', 'Quatro', 'Um', 'Dois']; }, /"caminho" tem 6 ponto\(s\); são de 2 a 5/);
+  quebrado2('rota: sem ponto fora do caminho', r => { passo(r, 'caminho').pontos = ['Um', 'Dois', 'Tres']; passo(r, 'caminho').caminho = ['Tres', 'Um', 'Dois']; }, /pelo menos um ponto fora do caminho/);
+  quebrado2('rota: poucos pontos', r => { passo(r, 'caminho').pontos = ['Tres', 'Um']; }, /"pontos" precisa ser uma lista com pelo menos três nomes/);
+  quebrado2('rota: ponto repetido na lista', r => { passo(r, 'caminho').pontos = ['Um', 'Dois', 'Tres', 'Um']; }, /"pontos" tem nome repetido: "Um"/);
+  quebrado2('rota: sem caminho', r => { delete passo(r, 'caminho').caminho; }, /"caminho" precisa ser a lista, na ordem/);
+  quebrado2('rota: sem fonte', r => { delete passo(r, 'caminho').fontes; }, /passo 2 \(rota, "caminho"\): falta "fontes"/);
+  quebrado2('rota: fonte sem endereço', r => { passo(r, 'caminho').fontes[0].url = 'eia.gov'; }, /passo 2 .*fonte 1: falta o endereço/);
+  quebrado2('rota: fonte sem data', r => { delete passo(r, 'caminho').fontes[0].lidoEm; }, /passo 2 .*fonte 1: falta a data de leitura/);
+  quebrado2('rota: sem origem', r => { delete passo(r, 'caminho').origem; }, /passo 2 .*"origem" ausente ou vazio/);
+  quebrado2('rota: sem destino', r => { passo(r, 'caminho').destino = ' '; }, /passo 2 .*"destino" ausente ou vazio/);
+  quebrado2('rota: chave desconhecida', r => { passo(r, 'caminho').certo = 'Tres'; }, /passo 2 .*chave desconhecida: "certo"/);
+  quebrado2('rota: fonte dos marcadores sumiu', (r, atlas) => { const novo = copia(atlas); novo.meta.fontes.pop(); return novo; }, /passo 2 .*a fonte dos marcadores não está em ATLAS\.meta\.fontes/);
+
+  // afirmação quebrada
+  quebrado2('afirmação: campo inexistente', r => { passo(r, 'af-pais').regra.campo = 'pib'; }, /passo 3 \(afirmacao, "af-pais"\): "regra": campo desconhecido: "pib"/);
+  quebrado2('afirmação: país inexistente', r => { passo(r, 'af-pais').regra.outro = 'ZZ'; }, /passo 3 .*"regra": país inexistente nos dados: "ZZ"/);
+  quebrado2('afirmação: país sem dado', r => { passo(r, 'af-pais').regra.outro = 'EE'; }, /passo 3 .*"regra": a afirmação não pode ser decidida: o Atlas não tem "Produção de petróleo" de Épsilon/);
+  quebrado2('afirmação: dado antigo', r => { passo(r, 'af-pais').regra.outro = 'CC'; }, /passo 3 .*a afirmação não pode ser decidida: Gama só tem dado antigo/);
+  quebrado2('afirmação: país da posição sem dado', r => { passo(r, 'af-posicao').regra.pais = 'EE'; }, /passo 6 .*a afirmação não pode ser decidida: o Atlas não tem "Saldo comercial de combustíveis" de Épsilon/);
+  quebrado2('afirmação: campo da contagem', r => { passo(r, 'af-conta').regra.conta.campo = 'pib'; }, /passo 5 .*"conta": campo desconhecido: "pib"/);
+  quebrado2('afirmação: forma desconhecida (operação)', r => { passo(r, 'af-pais').regra = { pais: 'AA', campo: 'en.oil.p', op: 'perto' }; }, /passo 3 .*forma de regra desconhecida/);
+  quebrado2('afirmação: forma desconhecida (país e contagem)', r => { passo(r, 'af-conta').regra.pais = 'AA'; }, /passo 5 .*forma de regra desconhecida/);
+  quebrado2('afirmação: forma desconhecida (valor e outro)', r => { passo(r, 'af-pais').regra.valor = 10; }, /passo 3 .*forma de regra desconhecida/);
+  quebrado2('afirmação: sem regra', r => { delete passo(r, 'af-pais').regra; }, /passo 3 .*"regra": a regra da afirmação precisa ser um objeto/);
+  quebrado2('afirmação: chave da regra', r => { passo(r, 'af-pais').regra.ano = 2024; }, /passo 3 .*"regra": chave desconhecida: "ano"/);
+  quebrado2('afirmação: mesmo número dos dois lados', r => { passo(r, 'af-pais').regra = { pais: 'AA', campo: 'en.oil.p', op: '>', outro: 'AA' }; }, /os dois lados da comparação são o mesmo número/);
+  quebrado2('afirmação: unidades diferentes', r => { passo(r, 'af-pais').regra = { pais: 'AA', campo: 'en.oil.p', op: '>', outroCampo: 'comb.saldo' }; }, /unidades diferentes/);
+  quebrado2('afirmação: perto demais', r => { passo(r, 'af-pais').regra.outro = 'DD'; passo(r, 'af-pais').explicacao = 'Fim.'; }, /perto demais para a afirmação ser justa \(Alfa: 100 Mtep; Delta: 95 Mtep/);
+  quebrado2('afirmação: contagem perto do limite', r => { passo(r, 'af-conta').regra = { conta: { campo: 'comb.saldo', op: '>', valor: 0 }, op: '>', valor: 3 }; }, /a contagem e o limite estão perto demais/);
+  quebrado2('afirmação: contagem com limite quebrado', r => { passo(r, 'af-conta').regra = { conta: { campo: 'comb.saldo', op: '>', valor: 0 }, op: '>', valor: 1.5 }; }, /"valor" precisa ser um número inteiro de países/);
+  quebrado2('afirmação: maiores com n demais', r => { passo(r, 'af-posicao').regra = { pais: 'CC', campo: 'comb.saldo', op: 'maiores', n: 9 }; }, /"maiores" precisa de "n" inteiro/);
+  quebrado2('afirmação: sem a afirmação', r => { delete passo(r, 'af-pais').afirmacao; }, /passo 3 .*"afirmacao" ausente ou vazio/);
+  quebrado2('afirmação: número no texto', r => { passo(r, 'af-pais').afirmacao = 'Alfa produz {valor:AA:en.oil.p}.'; }, /passo 3 .*"afirmacao" não pode ter os marcadores \{valor\}/);
+  quebrado2('afirmação: nome do primeiro colocado no texto', r => { passo(r, 'af-pais').afirmacao = '{nome:maior(en.oil.p)} é quem mais produz.'; }, /passo 3 .*"afirmacao" não pode ter o marcador \{nome:maior/);
+  quebrado2('afirmação: nome do último colocado na legenda', r => { passo(r, 'af-pais').pintar.legenda.passa = 'Como {nome:menor(en.oil.p)}'; }, /passo 3 .*"pintar\.legenda\.passa" não pode ter o marcador \{nome:maior/);
+  quebrado2('afirmação: número na legenda', r => { passo(r, 'af-conta').pintar.legenda = { ...LEG, passa: 'São {conta:comb.saldo>0}' }; }, /passo 5 .*"pintar\.legenda\.passa" não pode ter os marcadores/);
+  // a pista
+  quebrado2('pista: ausente', r => { delete passo(r, 'af-pais').pintar; }, /passo 3 .*falta "pintar"/);
+  quebrado2('pista: sem legenda', r => { delete passo(r, 'af-pais').pintar.legenda.semDado; }, /passo 3 .*"pintar\.legenda\.semDado" ausente/);
+  quebrado2('pista: sem nenhuma legenda', r => { delete passo(r, 'af-pais').pintar.legenda; }, /passo 3 .*"pintar" precisa de "legenda"/);
+  quebrado2('pista: outro campo', r => { passo(r, 'af-pais').pintar.campo = 'en.og'; passo(r, 'af-pais').pintar.valor = 1; }, /passo 3 .*a pista pinta en\.og, mas a afirmação fala de en\.oil\.p/);
+  quebrado2('pista: um tom só', r => { passo(r, 'af-pais').pintar.valor = 10; }, /passo 3 .*a pista precisa mostrar os dois tons/);
+  quebrado2('pista: países em tons diferentes', r => { passo(r, 'af-pais').pintar.valor = 150; }, /passo 3 .*a pista entrega a resposta: os dois países da afirmação ficam com tons diferentes/);
+  quebrado2('pista: a própria condição', r => { passo(r, 'af-valor').pintar = { campo: 'en.oil.c', op: '<', valor: 60, legenda: LEG }; }, /passo 7 .*a pista entrega a resposta: o tom do país da afirmação, sozinho/);
+  quebrado2('pista: posição entregue', r => { passo(r, 'af-posicao').pintar = { campo: 'comb.saldo', op: 'menor', legenda: LEG }; }, /passo 6 .*a pista entrega a resposta/);
+  quebrado2('pista: regra quebrada', r => { passo(r, 'af-pais').pintar.op = 'quase'; }, /passo 3 .*"pintar": operação desconhecida/);
+
+  // demonstração: só true; fora do index; no index, recusada
+  quebrado2('demonstração com valor errado', r => { r.demonstracao = 'sim'; }, /"demonstracao" só aceita true/);
+  const demo = { ...copia(BASE2), id: 'demo-1', demonstracao: true };
+  assert.equal(regras.preparar(demo, ATLAS, HOJE).missao.demonstracao, true);
+  const indice = { trilhas: [{ id: 'teste', titulo: 'Trilha de teste', missoes: [{ id: 'teste-1', titulo: 'Missão de teste', resumo: 'Um resumo.', pronta: true }] }] };
+  assert.deepEqual(regras.validarIndice(indice, { 'teste-1': BASE, 'demo-1': demo }), [], 'a demonstração fica fora das trilhas sem erro');
+  assert.match(regras.validarIndice(indice, { 'teste-1': BASE, 'teste-9': { ...demo, demonstracao: undefined } }).join(' | '), /teste-9\.json não está em nenhuma trilha/);
+  const comDemo = copia(indice);
+  comDemo.trilhas[0].missoes.push({ id: 'demo-1', titulo: demo.titulo, resumo: demo.resumo, pronta: true });
+  assert.match(regras.validarIndice(comDemo, { 'teste-1': BASE, 'demo-1': demo }).join(' | '), /o roteiro demo-1\.json é de demonstração e não entra em trilha/);
+}
+
 /* ------------------------------------------------------------ 8. o verificador, numa pasta de roteiros */
 const tmp = await mkdtemp(path.join(os.tmpdir(), 'atlas-missoes-'));
 try {
@@ -341,6 +525,25 @@ try {
   assert.equal(r.missoes, 1);
   assert.equal(r.desafios, 4);
   assert.ok(r.respostas.some(l => /Alfa: 100 Mtep \(2024\) · Beta: 30 Mtep \(2024\)\s+->\s+certa: Alfa/.test(l)), 'as respostas calculadas saem no relatório');
+
+  // pasta com a demonstração (fora do index) dos dois tipos novos: passa; com a rota sem fonte, falha
+  const comDemo = path.join(tmp, 'com-demo');
+  await mkdir(comDemo);
+  await escrever(comDemo, 'index.json', indice);
+  await escrever(comDemo, 'teste-1.json', BASE);
+  const demo = { ...copia(BASE2), id: 'demo-1', demonstracao: true };
+  await escrever(comDemo, 'demo-1.json', demo);
+  r = await conferirMissoes(ATLAS, comDemo);
+  assert.deepEqual(r.erros, []);
+  assert.equal(r.missoes, 2);
+  assert.ok(r.respostas.some(l => /caminho: Tres > Um; fora: Dois, Quatro/.test(l)), 'a rota sai no relatório');
+  assert.ok(r.respostas.some(l => /ERRADA: Alfa: produz 100 Mtep de petróleo \(2024\) · Zeta: produz 210 Mtep/.test(l)), 'a afirmação sai no relatório');
+  delete demo.passos[1].fontes;
+  demo.passos[2].regra.outro = 'EE';
+  await escrever(comDemo, 'demo-1.json', demo);
+  const tudoDemo = (await conferirMissoes(ATLAS, comDemo)).erros.join('\n');
+  assert.match(tudoDemo, /missão demo-1: passo 2 \(rota, "caminho"\): falta "fontes"/);
+  assert.match(tudoDemo, /missão demo-1: passo 3 \(afirmacao, "af-pais"\): "regra": a afirmação não pode ser decidida/);
 
   // pasta quebrada: um roteiro com defeito, um JSON que não abre, um arquivo fora do index
   const ruim = path.join(tmp, 'ruim');
@@ -401,4 +604,4 @@ try {
   assert.deepEqual(Object.keys(contexto.AtlasJogoRegras.CAMPOS), ['en.og', 'en.oil.p', 'en.oil.c', 'en.gas.p', 'en.gas.c', 'comb.saldo']);
 }
 
-console.log('OK: missões do jogo (campos e dado antigo, regras, respostas dos três desafios, marcadores de texto, roteiro são, roteiros quebrados, index, verificador pela pasta e pela linha de comando)');
+console.log('OK: missões do jogo (campos e dado antigo, regras, respostas dos cinco desafios, marcadores de texto, roteiro são, roteiros quebrados, rota e afirmação, demonstração, index, verificador pela pasta e pela linha de comando)');
