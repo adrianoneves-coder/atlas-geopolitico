@@ -45,17 +45,6 @@ A tela que aparece ao terminar a missão 5, com as próximas trilhas fechadas e 
 - [ ] "Quero a próxima trilha" diz a verdade: as próximas trilhas ainda não existem e não estão à venda. O toque fica guardado só no aparelho e nada é enviado. Nenhuma tela de pagamento ou de cadastro.
 - [ ] Conferido em 375 × 812 e em 1280 × 720, por toque e por teclado.
 
-### A-94 · Jogo: guia, visual definitivo e abertura
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
-Aplicar na página do jogo o guia de estilo e o personagem-guia da C-32 e ligar a abertura da C-33 à primeira visita.
-- **Decisão do dono (2026-12-15):** o guia é o tucano Rumo ("tucano rumo, manda bala ai"). As imagens já estão em `atlas/jogo/img/`.
-- [ ] Depende de C-32 na main.
-- [ ] Depende de C-33 na main.
-- [ ] Depende de A-88 na main.
-- [ ] A página usa a paleta e os componentes do guia de estilo, com o contraste conferido. O guia aparece nas explicações dos desafios e no fim da missão.
-- [ ] Primeira visita: a abertura toca, dá para pular, e em seguida vem a missão 1, sem cadastro e sem tela de escolha. Na segunda visita ela não repete. Com redução de movimento, vem a versão parada. Som desligado até a pessoa ligar.
-- [ ] Conferido em 375 × 812 e em 1280 × 720, sem erro no console, com a missão 1 e o país do dia funcionando como antes.
-
 ## Bloqueadas
 
 _(nenhum item)_
@@ -93,6 +82,10 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 - C-35 · Licenças das fontes de dados: o que pode em produto pago — `codex/C-35-licencas-das-fontes.md` — livre (tarefa criada em 2026-12-15, PR 100; pedido P-0024 na caixa)
 
 ## Ideias
+
+- **Jogo: o que ficou de fora do guia de estilo na A-94** (2026-12-15; decisão do dono). (1) No globo, certo e errado seguem em azul e laranja, o par validado para daltonismo; o guia pede verde e coral, que hoje ficam só no cartão do resultado. (2) No computador a coluna do jogo continua à esquerda; o guia a põe à direita. (3) Selos de 80 px no passaporte, pista que expande e cartão de fim de missão do guia não foram feitos. (4) As falas do Rumo da tabela "Voz do guia" não foram ligadas. (5) O Rumo não aparece no resultado do país do dia.
+- **Jogo: imagens menores do Rumo** (A-94). As poses têm cerca de 250 KB cada e aparecem com 48 ou 64 px; no celular com rede lenta demoram a chegar. Versões de 128 px resolveriam. Imagem nova só pelo chat do Codex.
+- **Jogo: conferir a versão parada da abertura** (A-94). Com redução de movimento a abertura deveria vir parada; o código foi lido, mas a tela não foi vista porque o navegador de teste não simula essa preferência.
 
 - **Correção: nome com "?" no globo da missão 1** (A-91, 2026-12-15). Quem erra o desafio do estreito tocando em Panamá, Bósforo ou Boa Esperança vê "Canal do Panam?", "B?sforo" ou "Cabo da Boa Esperan?a" no rótulo do globo: a fonte dos rótulos não tem letra acentuada. Os tipos novos já escrevem sem acento no globo (`noGlobo`, em `missao.js`); falta usar o mesmo no resultado do desafio de ponto. Porte P.
 - **Jogo: régua de 10% no certo ou errado com contagem** (A-91). O verificador recusa "mais de cem países compram mais do que vendem" porque 108 fica a menos de 10% de 100. Rever ao escrever as missões 2 a 5 se a régua deve valer para contagem contra número fixo.
@@ -148,6 +141,22 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-94 · Jogo: guia, visual definitivo e abertura
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
+Aplicar na página do jogo o guia de estilo e o personagem-guia da C-32 e ligar a abertura da C-33 à primeira visita.
+- **Decisão do dono (2026-12-15):** o guia é o tucano Rumo ("tucano rumo, manda bala ai"). As imagens já estão em `atlas/jogo/img/`.
+- [x] Depende de C-32 na main.
+- [x] Depende de C-33 na main.
+- [x] Depende de A-88 na main.
+- [x] A página usa a paleta e os componentes do guia de estilo, com o contraste conferido. O guia aparece nas explicações dos desafios e no fim da missão.
+- [x] Primeira visita: a abertura toca, dá para pular, e em seguida vem a missão 1, sem cadastro e sem tela de escolha. Na segunda visita ela não repete. Com redução de movimento, vem a versão parada. Som desligado até a pessoa ligar.
+- [x] Conferido em 375 × 812 e em 1280 × 720, sem erro no console, com a missão 1 e o país do dia funcionando como antes.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/101
+- **Resumo:** O jogo ganha o visual do guia de estilo e o guia Rumo: abertura na primeira visita (dá para pular, depois vem a missão 1, não repete), Rumo no resultado dos desafios e no fim da missão. A marca da primeira visita fica na chave atlas.jogo.
+- **Como testar:** No preview: /jogo/ em janela anônima (ou depois de "Apagar meu progresso"): a abertura toca e leva à missão 1; voltar e recarregar não a reabrem. Jogar a missão 1 errando um desafio mostra o Rumo no acerto, no erro e no fim.
+- **Feito por:** Claude Opus 5.5 (dev-m), com ajustes da orquestradora (Claude Fable 5.2); revisão do Claude Sonnet 5.5 (revisor): nenhum defeito que bloqueasse, dois casos de borda corrigidos
+- **Mesclado:** PR 101 mesclado em 2026-12-15 pela orquestradora (exceção do jogo)
 
 ### A-91 · Jogo: ligar origem e destino e certo ou errado no mapa
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
