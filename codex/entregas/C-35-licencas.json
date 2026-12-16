@@ -1,0 +1,1374 @@
+{
+  "gerado_em": "2026-12-15",
+  "fontes": [
+    {
+      "fonte": "Banco Mundial — World Development Indicators",
+      "o_que": "PIB, PIB per capita, população, valor da bolsa, exportações e importações",
+      "dono_do_dado": "Banco Mundial e fornecedores dos indicadores WDI",
+      "intermediario": "Banco Mundial (WDI)",
+      "classe": "livre com condição",
+      "licenca": "CC BY 4.0 com termos adicionais do Banco Mundial",
+      "exige": "Citar o conjunto e os fornecedores. Observar a cláusula de resolução de disputas e os avisos por indicador.",
+      "termos": [
+        {
+          "de": "Banco Mundial",
+          "url": "https://data.worldbank.org/summary-terms-of-use",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "for commercial or noncommercial purposes at no cost"
+        },
+        {
+          "de": "Banco Mundial · capitalização de mercado",
+          "url": "https://data.worldbank.org/indicator/CM.MKT.LCAP.CD",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "License : CC BY-4.0"
+        },
+        {
+          "de": "World Federation of Exchanges · portal direto",
+          "url": "https://statistics.world-exchanges.org/Account/Login",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "All Rights Reserved"
+        }
+      ],
+      "campos": [
+        "gdp",
+        "gdppc",
+        "pop",
+        "mcap",
+        "exp",
+        "imp",
+        "ano.gdp",
+        "ano.gdppc",
+        "ano.pop",
+        "ano.mcap",
+        "ano.exp",
+        "ano.imp",
+        "comb.x",
+        "comb.m",
+        "comb.saldo"
+      ],
+      "usado_no_jogo": true,
+      "alternativas": [],
+      "obs": "País do dia: pop e gdppc. A missão 1 usa os totais de comércio na conta de comb.saldo; a participação vem da ficha de combustíveis. Capitalização é da WFE e a ficha pública do indicador exibe CC BY 4.0; não presumir que isso se estende ao banco original da WFE. O portal direto da WFE pediu login; o termo específico do contrato WFE–Banco Mundial não foi verificado."
+    },
+    {
+      "fonte": "Banco Mundial — Worldwide Governance Indicators (estabilidade política)",
+      "o_que": "Risco de tensão política",
+      "dono_do_dado": "Banco Mundial",
+      "intermediario": null,
+      "classe": "livre",
+      "licenca": "CC BY 4.0",
+      "exige": "Creditar a fonte e indicar alterações quando aplicável.",
+      "termos": [
+        {
+          "de": "Banco Mundial · catálogo WGI",
+          "url": "https://datacatalog.worldbank.org/search/dataset/0038026/worldwide-governance-indicators",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "This dataset is licensed under Creative Commons Attribution 4.0"
+        }
+      ],
+      "campos": [
+        "risco",
+        "wgi",
+        "ano.risco"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "Licença específica do conjunto agregado. O Atlas usa o indicador de estabilidade, que gera risco."
+    },
+    {
+      "fonte": "Banco Mundial — Worldwide Governance Indicators (nota de 0 a 100)",
+      "o_que": "Controle da corrupção, Estado de direito e eficácia do governo",
+      "dono_do_dado": "Banco Mundial",
+      "intermediario": null,
+      "classe": "livre",
+      "licenca": "CC BY 4.0",
+      "exige": "Creditar a fonte e indicar alterações quando aplicável.",
+      "termos": [
+        {
+          "de": "Banco Mundial · catálogo WGI",
+          "url": "https://datacatalog.worldbank.org/search/dataset/0038026/worldwide-governance-indicators",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "This dataset is licensed under Creative Commons Attribution 4.0"
+        }
+      ],
+      "campos": [
+        "corr",
+        "lei",
+        "efic",
+        "ano.corr",
+        "ano.lei",
+        "ano.efic"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "Licença específica do conjunto agregado. Os três campos vêm dos indicadores de governança."
+    },
+    {
+      "fonte": "Bailey, Strezhnev e Voeten — concordância de votos na Assembleia Geral da ONU",
+      "o_que": "Alinhamento EUA ↔ China",
+      "dono_do_dado": "Bailey, Strezhnev e Voeten",
+      "intermediario": "Harvard Dataverse",
+      "classe": "não conferido",
+      "licenca": "não confirmada",
+      "exige": "Checar a licença da versão efetivamente coletada.",
+      "termos": [
+        {
+          "de": "Harvard Dataverse · ficha indicada",
+          "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi%3A10.7910%2FDVN%2FLEJUQZ",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "we need to verify that you're not a robot"
+        },
+        {
+          "de": "Nations on Record · referência indireta",
+          "url": "https://nationsonrecord.org/data",
+          "lido_em": "2026-12-15",
+          "como_li": "trecho de busca",
+          "trecho": "Derived from Bailey, Strezhnev & Voeten (CC0)."
+        }
+      ],
+      "campos": [
+        "alin",
+        "voto",
+        "ano.alin"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "O DOI e os metadados pela API não deram acesso ao termo. O Dataverse exibiu verificação anti-robô. A menção a CC0 na busca é de um projeto derivado e não valida a licença do depósito."
+    },
+    {
+      "fonte": "UN Comtrade, via WITS (Banco Mundial)",
+      "o_que": "Rotas de comércio, parceiros e setores exportados",
+      "dono_do_dado": "Divisão de Estatística da ONU",
+      "intermediario": "Banco Mundial (WITS)",
+      "classe": "livre com condição",
+      "licenca": "termos de redistribuição do UN Comtrade",
+      "exige": "Creditar UN Comtrade e confirmar limite, tipo de distribuição ou transformação.",
+      "termos": [
+        {
+          "de": "Divisão de Estatística da ONU · acordo",
+          "url": "https://comtrade.un.org/en/license-agreement",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "commercial exploitation of any material"
+        },
+        {
+          "de": "Divisão de Estatística da ONU · redistribuição",
+          "url": "https://uncomtrade.org/docs/re-dissemination-of-data/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "fewer than 100,000 original UN Comtrade records"
+        },
+        {
+          "de": "WITS · Banco Mundial",
+          "url": "https://wits.worldbank.org/WITS/wits/registration/TermsAndCondtions.aspx",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "irrespective whether the data is accessed via free or premium access"
+        }
+      ],
+      "campos": [
+        "prod",
+        "parcExp",
+        "parcImp",
+        "fluxos",
+        "exp",
+        "imp",
+        "espelho",
+        "ano.parc"
+      ],
+      "usado_no_jogo": true,
+      "alternativas": [],
+      "obs": "País do dia: prod, com os grupos de exportação. Valores de rotas e parceiros podem conter montantes da declaração, inclusive dados-espelho. O acordo requer autorização como regra geral. A orientação oficial abre exceções para painéis pagos com menos de 100 mil registros originais na base e para resultados substancialmente transformados. A classe descreve essas condições. A aplicabilidade ao Atlas não foi confirmada. Fora da exceção, o contato publicado é subscriptions@un.org e a tarifa depende do volume e do público; não há valor fixo publicado nessa página."
+    },
+    {
+      "fonte": "UN Comtrade, via WITS (Banco Mundial): o valor que o exportador declara para o parceiro dividido pelo total que ele declara para o mundo, no mesmo ano",
+      "o_que": "Rotas de comércio: parte de cada rota nas exportações da origem",
+      "dono_do_dado": "Divisão de Estatística da ONU",
+      "intermediario": "Banco Mundial (WITS)",
+      "classe": "livre com condição",
+      "licenca": "termos de redistribuição do UN Comtrade",
+      "exige": "Creditar UN Comtrade e confirmar limite, tipo de distribuição ou transformação.",
+      "termos": [
+        {
+          "de": "Divisão de Estatística da ONU · acordo",
+          "url": "https://comtrade.un.org/en/license-agreement",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "commercial exploitation of any material"
+        },
+        {
+          "de": "Divisão de Estatística da ONU · redistribuição",
+          "url": "https://uncomtrade.org/docs/re-dissemination-of-data/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "fewer than 100,000 original UN Comtrade records"
+        },
+        {
+          "de": "WITS · Banco Mundial",
+          "url": "https://wits.worldbank.org/WITS/wits/registration/TermsAndCondtions.aspx",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "irrespective whether the data is accessed via free or premium access"
+        }
+      ],
+      "campos": [
+        "fluxos.pct",
+        "fluxos.x.pct",
+        "parcExp.pct",
+        "parcExp.x.pct",
+        "parcImp.pct",
+        "parcImp.x.pct"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "As participações são razões calculadas dentro do mesmo ano. O acordo requer autorização como regra geral. A orientação oficial abre exceções para painéis pagos com menos de 100 mil registros originais na base e para resultados substancialmente transformados. A classe descreve essas condições. A aplicabilidade ao Atlas não foi confirmada. Fora da exceção, o contato publicado é subscriptions@un.org e a tarifa depende do volume e do público; não há valor fixo publicado nessa página."
+    },
+    {
+      "fonte": "UN Comtrade, via WITS (Banco Mundial): os 16 setores do Sistema Harmonizado, na mesma declaração e no mesmo ano do valor da rota",
+      "o_que": "Rotas de comércio: o que passa em cada rota (grupos de produtos)",
+      "dono_do_dado": "Divisão de Estatística da ONU",
+      "intermediario": "Banco Mundial (WITS)",
+      "classe": "livre com condição",
+      "licenca": "termos de redistribuição do UN Comtrade",
+      "exige": "Creditar UN Comtrade e confirmar limite, tipo de distribuição ou transformação.",
+      "termos": [
+        {
+          "de": "Divisão de Estatística da ONU · acordo",
+          "url": "https://comtrade.un.org/en/license-agreement",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "commercial exploitation of any material"
+        },
+        {
+          "de": "Divisão de Estatística da ONU · redistribuição",
+          "url": "https://uncomtrade.org/docs/re-dissemination-of-data/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "fewer than 100,000 original UN Comtrade records"
+        },
+        {
+          "de": "WITS · Banco Mundial",
+          "url": "https://wits.worldbank.org/WITS/wits/registration/TermsAndCondtions.aspx",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "irrespective whether the data is accessed via free or premium access"
+        }
+      ],
+      "campos": [
+        "produtos.d"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "O Atlas armazena percentuais dos grupos por rota, não o CSV de origem. O acordo requer autorização como regra geral. A orientação oficial abre exceções para painéis pagos com menos de 100 mil registros originais na base e para resultados substancialmente transformados. A classe descreve essas condições. A aplicabilidade ao Atlas não foi confirmada. Fora da exceção, o contato publicado é subscriptions@un.org e a tarifa depende do volume e do público; não há valor fixo publicado nessa página."
+    },
+    {
+      "fonte": "UCDP Candidate Events Dataset (Uppsala)",
+      "o_que": "Zonas de conflito",
+      "dono_do_dado": "Universidade de Uppsala (UCDP)",
+      "intermediario": null,
+      "classe": "livre",
+      "licenca": "CC BY 4.0",
+      "exige": "Citar as publicações indicadas e a versão.",
+      "termos": [
+        {
+          "de": "Universidade de Uppsala",
+          "url": "https://ucdp.uu.se/downloads/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "All datasets are free of charge and licensed under CC BY 4.0"
+        }
+      ],
+      "campos": [
+        "conf",
+        "conflitos.mortes",
+        "conflitos.principais"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "Eventos preliminares para as zonas por país e para as contagens do perfil."
+    },
+    {
+      "fonte": "UCDP Candidate Events Dataset (Uppsala), versões 25.01.25.12, 26.01.26.09, 26.0.10: dados preliminares, publicados todo mês",
+      "o_que": "Conflitos: mortes e mortes de civis em 12 meses, manchas e ano corrente",
+      "dono_do_dado": "Universidade de Uppsala (UCDP)",
+      "intermediario": null,
+      "classe": "livre",
+      "licenca": "CC BY 4.0",
+      "exige": "Citar as publicações indicadas e as versões Candidate.",
+      "termos": [
+        {
+          "de": "Universidade de Uppsala",
+          "url": "https://ucdp.uu.se/downloads/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "All datasets are free of charge and licensed under CC BY 4.0"
+        }
+      ],
+      "campos": [
+        "conf",
+        "conflitos.m12",
+        "conflitos.civis",
+        "conflitos.mensal",
+        "conflitos.manchas",
+        "conflitos.anual"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "A parte recente e preliminar da série anual usa Candidate; os anos fechados usam GED."
+    },
+    {
+      "fonte": "UCDP Georeferenced Event Dataset (GED) 26.1",
+      "o_que": "Conflitos: mortes por ano (1989 a 2025)",
+      "dono_do_dado": "Universidade de Uppsala (UCDP)",
+      "intermediario": null,
+      "classe": "livre",
+      "licenca": "CC BY 4.0",
+      "exige": "Citar o artigo e o codebook indicados no centro de downloads.",
+      "termos": [
+        {
+          "de": "Universidade de Uppsala",
+          "url": "https://ucdp.uu.se/downloads/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "All datasets are free of charge and licensed under CC BY 4.0"
+        }
+      ],
+      "campos": [
+        "conflitos.anual"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "GED fornece a série histórica consolidada. A licença da edição está no centro oficial."
+    },
+    {
+      "fonte": "UCDP/PRIO Armed Conflict Dataset, UCDP Non-State Conflict Dataset e UCDP One-sided Violence Dataset, versão 26.1",
+      "o_que": "Conflitos: partes, apoios, início e o que se disputa",
+      "dono_do_dado": "Universidade de Uppsala (UCDP) e PRIO",
+      "intermediario": null,
+      "classe": "livre",
+      "licenca": "CC BY 4.0",
+      "exige": "Citar as publicações e versões de cada conjunto.",
+      "termos": [
+        {
+          "de": "Universidade de Uppsala",
+          "url": "https://ucdp.uu.se/downloads/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "All datasets are free of charge and licensed under CC BY 4.0"
+        }
+      ],
+      "campos": [
+        "conflitos.partes"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "Partes, início, apoios e objeto da disputa. Campo de conflito, não de país."
+    },
+    {
+      "fonte": "ACNUR (UNHCR): Refugee Population Statistics Database, por país de origem",
+      "o_que": "Conflitos: refugiados e deslocados internos por país",
+      "dono_do_dado": "ACNUR",
+      "intermediario": null,
+      "classe": "livre",
+      "licenca": "CC BY 4.0",
+      "exige": "Creditar a fonte e indicar alterações quando aplicável.",
+      "termos": [
+        {
+          "de": "ACNUR",
+          "url": "https://refugeedata.unhcr.org/en/terms-and-conditions-of-use/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Creative Commons Attribution 4.0 International Public License"
+        }
+      ],
+      "campos": [
+        "conflitos.desl"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "A licença do portal cobre os conjuntos do ACNUR, salvo indicação em contrário. O Atlas agrega pelo país de origem nos detalhes do conflito."
+    },
+    {
+      "fonte": "Curadoria própria do Atlas, em paráfrase de livros e relatórios públicos; a lista de leituras de cada conflito fica no painel dele, em \"Para ler\"",
+      "o_que": "Conflitos: contexto e leituras",
+      "dono_do_dado": "Atlas Geopolítico",
+      "intermediario": null,
+      "classe": "próprio",
+      "licenca": "curadoria própria",
+      "exige": "Manter referências da ficha.",
+      "termos": [],
+      "campos": [
+        "conflitos.ctx"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "Textos e listas de leitura de atlas/data/conflitos.json, em paráfrase das leituras públicas de cada recorte."
+    },
+    {
+      "fonte": "V-Dem (Varieties of Democracy), via Our World in Data",
+      "o_que": "Regime político e índice de democracia eleitoral",
+      "dono_do_dado": "V-Dem Institute",
+      "intermediario": "Our World in Data",
+      "classe": "livre com condição",
+      "licenca": "CC BY-SA 4.0",
+      "exige": "Atribuir autores e versão. Distribuir sob a mesma licença a adaptação abrangida.",
+      "termos": [
+        {
+          "de": "V-Dem",
+          "url": "https://www.v-dem.net/about/faq/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "including for commercial purposes"
+        },
+        {
+          "de": "Our World in Data",
+          "url": "https://ourworldindata.org/faqs",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "is subject to the license terms of those providers"
+        }
+      ],
+      "campos": [
+        "regime",
+        "dem",
+        "ano.regime",
+        "ano.dem"
+      ],
+      "usado_no_jogo": true,
+      "alternativas": [],
+      "obs": "País do dia: regime. O compartilhamento pela mesma licença se refere ao material adaptado abrangido. O alcance sobre o pacote atual que agrega outras bases requer confirmação."
+    },
+    {
+      "fonte": "Pew Research Center, via Our World in Data",
+      "o_que": "Religião predominante",
+      "dono_do_dado": "Pew Research Center",
+      "intermediario": "Our World in Data",
+      "classe": "não diz",
+      "licenca": "termos próprios do Pew Research Center",
+      "exige": "Conferir alcance dos termos sobre estimativas agregadas. Nos datasets de pesquisa abrangidos: excertos, avisos, crédito e ressalva do Pew.",
+      "termos": [
+        {
+          "de": "Pew Research Center · termos de datasets",
+          "url": "https://www.pewresearch.org/about/terms-and-conditions/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "is limited to excerpts"
+        },
+        {
+          "de": "Pew Research Center · estimativas",
+          "url": "https://www.pewresearch.org/dataset/dataset-of-global-religious-composition-estimates-for-2010-and-2020/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "For reporting purposes, please use figures in the rounded counts worksheet."
+        },
+        {
+          "de": "Our World in Data",
+          "url": "https://ourworldindata.org/faqs",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "is subject to the license terms of those providers"
+        }
+      ],
+      "campos": [
+        "rel",
+        "relPct",
+        "relDet",
+        "ano.rel"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "A seção 13 admite redistribuição parcial de datasets de pesquisa. A ficha das estimativas agregadas orienta o reporte, sem esclarecer se a licença da seção 13 autoriza esta compilação em produto pago. Não inferi autorização."
+    },
+    {
+      "fonte": "Wikidata",
+      "o_que": "Chefe de governo e partido",
+      "dono_do_dado": "Wikidata",
+      "intermediario": null,
+      "classe": "livre",
+      "licenca": "CC0 1.0",
+      "exige": "Sem obrigação de atribuição para os dados estruturados.",
+      "termos": [
+        {
+          "de": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Wikidata:Copyright",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Creative Commons CC0 License"
+        }
+      ],
+      "campos": [
+        "gov",
+        "pol"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "Aplica-se aos registros estruturados do chefe e do partido e a rótulos de apoio à classificação. Textos de outros espaços têm termos diferentes."
+    },
+    {
+      "fonte": "Curadoria por país, com fontes e datas no perfil",
+      "o_que": "Chefes de governo, partidos e poder de fato conferidos",
+      "dono_do_dado": "Atlas Geopolítico",
+      "intermediario": null,
+      "classe": "próprio",
+      "licenca": "curadoria própria",
+      "exige": "Manter fonte e data no perfil.",
+      "termos": [],
+      "campos": [
+        "gov",
+        "pol"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "Conferência manual, com paráfrases e referências, cobre cargos, partido e poder de fato. Ver atlas/data/manual.json e a rotina de substituição por país no gerador."
+    },
+    {
+      "fonte": "Global Party Survey 2019 e ParlGov, ligados pelo Party Facts; Wikidata onde faltam",
+      "o_que": "Espectro político (posição dos partidos)",
+      "dono_do_dado": "Global Party Survey, ParlGov e Wikidata",
+      "intermediario": "Party Facts para as correspondências",
+      "classe": "não conferido",
+      "licenca": "não confirmada para a combinação",
+      "exige": "Manter citações. Confirmar licença do Global Party Survey 2019 e do CSV de correspondências.",
+      "termos": [
+        {
+          "de": "Global Party Survey · download",
+          "url": "https://www.globalpartysurvey.org/download-data",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Download data"
+        },
+        {
+          "de": "ParlGov · referência do conjunto",
+          "url": "https://www.parlgov.org/about/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "ParlGov): Release 2024"
+        },
+        {
+          "de": "Party Facts · projeto de importação",
+          "url": "https://github.com/hdigital/partyfactsdata",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Party Facts data import"
+        },
+        {
+          "de": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Wikidata:Copyright",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Creative Commons CC0 License"
+        }
+      ],
+      "campos": [
+        "pol",
+        "ano.pol"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "A página do GPS dá acesso planejado via Harvard Dataverse, sem licença explícita na página de download. O MIT do projeto de importação do Party Facts não estabelece por si a licença do CSV servido. A licença da combinação não foi conferida."
+    },
+    {
+      "fonte": "Energy Institute — Statistical Review of World Energy, via Our World in Data",
+      "o_que": "Produção e consumo de petróleo, gás e carvão",
+      "dono_do_dado": "Energy Institute",
+      "intermediario": "Our World in Data",
+      "classe": "livre com condição",
+      "licenca": "termos próprios da Statistical Review",
+      "exige": "Citar a edição. Pedir autorização para reprodução extensa de tabelas ou gráficos conforme o relatório de 2025 e para dados da S&P quando identificados.",
+      "termos": [
+        {
+          "de": "Energy Institute · relatório 2025, página impressa 73",
+          "url": "https://www.energyinst.org/__data/assets/pdf_file/0007/1658077/Statistical-Review-of-World-Energy.pdf#page=75",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "for extensive reproduction of tables and/or charts, permission must first be obtained"
+        },
+        {
+          "de": "Energy Institute · guia de uso 2026",
+          "url": "https://www.energyinst.org/__data/assets/pdf_file/0005/1848245/2609-SR-USER-GUIDE31c.pdf#page=16",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "World Energy is free to use and replicate"
+        },
+        {
+          "de": "Our World in Data · base de energia",
+          "url": "https://github.com/owid/energy-data",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "subject to the license terms from the original third-party authors"
+        },
+        {
+          "de": "Our World in Data · dicionário da base de energia",
+          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-codebook.csv",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Energy Institute - Statistical Review of World Energy (2025)"
+        },
+        {
+          "de": "The Shift Data Portal · aviso de reúso",
+          "url": "https://www.theshiftdataportal.org/legal-notice",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "You may use and/or distribute any of our data providing you use an acknowledgment"
+        }
+      ],
+      "campos": [
+        "en.oil",
+        "en.gas",
+        "en.coal",
+        "en.og",
+        "en.ogVelho",
+        "en.oil.p",
+        "en.oil.c",
+        "en.gas.p",
+        "en.elec",
+        "en.pc",
+        "en.pcAno"
+      ],
+      "usado_no_jogo": true,
+      "alternativas": [
+        {
+          "nome": "EIA · International Energy Statistics",
+          "url": "https://www.eia.gov/international/data/",
+          "licenca": "Política de reúso da EIA: domínio público salvo indicação contrária e ressalvas sobre material de terceiros. https://www.eia.gov/about/copyrights_reuse.php",
+          "cobertura": "Séries internacionais por país e território, com cobertura variável. Petróleo e outros líquidos, gás e carvão até 2025 no catálogo. Leitura em 2026-12-15.",
+          "o_que_se_perde": "Rever definições de petróleo e de consumo, unidades e eventuais fontes de terceiros na série escolhida. Os valores do Energy Institute podem mudar."
+        },
+        {
+          "nome": "UNdata · UNSD Energy Statistics",
+          "url": "https://data.un.org/Data.aspx?d=EDATA&f=cmID:CR",
+          "licenca": "Cópia e redistribuição com crédito a UNdata. https://data.un.org/Host.aspx?Content=UNdataUse",
+          "cobertura": "Séries internacionais por país ou área e por combustível. A tabela de petróleo bruto já tem observações de 2024, com cobertura variável; o anuário de 2023 informa mais de 200 países e áreas. Leitura em 2026-12-15.",
+          "o_que_se_perde": "Petróleo bruto, derivados, oferta e consumo final são séries distintas. É preciso remontar um balanço comparável e conferir lacunas."
+        }
+      ],
+      "obs": "Na missão 1: en.oil.p e en.oil.c nas comparações, en.gas.p e en.og nas explicações e no encerramento. Os países de referência da missão mostram petróleo de 2024. O guia de 2026 dá permissão ampla aos dados com crédito, mas o relatório de 2025 ressalva reprodução extensa e S&P. A licença para distribuir comercialmente as séries incorporadas pelo Atlas continua pendente de confirmação. O relatório publica statisticalreview@energyinst.org para autorizações; sem preço público encontrado. O dicionário OWID identifica a edição 2025 e também The Shift Data Portal em séries de produção. Identifica Energy Institute junto de EIA e população em energia por pessoa e junto de Ember em algumas séries elétricas. A origem de cada célula antiga não foi rastreada. O Shift permite redistribuir seus dados com origem, data e endereço do portal e indica CC BY-SA 3.0 para o próprio portal."
+    },
+    {
+      "fonte": "Ember — Yearly Electricity Data, via Our World in Data",
+      "o_que": "Eletricidade por fonte e parcela de baixo carbono",
+      "dono_do_dado": "Ember",
+      "intermediario": "Our World in Data",
+      "classe": "livre",
+      "licenca": "CC BY 4.0",
+      "exige": "Creditar a fonte e indicar alterações quando aplicável.",
+      "termos": [
+        {
+          "de": "Ember",
+          "url": "https://ember-energy.org/data/yearly-electricity-data/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "All content is released under a Creative Commons Attribution Licence"
+        },
+        {
+          "de": "Our World in Data",
+          "url": "https://ourworldindata.org/faqs",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "is subject to the license terms of those providers"
+        },
+        {
+          "de": "Our World in Data · dicionário da base de energia",
+          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-codebook.csv",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Energy Institute - Statistical Review of World Energy (2025)"
+        }
+      ],
+      "campos": [
+        "en.elec"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "CC BY 4.0 vale para a contribuição do Ember. O dicionário OWID também lista Energy Institute para geração total e componentes. Energia primária por habitante (en.pc) vem de outra combinação de dados e está na ficha do Energy Institute."
+    },
+    {
+      "fonte": "SIPRI — Military Expenditure Database, via Banco Mundial (WDI)",
+      "o_que": "Gasto militar, em dólares e em % do PIB",
+      "dono_do_dado": "SIPRI",
+      "intermediario": "Banco Mundial (WDI)",
+      "classe": "proibido sem licença",
+      "licenca": "termos próprios do SIPRI",
+      "exige": "Pedir autorização por escrito ao departamento de publicações do SIPRI e negociar o royalty.",
+      "termos": [
+        {
+          "de": "SIPRI",
+          "url": "https://www.sipri.org/about/terms-and-conditions",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Use of SIPRI copyrighted material for commercial purposes must be authorized"
+        },
+        {
+          "de": "Banco Mundial",
+          "url": "https://data.worldbank.org/summary-terms-of-use",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "for commercial or noncommercial purposes at no cost"
+        }
+      ],
+      "campos": [
+        "mil",
+        "milPct",
+        "ano.mil",
+        "ano.milPct",
+        "serie.milPct"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [
+        {
+          "nome": "OMB · Historical Tables",
+          "url": "https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/",
+          "licenca": "Material produzido pelo governo federal dos EUA, conforme a política do site. https://www.whitehouse.gov/copyright/",
+          "cobertura": "Somente EUA. A tabela 14.5 de despesa por categoria e percentual do PIB vai a 2025; tabelas orçamentárias também incluem estimativas. Leitura em 2026-12-15.",
+          "o_que_se_perde": "Perde a comparação global e muda de conceito, de gasto militar SIPRI para despesa orçamentária de defesa dos EUA."
+        },
+        {
+          "nome": "não achei alternativa aberta",
+          "url": "https://www.nato.int/en/what-we-do/introduction-to-nato/defence-expenditures-and-natos-5-commitment",
+          "licenca": "não confirmada",
+          "cobertura": "A OTAN oferece publicação de 2026 para aliados, com estimativas; reúso comercial aberto não confirmado. Leitura em 2026-12-15.",
+          "o_que_se_perde": "Sem substituto global comparável em dólares e percentual do PIB confirmado."
+        }
+      ],
+      "obs": "SIPRI prevê licença caso a caso sob contrato e royalty. Não localizei preço público; WDI preserva os termos do fornecedor."
+    },
+    {
+      "fonte": "Banco Mundial (WDI), a partir do UN Comtrade",
+      "o_que": "Combustíveis nas exportações e importações",
+      "dono_do_dado": "Divisão de Estatística da ONU e Banco Mundial",
+      "intermediario": "Banco Mundial (WDI)",
+      "classe": "livre com condição",
+      "licenca": "termos de redistribuição do UN Comtrade e WDI",
+      "exige": "Creditar os fornecedores e verificar se a redistribuição derivada está coberta.",
+      "termos": [
+        {
+          "de": "Divisão de Estatística da ONU · acordo",
+          "url": "https://comtrade.un.org/en/license-agreement",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "commercial exploitation of any material"
+        },
+        {
+          "de": "Divisão de Estatística da ONU · redistribuição",
+          "url": "https://uncomtrade.org/docs/re-dissemination-of-data/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "fewer than 100,000 original UN Comtrade records"
+        },
+        {
+          "de": "Banco Mundial",
+          "url": "https://data.worldbank.org/summary-terms-of-use",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "for commercial or noncommercial purposes at no cost"
+        },
+        {
+          "de": "Banco Mundial · participação de combustíveis nas exportações",
+          "url": "https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "License : CC BY-4.0"
+        }
+      ],
+      "campos": [
+        "comb.xPct",
+        "comb.mPct",
+        "comb.x",
+        "comb.m",
+        "comb.saldo",
+        "ano.comb"
+      ],
+      "usado_no_jogo": true,
+      "alternativas": [],
+      "obs": "Missão 1: comb.saldo e ano.comb; a conta combina participações de combustíveis com totais de mercadorias. As participações não são exportações líquidas de petróleo. A orientação geral permite transformação substancial, mas não determina se esta conta e as participações reproduzidas se enquadram, nem resolve os termos por indicador WDI. Fora de exceção, o UN Comtrade oferece licença de distribuição, sem tarifa fixa publicada. A ficha WDI de exportações exibe CC BY 4.0. A página equivalente de importações não abriu nesta consulta."
+    },
+    {
+      "fonte": "FMI — World Economic Outlook (outubro de 2026), só anos com dado realizado",
+      "o_que": "Inflação, dívida pública e desemprego",
+      "dono_do_dado": "FMI",
+      "intermediario": null,
+      "classe": "proibido sem licença",
+      "licenca": "termos próprios do FMI",
+      "exige": "Pedir autorização de reúso comercial e atribuir a base e a edição.",
+      "termos": [
+        {
+          "de": "FMI",
+          "url": "https://www.imf.org/en/About/copyright-and-terms",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "For any potential commercial reuse of IMF Data"
+        }
+      ],
+      "campos": [
+        "infl",
+        "divida",
+        "desemp",
+        "ano.infl",
+        "ano.divida",
+        "ano.desemp",
+        "serie.infl",
+        "serie.divida",
+        "serie.desemp"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [
+        {
+          "nome": "Banco Mundial · WDI",
+          "url": "https://databank.worldbank.org/id/48caeeb8",
+          "licenca": "Regra geral CC BY 4.0, sujeita aos termos por série. https://data.worldbank.org/summary-terms-of-use",
+          "cobertura": "Consulta de 2025, com países e economias de cobertura variável. Procurados IPC, desemprego e dívida do governo central. Leitura em 2026-12-15.",
+          "o_que_se_perde": "Dívida central difere da dívida do governo geral; desemprego pode ser estimativa da OIT. Conferir ano e licença de cada série."
+        }
+      ],
+      "obs": "A seção de dados inclui WEO e dados estatísticos do FMI, admite vários usos sob condições e manda pedir autorização para qualquer potencial reúso comercial pelo canal copyright@imf.org. Preço público não localizado."
+    },
+    {
+      "fonte": "BIS — Central bank policy rates (zona do euro: taxa do BCE); FMI — Monetary and Financial Statistics onde o BIS não cobre",
+      "o_que": "Taxa básica de juros (fim do ano)",
+      "dono_do_dado": "BIS, BCE, bancos centrais nacionais e FMI",
+      "intermediario": "BIS para séries do BCE e bancos centrais nacionais",
+      "classe": "proibido sem licença",
+      "licenca": "termos próprios do BIS, BCE e FMI",
+      "exige": "Identificar a origem de cada país. Verificar a condição do BIS sobre cobrança adicional, as condições do BCE e pedir autorização ao FMI para seu dado.",
+      "termos": [
+        {
+          "de": "BIS",
+          "url": "https://data.bis.org/help/legal",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "will not result in any additional charge"
+        },
+        {
+          "de": "BCE",
+          "url": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "that the information may be obtained free of charge"
+        },
+        {
+          "de": "FMI",
+          "url": "https://www.imf.org/en/About/copyright-and-terms",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "For any potential commercial reuse of IMF Data"
+        }
+      ],
+      "campos": [
+        "juros",
+        "jurosF",
+        "ano.juros"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [
+        {
+          "nome": "BIS · Central bank policy rates",
+          "url": "https://data.bis.org/topics/CBPOL",
+          "licenca": "Reúso comercial sujeito à condição de preço e aos demais termos. https://data.bis.org/help/legal",
+          "cobertura": "Séries mensais por economia, em atualização em 2026, com cobertura desigual. Leitura em 2026-12-15.",
+          "o_que_se_perde": "Pode eliminar o fallback do FMI apenas onde houver série BIS. Não resolve a condição de preço nem cobre todas as economias."
+        }
+      ],
+      "obs": "BIS permite incluir a estatística em produto comercial sem gerar cobrança adicional pela inclusão. O BCE tem aviso obrigatório ao comprador quando a informação é incluída em documento vendido. A classe mais restritiva vem do componente FMI. A seção de dados inclui WEO e dados estatísticos do FMI, admite vários usos sob condições e manda pedir autorização para qualquer potencial reúso comercial pelo canal copyright@imf.org. Preço público não localizado."
+    },
+    {
+      "fonte": "As mesmas fontes do valor atual de cada indicador: Banco Mundial (WDI) para PIB e PIB per capita; SIPRI, via Banco Mundial, para o gasto militar (% do PIB); FMI — World Economic Outlook para inflação, dívida e desemprego, só anos realizados; FMI/WEO via DBnomics para o PIB de Taiwan e das outras lacunas",
+      "o_que": "Séries históricas do perfil (desde 2000)",
+      "dono_do_dado": "Banco Mundial, SIPRI e FMI",
+      "intermediario": "Banco Mundial (WDI) e DBnomics",
+      "classe": "proibido sem licença",
+      "licenca": "termos próprios do SIPRI e FMI, CC BY 4.0 e ODbL conforme a origem",
+      "exige": "Tratar cada sub-série pela sua origem e licença. SIPRI e FMI exigem contato comercial.",
+      "termos": [
+        {
+          "de": "Banco Mundial",
+          "url": "https://data.worldbank.org/summary-terms-of-use",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "for commercial or noncommercial purposes at no cost"
+        },
+        {
+          "de": "SIPRI",
+          "url": "https://www.sipri.org/about/terms-and-conditions",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Use of SIPRI copyrighted material for commercial purposes must be authorized"
+        },
+        {
+          "de": "FMI",
+          "url": "https://www.imf.org/en/About/copyright-and-terms",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "For any potential commercial reuse of IMF Data"
+        },
+        {
+          "de": "DBnomics · CEPREMAP",
+          "url": "https://docs.db.nomics.world/legal-terms/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "subject to the same license and terms of use as its original source provider"
+        }
+      ],
+      "campos": [
+        "serie.gdp",
+        "serie.gdppc",
+        "serie.milPct",
+        "serie.infl",
+        "serie.divida",
+        "serie.desemp"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [
+        {
+          "nome": "OMB · Historical Tables",
+          "url": "https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/",
+          "licenca": "Material produzido pelo governo federal dos EUA, conforme a política do site. https://www.whitehouse.gov/copyright/",
+          "cobertura": "Somente EUA. A tabela 14.5 de despesa por categoria e percentual do PIB vai a 2025; tabelas orçamentárias também incluem estimativas. Leitura em 2026-12-15.",
+          "o_que_se_perde": "Perde a comparação global e muda de conceito, de gasto militar SIPRI para despesa orçamentária de defesa dos EUA."
+        },
+        {
+          "nome": "Banco Mundial · WDI",
+          "url": "https://databank.worldbank.org/id/48caeeb8",
+          "licenca": "Regra geral CC BY 4.0, sujeita aos termos por série. https://data.worldbank.org/summary-terms-of-use",
+          "cobertura": "Consulta de 2025, com países e economias de cobertura variável. Procurados IPC, desemprego e dívida do governo central. Leitura em 2026-12-15.",
+          "o_que_se_perde": "Dívida central difere da dívida do governo geral; desemprego pode ser estimativa da OIT. Conferir ano e licença de cada série."
+        }
+      ],
+      "obs": "O jogo não lê os históricos. O perfil empacota dados de diversas licenças. SIPRI usa contrato com royalty; FMI usa o canal de autorização em seus termos. Não localizei preço público."
+    },
+    {
+      "fonte": "FMI — World Economic Outlook, via DBnomics",
+      "o_que": "PIB de Taiwan e outras lacunas",
+      "dono_do_dado": "FMI",
+      "intermediario": "DBnomics",
+      "classe": "proibido sem licença",
+      "licenca": "termos próprios do FMI e ODbL para a base agregada do DBnomics",
+      "exige": "Pedir autorização de reúso comercial ao FMI. Atribuir a origem e observar ODbL se aplicável à base redistribuída.",
+      "termos": [
+        {
+          "de": "FMI",
+          "url": "https://www.imf.org/en/About/copyright-and-terms",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "For any potential commercial reuse of IMF Data"
+        },
+        {
+          "de": "DBnomics · CEPREMAP",
+          "url": "https://docs.db.nomics.world/legal-terms/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "subject to the same license and terms of use as its original source provider"
+        }
+      ],
+      "campos": [
+        "gdp",
+        "gdppc",
+        "fmi",
+        "ano.gdp",
+        "ano.gdppc",
+        "serie.gdp"
+      ],
+      "usado_no_jogo": true,
+      "alternativas": [
+        {
+          "nome": "DGBAS · contas nacionais de Taiwan",
+          "url": "https://eng.stat.gov.tw/News_Content.aspx?n=2320&s=236907",
+          "licenca": "OGDL Taiwan 1.0, com atribuição e exceções. https://eng.stat.gov.tw/cp.aspx?n=2313",
+          "cobertura": "Taiwan, contas nacionais de 2025 revisadas na publicação de 2026. Leitura em 2026-12-15.",
+          "o_que_se_perde": "Rever as conversões para dólares e PIB por pessoa. Não cobre as demais lacunas do WDI."
+        }
+      ],
+      "obs": "País do dia: gdppc em Taiwan, o único país elegível com a marca fmi na fotografia conferida. O código usa o WEO via DBnomics nas lacunas da coleta WDI. A seção de dados inclui WEO e dados estatísticos do FMI, admite vários usos sob condições e manda pedir autorização para qualquer potencial reúso comercial pelo canal copyright@imf.org. Preço público não localizado."
+    },
+    {
+      "fonte": "Curadoria manual (não é dado de API)",
+      "o_que": "Empresas, tensões sem combate e gargalos marítimos",
+      "dono_do_dado": "Atlas Geopolítico",
+      "intermediario": null,
+      "classe": "próprio",
+      "licenca": "curadoria própria",
+      "exige": "Manter referências dos pontos e das explicações.",
+      "termos": [],
+      "campos": [
+        "emp",
+        "conflitos",
+        "gargalos"
+      ],
+      "usado_no_jogo": true,
+      "alternativas": [],
+      "obs": "atlas/data/manual.json registra empresas, tensões e gargalos; a missão 1 aponta Ormuz no conjunto de gargalos. O fato narrativo sobre o estreito tem fonte referenciada no roteiro."
+    },
+    {
+      "fonte": "Sites oficiais de cada bloco, lidos à mão (curadoria manual); fonte e data de cada um no painel do bloco: OTAN, União Europeia, BRICS, G7, G20, OPEP+, Mercosul, ASEAN",
+      "o_que": "Blocos e alianças (membros)",
+      "dono_do_dado": "Atlas Geopolítico",
+      "intermediario": null,
+      "classe": "próprio",
+      "licenca": "curadoria própria",
+      "exige": "Manter crédito e data de cada lista.",
+      "termos": [],
+      "campos": [
+        "blocos.membros",
+        "blocos.fonte"
+      ],
+      "usado_no_jogo": true,
+      "alternativas": [],
+      "obs": "Pista de regime e blocos no país do dia. Filiação é conferida em sites oficiais de cada bloco, com registro em atlas/data/manual.json."
+    },
+    {
+      "fonte": "IEA — Global Critical Minerals Outlook 2026",
+      "o_que": "Minerais críticos (participação dos maiores listados pela fonte): mineração de lítio; refino de lítio, cobalto, níquel e terras raras",
+      "dono_do_dado": "Agência Internacional de Energia (IEA)",
+      "intermediario": null,
+      "classe": "livre",
+      "licenca": "CC BY 4.0 para o relatório",
+      "exige": "Creditar a fonte e indicar alterações quando aplicável.",
+      "termos": [
+        {
+          "de": "IEA · relatório de 2026",
+          "url": "https://www.iea.org/reports/global-critical-minerals-outlook-2026",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Licence CC BY 4.0"
+        }
+      ],
+      "campos": [
+        "minerais.series"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "A ficha corresponde às séries de mineração de lítio e de refino de lítio, cobalto, níquel e terras raras. O Atlas usa os valores divulgados no relatório; a licença não substitui eventuais avisos de terceiros nas figuras."
+    },
+    {
+      "fonte": "USGS (Serviço Geológico dos EUA) — Mineral Commodity Summaries 2026",
+      "o_que": "Minerais críticos (participação dos maiores listados pela fonte): mineração de cobalto, níquel, cobre, grafita natural e terras raras; refino de cobre e gálio",
+      "dono_do_dado": "US Geological Survey",
+      "intermediario": null,
+      "classe": "livre",
+      "licenca": "domínio público dos EUA para dados produzidos pelo USGS",
+      "exige": "Creditar o USGS. Conferir avisos de conteúdo de terceiros.",
+      "termos": [
+        {
+          "de": "USGS",
+          "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "USGS-authored or produced data and information are considered to be in the U.S."
+        }
+      ],
+      "campos": [
+        "minerais.series"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "Séries de mineração de cobalto, níquel, cobre, grafita natural e terras raras, e de refino de cobre e gálio. A política de domínio público se aplica ao material produzido pelo USGS."
+    },
+    {
+      "fonte": "OCDE — The Chip Landscape (2025)",
+      "o_que": "Fabricação de chips: capacidade de wafers em operação (2025, participação aproximada)",
+      "dono_do_dado": "OCDE",
+      "intermediario": null,
+      "classe": "livre com condição",
+      "licenca": "CC BY 4.0 com condições editoriais no relatório",
+      "exige": "Citar o trabalho, observar o aviso para adaptação e conferir material de terceiros excluído.",
+      "termos": [
+        {
+          "de": "OCDE · licença e atribuição no relatório",
+          "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/the-chip-landscape_27ef5d87/02dbd028-en.pdf#page=3",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Attribution 4.0 International (CC BY 4.0)"
+        },
+        {
+          "de": "OCDE · termos gerais",
+          "url": "https://www.oecd.org/en/about/terms-conditions.html",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "always check the copyright notice of the written content"
+        }
+      ],
+      "campos": [
+        "minerais.chips.fabricacao"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "A figura é compilação da OCDE com bases comerciais subjacentes. O aviso exclui material de terceiros; a ficha cobre o trabalho da OCDE, sem presumir acesso ou licença para a base bruta. A autorização da extração divulgada deve ser checada se houver aviso na figura."
+    },
+    {
+      "fonte": "SIA e BCG — Emerging Resilience in the Semiconductor Supply Chain (2024)",
+      "o_que": "Fabricação de chips de lógica abaixo de 10 nm (2022, série à parte)",
+      "dono_do_dado": "Semiconductor Industry Association e Boston Consulting Group",
+      "intermediario": null,
+      "classe": "não diz",
+      "licenca": "licença de dados não declarada",
+      "exige": "Confirmar permissão dos titulares para redistribuir os dados da figura.",
+      "termos": [
+        {
+          "de": "SIA · página de termos",
+          "url": "https://www.semiconductors.org/terms-of-use/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "All Rights Reserved"
+        },
+        {
+          "de": "SIA e BCG · relatório",
+          "url": "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf#page=1",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "EMERGING RESILIENCE IN THE SEMICONDUCTOR SUPPLY CHAIN"
+        }
+      ],
+      "campos": [
+        "minerais.chips.avancados"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "Os documentos consultados têm aviso de direitos do site e relatório disponível para leitura. Não localizei autorização ou proibição expressa que trate da reutilização dos números compilados da figura num produto pago."
+    },
+    {
+      "fonte": "Banco Central do Brasil; IBGE. Lido em 05/12/2026; só dado realizado ou decisão já tomada, sem projeção",
+      "o_que": "Mais recente no perfil (Brasil)",
+      "dono_do_dado": "Banco Central do Brasil e IBGE",
+      "intermediario": null,
+      "classe": "não conferido",
+      "licenca": "ODbL nas séries BCB verificadas; licença específica do SIDRA não confirmada",
+      "exige": "Atribuir BCB e IBGE e verificar obrigações de compartilhamento da base derivada ODbL.",
+      "termos": [
+        {
+          "de": "Banco Central do Brasil · Meta Selic",
+          "url": "https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Open Data Commons Open Database License (ODbL)"
+        },
+        {
+          "de": "Banco Central do Brasil · dívida bruta",
+          "url": "https://dadosabertos.bcb.gov.br/dataset/13762-divida-bruta-do-governo-geral--pib---metodologia-utilizada-a-partir-de-2008",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Open Data Commons Open Database License (ODbL)"
+        },
+        {
+          "de": "IBGE · seção de dados abertos",
+          "url": "https://www.ibge.gov.br/acesso-informacao/dados-abertos.html",
+          "lido_em": "2026-12-15",
+          "como_li": "trecho de busca",
+          "trecho": "Plano de Dados Abertos"
+        }
+      ],
+      "campos": [
+        "rec.juros",
+        "rec.infl",
+        "rec.desemp",
+        "rec.pib",
+        "rec.divida"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "Selic e dívida usam BCB. Inflação, desemprego e PIB usam SIDRA. O portal do IBGE e a tabela 7060 falharam no leitor desta sessão; o resultado de busca do plano e a política da Agência de Notícias não confirmam os termos das tabelas SIDRA."
+    },
+    {
+      "fonte": "Federal Reserve; Bureau of Labor Statistics, via FRED; Bureau of Economic Analysis, via FRED; Federal Reserve de St. Louis, com dados do Tesouro e do BEA. Lido em 05/12/2026; só dado realizado ou decisão já tomada, sem projeção",
+      "o_que": "Mais recente no perfil (EUA)",
+      "dono_do_dado": "Federal Reserve Board, BLS, BEA, Tesouro dos EUA e Federal Reserve de St. Louis",
+      "intermediario": "FRED para séries de inflação, desemprego, PIB e dívida/PIB",
+      "classe": "proibido sem licença",
+      "licenca": "domínio público conforme as fontes federais; termos próprios do FRED",
+      "exige": "Atribuir a origem e o FRED. Confirmar autorização expressa para redistribuição da série em banco de dados de produto pago.",
+      "termos": [
+        {
+          "de": "Federal Reserve Bank of St. Louis · FRED",
+          "url": "https://fred.stlouisfed.org/legal/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "may be used for internal commercial uses and may be displayed in textbooks"
+        },
+        {
+          "de": "Bureau of Labor Statistics",
+          "url": "https://www.bls.gov/bls/linksite.htm",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "is in the public domain"
+        },
+        {
+          "de": "Bureau of Economic Analysis",
+          "url": "https://www.bea.gov/help/faq/147",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "is in the public domain and may be used or reproduced without specific permission"
+        },
+        {
+          "de": "Federal Reserve Board",
+          "url": "https://www.federalreserve.gov/disclaimer.htm",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "information on Board's website is in the public domain"
+        },
+        {
+          "de": "FRED · notas da série de dívida/PIB",
+          "url": "https://fred.stlouisfed.org/series/GFDEGDQ188S",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Public Domain: Citation Requested"
+        }
+      ],
+      "campos": [
+        "rec.juros",
+        "rec.infl",
+        "rec.desemp",
+        "rec.pib",
+        "rec.divida"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [
+        {
+          "nome": "BLS · CPI e Current Population Survey",
+          "url": "https://www.bls.gov/bls/linksite.htm",
+          "licenca": "Domínio público do BLS, salvo material identificado. https://www.bls.gov/bls/linksite.htm",
+          "cobertura": "EUA, séries mensais atualizadas em 2026. https://www.bls.gov/cpi/ e https://www.bls.gov/cps/ . Leitura em 2026-12-15.",
+          "o_que_se_perde": "Trocar a origem do download e repetir as contas do Atlas para inflação e desemprego."
+        },
+        {
+          "nome": "BEA e Tesouro dos EUA · fontes diretas",
+          "url": "https://www.bea.gov/data/gdp/gross-domestic-product",
+          "licenca": "Domínio público para material federal próprio e sem aviso contrário. https://www.bea.gov/help/faq/147",
+          "cobertura": "EUA, PIB trimestral até o 3º trimestre de 2026 e dívida diária em 2026. https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/ . Leitura em 2026-12-15.",
+          "o_que_se_perde": "Recalcular a dívida/PIB com o conceito, frequência e denominador corretos. A taxa do Fed já vem da fonte direta."
+        }
+      ],
+      "obs": "No FRED, as permissões explícitas para as séries com citação cobrem uso comercial interno e exibição em livros, boletins ou relatórios. A licença geral veda incorporação em outra base salvo autorização expressa. A série de dívida/PIB é cálculo do FRED com Tesouro e BEA. Autorização escrita é prevista nos termos do FRED; não localizei preço público."
+    },
+    {
+      "fonte": "Banco do Povo da China e CFETS; Departamento Nacional de Estatística da China (NBS); Banco de Compensações Internacionais (BIS). Lido em 05/12/2026; só dado realizado ou decisão já tomada, sem projeção",
+      "o_que": "Mais recente no perfil (China)",
+      "dono_do_dado": "Banco do Povo da China, CFETS, NBS e BIS",
+      "intermediario": "CFETS para publicação da LPR",
+      "classe": "proibido sem licença",
+      "licenca": "termos próprios do CFETS e do BIS; direitos do NBS não confirmados",
+      "exige": "Pedir autorização escrita de redistribuição ao CFETS e conferir a condição comercial do BIS.",
+      "termos": [
+        {
+          "de": "CFETS · aviso de direitos",
+          "url": "https://www.chinamoney.com.cn/english/homflkdcm/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Unless authorized by CFETS in writing"
+        },
+        {
+          "de": "CFETS · licença de fornecedores",
+          "url": "https://www.chinamoney.com.cn/english/svcmdsdsfvd/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "without obtaining written permission from CFETS in advance"
+        },
+        {
+          "de": "Banco do Povo da China · portal em inglês",
+          "url": "https://www.pbc.gov.cn/en/3688006/index.html",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "The People's Bank of China"
+        },
+        {
+          "de": "NBS · portal em inglês",
+          "url": "https://www.stats.gov.cn/english/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "National Bureau of Statistics of China"
+        },
+        {
+          "de": "BIS",
+          "url": "https://data.bis.org/help/legal",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "will not result in any additional charge"
+        }
+      ],
+      "campos": [
+        "rec.juros",
+        "rec.infl",
+        "rec.desemp",
+        "rec.pib",
+        "rec.divida"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [
+        {
+          "nome": "não achei alternativa aberta",
+          "url": "https://data.bis.org/topics/CBPOL",
+          "licenca": "não confirmada",
+          "cobertura": "Procurei a taxa chinesa no BIS e a origem nos metadados. A alternativa BIS tem condição comercial e a série oficial merece conferência de definição. Leitura em 2026-12-15.",
+          "o_que_se_perde": "Sem uma série de LPR equivalente com licença aberta confirmada. Comparar alternativa com os termos do CFETS e manter em aberto os comunicados NBS."
+        }
+      ],
+      "obs": "A restrição confirmada é da LPR via CFETS. O BIS fornece crédito ao governo geral e tem regra própria de cobrança. A licença dos comunicados do NBS para IPC, desemprego e PIB não foi localizada nos portais oficiais em inglês. O CFETS tem processo para fornecedores autorizados, mas não localizei preço público."
+    },
+    {
+      "fonte": "Banco Central Europeu; Eurostat; Banco Nacional Tcheco; Danmarks Nationalbank; Magyar Nemzeti Bank; Banca Națională a României; Sveriges Riksbank. Lido em 05/12/2026; só dado realizado ou decisão já tomada, sem projeção",
+      "o_que": "Mais recente no perfil (União Europeia)",
+      "dono_do_dado": "BCE, Eurostat e bancos centrais nacionais listados no catálogo do Atlas",
+      "intermediario": null,
+      "classe": "não conferido",
+      "licenca": "termos próprios de Eurostat, ESCB e bancos centrais",
+      "exige": "Atribuir fontes; indicar mudanças e verificar condições do BCE e de cada banco central.",
+      "termos": [
+        {
+          "de": "BCE",
+          "url": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "that the information may be obtained free of charge"
+        },
+        {
+          "de": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "for commercial or non-commercial purposes is authorised"
+        },
+        {
+          "de": "ESCB · política comum",
+          "url": "https://www.bundesbank.de/resource/blob/621210/4acef2023eb61a0420fee6f2a2cbe064/mL/policy-reuse-escb-statistics-data.pdf",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "and that the statistics (including metadata) are not modified"
+        },
+        {
+          "de": "Banco Nacional Tcheco",
+          "url": "https://www.cnb.cz/en/statistics/index.html",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "irrespective of any subsequent commercial or non-commercial use"
+        },
+        {
+          "de": "Danmarks Nationalbank",
+          "url": "https://www.nationalbanken.dk/en/legal-information/copyright-and-use-of-logo",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "It is not permitted to amend or distort"
+        },
+        {
+          "de": "Sveriges Riksbank",
+          "url": "https://www.riksbank.se/en-gb/about-the-riksbank/about-the-website/open-data--information-available-for-re-use/",
+          "lido_em": "2026-12-15",
+          "como_li": "página aberta",
+          "trecho": "Open data – information available for re-use"
+        }
+      ],
+      "campos": [
+        "rec.juros",
+        "rec.infl",
+        "rec.desemp",
+        "rec.pib",
+        "rec.divida"
+      ],
+      "usado_no_jogo": false,
+      "alternativas": [],
+      "obs": "Eurostat autoriza reúso comercial de estatísticas dos membros, com crédito e ressalvas. O BCE exige aviso de disponibilidade gratuita em documentos vendidos e identificação de modificações. A política comum dos bancos da UE cobre estatísticas do ESCB e exige preservar o dado; não confirmei se alcança especificamente os comunicados de política do MNB e do BNR. O catálogo também tem NBP como candidato, fora da lista de fontes efetivamente presentes nos metadados da coleta."
+    }
+  ]
+}
