@@ -1,0 +1,63 @@
+{
+ "decidido_em": "2026-12-16",
+ "etapas": [
+  {
+   "n": 1,
+   "nome": "A missão modelo",
+   "para_que": "Uma missão do jogo refeita com som, lugar marcado no globo, mapinha no cartão e imagem de perto, para você ver o formato antes do resto.",
+   "termina_quando": "Você joga a missão modelo e diz se o formato serve.",
+   "meta": "Jogo 2",
+   "concluida_em": null
+  },
+  {
+   "n": 2,
+   "nome": "As cinco missões no formato novo",
+   "para_que": "As cinco missões da trilha no formato que você aprovar, e um teste do jogo com cinco pessoas.",
+   "termina_quando": "As cinco pessoas jogam e você diz que a etapa terminou.",
+   "meta": null,
+   "concluida_em": null
+  },
+  {
+   "n": 3,
+   "nome": "Mais duas trilhas",
+   "para_que": "Duas trilhas novas de missões, além da que já existe.",
+   "termina_quando": "As duas trilhas estão no ar e você diz que a etapa terminou.",
+   "meta": null,
+   "concluida_em": null
+  },
+  {
+   "n": 4,
+   "nome": "Lançamento gratuito",
+   "para_que": "O jogo aberto a todos, de graça, num endereço próprio e com a contagem de quantas pessoas usam.",
+   "termina_quando": "O jogo está no endereço próprio, a contagem funciona e você diz que a etapa terminou.",
+   "meta": null,
+   "concluida_em": null
+  },
+  {
+   "n": 5,
+   "nome": "Cobrar",
+   "para_que": "Uma forma de cobrar pelo jogo.",
+   "termina_quando": "A cobrança funciona e você diz que a etapa terminou.",
+   "meta": null,
+   "concluida_em": null
+  }
+ ],
+ "testar": [
+  {
+   "nome": "O jogo",
+   "link": "https://adrianoneves-coder.github.io/atlas-geopolitico/jogo/",
+   "nota": "As missões da trilha."
+  },
+  {
+   "nome": "O Atlas",
+   "link": "https://adrianoneves-coder.github.io/atlas-geopolitico/",
+   "nota": "O globo com os números de cada país."
+  },
+  {
+   "nome": "A missão modelo",
+   "link": "https://adrianoneves-coder.github.io/atlas-geopolitico/jogo/#missao=modelo-malaca",
+   "nota": "A missão no formato novo, para você jogar e dizer se serve.",
+   "existe_se": "atlas/jogo/missoes/modelo-malaca.json"
+  }
+ ]
+}
