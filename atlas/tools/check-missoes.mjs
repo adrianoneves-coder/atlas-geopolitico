@@ -9,6 +9,8 @@
    regras que a página usa (atlas/jogo/regras.js): formato, países e marcadores citados,
    pelo menos uma resposta certa e uma errada por desafio, fonte e ano em todo dado,
    marcadores de texto que resolvem e premissas do texto que continuam valendo.
+   Vale também para as missões modelo (lista "modelos" do index.json) e confere os lugares
+   (atlas/jogo/lugares.json), os mapinhas (atlas/jogo/mapas/) e as fotos (atlas/jogo/img/lugares/) citados.
    Termina com código 1 se houver algum problema. check-data.mjs chama conferirMissoes().
    Sem dependências: só Node 18+.
    ========================================================================== */
@@ -37,6 +39,28 @@ export async function conferirMissoes(ATLAS, pasta = PASTA_MISSOES) {
     catch (e) { return { erro: e instanceof SyntaxError ? `JSON quebrado (${e.message})` : `não consegui ler (${e.code || e.message})` }; }
   };
 
+  // Ao lado da pasta de roteiros: lugares.json (posições com fonte), mapas/ (mapinhas) e img/lugares/ (fotos).
+  // Faltar um deles não é erro aqui: o roteiro que citar o que falta é que falha.
+  const jogo = path.dirname(pasta);
+  let lugares = null;
+  try { lugares = JSON.parse(await fs.readFile(path.join(jogo, 'lugares.json'), 'utf8')); }
+  catch (e) { if (e.code !== 'ENOENT') erros.push(`lugares.json: ${e instanceof SyntaxError ? `JSON quebrado (${e.message})` : `não consegui ler (${e.code || e.message})`}`); }
+  if (lugares != null) for (const p of regras.validarLugares(lugares, ATLAS)) erros.push(p);
+  const mapas = [];
+  try {
+    for (const n of (await fs.readdir(path.join(jogo, 'mapas'))).filter(n => NOME_ROTEIRO.test(n)).sort()) {
+      try {
+        const m = JSON.parse(await fs.readFile(path.join(jogo, 'mapas', n), 'utf8'));
+        if (m && m.id === n.slice(0, -5) && Array.isArray(m.caixa) && Array.isArray(m.terra)) mapas.push(m.id);
+        else erros.push(`mapa ${n}: fora do formato (id igual ao nome do arquivo, "caixa" e "terra")`);
+      } catch (e) { erros.push(`mapa ${n}: JSON quebrado (${e.message})`); }
+    }
+  } catch (e) { if (e.code !== 'ENOENT') erros.push(`mapas: não consegui ler a pasta (${e.code || e.message})`); }
+  let imagens = [];
+  try { imagens = (await fs.readdir(path.join(jogo, 'img', 'lugares'))).map(n => `img/lugares/${n}`); }
+  catch (e) { if (e.code !== 'ENOENT') erros.push(`img/lugares: não consegui ler a pasta (${e.code || e.message})`); }
+  const opcoes = { hoje: amanha, lugares, mapas, imagens };
+
   const roteiros = {};
   for (const nome of nomes.filter(n => n !== 'index.json')) {
     const id = nome.slice(0, -5);
@@ -44,7 +68,7 @@ export async function conferirMissoes(ATLAS, pasta = PASTA_MISSOES) {
     const r = await ler(nome);
     if (r.erro) { erros.push(`missão ${nome}: ${r.erro}`); roteiros[id] = null; continue; }
     roteiros[id] = r.json;
-    const { problemas, avisos: notas, missao } = regras.preparar(r.json, ATLAS, { hoje: amanha });
+    const { problemas, avisos: notas, missao } = regras.preparar(r.json, ATLAS, opcoes);
     for (const p of problemas) erros.push(`missão ${id}: ${p}`);
     for (const a of notas) avisos.push(`missão ${id}: ${a}`);
     if (r.json && r.json.id !== undefined && r.json.id !== id) erros.push(`missão ${nome}: o "id" do roteiro (${JSON.stringify(r.json.id)}) é diferente do nome do arquivo`);
@@ -67,7 +91,7 @@ export async function conferirMissoes(ATLAS, pasta = PASTA_MISSOES) {
 function linhasDeResposta(missao, ATLAS) {
   const nome = a2 => (ATLAS.paises.find(p => p.a2 === a2) || {}).nome || a2;
   const n = (a2, campo) => { const x = regras.numeroDe(ATLAS, a2, campo); return x.erro ? x.erro : `${x.rotulo}: ${x.texto} (${x.obs || x.ano})`; };
-  const l = [`${missao.id} · ${missao.titulo} (${missao.historias} histórias, ${missao.desafios} desafios${missao.demonstracao ? ', demonstração fora das trilhas' : ''})`];
+  const l = [`${missao.id} · ${missao.titulo} (${missao.historias} histórias, ${missao.desafios} desafios${missao.demonstracao ? ', demonstração fora das trilhas' : ''}${missao.modelo ? ', missão modelo fora das trilhas' : ''})`];
   missao.passos.forEach((p, i) => {
     const cab = `  ${i + 1}. ${p.tipo} "${p.id}"`;
     if (p.tipo === 'historia') {
@@ -94,6 +118,10 @@ function linhasDeResposta(missao, ATLAS) {
       l.push(`     pontos: ${p.marcadores.map(m => m.nome).join(', ')}  ->  certo: ${p.certo}`);
     }
     if (p.explicacao) l.push(`     explicação: ${p.explicacao}`);
+    if (p.lugares && p.lugares.length) l.push(`     lugares: ${p.lugares.map(x => `${x.nome} (${x.lat}, ${x.lng})${x.so === 'mapa' ? ', só no mapa' : ''}`).join(' · ')}`);
+    if (p.linhas && p.linhas.length) l.push(`     linhas: ${p.linhas.map(x => `${x.estilo}${x.legenda ? ` "${x.legenda}"` : ''}, ${x.pontos.length} pontos`).join(' · ')}`);
+    if (p.mapinha) l.push(`     mapinha: ${p.mapinha}`);
+    if (p.imagem) l.push(`     imagem: ${p.imagem.arquivo} · ${p.imagem.credito} · ${p.imagem.url}`);
     for (const f of p.fontes || []) l.push(`     fonte de fora dos dados: ${f.texto} · ${f.url} · lido em ${f.lidoEm}${f.conferir ? ' · A CONFERIR' : ''}`);
   });
   l.push(`  fim: ${missao.fim.aprendeu} | ${missao.fim.ressalva} | ${missao.fim.convite}`);

@@ -37,5 +37,12 @@
         }
       ]
     }
+  ],
+  "modelos": [
+    {
+      "id": "modelo-malaca",
+      "titulo": "O caminho até a Ásia (missão modelo)",
+      "resumo": "A terceira missão da trilha num formato novo, em teste: lugares com nome no globo, mapinhas, uma foto de perto e som."
+    }
   ]
 }

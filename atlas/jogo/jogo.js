@@ -33,11 +33,16 @@
  *     mover nada, quando eles ficam longe demais um do outro (Japão e Brasil, por exemplo). A lista também
  *     aceita coordenadas ({ lat, lng }), para enquadrar marcadores.
  *
- *   AtlasJogo.globo.linhas([{ pontos: [{ lat, lng }, ...], estado }])
+ *   AtlasJogo.globo.linhas([{ pontos: [{ lat, lng }, ...], estado, estilo }])
  *     Desenha linhas no globo ligando os pontos na ordem (pelo arco mais curto entre um e outro). estado:
- *     'certo', 'errado', 'destaque' ou null (a cor dos marcadores). Sem redução de movimento, a linha corre
- *     tracejada; com ela, fica contínua e parada. Lista vazia (ou null) tira as linhas. A linha liga pontos:
- *     não é o traçado real de uma rota, e quem a mostra diz isso em texto.
+ *     'certo', 'errado', 'destaque' ou null (a cor dos marcadores). Sem estilo, a linha corre tracejada (sem
+ *     redução de movimento) ou fica contínua e parada (com ela). estilo 'cheia': contínua e parada; 'tracejada':
+ *     tracejada e parada. Lista vazia (ou null) tira as linhas. A linha liga pontos: não é o traçado real de uma
+ *     rota, e quem a mostra diz isso em texto.
+ *
+ *   AtlasJogo.globo.lugares([{ nome, lat, lng, lado }])
+ *     Marca lugares no globo: um ponto com o nome escrito ao lado, sempre visível (texto da página, com acento).
+ *     lado: 'direita' (padrão), 'esquerda', 'cima' ou 'baixo'. Não são tocáveis. Lista vazia (ou null) tira.
  *
  *   AtlasJogo.globo.pintar(regra)
  *     regra(pais) devolve 'certo', 'errado', 'destaque', null (cor neutra) ou uma cor CSS. null tira a pintura.
@@ -45,7 +50,7 @@
  *     quem pinta mostra também texto e ícone.
  *       AtlasJogo.globo.pintar(p => p.a2 === 'BR' ? 'certo' : null);
  *
- *   AtlasJogo.globo.limpar()              tira pintura, marcadores, linhas, escolha em aberto, o pedido de país e a faixa
+ *   AtlasJogo.globo.limpar()              tira pintura, marcadores, linhas, lugares, escolha em aberto, o pedido de país e a faixa
  *     de resposta, sem chamar nenhuma função de retorno (nem aoCancelar, nem aoSair).
  *
  *   AtlasJogo.telas.ir('hoje' | 'trilhas' | 'passaporte')   troca a aba (pelo endereço).
@@ -100,6 +105,8 @@
   const ALT_PONTO = 0.012;      // altura dos pontos de país pequeno
   const ALT_MARCADOR = 0.045;
   const ALT_LINHA = 0.02;       // altura das linhas de rota (acima dos países pintados)
+  const ALT_LUGAR = 0.022;      // altura dos lugares marcados (acima das linhas)
+  const LADOS = ['direita', 'esquerda', 'cima', 'baixo'];
 
   const AVISOS = {
     invalidos: 'Parte do progresso guardado neste aparelho estava com defeito e foi deixada de lado. O jogo segue normalmente; só essa parte recomeça do zero.',
@@ -306,8 +313,12 @@
       .pathPoints('pontos').pathPointLat('lat').pathPointLng('lng').pathPointAlt(ALT_LINHA)
       .pathColor(l => cores[l.estado] || cores.marcador)
       .pathStroke(3).pathResolution(2).pathTransitionDuration(0)
-      .pathLabel(() => '');
+      .pathLabel(() => '')
+      .htmlElementsData([])
+      .htmlLat('lat').htmlLng('lng').htmlAltitude(ALT_LUGAR).htmlTransitionDuration(0)
+      .htmlElement(elementoDoLugar);
     desenharLinhas();
+    desenharLugares();
     repintar();
 
     const mat = globo.globeMaterial();
@@ -642,15 +653,44 @@
   function desenharLinhas() {
     if (!globo) return;
     const parado = semMovimento();
-    globo.pathDashLength(parado ? 1 : 0.06).pathDashGap(parado ? 0 : 0.025).pathDashAnimateTime(parado ? 0 : 6000)
+    // com estilo, a linha fica parada: cheia (contínua) ou tracejada (desvio)
+    const traco = l => l.estilo === 'cheia' ? 1 : l.estilo === 'tracejada' ? 0.025 : parado ? 1 : 0.06;
+    const vao = l => l.estilo === 'cheia' ? 0 : l.estilo === 'tracejada' ? 0.018 : parado ? 0 : 0.025;
+    globo.pathDashLength(traco).pathDashGap(vao).pathDashAnimateTime(l => l.estilo || parado ? 0 : 6000)
       .pathsData(linhasAgora);
   }
   function linhas(lista) {
     if (lista != null && !Array.isArray(lista)) throw new TypeError('Informe uma lista de linhas.');
     const ponto = p => p && Number.isFinite(p.lat) && Number.isFinite(p.lng);
     linhasAgora = (lista || []).filter(l => l && Array.isArray(l.pontos) && l.pontos.length >= 2 && l.pontos.every(ponto))
-      .map(l => ({ pontos: l.pontos.map(p => ({ lat: p.lat, lng: p.lng })), estado: ['certo', 'errado', 'destaque'].includes(l.estado) ? l.estado : null }));
+      .map(l => ({ pontos: l.pontos.map(p => ({ lat: p.lat, lng: p.lng })), estado: ['certo', 'errado', 'destaque'].includes(l.estado) ? l.estado : null,
+        estilo: ['cheia', 'tracejada'].includes(l.estilo) ? l.estilo : null }));
     desenharLinhas();
+  }
+
+  /* ------------------------------------------------------------ lugares (ponto e nome sempre à vista) */
+  let lugaresAgora = [];
+  // Elemento da página preso ao globo: o nome é texto de verdade (acento, tamanho legível no celular).
+  function elementoDoLugar(l) {
+    const caixa = document.createElement('div');
+    caixa.className = `lugar-globo ${l.lado}`;
+    caixa.setAttribute('aria-hidden', 'true');   // o painel diz os mesmos nomes em texto
+    const ponto = document.createElement('span');
+    ponto.className = 'ponto';
+    const nome = document.createElement('span');
+    nome.className = 'nome';
+    nome.textContent = l.nome;
+    caixa.append(ponto, nome);
+    return caixa;
+  }
+  function desenharLugares() {
+    if (globo) globo.htmlElementsData(lugaresAgora);
+  }
+  function lugares(lista) {
+    if (lista != null && !Array.isArray(lista)) throw new TypeError('Informe uma lista de lugares.');
+    lugaresAgora = (lista || []).filter(l => l && textoValido(l.nome) && Number.isFinite(l.lat) && Number.isFinite(l.lng))
+      .map(l => ({ nome: l.nome, lat: l.lat, lng: l.lng, lado: LADOS.includes(l.lado) ? l.lado : 'direita' }));
+    desenharLugares();
   }
 
   function pintar(regra) {
@@ -664,6 +704,7 @@
     fecharBusca(true);
     tirarMarcadores();
     linhas([]);
+    lugares([]);
     limparEscolha();
     repintar();
     if (resposta) modoResposta(false); else atualizarFerramentas();
@@ -884,7 +925,7 @@
   });
   pronto.catch(() => {});   // o erro já foi mostrado; quem esperar por "pronto" ainda recebe a rejeição
 
-  const globoApi = Object.freeze({ pedirPais, mostrarMarcadores, irPara, enquadrar, pintar, linhas, limpar });
+  const globoApi = Object.freeze({ pedirPais, mostrarMarcadores, irPara, enquadrar, pintar, linhas, lugares, limpar });
   const telas = Object.freeze({ ir: irParaAba, atual: abaAtual, rota, aoMudar: aoMudarTela, modoResposta, anunciar });
   window.AtlasJogo = Object.freeze({
     pronto, estado, globo: globoApi, telas,

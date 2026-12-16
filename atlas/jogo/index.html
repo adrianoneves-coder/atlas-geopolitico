@@ -42,6 +42,10 @@
         <p id="missao-progresso"></p>
         <progress id="missao-barra" max="1" value="0" aria-hidden="true"></progress>
       </div>
+      <!-- som de acerto, erro e fim (som.js): o rótulo é fixo ("Som") e aria-pressed diz se está ligado -->
+      <button type="button" id="missao-som" aria-pressed="true" aria-label="Som" title="Som ligado">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="alto-falante" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="ondas" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      </button>
       <button type="button" id="missao-sair" aria-label="Sair da missão">Sair</button>
     </section>
 
@@ -147,6 +151,9 @@
     </main>
   </div>
 
+  <!-- Palco (mapinha.js): no celular em pé, o mapa ou a foto do passo por cima da parte do globo acima da doca. -->
+  <div id="palco" hidden></div>
+
   <!-- Pontos tocáveis do globo como botões, para o teclado e o leitor de tela. Aparece ao receber o foco.
        Fica depois da doca: com a tecla Tab, vem logo depois do enunciado do desafio. -->
   <div id="marcadores" class="so-foco" hidden>
@@ -164,6 +171,8 @@
   <script src="relogio.js"></script>
   <script src="progresso.js"></script>
   <script src="jogo.js"></script>
+  <script src="som.js"></script>
+  <script src="mapinha.js"></script>
   <script src="missao.js"></script>
   <script src="pais-do-dia.js"></script>
   <script src="progresso-tela.js"></script>
