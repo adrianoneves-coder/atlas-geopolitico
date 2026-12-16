@@ -26,16 +26,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-89 · Jogo: país do dia
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
-Um país por dia, igual para todos, com seis pistas tiradas dos dados, resposta no globo ou pela busca e imagem do resultado para compartilhar. Fica na aba Hoje.
-- [ ] Depende de A-87 na main.
-- [ ] O país sai da data no horário de Brasília, sem servidor: o mesmo em dois aparelhos, muda à meia-noite, e só entram países que têm as seis pistas nos dados. Conferir três datas fixas e a virada do dia com o relógio simulado.
-- [ ] Seis pistas, da mais difícil à mais fácil: o que mais exporta; regime político e blocos; faixa de população e de renda por pessoa; região do mundo; contorno do país; bandeira. Bandeira que não carrega não trava o jogo: a pista avisa e o jogo segue.
-- [ ] Responder tocando no globo (com confirmação) ou pela busca. A cada erro abre a pista seguinte e o jogo diz a distância e a direção até o país certo. São seis tentativas.
-- [ ] No fim: explicação curta do país, com os números e a fonte a um toque, link para o perfil em Explorar e uma imagem do resultado que mostra as tentativas sem revelar a resposta, para compartilhar ou baixar.
-- [ ] Recarregar no meio do dia mantém as tentativas; abrir de novo no mesmo dia mostra o resultado, não um jogo novo. Tudo em 375 × 812 e em 1280 × 720, por toque e por teclado.
-
 ### A-90 · Jogo: sequência, passaporte e revisão
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
 O progresso de quem joga, guardado no aparelho: dias seguidos, carimbos por país e os erros que voltam.
@@ -121,6 +111,10 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 ## Ideias
 
+- **Registrar em `meta.fontes` as fontes de região, centro e contorno dos países** (A-89, 2026-12-15). A coleta usa o pacote world-countries (região e centro) e o world-atlas (contorno), mas a lista de fontes dos dados não cita nenhum dos dois; o país do dia cita as duas por conta própria.
+- **País do dia: pista de blocos cedo demais e dado de renda antigo** (A-89). Ser do G7, do Mercosul ou da União Europeia entrega muito na segunda pista; Cuba e Síria entram com PIB por pessoa de 2020 e 2022. Decidir com o uso se a ordem muda e se há limite de ano.
+- **Jogo: progresso com duas abas abertas** (A-89). O estado do jogo é lido uma vez por aba; o país do dia já ouve a outra aba, mas as próximas seções (sequência, passaporte) vão precisar do mesmo cuidado, de preferência dentro de `estado.js`.
+
 - **Camada de autossuficiência em petróleo e gás usa produção de 2016 em 42 dos 77 países** (achado da revisão da A-88, 2026-12-15). O perfil avisa o ano, mas o mapa pinta o país como se o dado fosse atual; Israel, por exemplo, aparece quase no equilíbrio com produção de gás de antes dos campos novos. No jogo esses países já contam como "sem dado". Decidir se a camada do Atlas deve marcar ou tirar esses países.
 - **Jogo: desafio de tocar no ponto para quem não enxerga o globo** (A-88). A lista do teclado mostra "Ponto 1 a 8" sem nomes para não entregar a resposta, então quem usa leitor de tela não tem como responder com sentido. Decidir a alternativa (por exemplo, descrever cada ponto pela região) junto com o guia e o visual.
 - **Publicação do site falha logo depois de alguns merges** ("Fetching artifact metadata failed", três vezes em 2026-12-15) e passa ao disparar de novo. Ver se vale trocar a ordem dos passos ou repetir o passo de publicação no `pages.yml`; mexer nesse arquivo é configuração de publicação, decisão do dono.
@@ -166,6 +160,21 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-89 · Jogo: país do dia
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 1
+Um país por dia, igual para todos, com seis pistas tiradas dos dados, resposta no globo ou pela busca e imagem do resultado para compartilhar. Fica na aba Hoje.
+- [x] Depende de A-87 na main.
+- [x] O país sai da data no horário de Brasília, sem servidor: o mesmo em dois aparelhos, muda à meia-noite, e só entram países que têm as seis pistas nos dados. Conferir três datas fixas e a virada do dia com o relógio simulado.
+- [x] Seis pistas, da mais difícil à mais fácil: o que mais exporta; regime político e blocos; faixa de população e de renda por pessoa; região do mundo; contorno do país; bandeira. Bandeira que não carrega não trava o jogo: a pista avisa e o jogo segue.
+- [x] Responder tocando no globo (com confirmação) ou pela busca. A cada erro abre a pista seguinte e o jogo diz a distância e a direção até o país certo. São seis tentativas.
+- [x] No fim: explicação curta do país, com os números e a fonte a um toque, link para o perfil em Explorar e uma imagem do resultado que mostra as tentativas sem revelar a resposta, para compartilhar ou baixar.
+- [x] Recarregar no meio do dia mantém as tentativas; abrir de novo no mesmo dia mostra o resultado, não um jogo novo. Tudo em 375 × 812 e em 1280 × 720, por toque e por teclado.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/95
+- **Resumo:** A aba Hoje do jogo ganha o país do dia: um país por dia pela data de Brasília, seis pistas tiradas dos dados, seis tentativas no globo ou pela busca, distância e direção a cada erro e imagem do resultado para compartilhar sem revelar a resposta. Entram 140 dos 173 países.
+- **Como testar:** Abrir atlas/jogo/ e tocar em "Jogar" no cartão País do dia; errar algumas vezes, recarregar no meio e terminar; baixar a imagem. Relógio simulado só em localhost: /jogo/?relogio=2026-12-16T23:59:45-03:00#dia. `node atlas/tools/testar-jogo-dia.mjs` roda os testes.
+- **Feito por:** Claude Opus 5.5 (dev-m), com correções da orquestradora (Claude Fable 5.2); revisão do Claude Sonnet 5.5 (revisor): um defeito que bloqueava (um "0" solto nas pistas de contorno e bandeira) e três menores, todos corrigidos
+- **Mesclado:** PR 95 mesclado em 2026-12-15 pela orquestradora (exceção do jogo)
 
 ### A-88 · Jogo: motor de missão, três desafios e a missão 1
 - **Porte:** G · **Modelo:** Fable 5.2 · **Meta:** Jogo 1
