@@ -70,18 +70,27 @@
     </section>
 
     <main id="painel" tabindex="-1">
+      <!-- dado guardado com defeito ou gravação negada: no topo, para aparecer sem rolar -->
+      <p id="aviso-estado" role="status"></p>
       <section data-tela="hoje" aria-labelledby="t-hoje" hidden>
         <h2 id="t-hoje" tabindex="-1">Hoje</h2>
+        <!-- sequência de dias (progresso-tela.js) -->
+        <p id="hoje-sequencia" hidden></p>
         <div id="hoje-dia" class="cartao" hidden>
           <h3>País do dia</h3>
           <p id="hoje-dia-resumo"></p>
           <p id="hoje-dia-miudo" class="miudo">Seis pistas, seis tentativas, um país igual para todo mundo.</p>
           <button type="button" id="hoje-dia-abrir" class="primario">Jogar</button>
         </div>
+        <div id="hoje-revisao" class="cartao" hidden>
+          <h3>Revisão</h3>
+          <p id="hoje-revisao-resumo"></p>
+          <button type="button" id="hoje-revisao-abrir" class="primario">Revisar</button>
+        </div>
         <div id="hoje-missao" class="cartao" hidden>
           <h3 id="hoje-missao-titulo"></h3>
           <p id="hoje-missao-resumo"></p>
-          <p class="miudo">Cerca de 3 minutos, respondendo no globo.</p>
+          <p id="hoje-missao-miudo" class="miudo">Cerca de 3 minutos, respondendo no globo.</p>
           <button type="button" id="hoje-missao-comecar" class="primario">Começar</button>
         </div>
         <p id="aviso-missao" role="status"></p>
@@ -108,11 +117,24 @@
 
       <section data-tela="passaporte" aria-labelledby="t-passaporte" hidden>
         <h2 id="t-passaporte" tabindex="-1">Passaporte</h2>
-        <p>Aqui vão ficar os carimbos dos países que você acertar e a sua sequência de dias jogados.</p>
-        <p>O progresso fica guardado só neste aparelho. Nada é enviado para fora dele.</p>
+        <!-- carimbos por região, sequência e o que falta para o próximo carimbo (progresso-tela.js) -->
+        <div id="passaporte-corpo"></div>
+        <div id="passaporte-aparelho" class="cartao">
+          <h3>Fica só neste aparelho</h3>
+          <p>Sequência, carimbos, revisão e o país do dia ficam guardados só neste aparelho e neste navegador. Nada é enviado para lugar nenhum. Em outro aparelho ou navegador, o jogo começa do zero.</p>
+          <button type="button" id="apagar-abrir" aria-controls="apagar-confirmar" aria-expanded="false">Apagar meu progresso</button>
+          <div id="apagar-confirmar" role="group" aria-labelledby="apagar-pergunta" hidden>
+            <p id="apagar-pergunta" class="enunciado" tabindex="-1">Apagar todo o progresso deste aparelho?</p>
+            <p>Somem a sequência de dias, os carimbos do passaporte, a lista de revisão, as missões concluídas e o país do dia de hoje. Não dá para desfazer.</p>
+            <div class="acoes">
+              <button type="button" id="apagar-sim">Apagar tudo</button>
+              <button type="button" id="apagar-nao" class="primario">Cancelar</button>
+            </div>
+          </div>
+          <p id="apagar-status" role="status"></p>
+        </div>
       </section>
 
-      <p id="aviso-estado" role="status"></p>
     </main>
   </div>
 
@@ -130,8 +152,11 @@
   <script src="estado.js"></script>
   <script src="regras.js"></script>
   <script src="dia.js"></script>
+  <script src="relogio.js"></script>
+  <script src="progresso.js"></script>
   <script src="jogo.js"></script>
   <script src="missao.js"></script>
   <script src="pais-do-dia.js"></script>
+  <script src="progresso-tela.js"></script>
 </body>
 </html>

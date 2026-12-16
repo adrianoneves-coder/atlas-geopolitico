@@ -140,7 +140,11 @@ button.primario:hover { background: #256abf; }
 #painel p { color: var(--text-2); max-width: 60ch; }
 #painel .lista { padding-left: 1.4em; color: var(--text-2); display: grid; gap: 4px; }
 #aviso-estado:empty, #aviso-missao:empty { display: none; }
-#aviso-estado { margin-top: 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--hair); padding-top: 10px; }
+#aviso-estado { margin-bottom: 12px; font-size: 13px; color: var(--text-2); border-bottom: 1px solid var(--hair); padding-bottom: 10px; }
+/* no meio de uma missão ou do país do dia o painel é curto: o aviso continua para o leitor de tela e volta a aparecer nas abas */
+#painel:has(> section:is([data-tela="missao"], [data-tela="dia"]):not([hidden])) #aviso-estado {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; padding: 0; margin: 0;
+}
 
 #escolha, #resposta { padding: 12px; display: flex; flex-direction: column; gap: 10px; flex: 0 0 auto; }
 .escolha-titulo { font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
@@ -300,6 +304,13 @@ a.botao:hover { background: rgba(255, 255, 255, 0.12); }
 @media (max-width: 900px) and (min-height: 521px) {
   #painel.dia-jogando { max-height: min(40vh, 330px); }
 }
+
+/* ---------- progresso: sequência (Hoje), passaporte e "apagar meu progresso" (só arranjo; cores e estilos de sempre) ---------- */
+#painel #hoje-sequencia { color: var(--text); }
+#passaporte-corpo, #apagar-confirmar { align-self: stretch; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+#apagar-pergunta:focus { outline: none; }
+#apagar-pergunta:focus-visible { outline: 2px solid var(--foco); }
+#apagar-status:empty { display: none; }
 
 /* lista de pontos do globo: só aparece com o foco do teclado, no alto da tela */
 #marcadores:focus-within {

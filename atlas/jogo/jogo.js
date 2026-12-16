@@ -43,6 +43,8 @@
  *   AtlasJogo.telas.ir('hoje' | 'trilhas' | 'passaporte')   troca a aba (pelo endereço).
  *   AtlasJogo.telas.ir('missao', 'petroleo-1')               abre a tela de missão (endereço #missao=petroleo-1).
  *   AtlasJogo.telas.ir('dia')                                abre a tela do país do dia (endereço #dia; pais-do-dia.js).
+ *   AtlasJogo.telas.ir('revisao')                            abre a revisão do dia (endereço #revisao), na tela de
+ *     missão: atual() devolve 'missao' e rota() { tela: 'missao', missao: null, revisao: true }.
  *   AtlasJogo.telas.ir('hoje', null, { substituir: true })   troca de tela sem deixar a anterior no histórico do
  *     navegador (para sair de um endereço que não abre, sem prender o botão de voltar).
  *   AtlasJogo.telas.atual()                                  tela atual: a aba, 'missao' ou 'dia'.
@@ -76,6 +78,7 @@
   const TITULOS = { hoje: 'Hoje', trilhas: 'Trilhas', passaporte: 'Passaporte', missao: 'Missão', dia: 'País do dia' };
   const TELAS = ['dia'];        // telas com endereço próprio que não são abas (a missão tem o dela, com o id)
   const ROTA_MISSAO = /^missao=([a-z0-9]+(?:-[a-z0-9]+)*)$/;   // endereço de uma missão: #missao=petroleo-1
+  const ROTA_REVISAO = 'revisao';                              // revisão do dia (missao.js), na tela de missão
   const TREMOR = 10;            // px que o dedo pode tremer sem virar arrasto
   const FOLGA_DEDO = 24;        // px: folga do toque com o dedo (país no mar, pontos de país pequeno)
   const FOLGA_MOUSE = 14;       // px: folga do clique com mouse ou caneta
@@ -88,13 +91,14 @@
   const ALT_MARCADOR = 0.045;
 
   const AVISOS = {
-    invalidos: 'Parte do progresso guardado neste aparelho estava com defeito e foi deixada de lado.',
-    bloqueado: 'Este navegador não deixou guardar o progresso: ele vale só até fechar a página.',
+    invalidos: 'Parte do progresso guardado neste aparelho estava com defeito e foi deixada de lado. O jogo segue normalmente; só essa parte recomeça do zero.',
+    bloqueado: 'Este navegador não deixou guardar o progresso neste aparelho. Dá para jogar normalmente, mas sequência, carimbos e revisão valem só até fechar a página.',
   };
 
   /* ------------------------------------------------------------ estado no aparelho */
   function armazenamentoLocal() { try { return window.localStorage; } catch { return null; } }
-  const estado = window.AtlasJogoEstado.criar({ armazenamento: armazenamentoLocal() });
+  // janela: outra aba que grava ou apaga a chave faz esta reler o estado (ver estado.js)
+  const estado = window.AtlasJogoEstado.criar({ armazenamento: armazenamentoLocal(), janela: window });
   function mostrarAviso(a) { const el = $('#aviso-estado'); const t = a ? AVISOS[a] || '' : ''; if (el.textContent !== t) el.textContent = t; }
   estado.aoMudarAviso(mostrarAviso);
   mostrarAviso(estado.aviso());
@@ -720,9 +724,11 @@
 
   /* ------------------------------------------------------------ telas e abas */
   let resposta = null;   // { aoSair } com o modo resposta ligado
-  // Tela do endereço: uma das abas, ou a tela de missão (#missao=<id>). Endereço desconhecido cai em Hoje.
+  // Tela do endereço: uma das abas, ou a tela de missão (#missao=<id>, ou #revisao para a revisão do dia, que
+  // usa a mesma tela). Endereço desconhecido cai em Hoje.
   function rota() {
     const h = location.hash.slice(1);
+    if (h === ROTA_REVISAO) return { tela: 'missao', missao: null, revisao: true };
     const m = ROTA_MISSAO.exec(h);
     return m ? { tela: 'missao', missao: m[1] } : { tela: ABAS.includes(h) || TELAS.includes(h) ? h : 'hoje', missao: null };
   }
@@ -750,6 +756,7 @@
   function irParaAba(aba, id, { substituir = false } = {}) {
     // o hashchange desenha a tela; voltar e avançar do navegador também
     const mudar = h => { if (substituir) location.replace(`#${h}`); else location.hash = h; };
+    if (aba === 'revisao') { if (location.hash.slice(1) !== ROTA_REVISAO) mudar(ROTA_REVISAO); return; }
     if (aba === 'missao') {
       if (typeof id !== 'string' || !ROTA_MISSAO.test(`missao=${id}`)) throw new RangeError('Missão sem identificador válido.');
       mudar(`missao=${id}`);

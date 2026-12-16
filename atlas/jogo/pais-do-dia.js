@@ -19,10 +19,14 @@
  *   abrir()          abre a tela (#dia).
  *   hoje()           null, ou cópia de { data, pais, tentativas, desfecho } do dia em curso.
  *   aoTerminar(fn)   fn({ data, pais, acertou, tentativas }) quando a pessoa termina o jogo do dia (acerto ou
- *                    seis erros), uma vez por dia. Devolve como parar de ouvir. Ponto de extensão para a
- *                    sequência de dias e o carimbo no passaporte (A-90).
+ *                    seis erros), uma vez por dia. Devolve como parar de ouvir. Quem ouve: progresso-tela.js
+ *                    (sequência de dias e carimbo no passaporte).
  *
- * RELÓGIO SIMULADO (só para conferir; ninguém mais usa):
+ * "Apagar meu progresso" (ou outra aba que apaga a chave): o estado avisa por aoRecarregar e o jogo do dia volta
+ * ao começo, como para quem nunca jogou.
+ *
+ * RELÓGIO SIMULADO (só para conferir). O relógio fica em relogio.js (AtlasJogoRelogio) e vale também para a
+ * sequência de dias e a revisão:
  *   No console:  __jogo.relogio('2026-12-15T23:59:30-03:00')   o relógio do jogo começa nesse instante e anda
  *                                                              junto com o real (dá para ver a virada).
  *                __jogo.relogio(() => Date.parse('2027-01-01T12:00:00-03:00'))   relógio por função.
@@ -40,7 +44,7 @@
 
   const $ = (s, r = document) => r.querySelector(s);
   const Jogo = window.AtlasJogo, Dia = window.AtlasJogoDia, D = window.ATLAS;
-  if (!Jogo || !Dia) { console.error('País do dia: faltam jogo.js ou dia.js.'); return; }
+  if (!Jogo || !Dia || !window.AtlasJogoRelogio) { console.error('País do dia: faltam jogo.js, dia.js ou relogio.js.'); return; }
   const { globo, telas, estado } = Jogo;
   const TOTAL = Dia.TENTATIVAS;
   const PUBLICADO = 'https://adrianoneves-coder.github.io/atlas-geopolitico/jogo/';
@@ -68,21 +72,12 @@
   let trocadoEm = 0;
   const firme = fn => () => { if (performance.now() - trocadoEm > 350) fn(); };
 
-  /* ------------------------------------------------------------ relógio */
-  let relogioFn = null, deslocamento = 0;
-  function agora() {
-    if (relogioFn) { const v = relogioFn(); const t = v instanceof Date ? v.getTime() : v; if (Number.isFinite(t)) return t; }
-    return Date.now() + deslocamento;
-  }
+  /* ------------------------------------------------------------ relógio (relogio.js) */
+  const Relogio = window.AtlasJogoRelogio;
+  const agora = () => Relogio.agora();
+  // __jogo.relogio(x): troca o relógio do jogo inteiro (definir avisa este arquivo, que confere a data).
   function relogio(x) {
-    if (x == null) { relogioFn = null; deslocamento = 0; }
-    else if (typeof x === 'function') { relogioFn = x; deslocamento = 0; }
-    else {
-      const t = x instanceof Date ? x.getTime() : typeof x === 'number' ? x : Date.parse(x);
-      if (!Number.isFinite(t)) throw new TypeError('Instante inválido. Exemplo: "2026-12-15T23:59:30-03:00".');
-      relogioFn = null; deslocamento = t - Date.now();
-    }
-    checarDia();
+    Relogio.definir(x);
     return { agora: new Date(agora()).toISOString(), data: Dia.dataDe(agora()) };
   }
 
@@ -372,6 +367,7 @@
       el('p', { class: 'resultado-titulo' }, el('span', { class: 'icone', 'aria-hidden': 'true', text: acertou ? '✓' : '×' }), titulo),
       el('h3', { class: 'dia-alvo' }, bandeira, `O país do dia: ${alvo.nome}`),
       ex && el('p', { class: 'explicacao', text: ex.frase }),
+      acertou && el('p', { class: 'miudo', text: `Carimbo no seu passaporte: ${alvo.nome}.` }),
       ex && el('ul', { class: 'dia-fatos' }, ex.fatos.map(t => el('li', { text: t }))),
       el('a', { class: 'botao', href: `../#pais=${encodeURIComponent(alvo.a2)}` }, `Ver o perfil de ${alvo.nome} no Explorar`),
       errados.size > 0 && el('ul', { class: 'legenda', 'aria-label': 'Cores do globo' },
@@ -546,14 +542,15 @@
     if (aberta) { limparGlobo(); desenhar('Este jogo continuou em outra aba: a tela foi atualizada.'); }
   });
 
-  if (LOCAL) {
-    const q = new URLSearchParams(location.search).get('relogio');
-    if (q) {
-      const t = Date.parse(q);
-      if (Number.isFinite(t)) deslocamento = t - Date.now();
-      else console.warn(`País do dia: relógio do endereço inválido (${q}).`);
-    }
-  }
+  // o relógio do jogo mudou (__jogo.relogio): confere a data na hora
+  Relogio.aoMudar(() => checarDia());
+  // progresso apagado (nesta aba ou em outra): o jogo do dia volta ao começo, como para quem nunca jogou
+  if (estado.aoRecarregar) estado.aoRecarregar(info => {
+    if (!info.apagado) return;   // outra aba gravou: quem cuida é o ouvinte de 'storage' acima
+    dataAtual = null;
+    atualizarData();
+    if (aberta) entrar();
+  });
   atualizarData();
   if (telas.rota().tela === 'dia') entrar();
 
