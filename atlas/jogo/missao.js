@@ -1,7 +1,18 @@
 /*
  * Atlas · Jogo: motor de missão. Toca no globo um roteiro de atlas/jogo/missoes/ (formato no cabeçalho de
- * regras.js): passos de história, desafios (tocar no país, tocar no ponto, maior ou menor), resultado com
- * "De onde vem isso?", revisão do que a pessoa errou e a tela final.
+ * regras.js): passos de história, desafios (tocar no país, tocar no ponto, maior ou menor, ligar origem e destino,
+ * certo ou errado no mapa), resultado com "De onde vem isso?", revisão do que a pessoa errou e a tela final.
+ *
+ * Ligar origem e destino ("rota"): a pessoa toca os pontos na ordem (no globo, ou na lista de pontos do painel, que
+ * é o caminho do teclado e do leitor de tela). Cada ponto escolhido ganha o número da ordem no globo e na lista, e
+ * uma linha liga os escolhidos (globo.linhas). "Desfazer o último ponto" tira o último; "Confirmar o caminho" só
+ * vale com dois pontos ou mais. Certa só com a sequência exata. Depois da resposta: a sequência da pessoa e a certa
+ * lado a lado, a linha certa no globo e os pontos que a rota não usa marcados "fora do caminho".
+ * Certo ou errado no mapa ("afirmacao"): a afirmação, a camada de pista pintada com a legenda e os botões "Certo" e
+ * "Errado". Depois da resposta: os números que decidiram, com o ano, e a explicação.
+ *
+ * Demonstração: roteiro com "demonstracao": true (missoes/demo-tipos.json). Não está no index.json, abre só em
+ * localhost (#missao=demo-tipos) e não avisa aoResponder nem aoTerminar: não conta para o progresso.
  * Lê window.ATLAS (../js/data.js), AtlasJogoRegras (regras.js), AtlasJogoProgresso (progresso.js, só para escolher
  * a próxima missão) e AtlasJogo (jogo.js). Carrega depois de jogo.js.
  *
@@ -32,7 +43,7 @@
  *                    primeira resposta àquele desafio na partida), 'fim-da-missao' (a volta do desafio errado no
  *                    fim da missão) ou 'revisao' (revisão do dia). pais: o país "sobre" o qual o desafio é, só
  *                    quando a resposta está certa: no desafio de tocar no país, o país tocado; no de maior ou
- *                    menor, o país certo do par; no de tocar no ponto, null. Devolve como parar de ouvir.
+ *                    menor, o país certo do par; nos de tocar no ponto, de rota e de afirmação, null. Devolve como parar de ouvir.
  *   revisar(lista)   abre a revisão do dia (#revisao) com [{ missao, desafio }].
  *   definirRevisao(fn)    fn() devolve a lista [{ missao, desafio }] que espera revisão agora; usada quando a
  *                    pessoa chega em #revisao sem passar por revisar() (recarga, voltar, avançar).
@@ -54,6 +65,8 @@
 
   const PASTA = 'missoes/';
   const ID_MISSAO = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  // o roteiro de demonstração só abre aqui (a mesma regra do relógio simulado, relogio.js)
+  const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.hostname.endsWith('.localhost');
   const AVISOS = {
     indice: 'Não deu para carregar as missões. Confira a conexão e recarregue a página.',
     carga: 'A missão não abriu. Confira a conexão e tente de novo.',
@@ -237,9 +250,17 @@
       const ind = await indicePronto.catch(e => { throw Object.assign(e, { indice: true }); });
       if (minha !== vez) return;
       const v = ID_MISSAO.test(id) ? Regras.vizinhas(ind, id) : null;
-      if (!v) return falhar('inexistente');
-      if (!v.missao.pronta) return falhar('preparo');
-      [missao] = await Promise.all([carregarMissao(id), mapaPronto()]);
+      if (!v) {
+        // fora do índice, só o roteiro de demonstração, e só em localhost
+        if (!ID_MISSAO.test(id) || !LOCAL) return falhar('inexistente');
+        try { [missao] = await Promise.all([carregarMissao(id), mapaPronto()]); }
+        catch (e) { if (minha !== vez) return; return falhar(e.mapa ? 'mapa' : e.problemas ? 'defeito' : 'inexistente', e); }
+        if (minha !== vez) return;
+        if (!missao.demonstracao) return falhar('inexistente');
+      } else {
+        if (!v.missao.pronta) return falhar('preparo');
+        [missao] = await Promise.all([carregarMissao(id), mapaPronto()]);
+      }
     } catch (e) {
       if (minha !== vez) return;
       return falhar(e.indice ? 'indice' : e.mapa ? 'mapa' : e.problemas ? 'defeito' : 'carga', e);
@@ -250,8 +271,9 @@
 
   function comecar(missao) {
     globo.limpar();
-    partida = { missao, pos: 0, revisao: [], posRevisao: -1, acertos: [], erros: [], passo: null, terminou: false, diaria: false, origem: null };
-    $('#t-missao').textContent = `Missão ${missao.ordem} · ${missao.titulo}`;
+    partida = { missao, pos: 0, revisao: [], posRevisao: -1, acertos: [], erros: [], passo: null, terminou: false, diaria: false, origem: null,
+      demo: !!missao.demonstracao };
+    $('#t-missao').textContent = missao.demonstracao ? `Demonstração · ${missao.titulo}` : `Missão ${missao.ordem} · ${missao.titulo}`;
     document.title = `${missao.titulo} · Atlas · Jogo`;
     $('#missao-faixa').hidden = false;
     mostrarPasso();
@@ -365,6 +387,8 @@
     if (passo.tipo === 'historia') historia(passo);
     else if (passo.tipo === 'pais') desafioPais(passo, emRevisao);
     else if (passo.tipo === 'ponto') desafioPonto(passo, emRevisao);
+    else if (passo.tipo === 'rota') desafioRota(passo, emRevisao);
+    else if (passo.tipo === 'afirmacao') desafioAfirmacao(passo, emRevisao);
     else desafioMaior(passo, emRevisao);
   }
   function avancar() {
@@ -422,17 +446,24 @@
   }
 
   /* ------------------------------------------------------------ passo de história */
+  // Pintura em dois tons (história e pista da afirmação) e a legenda em texto que a acompanha.
+  function pintarPintura(pintura) {
+    const a = new Set(pintura.passam), b = new Set(pintura.naoPassam);
+    // dois tons do par azul e laranja do Atlas; quem não tem o dado fica na cor neutra
+    globo.pintar(pais => a.has(pais.a2) ? 'certo' : b.has(pais.a2) ? 'errado' : null);
+  }
+  function legendaDe(pintura, rotulo) {
+    const l = pintura.legenda;
+    return el('ul', { class: 'legenda', 'aria-label': rotulo || 'Cores do globo' },
+      el('li', null, el('span', { class: 'amostra tom-a', 'aria-hidden': 'true' }), l.passa),
+      el('li', null, el('span', { class: 'amostra tom-b', 'aria-hidden': 'true' }), l.naoPassa),
+      el('li', null, el('span', { class: 'amostra', 'aria-hidden': 'true' }), l.semDado));
+  }
   function historia(passo) {
     let legenda = null;
     if (passo.pintura) {
-      const a = new Set(passo.pintura.passam), b = new Set(passo.pintura.naoPassam);
-      // dois tons do par azul e laranja do Atlas; quem não tem o dado fica na cor neutra
-      globo.pintar(pais => a.has(pais.a2) ? 'certo' : b.has(pais.a2) ? 'errado' : null);
-      const l = passo.pintura.legenda;
-      legenda = el('ul', { class: 'legenda', 'aria-label': 'Cores do globo' },
-        el('li', null, el('span', { class: 'amostra tom-a', 'aria-hidden': 'true' }), l.passa),
-        el('li', null, el('span', { class: 'amostra tom-b', 'aria-hidden': 'true' }), l.naoPassa),
-        el('li', null, el('span', { class: 'amostra', 'aria-hidden': 'true' }), l.semDado));
+      pintarPintura(passo.pintura);
+      legenda = legendaDe(passo.pintura);
     }
     trocarCorpo(el('div', { class: 'passo', tabindex: '-1' },
       passo.titulo && el('h3', { text: passo.titulo }),
@@ -519,6 +550,153 @@
     }
   }
 
+  // Câmera de um desafio sem "camera" no roteiro: enquadra os pontos; se não cabem juntos, vai para o meio deles.
+  // Devolve false quando foi preciso ir para o meio (alguns pontos podem ficar do outro lado do globo).
+  function enquadrarPontos(pontos) {
+    if (globo.enquadrar(pontos)) return true;
+    const rad = Math.PI / 180;
+    const lat = pontos.reduce((s, p) => s + p.lat, 0) / pontos.length;
+    const lng = Math.atan2(pontos.reduce((s, p) => s + Math.sin(p.lng * rad), 0), pontos.reduce((s, p) => s + Math.cos(p.lng * rad), 0)) / rad;
+    globo.irPara({ lat, lng }, { altitude: 2.8 });
+    return false;
+  }
+  const ordinal = n => `${n}º`;
+  // Texto escrito no globo: a fonte dos rótulos do globe.gl não tem letra acentuada nem "º" (o que falta vira
+  // "?"). No globo vai sem acento e com "1."; o painel mostra o nome por extenso.
+  const noGlobo = (nome, k) => `${k == null ? '' : `${k}. `}${nomeDoPonto(nome).normalize('NFD').replace(/[̀-ͯ]/g, '')}`;
+
+  // Ligar origem e destino: tocar os pontos na ordem; o globo numera os escolhidos e liga com uma linha.
+  function desafioRota(passo, emRevisao) {
+    const p = partida;
+    const escolhidos = [];
+    const porNome = new Map(passo.pontos.map(m => [m.nome, m]));
+    // a lista vai em ordem alfabética: a ordem do roteiro poderia entregar o caminho
+    const pontos = passo.pontos.slice().sort((a, b) => nomeDoPonto(a.nome).localeCompare(nomeDoPonto(b.nome), 'pt-BR'));
+    const nota = notaDoPasso(emRevisao);
+    const seu = el('p', { id: 'rota-seu' });
+    const botoes = new Map(pontos.map(m => [m.nome, el('button', { type: 'button', onclick: () => tocar(m.nome) })]));
+    const confirmar = el('button', { type: 'button', class: 'primario', text: 'Confirmar', 'aria-label': 'Confirmar o caminho', 'aria-describedby': 'rota-seu',
+      onclick: firme(() => { if (valeAinda(p, passo) && escolhidos.length >= 2) responder(passo, emRevisao, { certo: Regras.acertouRota(passo, escolhidos), caminho: escolhidos.slice() }); }) });
+    const desfazer = el('button', { type: 'button', text: 'Desfazer', 'aria-label': 'Desfazer o último ponto', onclick: () => {
+      if (!valeAinda(p, passo) || !escolhidos.length) return;
+      const tirado = escolhidos.pop();
+      desenhar(`${nomeDoPonto(tirado)} saiu do caminho.`);
+    } });
+    const onde = el('p', { class: 'miudo', id: 'missao-onde', hidden: true, text: 'Gire o globo para ver todos os pontos.' });
+    const corpo = el('div', { class: 'passo', tabindex: '-1' },
+      nota && el('p', { class: 'revisao-nota', text: nota }),
+      el('p', { class: 'enunciado', id: 'missao-enunciado', text: passo.enunciado }),
+      el('p', { class: 'miudo', text: `De: ${passo.origem}. Para: ${passo.destino}.` }),
+      seu,
+      el('p', { class: 'miudo', id: 'rota-pontos-titulo', text: 'Pontos de passagem (toque no globo ou aqui):' }),
+      el('div', { class: 'escolha-lista', role: 'group', 'aria-labelledby': 'rota-pontos-titulo' }, [...botoes.values()]),
+      onde,
+      // rótulos curtos, lado a lado: no celular a faixa de botões não pode cobrir a lista de pontos
+      el('div', { class: 'acoes fixas' }, confirmar, desfazer));
+
+    function desenhar(anuncio) {
+      seu.textContent = escolhidos.length
+        ? `Seu caminho: ${escolhidos.map((n, i) => `${ordinal(i + 1)} ${nomeDoPonto(n)}`).join(', ')}.${escolhidos.length < 2 ? ' Escolha pelo menos mais um ponto para confirmar.' : ''}`
+        : 'Seu caminho: nenhum ponto ainda. Escolha pelo menos dois, na ordem.';
+      for (const [nome, b] of botoes) {
+        const k = escolhidos.indexOf(nome);
+        b.textContent = k < 0 ? nomeDoPonto(nome) : `${nomeDoPonto(nome)} · ${ordinal(k + 1)} no caminho`;
+        b.className = k < 0 ? '' : 'primario';
+      }
+      const foco = document.activeElement;
+      confirmar.disabled = escolhidos.length < 2;
+      desfazer.disabled = !escolhidos.length;
+      // o botão que tinha o foco ficou desligado: o foco volta para o passo, não some
+      if ((foco === confirmar || foco === desfazer) && foco.disabled) corpo.focus({ preventScroll: true });
+      // no globo: o número da ordem no nome do ponto (texto, não só cor) e a linha ligando os escolhidos
+      globo.mostrarMarcadores(passo.pontos.map(m => {
+        const k = escolhidos.indexOf(m.nome);
+        return { nome: noGlobo(m.nome, k < 0 ? null : k + 1), lat: m.lat, lng: m.lng, ponto: m.nome, escolhido: k >= 0 };
+      }), { aoTocar: m => tocar(m.ponto), confirmar: false, nomes: true, teclado: false, cor: m => m.escolhido ? 'destaque' : null });
+      globo.linhas(escolhidos.length >= 2 ? [{ pontos: escolhidos.map(n => porNome.get(n)), estado: 'destaque' }] : []);
+      if (anuncio) telas.anunciar(anuncio);
+    }
+    function tocar(nome) {
+      if (!valeAinda(p, passo)) return;
+      const k = escolhidos.indexOf(nome);
+      if (k >= 0) { telas.anunciar(`${nomeDoPonto(nome)} já é o ${ordinal(k + 1)} do caminho. Para tirar, use "Desfazer".`); return; }
+      escolhidos.push(nome);
+      desenhar(`${nomeDoPonto(nome)}: ${ordinal(escolhidos.length)} no caminho.`);
+    }
+
+    trocarCorpo(corpo, [nota, passo.enunciado, `De: ${passo.origem}. Para: ${passo.destino}.`].filter(Boolean).join(' '));
+    desenhar();
+    if (!passo.camera && !enquadrarPontos(passo.pontos)) onde.hidden = false;
+  }
+
+  // Certo ou errado no mapa: a afirmação, a pista pintada com a legenda e dois botões grandes.
+  function desafioAfirmacao(passo, emRevisao) {
+    const p = partida;
+    pintarPintura(passo.pintura);
+    const nota = notaDoPasso(emRevisao);
+    const responde = escolha => firme(() => { if (valeAinda(p, passo)) responder(passo, emRevisao, { certo: Regras.acertouAfirmacao(passo, escolha), escolha }); });
+    const l = passo.pintura.legenda;
+    trocarCorpo(el('div', { class: 'passo', tabindex: '-1' },
+      nota && el('p', { class: 'revisao-nota', text: nota }),
+      el('p', { class: 'miudo', id: 'missao-pergunta', text: 'Certo ou errado?' }),
+      el('p', { class: 'enunciado', id: 'missao-enunciado', text: passo.enunciado }),
+      el('p', { class: 'miudo', text: 'Pista: a camada ligada no globo.' }),
+      legendaDe(passo.pintura, 'Pista: cores do globo'),
+      el('div', { class: 'dupla', role: 'group', 'aria-labelledby': 'missao-pergunta missao-enunciado' },
+        el('button', { type: 'button', onclick: responde('certo') }, el('span', { 'aria-hidden': 'true', text: '✓ ' }), 'Certo'),
+        el('button', { type: 'button', onclick: responde('errado') }, el('span', { 'aria-hidden': 'true', text: '× ' }), 'Errado'))),
+    [nota, 'Certo ou errado?', passo.enunciado, `Pista no globo: ${l.passa}; ${l.naoPassa}; ${l.semDado}.`].filter(Boolean).join(' '));
+    if (!passo.camera && passo.paises.length) {
+      if (passo.paises.length === 1 || !globo.enquadrar(passo.paises)) globo.irPara({ pais: passo.paises[0] });
+    }
+  }
+
+  // Resultado da rota: a sequência da pessoa e a certa lado a lado, a linha certa no globo, os pontos fora do caminho.
+  function resultadoRota(passo, r) {
+    const certo = passo.caminho, seu = r.caminho;
+    const coluna = (titulo, nomes, comparar) => el('div', { class: 'fonte-grupo' },
+      el('h4', { text: titulo }),
+      el('ol', { class: 'respostas' }, nomes.map((n, i) => {
+        const ok = !comparar || n === certo[i];
+        return el('li', null,
+          el('span', { class: `amostra ${ok ? 'certo' : 'errado'}`, 'aria-hidden': 'true', text: ok ? '✓' : '×' }),
+          el('span', { text: `${ordinal(i + 1)} ${nomeDoPonto(n)}` }),
+          comparar && el('span', { class: 'so-leitor', text: ok ? ' (certo nesta posição)' : ' (errado nesta posição)' }));
+      })));
+    const fora = passo.fora.map(nomeDoPonto);
+    const no = el('div', { class: 'passo' },
+      r.certo ? coluna('Seu caminho', seu, false)
+        : el('div', { class: 'dupla' }, coluna('Seu caminho', seu, true), coluna('Caminho certo', certo, false)),
+      fora.length > 0 && el('p', { class: 'miudo', text: `Fora do caminho: ${lista(fora)}.` }),
+      el('p', { class: 'miudo', text: 'A linha no globo liga os pontos do caminho certo, na ordem; não é o traçado exato do navio.' }));
+    const dito = [
+      `Seu caminho: ${seu.map((n, i) => `${ordinal(i + 1)} ${nomeDoPonto(n)}`).join(', ')}.`,
+      r.certo ? '' : `Caminho certo: ${certo.map((n, i) => `${ordinal(i + 1)} ${nomeDoPonto(n)}`).join(', ')}.`,
+      fora.length ? `Fora do caminho: ${lista(fora)}.` : '',
+    ].filter(Boolean).join(' ');
+    // no globo: a linha certa, os pontos do caminho com o número e os outros com "fora do caminho"
+    const porNome = new Map(passo.pontos.map(m => [m.nome, m]));
+    globo.linhas([{ pontos: certo.map(n => porNome.get(n)), estado: 'certo' }]);
+    globo.mostrarMarcadores(passo.pontos.map(m => {
+      const k = certo.indexOf(m.nome);
+      return { nome: k < 0 ? `${noGlobo(m.nome)} (fora do caminho)` : noGlobo(m.nome, k + 1), lat: m.lat, lng: m.lng,
+        estado: k >= 0 ? 'certo' : seu.includes(m.nome) ? 'errado' : null };
+    }), { nomes: true, cor: m => m.estado });
+    globo.enquadrar(certo.map(n => porNome.get(n)));
+    return { no, dito };
+  }
+
+  // Resultado da afirmação: os números que decidiram (com o ano) e a pista de novo no globo, com a legenda.
+  function resultadoAfirmacao(passo) {
+    pintarPintura(passo.pintura);
+    const no = el('div', { class: 'passo' },
+      el('div', { class: 'fonte-grupo' },
+        el('h4', { text: 'Os números que decidiram' }),
+        el('ul', { class: 'respostas' }, passo.decisao.map(t => el('li', { text: t })))),
+      legendaDe(passo.pintura, 'Cores do globo'));
+    return { no, dito: `Os números que decidiram: ${passo.decisao.join('. ')}.` };
+  }
+
   /* ------------------------------------------------------------ resultado */
   function responder(passo, emRevisao, r) {
     const p = partida;
@@ -532,6 +710,7 @@
 
     // O que dizer de cada resposta (texto) e o que mostrar no globo (cor): os dois dizem o mesmo.
     const linhas = [], numeros = [...passo.numeros];
+    let extra = null;
     const frase = a2 => {
       const n = Regras.numeroDe(D, a2, passo.campo);
       if (n.erro) return (Jogo.paises.porA2(a2) || {}).nome || a2;
@@ -546,6 +725,13 @@
       globo.mostrarMarcadores(mostrar, { nomes: true, cor: m => m.certo ? 'certo' : 'errado' });
       const alvo = passo.marcadores.find(m => m.nome === passo.certo);
       if (alvo) globo.irPara({ lat: alvo.lat, lng: alvo.lng });
+    } else if (passo.tipo === 'rota') {
+      linhas.push({ estado: r.certo ? 'certo' : 'errado', texto: r.certo ? 'Sua resposta: o caminho certo, na ordem certa.' : 'Sua resposta não é o caminho certo.' });
+      extra = resultadoRota(passo, r);
+    } else if (passo.tipo === 'afirmacao') {
+      linhas.push({ estado: r.certo ? 'certo' : 'errado', texto: `Sua resposta: ${r.escolha === 'certo' ? 'Certo' : 'Errado'}.` });
+      linhas.push({ estado: r.certo ? null : 'certo', texto: `A afirmação está ${passo.verdadeira ? 'certa' : 'errada'}.` });
+      extra = resultadoAfirmacao(passo);
     } else {
       const certas = new Set(passo.certas);
       linhas.push({ estado: r.certo ? 'certo' : 'errado', texto: `Sua resposta: ${frase(r.a2)}.` });
@@ -577,14 +763,15 @@
       el('ul', { class: 'respostas' }, linhas.map(l => el('li', null,
         el('span', { class: `amostra${l.estado ? ` ${l.estado}` : ''}`, 'aria-hidden': 'true', text: l.estado === 'certo' ? '✓' : l.estado === 'errado' ? '×' : '' }),
         el('span', { text: l.texto })))),
+      extra && extra.no,
       el('p', { class: 'explicacao', text: passo.explicacao }),
-      acoesDoPasso(numeros, passo.fontes, passo.tipo === 'ponto' ? passo.fonteDosMarcadores : null)),
-    [`${titulo}.`, nota, ...linhas.map(l => l.texto), passo.explicacao].filter(Boolean).join(' '));
+      acoesDoPasso(numeros, passo.fontes, passo.tipo === 'ponto' || passo.tipo === 'rota' ? passo.fonteDosMarcadores : null)),
+    [`${titulo}.`, nota, ...linhas.map(l => l.texto), extra && extra.dito, passo.explicacao].filter(Boolean).join(' '));
   }
 
   // Aviso de cada resposta para o progresso. O país "sobre" o qual o desafio é sai dos dados do próprio desafio.
   function avisarResposta(p, passo, emRevisao, r) {
-    if (!ouvintesDaResposta.size) return;
+    if (!ouvintesDaResposta.size || p.demo) return;   // a demonstração não conta para o progresso
     const pais = !r.certo ? null : passo.tipo === 'pais' ? r.a2 || null : passo.tipo === 'maior' ? passo.certo || null : null;
     const ev = {
       missao: p.diaria ? p.origem.get(passo) : p.missao.id, desafio: passo.id, tipo: passo.tipo, certo: !!r.certo,
@@ -644,6 +831,7 @@
         el('button', { type: 'button', class: proxima && proxima.pronta ? null : 'primario', text: 'Voltar para Hoje', onclick: firme(() => sair()) }),
         el('button', { type: 'button', text: 'Jogar de novo', onclick: firme(() => comecar(m)) }))),
     `Missão concluída. ${placar}`);
+    if (p.demo) return;   // a demonstração não conta para o progresso
     const resumo = { missao: m.id, acertos: [...p.acertos], erros: [...p.erros] };
     for (const fn of ouvintesDoFim) { try { fn({ ...resumo, acertos: [...resumo.acertos], erros: [...resumo.erros] }); } catch (e) { console.error(e); } }
   }
@@ -679,7 +867,7 @@
     redesenharEntradas: desenharEntradas,
     atual: () => partida && {
       missao: partida.missao.id, passo: partida.passo ? partida.passo.id : null, total: partida.missao.passos.length,
-      emRevisao: partida.posRevisao >= 0, revisaoDoDia: partida.diaria, terminou: partida.terminou,
+      emRevisao: partida.posRevisao >= 0, revisaoDoDia: partida.diaria, terminou: partida.terminou, demonstracao: !!partida.demo,
     },
   });
   if (window.__jogo) window.__jogo.missao = { get partida() { return partida; }, prontas, get indice() { return indice; } };

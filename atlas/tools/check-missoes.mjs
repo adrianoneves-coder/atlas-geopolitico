@@ -67,7 +67,7 @@ export async function conferirMissoes(ATLAS, pasta = PASTA_MISSOES) {
 function linhasDeResposta(missao, ATLAS) {
   const nome = a2 => (ATLAS.paises.find(p => p.a2 === a2) || {}).nome || a2;
   const n = (a2, campo) => { const x = regras.numeroDe(ATLAS, a2, campo); return x.erro ? x.erro : `${x.rotulo}: ${x.texto} (${x.obs || x.ano})`; };
-  const l = [`${missao.id} · ${missao.titulo} (${missao.historias} histórias, ${missao.desafios} desafios)`];
+  const l = [`${missao.id} · ${missao.titulo} (${missao.historias} histórias, ${missao.desafios} desafios${missao.demonstracao ? ', demonstração fora das trilhas' : ''})`];
   missao.passos.forEach((p, i) => {
     const cab = `  ${i + 1}. ${p.tipo} "${p.id}"`;
     if (p.tipo === 'historia') {
@@ -82,6 +82,13 @@ function linhasDeResposta(missao, ATLAS) {
     } else if (p.tipo === 'maior') {
       l.push(`${cab}: ${p.enunciado}`);
       l.push(`     ${p.lados.map(x => `${x.rotulo}: ${x.texto} (${x.ano})`).join(' · ')}  ->  certa: ${nome(p.certo)}`);
+    } else if (p.tipo === 'rota') {
+      l.push(`${cab}: ${p.enunciado} (de ${p.origem} para ${p.destino})`);
+      l.push(`     pontos: ${p.pontos.map(m => m.nome).join(', ')}  ->  caminho: ${p.caminho.join(' > ')}; fora: ${p.fora.join(', ')}`);
+    } else if (p.tipo === 'afirmacao') {
+      l.push(`${cab}: ${p.enunciado}`);
+      l.push(`     ${p.verdadeira ? 'CERTA' : 'ERRADA'}: ${p.decisao.join(' · ')}`);
+      l.push(`     pista (${p.pintura.campo}): ${p.pintura.passam.length} passam, ${p.pintura.naoPassam.length} não passam`);
     } else {
       l.push(`${cab}: ${p.enunciado}`);
       l.push(`     pontos: ${p.marcadores.map(m => m.nome).join(', ')}  ->  certo: ${p.certo}`);
