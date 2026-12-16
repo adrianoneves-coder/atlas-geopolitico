@@ -30,22 +30,6 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-### A-95 · Jogo: missão modelo (o caminho até a Ásia refeito)
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
-Uma missão de exemplo, aberta por endereço próprio e fora da trilha, para o dono jogar e dizer se o formato serve. É a missão 3 com o que ele pediu depois de jogar a etapa 1. As cinco missões da trilha não mudam.
-- [x] Som de acerto, de erro e de fim de missão, feito no próprio navegador (sem arquivo de áudio), com botão de silenciar à vista e a escolha guardada no aparelho.
-- [x] Toda história e toda explicação da missão modelo marcam no globo o lugar de que falam, com o nome escrito ao lado: Malaca, Singapura, Sunda e Lombok aparecem no lugar certo. As posições vêm de fonte pública, registrada no arquivo.
-- [x] O cartão da história e o da explicação trazem um mapinha da região, com contorno de verdade, os lugares nomeados e as rotas (a de Malaca cheia, os desvios por Sunda e Lombok tracejados). Tocar no mapinha amplia.
-- [x] Uma história mostra o estreito de perto, com uma foto de uso livre, legenda em português e o crédito da imagem.
-- [x] Nenhum fato novo: os textos e os números são os da missão 3, já conferidos nas fontes. O verificador das missões continua passando.
-- [x] A missão modelo abre por endereço próprio, não aparece na trilha, não conta para a sequência nem para o passaporte, e as missões 1 a 5 jogam como antes (com som).
-- [x] Conferido em 375 × 812 e em 1280 × 720, por toque e por teclado. A página atual do Atlas continua igual.
-- **Branch:** `loop/a-95-missao-modelo`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/111
-- **Resumo:** Missão de exemplo fora da trilha, com som, lugares nomeados no globo, mapinha detalhado na explicação e uma foto de perto de Singapura (NASA); as cinco missões da trilha não mudam.
-- **Como testar:** Depois do merge, abrir https://adrianoneves-coder.github.io/atlas-geopolitico/jogo/#missao=modelo-malaca no celular e jogar os sete passos (ou Trilhas, seção "Em teste"). Antes do merge, pelas capturas enviadas no chat e pelo PR.
-- **Feito por:** Claude Opus 5.5 (dev-m), em duas rodadas, com ajustes de estilo da orquestradora (Claude Fable 5.2); revisão de Claude Sonnet 5.5 (revisor); conferência no navegador pela orquestradora (375 × 812 e 1280 × 720)
-
 ## Prontas
 
 ### A-96 · Central de Projetos por etapas
@@ -175,6 +159,23 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-95 · Jogo: missão modelo (o caminho até a Ásia refeito)
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+Uma missão de exemplo, aberta por endereço próprio e fora da trilha, para o dono jogar e dizer se o formato serve. É a missão 3 com o que ele pediu depois de jogar a etapa 1. As cinco missões da trilha não mudam.
+- [x] Som de acerto, de erro e de fim de missão, feito no próprio navegador (sem arquivo de áudio), com botão de silenciar à vista e a escolha guardada no aparelho.
+- [x] Toda história e toda explicação da missão modelo marcam no globo o lugar de que falam, com o nome escrito ao lado: Malaca, Singapura, Sunda e Lombok aparecem no lugar certo. As posições vêm de fonte pública, registrada no arquivo.
+- [x] O cartão da história e o da explicação trazem um mapinha da região, com contorno de verdade, os lugares nomeados e as rotas (a de Malaca cheia, os desvios por Sunda e Lombok tracejados). Tocar no mapinha amplia.
+- [x] Uma história mostra o estreito de perto, com uma foto de uso livre, legenda em português e o crédito da imagem.
+- [x] Nenhum fato novo: os textos e os números são os da missão 3, já conferidos nas fontes. O verificador das missões continua passando.
+- [x] A missão modelo abre por endereço próprio, não aparece na trilha, não conta para a sequência nem para o passaporte, e as missões 1 a 5 jogam como antes (com som).
+- [x] Conferido em 375 × 812 e em 1280 × 720, por toque e por teclado. A página atual do Atlas continua igual.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/111
+- **Resumo:** Missão de exemplo fora da trilha, com som, lugares nomeados no globo, mapinha detalhado na explicação e uma foto de perto de Singapura (NASA); as cinco missões da trilha não mudam.
+- **Como testar:** Depois do merge, abrir https://adrianoneves-coder.github.io/atlas-geopolitico/jogo/#missao=modelo-malaca no celular e jogar os sete passos (ou Trilhas, seção "Em teste"). Antes do merge, pelas capturas enviadas no chat e pelo PR.
+- **Feito por:** Claude Opus 5.5 (dev-m), em duas rodadas, com ajustes de estilo da orquestradora (Claude Fable 5.2); revisão de Claude Sonnet 5.5 (revisor); conferência no navegador pela orquestradora (375 × 812 e 1280 × 720)
+- **Aprovada em:** 2026-12-16
+- **Mesclado:** PR 111 mesclado em 2026-12-16, aprovado pelo dono no chat ("Aprova A-95")
 
 ### A-93 · Jogo: fim de trilha
 - **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** Jogo 1
