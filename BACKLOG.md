@@ -49,23 +49,10 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-97 · Laboratório: motor da unidade com caixas cinzas
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
-Primeira peça do plano aprovado em 2026-12-16. Um tocador de unidades em `atlas/lab/`, separado do jogo que está no ar: a unidade inteira (lições, cena, falas, exercícios) vem de um arquivo de dados, para o Codex escrever unidades novas sem mexer em código. A arte ainda não existe: caixas cinzas no lugar dos personagens e do cenário. Não altera `atlas/jogo/`, `atlas/js/` nem `atlas/css/`.
-- [ ] `atlas/lab/index.html` lista os protótipos, diz que é um laboratório, pede aos buscadores para não indexar e não tem link a partir do Atlas nem do jogo.
-- [ ] `atlas/lab/unidade/` toca uma unidade descrita num arquivo JSON; trocar o conteúdo não exige mexer em código.
-- [ ] Tipos de tela: fala de personagem (até 140 caracteres), tocar no mapa, escolha (2 a 4 opções), ordenar, palpite com revelação, animação no mapa, comparar dois estados e conclusão. Nas lições, nenhuma tela é só de leitura.
-- [ ] Toda fala e toda pergunta têm no mapa o lugar de que falam.
-- [ ] O que a pessoa errou volta no fim da lição.
-- [ ] Unidade de amostra sobre Ormuz: uma lição curta e a abertura de uma cena, só com fatos de `codex/entregas/C-34-fatos.json`, com fonte e ano ao alcance de um toque.
-- [ ] Número simulado aparece com o selo "simulação" e a premissa.
-- [ ] Um arquivo curto explica o formato do JSON da unidade, para o Codex escrever no mesmo formato.
-- [ ] Funciona com toque e com teclado, em 375 px e em 1280 px, com o console sem erros.
-
 ### A-98 · Piloto: lição curta e abertura da cena de Ormuz
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
 O que o dono joga no momento 3 do plano: uma lição curta de 90 segundos e a abertura da cena, 45 segundos, com o roteiro que ele aprovou no momento 1 e a arte da Lia que ele escolheu no momento 2. Fica em `atlas/lab/`.
-- [ ] Depende de A-97 na main.
+- [x] Depende de A-97 na main (PR 115 mesclado em 2026-12-16).
 - [ ] Depende de C-41 na main, com o roteiro aprovado pelo dono (momento 1).
 - [ ] A arte da Lia e as expressões do Rumo escolhidas pelo dono estão na main (tarefa do Codex ainda por escrever, depois do momento 1).
 - [ ] A lição e a abertura da cena seguem o roteiro aprovado, tela por tela.
@@ -192,6 +179,25 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-97 · Laboratório: motor da unidade com caixas cinzas
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+Primeira peça do plano aprovado em 2026-12-16. Um tocador de unidades em `atlas/lab/`, separado do jogo que está no ar: a unidade inteira (lições, cena, falas, exercícios) vem de um arquivo de dados, para o Codex escrever unidades novas sem mexer em código. A arte ainda não existe: caixas cinzas no lugar dos personagens e do cenário. Não altera `atlas/jogo/`, `atlas/js/` nem `atlas/css/`.
+- [x] `atlas/lab/index.html` lista os protótipos, diz que é um laboratório, pede aos buscadores para não indexar e não tem link a partir do Atlas nem do jogo.
+- [x] `atlas/lab/unidade/` toca uma unidade descrita num arquivo JSON; trocar o conteúdo não exige mexer em código.
+- [x] Tipos de tela: fala de personagem (até 140 caracteres), tocar no mapa, escolha (2 a 4 opções), ordenar, palpite com revelação, animação no mapa, comparar dois estados e conclusão. Nas lições, nenhuma tela é só de leitura.
+- [x] Toda fala e toda pergunta têm no mapa o lugar de que falam.
+- [x] O que a pessoa errou volta no fim da lição.
+- [x] Unidade de amostra sobre Ormuz: uma lição curta e a abertura de uma cena, só com fatos de `codex/entregas/C-34-fatos.json`, com fonte e ano ao alcance de um toque.
+- [x] Número simulado aparece com o selo "simulação" e a premissa.
+- [x] Um arquivo curto explica o formato do JSON da unidade, para o Codex escrever no mesmo formato.
+- [x] Funciona com toque e com teclado, em 375 px e em 1280 px, com o console sem erros.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/115
+- **Resumo:** Laboratório separado do jogo que está no ar, com um tocador de unidades no formato novo (lições curtas de exercícios no mapa e cena com personagens) lido de um arquivo de dados, e uma amostra sobre Ormuz.
+- **Como testar:** Abrir https://adrianoneves-coder.github.io/atlas-geopolitico/lab/ no celular, tocar em "Tocador de unidades" e jogar "A porta do Golfo" e "Cena · abertura B". O conteúdo é amostra para provar o motor; o roteiro de verdade é o da C-41.
+- **Feito por:** Claude Opus 5.5 (dev-m), com ajustes da orquestradora (Claude Fable 5.2); revisão de Claude Sonnet 5.5 (revisor), duas passadas; conferência no navegador pela orquestradora (375 × 812, 375 × 667 e 1280 × 720)
+- **Não testado:** celular de verdade; as animações em movimento (conferido só o estado final de cada tela); leitor de tela e som.
+- **Mesclado:** PR 115 em 2026-12-16 pela orquestradora, sem esperar o dono, porque só mexe em `atlas/lab/` (plano aprovado em 2026-12-16). O dono avalia jogando.
 
 ### A-96 · Central de Projetos por etapas
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
