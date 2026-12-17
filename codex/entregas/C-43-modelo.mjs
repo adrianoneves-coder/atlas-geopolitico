@@ -10,14 +10,14 @@ const fato = (id, fatoId, texto) => ({
 const suposicao = (id, texto, valor, porque) => ({ id, texto, tipo: 'suposicao', valor, porque });
 
 export const premissas = [
-  fato('bomba', 'diesel-preco-base', 'Um litro de diesel S10 custava R$ 6,02 na semana de referência.'),
-  fato('parcela-a', 'diesel-parcela-a', 'A parte de petróleo no litro custava R$ 3,05.'),
-  fato('biodiesel', 'diesel-parcela-biodiesel', 'O biodiesel representava R$ 0,70 por litro.'),
-  fato('icms', 'diesel-parcela-icms', 'O ICMS era cobrado por litro: R$ 1,06 na composição.'),
+  fato('bomba', 'diesel-preco-base', 'Um litro de diesel S10 custava R$ 6,09 na semana de referência.'),
+  fato('parcela-a', 'diesel-parcela-a', 'A parte de petróleo no litro custava R$ 2,97.'),
+  fato('biodiesel', 'diesel-parcela-biodiesel', 'O biodiesel representava R$ 0,82 por litro.'),
+  fato('icms', 'diesel-parcela-icms', 'O ICMS era cobrado por litro: R$ 1,17 na composição.'),
   fato('federal', 'diesel-parcela-federal', 'Os tributos federais eram cobrados por litro: R$ 0,32 na composição.'),
-  fato('distribuicao', 'diesel-parcela-distribuicao', 'Distribuir e vender o combustível representava R$ 0,88 por litro.'),
-  fato('brent', 'brent-base', 'O barril de Brent custava US$ 79,57 na semana de referência.'),
-  fato('ptax', 'cambio-base', 'O dólar valia R$ 5,5263 no último dia útil daquela semana.'),
+  fato('distribuicao', 'diesel-parcela-distribuicao', 'Distribuir e vender o combustível representava R$ 0,81 por litro.'),
+  fato('brent', 'brent-base', 'O barril de Brent custava US$ 71,36 na semana de referência.'),
+  fato('ptax', 'cambio-base', 'O dólar valia R$ 5,1495 no último dia útil daquela semana.'),
   fato('exporta-bruto', 'brasil-exporta-bruto', 'O Brasil exportou 637,3 milhões de barris de petróleo em 2024.'),
   fato('importa-bruto', 'brasil-importa-bruto', 'O Brasil importou 103,2 milhões de barris de petróleo em 2024.'),
   fato('importa-diesel', 'brasil-importa-diesel', 'O Brasil importou cerca de 14,3 milhões de m³ de diesel em 2024.'),
@@ -37,16 +37,16 @@ export const premissas = [
     'O outro extremo mostra que a cotação não determina automaticamente o preço interno.'),
   suposicao('outras-parcelas', 'Nesta conta, mistura, preço do biodiesel, distribuição, tributos por litro e outros custos ficam constantes.', true,
     'Isola o choque de petróleo e câmbio na parcela de origem mineral. Não representa novas medidas de governo nem mudanças dos demais custos.'),
-  suposicao('diferenca-centavos', 'Mantemos o centavo que falta na soma das parcelas da ANP para reproduzir o preço na bomba.', true,
-    'As cinco parcelas publicadas somam R$ 6,01; o total observado é R$ 6,02. O resíduo não é um custo identificado.'),
+  suposicao('diferenca-centavos', 'Preservamos a diferença entre o preço na bomba e a soma das parcelas, quando houver.', true,
+    'Na base de fevereiro de 2026, a soma das parcelas da ANP é R$ 6,09, igual ao total observado. O resíduo é zero.'),
   suposicao('cotacao-proporcional', 'A parte mineral acompanha a variação percentual do Brent em reais antes do repasse.', 1,
     'Usamos o Brent como referência didática. O diesel refinado tem cotação própria e pode variar mais ou menos.'),
   suposicao('variacao-externa', 'Cada barril de bruto ou de derivado comercializado muda de preço em dólares pelo mesmo valor que o Brent.', 1,
     'Sem modelar os preços próprios e diferenciais dos vários derivados, usa-se o mesmo choque em US$/barril de volume apenas para ilustrar a ordem de grandeza.'),
   suposicao('volumes-fixos', 'O Brasil mantém por um ano os volumes anuais de 2024 e o choque de preço.', true,
     'Permite comparar a receita e o dispêndio externos em dólares por ano sem estimar reação de produção ou consumo.'),
-  suposicao('regua-proporcao', 'Para comparar o passado, aproximamos a parcela mineral de cada preço inicial pela proporção observada em agosto de 2024.', true,
-    'Não dispomos da composição idêntica para as duas janelas históricas. A régua mede a sensibilidade e não ajusta o modelo aos resultados observados.')
+  suposicao('regua-proporcao', 'Para comparar o passado, aproximamos a parcela mineral de cada preço inicial pela proporção observada em fevereiro de 2026.', true,
+    'A composição inicial de 2026 é observada; usamos sua proporção nos episódios de 2022 e 2023 como aproximação. A régua não ajusta o modelo aos resultados observados.')
 ];
 
 const valores = Object.fromEntries(premissas.map(p => [p.id, p.valor]));
@@ -192,6 +192,19 @@ const episodios = [
       contexto: 'https://agencia.petrobras.com.br/w/petrobras-reajusta-precos-de-gasolina-e-diesel-para-as-distribuidoras'
     },
     contexto: 'A Petrobras anunciou reajuste do diesel A de R$ 0,78/L a partir de 16/08/2023. A variação no preço do diesel pode diferir da do bruto.'
+  },
+  {
+    titulo: 'Crise de Ormuz em 2026',
+    inicio: '2026-02-27', fim: '2026-03-27',
+    brent: [71.36, 111.24], ptax: [5.1495, 5.2376], diesel: [6.09, 7.57],
+    fontes: {
+      brent: urlBrent,
+      ptax: urlPtax + '&dataInicial=27/02/2026&dataFinal=27/03/2026',
+      diesel_inicio: 'https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf#page=7',
+      diesel_fim: 'https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-13.pdf#page=7',
+      contexto: 'https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/abastecimento-de-combustiveis/sala-de-monitoramento-do-abastecimento-marco-de-2026/documentos/nota-informativa-no-132026-dcdp-snpgb.pdf#page=2'
+    },
+    contexto: 'O MME registra a MP 1.340 de 12/03/2026, que autorizou a subvenção ao diesel rodoviário, e o Decreto 12.875 da mesma data, que reduziu PIS/Pasep e Cofins. Em 23/03 foi instituída a Sala de Situação para monitorar o abastecimento. A composição da ANP mostra tributos federais de R$ 0,32/L em fevereiro e R$ 0,02/L em março. A cotação do refinado e as demais parcelas também variaram; a conta não isola o efeito de cada medida.'
   }
 ];
 
@@ -235,7 +248,7 @@ export function gerarModelo() {
   }
   return {
     selo: 'simulação',
-    base: 'Brasil, semana 18–24/08/2024; comércio exterior: 2024.',
+    base: 'Brasil, semana 22–28/02/2026; comércio exterior: 2024.',
     premissas,
     opcoes: { alta_barril_pct: { minimo: 0, maximo: 100, tabela: altas }, cambio: opcoesCambio, repasse: opcoesRepasse },
     composicao_brl_l: composicao,

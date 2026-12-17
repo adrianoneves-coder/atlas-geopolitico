@@ -1,34 +1,34 @@
 {
   "selo": "simulação",
-  "base": "Brasil, semana 18–24/08/2024; comércio exterior: 2024.",
+  "base": "Brasil, semana 22–28/02/2026; comércio exterior: 2024.",
   "premissas": [
     {
       "id": "bomba",
-      "texto": "Um litro de diesel S10 custava R$ 6,02 na semana de referência.",
+      "texto": "Um litro de diesel S10 custava R$ 6,09 na semana de referência.",
       "tipo": "fato",
       "fato_id": "diesel-preco-base",
-      "valor": 6.02
+      "valor": 6.09
     },
     {
       "id": "parcela-a",
-      "texto": "A parte de petróleo no litro custava R$ 3,05.",
+      "texto": "A parte de petróleo no litro custava R$ 2,97.",
       "tipo": "fato",
       "fato_id": "diesel-parcela-a",
-      "valor": 3.05
+      "valor": 2.97
     },
     {
       "id": "biodiesel",
-      "texto": "O biodiesel representava R$ 0,70 por litro.",
+      "texto": "O biodiesel representava R$ 0,82 por litro.",
       "tipo": "fato",
       "fato_id": "diesel-parcela-biodiesel",
-      "valor": 0.7
+      "valor": 0.82
     },
     {
       "id": "icms",
-      "texto": "O ICMS era cobrado por litro: R$ 1,06 na composição.",
+      "texto": "O ICMS era cobrado por litro: R$ 1,17 na composição.",
       "tipo": "fato",
       "fato_id": "diesel-parcela-icms",
-      "valor": 1.06
+      "valor": 1.17
     },
     {
       "id": "federal",
@@ -39,24 +39,24 @@
     },
     {
       "id": "distribuicao",
-      "texto": "Distribuir e vender o combustível representava R$ 0,88 por litro.",
+      "texto": "Distribuir e vender o combustível representava R$ 0,81 por litro.",
       "tipo": "fato",
       "fato_id": "diesel-parcela-distribuicao",
-      "valor": 0.88
+      "valor": 0.81
     },
     {
       "id": "brent",
-      "texto": "O barril de Brent custava US$ 79,57 na semana de referência.",
+      "texto": "O barril de Brent custava US$ 71,36 na semana de referência.",
       "tipo": "fato",
       "fato_id": "brent-base",
-      "valor": 79.57
+      "valor": 71.36
     },
     {
       "id": "ptax",
-      "texto": "O dólar valia R$ 5,5263 no último dia útil daquela semana.",
+      "texto": "O dólar valia R$ 5,1495 no último dia útil daquela semana.",
       "tipo": "fato",
       "fato_id": "cambio-base",
-      "valor": 5.5263
+      "valor": 5.1495
     },
     {
       "id": "exporta-bruto",
@@ -158,10 +158,10 @@
     },
     {
       "id": "diferenca-centavos",
-      "texto": "Mantemos o centavo que falta na soma das parcelas da ANP para reproduzir o preço na bomba.",
+      "texto": "Preservamos a diferença entre o preço na bomba e a soma das parcelas, quando houver.",
       "tipo": "suposicao",
       "valor": true,
-      "porque": "As cinco parcelas publicadas somam R$ 6,01; o total observado é R$ 6,02. O resíduo não é um custo identificado."
+      "porque": "Na base de fevereiro de 2026, a soma das parcelas da ANP é R$ 6,09, igual ao total observado. O resíduo é zero."
     },
     {
       "id": "cotacao-proporcional",
@@ -186,10 +186,10 @@
     },
     {
       "id": "regua-proporcao",
-      "texto": "Para comparar o passado, aproximamos a parcela mineral de cada preço inicial pela proporção observada em agosto de 2024.",
+      "texto": "Para comparar o passado, aproximamos a parcela mineral de cada preço inicial pela proporção observada em fevereiro de 2026.",
       "tipo": "suposicao",
       "valor": true,
-      "porque": "Não dispomos da composição idêntica para as duas janelas históricas. A régua mede a sensibilidade e não ajusta o modelo aos resultados observados."
+      "porque": "A composição inicial de 2026 é observada; usamos sua proporção nos episódios de 2022 e 2023 como aproximação. A régua não ajusta o modelo aos resultados observados."
     }
   ],
   "opcoes": {
@@ -214,12 +214,12 @@
     }
   },
   "composicao_brl_l": {
-    "diesel_a": 3.05,
-    "biodiesel": 0.7,
-    "icms": 1.06,
+    "diesel_a": 2.97,
+    "biodiesel": 0.82,
+    "icms": 1.17,
     "federal": 0.32,
-    "distribuicao_revenda": 0.88,
-    "residuo": 0.01
+    "distribuicao_revenda": 0.81,
+    "residuo": 0
   },
   "contas": [
     "1. Brent novo = Brent inicial × (1 + alta/100); dólar novo = dólar inicial × (1 + variação do câmbio).",
@@ -236,1188 +236,1188 @@
       "selo": "simulação",
       "alta_barril_pct": 10,
       "cambio": "igual",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 87.53,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 5.5263,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 483.7,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 78.5,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.1495,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 404.22,
       "variacao_barril_brl_pct": 10,
-      "choque_parcela_a_brl_l": 0.31,
+      "choque_parcela_a_brl_l": 0.3,
       "repasse": "total",
       "fracao": 1,
-      "parcela_a_inicial_brl_l": 3.05,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 0.3,
+      "parcela_a_final_brl_l": 3.27,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.39,
+      "diesel_variacao_brl_l": 0.3,
+      "diesel_variacao_pct": 4.9,
+      "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
+      "comercio": {
+        "acrescimo_usd_barril": 7.14,
+        "exportacao_bruto": {
+          "volume_milhoes_barris_ano": 637.3,
+          "acrescimo_bilhoes_usd_ano": 4.5
+        },
+        "importacao_bruto": {
+          "volume_milhoes_barris_ano": 103.2,
+          "acrescimo_bilhoes_usd_ano": 0.7
+        },
+        "importacao_diesel": {
+          "volume_milhoes_barris_ano": 89.9,
+          "acrescimo_bilhoes_usd_ano": 0.6
+        },
+        "importacao_outros_derivados": {
+          "volume_milhoes_barris_ano": 126.4,
+          "acrescimo_bilhoes_usd_ano": 0.9
+        },
+        "importacao_derivados_total_bilhoes_usd_ano": 1.5
+      }
+    },
+    {
+      "selo": "simulação",
+      "alta_barril_pct": 10,
+      "cambio": "igual",
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 78.5,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.1495,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 404.22,
+      "variacao_barril_brl_pct": 10,
+      "choque_parcela_a_brl_l": 0.3,
+      "repasse": "parcial",
+      "fracao": 0.5,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 0.15,
+      "parcela_a_final_brl_l": 3.12,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.24,
+      "diesel_variacao_brl_l": 0.15,
+      "diesel_variacao_pct": 2.4,
+      "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
+      "comercio": {
+        "acrescimo_usd_barril": 7.14,
+        "exportacao_bruto": {
+          "volume_milhoes_barris_ano": 637.3,
+          "acrescimo_bilhoes_usd_ano": 4.5
+        },
+        "importacao_bruto": {
+          "volume_milhoes_barris_ano": 103.2,
+          "acrescimo_bilhoes_usd_ano": 0.7
+        },
+        "importacao_diesel": {
+          "volume_milhoes_barris_ano": 89.9,
+          "acrescimo_bilhoes_usd_ano": 0.6
+        },
+        "importacao_outros_derivados": {
+          "volume_milhoes_barris_ano": 126.4,
+          "acrescimo_bilhoes_usd_ano": 0.9
+        },
+        "importacao_derivados_total_bilhoes_usd_ano": 1.5
+      }
+    },
+    {
+      "selo": "simulação",
+      "alta_barril_pct": 10,
+      "cambio": "igual",
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 78.5,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.1495,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 404.22,
+      "variacao_barril_brl_pct": 10,
+      "choque_parcela_a_brl_l": 0.3,
+      "repasse": "nenhum",
+      "fracao": 0,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 0,
+      "parcela_a_final_brl_l": 2.97,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.09,
+      "diesel_variacao_brl_l": 0,
+      "diesel_variacao_pct": 0,
+      "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. O preço na bomba fica igual e esta conta não gera pressão adicional do diesel sobre o frete.",
+      "comercio": {
+        "acrescimo_usd_barril": 7.14,
+        "exportacao_bruto": {
+          "volume_milhoes_barris_ano": 637.3,
+          "acrescimo_bilhoes_usd_ano": 4.5
+        },
+        "importacao_bruto": {
+          "volume_milhoes_barris_ano": 103.2,
+          "acrescimo_bilhoes_usd_ano": 0.7
+        },
+        "importacao_diesel": {
+          "volume_milhoes_barris_ano": 89.9,
+          "acrescimo_bilhoes_usd_ano": 0.6
+        },
+        "importacao_outros_derivados": {
+          "volume_milhoes_barris_ano": 126.4,
+          "acrescimo_bilhoes_usd_ano": 0.9
+        },
+        "importacao_derivados_total_bilhoes_usd_ano": 1.5
+      }
+    },
+    {
+      "selo": "simulação",
+      "alta_barril_pct": 10,
+      "cambio": "real-mais-fraco",
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 78.5,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.6645,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 444.64,
+      "variacao_barril_brl_pct": 21,
+      "choque_parcela_a_brl_l": 0.62,
+      "repasse": "total",
+      "fracao": 1,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 0.62,
+      "parcela_a_final_brl_l": 3.59,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.71,
+      "diesel_variacao_brl_l": 0.62,
+      "diesel_variacao_pct": 10.2,
+      "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
+      "comercio": {
+        "acrescimo_usd_barril": 7.14,
+        "exportacao_bruto": {
+          "volume_milhoes_barris_ano": 637.3,
+          "acrescimo_bilhoes_usd_ano": 4.5
+        },
+        "importacao_bruto": {
+          "volume_milhoes_barris_ano": 103.2,
+          "acrescimo_bilhoes_usd_ano": 0.7
+        },
+        "importacao_diesel": {
+          "volume_milhoes_barris_ano": 89.9,
+          "acrescimo_bilhoes_usd_ano": 0.6
+        },
+        "importacao_outros_derivados": {
+          "volume_milhoes_barris_ano": 126.4,
+          "acrescimo_bilhoes_usd_ano": 0.9
+        },
+        "importacao_derivados_total_bilhoes_usd_ano": 1.5
+      }
+    },
+    {
+      "selo": "simulação",
+      "alta_barril_pct": 10,
+      "cambio": "real-mais-fraco",
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 78.5,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.6645,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 444.64,
+      "variacao_barril_brl_pct": 21,
+      "choque_parcela_a_brl_l": 0.62,
+      "repasse": "parcial",
+      "fracao": 0.5,
+      "parcela_a_inicial_brl_l": 2.97,
       "variacao_parcela_a_brl_l": 0.31,
-      "parcela_a_final_brl_l": 3.36,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.33,
+      "parcela_a_final_brl_l": 3.28,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.4,
       "diesel_variacao_brl_l": 0.31,
       "diesel_variacao_pct": 5.1,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
       "comercio": {
-        "acrescimo_usd_barril": 7.96,
+        "acrescimo_usd_barril": 7.14,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 5.1
+          "acrescimo_bilhoes_usd_ano": 4.5
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 0.8
+          "acrescimo_bilhoes_usd_ano": 0.7
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 0.7
+          "acrescimo_bilhoes_usd_ano": 0.6
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 1
+          "acrescimo_bilhoes_usd_ano": 0.9
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 1.7
+        "importacao_derivados_total_bilhoes_usd_ano": 1.5
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 10,
-      "cambio": "igual",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 87.53,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 5.5263,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 483.7,
-      "variacao_barril_brl_pct": 10,
-      "choque_parcela_a_brl_l": 0.31,
-      "repasse": "parcial",
-      "fracao": 0.5,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 0.15,
-      "parcela_a_final_brl_l": 3.2,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.17,
-      "diesel_variacao_brl_l": 0.15,
-      "diesel_variacao_pct": 2.5,
-      "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
-      "comercio": {
-        "acrescimo_usd_barril": 7.96,
-        "exportacao_bruto": {
-          "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 5.1
-        },
-        "importacao_bruto": {
-          "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 0.8
-        },
-        "importacao_diesel": {
-          "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 0.7
-        },
-        "importacao_outros_derivados": {
-          "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 1
-        },
-        "importacao_derivados_total_bilhoes_usd_ano": 1.7
-      }
-    },
-    {
-      "selo": "simulação",
-      "alta_barril_pct": 10,
-      "cambio": "igual",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 87.53,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 5.5263,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 483.7,
-      "variacao_barril_brl_pct": 10,
-      "choque_parcela_a_brl_l": 0.31,
+      "cambio": "real-mais-fraco",
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 78.5,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.6645,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 444.64,
+      "variacao_barril_brl_pct": 21,
+      "choque_parcela_a_brl_l": 0.62,
       "repasse": "nenhum",
       "fracao": 0,
-      "parcela_a_inicial_brl_l": 3.05,
+      "parcela_a_inicial_brl_l": 2.97,
       "variacao_parcela_a_brl_l": 0,
-      "parcela_a_final_brl_l": 3.05,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.02,
+      "parcela_a_final_brl_l": 2.97,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.09,
       "diesel_variacao_brl_l": 0,
       "diesel_variacao_pct": 0,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. O preço na bomba fica igual e esta conta não gera pressão adicional do diesel sobre o frete.",
       "comercio": {
-        "acrescimo_usd_barril": 7.96,
+        "acrescimo_usd_barril": 7.14,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 5.1
+          "acrescimo_bilhoes_usd_ano": 4.5
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 0.8
+          "acrescimo_bilhoes_usd_ano": 0.7
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 0.7
+          "acrescimo_bilhoes_usd_ano": 0.6
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 1
+          "acrescimo_bilhoes_usd_ano": 0.9
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 1.7
-      }
-    },
-    {
-      "selo": "simulação",
-      "alta_barril_pct": 10,
-      "cambio": "real-mais-fraco",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 87.53,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 6.0789,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 532.07,
-      "variacao_barril_brl_pct": 21,
-      "choque_parcela_a_brl_l": 0.64,
-      "repasse": "total",
-      "fracao": 1,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 0.64,
-      "parcela_a_final_brl_l": 3.69,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.66,
-      "diesel_variacao_brl_l": 0.64,
-      "diesel_variacao_pct": 10.6,
-      "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
-      "comercio": {
-        "acrescimo_usd_barril": 7.96,
-        "exportacao_bruto": {
-          "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 5.1
-        },
-        "importacao_bruto": {
-          "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 0.8
-        },
-        "importacao_diesel": {
-          "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 0.7
-        },
-        "importacao_outros_derivados": {
-          "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 1
-        },
-        "importacao_derivados_total_bilhoes_usd_ano": 1.7
-      }
-    },
-    {
-      "selo": "simulação",
-      "alta_barril_pct": 10,
-      "cambio": "real-mais-fraco",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 87.53,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 6.0789,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 532.07,
-      "variacao_barril_brl_pct": 21,
-      "choque_parcela_a_brl_l": 0.64,
-      "repasse": "parcial",
-      "fracao": 0.5,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 0.32,
-      "parcela_a_final_brl_l": 3.37,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.34,
-      "diesel_variacao_brl_l": 0.32,
-      "diesel_variacao_pct": 5.3,
-      "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
-      "comercio": {
-        "acrescimo_usd_barril": 7.96,
-        "exportacao_bruto": {
-          "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 5.1
-        },
-        "importacao_bruto": {
-          "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 0.8
-        },
-        "importacao_diesel": {
-          "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 0.7
-        },
-        "importacao_outros_derivados": {
-          "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 1
-        },
-        "importacao_derivados_total_bilhoes_usd_ano": 1.7
-      }
-    },
-    {
-      "selo": "simulação",
-      "alta_barril_pct": 10,
-      "cambio": "real-mais-fraco",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 87.53,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 6.0789,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 532.07,
-      "variacao_barril_brl_pct": 21,
-      "choque_parcela_a_brl_l": 0.64,
-      "repasse": "nenhum",
-      "fracao": 0,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 0,
-      "parcela_a_final_brl_l": 3.05,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.02,
-      "diesel_variacao_brl_l": 0,
-      "diesel_variacao_pct": 0,
-      "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. O preço na bomba fica igual e esta conta não gera pressão adicional do diesel sobre o frete.",
-      "comercio": {
-        "acrescimo_usd_barril": 7.96,
-        "exportacao_bruto": {
-          "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 5.1
-        },
-        "importacao_bruto": {
-          "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 0.8
-        },
-        "importacao_diesel": {
-          "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 0.7
-        },
-        "importacao_outros_derivados": {
-          "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 1
-        },
-        "importacao_derivados_total_bilhoes_usd_ano": 1.7
+        "importacao_derivados_total_bilhoes_usd_ano": 1.5
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 10,
       "cambio": "real-mais-forte",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 87.53,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 4.9737,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 435.33,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 78.5,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 4.6346,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 363.79,
       "variacao_barril_brl_pct": -1,
       "choque_parcela_a_brl_l": -0.03,
       "repasse": "total",
       "fracao": 1,
-      "parcela_a_inicial_brl_l": 3.05,
+      "parcela_a_inicial_brl_l": 2.97,
       "variacao_parcela_a_brl_l": -0.03,
-      "parcela_a_final_brl_l": 3.02,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 5.99,
+      "parcela_a_final_brl_l": 2.94,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.06,
       "diesel_variacao_brl_l": -0.03,
       "diesel_variacao_pct": -0.5,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta menor custo e a pressão sobre o frete pode aliviar.",
       "comercio": {
-        "acrescimo_usd_barril": 7.96,
+        "acrescimo_usd_barril": 7.14,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 5.1
+          "acrescimo_bilhoes_usd_ano": 4.5
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 0.8
+          "acrescimo_bilhoes_usd_ano": 0.7
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 0.7
+          "acrescimo_bilhoes_usd_ano": 0.6
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 1
+          "acrescimo_bilhoes_usd_ano": 0.9
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 1.7
+        "importacao_derivados_total_bilhoes_usd_ano": 1.5
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 10,
       "cambio": "real-mais-forte",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 87.53,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 4.9737,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 435.33,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 78.5,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 4.6346,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 363.79,
       "variacao_barril_brl_pct": -1,
       "choque_parcela_a_brl_l": -0.03,
       "repasse": "parcial",
       "fracao": 0.5,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": -0.02,
-      "parcela_a_final_brl_l": 3.03,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6,
-      "diesel_variacao_brl_l": -0.02,
-      "diesel_variacao_pct": -0.3,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": -0.01,
+      "parcela_a_final_brl_l": 2.96,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.08,
+      "diesel_variacao_brl_l": -0.01,
+      "diesel_variacao_pct": -0.2,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta menor custo e a pressão sobre o frete pode aliviar.",
       "comercio": {
-        "acrescimo_usd_barril": 7.96,
+        "acrescimo_usd_barril": 7.14,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 5.1
+          "acrescimo_bilhoes_usd_ano": 4.5
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 0.8
+          "acrescimo_bilhoes_usd_ano": 0.7
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 0.7
+          "acrescimo_bilhoes_usd_ano": 0.6
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 1
+          "acrescimo_bilhoes_usd_ano": 0.9
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 1.7
+        "importacao_derivados_total_bilhoes_usd_ano": 1.5
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 10,
       "cambio": "real-mais-forte",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 87.53,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 4.9737,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 435.33,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 78.5,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 4.6346,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 363.79,
       "variacao_barril_brl_pct": -1,
       "choque_parcela_a_brl_l": -0.03,
       "repasse": "nenhum",
       "fracao": 0,
-      "parcela_a_inicial_brl_l": 3.05,
+      "parcela_a_inicial_brl_l": 2.97,
       "variacao_parcela_a_brl_l": 0,
-      "parcela_a_final_brl_l": 3.05,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.02,
+      "parcela_a_final_brl_l": 2.97,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.09,
       "diesel_variacao_brl_l": 0,
       "diesel_variacao_pct": 0,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. O preço na bomba fica igual e esta conta não gera pressão adicional do diesel sobre o frete.",
       "comercio": {
-        "acrescimo_usd_barril": 7.96,
+        "acrescimo_usd_barril": 7.14,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 5.1
+          "acrescimo_bilhoes_usd_ano": 4.5
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 0.8
-        },
-        "importacao_diesel": {
-          "volume_milhoes_barris_ano": 89.9,
           "acrescimo_bilhoes_usd_ano": 0.7
         },
+        "importacao_diesel": {
+          "volume_milhoes_barris_ano": 89.9,
+          "acrescimo_bilhoes_usd_ano": 0.6
+        },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 1
+          "acrescimo_bilhoes_usd_ano": 0.9
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 1.7
+        "importacao_derivados_total_bilhoes_usd_ano": 1.5
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 25,
       "cambio": "igual",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 99.46,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 5.5263,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 549.66,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 89.2,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.1495,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 459.34,
       "variacao_barril_brl_pct": 25,
-      "choque_parcela_a_brl_l": 0.76,
+      "choque_parcela_a_brl_l": 0.74,
       "repasse": "total",
       "fracao": 1,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 0.76,
-      "parcela_a_final_brl_l": 3.81,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.78,
-      "diesel_variacao_brl_l": 0.76,
-      "diesel_variacao_pct": 12.7,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 0.74,
+      "parcela_a_final_brl_l": 3.71,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.83,
+      "diesel_variacao_brl_l": 0.74,
+      "diesel_variacao_pct": 12.2,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
       "comercio": {
-        "acrescimo_usd_barril": 19.89,
+        "acrescimo_usd_barril": 17.84,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 12.7
+          "acrescimo_bilhoes_usd_ano": 11.4
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 2.1
+          "acrescimo_bilhoes_usd_ano": 1.8
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 1.8
+          "acrescimo_bilhoes_usd_ano": 1.6
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 2.5
+          "acrescimo_bilhoes_usd_ano": 2.3
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 4.3
+        "importacao_derivados_total_bilhoes_usd_ano": 3.9
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 25,
       "cambio": "igual",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 99.46,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 5.5263,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 549.66,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 89.2,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.1495,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 459.34,
       "variacao_barril_brl_pct": 25,
-      "choque_parcela_a_brl_l": 0.76,
+      "choque_parcela_a_brl_l": 0.74,
       "repasse": "parcial",
       "fracao": 0.5,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 0.38,
-      "parcela_a_final_brl_l": 3.43,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.4,
-      "diesel_variacao_brl_l": 0.38,
-      "diesel_variacao_pct": 6.3,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 0.37,
+      "parcela_a_final_brl_l": 3.34,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.46,
+      "diesel_variacao_brl_l": 0.37,
+      "diesel_variacao_pct": 6.1,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
       "comercio": {
-        "acrescimo_usd_barril": 19.89,
+        "acrescimo_usd_barril": 17.84,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 12.7
+          "acrescimo_bilhoes_usd_ano": 11.4
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 2.1
+          "acrescimo_bilhoes_usd_ano": 1.8
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 1.8
+          "acrescimo_bilhoes_usd_ano": 1.6
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 2.5
+          "acrescimo_bilhoes_usd_ano": 2.3
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 4.3
+        "importacao_derivados_total_bilhoes_usd_ano": 3.9
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 25,
       "cambio": "igual",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 99.46,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 5.5263,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 549.66,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 89.2,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.1495,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 459.34,
       "variacao_barril_brl_pct": 25,
-      "choque_parcela_a_brl_l": 0.76,
+      "choque_parcela_a_brl_l": 0.74,
       "repasse": "nenhum",
       "fracao": 0,
-      "parcela_a_inicial_brl_l": 3.05,
+      "parcela_a_inicial_brl_l": 2.97,
       "variacao_parcela_a_brl_l": 0,
-      "parcela_a_final_brl_l": 3.05,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.02,
+      "parcela_a_final_brl_l": 2.97,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.09,
       "diesel_variacao_brl_l": 0,
       "diesel_variacao_pct": 0,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. O preço na bomba fica igual e esta conta não gera pressão adicional do diesel sobre o frete.",
       "comercio": {
-        "acrescimo_usd_barril": 19.89,
+        "acrescimo_usd_barril": 17.84,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 12.7
+          "acrescimo_bilhoes_usd_ano": 11.4
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 2.1
+          "acrescimo_bilhoes_usd_ano": 1.8
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 1.8
+          "acrescimo_bilhoes_usd_ano": 1.6
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 2.5
+          "acrescimo_bilhoes_usd_ano": 2.3
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 4.3
+        "importacao_derivados_total_bilhoes_usd_ano": 3.9
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 25,
       "cambio": "real-mais-fraco",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 99.46,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 6.0789,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 604.63,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 89.2,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.6645,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 505.27,
       "variacao_barril_brl_pct": 37.5,
-      "choque_parcela_a_brl_l": 1.14,
+      "choque_parcela_a_brl_l": 1.11,
       "repasse": "total",
       "fracao": 1,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 1.14,
-      "parcela_a_final_brl_l": 4.19,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 7.16,
-      "diesel_variacao_brl_l": 1.14,
-      "diesel_variacao_pct": 19,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 1.11,
+      "parcela_a_final_brl_l": 4.08,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 7.2,
+      "diesel_variacao_brl_l": 1.11,
+      "diesel_variacao_pct": 18.3,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
       "comercio": {
-        "acrescimo_usd_barril": 19.89,
+        "acrescimo_usd_barril": 17.84,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 12.7
+          "acrescimo_bilhoes_usd_ano": 11.4
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 2.1
+          "acrescimo_bilhoes_usd_ano": 1.8
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 1.8
+          "acrescimo_bilhoes_usd_ano": 1.6
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 2.5
+          "acrescimo_bilhoes_usd_ano": 2.3
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 4.3
+        "importacao_derivados_total_bilhoes_usd_ano": 3.9
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 25,
       "cambio": "real-mais-fraco",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 99.46,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 6.0789,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 604.63,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 89.2,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.6645,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 505.27,
       "variacao_barril_brl_pct": 37.5,
-      "choque_parcela_a_brl_l": 1.14,
+      "choque_parcela_a_brl_l": 1.11,
       "repasse": "parcial",
       "fracao": 0.5,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 0.57,
-      "parcela_a_final_brl_l": 3.62,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.59,
-      "diesel_variacao_brl_l": 0.57,
-      "diesel_variacao_pct": 9.5,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 0.56,
+      "parcela_a_final_brl_l": 3.53,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.65,
+      "diesel_variacao_brl_l": 0.56,
+      "diesel_variacao_pct": 9.1,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
       "comercio": {
-        "acrescimo_usd_barril": 19.89,
+        "acrescimo_usd_barril": 17.84,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 12.7
+          "acrescimo_bilhoes_usd_ano": 11.4
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 2.1
+          "acrescimo_bilhoes_usd_ano": 1.8
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 1.8
+          "acrescimo_bilhoes_usd_ano": 1.6
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 2.5
+          "acrescimo_bilhoes_usd_ano": 2.3
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 4.3
+        "importacao_derivados_total_bilhoes_usd_ano": 3.9
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 25,
       "cambio": "real-mais-fraco",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 99.46,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 6.0789,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 604.63,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 89.2,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.6645,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 505.27,
       "variacao_barril_brl_pct": 37.5,
-      "choque_parcela_a_brl_l": 1.14,
+      "choque_parcela_a_brl_l": 1.11,
       "repasse": "nenhum",
       "fracao": 0,
-      "parcela_a_inicial_brl_l": 3.05,
+      "parcela_a_inicial_brl_l": 2.97,
       "variacao_parcela_a_brl_l": 0,
-      "parcela_a_final_brl_l": 3.05,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.02,
+      "parcela_a_final_brl_l": 2.97,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.09,
       "diesel_variacao_brl_l": 0,
       "diesel_variacao_pct": 0,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. O preço na bomba fica igual e esta conta não gera pressão adicional do diesel sobre o frete.",
       "comercio": {
-        "acrescimo_usd_barril": 19.89,
+        "acrescimo_usd_barril": 17.84,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 12.7
+          "acrescimo_bilhoes_usd_ano": 11.4
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 2.1
+          "acrescimo_bilhoes_usd_ano": 1.8
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 1.8
+          "acrescimo_bilhoes_usd_ano": 1.6
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 2.5
+          "acrescimo_bilhoes_usd_ano": 2.3
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 4.3
+        "importacao_derivados_total_bilhoes_usd_ano": 3.9
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 25,
       "cambio": "real-mais-forte",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 99.46,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 4.9737,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 494.69,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 89.2,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 4.6346,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 413.4,
       "variacao_barril_brl_pct": 12.5,
-      "choque_parcela_a_brl_l": 0.38,
+      "choque_parcela_a_brl_l": 0.37,
       "repasse": "total",
       "fracao": 1,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 0.38,
-      "parcela_a_final_brl_l": 3.43,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.4,
-      "diesel_variacao_brl_l": 0.38,
-      "diesel_variacao_pct": 6.3,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 0.37,
+      "parcela_a_final_brl_l": 3.34,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.46,
+      "diesel_variacao_brl_l": 0.37,
+      "diesel_variacao_pct": 6.1,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
       "comercio": {
-        "acrescimo_usd_barril": 19.89,
+        "acrescimo_usd_barril": 17.84,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 12.7
+          "acrescimo_bilhoes_usd_ano": 11.4
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 2.1
+          "acrescimo_bilhoes_usd_ano": 1.8
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 1.8
+          "acrescimo_bilhoes_usd_ano": 1.6
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 2.5
+          "acrescimo_bilhoes_usd_ano": 2.3
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 4.3
+        "importacao_derivados_total_bilhoes_usd_ano": 3.9
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 25,
       "cambio": "real-mais-forte",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 99.46,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 4.9737,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 494.69,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 89.2,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 4.6346,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 413.4,
       "variacao_barril_brl_pct": 12.5,
-      "choque_parcela_a_brl_l": 0.38,
+      "choque_parcela_a_brl_l": 0.37,
       "repasse": "parcial",
       "fracao": 0.5,
-      "parcela_a_inicial_brl_l": 3.05,
+      "parcela_a_inicial_brl_l": 2.97,
       "variacao_parcela_a_brl_l": 0.19,
-      "parcela_a_final_brl_l": 3.24,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.21,
+      "parcela_a_final_brl_l": 3.16,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.28,
       "diesel_variacao_brl_l": 0.19,
-      "diesel_variacao_pct": 3.2,
+      "diesel_variacao_pct": 3,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
       "comercio": {
-        "acrescimo_usd_barril": 19.89,
+        "acrescimo_usd_barril": 17.84,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 12.7
+          "acrescimo_bilhoes_usd_ano": 11.4
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 2.1
+          "acrescimo_bilhoes_usd_ano": 1.8
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 1.8
+          "acrescimo_bilhoes_usd_ano": 1.6
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 2.5
+          "acrescimo_bilhoes_usd_ano": 2.3
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 4.3
+        "importacao_derivados_total_bilhoes_usd_ano": 3.9
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 25,
       "cambio": "real-mais-forte",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 99.46,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 4.9737,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 494.69,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 89.2,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 4.6346,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 413.4,
       "variacao_barril_brl_pct": 12.5,
-      "choque_parcela_a_brl_l": 0.38,
+      "choque_parcela_a_brl_l": 0.37,
       "repasse": "nenhum",
       "fracao": 0,
-      "parcela_a_inicial_brl_l": 3.05,
+      "parcela_a_inicial_brl_l": 2.97,
       "variacao_parcela_a_brl_l": 0,
-      "parcela_a_final_brl_l": 3.05,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.02,
+      "parcela_a_final_brl_l": 2.97,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.09,
       "diesel_variacao_brl_l": 0,
       "diesel_variacao_pct": 0,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. O preço na bomba fica igual e esta conta não gera pressão adicional do diesel sobre o frete.",
       "comercio": {
-        "acrescimo_usd_barril": 19.89,
+        "acrescimo_usd_barril": 17.84,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 12.7
+          "acrescimo_bilhoes_usd_ano": 11.4
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 2.1
-        },
-        "importacao_diesel": {
-          "volume_milhoes_barris_ano": 89.9,
           "acrescimo_bilhoes_usd_ano": 1.8
         },
+        "importacao_diesel": {
+          "volume_milhoes_barris_ano": 89.9,
+          "acrescimo_bilhoes_usd_ano": 1.6
+        },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 2.5
+          "acrescimo_bilhoes_usd_ano": 2.3
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 4.3
+        "importacao_derivados_total_bilhoes_usd_ano": 3.9
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 50,
       "cambio": "igual",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 119.36,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 5.5263,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 659.59,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 107.04,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.1495,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 551.2,
       "variacao_barril_brl_pct": 50,
-      "choque_parcela_a_brl_l": 1.53,
+      "choque_parcela_a_brl_l": 1.49,
       "repasse": "total",
       "fracao": 1,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 1.53,
-      "parcela_a_final_brl_l": 4.58,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 7.55,
-      "diesel_variacao_brl_l": 1.53,
-      "diesel_variacao_pct": 25.3,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 1.49,
+      "parcela_a_final_brl_l": 4.46,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 7.58,
+      "diesel_variacao_brl_l": 1.49,
+      "diesel_variacao_pct": 24.4,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
       "comercio": {
-        "acrescimo_usd_barril": 39.79,
+        "acrescimo_usd_barril": 35.68,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 25.4
+          "acrescimo_bilhoes_usd_ano": 22.7
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 4.1
+          "acrescimo_bilhoes_usd_ano": 3.7
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 3.6
+          "acrescimo_bilhoes_usd_ano": 3.2
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 5
+          "acrescimo_bilhoes_usd_ano": 4.5
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 8.6
+        "importacao_derivados_total_bilhoes_usd_ano": 7.7
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 50,
       "cambio": "igual",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 119.36,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 5.5263,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 659.59,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 107.04,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.1495,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 551.2,
       "variacao_barril_brl_pct": 50,
-      "choque_parcela_a_brl_l": 1.53,
+      "choque_parcela_a_brl_l": 1.49,
       "repasse": "parcial",
       "fracao": 0.5,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 0.76,
-      "parcela_a_final_brl_l": 3.81,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.78,
-      "diesel_variacao_brl_l": 0.76,
-      "diesel_variacao_pct": 12.7,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 0.74,
+      "parcela_a_final_brl_l": 3.71,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.83,
+      "diesel_variacao_brl_l": 0.74,
+      "diesel_variacao_pct": 12.2,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
       "comercio": {
-        "acrescimo_usd_barril": 39.79,
+        "acrescimo_usd_barril": 35.68,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 25.4
+          "acrescimo_bilhoes_usd_ano": 22.7
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 4.1
+          "acrescimo_bilhoes_usd_ano": 3.7
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 3.6
+          "acrescimo_bilhoes_usd_ano": 3.2
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 5
+          "acrescimo_bilhoes_usd_ano": 4.5
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 8.6
+        "importacao_derivados_total_bilhoes_usd_ano": 7.7
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 50,
       "cambio": "igual",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 119.36,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 5.5263,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 659.59,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 107.04,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.1495,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 551.2,
       "variacao_barril_brl_pct": 50,
-      "choque_parcela_a_brl_l": 1.53,
+      "choque_parcela_a_brl_l": 1.49,
       "repasse": "nenhum",
       "fracao": 0,
-      "parcela_a_inicial_brl_l": 3.05,
+      "parcela_a_inicial_brl_l": 2.97,
       "variacao_parcela_a_brl_l": 0,
-      "parcela_a_final_brl_l": 3.05,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.02,
+      "parcela_a_final_brl_l": 2.97,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.09,
       "diesel_variacao_brl_l": 0,
       "diesel_variacao_pct": 0,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. O preço na bomba fica igual e esta conta não gera pressão adicional do diesel sobre o frete.",
       "comercio": {
-        "acrescimo_usd_barril": 39.79,
+        "acrescimo_usd_barril": 35.68,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 25.4
+          "acrescimo_bilhoes_usd_ano": 22.7
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 4.1
+          "acrescimo_bilhoes_usd_ano": 3.7
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 3.6
+          "acrescimo_bilhoes_usd_ano": 3.2
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 5
+          "acrescimo_bilhoes_usd_ano": 4.5
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 8.6
+        "importacao_derivados_total_bilhoes_usd_ano": 7.7
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 50,
       "cambio": "real-mais-fraco",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 119.36,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 6.0789,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 725.55,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 107.04,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.6645,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 606.32,
       "variacao_barril_brl_pct": 65,
-      "choque_parcela_a_brl_l": 1.98,
+      "choque_parcela_a_brl_l": 1.93,
       "repasse": "total",
       "fracao": 1,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 1.98,
-      "parcela_a_final_brl_l": 5.03,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 8,
-      "diesel_variacao_brl_l": 1.98,
-      "diesel_variacao_pct": 32.9,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 1.93,
+      "parcela_a_final_brl_l": 4.9,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 8.02,
+      "diesel_variacao_brl_l": 1.93,
+      "diesel_variacao_pct": 31.7,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
       "comercio": {
-        "acrescimo_usd_barril": 39.79,
+        "acrescimo_usd_barril": 35.68,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 25.4
+          "acrescimo_bilhoes_usd_ano": 22.7
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 4.1
+          "acrescimo_bilhoes_usd_ano": 3.7
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 3.6
+          "acrescimo_bilhoes_usd_ano": 3.2
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 5
+          "acrescimo_bilhoes_usd_ano": 4.5
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 8.6
+        "importacao_derivados_total_bilhoes_usd_ano": 7.7
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 50,
       "cambio": "real-mais-fraco",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 119.36,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 6.0789,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 725.55,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 107.04,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.6645,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 606.32,
       "variacao_barril_brl_pct": 65,
-      "choque_parcela_a_brl_l": 1.98,
+      "choque_parcela_a_brl_l": 1.93,
       "repasse": "parcial",
       "fracao": 0.5,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 0.99,
-      "parcela_a_final_brl_l": 4.04,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 7.01,
-      "diesel_variacao_brl_l": 0.99,
-      "diesel_variacao_pct": 16.5,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 0.97,
+      "parcela_a_final_brl_l": 3.94,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 7.06,
+      "diesel_variacao_brl_l": 0.97,
+      "diesel_variacao_pct": 15.8,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
       "comercio": {
-        "acrescimo_usd_barril": 39.79,
+        "acrescimo_usd_barril": 35.68,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 25.4
+          "acrescimo_bilhoes_usd_ano": 22.7
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 4.1
+          "acrescimo_bilhoes_usd_ano": 3.7
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 3.6
+          "acrescimo_bilhoes_usd_ano": 3.2
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 5
+          "acrescimo_bilhoes_usd_ano": 4.5
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 8.6
+        "importacao_derivados_total_bilhoes_usd_ano": 7.7
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 50,
       "cambio": "real-mais-fraco",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 119.36,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 6.0789,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 725.55,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 107.04,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 5.6645,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 606.32,
       "variacao_barril_brl_pct": 65,
-      "choque_parcela_a_brl_l": 1.98,
+      "choque_parcela_a_brl_l": 1.93,
       "repasse": "nenhum",
       "fracao": 0,
-      "parcela_a_inicial_brl_l": 3.05,
+      "parcela_a_inicial_brl_l": 2.97,
       "variacao_parcela_a_brl_l": 0,
-      "parcela_a_final_brl_l": 3.05,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.02,
+      "parcela_a_final_brl_l": 2.97,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.09,
       "diesel_variacao_brl_l": 0,
       "diesel_variacao_pct": 0,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. O preço na bomba fica igual e esta conta não gera pressão adicional do diesel sobre o frete.",
       "comercio": {
-        "acrescimo_usd_barril": 39.79,
+        "acrescimo_usd_barril": 35.68,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 25.4
+          "acrescimo_bilhoes_usd_ano": 22.7
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 4.1
+          "acrescimo_bilhoes_usd_ano": 3.7
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 3.6
+          "acrescimo_bilhoes_usd_ano": 3.2
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 5
+          "acrescimo_bilhoes_usd_ano": 4.5
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 8.6
+        "importacao_derivados_total_bilhoes_usd_ano": 7.7
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 50,
       "cambio": "real-mais-forte",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 119.36,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 4.9737,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 593.63,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 107.04,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 4.6346,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 496.08,
       "variacao_barril_brl_pct": 35,
-      "choque_parcela_a_brl_l": 1.07,
+      "choque_parcela_a_brl_l": 1.04,
       "repasse": "total",
       "fracao": 1,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 1.07,
-      "parcela_a_final_brl_l": 4.12,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 7.09,
-      "diesel_variacao_brl_l": 1.07,
-      "diesel_variacao_pct": 17.7,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 1.04,
+      "parcela_a_final_brl_l": 4.01,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 7.13,
+      "diesel_variacao_brl_l": 1.04,
+      "diesel_variacao_pct": 17.1,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
       "comercio": {
-        "acrescimo_usd_barril": 39.79,
+        "acrescimo_usd_barril": 35.68,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 25.4
+          "acrescimo_bilhoes_usd_ano": 22.7
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 4.1
+          "acrescimo_bilhoes_usd_ano": 3.7
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 3.6
+          "acrescimo_bilhoes_usd_ano": 3.2
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 5
+          "acrescimo_bilhoes_usd_ano": 4.5
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 8.6
+        "importacao_derivados_total_bilhoes_usd_ano": 7.7
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 50,
       "cambio": "real-mais-forte",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 119.36,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 4.9737,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 593.63,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 107.04,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 4.6346,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 496.08,
       "variacao_barril_brl_pct": 35,
-      "choque_parcela_a_brl_l": 1.07,
+      "choque_parcela_a_brl_l": 1.04,
       "repasse": "parcial",
       "fracao": 0.5,
-      "parcela_a_inicial_brl_l": 3.05,
-      "variacao_parcela_a_brl_l": 0.53,
-      "parcela_a_final_brl_l": 3.58,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.55,
-      "diesel_variacao_brl_l": 0.53,
-      "diesel_variacao_pct": 8.9,
+      "parcela_a_inicial_brl_l": 2.97,
+      "variacao_parcela_a_brl_l": 0.52,
+      "parcela_a_final_brl_l": 3.49,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.61,
+      "diesel_variacao_brl_l": 0.52,
+      "diesel_variacao_pct": 8.5,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. Quem usa diesel enfrenta maior custo e pode haver pressão sobre frete e alimentos.",
       "comercio": {
-        "acrescimo_usd_barril": 39.79,
+        "acrescimo_usd_barril": 35.68,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 25.4
+          "acrescimo_bilhoes_usd_ano": 22.7
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 4.1
+          "acrescimo_bilhoes_usd_ano": 3.7
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 3.6
+          "acrescimo_bilhoes_usd_ano": 3.2
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 5
+          "acrescimo_bilhoes_usd_ano": 4.5
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 8.6
+        "importacao_derivados_total_bilhoes_usd_ano": 7.7
       }
     },
     {
       "selo": "simulação",
       "alta_barril_pct": 50,
       "cambio": "real-mais-forte",
-      "brent_inicial_usd": 79.57,
-      "brent_novo_usd": 119.36,
-      "cambio_inicial_brl_usd": 5.5263,
-      "cambio_novo_brl_usd": 4.9737,
-      "barril_inicial_brl": 439.73,
-      "barril_novo_brl": 593.63,
+      "brent_inicial_usd": 71.36,
+      "brent_novo_usd": 107.04,
+      "cambio_inicial_brl_usd": 5.1495,
+      "cambio_novo_brl_usd": 4.6346,
+      "barril_inicial_brl": 367.47,
+      "barril_novo_brl": 496.08,
       "variacao_barril_brl_pct": 35,
-      "choque_parcela_a_brl_l": 1.07,
+      "choque_parcela_a_brl_l": 1.04,
       "repasse": "nenhum",
       "fracao": 0,
-      "parcela_a_inicial_brl_l": 3.05,
+      "parcela_a_inicial_brl_l": 2.97,
       "variacao_parcela_a_brl_l": 0,
-      "parcela_a_final_brl_l": 3.05,
-      "demais_parcelas_brl_l": 2.97,
-      "diesel_inicial_brl_l": 6.02,
-      "diesel_final_brl_l": 6.02,
+      "parcela_a_final_brl_l": 2.97,
+      "demais_parcelas_brl_l": 3.12,
+      "diesel_inicial_brl_l": 6.09,
+      "diesel_final_brl_l": 6.09,
       "diesel_variacao_brl_l": 0,
       "diesel_variacao_pct": 0,
       "leitura": "O Brasil pode receber mais pelo petróleo que exporta e gastar mais importando bruto e derivados. O preço na bomba fica igual e esta conta não gera pressão adicional do diesel sobre o frete.",
       "comercio": {
-        "acrescimo_usd_barril": 39.79,
+        "acrescimo_usd_barril": 35.68,
         "exportacao_bruto": {
           "volume_milhoes_barris_ano": 637.3,
-          "acrescimo_bilhoes_usd_ano": 25.4
+          "acrescimo_bilhoes_usd_ano": 22.7
         },
         "importacao_bruto": {
           "volume_milhoes_barris_ano": 103.2,
-          "acrescimo_bilhoes_usd_ano": 4.1
+          "acrescimo_bilhoes_usd_ano": 3.7
         },
         "importacao_diesel": {
           "volume_milhoes_barris_ano": 89.9,
-          "acrescimo_bilhoes_usd_ano": 3.6
+          "acrescimo_bilhoes_usd_ano": 3.2
         },
         "importacao_outros_derivados": {
           "volume_milhoes_barris_ano": 126.4,
-          "acrescimo_bilhoes_usd_ano": 5
+          "acrescimo_bilhoes_usd_ano": 4.5
         },
-        "importacao_derivados_total_bilhoes_usd_ano": 8.6
+        "importacao_derivados_total_bilhoes_usd_ano": 7.7
       }
     }
   ],
@@ -1455,15 +1455,15 @@
       "repasses": [
         {
           "repasse": "total",
-          "diesel_final_brl_l": 6.1,
-          "diesel_variacao_pct": 7.9,
-          "diferenca_observado_menos_simulado_brl_l": 0.57
+          "diesel_final_brl_l": 6.08,
+          "diesel_variacao_pct": 7.6,
+          "diferenca_observado_menos_simulado_brl_l": 0.59
         },
         {
           "repasse": "parcial",
-          "diesel_final_brl_l": 5.88,
-          "diesel_variacao_pct": 4,
-          "diferenca_observado_menos_simulado_brl_l": 0.79
+          "diesel_final_brl_l": 5.87,
+          "diesel_variacao_pct": 3.8,
+          "diferenca_observado_menos_simulado_brl_l": 0.8
         },
         {
           "repasse": "nenhum",
@@ -1506,21 +1506,72 @@
       "repasses": [
         {
           "repasse": "total",
-          "diesel_final_brl_l": 5.81,
-          "diesel_variacao_pct": 15,
-          "diferenca_observado_menos_simulado_brl_l": 0.41
+          "diesel_final_brl_l": 5.78,
+          "diesel_variacao_pct": 14.4,
+          "diferenca_observado_menos_simulado_brl_l": 0.44
         },
         {
           "repasse": "parcial",
-          "diesel_final_brl_l": 5.43,
-          "diesel_variacao_pct": 7.5,
-          "diferenca_observado_menos_simulado_brl_l": 0.79
+          "diesel_final_brl_l": 5.41,
+          "diesel_variacao_pct": 7.2,
+          "diferenca_observado_menos_simulado_brl_l": 0.81
         },
         {
           "repasse": "nenhum",
           "diesel_final_brl_l": 5.05,
           "diesel_variacao_pct": 0,
           "diferenca_observado_menos_simulado_brl_l": 1.17
+        }
+      ]
+    },
+    {
+      "titulo": "Crise de Ormuz em 2026",
+      "inicio": "2026-02-27",
+      "fim": "2026-03-27",
+      "brent": [
+        71.36,
+        111.24
+      ],
+      "ptax": [
+        5.1495,
+        5.2376
+      ],
+      "diesel": [
+        6.09,
+        7.57
+      ],
+      "fontes": {
+        "brent": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=RBRTE",
+        "ptax": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=27/02/2026&dataFinal=27/03/2026",
+        "diesel_inicio": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf#page=7",
+        "diesel_fim": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-13.pdf#page=7",
+        "contexto": "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/abastecimento-de-combustiveis/sala-de-monitoramento-do-abastecimento-marco-de-2026/documentos/nota-informativa-no-132026-dcdp-snpgb.pdf#page=2"
+      },
+      "contexto": "O MME registra a MP 1.340 de 12/03/2026, que autorizou a subvenção ao diesel rodoviário, e o Decreto 12.875 da mesma data, que reduziu PIS/Pasep e Cofins. Em 23/03 foi instituída a Sala de Situação para monitorar o abastecimento. A composição da ANP mostra tributos federais de R$ 0,32/L em fevereiro e R$ 0,02/L em março. A cotação do refinado e as demais parcelas também variaram; a conta não isola o efeito de cada medida.",
+      "lido_em": "2026-12-17",
+      "selo": "simulação com entradas históricas",
+      "janela": "Brent: semana encerrada na sexta-feira; PTAX: sexta-feira; diesel ANP: semana encerrada no sábado seguinte.",
+      "alta_barril_pct": 55.9,
+      "variacao_ptax_pct": 1.7,
+      "diesel_observado_variacao_pct": 24.3,
+      "repasses": [
+        {
+          "repasse": "total",
+          "diesel_final_brl_l": 7.83,
+          "diesel_variacao_pct": 28.6,
+          "diferenca_observado_menos_simulado_brl_l": -0.26
+        },
+        {
+          "repasse": "parcial",
+          "diesel_final_brl_l": 6.96,
+          "diesel_variacao_pct": 14.3,
+          "diferenca_observado_menos_simulado_brl_l": 0.61
+        },
+        {
+          "repasse": "nenhum",
+          "diesel_final_brl_l": 6.09,
+          "diesel_variacao_pct": 0,
+          "diferenca_observado_menos_simulado_brl_l": 1.48
         }
       ]
     }

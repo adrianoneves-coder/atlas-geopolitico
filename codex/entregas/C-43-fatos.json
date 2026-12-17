@@ -4,78 +4,78 @@
     {
       "id": "diesel-preco-base",
       "missao": "petroleo-5",
-      "frase": "O diesel S10 custava em média R$ 6,02 por litro no Brasil na semana de 18 a 24 de agosto de 2024.",
-      "valor": 6.02,
+      "frase": "O diesel S10 custava em média R$ 6,09 por litro no Brasil na semana de 22 a 28 de fevereiro de 2026.",
+      "valor": 6.09,
       "unidade": "R$/litro de diesel B S10",
-      "ano": "2024",
+      "ano": "2026",
       "fonte": {
-        "nome": "ANP, Síntese Semanal 34/2024, p. 5 e notas técnicas",
-        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2024/agosto/sintese-precos-n34.pdf#page=6",
+        "nome": "ANP, Síntese Semanal 09/2026, p. 6 e notas técnicas",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf#page=7",
         "lido_em": "2026-12-17",
         "tipo": "oficial",
         "como_li": "página aberta",
         "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
         "uso_comercial": "permitido",
-        "trecho": "Preço na bomba: R$ 6,02/L."
+        "trecho": "Preço na bomba: R$ 6,09/L."
       },
-      "obs": "Preço observado na bomba. As parcelas publicadas somam R$ 6,01 por arredondamento ou diferença de estimação."
+      "obs": "Preço observado na bomba. As cinco parcelas publicadas somam R$ 6,09."
     },
     {
       "id": "diesel-parcela-a",
       "missao": "petroleo-5",
-      "frase": "R$ 3,05 do litro na bomba correspondiam ao diesel mineral (diesel A S10).",
-      "valor": 3.05,
+      "frase": "R$ 2,97 do litro na bomba correspondiam ao diesel mineral (diesel A S10).",
+      "valor": 2.97,
       "unidade": "R$/litro de diesel B S10",
-      "ano": "2024",
+      "ano": "2026",
       "fonte": {
-        "nome": "ANP, Síntese Semanal 34/2024, p. 5 e notas técnicas",
-        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2024/agosto/sintese-precos-n34.pdf#page=6",
+        "nome": "ANP, Síntese Semanal 09/2026, p. 6 e notas técnicas",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf#page=7",
         "lido_em": "2026-12-17",
         "tipo": "oficial",
         "como_li": "página aberta",
         "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
         "uso_comercial": "permitido",
-        "trecho": "Diesel A: R$ 3,05/L do produto final."
+        "trecho": "Diesel A: R$ 2,97/L do produto final."
       },
-      "obs": "Parcela no litro de diesel B, já ponderada pela mistura; não é o preço isolado do diesel A."
+      "obs": "Parcela no litro de diesel B, já ponderada pela mistura de 85% de diesel A e 15% de biodiesel (nota 8, p. 9)."
     },
     {
       "id": "diesel-parcela-biodiesel",
       "missao": "petroleo-5",
-      "frase": "A parcela do biodiesel no litro custava R$ 0,70.",
-      "valor": 0.7,
+      "frase": "A parcela do biodiesel no litro custava R$ 0,82.",
+      "valor": 0.82,
       "unidade": "R$/litro de diesel B S10",
-      "ano": "2024",
+      "ano": "2026",
       "fonte": {
-        "nome": "ANP, Síntese Semanal 34/2024, p. 5 e notas técnicas",
-        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2024/agosto/sintese-precos-n34.pdf#page=6",
+        "nome": "ANP, Síntese Semanal 09/2026, p. 6 e notas técnicas",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf#page=7",
         "lido_em": "2026-12-17",
         "tipo": "oficial",
         "como_li": "página aberta",
         "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
         "uso_comercial": "permitido",
-        "trecho": "Biodiesel: R$ 0,70/L do produto final."
+        "trecho": "Biodiesel: R$ 0,82/L do produto final."
       },
-      "obs": "Componente na revenda do diesel B na semana de 18 a 24/08/2024; depende do preço e da fração da mistura."
+      "obs": "Componente na revenda do diesel B na semana de 22 a 28/02/2026, ponderado pela mistura."
     },
     {
       "id": "diesel-parcela-icms",
       "missao": "petroleo-5",
-      "frase": "O tributo estadual na composição era R$ 1,06 por litro.",
-      "valor": 1.06,
+      "frase": "O tributo estadual na composição era R$ 1,17 por litro.",
+      "valor": 1.17,
       "unidade": "R$/litro de diesel B S10",
-      "ano": "2024",
+      "ano": "2026",
       "fonte": {
-        "nome": "ANP, Síntese Semanal 34/2024, p. 5 e notas técnicas",
-        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2024/agosto/sintese-precos-n34.pdf#page=6",
+        "nome": "ANP, Síntese Semanal 09/2026, p. 6 e notas técnicas",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf#page=7",
         "lido_em": "2026-12-17",
         "tipo": "oficial",
         "como_li": "página aberta",
         "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
         "uso_comercial": "permitido",
-        "trecho": "Tributo estadual: R$ 1,06/L."
+        "trecho": "Tributo estadual: R$ 1,17/L."
       },
-      "obs": "Nota 9 da mesma síntese (p. 9): ICMS ad rem, específico por litro e uniforme nos estados; valor do gráfico arredondado."
+      "obs": "Nota 10 da síntese (p. 9): ICMS ad rem, específico por litro, uniforme nos estados, conforme Convênio ICMS 199/2022 alterado pelo 113/2025."
     },
     {
       "id": "diesel-parcela-federal",
@@ -83,10 +83,10 @@
       "frase": "Os tributos federais somavam R$ 0,32 no litro vendido ao consumidor.",
       "valor": 0.32,
       "unidade": "R$/litro de diesel B S10",
-      "ano": "2024",
+      "ano": "2026",
       "fonte": {
-        "nome": "ANP, Síntese Semanal 34/2024, p. 5 e notas técnicas",
-        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2024/agosto/sintese-precos-n34.pdf#page=6",
+        "nome": "ANP, Síntese Semanal 09/2026, p. 6 e notas técnicas",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf#page=7",
         "lido_em": "2026-12-17",
         "tipo": "oficial",
         "como_li": "página aberta",
@@ -94,34 +94,34 @@
         "uso_comercial": "permitido",
         "trecho": "Tributos federais: R$ 0,32/L."
       },
-      "obs": "Nota 10 da síntese (p. 9): PIS/Pasep e Cofins por litro de diesel A e biodiesel, relativos à mistura. A Cide do diesel não entra no gráfico; impostos de importação/exportação não considerados."
+      "obs": "Nota 9 da síntese (p. 9): PIS/Pasep e Cofins por litro de diesel A e biodiesel. Não entram impostos de importação e exportação."
     },
     {
       "id": "diesel-parcela-distribuicao",
       "missao": "petroleo-5",
-      "frase": "A distribuição e revenda respondiam por R$ 0,88 do preço médio estimado por litro.",
-      "valor": 0.88,
+      "frase": "A distribuição e revenda respondiam por R$ 0,81 do preço médio estimado por litro.",
+      "valor": 0.81,
       "unidade": "R$/litro de diesel B S10",
-      "ano": "2024",
+      "ano": "2026",
       "fonte": {
-        "nome": "ANP, Síntese Semanal 34/2024, p. 5 e notas técnicas",
-        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2024/agosto/sintese-precos-n34.pdf#page=6",
+        "nome": "ANP, Síntese Semanal 09/2026, p. 6 e notas técnicas",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf#page=7",
         "lido_em": "2026-12-17",
         "tipo": "oficial",
         "como_li": "página aberta",
         "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
         "uso_comercial": "permitido",
-        "trecho": "Distribuição e revenda: R$ 0,88/L."
+        "trecho": "Distribuição e revenda: R$ 0,81/L."
       },
-      "obs": "Parcela estimada pela ANP, não uma alíquota. A hipótese de constância está no modelo."
+      "obs": "Parcela estimada pela ANP. A hipótese de constância está no modelo."
     },
     {
       "id": "brent-base",
       "missao": "petroleo-5",
-      "frase": "O Brent teve cotação média de US$ 79,57 por barril na semana que terminou em 23/08/2024.",
-      "valor": 79.57,
+      "frase": "O Brent teve cotação média de US$ 71,36 por barril na semana que terminou em 27/02/2026.",
+      "valor": 71.36,
       "unidade": "US$/barril",
-      "ano": "2024",
+      "ano": "2026",
       "fonte": {
         "nome": "EIA, Weekly Europe Brent Spot Price FOB",
         "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=RBRTE",
@@ -130,26 +130,26 @@
         "como_li": "página aberta",
         "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
         "uso_comercial": "permitido",
-        "trecho": "Semana 23/08/2024: 79,57 USD/barril."
+        "trecho": "Semana 27/02/2026: 71,36 USD/barril."
       },
       "obs": "Média semanal do preço spot. A referência representa a semana do preço brasileiro."
     },
     {
       "id": "cambio-base",
       "missao": "petroleo-5",
-      "frase": "A PTAX de venda do dólar fechou em R$ 5,5263 em 23 de agosto de 2024.",
-      "valor": 5.5263,
+      "frase": "A PTAX de venda do dólar fechou em R$ 5,1495 em 27 de fevereiro de 2026.",
+      "valor": 5.1495,
       "unidade": "R$/US$",
-      "ano": "2024",
+      "ano": "2026",
       "fonte": {
         "nome": "Banco Central do Brasil, SGS série 1",
-        "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=23/08/2024&dataFinal=23/08/2024",
+        "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=27/02/2026&dataFinal=27/03/2026",
         "lido_em": "2026-12-17",
         "tipo": "oficial",
         "como_li": "página aberta",
         "termos_url": "https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario",
         "uso_comercial": "permitido",
-        "trecho": "23/08/2024: 5,5263."
+        "trecho": "27/02/2026: 5,1495."
       },
       "obs": "Fechamento do último dia útil da semana; a licença ODbL consta do catálogo. O modelo não usa cotações futuras."
     },

@@ -78,14 +78,14 @@ function validarPremissas(modelo, fatos) {
 function validarSimulacao() {
   const inicial = simular(0, 'igual');
   for (const r of inicial.repasses) {
-    assert.equal(r.diesel_final_brl_l, 6.02);
+    assert.equal(r.diesel_final_brl_l, 6.09);
     assert.equal(r.diesel_variacao_pct, 0);
   }
   const forte = simular(10, 'real-mais-forte');
   assert.ok(forte.repasses[0].diesel_variacao_pct < 0);
   const maximo = simular(100, 'real-mais-fraco');
   assert.ok(maximo.repasses[0].diesel_final_brl_l > maximo.repasses[1].diesel_final_brl_l);
-  assert.equal(maximo.repasses[2].diesel_final_brl_l, 6.02);
+  assert.equal(maximo.repasses[2].diesel_final_brl_l, 6.09);
   assert.deepEqual(simular(25, 'igual').comercio, simular(25, 'real-mais-forte').comercio);
   assert.deepEqual(simular(25, 'igual').comercio, simular(25, 'real-mais-fraco').comercio);
   for (const alta of [-1, 100.01, NaN, Infinity, '25']) assert.throws(() => simular(alta, 'igual'), RangeError);
@@ -104,7 +104,7 @@ try {
   const chaves = new Set(combinacoes.map(c => [c.alta_barril_pct, c.cambio, c.repasse].join('/')));
   registrar(combinacoes.length === 27 && chaves.size === 27, 'Esperadas 27 combinações distintas.');
   registrar(combinacoes.every(c => c.selo === 'simulação'), 'Combinação sem selo de simulação.');
-  registrar(modelo.regua.length >= 2 && modelo.regua.every(e => e.repasses.length === 3 &&
+  registrar(modelo.regua.length === 3 && modelo.regua.some(e => e.inicio === '2026-02-27' && e.fim === '2026-03-27') && modelo.regua.every(e => e.repasses.length === 3 &&
     dataValida(e.lido_em) && Object.values(e.fontes).every(urlHttps)), 'Régua histórica incompleta.');
   registrar(readFileSync(arquivo, 'utf8').replace(/\r\n/g, '\n') === serializarModelo(), 'JSON diferente da geração do script.');
   assert.deepEqual(modelo, gerarModelo());
