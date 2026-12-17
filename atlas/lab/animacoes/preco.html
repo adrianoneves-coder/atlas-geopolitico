@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>O preço que sobe · Laboratório do Atlas</title>
+  <link rel="icon" href="../../img/icone-32.png">
+  <link rel="stylesheet" href="animacoes.css">
+</head>
+<body data-prototipo="preco">
+  <main>
+    <a class="voltar" href="./">‹ Animações</a>
+    <h1>O preço que sobe</h1>
+    <section class="palco grafico" aria-label="O preço que sobe">
+      <p class="selo">Simulação</p>
+      <p class="fps">FPS · aguardando</p>
+      <svg viewBox="0 0 480 256" role="img" aria-label="Gráfico ilustrativo do preço do barril">
+        <defs><clipPath id="revelar"><rect width="480" height="256"/></clipPath></defs>
+        <path class="grade" d="M32 70H448 M32 130H448 M32 190H448"/>
+        <path class="eixos" d="M32 52V210H448"/>
+        <path class="referencia" d="M48 190H426"/>
+        <g clip-path="url(#revelar)"><path class="curva" d="M48 190H135L426 74"/></g>
+        <circle class="cotacao" r="7" cx="0" cy="0"/>
+      </svg>
+      <output class="valor">US$ 70 <small>por barril</small></output>
+    </section>
+    <p class="estado" role="status">Preparando…</p>
+    <div class="acoes">
+      <button class="disparar" disabled>Simular alta</button>
+      <button class="repetir" disabled>De novo</button>
+    </div>
+  </main>
+  <script type="module" src="animacoes.js"></script>
+</body>
+</html>
