@@ -51,16 +51,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-99 · Laboratório: abertura da unidade, nomes no mapa e tela de fato real
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
-Ajustes do tocador pedidos pelo dono em 2026-12-16, depois de jogar a amostra (retorno no topo deste arquivo). Fica em `atlas/lab/`; o roteiro de verdade continua sendo o da C-41.
-- [ ] Cada parte começa com uma tela de abertura: a pergunta da unidade, o nome da lição e o que ela investiga, com o mapa e o botão "Começar". Não conta no progresso nem no placar.
-- [ ] O mapa aceita nomes (`mapa.nomes`): países, passagens e mares, sem um nome cobrir outro nem cobrir um ponto de tocar. Os pontos candidatos de `tocar-no-mapa` continuam sem nome até a resposta.
-- [ ] Tipo de tela novo, `aconteceu`: cartão de fato real com a data, uma frase curta e a fonte, seguido de uma pergunta de escolha sobre a consequência. O erro volta no fim, como nas outras.
-- [ ] A amostra de Ormuz usa os três: abre com a pergunta da unidade, mostra nomes em todas as telas, a primeira pergunta não usa nome que o mapa ainda não mostrou ("Golfo Pérsico" por extenso) e há pelo menos uma tela `aconteceu` com fato que já tem fonte.
-- [ ] `validar-unidade.mjs` e o `LEIAME.md` do tocador cobrem os campos novos, e a amostra valida com "OK: nenhum erro".
-- [ ] Funciona em 375 px e em 1280 px, com o console sem erros.
-
 ### A-98 · Piloto: lição curta e abertura da cena de Ormuz
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
 O que o dono joga no momento 3 do plano: uma lição curta de 90 segundos e a abertura da cena, 45 segundos, com o roteiro que ele aprovou no momento 1 e a arte da Lia que ele escolheu no momento 2. Fica em `atlas/lab/`.
@@ -191,6 +181,23 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-99 · Laboratório: abertura da unidade, nomes no mapa e tela de fato real
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+Ajustes do tocador pedidos pelo dono em 2026-12-16, depois de jogar a amostra (retorno no topo deste arquivo). Fica em `atlas/lab/`; o roteiro de verdade continua sendo o da C-41.
+- [x] Cada parte começa com uma tela de abertura: a pergunta da unidade, o nome da lição e o que ela investiga, com o mapa e o botão "Começar". Não conta no progresso nem no placar.
+- [x] O mapa aceita nomes (`mapa.nomes`): países, passagens e mares, sem um nome cobrir outro nem cobrir um ponto de tocar. Os pontos candidatos de `tocar-no-mapa` continuam sem nome até a resposta.
+- [x] Tipo de tela novo, `aconteceu`: cartão de fato real com a data, uma frase curta e a fonte, seguido de uma pergunta de escolha sobre a consequência. O erro volta no fim, como nas outras.
+- [x] A amostra de Ormuz usa os três: abre com a pergunta da unidade, mostra nomes em todas as telas, a primeira pergunta não usa nome que o mapa ainda não mostrou ("Golfo Pérsico" por extenso) e há pelo menos uma tela `aconteceu` com fato que já tem fonte.
+- [x] `validar-unidade.mjs` e o `LEIAME.md` do tocador cobrem os campos novos, e a amostra valida com "OK: nenhum erro".
+- [x] Funciona em 375 px e em 1280 px, com o console sem erros.
+- [x] Acréscimo (defeito visto pelo dono num Android em 2026-12-16): em 360 px de largura os nomes do mapa ficavam uns por cima dos outros e o mapa travava. Todos os rótulos passam por uma colocação só, sem sobreposição; o mapa cede altura quando o conteúdo não cabe; países fora da vista não são desenhados durante o movimento.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/116
+- **Resumo:** Cada lição do laboratório abre com a pergunta da unidade e o que ela investiga, o mapa ganhou nomes de países e mares, há a tela "Aconteceu" (fato real com data e fonte, seguido de pergunta) e os nomes do mapa não se atropelam mais no celular.
+- **Como testar:** Abrir https://adrianoneves-coder.github.io/atlas-geopolitico/lab/ no celular, tocar em "Tocador de unidades" e jogar "A porta do Golfo". Conferir a abertura, os nomes no mapa, "Ormuz (fechado)" ao lado do "x", o cartão "Aconteceu · Março de 2021" e "89% para a Ásia" sem encostar em "Estreito de Malaca".
+- **Feito por:** Claude Opus 5.5 (dev-m), com ajustes da orquestradora (Claude Fable 5.2); revisão de Claude Sonnet 5.5 (revisor); conferência no navegador em 300, 360, 375 e 1280 px de largura.
+- **Não testado:** celular de verdade (a fluidez no Android só se confirma no aparelho do dono); animações em movimento, fora uma amostragem do voo da câmera; leitor de tela e som. Em 300 px de largura a abertura e a tela "Aconteceu" ainda rolam um pouco.
+- **Mesclado:** PR 116 em 2026-12-16 pela orquestradora, sem esperar o dono, porque só mexe em atlas/lab/ (regra "Laboratório" do plano aprovado).
 
 ### A-97 · Laboratório: motor da unidade com caixas cinzas
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
