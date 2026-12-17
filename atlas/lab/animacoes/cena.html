@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>A fala em cena · Laboratório do Atlas</title>
+  <link rel="icon" href="../../img/icone-32.png">
+  <link rel="stylesheet" href="animacoes.css">
+</head>
+<body data-prototipo="cena">
+  <main>
+    <a class="voltar" href="./">‹ Animações</a>
+    <h1>A fala em cena</h1>
+    <section class="palco quadro" aria-label="A fala em cena">
+      <p class="selo">Simulação</p>
+      <p class="fps">FPS · aguardando</p>
+      <div class="elenco">
+        <figure class="personagem" data-quem="rumo">
+          <img src="../../jogo/img/guia-neutro-128.png" alt="" width="88" height="88">
+          <figcaption>Rumo</figcaption>
+        </figure>
+        <figure class="personagem" data-quem="lia">
+          <div class="lia" aria-hidden="true">Lia</div>
+          <figcaption>Lia</figcaption>
+        </figure>
+      </div>
+      <p class="fala" aria-live="polite">Rumo e Lia no porto.</p>
+      <ol class="conversa" aria-label="Transcrição da conversa" hidden></ol>
+    </section>
+    <p class="estado" role="status">Preparando…</p>
+    <div class="acoes">
+      <button class="disparar" disabled>Ver a conversa</button>
+      <button class="repetir" disabled>De novo</button>
+    </div>
+  </main>
+  <script type="module" src="animacoes.js"></script>
+</body>
+</html>
