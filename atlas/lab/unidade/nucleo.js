@@ -5,13 +5,14 @@
  * entenderem o arquivo da unidade do mesmo jeito. O formato está em LEIAME.md.
  *
  * API: window.LabNucleo (ou globalThis.LabNucleo no Node)
- *   TIPOS, VALEM_PONTO, DISCIPLINAS, MAX_FALA, LACUNA, CAMPOS_MAQUINA
+ *   TIPOS, VALEM_PONTO, DISCIPLINAS, MAX_FALA, MAX_OBJETIVO, MAX_QUANDO, MAX_MANCHETE, LACUNA, CAMPOS_MAQUINA
  *   resolverLugar(nome, dados)   -> { tipo: 'ponto' | 'pais', id, nome, lat, lng } ou null
  *   ehPontoDeDesenho(v)          -> true para [lng, lat] (ponto de desenho de rota: não é dado, não ganha nome)
  *   temCamposDeMaquina(mapa)     -> true se a tela traz algum campo de máquina no mapa
  *   jogavel(tela)                -> true se a tela tem o que o tipo precisa para ser jogada
  *   valePonto(tela)              -> true se a tela conta acerto e erro (e volta no fim quando errada)
- *   partes(unidade)              -> [{ id, tipo: 'licao' | 'cena', titulo, subtitulo, telas }]
+ *   resolverNome(v, dados)       -> um item de "mapa.nomes": { id, texto, lat, lng, tipo: 'pais' | 'lugar' | 'mar' | 'regiao' } ou null
+ *   partes(unidade)              -> [{ id, tipo: 'licao' | 'cena', titulo, subtitulo, objetivo, telas }]
  *   acharParte(unidade, id)      -> a parte pedida no endereço (l1, cena-A, cena-B, cena) ou null
  *   criarSessao(telas)           -> a fila de uma parte, com o erro voltando no fim (ver abaixo)
  *   conferirResposta(tela, resp) -> true | false
@@ -21,13 +22,18 @@
 (function (raiz) {
   'use strict';
 
-  const TIPOS = ['tocar-no-mapa', 'escolha', 'ordenar', 'palpite', 'animacao', 'comparar', 'conclusao', 'fala'];
-  const VALEM_PONTO = ['tocar-no-mapa', 'escolha', 'ordenar', 'conclusao'];
+  const TIPOS = ['tocar-no-mapa', 'escolha', 'aconteceu', 'ordenar', 'palpite', 'animacao', 'comparar', 'conclusao', 'fala'];
+  const VALEM_PONTO = ['tocar-no-mapa', 'escolha', 'aconteceu', 'ordenar', 'conclusao'];
   const DISCIPLINAS = ['geografia', 'história', 'economia'];
   const QUEM = ['rumo', 'lia'];
   const MAX_FALA = 140;
+  const MAX_OBJETIVO = 90;
+  const MAX_QUANDO = 40;
+  const MAX_MANCHETE = 90;
+  const MAX_NOME = 40;
+  const TIPOS_DE_NOME = ['mar', 'regiao'];
   const LACUNA = '___';
-  const CAMPOS_MAQUINA = ['foco', 'caixa', 'marcar', 'acender', 'apagar', 'rota', 'fechado', 'alvo', 'candidatos', 'estados', 'depois', 'numero'];
+  const CAMPOS_MAQUINA = ['foco', 'caixa', 'marcar', 'acender', 'apagar', 'rota', 'fechado', 'alvo', 'candidatos', 'estados', 'depois', 'numero', 'nomes'];
   const NOME_ABERTURA = { A: 'descoberta', B: 'decisão' };
 
   const ehTexto = v => typeof v === 'string' && v.trim().length > 0;
@@ -67,6 +73,20 @@
   const ehPontoDeDesenho = v => ehLista(v) && v.length === 2 && v.every(x => typeof x === 'number' && isFinite(x))
     && v[0] >= -180 && v[0] <= 360 && v[1] >= -85 && v[1] <= 85;
 
+  // um item de "mapa.nomes": um lugar (chave, nome ou código de país) ou um rótulo livre { texto, em: [lng, lat], tipo }.
+  // A posição do rótulo livre é ponto de desenho (onde a letra fica), não dado.
+  function resolverNome(v, dados) {
+    if (typeof v === 'string') {
+      const l = resolverLugar(v, dados);
+      return l ? { id: l.id, texto: l.nome, lat: l.lat, lng: l.lng, tipo: l.tipo === 'pais' ? 'pais' : 'lugar' } : null;
+    }
+    if (ehObjeto(v) && ehTexto(v.texto) && ehPontoDeDesenho(v.em) && (v.tipo == null || TIPOS_DE_NOME.includes(v.tipo))) {
+      const texto = v.texto.trim();
+      return { id: `livre:${normalizar(texto)}`, texto, lat: v.em[1], lng: v.em[0], tipo: v.tipo || 'regiao' };
+    }
+    return null;
+  }
+
   /* ------------------------------------------------------------ telas */
   const temCamposDeMaquina = mapa => ehObjeto(mapa) && CAMPOS_MAQUINA.some(c => mapa[c] != null);
   const ehPermutacao = (v, n) => ehLista(v) && v.length === n && v.every(ehInteiro) && new Set(v).size === n && v.every(i => i >= 0 && i < n);
@@ -76,6 +96,9 @@
     if (!ehObjeto(t)) return false;
     const op = t.opcoes;
     switch (t.tipo) {
+      case 'aconteceu':
+        if (!ehTexto(t.quando) || !ehTexto(t.manchete)) return false;
+        // segue como "escolha"
       case 'escolha':
       case 'palpite':
         return ehLista(op) && op.length >= 2 && op.length <= 4 && op.every(ehTexto) && ehInteiro(t.certa) && t.certa >= 0 && t.certa < op.length;
@@ -101,7 +124,7 @@
 
   function conferirResposta(t, resp) {
     switch (t.tipo) {
-      case 'escolha': case 'palpite': return resp === t.certa;
+      case 'escolha': case 'aconteceu': case 'palpite': return resp === t.certa;
       case 'tocar-no-mapa': return resp === t.mapa.alvo;
       case 'ordenar': return ehLista(resp) && resp.length === t.certa.length && resp.every((v, i) => v === t.certa[i]);
       case 'conclusao': return ehLista(resp) && resp.length === t.certa.length && resp.every((v, i) => v === t.certa[i]);
@@ -117,17 +140,18 @@
       if (!ehObjeto(l) || !ehLista(l.telas) || !l.telas.length) return;
       const disc = ehTexto(l.disciplina) ? l.disciplina : null;
       out.push({ id: ehTexto(l.id) ? l.id : `l${i + 1}`, tipo: 'licao', titulo: ehTexto(l.titulo) ? l.titulo : `Lição ${i + 1}`,
-        subtitulo: [`Lição ${i + 1}`, disc].filter(Boolean).join(' · '), telas: l.telas });
+        subtitulo: [`Lição ${i + 1}`, disc].filter(Boolean).join(' · '), objetivo: ehTexto(l.objetivo) ? l.objetivo.trim() : null, telas: l.telas });
     });
     const cena = u && ehObjeto(u.cena) ? u.cena : {};
+    const objetivoDaCena = ehTexto(cena.objetivo) ? cena.objetivo.trim() : null;
     const aberturas = ehObjeto(cena.aberturas) ? cena.aberturas : {};
     const telas = ehLista(cena.telas) ? cena.telas : [];
     const comAbertura = Object.keys(aberturas).filter(k => ehLista(aberturas[k]) && aberturas[k].length).sort();
     for (const k of comAbertura) {
       out.push({ id: `cena-${k}`, tipo: 'cena', titulo: `Cena · abertura ${k}`,
-        subtitulo: NOME_ABERTURA[k] ? `com Rumo e Lia · ${NOME_ABERTURA[k]}` : 'com Rumo e Lia', telas: aberturas[k].concat(telas) });
+        subtitulo: NOME_ABERTURA[k] ? `com Rumo e Lia · ${NOME_ABERTURA[k]}` : 'com Rumo e Lia', objetivo: objetivoDaCena, telas: aberturas[k].concat(telas) });
     }
-    if (!comAbertura.length && telas.length) out.push({ id: 'cena', tipo: 'cena', titulo: 'Cena', subtitulo: 'com Rumo e Lia', telas });
+    if (!comAbertura.length && telas.length) out.push({ id: 'cena', tipo: 'cena', titulo: 'Cena', subtitulo: 'com Rumo e Lia', objetivo: objetivoDaCena, telas });
     return out;
   }
   function acharParte(u, id) {
@@ -137,7 +161,8 @@
     if (achada) return achada;
     if (id === 'cena') {
       const telas = u && ehObjeto(u.cena) && ehLista(u.cena.telas) ? u.cena.telas : [];
-      if (telas.length) return { id: 'cena', tipo: 'cena', titulo: 'Cena', subtitulo: 'sem abertura', telas };
+      const objetivo = u && ehObjeto(u.cena) && ehTexto(u.cena.objetivo) ? u.cena.objetivo.trim() : null;
+      if (telas.length) return { id: 'cena', tipo: 'cena', titulo: 'Cena', subtitulo: 'sem abertura', objetivo, telas };
       return lista.find(p => p.tipo === 'cena') || null;
     }
     return null;
@@ -241,6 +266,26 @@
         if (x.animar != null && typeof x.animar !== 'boolean') erro(o, '"animar" é true ou false');
       });
     }
+    // "nomes": lugar (chave, nome ou código de país) ou rótulo livre { "texto", "em": [lng, lat], "tipo": "mar" | "regiao" }
+    function conferirNomes(v, onde) {
+      if (v == null) return;
+      if (!ehLista(v)) { erro(onde, 'tem de ser uma lista'); return; }
+      const vistos = new Set();
+      v.forEach((n, i) => {
+        const o = `${onde}[${i}]`;
+        if (typeof n === 'string') conferirLugar(n, o);
+        else if (ehObjeto(n)) {
+          const extras = Object.keys(n).filter(k => !['texto', 'em', 'tipo'].includes(k));
+          if (extras.length) erro(o, `campo que o rótulo livre não usa: ${extras.join(', ')} (use "texto", "em" e "tipo")`);
+          if (!ehTexto(n.texto)) erro(o, 'rótulo livre precisa de "texto"');
+          else if (n.texto.length > MAX_NOME) erro(o, `"texto" com ${n.texto.length} caracteres (máximo ${MAX_NOME})`);
+          if (!ehPontoDeDesenho(n.em)) erro(o, `"em" tem de ser [longitude, latitude] em graus, com longitude de -180 a 360 e latitude de -85 a 85 (veio ${JSON.stringify(n.em)})`);
+          if (n.tipo != null && !TIPOS_DE_NOME.includes(n.tipo)) erro(o, `"tipo" é "mar" ou "regiao" (veio ${JSON.stringify(n.tipo)})`);
+        } else erro(o, 'cada nome é um lugar (texto) ou um rótulo livre { "texto", "em": [lng, lat], "tipo" }');
+        const r = resolverNome(n, dados);
+        if (r) { if (vistos.has(r.id)) aviso(o, `nome repetido: ${r.texto}`); vistos.add(r.id); }
+      });
+    }
     function conferirCamada(m, onde) {
       if (!ehObjeto(m)) return;
       conferirListaDeLugares(m.foco, `${onde}.foco`);
@@ -255,6 +300,7 @@
       conferirListaDeLugares(m.acender, `${onde}.acender`, true);
       conferirListaDeLugares(m.apagar, `${onde}.apagar`, true);
       conferirRota(m.rota, `${onde}.rota`);
+      conferirNomes(m.nomes, `${onde}.nomes`);
       if (m.numero != null) {
         const n = m.numero, o = `${onde}.numero`;
         if (!ehObjeto(n)) erro(o, 'tem de ser um objeto');
@@ -297,6 +343,7 @@
       if (TIPOS.includes(t.tipo) && !jogavel(t)) {
         const o = {
           'escolha': '"opcoes" com 2 a 4 textos e "certa" com o índice (começa em 0)',
+          'aconteceu': '"quando", "manchete", "opcoes" com 2 a 4 textos e "certa" com o índice (começa em 0)',
           'palpite': '"opcoes" com 2 a 4 textos e "certa" com o índice da resposta (começa em 0)',
           'ordenar': '"opcoes" com 3 ou 4 peças e "certa" com os índices na ordem certa, como [2, 0, 1]',
           'conclusao': `"frase" com uma lacuna "${LACUNA}" por grupo, "opcoes" com um grupo de 2 a 4 peças por lacuna e "certa" com o índice certo de cada grupo`,
@@ -304,6 +351,29 @@
           'comparar': '"mapa.estados" com dois estados, cada um com "rotulo"',
         }[t.tipo];
         erro(onde, `tela "${t.tipo}" incompleta: precisa de ${o}`);
+      }
+      if (t.tipo === 'aconteceu') {
+        if (!ehTexto(t.quando)) erro(onde, 'falta "quando" (a data do fato, como "Março de 2021")');
+        else if (t.quando.length > MAX_QUANDO) erro(onde, `"quando" com ${t.quando.length} caracteres (máximo ${MAX_QUANDO})`);
+        if (!ehTexto(t.manchete)) erro(onde, 'falta "manchete" (a frase curta do fato)');
+        else if (t.manchete.length > MAX_MANCHETE) erro(onde, `"manchete" com ${t.manchete.length} caracteres (máximo ${MAX_MANCHETE})`);
+        if (!(ehLista(fs) && fs.length)) erro(onde, 'tela "aconteceu" precisa de pelo menos um fato em "fatos" (a manchete se apoia no primeiro; simulação não basta)');
+      } else {
+        if (t.quando != null) aviso(onde, '"quando" só é usado em "aconteceu"');
+        if (t.manchete != null) aviso(onde, '"manchete" só é usado em "aconteceu"');
+      }
+      if (t.tipo === 'tocar-no-mapa' && ehObjeto(t.mapa) && ehLista(t.mapa.candidatos)) {
+        // os pontos de tocar ficam sem nome até a resposta: nenhum candidato pode aparecer em "nomes"
+        const cand = t.mapa.candidatos.map(c => resolverLugar(c, dados)).filter(Boolean);
+        const ids = new Set(cand.map(c => c.id)), textos = new Set(cand.map(c => normalizar(c.nome)));
+        const camadas = [['mapa', t.mapa], ['mapa.depois', t.mapa.depois]].concat((ehLista(t.mapa.estados) ? t.mapa.estados : []).map((e, i) => [`mapa.estados[${i}]`, e]));
+        for (const [nome, c] of camadas) {
+          if (!ehObjeto(c) || !ehLista(c.nomes)) continue;
+          for (const n of c.nomes) {
+            const r = resolverNome(n, dados);
+            if (r && (ids.has(r.id) || textos.has(normalizar(r.texto)))) erro(`${onde}.${nome}.nomes`, `"${r.texto}" é candidato de tocar-no-mapa: os pontos ficam sem nome até a resposta`);
+          }
+        }
       }
       if (ehObjeto(t.mapa)) {
         conferirCamada(t.mapa, `${onde}.mapa`);
@@ -327,6 +397,29 @@
       }
     }
 
+    function conferirObjetivo(v, onde) {
+      if (v == null) return;
+      if (!ehTexto(v)) erro(onde, 'tem de ser texto');
+      else if (v.length > MAX_OBJETIVO) erro(onde, `${v.length} caracteres (máximo ${MAX_OBJETIVO})`);
+    }
+    // abertura de cada parte: { "fala": "...", "mapa": { ...campos de máquina... } }, tudo opcional
+    if (ehObjeto(u.unidade) && u.unidade.abertura != null) {
+      const ab = u.unidade.abertura, onde = 'unidade.abertura';
+      if (!ehObjeto(ab)) erro(onde, 'tem de ser um objeto { "fala": "...", "mapa": { ... } }');
+      else {
+        if (ab.fala != null && !ehTexto(ab.fala)) erro(`${onde}.fala`, 'tem de ser texto');
+        else if (typeof ab.fala === 'string' && ab.fala.length > MAX_FALA) erro(`${onde}.fala`, `${ab.fala.length} caracteres (máximo ${MAX_FALA})`);
+        if (ab.mapa != null) {
+          if (!ehObjeto(ab.mapa)) erro(`${onde}.mapa`, 'tem de ser um objeto');
+          else {
+            if (ab.mapa.lugar != null && !resolverLugar(ab.mapa.lugar, dados)) aviso(`${onde}.mapa`, `o tocador não conhece o lugar "${ab.mapa.lugar}"`);
+            for (const c of ['alvo', 'candidatos', 'estados', 'depois']) if (ab.mapa[c] != null) aviso(`${onde}.mapa`, `"${c}" não é usado na abertura`);
+            conferirCamada(ab.mapa, `${onde}.mapa`);
+          }
+        }
+      }
+    }
+
     if (!ehLista(u.licoes)) erro('licoes', 'tem de ser uma lista');
     const idsLicao = new Set();
     (ehLista(u.licoes) ? u.licoes : []).forEach((l, i) => {
@@ -337,6 +430,7 @@
       else if (/^cena/.test(l.id)) erro(onde, 'o id de lição não pode começar com "cena"');
       else idsLicao.add(l.id);
       if (!ehTexto(l.titulo)) erro(onde, 'falta o "titulo"');
+      conferirObjetivo(l.objetivo, `${onde}.objetivo`);
       if (!DISCIPLINAS.includes(l.disciplina)) erro(onde, `"disciplina" é uma de ${DISCIPLINAS.join(', ')} (veio ${JSON.stringify(l.disciplina)})`);
       if (l.elos != null) {
         if (!ehLista(l.elos)) erro(onde, '"elos" tem de ser uma lista');
@@ -352,6 +446,7 @@
         const ab = u.cena.aberturas == null ? {} : u.cena.aberturas;
         const telas = u.cena.telas == null ? [] : u.cena.telas;
         if (!ehObjeto(ab)) erro('cena.aberturas', 'tem de ser um objeto { "A": [...], "B": [...] }');
+        conferirObjetivo(u.cena.objetivo, 'cena.objetivo');
         if (!ehLista(telas)) erro('cena.telas', 'tem de ser uma lista');
         if (ehObjeto(ab)) {
           for (const [k, lista] of Object.entries(ab)) {
@@ -372,8 +467,8 @@
   }
 
   raiz.LabNucleo = Object.freeze({
-    TIPOS, VALEM_PONTO, DISCIPLINAS, MAX_FALA, LACUNA, CAMPOS_MAQUINA,
-    normalizar, resolverLugar, ehPontoDeDesenho, temCamposDeMaquina, jogavel, valePonto, conferirResposta,
+    TIPOS, VALEM_PONTO, DISCIPLINAS, MAX_FALA, MAX_OBJETIVO, MAX_QUANDO, MAX_MANCHETE, LACUNA, CAMPOS_MAQUINA,
+    normalizar, resolverLugar, resolverNome, ehPontoDeDesenho, temCamposDeMaquina, jogavel, valePonto, conferirResposta,
     partes, acharParte, criarSessao, validarUnidade,
   });
 })(typeof window !== 'undefined' ? window : globalThis);

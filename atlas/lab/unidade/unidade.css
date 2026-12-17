@@ -172,6 +172,21 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 }
 .mapa-nome.pais-nome { fill: #fff3d6; }
 .mapa-nome.fechado { fill: var(--ui-errado); }
+/* nomes de fundo (mapa.nomes): menores e mais apagados que os rótulos de cima; mar em itálico, num tom azulado */
+/* mapa estreito (menos de 360 px, como num Android com letra ampliada): o número encolhe (mapa.js põe a classe) */
+.mapa-sobre.estreito .mapa-numero { font-size: 20px; }
+.mapa-fundo {
+  font: 500 12px system-ui, -apple-system, "Segoe UI", sans-serif;
+  fill: var(--text-2);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  opacity: 0.92;
+}
+.mapa-fundo-mar { font-size: 13px; font-style: italic; font-weight: 400; fill: var(--accent); opacity: 0.8; letter-spacing: 0.02em; }
+.mapa-fundo-regiao { letter-spacing: 0.04em; }
+.mapa-fundo-ponto { fill: var(--text-2); stroke: var(--bg); stroke-width: 1.5px; }
 .mapa-rota, .mapa-rota-fundo { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .mapa-rota-fundo { stroke: var(--bg); stroke-width: 7px; opacity: 0.7; }
 .mapa-rota { stroke: var(--accent); stroke-width: 3.5px; }
@@ -397,6 +412,9 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 /* ------------------------------------------------------------ opções */
 .opcoes { display: grid; gap: 8px; margin-top: 10px; }
 .opcoes-curtas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+/* lista mais justa, para a tela que já tem um cartão em cima (aconteceu) */
+.opcoes-compactas { gap: 6px; margin-top: 8px; }
+.opcoes-compactas .opcao { min-height: var(--alvo); padding: 6px 12px; font-size: 15px; }
 .opcoes-curtas .opcao { min-height: var(--alvo); padding: 6px 12px; font-size: 15px; }
 .opcao {
   min-height: 48px;
@@ -506,6 +524,65 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 }
 .segmento[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 .estado-texto { margin-top: 10px; font-size: 16px; min-height: 3em; }
+
+/* ------------------------------------------------------------ aconteceu: o cartão do fato real */
+.aconteceu {
+  margin-bottom: 8px;
+  padding: 8px 12px 2px;
+  background: var(--interno);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--raio-controle);
+  animation: entra 200ms ease-out;
+}
+.aconteceu-texto { line-height: 1.3; }
+.aconteceu-etiqueta { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.aconteceu-selo {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 12px;
+  line-height: 20px;
+}
+.aconteceu-quando { color: var(--text-2); font-weight: 700; }
+.aconteceu-manchete { display: block; margin-top: 4px; font-size: 16px; font-weight: 800; }
+/* uma linha só (o nome inteiro da fonte está na folha e no nome acessível do botão) */
+.aconteceu-fonte {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.aconteceu-fonte:hover { color: var(--text); }
+
+/* ------------------------------------------------------------ abertura da parte */
+.abertura .pergunta { font-size: 20px; }
+.abertura-parte {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: var(--interno);
+  border-radius: var(--raio-controle);
+  border-left: 4px solid var(--ui-certo);
+}
+.abertura-sub { font-size: 14px; color: var(--muted); }
+.abertura-nome { font-size: 17px; font-weight: 700; }
+.abertura-objetivo { margin-top: 2px; font-size: 15px; line-height: 1.4; color: var(--text); }
+.abertura-objetivo-rotulo { color: var(--text-2); font-weight: 700; }
+.abertura-fala { margin-top: 10px; }
 
 /* ------------------------------------------------------------ tela inicial e fim */
 .inicio-cabeca { display: flex; gap: 12px; align-items: flex-start; }
