@@ -1,0 +1,1296 @@
+{
+  "_nota": "GERADO por atlas/lab/unidade/gerar-dados.mjs. Não editar à mão. Só posições que já existem no repositório; a origem de cada lugar vai no campo \"origem\". Países: código de duas letras, código numérico do contorno e nome tirados de atlas/js/data.js. O ponto do país (âncora de rota, nome e número) é o centroide do maior polígono do contorno de atlas/vendor/countries-110m.json, calculado por este script (\"centro\": \"contorno\"); país sem contorno usaria o latlng do data.js (\"centro\": \"data.js\"). O tocador calcula a caixa de enquadramento de cada país do próprio contorno.",
+  "lugares": {
+    "Ormuz": {
+      "nome": "Estreito de Ormuz",
+      "lat": 26.5,
+      "lng": 56.4,
+      "origem": "atlas/data/manual.json, gargalos"
+    },
+    "Malaca": {
+      "nome": "Estreito de Malaca",
+      "lat": 2.5,
+      "lng": 101.3,
+      "origem": "atlas/data/manual.json, gargalos"
+    },
+    "Suez": {
+      "nome": "Canal de Suez",
+      "lat": 30.4,
+      "lng": 32.4,
+      "origem": "atlas/data/manual.json, gargalos"
+    },
+    "Bab el-Mandeb": {
+      "nome": "Bab el-Mandeb",
+      "lat": 12.6,
+      "lng": 43.4,
+      "origem": "atlas/data/manual.json, gargalos"
+    },
+    "Panama": {
+      "nome": "Canal do Panamá",
+      "lat": 9.1,
+      "lng": -79.7,
+      "origem": "atlas/data/manual.json, gargalos"
+    },
+    "Bosforo": {
+      "nome": "Bósforo",
+      "lat": 41.1,
+      "lng": 29.1,
+      "origem": "atlas/data/manual.json, gargalos"
+    },
+    "Gibraltar": {
+      "nome": "Estreito de Gibraltar",
+      "lat": 35.95,
+      "lng": -5.6,
+      "origem": "atlas/data/manual.json, gargalos"
+    },
+    "Boa Esperanca": {
+      "nome": "Cabo da Boa Esperança",
+      "lat": -34.6,
+      "lng": 18.6,
+      "origem": "atlas/data/manual.json, gargalos"
+    },
+    "Sunda": {
+      "nome": "Estreito de Sunda",
+      "lat": -5.9703,
+      "lng": 105.7697,
+      "origem": "atlas/jogo/lugares.json (Wikidata: Estreito de Sunda (Q192790), coordenadas (P625))"
+    },
+    "Lombok": {
+      "nome": "Estreito de Lombok",
+      "lat": -8.5,
+      "lng": 115.8333,
+      "origem": "atlas/jogo/lugares.json (Wikidata: Estreito de Lombok (Q745025), coordenadas (P625))"
+    },
+    "Singapura": {
+      "nome": "Singapura",
+      "lat": 1.3,
+      "lng": 103.8,
+      "origem": "atlas/jogo/lugares.json (Wikidata: Singapura (Q334), coordenadas (P625))"
+    },
+    "Estreito de Singapura": {
+      "nome": "Estreito de Singapura",
+      "lat": 1.22,
+      "lng": 103.92,
+      "origem": "atlas/jogo/lugares.json (Wikidata: Estreito de Singapura (Q205655), coordenadas (P625))"
+    },
+    "Canal Phillips": {
+      "nome": "Canal Phillips",
+      "lat": 1.0833,
+      "lng": 103.7,
+      "origem": "atlas/jogo/lugares.json (Wikidata: Canal Phillips (Q11816200), coordenadas (P625))"
+    }
+  },
+  "paises": {
+    "AE": {
+      "num": "784",
+      "nome": "Emirados Árabes Unidos",
+      "lat": 23.87,
+      "lng": 54.21,
+      "centro": "contorno"
+    },
+    "AF": {
+      "num": "004",
+      "nome": "Afeganistão",
+      "lat": 33.86,
+      "lng": 66.09,
+      "centro": "contorno"
+    },
+    "AL": {
+      "num": "008",
+      "nome": "Albânia",
+      "lat": 41.14,
+      "lng": 20.03,
+      "centro": "contorno"
+    },
+    "AM": {
+      "num": "051",
+      "nome": "Armênia",
+      "lat": 40.22,
+      "lng": 45,
+      "centro": "contorno"
+    },
+    "AO": {
+      "num": "024",
+      "nome": "Angola",
+      "lat": -12.29,
+      "lng": 17.5,
+      "centro": "contorno"
+    },
+    "AR": {
+      "num": "032",
+      "nome": "Argentina",
+      "lat": -35.22,
+      "lng": -65.15,
+      "centro": "contorno"
+    },
+    "AT": {
+      "num": "040",
+      "nome": "Áustria",
+      "lat": 47.61,
+      "lng": 14.08,
+      "centro": "contorno"
+    },
+    "AU": {
+      "num": "036",
+      "nome": "Austrália",
+      "lat": -25.56,
+      "lng": 134.38,
+      "centro": "contorno"
+    },
+    "AZ": {
+      "num": "031",
+      "nome": "Azerbaijão",
+      "lat": 40.28,
+      "lng": 47.68,
+      "centro": "contorno"
+    },
+    "BA": {
+      "num": "070",
+      "nome": "Bósnia e Herzegovina",
+      "lat": 44.18,
+      "lng": 17.82,
+      "centro": "contorno"
+    },
+    "BD": {
+      "num": "050",
+      "nome": "Bangladesh",
+      "lat": 23.84,
+      "lng": 90.27,
+      "centro": "contorno"
+    },
+    "BE": {
+      "num": "056",
+      "nome": "Bélgica",
+      "lat": 50.65,
+      "lng": 4.58,
+      "centro": "contorno"
+    },
+    "BF": {
+      "num": "854",
+      "nome": "Burkina Faso",
+      "lat": 12.31,
+      "lng": -1.78,
+      "centro": "contorno"
+    },
+    "BG": {
+      "num": "100",
+      "nome": "Bulgária",
+      "lat": 42.75,
+      "lng": 25.19,
+      "centro": "contorno"
+    },
+    "BI": {
+      "num": "108",
+      "nome": "Burundi",
+      "lat": -3.38,
+      "lng": 29.91,
+      "centro": "contorno"
+    },
+    "BJ": {
+      "num": "204",
+      "nome": "Benin",
+      "lat": 9.65,
+      "lng": 2.34,
+      "centro": "contorno"
+    },
+    "BN": {
+      "num": "096",
+      "nome": "Brunei",
+      "lat": 4.69,
+      "lng": 114.92,
+      "centro": "contorno"
+    },
+    "BO": {
+      "num": "068",
+      "nome": "Bolívia",
+      "lat": -16.73,
+      "lng": -64.64,
+      "centro": "contorno"
+    },
+    "BR": {
+      "num": "076",
+      "nome": "Brasil",
+      "lat": -10.81,
+      "lng": -53.05,
+      "centro": "contorno"
+    },
+    "BS": {
+      "num": "044",
+      "nome": "Bahamas",
+      "lat": 24.51,
+      "lng": -77.92,
+      "centro": "contorno"
+    },
+    "BT": {
+      "num": "064",
+      "nome": "Butão",
+      "lat": 27.43,
+      "lng": 90.47,
+      "centro": "contorno"
+    },
+    "BW": {
+      "num": "072",
+      "nome": "Botsuana",
+      "lat": -22.1,
+      "lng": 23.77,
+      "centro": "contorno"
+    },
+    "BY": {
+      "num": "112",
+      "nome": "Bielorrússia",
+      "lat": 53.51,
+      "lng": 27.98,
+      "centro": "contorno"
+    },
+    "BZ": {
+      "num": "084",
+      "nome": "Belize",
+      "lat": 17.2,
+      "lng": -88.7,
+      "centro": "contorno"
+    },
+    "CA": {
+      "num": "124",
+      "nome": "Canadá",
+      "lat": 57.75,
+      "lng": -101.57,
+      "centro": "contorno"
+    },
+    "CD": {
+      "num": "180",
+      "nome": "RD Congo",
+      "lat": -2.85,
+      "lng": 23.58,
+      "centro": "contorno"
+    },
+    "CF": {
+      "num": "140",
+      "nome": "República Centro-Africana",
+      "lat": 6.54,
+      "lng": 20.37,
+      "centro": "contorno"
+    },
+    "CG": {
+      "num": "178",
+      "nome": "Congo",
+      "lat": -0.84,
+      "lng": 15.13,
+      "centro": "contorno"
+    },
+    "CH": {
+      "num": "756",
+      "nome": "Suíça",
+      "lat": 46.79,
+      "lng": 8.12,
+      "centro": "contorno"
+    },
+    "CI": {
+      "num": "384",
+      "nome": "Costa do Marfim",
+      "lat": 7.55,
+      "lng": -5.61,
+      "centro": "contorno"
+    },
+    "CL": {
+      "num": "152",
+      "nome": "Chile",
+      "lat": -37.34,
+      "lng": -71.67,
+      "centro": "contorno"
+    },
+    "CM": {
+      "num": "120",
+      "nome": "Camarões",
+      "lat": 5.66,
+      "lng": 12.61,
+      "centro": "contorno"
+    },
+    "CN": {
+      "num": "156",
+      "nome": "China",
+      "lat": 36.61,
+      "lng": 103.87,
+      "centro": "contorno"
+    },
+    "CO": {
+      "num": "170",
+      "nome": "Colômbia",
+      "lat": 3.93,
+      "lng": -73.08,
+      "centro": "contorno"
+    },
+    "CR": {
+      "num": "188",
+      "nome": "Costa Rica",
+      "lat": 9.97,
+      "lng": -84.18,
+      "centro": "contorno"
+    },
+    "CU": {
+      "num": "192",
+      "nome": "Cuba",
+      "lat": 21.63,
+      "lng": -78.96,
+      "centro": "contorno"
+    },
+    "CY": {
+      "num": "196",
+      "nome": "Chipre",
+      "lat": 34.91,
+      "lng": 33.04,
+      "centro": "contorno"
+    },
+    "CZ": {
+      "num": "203",
+      "nome": "Tchéquia",
+      "lat": 49.78,
+      "lng": 15.33,
+      "centro": "contorno"
+    },
+    "DE": {
+      "num": "276",
+      "nome": "Alemanha",
+      "lat": 51.13,
+      "lng": 10.29,
+      "centro": "contorno"
+    },
+    "DJ": {
+      "num": "262",
+      "nome": "Djibuti",
+      "lat": 11.77,
+      "lng": 42.5,
+      "centro": "contorno"
+    },
+    "DK": {
+      "num": "208",
+      "nome": "Dinamarca",
+      "lat": 56.22,
+      "lng": 9.31,
+      "centro": "contorno"
+    },
+    "DO": {
+      "num": "214",
+      "nome": "República Dominicana",
+      "lat": 18.88,
+      "lng": -70.46,
+      "centro": "contorno"
+    },
+    "DZ": {
+      "num": "012",
+      "nome": "Argélia",
+      "lat": 28.19,
+      "lng": 2.6,
+      "centro": "contorno"
+    },
+    "EC": {
+      "num": "218",
+      "nome": "Equador",
+      "lat": -1.46,
+      "lng": -78.38,
+      "centro": "contorno"
+    },
+    "EE": {
+      "num": "233",
+      "nome": "Estônia",
+      "lat": 58.64,
+      "lng": 25.83,
+      "centro": "contorno"
+    },
+    "EG": {
+      "num": "818",
+      "nome": "Egito",
+      "lat": 26.51,
+      "lng": 29.84,
+      "centro": "contorno"
+    },
+    "EH": {
+      "num": "732",
+      "nome": "Saara Ocidental",
+      "lat": 24.29,
+      "lng": -12.14,
+      "centro": "contorno"
+    },
+    "ER": {
+      "num": "232",
+      "nome": "Eritreia",
+      "lat": 15.43,
+      "lng": 38.68,
+      "centro": "contorno"
+    },
+    "ES": {
+      "num": "724",
+      "nome": "Espanha",
+      "lat": 40.35,
+      "lng": -3.62,
+      "centro": "contorno"
+    },
+    "ET": {
+      "num": "231",
+      "nome": "Etiópia",
+      "lat": 8.65,
+      "lng": 39.55,
+      "centro": "contorno"
+    },
+    "FI": {
+      "num": "246",
+      "nome": "Finlândia",
+      "lat": 64.5,
+      "lng": 26.21,
+      "centro": "contorno"
+    },
+    "FJ": {
+      "num": "242",
+      "nome": "Fiji",
+      "lat": -17.83,
+      "lng": 178,
+      "centro": "contorno"
+    },
+    "FK": {
+      "num": "238",
+      "nome": "Ilhas Malvinas",
+      "lat": -51.71,
+      "lng": -59.42,
+      "centro": "contorno"
+    },
+    "FR": {
+      "num": "250",
+      "nome": "França",
+      "lat": 46.61,
+      "lng": 2.34,
+      "centro": "contorno"
+    },
+    "GA": {
+      "num": "266",
+      "nome": "Gabão",
+      "lat": -0.65,
+      "lng": 11.69,
+      "centro": "contorno"
+    },
+    "GB": {
+      "num": "826",
+      "nome": "Reino Unido",
+      "lat": 53.88,
+      "lng": -2.66,
+      "centro": "contorno"
+    },
+    "GE": {
+      "num": "268",
+      "nome": "Geórgia",
+      "lat": 42.16,
+      "lng": 43.48,
+      "centro": "contorno"
+    },
+    "GH": {
+      "num": "288",
+      "nome": "Gana",
+      "lat": 7.93,
+      "lng": -1.24,
+      "centro": "contorno"
+    },
+    "GL": {
+      "num": "304",
+      "nome": "Groenlândia",
+      "lat": 74.77,
+      "lng": -41.5,
+      "centro": "contorno"
+    },
+    "GM": {
+      "num": "270",
+      "nome": "Gâmbia",
+      "lat": 13.48,
+      "lng": -15.43,
+      "centro": "contorno"
+    },
+    "GN": {
+      "num": "324",
+      "nome": "Guiné",
+      "lat": 10.45,
+      "lng": -11.06,
+      "centro": "contorno"
+    },
+    "GQ": {
+      "num": "226",
+      "nome": "Guiné Equatorial",
+      "lat": 1.65,
+      "lng": 10.37,
+      "centro": "contorno"
+    },
+    "GR": {
+      "num": "300",
+      "nome": "Grécia",
+      "lat": 39.34,
+      "lng": 22.56,
+      "centro": "contorno"
+    },
+    "GT": {
+      "num": "320",
+      "nome": "Guatemala",
+      "lat": 15.7,
+      "lng": -90.37,
+      "centro": "contorno"
+    },
+    "GW": {
+      "num": "624",
+      "nome": "Guiné-Bissau",
+      "lat": 12.02,
+      "lng": -15.11,
+      "centro": "contorno"
+    },
+    "GY": {
+      "num": "328",
+      "nome": "Guiana",
+      "lat": 4.79,
+      "lng": -58.97,
+      "centro": "contorno"
+    },
+    "HN": {
+      "num": "340",
+      "nome": "Honduras",
+      "lat": 14.82,
+      "lng": -86.59,
+      "centro": "contorno"
+    },
+    "HR": {
+      "num": "191",
+      "nome": "Croácia",
+      "lat": 45.02,
+      "lng": 16.57,
+      "centro": "contorno"
+    },
+    "HT": {
+      "num": "332",
+      "nome": "Haiti",
+      "lat": 18.9,
+      "lng": -72.66,
+      "centro": "contorno"
+    },
+    "HU": {
+      "num": "348",
+      "nome": "Hungria",
+      "lat": 47.2,
+      "lng": 19.36,
+      "centro": "contorno"
+    },
+    "ID": {
+      "num": "360",
+      "nome": "Indonésia",
+      "lat": -0.25,
+      "lng": 114.02,
+      "centro": "contorno"
+    },
+    "IE": {
+      "num": "372",
+      "nome": "Irlanda",
+      "lat": 53.18,
+      "lng": -8.01,
+      "centro": "contorno"
+    },
+    "IL": {
+      "num": "376",
+      "nome": "Israel",
+      "lat": 31.49,
+      "lng": 35,
+      "centro": "contorno"
+    },
+    "IN": {
+      "num": "356",
+      "nome": "Índia",
+      "lat": 22.92,
+      "lng": 79.59,
+      "centro": "contorno"
+    },
+    "IQ": {
+      "num": "368",
+      "nome": "Iraque",
+      "lat": 33.04,
+      "lng": 43.76,
+      "centro": "contorno"
+    },
+    "IR": {
+      "num": "364",
+      "nome": "Irã",
+      "lat": 32.52,
+      "lng": 54.29,
+      "centro": "contorno"
+    },
+    "IS": {
+      "num": "352",
+      "nome": "Islândia",
+      "lat": 65.07,
+      "lng": -18.76,
+      "centro": "contorno"
+    },
+    "IT": {
+      "num": "380",
+      "nome": "Itália",
+      "lat": 43.47,
+      "lng": 12.22,
+      "centro": "contorno"
+    },
+    "JM": {
+      "num": "388",
+      "nome": "Jamaica",
+      "lat": 18.14,
+      "lng": -77.32,
+      "centro": "contorno"
+    },
+    "JO": {
+      "num": "400",
+      "nome": "Jordânia",
+      "lat": 31.25,
+      "lng": 36.78,
+      "centro": "contorno"
+    },
+    "JP": {
+      "num": "392",
+      "nome": "Japão",
+      "lat": 36.02,
+      "lng": 136.88,
+      "centro": "contorno"
+    },
+    "KE": {
+      "num": "404",
+      "nome": "Quênia",
+      "lat": 0.6,
+      "lng": 37.79,
+      "centro": "contorno"
+    },
+    "KG": {
+      "num": "417",
+      "nome": "Quirguistão",
+      "lat": 41.51,
+      "lng": 74.62,
+      "centro": "contorno"
+    },
+    "KH": {
+      "num": "116",
+      "nome": "Camboja",
+      "lat": 12.68,
+      "lng": 104.88,
+      "centro": "contorno"
+    },
+    "KP": {
+      "num": "408",
+      "nome": "Coreia do Norte",
+      "lat": 40.14,
+      "lng": 127.16,
+      "centro": "contorno"
+    },
+    "KR": {
+      "num": "410",
+      "nome": "Coreia do Sul",
+      "lat": 36.43,
+      "lng": 127.82,
+      "centro": "contorno"
+    },
+    "KW": {
+      "num": "414",
+      "nome": "Kuwait",
+      "lat": 29.31,
+      "lng": 47.6,
+      "centro": "contorno"
+    },
+    "KZ": {
+      "num": "398",
+      "nome": "Cazaquistão",
+      "lat": 48.19,
+      "lng": 67.28,
+      "centro": "contorno"
+    },
+    "LA": {
+      "num": "418",
+      "nome": "Laos",
+      "lat": 18.45,
+      "lng": 103.75,
+      "centro": "contorno"
+    },
+    "LB": {
+      "num": "422",
+      "nome": "Líbano",
+      "lat": 33.91,
+      "lng": 35.87,
+      "centro": "contorno"
+    },
+    "LK": {
+      "num": "144",
+      "nome": "Sri Lanka",
+      "lat": 7.7,
+      "lng": 80.67,
+      "centro": "contorno"
+    },
+    "LR": {
+      "num": "430",
+      "nome": "Libéria",
+      "lat": 6.43,
+      "lng": -9.41,
+      "centro": "contorno"
+    },
+    "LS": {
+      "num": "426",
+      "nome": "Lesoto",
+      "lat": -29.63,
+      "lng": 28.17,
+      "centro": "contorno"
+    },
+    "LT": {
+      "num": "440",
+      "nome": "Lituânia",
+      "lat": 55.28,
+      "lng": 23.88,
+      "centro": "contorno"
+    },
+    "LU": {
+      "num": "442",
+      "nome": "Luxemburgo",
+      "lat": 49.77,
+      "lng": 5.97,
+      "centro": "contorno"
+    },
+    "LV": {
+      "num": "428",
+      "nome": "Letônia",
+      "lat": 56.81,
+      "lng": 24.83,
+      "centro": "contorno"
+    },
+    "LY": {
+      "num": "434",
+      "nome": "Líbia",
+      "lat": 27,
+      "lng": 17.97,
+      "centro": "contorno"
+    },
+    "MA": {
+      "num": "504",
+      "nome": "Marrocos",
+      "lat": 29.89,
+      "lng": -8.42,
+      "centro": "contorno"
+    },
+    "MD": {
+      "num": "498",
+      "nome": "Moldávia",
+      "lat": 47.2,
+      "lng": 28.41,
+      "centro": "contorno"
+    },
+    "ME": {
+      "num": "499",
+      "nome": "Montenegro",
+      "lat": 42.79,
+      "lng": 19.29,
+      "centro": "contorno"
+    },
+    "MG": {
+      "num": "450",
+      "nome": "Madagascar",
+      "lat": -19.36,
+      "lng": 46.69,
+      "centro": "contorno"
+    },
+    "MK": {
+      "num": "807",
+      "nome": "Macedônia do Norte",
+      "lat": 41.61,
+      "lng": 21.7,
+      "centro": "contorno"
+    },
+    "ML": {
+      "num": "466",
+      "nome": "Mali",
+      "lat": 17.27,
+      "lng": -3.54,
+      "centro": "contorno"
+    },
+    "MM": {
+      "num": "104",
+      "nome": "Mianmar",
+      "lat": 21.02,
+      "lng": 96.51,
+      "centro": "contorno"
+    },
+    "MN": {
+      "num": "496",
+      "nome": "Mongólia",
+      "lat": 46.82,
+      "lng": 102.95,
+      "centro": "contorno"
+    },
+    "MR": {
+      "num": "478",
+      "nome": "Mauritânia",
+      "lat": 20.21,
+      "lng": -10.33,
+      "centro": "contorno"
+    },
+    "MW": {
+      "num": "454",
+      "nome": "Malaui",
+      "lat": -13.17,
+      "lng": 34.19,
+      "centro": "contorno"
+    },
+    "MX": {
+      "num": "484",
+      "nome": "México",
+      "lat": 23.94,
+      "lng": -102.58,
+      "centro": "contorno"
+    },
+    "MY": {
+      "num": "458",
+      "nome": "Malásia",
+      "lat": 3.55,
+      "lng": 114.68,
+      "centro": "contorno"
+    },
+    "MZ": {
+      "num": "508",
+      "nome": "Moçambique",
+      "lat": -17.23,
+      "lng": 35.47,
+      "centro": "contorno"
+    },
+    "NA": {
+      "num": "516",
+      "nome": "Namíbia",
+      "lat": -22.1,
+      "lng": 17.16,
+      "centro": "contorno"
+    },
+    "NC": {
+      "num": "540",
+      "nome": "Nova Caledônia",
+      "lat": -21.26,
+      "lng": 165.53,
+      "centro": "contorno"
+    },
+    "NE": {
+      "num": "562",
+      "nome": "Níger",
+      "lat": 17.35,
+      "lng": 9.33,
+      "centro": "contorno"
+    },
+    "NG": {
+      "num": "566",
+      "nome": "Nigéria",
+      "lat": 9.55,
+      "lng": 8,
+      "centro": "contorno"
+    },
+    "NI": {
+      "num": "558",
+      "nome": "Nicarágua",
+      "lat": 12.85,
+      "lng": -85.02,
+      "centro": "contorno"
+    },
+    "NL": {
+      "num": "528",
+      "nome": "Países Baixos",
+      "lat": 52.3,
+      "lng": 5.51,
+      "centro": "contorno"
+    },
+    "NO": {
+      "num": "578",
+      "nome": "Noruega",
+      "lat": 64.54,
+      "lng": 14.24,
+      "centro": "contorno"
+    },
+    "NP": {
+      "num": "524",
+      "nome": "Nepal",
+      "lat": 28.24,
+      "lng": 84.01,
+      "centro": "contorno"
+    },
+    "NZ": {
+      "num": "554",
+      "nome": "Nova Zelândia",
+      "lat": -43.99,
+      "lng": 170.51,
+      "centro": "contorno"
+    },
+    "OM": {
+      "num": "512",
+      "nome": "Omã",
+      "lat": 20.58,
+      "lng": 56.1,
+      "centro": "contorno"
+    },
+    "PA": {
+      "num": "591",
+      "nome": "Panamá",
+      "lat": 8.53,
+      "lng": -80.11,
+      "centro": "contorno"
+    },
+    "PE": {
+      "num": "604",
+      "nome": "Peru",
+      "lat": -9.19,
+      "lng": -74.39,
+      "centro": "contorno"
+    },
+    "PG": {
+      "num": "598",
+      "nome": "Papua-Nova Guiné",
+      "lat": -6.65,
+      "lng": 144.33,
+      "centro": "contorno"
+    },
+    "PH": {
+      "num": "608",
+      "nome": "Filipinas",
+      "lat": 15.75,
+      "lng": 121.54,
+      "centro": "contorno"
+    },
+    "PK": {
+      "num": "586",
+      "nome": "Paquistão",
+      "lat": 29.97,
+      "lng": 69.41,
+      "centro": "contorno"
+    },
+    "PL": {
+      "num": "616",
+      "nome": "Polônia",
+      "lat": 52.15,
+      "lng": 19.31,
+      "centro": "contorno"
+    },
+    "PR": {
+      "num": "630",
+      "nome": "Porto Rico",
+      "lat": 18.24,
+      "lng": -66.48,
+      "centro": "contorno"
+    },
+    "PS": {
+      "num": "275",
+      "nome": "Palestina",
+      "lat": 31.94,
+      "lng": 35.27,
+      "centro": "contorno"
+    },
+    "PT": {
+      "num": "620",
+      "nome": "Portugal",
+      "lat": 39.63,
+      "lng": -8.06,
+      "centro": "contorno"
+    },
+    "PY": {
+      "num": "600",
+      "nome": "Paraguai",
+      "lat": -23.25,
+      "lng": -58.39,
+      "centro": "contorno"
+    },
+    "QA": {
+      "num": "634",
+      "nome": "Catar",
+      "lat": 25.32,
+      "lng": 51.18,
+      "centro": "contorno"
+    },
+    "RO": {
+      "num": "642",
+      "nome": "Romênia",
+      "lat": 45.86,
+      "lng": 24.94,
+      "centro": "contorno"
+    },
+    "RS": {
+      "num": "688",
+      "nome": "Sérvia",
+      "lat": 44.23,
+      "lng": 20.82,
+      "centro": "contorno"
+    },
+    "RU": {
+      "num": "643",
+      "nome": "Rússia",
+      "lat": 61.73,
+      "lng": 99.89,
+      "centro": "contorno"
+    },
+    "RW": {
+      "num": "646",
+      "nome": "Ruanda",
+      "lat": -2.01,
+      "lng": 29.92,
+      "centro": "contorno"
+    },
+    "SA": {
+      "num": "682",
+      "nome": "Arábia Saudita",
+      "lat": 24.12,
+      "lng": 44.52,
+      "centro": "contorno"
+    },
+    "SB": {
+      "num": "090",
+      "nome": "Ilhas Salomão",
+      "lat": -7.9,
+      "lng": 159.1,
+      "centro": "contorno"
+    },
+    "SD": {
+      "num": "729",
+      "nome": "Sudão",
+      "lat": 15.99,
+      "lng": 29.86,
+      "centro": "contorno"
+    },
+    "SE": {
+      "num": "752",
+      "nome": "Suécia",
+      "lat": 62.81,
+      "lng": 16.6,
+      "centro": "contorno"
+    },
+    "SI": {
+      "num": "705",
+      "nome": "Eslovênia",
+      "lat": 46.13,
+      "lng": 14.94,
+      "centro": "contorno"
+    },
+    "SK": {
+      "num": "703",
+      "nome": "Eslováquia",
+      "lat": 48.73,
+      "lng": 19.51,
+      "centro": "contorno"
+    },
+    "SL": {
+      "num": "694",
+      "nome": "Serra Leoa",
+      "lat": 8.53,
+      "lng": -11.8,
+      "centro": "contorno"
+    },
+    "SN": {
+      "num": "686",
+      "nome": "Senegal",
+      "lat": 14.35,
+      "lng": -14.51,
+      "centro": "contorno"
+    },
+    "SO": {
+      "num": "706",
+      "nome": "Somália",
+      "lat": 4.75,
+      "lng": 45.73,
+      "centro": "contorno"
+    },
+    "SR": {
+      "num": "740",
+      "nome": "Suriname",
+      "lat": 4.12,
+      "lng": -55.91,
+      "centro": "contorno"
+    },
+    "SS": {
+      "num": "728",
+      "nome": "Sudão do Sul",
+      "lat": 7.29,
+      "lng": 30.2,
+      "centro": "contorno"
+    },
+    "SV": {
+      "num": "222",
+      "nome": "El Salvador",
+      "lat": 13.73,
+      "lng": -88.87,
+      "centro": "contorno"
+    },
+    "SY": {
+      "num": "760",
+      "nome": "Síria",
+      "lat": 35.01,
+      "lng": 38.54,
+      "centro": "contorno"
+    },
+    "SZ": {
+      "num": "748",
+      "nome": "Essuatíni",
+      "lat": -26.49,
+      "lng": 31.4,
+      "centro": "contorno"
+    },
+    "TD": {
+      "num": "148",
+      "nome": "Chade",
+      "lat": 15.33,
+      "lng": 18.58,
+      "centro": "contorno"
+    },
+    "TF": {
+      "num": "260",
+      "nome": "Territórios Franceses do Sul",
+      "lat": -49.31,
+      "lng": 69.53,
+      "centro": "contorno"
+    },
+    "TG": {
+      "num": "768",
+      "nome": "Togo",
+      "lat": 8.44,
+      "lng": 1,
+      "centro": "contorno"
+    },
+    "TH": {
+      "num": "764",
+      "nome": "Tailândia",
+      "lat": 15.02,
+      "lng": 101.01,
+      "centro": "contorno"
+    },
+    "TJ": {
+      "num": "762",
+      "nome": "Tadjiquistão",
+      "lat": 38.58,
+      "lng": 71.03,
+      "centro": "contorno"
+    },
+    "TL": {
+      "num": "626",
+      "nome": "Timor-Leste",
+      "lat": -8.77,
+      "lng": 125.97,
+      "centro": "contorno"
+    },
+    "TM": {
+      "num": "795",
+      "nome": "Turcomenistão",
+      "lat": 39.09,
+      "lng": 59.28,
+      "centro": "contorno"
+    },
+    "TN": {
+      "num": "788",
+      "nome": "Tunísia",
+      "lat": 34.17,
+      "lng": 9.53,
+      "centro": "contorno"
+    },
+    "TR": {
+      "num": "792",
+      "nome": "Turquia",
+      "lat": 38.99,
+      "lng": 35.39,
+      "centro": "contorno"
+    },
+    "TT": {
+      "num": "780",
+      "nome": "Trinidad e Tobago",
+      "lat": 10.43,
+      "lng": -61.33,
+      "centro": "contorno"
+    },
+    "TW": {
+      "num": "158",
+      "nome": "Taiwan",
+      "lat": 23.74,
+      "lng": 120.97,
+      "centro": "contorno"
+    },
+    "TZ": {
+      "num": "834",
+      "nome": "Tanzânia",
+      "lat": -6.26,
+      "lng": 34.75,
+      "centro": "contorno"
+    },
+    "UA": {
+      "num": "804",
+      "nome": "Ucrânia",
+      "lat": 49.15,
+      "lng": 31.23,
+      "centro": "contorno"
+    },
+    "UG": {
+      "num": "800",
+      "nome": "Uganda",
+      "lat": 1.3,
+      "lng": 32.36,
+      "centro": "contorno"
+    },
+    "US": {
+      "num": "840",
+      "nome": "Estados Unidos",
+      "lat": 39.5,
+      "lng": -99.06,
+      "centro": "contorno"
+    },
+    "UY": {
+      "num": "858",
+      "nome": "Uruguai",
+      "lat": -32.78,
+      "lng": -56,
+      "centro": "contorno"
+    },
+    "UZ": {
+      "num": "860",
+      "nome": "Uzbequistão",
+      "lat": 41.75,
+      "lng": 63.2,
+      "centro": "contorno"
+    },
+    "VE": {
+      "num": "862",
+      "nome": "Venezuela",
+      "lat": 7.16,
+      "lng": -66.16,
+      "centro": "contorno"
+    },
+    "VN": {
+      "num": "704",
+      "nome": "Vietnã",
+      "lat": 16.66,
+      "lng": 106.29,
+      "centro": "contorno"
+    },
+    "VU": {
+      "num": "548",
+      "nome": "Vanuatu",
+      "lat": -15.22,
+      "lng": 166.91,
+      "centro": "contorno"
+    },
+    "YE": {
+      "num": "887",
+      "nome": "Iêmen",
+      "lat": 15.91,
+      "lng": 47.54,
+      "centro": "contorno"
+    },
+    "ZA": {
+      "num": "710",
+      "nome": "África do Sul",
+      "lat": -28.96,
+      "lng": 25.12,
+      "centro": "contorno"
+    },
+    "ZM": {
+      "num": "894",
+      "nome": "Zâmbia",
+      "lat": -13.4,
+      "lng": 27.73,
+      "centro": "contorno"
+    },
+    "ZW": {
+      "num": "716",
+      "nome": "Zimbábue",
+      "lat": -18.91,
+      "lng": 29.79,
+      "centro": "contorno"
+    }
+  }
+}

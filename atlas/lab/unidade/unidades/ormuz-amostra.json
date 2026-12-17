@@ -1,0 +1,580 @@
+{
+  "unidade": {
+    "id": "ormuz-amostra",
+    "pergunta": "Um estreito fecha do outro lado do mundo. Por que o diesel sobe no Brasil, se o Brasil exporta petróleo?",
+    "resposta_esperada": "Ormuz é a única saída por mar de um Golfo por onde passa um quarto do petróleo levado por navio. Sem ele, o petróleo fica mais caro. O Brasil vende petróleo bruto, mas compra diesel de fora, e o preço daqui é influenciado pela cotação internacional e pelo câmbio."
+  },
+  "cadeia": [
+    {
+      "n": 1,
+      "elo": "Ormuz é a única saída do Golfo por mar.",
+      "fatos": [
+        "ormuz-saida-do-golfo",
+        "ormuz-dependencia"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 2,
+      "elo": "Um quarto do petróleo levado por navio passa por ali, e quase todo o bruto vai para a Ásia.",
+      "fatos": [
+        "ormuz-parte-do-petroleo",
+        "ormuz-destino-asia"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 3,
+      "elo": "Com menos petróleo chegando, o preço sobe.",
+      "fatos": [],
+      "simulacao": {
+        "premissa": "A ordem é o raciocínio esperado quando a oferta cai e a procura não: não é um fato medido. O tamanho da alta não é estimado aqui."
+      }
+    },
+    {
+      "n": 4,
+      "elo": "O Brasil vende petróleo bruto, mas compra diesel de fora.",
+      "fatos": [
+        "brasil-petroleo-china",
+        "brasil-importa-diesel",
+        "brasil-refino-diesel-demanda"
+      ],
+      "simulacao": null
+    }
+  ],
+  "licoes": [
+    {
+      "id": "l1",
+      "titulo": "A porta do Golfo",
+      "elos": [
+        1,
+        2,
+        3
+      ],
+      "disciplina": "geografia",
+      "telas": [
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Um navio sai do Kuwait cheio de petróleo. Por quantos caminhos ele chega ao oceano?",
+          "acao": "Dá um palpite.",
+          "mapa": {
+            "lugar": "Kuwait",
+            "mostra": "O Golfo, com o Kuwait aceso. Depois do palpite, a rota do Kuwait até Ormuz se desenha pelo meio do Golfo.",
+            "foco": [
+              "KW",
+              "QA",
+              "Ormuz"
+            ],
+            "acender": [
+              "KW"
+            ],
+            "depois": {
+              "marcar": [
+                "Ormuz"
+              ],
+              "rota": {
+                "pontos": [
+                  "KW",
+                  [48.6, 29],
+                  [49.6, 28.6],
+                  [51.3, 27.4],
+                  [53, 26.6],
+                  [55, 26.1],
+                  "Ormuz"
+                ],
+                "estilo": "cheia",
+                "animar": true
+              }
+            }
+          },
+          "opcoes": [
+            "Um só",
+            "Dois",
+            "Vários"
+          ],
+          "certa": 0,
+          "se_errar": null,
+          "descoberta": "Por mar, o petróleo do Kuwait só chega ao oceano passando por Ormuz.",
+          "fatos": [
+            "ormuz-saida-do-golfo",
+            "ormuz-dependencia"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "tocar-no-mapa",
+          "quem": "rumo",
+          "fala": "Toque na saída do Golfo.",
+          "acao": "Toca num dos pontos do mapa.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Três passagens perto da Arábia, sem nome. A certa é Ormuz.",
+            "foco": [
+              "Suez",
+              "Bab el-Mandeb",
+              "Ormuz",
+              "KW"
+            ],
+            "alvo": "Ormuz",
+            "candidatos": [
+              "Suez",
+              "Ormuz",
+              "Bab el-Mandeb"
+            ]
+          },
+          "opcoes": null,
+          "certa": null,
+          "se_errar": "Esse ponto não dá no Golfo. Procure a passagem entre o Golfo e o oceano.",
+          "descoberta": "Ormuz, entre o Irã e Omã, é a saída do Golfo por mar.",
+          "fatos": [
+            "ormuz-saida-do-golfo"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "E se esse estreito fechar? Troque entre aberto e fechado e veja quem fica preso.",
+          "acao": "Alterna entre os dois mapas.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Com o estreito aberto, a rota sai do Golfo. Fechado, Kuwait e Catar acendem: ficam sem saída por mar.",
+            "foco": [
+              "KW",
+              "QA",
+              "Ormuz"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "estados": [
+              {
+                "rotulo": "Estreito aberto",
+                "texto": "Os navios saem do Golfo por Ormuz.",
+                "rota": {
+                  "pontos": [
+                    "KW",
+                    [48.6, 29],
+                    [49.6, 28.6],
+                    [51.3, 27.4],
+                    [53, 26.6],
+                    [55, 26.1],
+                    "Ormuz"
+                  ],
+                  "estilo": "cheia",
+                  "animar": true
+                }
+              },
+              {
+                "rotulo": "Estreito fechado",
+                "texto": "Kuwait e Catar ficam sem saída por mar. O Bahrein, pequeno demais para este mapa, também.",
+                "acender": [
+                  "KW",
+                  "QA"
+                ],
+                "fechado": [
+                  "Ormuz"
+                ],
+                "rota": {
+                  "pontos": [
+                    "KW",
+                    [48.6, 29],
+                    [49.6, 28.6],
+                    [51.3, 27.4],
+                    [53, 26.6],
+                    [55, 26.1],
+                    "Ormuz"
+                  ],
+                  "estilo": "tracejada",
+                  "animar": false
+                }
+              }
+            ]
+          },
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Catar, Bahrein e Kuwait dependem de Ormuz para levar suas cargas por mar.",
+          "fatos": [
+            "ormuz-dependencia"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "De todo o petróleo levado por navio no mundo, quanto passa por aqui?",
+          "acao": "Dá um palpite.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Ormuz em destaque. Depois do palpite, o número 25% sobe ao lado do estreito.",
+            "foco": [
+              "Ormuz",
+              "QA"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "depois": {
+              "numero": {
+                "lugar": "Ormuz",
+                "valor": 25,
+                "sufixo": "%",
+                "fato": "ormuz-parte-do-petroleo"
+              }
+            }
+          },
+          "opcoes": [
+            "Um décimo",
+            "Um quarto",
+            "Metade"
+          ],
+          "certa": 1,
+          "se_errar": null,
+          "descoberta": "Cerca de um quarto do petróleo e dos derivados levados por mar passou por Ormuz no 1º semestre de 2025.",
+          "fatos": [
+            "ormuz-parte-do-petroleo"
+          ],
+          "simulacao": null,
+          "resumo": true
+        },
+        {
+          "tipo": "animacao",
+          "quem": "rumo",
+          "fala": "E esse petróleo todo vai para onde? Toque e siga a rota.",
+          "acao": "Dispara a rota no mapa.",
+          "botao": "Ver para onde vai",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "A rota sai de Ormuz pelo golfo de Omã, passa ao sul da Índia e do Sri Lanka e chega a Malaca; o número 89% aparece.",
+            "foco": [
+              "Ormuz",
+              "Malaca"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "depois": {
+              "marcar": [
+                "Malaca"
+              ],
+              "rota": {
+                "pontos": [
+                  "Ormuz",
+                  [58.3, 24.8],
+                  [62, 22],
+                  [68, 17],
+                  [76.5, 6.5],
+                  [81, 5],
+                  [88, 5.5],
+                  [94.5, 6.5],
+                  [98.5, 4.8],
+                  "Malaca"
+                ],
+                "estilo": "cheia",
+                "animar": true
+              },
+              "numero": {
+                "lugar": "Malaca",
+                "valor": 89,
+                "sufixo": "% para a Ásia",
+                "fato": "ormuz-destino-asia"
+              }
+            }
+          },
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "A Ásia recebeu 89% do petróleo bruto que cruzou Ormuz no 1º semestre de 2025.",
+          "fatos": [
+            "ormuz-destino-asia"
+          ],
+          "simulacao": null,
+          "resumo": true
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Então, se Ormuz fechar, para onde deixa de ir mais petróleo?",
+          "acao": "Escolhe uma resposta.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "O mundo, com Ormuz marcado e a rota para a Ásia tracejada.",
+            "caixa": [
+              -80,
+              -40,
+              140,
+              60
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "rota": {
+              "pontos": [
+                "Ormuz",
+                [58.3, 24.8],
+                [62, 22],
+                [68, 17],
+                [76.5, 6.5],
+                [81, 5],
+                [88, 5.5],
+                [94.5, 6.5],
+                [98.5, 4.8],
+                "Malaca"
+              ],
+              "estilo": "tracejada"
+            }
+          },
+          "opcoes": [
+            "A Ásia",
+            "A Europa",
+            "A América do Sul"
+          ],
+          "certa": 0,
+          "se_errar": "Lembra para onde a rota seguiu depois de Ormuz? Olhe de novo o número que apareceu.",
+          "descoberta": "Quase todo o bruto que cruza Ormuz vai para a Ásia: é para lá que deixa de chegar mais petróleo.",
+          "fatos": [
+            "ormuz-destino-asia"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "ordenar",
+          "quem": "rumo",
+          "fala": "Monte a ordem: o que acontece primeiro, e o que vem depois?",
+          "acao": "Toca nas peças na ordem certa.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Ormuz fechado e a rota para a Ásia tracejada.",
+            "foco": [
+              "Ormuz",
+              "Malaca"
+            ],
+            "fechado": [
+              "Ormuz"
+            ],
+            "marcar": [
+              "Malaca"
+            ],
+            "rota": {
+              "pontos": [
+                "Ormuz",
+                [58.3, 24.8],
+                [62, 22],
+                [68, 17],
+                [76.5, 6.5],
+                [81, 5],
+                [88, 5.5],
+                [94.5, 6.5],
+                [98.5, 4.8],
+                "Malaca"
+              ],
+              "estilo": "tracejada"
+            }
+          },
+          "opcoes": [
+            "Os compradores disputam o que sobra",
+            "O estreito fecha",
+            "O preço sobe",
+            "Chega menos petróleo à Ásia"
+          ],
+          "certa": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "se_errar": "Comece pelo estreito. O preço é a última coisa a mudar.",
+          "descoberta": "Estreito fechado vira preço mais alto: chega menos petróleo e a procura continua.",
+          "fatos": [
+            "ormuz-destino-asia"
+          ],
+          "simulacao": {
+            "premissa": "A ordem é o raciocínio esperado quando a oferta cai e a procura não: não é um fato medido. O tamanho da alta não é estimado aqui."
+          },
+          "resumo": true
+        },
+        {
+          "tipo": "conclusao",
+          "quem": "rumo",
+          "fala": "Agora junte as peças numa frase só.",
+          "acao": "Escolhe uma peça para cada lacuna.",
+          "frase": "Ormuz importa porque é ___ de um Golfo por onde passa ___ levado por navio.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "O Golfo e Ormuz marcado.",
+            "foco": [
+              "KW",
+              "Ormuz"
+            ],
+            "marcar": [
+              "Ormuz"
+            ]
+          },
+          "opcoes": [
+            [
+              "um canal cavado pelo homem",
+              "a única saída por mar",
+              "o maior porto"
+            ],
+            [
+              "quase todo o petróleo",
+              "um quarto do petróleo",
+              "um centésimo do petróleo"
+            ]
+          ],
+          "certa": [1, 1],
+          "se_errar": "Volte ao que você viu: quantas saídas por mar o Golfo tem, e quanto do petróleo passa ali?",
+          "descoberta": "Ormuz é a única saída por mar de um Golfo por onde passa um quarto do petróleo levado por navio.",
+          "fatos": [
+            "ormuz-dependencia",
+            "ormuz-parte-do-petroleo"
+          ],
+          "simulacao": null
+        }
+      ]
+    }
+  ],
+  "cena": {
+    "aberturas": {
+      "A": [],
+      "B": [
+        {
+          "tipo": "fala",
+          "quem": "lia",
+          "fala": "Rumo, imagina: Ormuz fechou. Aqui no porto todo mundo pergunta se o diesel no Brasil vai subir.",
+          "acao": "Lê e toca para seguir.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "O mundo, com o Brasil aceso e Ormuz fechado do outro lado.",
+            "foco": [
+              "BR",
+              "Ormuz"
+            ],
+            "acender": [
+              "BR"
+            ],
+            "fechado": [
+              "Ormuz"
+            ]
+          },
+          "descoberta": "O problema da cena: se Ormuz fechar, o diesel sobe no Brasil?",
+          "fatos": [],
+          "simulacao": {
+            "premissa": "Cenário imaginado para a conversa: a cena supõe que Ormuz fechou."
+          }
+        },
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Relaxa, Lia! A gente vende petróleo. Se ele fica caro, o Brasil sai ganhando.",
+          "acao": "Quem tem razão?",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "O Brasil aceso. Depois do palpite, Ormuz aparece fechado.",
+            "foco": [
+              "BR",
+              "Ormuz"
+            ],
+            "acender": [
+              "BR"
+            ],
+            "depois": {
+              "fechado": [
+                "Ormuz"
+              ]
+            }
+          },
+          "opcoes": [
+            "O Rumo: o Brasil só ganha",
+            "A Lia: o diesel pode subir",
+            "Os dois, em parte"
+          ],
+          "certa": 2,
+          "se_errar": null,
+          "descoberta": "O Brasil vende petróleo bruto, mas também importa diesel para a parte que suas refinarias não atendem.",
+          "fatos": [
+            "brasil-refino-diesel-demanda"
+          ],
+          "simulacao": {
+            "premissa": "Cenário imaginado para a conversa: a cena supõe que Ormuz fechou."
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "lia",
+          "fala": "Olha os dois lados da conta do Brasil: o que a gente vende e o que a gente compra.",
+          "acao": "Alterna entre os dois mapas.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Vendendo: Brasil e China acesos. Comprando: o Brasil aceso e o diesel que vem de fora.",
+            "foco": [
+              "BR",
+              "CN"
+            ],
+            "estados": [
+              {
+                "rotulo": "O que o Brasil vende",
+                "texto": "A China recebeu 44% do petróleo que o Brasil exportou em 2024.",
+                "acender": [
+                  "BR",
+                  "CN"
+                ]
+              },
+              {
+                "rotulo": "O que o Brasil compra",
+                "texto": "Em 2024, o Brasil importou cerca de 14,3 milhões de m³ de óleo diesel.",
+                "acender": [
+                  "BR"
+                ],
+                "numero": {
+                  "lugar": "BR",
+                  "valor": 14.3,
+                  "sufixo": " mi de m³ de diesel",
+                  "fato": "brasil-importa-diesel"
+                }
+              }
+            ]
+          },
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "O Brasil vende petróleo bruto, e a China é quem mais compra. Mas o diesel, o país também compra de fora.",
+          "fatos": [
+            "brasil-petroleo-china",
+            "brasil-importa-diesel"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "fala",
+          "quem": "lia",
+          "fala": "Vende de um lado, compra do outro. Quanto isso pesa no diesel, a gente monta na unidade completa.",
+          "acao": "Lê e toca para seguir.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "O Brasil aceso, com Ormuz fechado ao fundo.",
+            "foco": [
+              "BR",
+              "Ormuz"
+            ],
+            "acender": [
+              "BR"
+            ],
+            "fechado": [
+              "Ormuz"
+            ]
+          },
+          "descoberta": "A cotação internacional e o câmbio pesam no custo do combustível no Brasil, mesmo o país exportando petróleo.",
+          "fatos": [
+            "brasil-preco-cotacao-cambio",
+            "brasil-importa-diesel"
+          ],
+          "simulacao": null
+        }
+      ]
+    },
+    "telas": []
+  }
+}
