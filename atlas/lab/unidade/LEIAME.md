@@ -67,7 +67,7 @@ Tela de tipo desconhecido ou incompleta toca como caixa cinza com "Continuar". `
 
 Sem nenhum deles, a tela toca como rascunho: o mapa enquadra `mapa.lugar` (se o tocador conhecer; senão, o mundo), marca o lugar e mostra uma caixa cinza "Aqui o mapa mostra: ..." com o texto de `mapa.mostra`.
 
-Um **lugar** é a chave ou o nome de um lugar de `lugares.json` (sem diferença de acento e maiúscula; "Estreito de Ormuz" e "Ormuz" valem) ou o código de duas letras de um país (`"KW"`). Lugar que não está em `lugares.json` não pode ser usado: a posição tem de existir no repositório (gargalos de `atlas/data/manual.json`, `atlas/jogo/lugares.json` ou os países de `atlas/js/data.js`). Hoje: Ormuz, Malaca, Suez, Bab el-Mandeb, Panama, Bosforo, Gibraltar, Boa Esperanca, Sunda, Lombok, Singapura, Estreito de Singapura, Canal Phillips e os 173 países do Atlas (o Bahrein não está: é pequeno demais para o contorno). A posição de um país (onde vai o nome, o número e o ponto) é o centro do maior pedaço do contorno dele em `atlas/vendor/countries-110m.json`, calculado por `gerar-dados.mjs`; o campo `centro` de cada país em `lugares.json` diz de onde veio (`contorno`, ou `data.js` se o país não tiver contorno).
+Um **lugar** é a chave ou o nome de um lugar de `lugares.json` (sem diferença de acento e maiúscula; "Estreito de Ormuz" e "Ormuz" valem) ou o código de duas letras de um país (`"KW"`). Lugar que não está em `lugares.json` não pode ser usado: a posição tem de existir no repositório (gargalos de `atlas/data/manual.json`, `atlas/jogo/lugares.json` ou os países de `atlas/js/data.js`). Hoje: Ormuz, Malaca, Suez, Bab el-Mandeb, Panama, Bosforo, Gibraltar, Boa Esperanca, Sunda, Lombok, Singapura, Estreito de Singapura, Canal Phillips e os 173 países do Atlas (o Bahrein não está: ele aparece desenhado de perto, com o contorno detalhado, mas não tem posição em `lugares.json` e não pode ser citado numa tela). A posição de um país (onde vai o nome, o número e o ponto) é o centro do maior pedaço do contorno dele em `atlas/vendor/countries-110m.json`, calculado por `gerar-dados.mjs`; o campo `centro` de cada país em `lugares.json` diz de onde veio (`contorno`, ou `data.js` se o país não tiver contorno).
 
 | Campo | Formato | O que faz |
 |---|---|---|
@@ -93,6 +93,12 @@ Sem `foco` nem `caixa`, o tocador enquadra tudo o que a tela cita (pontos de des
 **Nomes e `tocar-no-mapa`.** Os candidatos ficam sem nome até a resposta: um candidato em `nomes` (em qualquer camada da tela) é erro no validador, e o tocador o tira de `nomes` mesmo assim. A pergunta não deve usar um nome que o mapa ainda não mostrou.
 
 **Altura do mapa.** Nas telas respondidas no painel (`escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`) e na abertura da parte, o mapa fica mais baixo, para as opções caberem no celular sem rolar; nas outras, mais alto. Se mesmo assim o conteúdo da tela não couber no painel, o mapa cede a altura que falta (até o mínimo de 120 px) antes da resposta; depois da resposta ele não muda mais, para não pular. O enquadramento (e a colocação dos rótulos) se refaz quando a altura muda. O selo "simulação" e o botão "Fonte" ficam no canto de baixo do mapa; no `comparar`, os dois botões de estado ficam no alto do mapa.
+
+## Os dois contornos do mapa
+
+O mapa abre com o contorno leve (`atlas/vendor/countries-110m.json`). Depois que a primeira tela aparece, o tocador busca o contorno detalhado (`atlas/lab/vendor/countries-50m.json`, origem e licença em `atlas/lab/vendor/LEIAME.md`) e o monta aos poucos, sem travar a tela. Com a economia de dados do navegador ligada, ou se a busca falhar, o tocador segue só com o leve, sem aviso.
+
+Vista de perto (altura do mapa até 17° de latitude, como as telas do Golfo) usa o contorno detalhado: o Golfo Pérsico deixa de ficar quadrado e o Bahrein, o Kosovo e outros países pequenos aparecem como terra. Vista mais aberta (Suez + Golfo, Ormuz–Malaca, o mundo) continua no leve, que pesa menos no celular. Só um dos dois aparece por vez. Enquanto a câmera voa de uma vista aberta para uma de perto (ou o contrário), vale o leve; o detalhado entra quando ela para. Nomes, pontos, números, rotas, o enquadramento e a lista de países que podem ser citados continuam vindo de `lugares.json` e do contorno leve: o detalhado só muda o desenho da terra. País aceso fica aceso nos dois.
 
 ## Dados de apoio
 

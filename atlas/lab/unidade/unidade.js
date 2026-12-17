@@ -2,9 +2,10 @@
  * Laboratório · Tocador de unidades: a tela.
  *
  * Lê uma unidade de unidades/<id>.json (formato em LEIAME.md), os fatos de fatos.json, as posições de lugares.json e
- * o contorno dos países de atlas/vendor/, e toca a unidade: tela inicial com a pergunta e as partes; cada parte começa
- * por uma tela de abertura (a pergunta, o nome e o objetivo da parte, fora do progresso e do placar) e segue tela
- * por tela, com o erro voltando no fim; o fim de cada parte traz o resumo.
+ * o contorno dos países (o leve, de atlas/vendor/; o detalhado, de atlas/lab/vendor/, chega depois da primeira tela),
+ * e toca a unidade: tela inicial com a pergunta e as partes; cada parte começa por uma tela de abertura (a pergunta,
+ * o nome e o objetivo da parte, fora do progresso e do placar) e segue tela por tela, com o erro voltando no fim; o
+ * fim de cada parte traz o resumo.
  *
  * Endereço: ?u=<id da unidade> (sem u, a amostra) e &parte=l1 | cena-A | cena-B | cena para abrir direto numa parte.
  * Não guarda progresso.
@@ -46,7 +47,7 @@
   // mapa que não faz nada: o tocador segue sem países quando o mapa de verdade não pôde ser criado
   const SEM_MAPA = {
     MUNDO, descrever: () => '', caixaDe: () => MUNDO, enquadrar: () => Promise.resolve(), desenhar: () => Promise.resolve(),
-    reservar() {}, limpar() {}, pontos: () => [], travarPontos() {}, marcarPontos() {}, tirarPontos() {}, temPais: () => false,
+    reservar() {}, limpar() {}, pontos: () => [], travarPontos() {}, marcarPontos() {}, tirarPontos() {}, detalhar() {}, temPais: () => false,
   };
 
   /* ============================================================ carga */
@@ -88,6 +89,24 @@
     $('sair').addEventListener('click', () => ir(null));
     prepararFolha();
     rotear();
+    if (mapaOk) depoisDaPrimeiraTela(carregarDetalhe);
+  }
+  // o contorno detalhado (atlas/lab/vendor/countries-50m.json, ~740 KB) vem depois da primeira tela, sem bloquear
+  // nada: com a página carregada, passado o primeiro voo da câmera, no tempo ocioso. Com economia de dados ligada, ou
+  // se a busca falhar, o mapa segue só com o contorno leve, sem aviso.
+  function depoisDaPrimeiraTela(f) {
+    const ocioso = () => (typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(f, { timeout: 3000 }) : f());
+    const esperar = () => setTimeout(ocioso, 1000);
+    if (document.readyState === 'complete') esperar();
+    else window.addEventListener('load', esperar, { once: true });
+  }
+  function carregarDetalhe() {
+    const conexao = navigator.connection;
+    if ((conexao && conexao.saveData) || typeof mapa.detalhar !== 'function') return;
+    fetch('../vendor/countries-50m.json')
+      .then(r => (r.ok ? r.json() : null))
+      .then(topo50 => { if (topo50) mapa.detalhar(topo50); })
+      .catch(() => {});
   }
   function erroDeCarga(msg) {
     const c = $('conteudo');
