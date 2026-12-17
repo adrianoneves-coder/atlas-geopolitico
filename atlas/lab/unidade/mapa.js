@@ -7,18 +7,35 @@
  * largo por 1/cos(latitude do centro). Assim a câmera é só o viewBox, e animar o viewBox anima a câmera.
  *
  * Por cima, uma segunda camada SVG em pixels da tela (pontos, nomes, rotas, "fechado" e número) e uma camada HTML
- * com os pontos tocáveis (botões de verdade). As duas são reposicionadas a cada quadro da câmera, por isso ponto e
- * letra têm sempre o mesmo tamanho na tela, qualquer que seja o zoom.
+ * com os pontos tocáveis (botões de verdade). Ponto e letra têm sempre o mesmo tamanho na tela, qualquer que seja o
+ * zoom.
+ *
+ * Rótulos: uma colocação só, por prioridade (número > fechado > marcado > país aceso > nomes de fundo). Cada rótulo
+ * testa posições em volta do seu ponto e fica na primeira que cabe no quadro sem cobrir rótulo ou ponto já colocado
+ * (inclusive os tocáveis e o nome deles), a nota "trajeto ilustrativo" nem o que é HTML por cima do mapa
+ * (opcoes.evitar: selo, "Fonte", botões do comparar); entre as que cabem, prefere não passar por cima de rota. Os
+ * nomes de fundo (camada.nomes) somem se não couberem; os outros nunca somem: sem posição livre, ficam na de menor
+ * sobreposição. A colocação roda quando o conteúdo muda e quando a câmera para; durante o voo da câmera os rótulos
+ * só acompanham o ponto, com a posição relativa já escolhida. A largura de cada texto é medida uma vez e guardada.
+ * Mapa estreito (menos de 360 px): o número usa letra menor. Mapa de celular (menos de 480 px): o nome de lugar
+ * fechado usa a forma curta quando
+ * lugares.json tem uma (a chave, se ela aparece dentro do nome: "Ormuz" em "Estreito de Ormuz").
+ *
+ * Desempenho: durante o voo, só ficam no SVG os países que cruzam a vista de partida ou a de chegada (com folga); ao
+ * parar, só os que cruzam a vista final com folga. A cada quadro, se a vista sair da região preparada, ela é refeita
+ * na hora: nenhum país falta na tela.
  *
  * Antártida fica de fora. Anéis que cruzam a linha de 180° (Rússia, Fiji) são desdobrados para o leste.
  *
- * API: LabMapa.criar(elemento, topo, paises) -> mapa
+ * API: LabMapa.criar(elemento, topo, paises, opcoes) -> mapa
  *   paises: { A2: { num, nome, lat, lng } } (de lugares.json)
+ *   opcoes.evitar: () => [elementos HTML por cima do mapa que os rótulos não podem cobrir] (opcional)
  *   mapa.caixaDe(itens)                 itens resolvidos ({ tipo: 'ponto', lat, lng } ou { tipo: 'pais', id }) -> [o, s, l, n]
  *   mapa.enquadrar(caixa, animar)       Promise: anima a câmera até a caixa (na hora com redução de movimento)
- *   mapa.desenhar(camada)               Promise: troca o que está por cima. camada = { marcar, fechado, acender, rotas, numero }
- *                                         marcar/fechado: [{ nome, lat, lng }]; acender: ['BR', ...];
+ *   mapa.desenhar(camada)               Promise: troca o que está por cima. camada = { marcar, fechado, acender, rotas, numero, nomes }
+ *                                         marcar/fechado: [{ id, nome, lat, lng }]; acender: ['BR', ...];
  *                                         rotas: [{ pontos: [{ lat, lng }], estilo, animar }]; numero: { lat, lng, valor, sufixo }
+ *                                         nomes: [{ id, texto, lat, lng, tipo: 'pais' | 'lugar' | 'mar' | 'regiao' }] (na ordem de prioridade)
  *   mapa.pontos(lista, aoEscolher)      pontos tocáveis: [{ id, lat, lng }] -> botões "Ponto 1", "Ponto 2"...
  *   mapa.marcarPontos(escolhido, certo, nomeCerto)   depois de conferir: certo e errado, com ícone e nome
  *   mapa.travarPontos()                 os pontos deixam de responder
@@ -32,6 +49,8 @@
   const DURACAO_CAMERA = 700;
   const DURACAO_ROTA = 1100;
   const DURACAO_NUMERO = 900;
+  const ESTREITO = 360;          // largura (px) abaixo da qual o número encolhe
+  const NOME_CURTO = 480;        // largura (px) abaixo da qual o "fechado" usa o nome curto (todo celular em pé)
   let serie = 0;
 
   const reduzir = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,8 +72,9 @@
     return salta ? anel.map(([lng, lat]) => [lng < 0 ? lng + 360 : lng, lat]) : anel;
   }
 
-  function criar(raiz, topo, paises) {
+  function criar(raiz, topo, paises, opcoes) {
     const porNum = new Map(Object.entries(paises || {}).map(([a2, p]) => [String(p.num), a2]));
+    const evitar = opcoes && typeof opcoes.evitar === 'function' ? opcoes.evitar : () => [];
 
     raiz.classList.add('mapa');
     const base = no('svg', { class: 'mapa-base', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' });
@@ -63,8 +83,8 @@
     base.append(gPaises);
     const sobre = no('svg', { class: 'mapa-sobre', 'aria-hidden': 'true', focusable: 'false' });
     const defs = no('defs');
-    const gRotas = no('g'), gMarcas = no('g'), gNomes = no('g');
-    sobre.append(defs, gRotas, gMarcas, gNomes);
+    const gRotas = no('g'), gFundo = no('g', { class: 'mapa-nomes-fundo' }), gMarcas = no('g'), gNomes = no('g');
+    sobre.append(defs, gRotas, gFundo, gMarcas, gNomes);
     const nota = no('text', { class: 'mapa-nota' }, 'trajeto ilustrativo');
     sobre.append(nota);
     const toques = document.createElement('div');
@@ -74,6 +94,7 @@
     /* ---------------------------------------------------------- países */
     const caixaDoPais = new Map();
     const caminhoDoPais = new Map();
+    const todosPaises = [];    // { p, o, s, l, n, ve }: para esconder o que está longe da vista
     const feats = topo && window.topojson ? window.topojson.feature(topo, topo.objects.countries).features : [];
     for (const f of feats) {
       if (!f.geometry || String(f.id) === '010') continue;   // Antártida
@@ -86,9 +107,11 @@
           for (const [lng, lat] of anel) { o = Math.min(o, lng); l = Math.max(l, lng); s = Math.min(s, lat); n = Math.max(n, lat); }
         }
       }
+      if (!d) continue;
       const a2 = porNum.get(String(f.id)) || null;
       const p = no('path', { d, class: 'pais', 'fill-rule': 'evenodd', 'vector-effect': 'non-scaling-stroke', 'data-a2': a2 });
       gPaises.append(p);
+      todosPaises.push({ p, o, s, l, n, ve: true });
       if (a2) { caixaDoPais.set(a2, [o, s, l, n]); caminhoDoPais.set(a2, p); }
     }
 
@@ -117,23 +140,54 @@
     function reservar(topo, basePx) {
       reservaTopo = topo || 0; reservaBase = basePx == null ? 40 : basePx;
     }
-    function projetar(lat, lng) {
-      const v = vista(cam);
-      return [(lng - v.x) * W / v.w, (-lat - v.y) * H / v.h];
+    // projeção da câmera atual em pixels, guardada a cada quadro (não refeita para cada ponto)
+    let px = { x: 0, y: 0, sx: 1, sy: 1 };
+    function projetar(lat, lng) { return [(lng - px.x) * px.sx, (-lat - px.y) * px.sy]; }
+
+    // países longe da vista ficam fora do desenho; "regiao" é a caixa [o, s, l, n] (graus) em que todos os países que
+    // a cruzam estão visíveis
+    let regiao = null;
+    const caixaDaVista = (v, folga) => {
+      const fx = v.w * folga + 3, fy = v.h * folga + 3;
+      return [v.x - fx, -(v.y + v.h) - fy, v.x + v.w + fx, -v.y + fy];
+    };
+    const contem = (a, b) => !!a && b[0] >= a[0] && b[1] >= a[1] && b[2] <= a[2] && b[3] <= a[3];
+    const uniao = (a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
+    function recortar(caixa) {
+      regiao = caixa;
+      for (const c of todosPaises) {
+        const ve = c.o <= caixa[2] && c.l >= caixa[0] && c.s <= caixa[3] && c.n >= caixa[1];
+        if (ve !== c.ve) { c.ve = ve; c.p.style.display = ve ? '' : 'none'; }
+      }
     }
+
     function aplicar() {
       if (!cam || !W || !H) return;
       const v = vista(cam);
+      px = { x: v.x, y: v.y, sx: W / v.w, sy: H / v.h };
+      // rede de segurança: se a vista sair da região preparada, refaz já (nenhum país falta na tela)
+      if (!contem(regiao, caixaDaVista(v, 0))) recortar(caixaDaVista(v, 0.25));
       base.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`);
-      sobre.setAttribute('viewBox', `0 0 ${W} ${H}`);
       reposicionar();
+    }
+    // tamanho do mapa: só refaz quando muda. A altura do mapa anima e o observador avisa a cada quadro dessa
+    // transição: a colocação dos rótulos espera o tamanho parar de mudar (até lá, eles só acompanham os pontos)
+    let colocacaoPendente = 0;
+    function agendarColocacao() {
+      clearTimeout(colocacaoPendente);
+      colocacaoPendente = setTimeout(() => { colocacaoPendente = 0; if (!animacao) colocar(); }, 120);
     }
     function medir() {
       const r = raiz.getBoundingClientRect();
-      W = Math.round(r.width); H = Math.round(r.height);
-      if (!W || !H) return false;
+      const w = Math.round(r.width), h = Math.round(r.height);
+      if (!w || !h) return false;
+      if (w === W && h === H && cam) return true;
+      W = w; H = h;
+      sobre.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      sobre.classList.toggle('estreito', W < ESTREITO);
       if (!animacao) cam = camDaCaixa(ultimaCaixa);
       aplicar();
+      if (!animacao) agendarColocacao();
       return true;
     }
     if ('ResizeObserver' in window) new ResizeObserver(() => medir()).observe(raiz);
@@ -144,15 +198,26 @@
       animacao = 0;
       if (fimDaAnimacao) { const f = fimDaAnimacao; fimDaAnimacao = null; f(); }
     }
+    // câmera parada: só os países perto da vista final, e os rótulos colocados de novo
+    function aoParar() {
+      if (cam && W && H) recortar(caixaDaVista(vista(cam), 0.25));
+      colocar();
+    }
     function enquadrar(caixa, animar) {
       pararCamera();
       ultimaCaixa = caixa || MUNDO;
       if (!W || !H) { if (!medir()) return Promise.resolve(); }
       const alvo = camDaCaixa(ultimaCaixa);
-      if (!animar || !cam || reduzir()) { cam = alvo; aplicar(); return Promise.resolve(); }
+      if (!animar || !cam || reduzir()) { cam = alvo; aplicar(); aoParar(); return Promise.resolve(); }
       const de = { ...cam };
       const caixaDoVoo = ultimaCaixa;
-      if (Math.abs(de.cx - alvo.cx) < 0.01 && Math.abs(de.cy - alvo.cy) < 0.01 && Math.abs(de.h - alvo.h) < 0.01) return Promise.resolve();
+      if (Math.abs(de.cx - alvo.cx) < 0.01 && Math.abs(de.cy - alvo.cy) < 0.01 && Math.abs(de.h - alvo.h) < 0.01) { aoParar(); return Promise.resolve(); }
+      // os rótulos são colocados já para a câmera de chegada: no voo só acompanham o ponto, e chegam no lugar
+      // (colocados com a câmera de partida, um ponto ainda fora do quadro arrastaria o rótulo longe dele)
+      cam = alvo; aplicar(); colocar();
+      cam = { ...de }; aplicar();
+      // durante o voo: os países que cruzam a vista de partida ou a de chegada (as do meio ficam entre as duas)
+      recortar(uniao(caixaDaVista(vista(de), 0.2), caixaDaVista(vista(alvo), 0.2)));
       const t0 = performance.now();
       return new Promise(resolve => {
         fimDaAnimacao = resolve;
@@ -162,7 +227,11 @@
           cam = { cx: de.cx + (alvo.cx - de.cx) * e, cy: de.cy + (alvo.cy - de.cy) * e, h: de.h * Math.pow(alvo.h / de.h, e) };
           aplicar();
           if (t < 1) animacao = requestAnimationFrame(passo);
-          else { animacao = 0; const f = fimDaAnimacao; fimDaAnimacao = null; if (f) f(); }
+          else {
+            animacao = 0;
+            aoParar();
+            const f = fimDaAnimacao; fimDaAnimacao = null; if (f) f();
+          }
         };
         animacao = requestAnimationFrame(passo);
       });
@@ -189,33 +258,51 @@
     }
 
     /* ---------------------------------------------------------- camada de cima */
-    let itens = [];            // { atualizar() } de tudo o que está desenhado por cima
+    let itens = [];            // { atualizar() } de pontos e rotas, refeito a cada quadro
+    let marcas = [];           // pontos desenhados (obstáculos dos rótulos): { lat, lng, raio }
+    let rotulos = [];          // rótulos, na ordem de prioridade (ver "colocar")
+    let rotasDesenhadas = [];  // [[{ lat, lng }]]: para os rótulos evitarem passar por cima
     let pontosTocaveis = [];   // { botao, lat, lng }
     let timers = [];
+    const medidas = new Map(); // largura medida de cada texto, por tamanho e classe
 
     function limpar() {
       for (const t of timers) { clearTimeout(t); cancelAnimationFrame(t); }
       timers = [];
-      itens = [];
-      defs.replaceChildren(); gRotas.replaceChildren(); gMarcas.replaceChildren(); gNomes.replaceChildren();
+      itens = []; marcas = []; rotulos = []; rotasDesenhadas = [];
+      defs.replaceChildren(); gRotas.replaceChildren(); gFundo.replaceChildren(); gMarcas.replaceChildren(); gNomes.replaceChildren();
       for (const p of caminhoDoPais.values()) p.classList.remove('aceso');
     }
-    const larguraMedida = (t, tamanho) => {
+    // largura do texto: medida uma vez (só quando o elemento já mostra esse texto) e guardada
+    function larguraDe(el, texto, tamanho, classe, fator) {
+      const chave = `${classe}|${tamanho}|${texto}`;
+      if (medidas.has(chave)) return medidas.get(chave);
       let l = 0;
-      try { l = t.getComputedTextLength(); } catch { l = 0; }
-      return l > 0 ? l : larguraDoTexto(t.textContent || '', tamanho) * 1.1;
-    };
+      if (el.textContent === texto) { try { l = el.getComputedTextLength(); } catch { l = 0; } }
+      if (l > 0) { medidas.set(chave, l); return l; }
+      return larguraDoTexto(texto, tamanho) * (fator || 1.1);
+    }
+
     function reposicionar() {
+      if (!cam || !W || !H) return;
       nota.setAttribute('x', 8); nota.setAttribute('y', Math.max(14, H - 10));
       for (const it of itens) it.atualizar();
+      for (const r of rotulos) if (r.visivel) moverRotulo(r);
       for (const p of pontosTocaveis) {
         const [x, y] = projetar(p.lat, p.lng);
         p.botao.style.left = `${f1(x)}px`;
         p.botao.style.top = `${f1(y)}px`;
         p.botao.classList.toggle('rotulo-esquerda', x > W * 0.55);
-        p.lugarNoQuadro = rumoNoQuadro(x, y);
-        p.botao.setAttribute('aria-label', `Ponto ${p.n}, ${p.lugarNoQuadro}${p.sufixo || ''}`);
       }
+    }
+    // durante o voo, o rótulo só acompanha o ponto (posição relativa escolhida na última colocação)
+    function moverRotulo(r) {
+      const [x, y] = projetar(r.lat, r.lng);
+      const bx = x + r.dx, by = y + r.dy;
+      r.el.setAttribute('x', f1(bx));
+      r.el.setAttribute('y', f1(by + r.linha));
+      if (r.selo) { r.selo.setAttribute('x', f1(bx)); r.selo.setAttribute('y', f1(by + r.linha + r.tamanho * 0.75 + 4)); }
+      if (r.ponto) { r.ponto.setAttribute('cx', f1(x)); r.ponto.setAttribute('cy', f1(y)); }
     }
 
     // posição no quadro, em palavras, para o nome acessível dos pontos tocáveis (sem dizer o lugar)
@@ -226,33 +313,138 @@
       if (v && h) return `a ${{ norteoeste: 'noroeste', norteleste: 'nordeste', suloeste: 'sudoeste', sulleste: 'sudeste' }[v + h]}`;
       return v ? `ao ${v}` : `a ${h}`;
     }
-    // nome ao lado do ponto: troca de lado perto da borda e, se não couber de nenhum lado, fica preso dentro do mapa
-    function nome(texto, lat, lng, classe, afastar = 9) {
-      const t = no('text', { class: `mapa-nome ${classe || ''}`, 'text-anchor': 'start' }, texto);
-      gNomes.append(t);
-      itens.push({ atualizar() {
-        const [x, y] = projetar(lat, lng);
-        const larg = larguraMedida(t, 14);
-        let xx = x + afastar;
-        if (xx + larg > W - 6) xx = x - afastar - larg;
-        xx = Math.max(6, Math.min(W - 6 - larg, xx));
-        t.setAttribute('x', f1(xx));
-        t.setAttribute('y', f1(Math.max(16, Math.min(H - 24, y + 5))));
-      } });
+
+    /* ---------------------------------------------------------- rótulos
+     * Um rótulo: { el, lat, lng, tipo, essencial, tamanho, classe, textos: { longo, curto }, afastar, modo,
+     *              selo, ponto, dx, dy, linha, visivel }
+     * modo: 'lado' (ao lado de um ponto: direita, esquerda, acima, abaixo, diagonais), 'centro' (centrado no ponto e
+     * depois em volta) ou 'numero' (acima, abaixo, direita, esquerda). */
+    function novoRotulo(r) {
+      const el = no('text', { class: r.classe, 'text-anchor': 'start', visibility: 'hidden' }, r.textos.longo);
+      (r.essencial ? gNomes : gFundo).append(el);
+      const rot = { dx: 0, dy: 0, linha: 0, visivel: false, ...r, el };
+      rotulos.push(rot);
+      return rot;
     }
+    function posicoes(r, x, y, w, h) {
+      const a = r.afastar;
+      if (r.modo === 'numero') return [[x - w / 2, y - a - h], [x - w / 2, y + a], [x + a + 4, y - h / 2], [x - a - 4 - w, y - h / 2]];
+      const lado = [
+        [x + a, y - h / 2], [x - a - w, y - h / 2], [x - w / 2, y - a - h], [x - w / 2, y + a],
+        [x + 4, y - a - h], [x + 4, y + a], [x - 4 - w, y - a - h], [x - 4 - w, y + a],
+      ];
+      if (r.modo === 'lado') return lado;
+      return [[x - w / 2, y - h / 2], [x - w / 2, y - h * 1.5 - 2], [x - w / 2, y + h / 2 + 2], [x + 6, y - h / 2], [x - 6 - w, y - h / 2],
+        [x - w / 2, y - h * 2.5 - 4], [x - w / 2, y + h * 1.5 + 4]];
+    }
+    const sobreposicao = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+
+    // a colocação de todos os rótulos, por prioridade. Roda quando o conteúdo muda e quando a câmera para.
+    function colocar() {
+      if (!cam || !W || !H) return;
+      reposicionar();
+      const estreito = W < ESTREITO;
+      sobre.classList.toggle('estreito', estreito);
+      const ocupados = [];
+      const ocupar = (x0, y0, x1, y1) => ocupados.push([x0, y0, x1, y1]);
+      // faixas reservadas: nota "trajeto ilustrativo" e o que é HTML por cima do mapa
+      if (nota.style.display !== 'none') {
+        const ny = Math.max(14, H - 10);
+        ocupar(4, ny - 13, 8 + larguraDe(nota, nota.textContent, 14, 'nota', 1) + 4, ny + 5);
+      }
+      const r0 = raiz.getBoundingClientRect();
+      for (const e of evitar()) {
+        if (!e || !e.getBoundingClientRect) continue;
+        const r = e.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) ocupar(r.left - r0.left - 4, r.top - r0.top - 4, r.right - r0.left + 4, r.bottom - r0.top + 4);
+      }
+      // pontos: os marcados, os "x" de fechado e os tocáveis (com o rótulo deles, que é HTML)
+      for (const m of marcas) { const [x, y] = projetar(m.lat, m.lng); ocupar(x - m.raio, y - m.raio, x + m.raio, y + m.raio); }
+      for (const p of pontosTocaveis) {
+        const [x, y] = projetar(p.lat, p.lng);
+        ocupar(x - 24, y - 24, x + 24, y + 24);
+        // o botão tem 44 px centrados no ponto; o rótulo dele ("1", ou o nome depois da resposta) começa (ou termina)
+        // a 16 px do ponto, como no CSS
+        const rot = p.botao.querySelector('.mapa-alvo-rotulo');
+        const larg = larguraDoTexto(rot ? rot.textContent : '', 14) * 1.15 + 18;
+        if (x > W * 0.55) ocupar(x - 16 - larg - 4, y - 14, x - 12, y + 14);
+        else ocupar(x + 12, y - 14, x + 16 + larg + 4, y + 14);
+        p.botao.setAttribute('aria-label', `Ponto ${p.n}, ${rumoNoQuadro(x, y)}${p.sufixo || ''}`);
+      }
+      // rotas: amostras a cada ~8 px, para os rótulos preferirem não passar por cima
+      const amostras = [];
+      for (const pontos of rotasDesenhadas) {
+        const ps = pontos.map(p => projetar(p.lat, p.lng));
+        for (let i = 1; i < ps.length; i++) {
+          const [x0, y0] = ps[i - 1], [x1, y1] = ps[i];
+          const passos = Math.min(200, Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 8)));
+          for (let k = 0; k <= passos; k++) amostras.push([x0 + (x1 - x0) * k / passos, y0 + (y1 - y0) * k / passos]);
+        }
+      }
+      const naRota = c => { let n = 0; for (const [x, y] of amostras) if (x > c[0] && x < c[2] && y > c[1] && y < c[3]) n++; return n; };
+
+      for (const r of rotulos) {
+        // texto do rótulo: o "fechado" usa a forma curta em mapa de celular, se houver
+        const texto = W < NOME_CURTO && r.textos.curto ? r.textos.curto : r.textos.longo;
+        if (r.el.textContent !== texto && !r.contando) r.el.textContent = texto;
+        r.tamanho = r.modo === 'numero' ? (estreito ? 20 : 24) : r.tamanhoBase;
+        const w = larguraDe(r.el, r.modo === 'numero' ? r.textos.longo : texto, r.tamanho, r.classe, r.modo === 'numero' ? 1.15 : 1.1);
+        const larg = r.selo ? Math.max(w, larguraDe(r.selo, r.selo.textContent, 14, 'selo', 1.1)) : w;
+        const alt = r.tamanho + 4 + (r.selo ? 18 : 0);
+        const [x, y] = projetar(r.lat, r.lng);
+        let melhor = null;
+        // o ponto do nome de fundo de passagem também não pode cobrir nada; sem lugar para ele, o nome some junto
+        const caixaDoPonto = r.ponto ? [x - 5, y - 5, x + 5, y + 5] : null;
+        const pontoLivre = !caixaDoPonto || (caixaDoPonto[0] >= 3 && caixaDoPonto[2] <= W - 3 && caixaDoPonto[1] >= 3 && caixaDoPonto[3] <= H - 3
+          && !ocupados.some(o => sobreposicao(caixaDoPonto, o) > 0));
+        if (pontoLivre) {
+          posicoes(r, x, y, larg, alt).forEach(([cx0, cy0], ordem) => {
+            let bx = cx0, by = cy0, desvio = 0;
+            if (r.essencial) {
+              // o rótulo principal nunca sai do quadro: a posição é empurrada para dentro (e isso custa um pouco)
+              const nx = Math.max(6, Math.min(W - 6 - larg, bx)), ny = Math.max(4, Math.min(H - 4 - alt, by));
+              desvio = Math.abs(nx - bx) + Math.abs(ny - by);
+              bx = nx; by = ny;
+            } else if (bx < 3 || by < 3 || bx + larg > W - 3 || by + alt > H - 3) return;
+            const c = [bx - 2, by - 1, bx + larg + 2, by + alt + 1];
+            let duro = 0;
+            for (const o of ocupados) duro += sobreposicao(c, o);
+            if (!r.essencial && duro > 0) return;
+            // o número fica acima ou abaixo do ponto: ao lado, tomaria o lugar do nome do próprio ponto
+            const lado = r.modo === 'numero' && ordem >= 2 ? 50 : 0;
+            const custo = duro > 0 ? 1e6 + duro + lado : naRota(c) + desvio / 30 + lado;
+            if (!melhor || custo < melhor.custo - 1e-9 || (Math.abs(custo - melhor.custo) < 1e-9 && ordem < melhor.ordem)) melhor = { bx, by, c, custo, ordem };
+          });
+        }
+        r.visivel = !!melhor;
+        r.el.setAttribute('visibility', r.visivel ? 'visible' : 'hidden');
+        if (r.selo) r.selo.setAttribute('visibility', r.visivel ? 'visible' : 'hidden');
+        if (r.ponto) r.ponto.setAttribute('visibility', r.visivel ? 'visible' : 'hidden');
+        if (!melhor) continue;
+        r.dx = melhor.bx - x; r.dy = melhor.by - y;
+        r.linha = r.tamanho * 0.82 + 1;   // linha de base, a partir do alto da caixa
+        // número largo cujo texto ainda sobe: alinhado à esquerda da caixa da largura final (não pula)
+        moverRotulo(r);
+        ocupados.push(melhor.c);
+        if (caixaDoPonto) ocupados.push(caixaDoPonto);
+      }
+    }
+
     function marcar(l) {
       const c = no('circle', { class: 'mapa-ponto', r: 5 });
       gMarcas.append(c);
       itens.push({ atualizar() { const [x, y] = projetar(l.lat, l.lng); c.setAttribute('cx', f1(x)); c.setAttribute('cy', f1(y)); } });
-      nome(l.nome, l.lat, l.lng);
+      marcas.push({ lat: l.lat, lng: l.lng, raio: 8 });
     }
     function fechar(l) {
       const g = no('g', { class: 'mapa-fechado' });
       g.append(no('circle', { r: 11 }), no('path', { d: 'M-6 -6L6 6M6 -6L-6 6' }));
       gMarcas.append(g);
       itens.push({ atualizar() { const [x, y] = projetar(l.lat, l.lng); g.setAttribute('transform', `translate(${f1(x)} ${f1(y)})`); } });
-      nome(`${l.nome} (fechado)`, l.lat, l.lng, 'fechado', 16);
+      marcas.push({ lat: l.lat, lng: l.lng, raio: 14 });
     }
+    // forma curta do nome: só a chave de lugares.json, e só se ela aparece dentro do nome ("Ormuz" em "Estreito de Ormuz")
+    const nomeCurto = l => typeof l.id === 'string' && l.id !== l.nome && typeof l.nome === 'string' && l.nome.includes(l.id) ? l.id : null;
     // curva que passa por todos os pontos (Catmull-Rom convertida em Bézier cúbica)
     function curva(ps) {
       if (ps.length < 3) return `M${ps.map(p => p.map(f1).join(' ')).join('L')}`;
@@ -283,6 +475,7 @@
         linha.setAttribute('mask', `url(#${id})`);
       }
       gRotas.append(fundo, linha);
+      rotasDesenhadas.push(r.pontos);
       itens.push({ atualizar() {
         const d = curva(r.pontos.map(p => projetar(p.lat, p.lng)));
         for (const c of caminhos) c.setAttribute('d', d);
@@ -290,23 +483,18 @@
       return traco;
     }
     function numero(nm) {
-      const t = no('text', { class: 'mapa-numero', 'text-anchor': 'start' });
-      const selo = nm.simulacao ? no('text', { class: 'mapa-numero-selo', 'text-anchor': 'start' }, '≈ simulação') : null;
-      gNomes.append(t);
-      if (selo) gNomes.append(selo);
-      const escrever = v => { t.textContent = `${nm.simulacao ? '≈ ' : ''}${nf.format(v)}${nm.sufixo || ''}`; at.atualizar(); };
-      // a largura do texto final segura o número dentro do mapa enquanto ele sobe
-      t.textContent = `${nm.simulacao ? '≈ ' : ''}${nf.format(nm.valor)}${nm.sufixo || ''}`;
-      const at = { atualizar() {
-        const [x, y] = projetar(nm.lat, nm.lng);
-        const larg = Math.min(larguraMedida(t, 24) + 6, W - 12);
-        const xx = Math.max(8, Math.min(W - 8 - larg, x - larg / 2));
-        const yy = Math.max(30, Math.min(H - (selo ? 42 : 26), y - 22 < 30 ? y + 40 : y - 18));
-        t.setAttribute('x', f1(xx)); t.setAttribute('y', f1(yy));
-        if (selo) { selo.setAttribute('x', f1(xx)); selo.setAttribute('y', f1(yy + 18)); }
-      } };
-      itens.push(at);
-      if (reduzir()) { escrever(nm.valor); return Promise.resolve(); }
+      const final = `${nm.simulacao ? '≈ ' : ''}${nf.format(nm.valor)}${nm.sufixo || ''}`;
+      const r = novoRotulo({ lat: nm.lat, lng: nm.lng, essencial: true, modo: 'numero', classe: 'mapa-numero', tamanhoBase: 24,
+        tamanho: W < ESTREITO ? 20 : 24, textos: { longo: final, curto: null }, afastar: 14 });
+      if (nm.simulacao) {
+        r.selo = no('text', { class: 'mapa-numero-selo', 'text-anchor': 'start', visibility: 'hidden' }, '≈ simulação');
+        gNomes.append(r.selo);
+      }
+      // a largura do texto final segura a posição enquanto o número sobe: medida antes de começar a contar
+      larguraDe(r.el, final, r.tamanho, r.classe);
+      const escrever = v => { r.el.textContent = `${nm.simulacao ? '≈ ' : ''}${nf.format(v)}${nm.sufixo || ''}`; };
+      if (reduzir()) return Promise.resolve();
+      r.contando = true;
       escrever(0);
       return new Promise(resolve => {
         const t0 = performance.now();
@@ -314,7 +502,7 @@
           const k = Math.min(1, (agora - t0) / DURACAO_NUMERO);
           const v = nm.valor * suave(k);
           escrever(Number.isInteger(nm.valor) ? Math.round(v) : Math.round(v * 10) / 10);
-          if (k < 1) timers.push(requestAnimationFrame(passo)); else resolve();
+          if (k < 1) timers.push(requestAnimationFrame(passo)); else { r.contando = false; r.el.textContent = final; resolve(); }
         };
         timers.push(requestAnimationFrame(passo));
       });
@@ -324,20 +512,48 @@
       limpar();
       const c = camada || {};
       const promessas = [];
-      for (const a2 of c.acender || []) {
-        const p = caminhoDoPais.get(a2);
-        if (p) p.classList.add('aceso');
-        const info = paises[a2];
-        if (info) nome(info.nome, info.lat, info.lng, 'pais-nome');
-      }
       const tracos = (c.rotas || []).map(rota);
       nota.style.display = (c.rotas || []).length ? '' : 'none';
       // lugar fechado já ganha o "x" e o nome com "(fechado)": não repete o ponto comum
       const fechados = new Set((c.fechado || []).map(l => `${l.lat},${l.lng}`));
-      for (const l of c.marcar || []) if (!fechados.has(`${l.lat},${l.lng}`)) marcar(l);
+      const marcados = (c.marcar || []).filter(l => !fechados.has(`${l.lat},${l.lng}`));
+      for (const l of marcados) marcar(l);
       for (const l of c.fechado || []) fechar(l);
+      // rótulos, na ordem de prioridade: número > fechado > marcado > país aceso > nomes de fundo
       if (c.numero) promessas.push(numero(c.numero));
+      for (const l of c.fechado || []) {
+        const curto = nomeCurto(l);
+        novoRotulo({ lat: l.lat, lng: l.lng, essencial: true, modo: 'lado', classe: 'mapa-nome fechado', tamanhoBase: 14, tamanho: 14,
+          textos: { longo: `${l.nome} (fechado)`, curto: curto ? `${curto} (fechado)` : null }, afastar: 17 });
+      }
+      for (const l of marcados) {
+        novoRotulo({ lat: l.lat, lng: l.lng, essencial: true, modo: 'lado', classe: 'mapa-nome', tamanhoBase: 14, tamanho: 14,
+          textos: { longo: l.nome, curto: null }, afastar: 10 });
+      }
+      for (const a2 of c.acender || []) {
+        const p = caminhoDoPais.get(a2);
+        if (p) p.classList.add('aceso');
+        const info = paises[a2];
+        if (info) novoRotulo({ lat: info.lat, lng: info.lng, essencial: true, modo: 'centro', classe: 'mapa-nome pais-nome', tamanhoBase: 14, tamanho: 14,
+          textos: { longo: info.nome, curto: null }, afastar: 9 });
+      }
+      // nomes de fundo: o que já tem nome (marcado, aceso ou fechado) não ganha outro
+      const jaTemNome = new Set([...(c.acender || []), ...(c.marcar || []).map(l => l.id), ...(c.fechado || []).map(l => l.id)].filter(Boolean));
+      const comNome = new Set([...(c.marcar || []), ...(c.fechado || [])].map(l => `${l.lat},${l.lng}`));
+      const vistos = new Set();
+      for (const n of c.nomes || []) {
+        if (!n || typeof n.lat !== 'number' || typeof n.lng !== 'number' || !n.texto) continue;
+        if (jaTemNome.has(n.id) || vistos.has(n.id) || (n.tipo !== 'mar' && n.tipo !== 'regiao' && comNome.has(`${n.lat},${n.lng}`))) continue;
+        vistos.add(n.id);
+        const tipo = ['pais', 'lugar', 'mar', 'regiao'].includes(n.tipo) ? n.tipo : 'regiao';
+        const r = novoRotulo({ lat: n.lat, lng: n.lng, essencial: false, modo: tipo === 'lugar' ? 'lado' : 'centro',
+          classe: `mapa-fundo mapa-fundo-${tipo}`, tamanhoBase: tipo === 'mar' ? 13 : 12, tamanho: tipo === 'mar' ? 13 : 12,
+          textos: { longo: n.texto, curto: null }, afastar: 7 });
+        // passagem (lugar com ponto) ganha um ponto pequeno, para o nome ter onde se apoiar
+        if (tipo === 'lugar') { r.ponto = no('circle', { class: 'mapa-fundo-ponto', r: 3, visibility: 'hidden' }); gFundo.prepend(r.ponto); }
+      }
       reposicionar();
+      colocar();
       // rotas que se desenham: o traço vai de 1 a 0 (pathLength = 1) por transição de CSS
       const animadas = tracos.filter(Boolean);
       if (animadas.length) {
@@ -381,6 +597,7 @@
         return { botao: b, lat: p.lat, lng: p.lng, id: p.id, n: i + 1, sufixo: '' };
       });
       reposicionar();
+      colocar();
       return pontosTocaveis.map(p => p.botao);
     }
     function travarPontos() { for (const p of pontosTocaveis) p.botao.disabled = true; }
@@ -398,6 +615,7 @@
         }
       }
       reposicionar();
+      colocar();
     }
     function tirarPontos() { toques.replaceChildren(); pontosTocaveis = []; }
 

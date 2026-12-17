@@ -10,7 +10,11 @@
    caracteres; no máximo 4 opções; "fala" só na cena e nunca duas seguidas;
    toda tela com mapa.lugar e descoberta; toda tela com um fato ou uma
    simulação com premissa; todo fato existindo em fatos.json; todo lugar dos
-   campos de máquina existindo em lugares.json ou sendo código de país.
+   campos de máquina existindo em lugares.json ou sendo código de país;
+   "aconteceu" com quando (até 40), manchete (até 90) e pelo menos um fato;
+   unidade.abertura (fala até 140, mapa); objetivo da lição e da cena (até
+   90); mapa.nomes (lugar conhecido ou rótulo livre com texto, [lng, lat] e
+   tipo "mar" ou "regiao") sem nenhum candidato de tocar-no-mapa.
    Termina com "OK: nenhum erro" ou lista os erros e sai com código 1.
    Avisos não derrubam. Sem dependências: só Node 18+.
    ========================================================================== */

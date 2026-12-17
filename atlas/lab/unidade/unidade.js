@@ -2,13 +2,14 @@
  * Laboratório · Tocador de unidades: a tela.
  *
  * Lê uma unidade de unidades/<id>.json (formato em LEIAME.md), os fatos de fatos.json, as posições de lugares.json e
- * o contorno dos países de atlas/vendor/, e toca a unidade: tela inicial com a pergunta e as partes, cada lição e a
- * cena tela por tela, o erro voltando no fim, e o fim de cada parte com o resumo.
+ * o contorno dos países de atlas/vendor/, e toca a unidade: tela inicial com a pergunta e as partes; cada parte começa
+ * por uma tela de abertura (a pergunta, o nome e o objetivo da parte, fora do progresso e do placar) e segue tela
+ * por tela, com o erro voltando no fim; o fim de cada parte traz o resumo.
  *
  * Endereço: ?u=<id da unidade> (sem u, a amostra) e &parte=l1 | cena-A | cena-B | cena para abrir direto numa parte.
  * Não guarda progresso.
  *
- * Altura do mapa: telas que se respondem no painel (escolha, palpite, ordenar, conclusão) deixam o mapa mais baixo
+ * Altura do mapa: telas que se respondem no painel (escolha, aconteceu, palpite, ordenar, conclusão) e a abertura deixam o mapa mais baixo
  * (.app[data-mapa="baixo"], no CSS); as outras, mais alto. O mapa se reenquadra quando a altura muda.
  *
  * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), som.js (LabSom) e topojson-client (window.topojson). Sem o
@@ -21,8 +22,8 @@
   const $ = id => document.getElementById(id);
   const AMOSTRA = 'ormuz-amostra';
   const POSE = p => `../../jogo/img/guia-${p}-128.png`;
-  const PERGUNTAM = ['tocar-no-mapa', 'escolha', 'ordenar', 'conclusao', 'palpite'];
-  const MAPA_BAIXO = ['escolha', 'palpite', 'ordenar', 'conclusao'];
+  const PERGUNTAM = ['tocar-no-mapa', 'escolha', 'aconteceu', 'ordenar', 'conclusao', 'palpite'];
+  const MAPA_BAIXO = ['escolha', 'aconteceu', 'palpite', 'ordenar', 'conclusao'];
   const MUNDO = [-170, -56, 180, 78];
 
   const el = (tag, classe, texto) => {
@@ -72,7 +73,9 @@
     const topo = await pedir('../../vendor/countries-110m.json').catch(() => null);
     try {
       if (!topo || !window.LabMapa || !window.topojson) throw new Error('sem contorno');
-      mapa = window.LabMapa.criar($('mapa'), topo, dados.paises);
+      // os rótulos do mapa não cobrem o que é HTML por cima dele: selo, "Fonte", botões do comparar, rascunho
+      const evitar = () => document.querySelectorAll('#mapa-fichas > *, #mapa-controles > *, #mapa-rascunho:not([hidden])');
+      mapa = window.LabMapa.criar($('mapa'), topo, dados.paises, { evitar });
       mapaOk = true;
     } catch {
       mapa = SEM_MAPA;
@@ -97,6 +100,7 @@
   function prepararBase() {
     const base = document.querySelector('.base'), painel = $('painel');
     const medir = () => painel.style.setProperty('--base-altura', `${Math.ceil(base.getBoundingClientRect().height)}px`);
+    medirBase = medir;
     if ('ResizeObserver' in window) new ResizeObserver(medir).observe(base);
     else {
       // navegador sem ResizeObserver: mede quando o conteúdo do rodapé muda e quando a janela muda
@@ -141,7 +145,33 @@
     barra.setAttribute('aria-valuenow', String(pct));
     barra.querySelector('span').style.width = `${pct}%`;
   }
-  function alturaDoMapa(qual) { document.querySelector('.app').dataset.mapa = qual; }
+  function alturaDoMapa(qual) {
+    document.querySelector('.app').dataset.mapa = qual;
+    document.querySelector('.palco-mapa').style.height = '';
+  }
+  // O mapa cede altura quando o conteúdo da tela não cabe no painel: a pessoa vê a fala e todas as opções sem
+  // rolar. Roda depois de montar a tela (e quando a janela muda); não roda depois da resposta, para o mapa não pular.
+  const MAPA_MINIMO = 120;
+  let medirBase = () => {};
+  function encaixar() {
+    const palco = document.querySelector('.palco-mapa'), painel = $('painel');
+    const antes = palco.getBoundingClientRect().height;   // a altura que está na tela agora (começo da transição)
+    palco.style.transition = 'none';
+    palco.style.height = '';
+    const daClasse = palco.getBoundingClientRect().height;
+    medirBase();
+    const sobra = painel.scrollHeight - painel.clientHeight;
+    const alvo = sobra > 0 ? Math.max(MAPA_MINIMO, Math.floor(daClasse - sobra)) : daClasse;
+    palco.style.height = `${antes}px`;
+    void palco.offsetHeight;
+    palco.style.transition = '';
+    palco.style.height = alvo < daClasse ? `${alvo}px` : '';
+  }
+  let encaixePendente = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(encaixePendente);
+    encaixePendente = setTimeout(() => { if (ui && !ui.respondida) encaixar(); }, 150);
+  });
 
   /* ============================================================ mapa limpo (início, aviso, fim) */
   function mapaNeutro() {
@@ -200,7 +230,53 @@
     avisouRevisao = false;
     maxProgresso = 0;
     topo('parte');
-    mostrarTela();
+    aberturaDaParte();
+  }
+
+  // a abertura da parte: a pergunta da unidade, o nome e o objetivo da parte, a fala do Rumo e o mapa da abertura.
+  // Não está na fila da sessão: não conta no progresso nem no placar, não volta na revisão e não toca som.
+  function aberturaDaParte() {
+    const minha = ++geracao;
+    progresso(0);
+    limparPainel();
+    mapa.tirarPontos();
+    limparMapaExtras();
+    alturaDoMapa('baixo');
+    const ab = ehObjeto(unidade.unidade.abertura) ? unidade.unidade.abertura : {};
+    const m = ehObjeto(ab.mapa) ? ab.mapa : null;
+    ui = { tela: { tipo: 'abertura', mapa: m || {} }, geracao: minha, respondida: false, resposta: null, personagem: null, revisao: false };
+    if (m && N.temCamposDeMaquina(m)) mapaDaTela(ui.tela);
+    else mapaNeutro();
+
+    const c = $('conteudo');
+    const cab = el('div', 'abertura');
+    cab.append(el('p', 'rotulo', 'A pergunta desta unidade'));
+    const h1 = el('h1', 'pergunta', typeof unidade.unidade.pergunta === 'string' ? unidade.unidade.pergunta : 'Unidade sem pergunta');
+    h1.tabIndex = -1;
+    cab.append(h1);
+    const sobre = el('div', 'abertura-parte');
+    sobre.append(el('p', 'abertura-sub', parte.subtitulo), el('p', 'abertura-nome', parte.titulo));
+    if (parte.objetivo) {
+      const o = el('p', 'abertura-objetivo');
+      o.append(el('span', 'abertura-objetivo-rotulo', 'O que vamos investigar: '), parte.objetivo);
+      sobre.append(o);
+    }
+    cab.append(sobre);
+    c.append(cab);
+    if (typeof ab.fala === 'string' && ab.fala.trim()) {
+      const bloco = el('div', 'fala-bloco abertura-fala');
+      ui.personagem = personagem('rumo', 'neutro');
+      bloco.append(ui.personagem);
+      const balao = el('div', 'balao');
+      const p = el('p', 'fala');
+      p.append(soLeitor('Rumo: '), ab.fala);
+      balao.append(p);
+      bloco.append(balao);
+      c.append(bloco);
+    }
+    principal('Começar', () => mostrarTela());
+    encaixar();
+    h1.focus({ preventScroll: true });
   }
   function seguir() {
     sessao.avancar();
@@ -258,8 +334,9 @@
     if (!desenho) telaDesconhecida(tela, `O tocador ainda não conhece o tipo de tela "${tipo == null ? '(sem tipo)' : tipo}".`);
     else if (!N.jogavel(tela)) telaDesconhecida(tela, `Esta tela "${tipo}" está incompleta no arquivo da unidade e toca como rascunho.`);
     else desenho(tela);
+    encaixar();
 
-    const foco = c.querySelector('.fala') || c.querySelector('button');
+    const foco = c.querySelector('[data-foco]') || c.querySelector('.fala') || c.querySelector('button');
     if (foco) foco.focus({ preventScroll: true });
   }
 
@@ -319,6 +396,7 @@
       voltar.addEventListener('click', () => ir(null));
       $('rodape').append(voltar);
     } else principal('Voltar ao começo da unidade', () => ir(null));
+    encaixar();
     h.focus({ preventScroll: true });
   }
   // até três descobertas: as telas marcadas com "resumo": true; sem marca, as três últimas telas que não são fala
@@ -443,7 +521,7 @@
   const resolverRota = v => lista(v).map(p => N.ehPontoDeDesenho(p) ? { tipo: 'ponto', desenho: true, lng: p[0], lat: p[1] } : N.resolverLugar(p, dados)).filter(Boolean);
   const rotasDe = m => (m.rota == null ? [] : Array.isArray(m.rota) ? m.rota : [m.rota]).filter(ehObjeto);
   function camadaDe(m, animar) {
-    const vazia = { marcar: [], fechado: [], acender: [], apagar: [], rotas: [], numero: null };
+    const vazia = { marcar: [], fechado: [], acender: [], apagar: [], rotas: [], numero: null, nomes: [] };
     if (!ehObjeto(m)) return vazia;
     const rotas = rotasDe(m).map(r => ({ pontos: resolverRota(r.pontos), estilo: r.estilo, animar: !!(animar && r.animar) }))
       .filter(r => r.pontos.length >= 2);
@@ -457,6 +535,7 @@
     return {
       marcar: resolver(m.marcar), fechado: resolver(m.fechado),
       acender: lista(m.acender).filter(a => dados.paises[a] && !apagar.includes(a)), apagar, rotas, numero,
+      nomes: lista(m.nomes).map(n => N.resolverNome(n, dados)).filter(Boolean),
     };
   }
   function combinar(a, b) {
@@ -464,7 +543,7 @@
     return {
       marcar: unico(a.marcar.concat(b.marcar)), fechado: unico(a.fechado.concat(b.fechado)),
       acender: [...new Set(a.acender.concat(b.acender))].filter(x => !b.apagar.includes(x)), apagar: b.apagar,
-      rotas: a.rotas.concat(b.rotas), numero: b.numero || a.numero,
+      rotas: a.rotas.concat(b.rotas), numero: b.numero || a.numero, nomes: unico(a.nomes.concat(b.nomes)),
     };
   }
   // tudo o que uma camada cita, para enquadrar (pontos de desenho entram: a linha inteira fica no quadro)
@@ -534,6 +613,12 @@
     }
     const doComparar = tela.tipo === 'comparar' ? lista(m.estados).flatMap(citados) : [];
     ui.base = camadaDe(m, true);
+    if (tela.tipo === 'tocar-no-mapa') {
+      // os pontos de tocar ficam sem nome até a resposta (o validador também acusa)
+      const cand = resolver(m.candidatos);
+      const ids = new Set(cand.map(l => l.id)), textos = new Set(cand.map(l => N.normalizar(l.nome)));
+      ui.base.nomes = ui.base.nomes.filter(n => !ids.has(n.id) && !textos.has(N.normalizar(n.texto)));
+    }
     ui.caixa = caixaDaCamada(m, lugar, doComparar.concat(extras || [])) || MUNDO;
     descreverCamada(ui.base);
     return mostrarNoMapa(ui.caixa, ui.base);
@@ -581,10 +666,38 @@
   // instrução de apoio: só quando a tela não traz "acao" (que já aparece no balão)
   const instrucao = (tela, texto) => typeof tela.acao === 'string' && tela.acao.trim() ? document.createDocumentFragment() : el('p', 'instrucao', texto);
 
+  // o cartão do fato real da tela "aconteceu": etiqueta e data, a manchete e a fonte do primeiro fato
+  function cartaoDoFato(tela) {
+    const s = el('section', 'aconteceu');
+    const texto = el('p', 'aconteceu-texto');
+    const etiqueta = el('span', 'aconteceu-etiqueta');
+    etiqueta.append(el('span', 'aconteceu-selo', 'Aconteceu'), soLeitor(', '), el('span', 'aconteceu-quando', tela.quando), soLeitor(': '));
+    texto.append(etiqueta, el('span', 'aconteceu-manchete', tela.manchete));
+    texto.tabIndex = -1;
+    texto.dataset.foco = '';
+    s.append(texto);
+    const f = dados.fatos[lista(tela.fatos)[0]];
+    if (f) {
+      const fonte = ehObjeto(f.fonte) ? f.fonte : {};
+      const ano = f.ano === 's/d' ? 'sem data' : f.ano;
+      const b = botao('aconteceu-fonte', `Fonte: ${fonte.nome || 'sem nome'}${ano ? `, ${ano}` : ''}`);
+      b.title = b.textContent;
+      b.setAttribute('aria-haspopup', 'dialog');
+      b.addEventListener('click', () => abrirFolha(tela, b));
+      s.append(b);
+    }
+    return s;
+  }
+
   const TIPOS = {
-    'escolha'(tela) {
+    'escolha'(tela, rolar) {
       mapaDaTela(tela);
-      const { g, bs } = grupoDeOpcoes(tela.opcoes, 'Opções', i => { ui.resposta = i; botaoP.disabled = false; });
+      const { g, bs } = grupoDeOpcoes(tela.opcoes, 'Opções', i => {
+        ui.resposta = i;
+        botaoP.disabled = false;
+        // tela comprida (aconteceu): a opção escolhida fica à vista, acima do rodapé fixo
+        if (rolar && bs[i].scrollIntoView) bs[i].scrollIntoView({ block: 'nearest' });
+      }, rolar ? 'opcoes-compactas' : '');
       $('conteudo').append(g);
       const botaoP = principal('Verificar', () => {
         const certo = N.conferirResposta(tela, ui.resposta);
@@ -593,6 +706,12 @@
         esconderOutras(bs, [ui.resposta]);
         conferir(certo, () => { marcarOpcao(bs[tela.certa], 'certo', 'a resposta certa'); esconderOutras(bs, [ui.resposta, tela.certa]); });
       }, true);
+    },
+
+    // aconteceu: um fato real (cartão acima da fala) e uma pergunta de escolha sobre a consequência; conta erro como escolha
+    'aconteceu'(tela) {
+      $('conteudo').prepend(cartaoDoFato(tela));
+      TIPOS.escolha(tela, true);
     },
 
     'palpite'(tela) {

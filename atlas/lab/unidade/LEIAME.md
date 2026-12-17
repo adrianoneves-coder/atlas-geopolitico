@@ -8,21 +8,28 @@ Conferir antes de entregar: `node atlas/lab/unidade/validar-unidade.mjs atlas/la
 
 ```json
 {
-  "unidade": { "id": "ormuz-brasil", "pergunta": "...", "resposta_esperada": "..." },
+  "unidade": { "id": "ormuz-brasil", "pergunta": "...", "resposta_esperada": "...", "abertura": { "fala": "...", "mapa": { } } },
   "cadeia": [ { "n": 1, "elo": "...", "fatos": ["ormuz-saida-do-golfo"], "simulacao": null } ],
-  "licoes": [ { "id": "l1", "titulo": "...", "elos": [1, 2], "disciplina": "geografia", "telas": [ ] } ],
-  "cena": { "aberturas": { "A": [ ], "B": [ ] }, "telas": [ ] }
+  "licoes": [ { "id": "l1", "titulo": "...", "objetivo": "...", "elos": [1, 2], "disciplina": "geografia", "telas": [ ] } ],
+  "cena": { "objetivo": "...", "aberturas": { "A": [ ], "B": [ ] }, "telas": [ ] }
 }
 ```
 
 - `disciplina`: `geografia`, `história` ou `economia`. O `id` da lição não começa com "cena".
 - A cena toca como "abertura A + `cena.telas`" e "abertura B + `cena.telas`". Abertura vazia não aparece na lista.
+- `objetivo` (opcional, na lição e na cena, até 90 caracteres): o que a parte investiga, em uma frase. Aparece na tela de abertura da parte.
+
+## A tela de abertura de cada parte
+
+Toda parte (lição, `cena-A`, `cena-B`, `cena`) começa por uma tela de abertura, antes da primeira tela: a pergunta da unidade (`unidade.pergunta`) como título, o nome da parte e o `objetivo` (se houver), a fala do Rumo em `unidade.abertura.fala` (se houver, até 140 caracteres), o mapa de `unidade.abertura.mapa` e o botão "Começar". Sem `abertura.mapa` (ou sem campos de máquina nele), o mapa mostra o mundo.
+
+`unidade.abertura` é opcional, e tudo dentro dela também: sem ela e sem `objetivo`, a abertura mostra só a pergunta e o nome da parte. A abertura não conta na barra de progresso nem no placar, não volta na revisão do fim e não toca som. O mapa da abertura usa os campos de máquina de sempre (`foco`, `caixa`, `marcar`, `acender`, `fechado`, `rota`, `numero`, `nomes`); `alvo`, `candidatos`, `estados` e `depois` não são usados ali.
 
 ## A tela
 
 | Campo | O que é |
 |---|---|
-| `tipo` | um dos oito da tabela abaixo |
+| `tipo` | um dos nove da tabela abaixo |
 | `quem` | `rumo`, `lia` ou `null`. Rumo aparece com as poses; Lia, por ora, numa caixa cinza |
 | `fala` | até 140 caracteres |
 | `acao` | o que a pessoa faz, em uma frase curta; aparece em letra menor embaixo da fala, numa linha só (o excesso é cortado com reticências) |
@@ -35,6 +42,8 @@ Conferir antes de entregar: `node atlas/lab/unidade/validar-unidade.mjs atlas/la
 | `resumo` | opcional, `true`: a descoberta entra no resumo do fim da parte (até 3). Sem nenhuma marcada, entram as 3 últimas |
 | `botao` | só em `animacao`: o texto do botão que dispara (padrão "Ver no mapa") |
 | `frase` | só em `conclusao`: a frase com uma lacuna `___` (três sublinhados) por grupo de peças |
+| `quando` | só em `aconteceu`: a data do fato, até 40 caracteres (como "Março de 2021") |
+| `manchete` | só em `aconteceu`: o fato numa frase curta, até 90 caracteres. Se apoia no primeiro fato de `fatos`: não diga nada além do que ele sustenta, com os mesmos números e anos |
 
 Toda tela precisa de `mapa.lugar`, `descoberta` e pelo menos um fato ou uma simulação com premissa.
 
@@ -42,6 +51,7 @@ Toda tela precisa de `mapa.lugar`, `descoberta` e pelo menos um fato ou uma simu
 |---|---|---|
 | `tocar-no-mapa` | `mapa.alvo` e `mapa.candidatos` (2 a 4 lugares, o alvo entre eles). Os pontos aparecem como "Ponto 1, 2..." sem nome | sim |
 | `escolha` | `opcoes` (2 a 4 textos) e `certa` (índice) | sim |
+| `aconteceu` | `quando`, `manchete`, `opcoes` (2 a 4 textos), `certa` (índice) e pelo menos um fato em `fatos` (simulação não basta). No painel, acima da fala, um cartão de fato real: a etiqueta "Aconteceu" com `quando`, a `manchete` e a linha "Fonte: <fonte>, <ano>" do primeiro fato (tocar nela abre a folha da fonte). Depois, a fala (a pergunta sobre a consequência) e as opções, como em `escolha` | sim |
 | `ordenar` | `opcoes` (3 ou 4 peças, na ordem em que aparecem) e `certa` (os índices na ordem certa, como `[1, 3, 0, 2]`) | sim |
 | `conclusao` | `frase` com lacunas, `opcoes` (um grupo de 2 a 4 peças por lacuna) e `certa` (o índice certo de cada grupo, como `[1, 1]`). Na tela, cada lacuna da frase é um botão; embaixo aparecem só as peças da lacuna ativa, e ao escolher a ativa passa para a próxima vazia | sim |
 | `palpite` | `opcoes` e `certa`. Depois do chute, mostra a resposta e o que estiver em `mapa.depois` | não |
@@ -70,6 +80,7 @@ Um **lugar** é a chave ou o nome de um lugar de `lugares.json` (sem diferença 
 | `rota` | `{ "pontos": ["KW", [49.6, 28.6], "Ormuz"], "estilo": "cheia" \| "tracejada", "animar": true }` ou uma lista delas | linha suave pelos pontos; com `animar`, se desenha. Começa e termina num lugar com nome; no meio, aceita pontos de desenho (abaixo). Todo mapa com rota mostra "trajeto ilustrativo" no canto |
 | `numero` | `{ "lugar": "Ormuz", "valor": 25, "sufixo": "%", "fato": "ormuz-parte-do-petroleo" }` | número que sobe de 0 ao valor, ao lado do lugar. O `valor` tem de ser igual ao do fato. Número que não é medido leva `"simulacao": { "premissa": "..." }` no lugar de `fato`: aparece com "≈" e o selo "simulação", e a premissa vai para a folha |
 | `alvo`, `candidatos` | lugares | `tocar-no-mapa` |
+| `nomes` | `["SA", "Bab el-Mandeb", { "texto": "Golfo Pérsico", "em": [50.3, 27.6], "tipo": "mar" }]` | nomes de fundo, em letra pequena: um lugar (chave, nome ou código de país) leva o nome dele (passagem ganha um ponto pequeno); um rótulo livre `{ "texto", "em": [longitude, latitude], "tipo": "mar" \| "regiao" }` serve para mares e regiões (padrão `"regiao"`; texto até 40 caracteres). Nome de mar sai em itálico azulado. A posição `em` de um rótulo livre é ponto de desenho (onde a letra fica), não dado. Vale também dentro de `estados` e de `depois`, somando-se. Não entra no enquadramento |
 | `estados` | `[{ "rotulo": "Estreito aberto", "texto": "...", ...campos acima }, { ... }]` | `comparar`: cada estado soma os seus campos aos de fora |
 | `depois` | `{ ...campos acima }` | `palpite` e `animacao`: o que aparece depois do chute ou do toque |
 
@@ -77,7 +88,11 @@ Sem `foco` nem `caixa`, o tocador enquadra tudo o que a tela cita (pontos de des
 
 **Pontos de desenho.** Um ponto `[longitude, latitude]` em graus, no meio de `rota.pontos`, só dobra a linha: não ganha bolinha nem nome. Ponto de desenho não é dado: serve para a linha não cruzar a terra; lugar com nome continua tendo de existir em `lugares.json`.
 
-**Altura do mapa.** Nas telas respondidas no painel (`escolha`, `palpite`, `ordenar`, `conclusao`) o mapa fica mais baixo, para as opções caberem no celular sem rolar; nas outras, mais alto. O enquadramento se refaz quando a altura muda. O selo "simulação" e o botão "Fonte" ficam no canto de baixo do mapa; no `comparar`, os dois botões de estado ficam no alto do mapa.
+**Rótulos do mapa.** Todos os rótulos passam por uma colocação só, por prioridade: número, nome de lugar fechado, nome de lugar marcado, nome de país aceso e, por último, `nomes`. Cada um testa posições em volta do seu ponto (direita, esquerda, acima, abaixo e diagonais; o número, acima e abaixo antes dos lados; país e mar, centrado antes) e fica na primeira que cabe no quadro sem cobrir rótulo ou ponto já colocado (inclusive os pontos de `tocar-no-mapa` e o número ou nome deles), a nota "trajeto ilustrativo", o selo "simulação", o botão "Fonte" e os botões do `comparar`; entre as que cabem, prefere a que não passa por cima de rota. Um nome de `nomes` que não cabe some. Os outros nunca somem: sem posição livre, ficam na de menor sobreposição, empurrados para dentro do quadro. Lugar que já tem nome por `marcar`, `acender` ou `fechado` não ganha um segundo em `nomes`. A colocação roda quando o conteúdo muda e quando a câmera para; durante o voo, os rótulos só acompanham o ponto. Em mapa com menos de 360 px de largura, o número usa letra menor; em mapa com menos de 480 px (todo celular em pé), o lugar fechado usa a forma curta do nome quando `lugares.json` tem uma (a chave, se ela aparece dentro do nome: "Ormuz (fechado)").
+
+**Nomes e `tocar-no-mapa`.** Os candidatos ficam sem nome até a resposta: um candidato em `nomes` (em qualquer camada da tela) é erro no validador, e o tocador o tira de `nomes` mesmo assim. A pergunta não deve usar um nome que o mapa ainda não mostrou.
+
+**Altura do mapa.** Nas telas respondidas no painel (`escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`) e na abertura da parte, o mapa fica mais baixo, para as opções caberem no celular sem rolar; nas outras, mais alto. Se mesmo assim o conteúdo da tela não couber no painel, o mapa cede a altura que falta (até o mínimo de 120 px) antes da resposta; depois da resposta ele não muda mais, para não pular. O enquadramento (e a colocação dos rótulos) se refaz quando a altura muda. O selo "simulação" e o botão "Fonte" ficam no canto de baixo do mapa; no `comparar`, os dois botões de estado ficam no alto do mapa.
 
 ## Dados de apoio
 

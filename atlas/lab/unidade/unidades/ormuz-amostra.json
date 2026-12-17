@@ -2,7 +2,57 @@
   "unidade": {
     "id": "ormuz-amostra",
     "pergunta": "Um estreito fecha do outro lado do mundo. Por que o diesel sobe no Brasil, se o Brasil exporta petróleo?",
-    "resposta_esperada": "Ormuz é a única saída por mar de um Golfo por onde passa um quarto do petróleo levado por navio. Sem ele, o petróleo fica mais caro. O Brasil vende petróleo bruto, mas compra diesel de fora, e o preço daqui é influenciado pela cotação internacional e pelo câmbio."
+    "resposta_esperada": "Ormuz é a única saída por mar de um Golfo por onde passa um quarto do petróleo levado por navio. Sem ele, o petróleo fica mais caro. O Brasil vende petróleo bruto, mas compra diesel de fora, e o preço daqui é influenciado pela cotação internacional e pelo câmbio.",
+    "abertura": {
+      "fala": "Parece estranho, né? Vamos descobrir por quê.",
+      "mapa": {
+        "lugar": "Brasil",
+        "foco": [
+          "BR",
+          "Ormuz"
+        ],
+        "acender": [
+          "BR"
+        ],
+        "marcar": [
+          "Ormuz"
+        ],
+        "nomes": [
+          {
+            "texto": "oceano Atlântico",
+            "em": [
+              -22,
+              -12
+            ],
+            "tipo": "mar"
+          },
+          {
+            "texto": "oceano Índico",
+            "em": [
+              75,
+              -20
+            ],
+            "tipo": "mar"
+          },
+          {
+            "texto": "África",
+            "em": [
+              20,
+              5
+            ],
+            "tipo": "regiao"
+          },
+          {
+            "texto": "Golfo Pérsico",
+            "em": [
+              50.3,
+              27.6
+            ],
+            "tipo": "mar"
+          }
+        ]
+      }
+    }
   },
   "cadeia": [
     {
@@ -46,6 +96,7 @@
     {
       "id": "l1",
       "titulo": "A porta do Golfo",
+      "objetivo": "Descobrir por onde o petróleo do Golfo Pérsico sai para o mundo.",
       "elos": [
         1,
         2,
@@ -56,11 +107,11 @@
         {
           "tipo": "palpite",
           "quem": "rumo",
-          "fala": "Um navio sai do Kuwait cheio de petróleo. Por quantos caminhos ele chega ao oceano?",
+          "fala": "Este é o Golfo Pérsico. Um navio sai do Kuwait cheio de petróleo. Por quantos caminhos ele chega ao oceano?",
           "acao": "Dá um palpite.",
           "mapa": {
             "lugar": "Kuwait",
-            "mostra": "O Golfo, com o Kuwait aceso. Depois do palpite, a rota do Kuwait até Ormuz se desenha pelo meio do Golfo.",
+            "mostra": "O Golfo Pérsico, com o nome e o Kuwait aceso. Depois do palpite, a rota do Kuwait até Ormuz se desenha pelo meio do Golfo.",
             "foco": [
               "KW",
               "QA",
@@ -69,6 +120,27 @@
             "acender": [
               "KW"
             ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              "IR",
+              "SA",
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              "IQ"
+            ],
             "depois": {
               "marcar": [
                 "Ormuz"
@@ -76,11 +148,26 @@
               "rota": {
                 "pontos": [
                   "KW",
-                  [48.6, 29],
-                  [49.6, 28.6],
-                  [51.3, 27.4],
-                  [53, 26.6],
-                  [55, 26.1],
+                  [
+                    48.6,
+                    29
+                  ],
+                  [
+                    49.6,
+                    28.6
+                  ],
+                  [
+                    51.3,
+                    27.4
+                  ],
+                  [
+                    53,
+                    26.6
+                  ],
+                  [
+                    55,
+                    26.1
+                  ],
                   "Ormuz"
                 ],
                 "estilo": "cheia",
@@ -105,11 +192,11 @@
         {
           "tipo": "tocar-no-mapa",
           "quem": "rumo",
-          "fala": "Toque na saída do Golfo.",
+          "fala": "O petróleo do Golfo Pérsico sai por um estreito. Qual destes três pontos é essa saída?",
           "acao": "Toca num dos pontos do mapa.",
           "mapa": {
             "lugar": "Estreito de Ormuz",
-            "mostra": "Três passagens perto da Arábia, sem nome. A certa é Ormuz.",
+            "mostra": "Três passagens sem nome em volta da Arábia, com os mares e os países em volta. A certa é Ormuz.",
             "foco": [
               "Suez",
               "Bab el-Mandeb",
@@ -121,12 +208,50 @@
               "Suez",
               "Ormuz",
               "Bab el-Mandeb"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "mar Vermelho",
+                "em": [
+                  38.3,
+                  20.5
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "mar Mediterrâneo",
+                "em": [
+                  29,
+                  33.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "mar Arábico",
+                "em": [
+                  62,
+                  16
+                ],
+                "tipo": "mar"
+              },
+              "EG",
+              "SA",
+              "IR",
+              "YE"
             ]
           },
           "opcoes": null,
           "certa": null,
-          "se_errar": "Esse ponto não dá no Golfo. Procure a passagem entre o Golfo e o oceano.",
-          "descoberta": "Ormuz, entre o Irã e Omã, é a saída do Golfo por mar.",
+          "se_errar": "Esse ponto não sai do Golfo Pérsico. Procure a passagem entre o Golfo Pérsico e o mar Arábico.",
+          "descoberta": "Ormuz, entre o Irã e Omã, é a saída do Golfo Pérsico por mar.",
           "fatos": [
             "ormuz-saida-do-golfo"
           ],
@@ -148,6 +273,28 @@
             "marcar": [
               "Ormuz"
             ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              "KW",
+              "QA",
+              "IR",
+              "SA",
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              }
+            ],
             "estados": [
               {
                 "rotulo": "Estreito aberto",
@@ -155,11 +302,26 @@
                 "rota": {
                   "pontos": [
                     "KW",
-                    [48.6, 29],
-                    [49.6, 28.6],
-                    [51.3, 27.4],
-                    [53, 26.6],
-                    [55, 26.1],
+                    [
+                      48.6,
+                      29
+                    ],
+                    [
+                      49.6,
+                      28.6
+                    ],
+                    [
+                      51.3,
+                      27.4
+                    ],
+                    [
+                      53,
+                      26.6
+                    ],
+                    [
+                      55,
+                      26.1
+                    ],
                     "Ormuz"
                   ],
                   "estilo": "cheia",
@@ -179,11 +341,26 @@
                 "rota": {
                   "pontos": [
                     "KW",
-                    [48.6, 29],
-                    [49.6, 28.6],
-                    [51.3, 27.4],
-                    [53, 26.6],
-                    [55, 26.1],
+                    [
+                      48.6,
+                      29
+                    ],
+                    [
+                      49.6,
+                      28.6
+                    ],
+                    [
+                      51.3,
+                      27.4
+                    ],
+                    [
+                      53,
+                      26.6
+                    ],
+                    [
+                      55,
+                      26.1
+                    ],
                     "Ormuz"
                   ],
                   "estilo": "tracejada",
@@ -202,6 +379,92 @@
           "simulacao": null
         },
         {
+          "tipo": "aconteceu",
+          "quem": "rumo",
+          "quando": "Março de 2021",
+          "manchete": "Navio encalha e bloqueia o Canal de Suez por seis dias",
+          "fala": "Suez tem desvio: a volta pela África. E o Golfo Pérsico, tem outra saída por mar?",
+          "mapa": {
+            "lugar": "Canal de Suez",
+            "mostra": "Suez fechado (o encalhe de 2021), com o Golfo Pérsico, o mar Vermelho, a África e a Europa em volta.",
+            "caixa": [
+              18,
+              8,
+              64,
+              42
+            ],
+            "fechado": [
+              "Suez"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Europa",
+                "em": [
+                  22,
+                  40
+                ],
+                "tipo": "regiao"
+              },
+              {
+                "texto": "África",
+                "em": [
+                  28,
+                  15
+                ],
+                "tipo": "regiao"
+              },
+              {
+                "texto": "mar Vermelho",
+                "em": [
+                  38.3,
+                  20.5
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "mar Arábico",
+                "em": [
+                  62,
+                  16
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "mar Mediterrâneo",
+                "em": [
+                  29,
+                  33.6
+                ],
+                "tipo": "mar"
+              },
+              "SA",
+              "EG"
+            ]
+          },
+          "opcoes": [
+            "Sim, pelo mar Vermelho",
+            "Sim, dando a volta pela África",
+            "Não: por mar, a saída é só Ormuz"
+          ],
+          "certa": 2,
+          "se_errar": "Olhe o mapa: do Golfo Pérsico, o navio só chega ao mar Arábico passando por Ormuz.",
+          "descoberta": "Suez tem desvio: pela África, uns 15 dias a mais do mar Arábico à Europa. O Golfo Pérsico não tem: por mar, só Ormuz.",
+          "fatos": [
+            "suez-ever-given",
+            "cabo-tempo-extra",
+            "ormuz-saida-do-golfo"
+          ],
+          "simulacao": null
+        },
+        {
           "tipo": "palpite",
           "quem": "rumo",
           "fala": "De todo o petróleo levado por navio no mundo, quanto passa por aqui?",
@@ -215,6 +478,27 @@
             ],
             "marcar": [
               "Ormuz"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              "IR",
+              "OM",
+              "SA"
             ],
             "depois": {
               "numero": {
@@ -255,6 +539,41 @@
             "marcar": [
               "Ormuz"
             ],
+            "nomes": [
+              {
+                "texto": "mar Arábico",
+                "em": [
+                  62,
+                  16
+                ],
+                "tipo": "mar"
+              },
+              "IN",
+              {
+                "texto": "oceano Índico",
+                "em": [
+                  72,
+                  4
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Ásia",
+                "em": [
+                  95,
+                  25
+                ],
+                "tipo": "regiao"
+              }
+            ],
             "depois": {
               "marcar": [
                 "Malaca"
@@ -262,14 +581,38 @@
               "rota": {
                 "pontos": [
                   "Ormuz",
-                  [58.3, 24.8],
-                  [62, 22],
-                  [68, 17],
-                  [76.5, 6.5],
-                  [81, 5],
-                  [88, 5.5],
-                  [94.5, 6.5],
-                  [98.5, 4.8],
+                  [
+                    58.3,
+                    24.8
+                  ],
+                  [
+                    62,
+                    22
+                  ],
+                  [
+                    68,
+                    17
+                  ],
+                  [
+                    76.5,
+                    6.5
+                  ],
+                  [
+                    81,
+                    5
+                  ],
+                  [
+                    88,
+                    5.5
+                  ],
+                  [
+                    94.5,
+                    6.5
+                  ],
+                  [
+                    98.5,
+                    4.8
+                  ],
                   "Malaca"
                 ],
                 "estilo": "cheia",
@@ -313,18 +656,84 @@
             "rota": {
               "pontos": [
                 "Ormuz",
-                [58.3, 24.8],
-                [62, 22],
-                [68, 17],
-                [76.5, 6.5],
-                [81, 5],
-                [88, 5.5],
-                [94.5, 6.5],
-                [98.5, 4.8],
+                [
+                  58.3,
+                  24.8
+                ],
+                [
+                  62,
+                  22
+                ],
+                [
+                  68,
+                  17
+                ],
+                [
+                  76.5,
+                  6.5
+                ],
+                [
+                  81,
+                  5
+                ],
+                [
+                  88,
+                  5.5
+                ],
+                [
+                  94.5,
+                  6.5
+                ],
+                [
+                  98.5,
+                  4.8
+                ],
                 "Malaca"
               ],
               "estilo": "tracejada"
-            }
+            },
+            "nomes": [
+              {
+                "texto": "Ásia",
+                "em": [
+                  90,
+                  45
+                ],
+                "tipo": "regiao"
+              },
+              {
+                "texto": "Europa",
+                "em": [
+                  15,
+                  50
+                ],
+                "tipo": "regiao"
+              },
+              {
+                "texto": "América do Sul",
+                "em": [
+                  -60,
+                  -12
+                ],
+                "tipo": "regiao"
+              },
+              {
+                "texto": "África",
+                "em": [
+                  20,
+                  5
+                ],
+                "tipo": "regiao"
+              },
+              {
+                "texto": "oceano Índico",
+                "em": [
+                  75,
+                  -20
+                ],
+                "tipo": "mar"
+              }
+            ]
           },
           "opcoes": [
             "A Ásia",
@@ -353,27 +762,78 @@
               "Ormuz",
               "Malaca"
             ],
-            "fechado": [
-              "Ormuz"
-            ],
             "marcar": [
               "Malaca"
+            ],
+            "fechado": [
+              "Ormuz"
             ],
             "rota": {
               "pontos": [
                 "Ormuz",
-                [58.3, 24.8],
-                [62, 22],
-                [68, 17],
-                [76.5, 6.5],
-                [81, 5],
-                [88, 5.5],
-                [94.5, 6.5],
-                [98.5, 4.8],
+                [
+                  58.3,
+                  24.8
+                ],
+                [
+                  62,
+                  22
+                ],
+                [
+                  68,
+                  17
+                ],
+                [
+                  76.5,
+                  6.5
+                ],
+                [
+                  81,
+                  5
+                ],
+                [
+                  88,
+                  5.5
+                ],
+                [
+                  94.5,
+                  6.5
+                ],
+                [
+                  98.5,
+                  4.8
+                ],
                 "Malaca"
               ],
               "estilo": "tracejada"
-            }
+            },
+            "nomes": [
+              {
+                "texto": "Ásia",
+                "em": [
+                  95,
+                  25
+                ],
+                "tipo": "regiao"
+              },
+              "IN",
+              {
+                "texto": "mar Arábico",
+                "em": [
+                  62,
+                  16
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "oceano Índico",
+                "em": [
+                  72,
+                  4
+                ],
+                "tipo": "mar"
+              }
+            ]
           },
           "opcoes": [
             "Os compradores disputam o que sobra",
@@ -412,6 +872,27 @@
             ],
             "marcar": [
               "Ormuz"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              "IR",
+              "SA",
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              "IQ"
             ]
           },
           "opcoes": [
@@ -426,7 +907,10 @@
               "um centésimo do petróleo"
             ]
           ],
-          "certa": [1, 1],
+          "certa": [
+            1,
+            1
+          ],
           "se_errar": "Volte ao que você viu: quantas saídas por mar o Golfo tem, e quanto do petróleo passa ali?",
           "descoberta": "Ormuz é a única saída por mar de um Golfo por onde passa um quarto do petróleo levado por navio.",
           "fatos": [
@@ -439,6 +923,7 @@
     }
   ],
   "cena": {
+    "objetivo": "Decidir com a Lia: se Ormuz fechar, o diesel sobe no Brasil?",
     "aberturas": {
       "A": [],
       "B": [
@@ -459,6 +944,32 @@
             ],
             "fechado": [
               "Ormuz"
+            ],
+            "nomes": [
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "oceano Índico",
+                "em": [
+                  75,
+                  -20
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "África",
+                "em": [
+                  20,
+                  5
+                ],
+                "tipo": "regiao"
+              }
             ]
           },
           "descoberta": "O problema da cena: se Ormuz fechar, o diesel sobe no Brasil?",
@@ -481,6 +992,32 @@
             ],
             "acender": [
               "BR"
+            ],
+            "nomes": [
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "oceano Índico",
+                "em": [
+                  75,
+                  -20
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "África",
+                "em": [
+                  20,
+                  5
+                ],
+                "tipo": "regiao"
+              }
             ],
             "depois": {
               "fechado": [
@@ -514,6 +1051,33 @@
             "foco": [
               "BR",
               "CN"
+            ],
+            "nomes": [
+              "CN",
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "oceano Índico",
+                "em": [
+                  75,
+                  -20
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "África",
+                "em": [
+                  20,
+                  5
+                ],
+                "tipo": "regiao"
+              }
             ],
             "estados": [
               {
@@ -566,6 +1130,32 @@
             ],
             "fechado": [
               "Ormuz"
+            ],
+            "nomes": [
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "oceano Índico",
+                "em": [
+                  75,
+                  -20
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "África",
+                "em": [
+                  20,
+                  5
+                ],
+                "tipo": "regiao"
+              }
             ]
           },
           "descoberta": "A cotação internacional e o câmbio pesam no custo do combustível no Brasil, mesmo o país exportando petróleo.",
