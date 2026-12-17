@@ -51,15 +51,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-100 · Laboratório: contorno detalhado dos países no mapa
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
-O dono achou que o desenho do mapa pode melhorar (retorno de 2026-12-16) e autorizou baixar o contorno mais detalhado ("Pode baixar", à pergunta sobre o arquivo `countries-50m.json` do world-atlas 2.0.2, cerca de 0,75 MB). O arquivo fica em `atlas/lab/vendor/`, só para o laboratório. Como ele tem dez vezes mais pontos que o atual, entra só de perto, para não pesar no celular.
-- [ ] De perto, o mapa usa o contorno detalhado (o Golfo Pérsico deixa de ficar quadrado e o Bahrein aparece); no mapa do mundo, continua o leve. A troca não deixa buraco nem faz país piscar.
-- [ ] País aceso, lugar fechado, rotas, nomes e pontos de tocar continuam nos mesmos lugares.
-- [ ] O contorno detalhado carrega depois que a primeira tela já apareceu; se não carregar, o tocador segue com o leve, sem erro.
-- [ ] `atlas/lab/vendor/LEIAME.md` registra pacote, versão, licença, origem, data, tamanho e SHA-256 do arquivo.
-- [ ] Funciona em 360 px e em 1280 px, com o console sem erros.
-
 ### A-98 · Piloto: lição curta e abertura da cena de Ormuz
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
 O que o dono joga no momento 3 do plano: uma lição curta de 90 segundos e a abertura da cena, 45 segundos, com o roteiro que ele aprovou no momento 1 e a arte da Lia que ele escolheu no momento 2. Fica em `atlas/lab/`.
@@ -116,6 +107,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 ## Ideias
 
+- **Laboratório: nome de mar não pode cair em terra** (visto na A-100, 2026-12-16). Na tela do estreito fechado, a rota ocupa a água e a colocação empurra "Golfo Pérsico" para cima do litoral da Arábia Saudita. Com o contorno detalhado isso aparece mais. Rótulo do tipo `mar` deveria ficar centrado no ponto ou sumir, em vez de ser deslocado. Porte P.
 - **Retorno do dono depois de jogar no celular, com a missão modelo já no ar** (chat, 2026-12-16; os três prints são da missão 2 da trilha, no formato antigo). O que ele disse: escolher as rotas é ruim ("n sei se isso é divertido"), embora ver as rotas no mapa seja interessante; "achei as perguntas muito idiotas" (exemplo dele: qual país produz mais petróleo entre 22 opções); muito texto, e quem fala deveria ser personagem do jogo, talvez com mais personagens; falta uma tela inicial para escolher entre trilha e país do dia; "só texto e o mapa ali atrás" não serve, faltam estímulos visuais e motion design moderno; falta um fio de ensino ("eu só recebia um monte de informação aleatória, poucas inferências"); a referência é o Duolingo ("gameficação insana"); a orquestradora pede poucos insumos a ele (livros, referências) e usa pouco o Codex, que poderia gerar personagens e melhorar as animações. Pedido dele: repensar e levantar possibilidades antes de continuar.
 - **Retorno do dono depois de jogar a etapa 1** (chat, 2026-12-16). Ele não gostou do resultado: "eu quero que nosso jogo faça ou pelo menos deixe a sensação que a pessoa tá conhecendo o mundo sem sair de casa". As ideias abaixo, até "Central de Projetos", saíram dessa conversa e esperam a definição da próxima meta.
 - **Jogo: som de acerto e de erro** (dono, 2026-12-16). Com botão de silenciar e respeitando quem pede menos estímulo.
@@ -194,6 +186,21 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-100 · Laboratório: contorno detalhado dos países no mapa
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+O dono achou que o desenho do mapa pode melhorar (retorno de 2026-12-16) e autorizou baixar o contorno mais detalhado ("Pode baixar", à pergunta sobre o arquivo `countries-50m.json` do world-atlas 2.0.2, cerca de 0,75 MB). O arquivo fica em `atlas/lab/vendor/`, só para o laboratório. Como ele tem dez vezes mais pontos que o atual, entra só de perto, para não pesar no celular.
+- [x] De perto, o mapa usa o contorno detalhado (o Golfo Pérsico deixa de ficar quadrado e o Bahrein aparece); no mapa do mundo, continua o leve. A troca não deixa buraco nem faz país piscar.
+- [x] País aceso, lugar fechado, rotas, nomes e pontos de tocar continuam nos mesmos lugares.
+- [x] O contorno detalhado carrega depois que a primeira tela já apareceu; se não carregar, o tocador segue com o leve, sem erro.
+- [x] `atlas/lab/vendor/LEIAME.md` registra pacote, versão, licença, origem, data, tamanho e SHA-256 do arquivo.
+- [x] Funciona em 360 px e em 1280 px, com o console sem erros.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/118
+- **Resumo:** No laboratório, o mapa usa um contorno mais detalhado quando a câmera está de perto: o Golfo Pérsico ganhou o litoral de verdade e o Bahrein aparece. No mapa do mundo e nas vistas abertas continua o contorno leve.
+- **Como testar:** Abrir https://adrianoneves-coder.github.io/atlas-geopolitico/lab/ no celular, tocar em "Tocador de unidades" e jogar "A porta do Golfo". Olhar o litoral do Golfo na primeira pergunta e o Bahrein, ao lado do Catar, na tela "Estreito aberto / Estreito fechado".
+- **Feito por:** Claude Opus 5.5 (dev-m), com ajustes da orquestradora (Claude Fable 5.2); revisão de Claude Sonnet 5.5 (revisor), que pediu o limiar mais baixo (de 25° para 17°, com folga para não ficar trocando), o contorno leve durante o voo da câmera e a montagem um polígono por vez; conferência no navegador em 300, 360 e 1280 px de largura.
+- **Não testado:** celular de verdade (a fluidez no Android só se confirma no aparelho do dono). Em 300 px de largura a tela do estreito desenha até 15 mil pontos, mais que o mapa do mundo (uns 10 mil): se pesar, o limiar é uma constante. O Bahrein tem uns 4 px de largura em 360 px.
+- **Mesclado:** PR 118 em 2026-12-16 pela orquestradora, sem esperar o dono, porque só mexe em atlas/lab/ (regra "Laboratório" do plano aprovado). O download do arquivo foi autorizado por ele ("Pode baixar").
 
 ### A-99 · Laboratório: abertura da unidade, nomes no mapa e tela de fato real
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
