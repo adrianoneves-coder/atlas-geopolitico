@@ -176,6 +176,11 @@ function validarRoteiro(dados, fatos) {
   }
 }
 
+function listarPerguntas(dados) {
+  const telas = [...dados.licoes.flatMap(l => l.telas), ...dados.cena.aberturas.A, ...dados.cena.aberturas.B, ...dados.cena.telas];
+  return telas.filter(t => ['escolha', 'palpite', 'aconteceu'].includes(t.tipo));
+}
+
 function contagens(dados, ficha) {
   function imprimir(label, telas) {
     const contagem = Object.fromEntries(tiposTela.map(tipo => [tipo, 0]));
@@ -186,6 +191,9 @@ function contagens(dados, ficha) {
   imprimir('Abertura A', dados.cena.aberturas.A);
   imprimir('Abertura B', dados.cena.aberturas.B);
   imprimir('Desfecho comum', dados.cena.telas);
+  const perguntas = listarPerguntas(dados);
+  const comTres = perguntas.filter(t => t.opcoes.length === 3).length;
+  console.log(comTres + ' de ' + perguntas.length + ' telas de escolha, palpite e fato têm três alternativas');
   console.log(ficha.fatos.length + ' fatos novos');
   for (const tipo of tiposFonte) console.log(tipo + ': ' + ficha.fatos.filter(f => f.fonte.tipo === tipo).length);
   for (const tipo of tiposLeitura) console.log(tipo + ': ' + ficha.fatos.filter(f => f.fonte.como_li === tipo).length);
@@ -206,6 +214,11 @@ function main() {
     const { lugares, paises } = lerJson(base + 'lugares.json');
     const revisao = ambiente.LabNucleo.validarUnidade(dados, { fatos, lugares, paises });
     erros.push(...revisao.erros);
+    const perguntas = listarPerguntas(dados);
+    const comTres = perguntas.filter(t => Array.isArray(t.opcoes) && t.opcoes.length === 3);
+    conferir(comTres.length * 3 >= perguntas.length * 2, 'quadros', 'dois terços das perguntas precisam ter três alternativas');
+    conferir(dados.licoes[0].telas[0].tipo === 'tocar-no-mapa' &&
+      !dados.unidade.abertura.mapa.marcar?.includes('Ormuz'), 'lição 1', 'o primeiro toque deve vir antes de marcar Ormuz');
     for (const aviso of revisao.avisos) console.warn(aviso);
   }
 

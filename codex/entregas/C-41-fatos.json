@@ -200,7 +200,7 @@
       "ano": "2025",
       "fonte": {
         "nome": "MME — Nota Informativa 13/2026",
-        "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/abastecimento-de-combustiveis/sala-de-monitoramento-do-abastecimento-marco-de-2026/documentos/nota-informativa-no-13-2026-dcdp-snpgb.pdf#page=1",
+        "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/abastecimento-de-combustiveis/sala-de-monitoramento-do-abastecimento-marco-de-2026/documentos/nota-informativa-no-132026-dcdp-snpgb.pdf#page=1",
         "tipo": "oficial",
         "termos_url": "https://www.gov.br/pt-br/termos-de-uso",
         "uso_comercial": "não diz",
@@ -276,7 +276,7 @@
       "ano": "2026",
       "fonte": {
         "nome": "MME — Nota Informativa 13/2026",
-        "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/abastecimento-de-combustiveis/sala-de-monitoramento-do-abastecimento-marco-de-2026/documentos/nota-informativa-no-13-2026-dcdp-snpgb.pdf#page=1",
+        "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/abastecimento-de-combustiveis/sala-de-monitoramento-do-abastecimento-marco-de-2026/documentos/nota-informativa-no-132026-dcdp-snpgb.pdf#page=1",
         "tipo": "oficial",
         "termos_url": "https://www.gov.br/pt-br/termos-de-uso",
         "uso_comercial": "não diz",
@@ -295,7 +295,7 @@
       "ano": "2017",
       "fonte": {
         "nome": "PRF — Atlas das Rodovias Federais, tabela 10",
-        "url": "https://www.gov.br/prf/pt-br/assuntos/atlas-da-prf/atlas-das-rodovias-federais/atlas_rodovias_fed.pdf#page=26",
+        "url": "https://www.gov.br/prf/pt-br/assuntos/atlas-da-prf/atlas-das-rodovias-federais/atlas_rodovias_fed.pdf/@@display-file/file#page=26",
         "tipo": "oficial",
         "termos_url": "https://www.gov.br/pt-br/termos-de-uso",
         "uso_comercial": "não diz",
@@ -342,6 +342,44 @@
         "trecho": "e para reais por meio da cotação venda do dólar norte-americano"
       },
       "obs": "A nota mostra os dois fatores que entram na referência do diesel para a subvenção. O cálculo não é uma regra de preço na bomba."
+    },
+    {
+      "id": "ormuz-fechamento-mme-2026",
+      "missao": "petroleo-2",
+      "frase": "O MME descreveu a interrupção em Ormuz em 2026 como fechamento do transporte de carga.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2026",
+      "fonte": {
+        "nome": "MME — Nota Informativa 13/2026",
+        "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/abastecimento-de-combustiveis/sala-de-monitoramento-do-abastecimento-marco-de-2026/documentos/nota-informativa-no-132026-dcdp-snpgb.pdf#page=1",
+        "tipo": "oficial",
+        "termos_url": "https://www.gov.br/pt-br/termos-de-uso",
+        "uso_comercial": "não diz",
+        "lido_em": "2026-12-17",
+        "como_li": "página aberta",
+        "trecho": "fechamento do transporte de carga do Estreito de Ormuz"
+      },
+      "obs": "O item 1.1 usa a palavra fechamento. A IEA mediu fluxo residual no início de abril. A nota descreve o evento sem quantificar passagem de cargas nesta frase."
+    },
+    {
+      "id": "brent-abril-dezembro-2026",
+      "missao": "petroleo-2",
+      "frase": "Em 2026, o Brent à vista chegou a US$ 138,21 por barril em 7 de abril e estava em US$ 83,33 em 15 de dezembro.",
+      "valor": 138.21,
+      "unidade": "US$ por barril",
+      "ano": "2026",
+      "fonte": {
+        "nome": "EIA — Europe Brent Spot Price FOB",
+        "url": "https://www.eia.gov/dnav/pet/hist/rbrteD.htm",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-17",
+        "como_li": "página aberta",
+        "trecho": "2026 Apr-6 to Apr-10: 138.21 (Tue); 2026 Dec-14 to Dec-18: 83.33 (Tue)"
+      },
+      "obs": "A segunda medição da mesma série foi de US$ 83,33. Na semana de 6 de abril a célula de segunda-feira está vazia. O preço de US$ 138,21 está na terça-feira, dia 7."
     }
   ],
   "rotas": []
