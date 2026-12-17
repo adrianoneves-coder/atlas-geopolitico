@@ -262,6 +262,7 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   min-height: 0;
   overflow-y: auto;
   padding-bottom: var(--base-altura, 80px);
+  scroll-padding-bottom: var(--base-altura, 80px);
   display: flex;
   flex-direction: column;
   overflow-wrap: anywhere;

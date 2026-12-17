@@ -98,6 +98,11 @@
     const base = document.querySelector('.base'), painel = $('painel');
     const medir = () => painel.style.setProperty('--base-altura', `${Math.ceil(base.getBoundingClientRect().height)}px`);
     if ('ResizeObserver' in window) new ResizeObserver(medir).observe(base);
+    else {
+      // navegador sem ResizeObserver: mede quando o conteúdo do rodapé muda e quando a janela muda
+      new MutationObserver(medir).observe(base, { childList: true, subtree: true, characterData: true, attributes: true });
+      window.addEventListener('resize', medir);
+    }
     medir();
   }
 
@@ -704,16 +709,22 @@
           frase.append(s);
         }
       });
+      const aviso = el('p', 'so-leitor');
+      aviso.setAttribute('role', 'status');
       const grupos = tela.opcoes.map((op, i) => {
         const { g, bs } = grupoDeOpcoes(op, `Peças da lacuna ${i + 1}`, j => {
           resp[i] = j;
           const vazia = resp.findIndex(v => v == null);
+          const focoNoGrupo = g.contains(document.activeElement);
           if (vazia >= 0) ativa = vazia;
           desenhar();
+          aviso.textContent = `Lacuna ${i + 1}: ${op[j]}. ${vazia >= 0 ? `Agora a lacuna ${vazia + 1}.` : 'Frase completa.'}`;
+          // o grupo de onde veio o toque some ao trocar de lacuna: o foco segue para as peças da lacuna seguinte
+          if (focoNoGrupo && ativa !== i) grupos[ativa].bs[0].focus();
         }, 'opcoes-curtas');
         return { g, bs };
       });
-      $('conteudo').append(frase, ...grupos.map(x => x.g));
+      $('conteudo').append(frase, aviso, ...grupos.map(x => x.g));
       function desenhar() {
         lacunas.forEach((s, i) => {
           const op = tela.opcoes[i];
@@ -728,6 +739,8 @@
           bs.forEach((b, j) => b.setAttribute('aria-pressed', String(resp[i] === j)));
         });
         botaoP.disabled = ui.respondida ? false : resp.some(v => v == null);
+        // as peças da lacuna ativa ficam à vista, acima do rodapé fixo, mesmo em tela baixa
+        if (!ui.respondida && grupos[ativa].g.scrollIntoView) grupos[ativa].g.scrollIntoView({ block: 'nearest' });
       }
       const botaoP = principal('Verificar', () => {
         const certo = N.conferirResposta(tela, resp.slice());

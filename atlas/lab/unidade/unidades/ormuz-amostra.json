@@ -337,7 +337,9 @@
           "fatos": [
             "ormuz-destino-asia"
           ],
-          "simulacao": null
+          "simulacao": {
+            "premissa": "Cenário imaginado: Ormuz fechado. O que é medido é para onde o petróleo vai hoje; o que deixaria de chegar é raciocínio, não medição."
+          }
         },
         {
           "tipo": "ordenar",
