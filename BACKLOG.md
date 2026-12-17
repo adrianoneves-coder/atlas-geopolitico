@@ -26,6 +26,8 @@ A ordem combinada no mesmo dia, depois desta etapa: (2) as cinco missões no for
 - **PR 113 (tarefa C-40) fechado sem mesclar** em 2026-12-16. O número C-40 não é reutilizado.
 - **Fica para depois do momento 4:** País do Dia no formato novo, passaporte e a segunda unidade. O teste de venda vem depois do lançamento gratuito e da revisão das licenças (C-35). As cinco missões atuais ficam no ar, congeladas.
 
+**Retorno do dono sobre o laboratório (2026-12-16, depois de jogar a amostra do tocador).** Palavras dele: "crl ficou quente agr !!! É isso que eu to imaginando", "tá fluindo legal", "achei as trocas de telas iradas", "to sentindo que esse é o caminho". O que ele pediu que melhore: o desenho do mapa ("talvez colocar o nome ali"); a pergunta "Toque na saída do Golfo" ficou vaga ("n tinha entendido ainda oq a gente tava estudando e vendo"); o roteiro da amostra ficou curto; trazer o fechamento real de Ormuz e fatos históricos ("noticias ou fatos históricos que já aconteceram pra contextualizar com as consequências economicas e sociais"); e mais fato depois das animações ("mais detalhes ou numa proxima tela ou outras fatos aqui deixaria mais interessante"). O que é do tocador virou o item A-99; o que é do roteiro foi ao Codex pela caixa (P-0030, complemento da C-41). O caminho está aprovado; o formato só fecha no momento 4 do plano.
+
 **Todo PR espera a aprovação do dono, menos o que só mexe em `atlas/lab/`** (ver "Laboratório", acima). A exceção de merge sem aceite, registrada abaixo, valeu para a etapa 1 e acabou com ela em 2026-12-16.
 
 A meta "Jogo, etapa 1 — versão jogável e grátis" (decidida pelo dono em 2026-12-14, no lugar do plano 1.3 a 2.0) foi concluída em 2026-12-16. Texto da meta anterior: O Atlas passa a ser tratado como plataforma de ensino para o adulto curioso: missões de 3 minutos respondidas no globo e um país do dia. Entram na meta os itens marcados com `**Meta:** Jogo 1` e as tarefas C-32 e C-33 do Codex. O roteiro está em `docs/jogo-etapa-1.md`. O jogo é uma página separada, em `atlas/jogo/`; a página atual não muda nesta etapa.
@@ -48,6 +50,16 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 _(máximo de 3 itens)_
 
 ## Prontas
+
+### A-99 · Laboratório: abertura da unidade, nomes no mapa e tela de fato real
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+Ajustes do tocador pedidos pelo dono em 2026-12-16, depois de jogar a amostra (retorno no topo deste arquivo). Fica em `atlas/lab/`; o roteiro de verdade continua sendo o da C-41.
+- [ ] Cada parte começa com uma tela de abertura: a pergunta da unidade, o nome da lição e o que ela investiga, com o mapa e o botão "Começar". Não conta no progresso nem no placar.
+- [ ] O mapa aceita nomes (`mapa.nomes`): países, passagens e mares, sem um nome cobrir outro nem cobrir um ponto de tocar. Os pontos candidatos de `tocar-no-mapa` continuam sem nome até a resposta.
+- [ ] Tipo de tela novo, `aconteceu`: cartão de fato real com a data, uma frase curta e a fonte, seguido de uma pergunta de escolha sobre a consequência. O erro volta no fim, como nas outras.
+- [ ] A amostra de Ormuz usa os três: abre com a pergunta da unidade, mostra nomes em todas as telas, a primeira pergunta não usa nome que o mapa ainda não mostrou ("Golfo Pérsico" por extenso) e há pelo menos uma tela `aconteceu` com fato que já tem fonte.
+- [ ] `validar-unidade.mjs` e o `LEIAME.md` do tocador cobrem os campos novos, e a amostra valida com "OK: nenhum erro".
+- [ ] Funciona em 375 px e em 1280 px, com o console sem erros.
 
 ### A-98 · Piloto: lição curta e abertura da cena de Ormuz
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
