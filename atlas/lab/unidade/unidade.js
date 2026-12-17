@@ -1,0 +1,905 @@
+/*
+ * Laboratório · Tocador de unidades: a tela.
+ *
+ * Lê uma unidade de unidades/<id>.json (formato em LEIAME.md), os fatos de fatos.json, as posições de lugares.json e
+ * o contorno dos países de atlas/vendor/, e toca a unidade: tela inicial com a pergunta e as partes, cada lição e a
+ * cena tela por tela, o erro voltando no fim, e o fim de cada parte com o resumo.
+ *
+ * Endereço: ?u=<id da unidade> (sem u, a amostra) e &parte=l1 | cena-A | cena-B | cena para abrir direto numa parte.
+ * Não guarda progresso.
+ *
+ * Altura do mapa: telas que se respondem no painel (escolha, palpite, ordenar, conclusão) deixam o mapa mais baixo
+ * (.app[data-mapa="baixo"], no CSS); as outras, mais alto. O mapa se reenquadra quando a altura muda.
+ *
+ * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), som.js (LabSom) e topojson-client (window.topojson). Sem o
+ * mapa (contorno que não carrega, script que falha), o tocador segue sem países, com um aviso discreto.
+ */
+(function () {
+  'use strict';
+
+  const N = window.LabNucleo;
+  const $ = id => document.getElementById(id);
+  const AMOSTRA = 'ormuz-amostra';
+  const POSE = p => `../../jogo/img/guia-${p}-128.png`;
+  const PERGUNTAM = ['tocar-no-mapa', 'escolha', 'ordenar', 'conclusao', 'palpite'];
+  const MAPA_BAIXO = ['escolha', 'palpite', 'ordenar', 'conclusao'];
+  const MUNDO = [-170, -56, 180, 78];
+
+  const el = (tag, classe, texto) => {
+    const e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texto != null) e.textContent = texto;
+    return e;
+  };
+  const botao = (classe, texto) => { const b = el('button', classe, texto); b.type = 'button'; return b; };
+  const soLeitor = texto => el('span', 'so-leitor', texto);
+  const dataBr = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso.split('-').reverse().join('/') : (iso || '');
+  const ehObjeto = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const lista = v => Array.isArray(v) ? v : [];
+
+  let dados = null, unidade = null, mapa = null, mapaOk = false, uId = AMOSTRA;
+  let parte = null, sessao = null, avisouRevisao = false, maxProgresso = 0;
+  let geracao = 0;          // cada tela nova invalida o que a anterior ainda ia fazer (promessas do mapa)
+  let ui = null;            // a tela em andamento
+
+  // mapa que não faz nada: o tocador segue sem países quando o mapa de verdade não pôde ser criado
+  const SEM_MAPA = {
+    MUNDO, descrever: () => '', caixaDe: () => MUNDO, enquadrar: () => Promise.resolve(), desenhar: () => Promise.resolve(),
+    reservar() {}, limpar() {}, pontos: () => [], travarPontos() {}, marcarPontos() {}, tirarPontos() {}, temPais: () => false,
+  };
+
+  /* ============================================================ carga */
+  async function iniciar() {
+    const q = new URLSearchParams(location.search);
+    uId = q.get('u') || AMOSTRA;
+    if (!/^[a-z0-9-]+$/.test(uId)) { erroDeCarga(`O nome da unidade "${uId}" não é válido.`); return; }
+    const pedir = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(new Error(`${u} (${r.status})`)));
+    let u, fatos, lugares;
+    try {
+      [u, fatos, lugares] = await Promise.all([pedir(`unidades/${uId}.json`), pedir('fatos.json'), pedir('lugares.json')]);
+    } catch (e) {
+      erroDeCarga(`Não consegui abrir a unidade "${uId}". ${e.message}`);
+      return;
+    }
+    if (!ehObjeto(u) || !ehObjeto(u.unidade)) { erroDeCarga(`O arquivo da unidade "${uId}" não está no formato esperado (falta o bloco "unidade").`); return; }
+    unidade = u;
+    dados = {
+      fatos: Object.fromEntries(lista(ehObjeto(fatos) && fatos.fatos).filter(ehObjeto).map(f => [f.id, f])),
+      lugares: ehObjeto(lugares) && ehObjeto(lugares.lugares) ? lugares.lugares : {},
+      paises: ehObjeto(lugares) && ehObjeto(lugares.paises) ? lugares.paises : {},
+    };
+    // o contorno dos países é opcional: sem ele (ou sem o script do mapa), segue sem mapa
+    const topo = await pedir('../../vendor/countries-110m.json').catch(() => null);
+    try {
+      if (!topo || !window.LabMapa || !window.topojson) throw new Error('sem contorno');
+      mapa = window.LabMapa.criar($('mapa'), topo, dados.paises);
+      mapaOk = true;
+    } catch {
+      mapa = SEM_MAPA;
+      mapaOk = false;
+      const aviso = el('p', 'mapa-indisponivel', 'O mapa não carregou. As telas seguem sem ele.');
+      $('mapa').append(aviso);
+    }
+    prepararBase();
+    addEventListener('popstate', rotear);
+    $('sair').addEventListener('click', () => ir(null));
+    prepararFolha();
+    rotear();
+  }
+  function erroDeCarga(msg) {
+    const c = $('conteudo');
+    c.replaceChildren(el('h1', 'titulo-erro', 'Não deu para abrir'), el('p', null, msg));
+    const a = el('a', 'link', 'Abrir a unidade de amostra');
+    a.href = `?u=${AMOSTRA}`;
+    c.append(a);
+  }
+  // o rodapé fica fixo por cima do painel; o painel ganha embaixo a altura real dele, para a rolagem alcançar tudo
+  function prepararBase() {
+    const base = document.querySelector('.base'), painel = $('painel');
+    const medir = () => painel.style.setProperty('--base-altura', `${Math.ceil(base.getBoundingClientRect().height)}px`);
+    if ('ResizeObserver' in window) new ResizeObserver(medir).observe(base);
+    else {
+      // navegador sem ResizeObserver: mede quando o conteúdo do rodapé muda e quando a janela muda
+      new MutationObserver(medir).observe(base, { childList: true, subtree: true, characterData: true, attributes: true });
+      window.addEventListener('resize', medir);
+    }
+    medir();
+  }
+
+  /* ============================================================ rotas */
+  function endereco(parteId) {
+    const p = new URLSearchParams();
+    p.set('u', uId);
+    if (parteId) p.set('parte', parteId);
+    return `?${p}`;
+  }
+  function ir(parteId) {
+    history.pushState(null, '', endereco(parteId));
+    rotear(true);
+  }
+  function rotear(focar) {
+    fecharFolha(false);
+    const id = new URLSearchParams(location.search).get('parte');
+    const p = id ? N.acharParte(unidade, id) : null;
+    if (p) abrirParte(p);
+    else inicio(focar === true || (focar && focar.type === 'popstate'));
+  }
+
+  /* ============================================================ topo */
+  function topo(modo) {
+    const naParte = modo === 'parte';
+    $('sair').hidden = !naParte;
+    $('sair').setAttribute('aria-label', parte && parte.tipo === 'cena' ? 'Sair da cena' : 'Sair da lição');
+    $('progresso').hidden = !naParte;
+    $('voltar-lab').hidden = naParte;
+  }
+  // a barra nunca anda para trás (a fila cresce quando a pessoa erra)
+  function progresso(v) {
+    maxProgresso = Math.max(maxProgresso, Math.max(0, Math.min(1, v)));
+    const pct = Math.round(maxProgresso * 100);
+    const barra = $('progresso');
+    barra.setAttribute('aria-valuenow', String(pct));
+    barra.querySelector('span').style.width = `${pct}%`;
+  }
+  function alturaDoMapa(qual) { document.querySelector('.app').dataset.mapa = qual; }
+
+  /* ============================================================ mapa limpo (início, aviso, fim) */
+  function mapaNeutro() {
+    pedidoMapa++;
+    mapa.tirarPontos();
+    limparMapaExtras();
+    mapa.desenhar({});
+    mapa.enquadrar(MUNDO, true);
+    descreverMapa('Mapa do mundo.');
+  }
+  function limparMapaExtras() {
+    mapa.reservar(0, 40);
+    $('mapa-fichas').replaceChildren();
+    $('mapa-controles').replaceChildren();
+    $('mapa-rascunho').hidden = true;
+  }
+
+  /* ============================================================ tela inicial */
+  function inicio(focar) {
+    geracao++;
+    parte = null; sessao = null; ui = null;
+    topo('inicio');
+    alturaDoMapa('alto');
+    limparPainel();
+    mapaNeutro();
+    const c = $('conteudo');
+    const cab = el('div', 'inicio-cabeca');
+    cab.append(personagem('rumo', 'neutro'));
+    const txt = el('div', 'inicio-texto');
+    txt.append(el('p', 'rotulo', 'A pergunta desta unidade'));
+    const h1 = el('h1', 'pergunta', typeof unidade.unidade.pergunta === 'string' ? unidade.unidade.pergunta : 'Unidade sem pergunta');
+    h1.tabIndex = -1;
+    txt.append(h1);
+    cab.append(txt);
+    c.append(cab);
+    const partes = N.partes(unidade);
+    if (!partes.length) { c.append(caixaCinza('Esta unidade ainda não tem nenhuma parte com telas.')); return; }
+    c.append(el('h2', 'rotulo', 'Partes'));
+    const ul = el('ul', 'partes');
+    for (const p of partes) {
+      const li = el('li');
+      const b = botao('parte');
+      b.append(el('span', 'parte-titulo', p.titulo), el('span', 'parte-sub', `${p.subtitulo} · ${p.telas.length} telas`));
+      b.addEventListener('click', () => ir(p.id));
+      li.append(b);
+      ul.append(li);
+    }
+    c.append(ul);
+    if (focar) h1.focus({ preventScroll: true });
+  }
+
+  /* ============================================================ partes */
+  function abrirParte(p) {
+    parte = p;
+    sessao = N.criarSessao(p.telas);
+    avisouRevisao = false;
+    maxProgresso = 0;
+    topo('parte');
+    mostrarTela();
+  }
+  function seguir() {
+    sessao.avancar();
+    mostrarTela();
+  }
+
+  function limparPainel() {
+    $('conteudo').replaceChildren();
+    $('rodape').replaceChildren();
+    const r = $('retorno');
+    r.className = 'retorno';
+    r.replaceChildren();
+    $('painel').scrollTop = 0;
+  }
+
+  function mostrarTela() {
+    const minha = ++geracao;
+    progresso(sessao.progresso());
+    const it = sessao.atual;
+    limparPainel();
+    mapa.tirarPontos();
+    limparMapaExtras();
+    if (!it) { fimDaParte(); return; }
+    if (sessao.ehPrimeiraRevisao && !avisouRevisao) { avisoDeRevisao(); return; }
+    const tela = ehObjeto(it.tela) ? it.tela : {};
+    ui = { tela, geracao: minha, respondida: false, resposta: null, personagem: null, revisao: it.revisao };
+    alturaDoMapa(MAPA_BAIXO.includes(tela.tipo) && N.jogavel(tela) ? 'baixo' : 'alto');
+
+    // fala e ação; selo de simulação e "Fonte" vão para o canto de baixo do mapa
+    const c = $('conteudo');
+    const bloco = el('div', 'fala-bloco');
+    const pose = PERGUNTAM.includes(tela.tipo) && N.jogavel(tela) ? 'pensando' : 'neutro';
+    ui.personagem = personagem(tela.quem, pose);
+    if (ui.personagem) bloco.append(ui.personagem);
+    const balao = el('div', 'balao');
+    if (typeof tela.fala === 'string' && tela.fala.trim()) {
+      const p = el('p', 'fala');
+      if (tela.quem === 'rumo' || tela.quem === 'lia') p.append(soLeitor(tela.quem === 'rumo' ? 'Rumo: ' : 'Lia: '));
+      p.append(tela.fala);
+      p.tabIndex = -1;
+      balao.append(p);
+    }
+    if ((typeof tela.acao === 'string' && tela.acao.trim()) || it.revisao) {
+      const a = el('p', 'acao');
+      if (it.revisao) a.append(el('span', 'revisao', 'Revendo'), ' ');
+      if (typeof tela.acao === 'string') { a.append(tela.acao); a.title = tela.acao; }
+      balao.append(a);
+    }
+    bloco.append(balao);
+    c.append(bloco);
+    fichasDaTela(tela);
+
+    const tipo = tela.tipo;
+    const desenho = TIPOS[tipo];
+    if (!desenho) telaDesconhecida(tela, `O tocador ainda não conhece o tipo de tela "${tipo == null ? '(sem tipo)' : tipo}".`);
+    else if (!N.jogavel(tela)) telaDesconhecida(tela, `Esta tela "${tipo}" está incompleta no arquivo da unidade e toca como rascunho.`);
+    else desenho(tela);
+
+    const foco = c.querySelector('.fala') || c.querySelector('button');
+    if (foco) foco.focus({ preventScroll: true });
+  }
+
+  function avisoDeRevisao() {
+    avisouRevisao = true;
+    ui = null;
+    alturaDoMapa('alto');
+    mapaNeutro();
+    const c = $('conteudo');
+    const bloco = el('div', 'fala-bloco');
+    bloco.append(personagem('rumo', 'pensando'));
+    const balao = el('div', 'balao');
+    const p = el('p', 'fala', 'Vamos rever o que escapou.');
+    p.tabIndex = -1;
+    balao.append(p);
+    bloco.append(balao);
+    c.append(bloco);
+    principal('Continuar', () => mostrarTela());
+    p.focus({ preventScroll: true });
+  }
+
+  function fimDaParte() {
+    ui = null;
+    progresso(1);
+    alturaDoMapa('alto');
+    mapaNeutro();
+    window.LabSom.tocar('fim');
+    const c = $('conteudo');
+    const bloco = el('div', 'fim-bloco');
+    const rumo = personagem('rumo', 'comemora');
+    rumo.classList.add('grande', 'festa');
+    bloco.append(rumo);
+    const txt = el('div', 'fim-texto');
+    const h = el('h1', 'fim-titulo', parte.tipo === 'cena' ? 'Cena concluída!' : 'Lição concluída!');
+    h.tabIndex = -1;
+    txt.append(h);
+    if (sessao.totalValendo) {
+      const placar = el('p', 'fim-placar');
+      placar.append(el('span', 'fim-numero', `${sessao.acertosDePrimeira} de ${sessao.totalValendo}`), el('span', 'fim-legenda', 'acertos de primeira'));
+      txt.append(placar);
+    }
+    bloco.append(txt);
+    c.append(bloco);
+    const resumo = resumoDaParte(parte.telas);
+    if (resumo.length) {
+      c.append(el('h2', 'rotulo', 'O que você descobriu'));
+      const ul = el('ul', 'resumo');
+      for (const r of resumo) ul.append(el('li', null, r));
+      c.append(ul);
+    }
+    const partes = N.partes(unidade);
+    const i = partes.findIndex(p => p.id === parte.id);
+    const proxima = i >= 0 ? partes[i + 1] : null;
+    if (proxima) {
+      principal(`Próxima: ${proxima.titulo}`, () => ir(proxima.id));
+      const voltar = botao('secundario', 'Voltar ao começo da unidade');
+      voltar.addEventListener('click', () => ir(null));
+      $('rodape').append(voltar);
+    } else principal('Voltar ao começo da unidade', () => ir(null));
+    h.focus({ preventScroll: true });
+  }
+  // até três descobertas: as telas marcadas com "resumo": true; sem marca, as três últimas telas que não são fala
+  function resumoDaParte(telas) {
+    const com = t => ehObjeto(t) && typeof t.descoberta === 'string' && t.descoberta.trim();
+    let escolhidas = telas.filter(t => com(t) && t.resumo === true);
+    if (!escolhidas.length) escolhidas = telas.filter(t => com(t) && t.tipo !== 'fala').slice(-3);
+    return [...new Set(escolhidas.map(t => t.descoberta.trim()))].slice(0, 3);
+  }
+
+  /* ============================================================ pedaços da tela */
+  function personagem(quem, pose) {
+    if (quem === 'rumo') {
+      const d = el('div', 'personagem rumo');
+      const img = el('img');
+      img.src = POSE(pose);
+      img.alt = '';
+      img.width = 128; img.height = 128;
+      d.append(img);
+      d.dataset.pose = pose;
+      return d;
+    }
+    if (quem === 'lia') {
+      const d = el('div', 'personagem lia caixa-cinza');
+      d.setAttribute('aria-hidden', 'true');
+      d.append(el('span', 'personagem-nome', 'Lia'), el('span', 'provisorio', 'arte provisória'));
+      return d;
+    }
+    return null;
+  }
+  // troca de pose com um movimento curto: pulo no acerto, balanço no erro (o CSS tira com redução de movimento)
+  function trocarPose(pose, movimento) {
+    const p = ui && ui.personagem;
+    if (!p || !p.classList.contains('rumo')) return;
+    p.querySelector('img').src = POSE(pose);
+    p.dataset.pose = pose;
+    if (movimento) {
+      p.classList.remove('pula', 'balanca');
+      void p.offsetWidth;
+      p.classList.add(movimento);
+    }
+  }
+  function caixaCinza(texto) { return el('div', 'caixa-cinza', texto); }
+
+  // simulações da tela: a da própria tela e as dos números do mapa (base, "depois" e estados)
+  function simulacoesDaTela(tela) {
+    const out = [];
+    if (ehObjeto(tela.simulacao) && typeof tela.simulacao.premissa === 'string') out.push(tela.simulacao.premissa);
+    const m = ehObjeto(tela.mapa) ? tela.mapa : {};
+    for (const camada of [m, m.depois, ...lista(m.estados)]) {
+      const n = ehObjeto(camada) && ehObjeto(camada.numero) ? camada.numero : null;
+      if (n && ehObjeto(n.simulacao) && typeof n.simulacao.premissa === 'string') out.push(n.simulacao.premissa);
+    }
+    return [...new Set(out)];
+  }
+  function fichasDaTela(tela) {
+    const fatos = lista(tela.fatos);
+    const sims = simulacoesDaTela(tela);
+    const d = $('mapa-fichas');
+    d.replaceChildren();
+    if (!fatos.length && !sims.length) return;
+    if (sims.length) {
+      const s = el('span', 'selo-simulacao');
+      const i = el('span', 'selo-icone', '≈');
+      i.setAttribute('aria-hidden', 'true');
+      s.append(i, 'simulação');
+      d.append(s);
+    }
+    const b = botao('fonte', sims.length && !fatos.length ? 'Premissa' : 'Fonte');
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.addEventListener('click', () => abrirFolha(tela, b));
+    d.append(b);
+  }
+
+  function principal(texto, acao, desabilitado) {
+    const r = $('rodape');
+    let b = r.querySelector('.primario');
+    if (!b) { b = botao('primario'); r.prepend(b); }
+    b.textContent = texto;
+    b.disabled = !!desabilitado;
+    b.onclick = () => { if (!b.disabled) acao(); };
+    return b;
+  }
+
+  // a faixa de retorno: cor, ícone e texto (a cor nunca vale sozinha). Ao aparecer, o painel volta ao topo.
+  function retorno(tipo, titulo, texto, nota) {
+    const r = $('retorno');
+    r.className = `retorno ${tipo}`;
+    const icone = el('span', 'retorno-icone', tipo === 'certo' ? '✓' : tipo === 'errado' ? '✗' : '★');
+    icone.setAttribute('aria-hidden', 'true');
+    const corpo = el('div', 'retorno-corpo');
+    corpo.append(el('strong', 'retorno-titulo', titulo));
+    if (texto) corpo.append(el('p', null, texto));
+    if (nota) corpo.append(el('p', 'retorno-nota', nota));
+    r.replaceChildren(icone, corpo);
+    $('painel').scrollTop = 0;
+  }
+
+  // confere a resposta: acerto; erro (volta no fim); erro de novo na revisão (mostra a certa e segue)
+  function conferir(certo, mostrarCerta) {
+    const t = ui.tela;
+    ui.respondida = true;
+    const r = sessao.registrar(certo);
+    if (certo) {
+      trocarPose(t.tipo === 'conclusao' ? 'comemora' : 'certo', 'pula');
+      window.LabSom.tocar('certo');
+      retorno('certo', 'Isso!', t.descoberta);
+    } else {
+      trocarPose('errado', 'balanca');
+      window.LabSom.tocar('errado');
+      if (r.mostrarCerta) {
+        if (mostrarCerta) mostrarCerta();
+        retorno('errado', 'Ainda não. A resposta certa está marcada.', t.descoberta, 'Vamos seguir.');
+      } else retorno('errado', 'Ainda não.', t.se_errar, 'Esta volta no fim para você tentar de novo.');
+    }
+    principal('Continuar', seguir);
+  }
+
+  /* ============================================================ mapa da tela */
+  const resolver = v => lista(v).map(n => N.resolverLugar(n, dados)).filter(Boolean);
+  // pontos de rota: lugar com nome ou ponto de desenho [lng, lat] (só desenho: não ganha ponto nem nome)
+  const resolverRota = v => lista(v).map(p => N.ehPontoDeDesenho(p) ? { tipo: 'ponto', desenho: true, lng: p[0], lat: p[1] } : N.resolverLugar(p, dados)).filter(Boolean);
+  const rotasDe = m => (m.rota == null ? [] : Array.isArray(m.rota) ? m.rota : [m.rota]).filter(ehObjeto);
+  function camadaDe(m, animar) {
+    const vazia = { marcar: [], fechado: [], acender: [], apagar: [], rotas: [], numero: null };
+    if (!ehObjeto(m)) return vazia;
+    const rotas = rotasDe(m).map(r => ({ pontos: resolverRota(r.pontos), estilo: r.estilo, animar: !!(animar && r.animar) }))
+      .filter(r => r.pontos.length >= 2);
+    let numero = null;
+    if (ehObjeto(m.numero) && typeof m.numero.valor === 'number') {
+      const l = N.resolverLugar(m.numero.lugar, dados);
+      const sim = ehObjeto(m.numero.simulacao);
+      if (l) numero = { lat: l.lat, lng: l.lng, valor: m.numero.valor, sufixo: typeof m.numero.sufixo === 'string' ? m.numero.sufixo : '', simulacao: sim };
+    }
+    const apagar = lista(m.apagar);
+    return {
+      marcar: resolver(m.marcar), fechado: resolver(m.fechado),
+      acender: lista(m.acender).filter(a => dados.paises[a] && !apagar.includes(a)), apagar, rotas, numero,
+    };
+  }
+  function combinar(a, b) {
+    const unico = l => { const vistos = new Set(); return l.filter(x => !vistos.has(x.id) && vistos.add(x.id)); };
+    return {
+      marcar: unico(a.marcar.concat(b.marcar)), fechado: unico(a.fechado.concat(b.fechado)),
+      acender: [...new Set(a.acender.concat(b.acender))].filter(x => !b.apagar.includes(x)), apagar: b.apagar,
+      rotas: a.rotas.concat(b.rotas), numero: b.numero || a.numero,
+    };
+  }
+  // tudo o que uma camada cita, para enquadrar (pontos de desenho entram: a linha inteira fica no quadro)
+  function citados(m) {
+    if (!ehObjeto(m)) return [];
+    return resolver([].concat(lista(m.marcar), lista(m.fechado), lista(m.acender), lista(m.candidatos),
+      ehObjeto(m.numero) && m.numero.lugar ? [m.numero.lugar] : []))
+      .concat(rotasDe(m).flatMap(r => resolverRota(r.pontos)));
+  }
+  const estende = (c, it) => {
+    if (!it || typeof it.lat !== 'number') return c;
+    return [Math.min(c[0], it.lng - 2), Math.min(c[1], it.lat - 2), Math.max(c[2], it.lng + 2), Math.max(c[3], it.lat + 2)];
+  };
+  // enquadramento: "caixa" > "foco" > tudo o que a camada cita; o lugar da tela e os "extras" (candidatos) sempre entram
+  function caixaDaCamada(m, lugar, extras) {
+    const sempre = (lugar ? [lugar] : []).concat(extras || []);
+    if (ehObjeto(m) && Array.isArray(m.caixa) && m.caixa.length === 4 && m.caixa.every(v => typeof v === 'number')) {
+      return sempre.reduce(estende, m.caixa.slice());
+    }
+    if (ehObjeto(m) && Array.isArray(m.foco) && m.foco.length) return mapa.caixaDe(resolver(m.foco).concat(sempre));
+    const tudo = citados(m).concat(sempre);
+    return tudo.length ? mapa.caixaDe(tudo) : null;
+  }
+  function descreverMapa(texto) { $('mapa-descricao').textContent = texto; }
+  function descreverCamada(camada) {
+    const m = ui && ehObjeto(ui.tela.mapa) ? ui.tela.mapa : {};
+    if (typeof m.descricao === 'string' && m.descricao.trim() && !ui.respondida) { descreverMapa(`Mapa: ${m.descricao}`); return; }
+    const t = mapa.descrever(camada);
+    descreverMapa(t ? `Mapa. ${t}` : 'Mapa.');
+  }
+
+  // desenha a camada: o que não se anima aparece já, durante o voo da câmera; rota que se desenha espera a câmera
+  // (cada chamada invalida a anterior: trocar de estado no "comparar" no meio do voo não deixa o desenho velho voltar)
+  let pedidoMapa = 0;
+  function mostrarNoMapa(caixa, camada) {
+    const meu = ++pedidoMapa;
+    try {
+      const parada = { ...camada, rotas: camada.rotas.filter(r => !r.animar) };
+      const temAnimada = camada.rotas.some(r => r.animar);
+      mapa.desenhar(temAnimada ? { ...parada, numero: null } : camada);
+      return Promise.resolve(mapa.enquadrar(caixa || MUNDO, true)).then(() => {
+        if (meu !== pedidoMapa) return;
+        if (temAnimada) return mapa.desenhar(camada);
+      }).catch(() => {});
+    } catch { return Promise.resolve(); }
+  }
+
+  function mapaDaTela(tela, extras) {
+    const m = ehObjeto(tela.mapa) ? tela.mapa : {};
+    const lugar = N.resolverLugar(m.lugar, dados);
+    ui.lugar = lugar;
+    if (!N.temCamposDeMaquina(m)) {
+      // rascunho: enquadra no lugar (ou no mundo), marca o lugar e mostra a caixa cinza com o que o mapa deveria mostrar
+      const rascunho = $('mapa-rascunho');
+      rascunho.replaceChildren(el('strong', null, 'Aqui o mapa mostra: '), typeof m.mostra === 'string' && m.mostra.trim() ? m.mostra : '(o roteiro não diz)');
+      rascunho.setAttribute('aria-hidden', 'true');   // nota de roteiro: pode entregar a resposta
+      rascunho.hidden = false;
+      mapa.reservar(Math.ceil(rascunho.getBoundingClientRect().height) + 12, 40);
+      const camada = camadaDe({});
+      if (lugar && lugar.tipo === 'ponto' && tela.tipo !== 'tocar-no-mapa') camada.marcar.push(lugar);
+      if (lugar && lugar.tipo === 'pais') camada.acender.push(lugar.id);
+      ui.base = camada;
+      // um ponto sozinho: enquadra uns 36° × 24° em volta, para dar contexto; país: o contorno dele
+      ui.caixa = !lugar ? MUNDO : lugar.tipo === 'ponto' ? [lugar.lng - 18, lugar.lat - 12, lugar.lng + 18, lugar.lat + 12] : mapa.caixaDe([lugar]);
+      descreverCamada(camada);
+      return mostrarNoMapa(ui.caixa, camada);
+    }
+    const doComparar = tela.tipo === 'comparar' ? lista(m.estados).flatMap(citados) : [];
+    ui.base = camadaDe(m, true);
+    ui.caixa = caixaDaCamada(m, lugar, doComparar.concat(extras || [])) || MUNDO;
+    descreverCamada(ui.base);
+    return mostrarNoMapa(ui.caixa, ui.base);
+  }
+  // o que aparece depois do palpite ou do toque da animação
+  function mostrarDepois(tela) {
+    const d = ehObjeto(tela.mapa) ? tela.mapa.depois : null;
+    if (!ehObjeto(d)) return Promise.resolve();
+    const base = { ...ui.base, rotas: ui.base.rotas.map(r => ({ ...r, animar: false })) };
+    const camada = combinar(base, camadaDe(d, true));
+    const caixa = (Array.isArray(d.caixa) || (Array.isArray(d.foco) && d.foco.length)) ? caixaDaCamada(d, ui.lugar) : ui.caixa;
+    descreverCamada(camada);
+    return mostrarNoMapa(caixa, camada);
+  }
+
+  /* ============================================================ tipos de tela */
+  function grupoDeOpcoes(opcoes, rotulo, aoEscolher, classe) {
+    const g = el('div', `opcoes${classe ? ` ${classe}` : ''}`);
+    g.setAttribute('role', 'group');
+    g.setAttribute('aria-label', rotulo);
+    const bs = opcoes.map((t, i) => {
+      const b = botao('opcao');
+      b.append(el('span', 'opcao-texto', t));
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => {
+        if (ui.respondida) return;
+        for (const x of bs) x.setAttribute('aria-pressed', String(x === b));
+        aoEscolher(i);
+      });
+      g.append(b);
+      return b;
+    });
+    return { g, bs };
+  }
+  function marcarOpcao(b, tipo, rotulo) {
+    b.classList.add(tipo);
+    const i = el('span', 'opcao-icone', tipo === 'certo' ? '✓' : '✗');
+    i.setAttribute('aria-hidden', 'true');
+    b.prepend(i);
+    b.append(soLeitor(` (${rotulo})`));
+  }
+  const travar = bs => bs.forEach(b => { b.disabled = true; });
+  // depois de responder, só ficam à vista a opção escolhida e a certa (quando aparece)
+  const esconderOutras = (bs, ficam) => bs.forEach((b, i) => { b.hidden = !ficam.includes(i); });
+  // instrução de apoio: só quando a tela não traz "acao" (que já aparece no balão)
+  const instrucao = (tela, texto) => typeof tela.acao === 'string' && tela.acao.trim() ? document.createDocumentFragment() : el('p', 'instrucao', texto);
+
+  const TIPOS = {
+    'escolha'(tela) {
+      mapaDaTela(tela);
+      const { g, bs } = grupoDeOpcoes(tela.opcoes, 'Opções', i => { ui.resposta = i; botaoP.disabled = false; });
+      $('conteudo').append(g);
+      const botaoP = principal('Verificar', () => {
+        const certo = N.conferirResposta(tela, ui.resposta);
+        travar(bs);
+        marcarOpcao(bs[ui.resposta], certo ? 'certo' : 'errado', certo ? 'certa' : 'sua escolha');
+        esconderOutras(bs, [ui.resposta]);
+        conferir(certo, () => { marcarOpcao(bs[tela.certa], 'certo', 'a resposta certa'); esconderOutras(bs, [ui.resposta, tela.certa]); });
+      }, true);
+    },
+
+    'palpite'(tela) {
+      mapaDaTela(tela);
+      const { g, bs } = grupoDeOpcoes(tela.opcoes, 'Palpites', i => { ui.resposta = i; botaoP.disabled = false; });
+      $('conteudo').append(g);
+      const botaoP = principal('Ver a resposta', () => {
+        ui.respondida = true;
+        travar(bs);
+        const acertou = ui.resposta === tela.certa;
+        marcarOpcao(bs[tela.certa], 'certo', 'a resposta');
+        if (!acertou) { bs[ui.resposta].classList.add('palpite'); bs[ui.resposta].append(soLeitor(' (seu palpite)')); }
+        esconderOutras(bs, [ui.resposta, tela.certa]);
+        trocarPose(acertou ? 'certo' : 'neutro', acertou ? 'pula' : null);
+        window.LabSom.tocar(acertou ? 'certo' : 'revela');
+        retorno('info', acertou ? 'Bom palpite!' : `A resposta: ${tela.opcoes[tela.certa]}`, tela.descoberta, acertou ? null : 'Palpite não conta como erro.');
+        mostrarDepois(tela);
+        principal('Continuar', seguir);
+      }, true);
+    },
+
+    'tocar-no-mapa'(tela) {
+      const m = tela.mapa;
+      const resolvidos = m.candidatos.map(n => ({ n, l: N.resolverLugar(n, dados) })).filter(x => x.l);
+      const alvo = N.resolverLugar(m.alvo, dados);
+      // sem mapa, com menos de dois candidatos que existem ou com alvo que não existe, não dá para jogar
+      if (!mapaOk || resolvidos.length < 2 || !alvo || !resolvidos.some(x => x.n === m.alvo)) {
+        telaDesconhecida(tela, 'Esta tela de tocar no mapa não tem pontos que o tocador conheça (ou o mapa não carregou) e toca como rascunho.');
+        return;
+      }
+      mapaDaTela(tela, resolvidos.map(x => x.l));
+      const candidatos = resolvidos.map(x => ({ id: x.n, lat: x.l.lat, lng: x.l.lng }));
+      const escolhido = el('p', 'escolhido');
+      $('conteudo').append(instrucao(tela, 'Toque num dos pontos do mapa.'), escolhido);
+      mapa.pontos(candidatos, id => {
+        if (ui.respondida) return;
+        ui.resposta = id;
+        escolhido.textContent = `Escolhido: ponto ${candidatos.findIndex(c => c.id === id) + 1}.`;
+        botaoP.disabled = false;
+      });
+      descreverCamada(ui.base);
+      const botaoP = principal('Verificar', () => {
+        const certo = N.conferirResposta(tela, ui.resposta);
+        mapa.travarPontos();
+        mapa.marcarPontos(ui.resposta, certo ? m.alvo : null, alvo.nome);
+        conferir(certo, () => mapa.marcarPontos(null, m.alvo, alvo.nome));
+      }, true);
+    },
+
+    // ordenar: uma lista só; tocar numa peça dá a ela o próximo número, tocar de novo tira (e as seguintes sobem)
+    'ordenar'(tela) {
+      mapaDaTela(tela);
+      const n = tela.opcoes.length;
+      let seq = [];
+      const caixa = el('div', 'sequencia');
+      caixa.setAttribute('role', 'group');
+      caixa.setAttribute('aria-label', 'Peças para pôr em ordem. Toque de novo numa peça para tirar o número.');
+      const pecas = tela.opcoes.map((t, i) => {
+        const b = botao('peca');
+        const num = el('span', 'vaga-num');
+        num.setAttribute('aria-hidden', 'true');
+        b.append(num, el('span', 'peca-texto', t));
+        b.addEventListener('click', () => {
+          if (ui.respondida) return;
+          const k = seq.indexOf(i);
+          if (k >= 0) seq.splice(k, 1); else seq.push(i);
+          desenhar();
+        });
+        caixa.append(b);
+        return b;
+      });
+      function desenhar() {
+        pecas.forEach((b, i) => {
+          const k = seq.indexOf(i);
+          b.querySelector('.vaga-num').textContent = k >= 0 ? String(k + 1) : '';
+          b.classList.toggle('posta', k >= 0);
+          b.setAttribute('aria-pressed', String(k >= 0));
+          b.setAttribute('aria-label', `${tela.opcoes[i]}${k >= 0 ? `, posição ${k + 1}` : ', sem posição'}`);
+          b.disabled = ui.respondida;
+        });
+        if (ui.respondida) {
+          // depois de responder, as peças aparecem na ordem dada (ou na certa, quando ela é mostrada)
+          for (const i of seq) caixa.append(pecas[i]);
+        }
+        botaoP.disabled = ui.respondida ? false : seq.length !== n;
+      }
+      $('conteudo').append(caixa);
+      const botaoP = principal('Verificar', () => {
+        const certo = N.conferirResposta(tela, seq.slice());
+        ui.respondida = true;
+        caixa.classList.add(certo ? 'certo' : 'errado');
+        conferir(certo, () => { seq = tela.certa.slice(); caixa.classList.replace('errado', 'mostrada'); });
+        desenhar();
+      }, true);
+      desenhar();
+    },
+
+    // conclusão: as lacunas da frase são botões; a lacuna ativa mostra embaixo só as peças dela, em linha
+    'conclusao'(tela) {
+      mapaDaTela(tela);
+      const pedacos = tela.frase.split(N.LACUNA);
+      const resp = tela.opcoes.map(() => null);
+      let ativa = 0;
+      const frase = el('p', 'frase-lacunas');
+      const lacunas = [];
+      pedacos.forEach((t, i) => {
+        frase.append(t);
+        if (i < pedacos.length - 1) {
+          const k = lacunas.length;
+          const s = botao('lacuna', '______');
+          s.dataset.vazia = 'true';
+          s.addEventListener('click', () => { if (!ui.respondida) { ativa = k; desenhar(); } });
+          lacunas.push(s);
+          frase.append(s);
+        }
+      });
+      const aviso = el('p', 'so-leitor');
+      aviso.setAttribute('role', 'status');
+      const grupos = tela.opcoes.map((op, i) => {
+        const { g, bs } = grupoDeOpcoes(op, `Peças da lacuna ${i + 1}`, j => {
+          resp[i] = j;
+          const vazia = resp.findIndex(v => v == null);
+          const focoNoGrupo = g.contains(document.activeElement);
+          if (vazia >= 0) ativa = vazia;
+          desenhar();
+          aviso.textContent = `Lacuna ${i + 1}: ${op[j]}. ${vazia >= 0 ? `Agora a lacuna ${vazia + 1}.` : 'Frase completa.'}`;
+          // o grupo de onde veio o toque some ao trocar de lacuna: o foco segue para as peças da lacuna seguinte
+          if (focoNoGrupo && ativa !== i) grupos[ativa].bs[0].focus();
+        }, 'opcoes-curtas');
+        return { g, bs };
+      });
+      $('conteudo').append(frase, aviso, ...grupos.map(x => x.g));
+      function desenhar() {
+        lacunas.forEach((s, i) => {
+          const op = tela.opcoes[i];
+          s.textContent = resp[i] == null ? '______' : op[resp[i]];
+          s.dataset.vazia = String(resp[i] == null);
+          s.setAttribute('aria-pressed', String(i === ativa && !ui.respondida));
+          s.setAttribute('aria-label', `Lacuna ${i + 1}: ${resp[i] == null ? 'vazia' : op[resp[i]]}`);
+          s.disabled = ui.respondida;
+        });
+        grupos.forEach(({ g, bs }, i) => {
+          g.hidden = ui.respondida || i !== ativa;
+          bs.forEach((b, j) => b.setAttribute('aria-pressed', String(resp[i] === j)));
+        });
+        botaoP.disabled = ui.respondida ? false : resp.some(v => v == null);
+        // as peças da lacuna ativa ficam à vista, acima do rodapé fixo, mesmo em tela baixa
+        if (!ui.respondida && grupos[ativa].g.scrollIntoView) grupos[ativa].g.scrollIntoView({ block: 'nearest' });
+      }
+      const botaoP = principal('Verificar', () => {
+        const certo = N.conferirResposta(tela, resp.slice());
+        grupos.forEach(x => travar(x.bs));
+        frase.classList.add(certo ? 'certo' : 'errado');
+        ui.respondida = true;
+        conferir(certo, () => { tela.certa.forEach((c, i) => { resp[i] = c; }); frase.classList.replace('errado', 'mostrada'); });
+        desenhar();
+      }, true);
+      desenhar();
+    },
+
+    'animacao'(tela) {
+      mapaDaTela(tela);
+      $('conteudo').append(instrucao(tela, 'Toque no botão de baixo e olhe o mapa.'));
+      const rotulo = typeof tela.botao === 'string' && tela.botao.trim() ? tela.botao : 'Ver no mapa';
+      const b = principal(rotulo, () => {
+        b.disabled = true;
+        ui.respondida = true;
+        trocarPose('neutro');
+        window.LabSom.tocar('revela');
+        const minha = geracao;
+        mostrarDepois(tela).then(() => {
+          if (minha !== geracao) return;
+          retorno('info', 'Descoberta', tela.descoberta);
+          principal('Continuar', seguir).focus({ preventScroll: true });
+        });
+      });
+    },
+
+    // comparar: o seletor dos dois estados fica no alto do mapa (visível com a faixa de retorno aberta)
+    'comparar'(tela) {
+      mapa.reservar(64, 40);
+      mapaDaTela(tela);
+      const estados = tela.mapa.estados;
+      const vistos = new Set();
+      const seg = el('div', 'segmentado');
+      seg.setAttribute('role', 'group');
+      seg.setAttribute('aria-label', 'Comparar');
+      const texto = el('p', 'estado-texto');
+      texto.setAttribute('aria-live', 'polite');
+      const bs = estados.map((e, i) => {
+        const b = botao('segmento', e.rotulo);
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => mostrar(i));
+        seg.append(b);
+        return b;
+      });
+      $('mapa-controles').append(seg);
+      mapa.reservar(64, 40);
+      const aviso = el('p', 'instrucao', 'Veja os dois mapas (botões no alto do mapa) para seguir.');
+      $('conteudo').append(texto, aviso);
+      const botaoP = principal('Continuar', seguir, true);
+      function mostrar(i) {
+        bs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+        const e = estados[i];
+        texto.textContent = typeof e.texto === 'string' ? e.texto : '';
+        const camada = combinar(ui.base, camadaDe(e, true));
+        const caixa = (Array.isArray(e.caixa) || (Array.isArray(e.foco) && e.foco.length)) ? caixaDaCamada(e, ui.lugar) : ui.caixa;
+        descreverCamada(camada);
+        mostrarNoMapa(caixa, camada);
+        vistos.add(i);
+        if (vistos.size === estados.length && botaoP.disabled) {
+          botaoP.disabled = false;
+          aviso.hidden = true;
+          ui.respondida = true;
+          retorno('info', 'Descoberta', tela.descoberta);
+        }
+      }
+      // o primeiro estado já aparece (depois do desenho da base, que mapaDaTela começou)
+      mostrar(0);
+    },
+
+    'fala'(tela) {
+      mapaDaTela(tela);
+      principal('Continuar', seguir);
+    },
+  };
+
+  function telaDesconhecida(tela, motivo) {
+    alturaDoMapa('alto');
+    if (tela && ehObjeto(tela.mapa) && !(tela.tipo === 'tocar-no-mapa')) mapaDaTela(tela);
+    else {
+      ui.base = camadaDe({});
+      const lugar = tela && ehObjeto(tela.mapa) ? N.resolverLugar(tela.mapa.lugar, dados) : null;
+      ui.caixa = lugar && lugar.tipo === 'ponto' ? [lugar.lng - 18, lugar.lat - 12, lugar.lng + 18, lugar.lat + 12] : lugar ? mapa.caixaDe([lugar]) : MUNDO;
+      descreverMapa('Mapa.');
+      mostrarNoMapa(ui.caixa, ui.base);
+    }
+    $('conteudo').append(caixaCinza(motivo));
+    principal('Continuar', seguir);
+  }
+
+  /* ============================================================ folha da fonte */
+  let voltarFoco = null;
+  function prepararFolha() {
+    const fundo = $('folha');
+    $('folha-fechar').addEventListener('click', () => fecharFolha(true));
+    fundo.addEventListener('click', ev => { if (ev.target === fundo) fecharFolha(true); });
+    document.addEventListener('keydown', ev => {
+      if (fundo.hidden) return;
+      if (ev.key === 'Escape') { ev.preventDefault(); fecharFolha(true); }
+      else if (ev.key === 'Tab') {
+        const focaveis = [...fundo.querySelectorAll('a[href], button:not([disabled]), summary')];
+        if (!focaveis.length) return;
+        const primeiro = focaveis[0], ultimo = focaveis[focaveis.length - 1];
+        if (ev.shiftKey && document.activeElement === primeiro) { ev.preventDefault(); ultimo.focus(); }
+        else if (!ev.shiftKey && document.activeElement === ultimo) { ev.preventDefault(); primeiro.focus(); }
+        else if (!fundo.contains(document.activeElement)) { ev.preventDefault(); primeiro.focus(); }
+      }
+    });
+  }
+  function abrirFolha(tela, origem) {
+    const corpo = $('folha-corpo');
+    corpo.replaceChildren();
+    const sims = simulacoesDaTela(tela);
+    for (const premissa of sims) {
+      const s = el('section', 'folha-simulacao');
+      const t = el('h3');
+      const icone = el('span', 'selo-icone', '≈');
+      icone.setAttribute('aria-hidden', 'true');
+      t.append(icone, ' Simulação');
+      s.append(t, el('p', null, premissa));
+      corpo.append(s);
+    }
+    for (const id of lista(tela.fatos)) {
+      const f = dados.fatos[id];
+      const art = el('article', 'fato');
+      if (!f) { art.append(el('p', null, `Fato "${id}" não encontrado em fatos.json.`)); corpo.append(art); continue; }
+      art.append(el('p', 'fato-frase', f.frase));
+      const fonte = ehObjeto(f.fonte) ? f.fonte : {};
+      const ano = f.ano === 's/d' ? 'sem data' : f.ano;
+      art.append(el('p', 'fato-fonte', `Fonte: ${fonte.nome || 'sem nome'}${ano ? ` · ano do dado: ${ano}` : ''}`));
+      if (typeof fonte.url === 'string' && /^https:\/\//.test(fonte.url)) {
+        const a = el('a', 'link', 'Abrir a fonte');
+        a.href = fonte.url; a.target = '_blank'; a.rel = 'noopener';
+        a.append(soLeitor(' (abre em nova aba)'));
+        art.append(a);
+      } else if (fonte.url) art.append(el('p', 'fato-lido', `Endereço: ${fonte.url}`));
+      if (fonte.lido_em) art.append(el('p', 'fato-lido', `Lida em ${dataBr(fonte.lido_em)}`));
+      if (f.obs) {
+        const det = el('details', 'fato-obs');
+        det.append(el('summary', null, 'Observação'), el('p', null, f.obs));
+        art.append(det);
+      }
+      corpo.append(art);
+    }
+    $('folha-titulo').textContent = sims.length && !lista(tela.fatos).length ? 'Premissa' : 'Fonte';
+    voltarFoco = origem;
+    $('folha').hidden = false;
+    $('folha-fechar').focus({ preventScroll: true });
+  }
+  function fecharFolha(devolverFoco) {
+    const fundo = $('folha');
+    if (!fundo || fundo.hidden) return;
+    fundo.hidden = true;
+    if (devolverFoco && voltarFoco && voltarFoco.isConnected) voltarFoco.focus({ preventScroll: true });
+    voltarFoco = null;
+  }
+
+  iniciar().catch(() => erroDeCarga('Algo deu errado ao abrir a unidade.'));
+})();

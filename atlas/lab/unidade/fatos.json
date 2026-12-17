@@ -1,0 +1,439 @@
+{
+  "_nota": "GERADO por atlas/lab/unidade/gerar-dados.mjs. Não editar à mão. Cópia dos campos que o tocador mostra, lidos de: codex/entregas/C-34-fatos.json.",
+  "fatos": [
+    {
+      "id": "ormuz-saida-do-golfo",
+      "frase": "Ormuz é a saída marítima do Golfo Pérsico. Fica entre o Irã e Omã e dá acesso ao mar Arábico pelo golfo de Omã.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "EIA, World Oil Transit Chokepoints (março de 2026)",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "É uma descrição geográfica, sem medida ou ano do dado. O trecho e a figura 4 sustentam a ligação.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "ormuz-dependencia",
+      "frase": "Catar, Bahrein e Kuwait dependem de Ormuz para levar por mar suas cargas do Golfo Pérsico a outros oceanos.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2025",
+      "fonte": {
+        "nome": "IEA, Strait of Hormuz (fevereiro de 2026)",
+        "url": "https://www.iea.org/about/oil-security-and-emergency-response/Strait-of-hormuz",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "É uma dependência de rota, sem medida neste registro. O sul do Iraque também usa Ormuz. Há acesso terrestre fora do Golfo, como o oleoduto Iraque–Turquia. O Irã tem a alternativa limitada de Goreh–Jask. Ver seções Turkish Straits e Strait of Hormuz da EIA, de março de 2026, lidas em 2026-12-15: https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "ormuz-parte-do-petroleo",
+      "frase": "Cerca de 25% do petróleo e dos derivados negociados por mar passaram por Ormuz no primeiro semestre de 2025.",
+      "valor": 25,
+      "unidade": "% do comércio marítimo mundial de petróleo e derivados",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA, World Oil Transit Chokepoints (março de 2026)",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Estimativa do primeiro semestre. Para o consumo mundial de líquidos de petróleo, a proporção é cerca de 20%. A EIA calcula os agregados com base em rastreamento da Vortexa.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "ormuz-parte-do-gnl",
+      "frase": "No primeiro semestre de 2025, mais de 20% do comércio mundial de gás natural liquefeito passou por Ormuz. A maior parte do gás vinha do Catar.",
+      "valor": 20,
+      "unidade": "% do comércio mundial de GNL, limiar inferior",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA, World Oil Transit Chokepoints (março de 2026)",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "A porcentagem é um limite, não uma estimativa pontual. O dado é de comércio marítimo de GNL, sem somar gás transportado por duto.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "ormuz-destino-asia",
+      "frase": "A Ásia recebeu 89% do petróleo bruto e do condensado que passaram por Ormuz no primeiro semestre de 2025.",
+      "valor": 89,
+      "unidade": "% do petróleo bruto e do condensado que passaram por Ormuz",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA, World Oil Transit Chokepoints (março de 2026)",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Estimativa do primeiro semestre. O percentual não inclui derivados ou GNL. China, Índia, Japão e Coreia do Sul foram os principais destinos.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "ormuz-largura",
+      "frase": "A parte mais estreita de Ormuz tem cerca de 39 km de largura, segundo a Agência Internacional de Energia.",
+      "valor": 39,
+      "unidade": "km de largura do estreito",
+      "ano": "2026",
+      "fonte": {
+        "nome": "IEA, Strait of Hormuz (fevereiro de 2026)",
+        "url": "https://www.iea.org/about/oil-security-and-emergency-response/Strait-of-hormuz",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "O ano é o da ficha geográfica, não o de uma medição em campo. Trata da largura do estreito, não da largura das faixas de navegação. O Congressional Research Service aponta 22 milhas náuticas (cerca de 41 km). Apresentamos a medida já convertida da ficha específica da IEA com atribuição, sem tratar a diferença como erro. CRS, lido em 2026-12-15: https://www.everycrsreport.com/reports/R45281.html",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "ormuz-duto-saudita",
+      "frase": "O oleoduto saudita Leste–Oeste leva petróleo até Yanbu, no mar Vermelho. Sua capacidade de projeto é de 5 milhões de barris por dia.",
+      "valor": 5,
+      "unidade": "milhões de barris de petróleo bruto por dia, capacidade de projeto",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA, Amid regional conflict, the Strait of Hormuz remains critical oil chokepoint (junho de 2025)",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "A IEA registra que a Aramco informou uma ampliação a 7 milhões em março de 2025, sem comprovação de vazão sustentada nesse nível. O valor adotado é a capacidade de projeto, não a capacidade ociosa. IEA, seção Alternative export routes, lida em 2026-12-15: https://www.iea.org/about/oil-security-and-emergency-response/Strait-of-hormuz",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "ormuz-duto-emirados",
+      "frase": "Os Emirados têm um oleoduto que leva petróleo a Fujairah, no golfo de Omã. A capacidade reportada é de cerca de 1,8 milhão de barris por dia.",
+      "valor": 1.8,
+      "unidade": "milhão de barris de petróleo bruto por dia, capacidade reportada",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA, Amid regional conflict, the Strait of Hormuz remains critical oil chokepoint (junho de 2025)",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "A IEA distingue 1,5 milhão de capacidade nominal original de cerca de 1,8 milhão reportado posteriormente. Vazão disponível para novas cargas é menor. IEA, seção Alternative export routes, lida em 2026-12-15: https://www.iea.org/about/oil-security-and-emergency-response/Strait-of-hormuz",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "malaca-parte-do-petroleo",
+      "frase": "No primeiro semestre de 2025, 29% do comércio marítimo mundial de petróleo e derivados passou por Malaca.",
+      "valor": 29,
+      "unidade": "% do comércio marítimo mundial de petróleo e derivados",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA, World Oil Transit Chokepoints (março de 2026)",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Estimativa do primeiro semestre, com base em rastreamento da Vortexa. O total inclui derivados.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "malaca-largura-canal-phillips",
+      "frase": "No trecho mais estreito do corredor de Malaca e Singapura, o canal Phillips tem cerca de 2,7 km de largura.",
+      "valor": 2.7,
+      "unidade": "km de largura no canal Phillips",
+      "ano": "2017",
+      "fonte": {
+        "nome": "EIA, The Strait of Malacca, a key oil trade chokepoint (agosto de 2017)",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=32452",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Medição citada pela EIA em 2017. Conversão de 1,7 milha terrestre para quilômetros, arredondada. O ponto fica no estreito de Singapura.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "malaca-destino-china",
+      "frase": "A China recebeu 48% do volume de petróleo bruto que cruzou Malaca no primeiro semestre de 2025.",
+      "valor": 48,
+      "unidade": "% do volume de importação de petróleo bruto por Malaca",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA, World Oil Transit Chokepoints (março de 2026)",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "A seção Strait of Malacca apresenta o fluxo em direção aos importadores. O percentual não diz que parte de todo o petróleo importado pela China veio por Malaca.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "malaca-origem-golfo",
+      "frase": "Arábia Saudita, Emirados, Kuwait e Iraque despacharam quase 60% do petróleo bruto que passou por Malaca no primeiro semestre de 2025.",
+      "valor": 60,
+      "unidade": "% do petróleo bruto que passou por Malaca, aproximação",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA, World Oil Transit Chokepoints (março de 2026)",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Estimativa para os quatro exportadores em conjunto, com base em rastreamento da Vortexa.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "malaca-alternativas",
+      "frase": "Sunda e Lombok são passagens alternativas pelo arquipélago indonésio quando um navio precisa evitar Malaca. O desvio aumenta o tempo e o custo da viagem.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2017",
+      "fonte": {
+        "nome": "EIA, The Strait of Malacca, a key oil trade chokepoint (agosto de 2017)",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=32452",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "É uma descrição das alternativas, sem valor único para distância ou tempo. Sunda fica entre Sumatra e Java. Lombok, entre Bali e Lombok.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "malaca-desvio-sunda",
+      "frase": "Num estudo de rota entre o Golfo e o Japão, desviar por Sunda somou cerca de 500 milhas náuticas em relação a Malaca.",
+      "valor": 500,
+      "unidade": "milhas náuticas adicionais via Sunda",
+      "ano": "1997",
+      "fonte": {
+        "nome": "GEF/UNDP/IMO, Malacca Straits Environmental Profile, cap. 4 (1997)",
+        "url": "https://www.pemsea.org/sites/default/files/2023-12/mppeas-tr-1997-10.pdf#page=125",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Exemplo histórico de Ras Tanura a Yokohama. O dado vale para esse cenário. A ficha da publicação e a folha de créditos não declaram permissão comercial. Manter o número fora da tela até confirmação.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "malaca-desvio-lombok",
+      "frase": "No exemplo de Ras Tanura a Yokohama, o desvio por Lombok e Makassar somou 990 milhas náuticas em relação a Malaca.",
+      "valor": 990,
+      "unidade": "milhas náuticas adicionais via Lombok e Makassar",
+      "ano": "1997",
+      "fonte": {
+        "nome": "GEF/UNDP/IMO, Malacca Straits Environmental Profile, cap. 4 (1997)",
+        "url": "https://www.pemsea.org/sites/default/files/2023-12/mppeas-tr-1997-10.pdf#page=125",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Diferença entre os percursos do exemplo da publicação. A ficha e a folha de créditos não declaram permissão comercial. Manter o número fora da tela até confirmação.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "suez-liga-os-mares",
+      "frase": "O Canal de Suez, no Egito, liga o mar Vermelho ao Mediterrâneo.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "EIA, World Oil Transit Chokepoints (março de 2026)",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "É uma descrição geográfica, sem valor ou ano de referência. A mesma seção cita o oleoduto SUMED em paralelo.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "bab-porta-do-mar-vermelho",
+      "frase": "O estreito de Bab el-Mandeb liga a ponta sul do mar Vermelho ao golfo de Áden.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "EIA, Red Sea attacks increase shipping times and freight rates (janeiro de 2024)",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=61363",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "É uma descrição geográfica, sem valor ou ano de referência. A ligação com o golfo de Áden aparece na figura 6 da EIA (março de 2026), lida em 2026-12-15: https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "suez-fechamento-1967-1975",
+      "frase": "Suez ficou fechado à navegação após a guerra de junho de 1967 e reabriu em 5 de junho de 1975.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1967-1975",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Foreign Relations of the United States, doc. 177, nota 4",
+        "url": "https://history.state.gov/historicaldocuments/frus1969-76v26/d177",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "As datas delimitam o evento. Não há uma medida adicional neste registro.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "suez-ever-given",
+      "frase": "O navio Ever Given encalhou em março de 2021 e bloqueou o Canal de Suez por seis dias.",
+      "valor": 6,
+      "unidade": "dias de bloqueio do Canal de Suez",
+      "ano": "2021",
+      "fonte": {
+        "nome": "Governo do Reino Unido, National Strategy for Maritime Security, estudo de caso (2022)",
+        "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1098725/national-strategy-for-maritime-security-print-version.pdf#page=67",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Intervalo de 23 a 29 de março confirmado pelo ONS, lido em 2026-12-15: https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/conditionsanddiseases/bulletins/coronavirustheukeconomyandsocietyfasterindicators/15april2021",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "mar-vermelho-desvios",
+      "frase": "A partir do fim de 2023, ataques a navios no mar Vermelho levaram parte do tráfego a contornar a África.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2023",
+      "fonte": {
+        "nome": "EIA, Red Sea disruptions increase oil flows around Cape of Good Hope (junho de 2024)",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=62263",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Evento de desvio, sem medida neste registro. Suez continuou operando. A EIA data o início dos ataques em novembro de 2023 na seção Suez Canal do relatório de março de 2026.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "bab-fluxo-menor",
+      "frase": "O fluxo de petróleo e derivados por Bab el-Mandeb caiu cerca de 56% de 2023 para 2024.",
+      "valor": 56,
+      "unidade": "% de queda na média diária de petróleo e derivados",
+      "ano": "2023-2024",
+      "fonte": {
+        "nome": "EIA, World Oil Transit Chokepoints (março de 2026)",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Tabela 4: queda de 9,3 para 4,1 milhões de barris/dia. Cálculo (9,3 − 4,1) ÷ 9,3, arredondado. Mede volume, não contagem de navios.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "cabo-tempo-extra",
+      "frase": "Segundo a estimativa da EIA, ir do mar Arábico à Europa pelo sul da África acrescenta cerca de 15 dias em relação à rota por Suez.",
+      "valor": 15,
+      "unidade": "dias adicionais de viagem do mar Arábico à Europa",
+      "ano": "2024",
+      "fonte": {
+        "nome": "EIA, Red Sea disruptions increase oil flows around Cape of Good Hope (junho de 2024)",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=62263",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "É um exemplo publicado em junho de 2024. O acréscimo varia com portos, velocidade e condições da viagem.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "brasil-petroleo-asia-pacifico",
+      "frase": "A Ásia-Pacífico recebeu 56,1% do petróleo exportado pelo Brasil em 2024, em volume.",
+      "valor": 56.1,
+      "unidade": "% do volume brasileiro de exportação de petróleo",
+      "ano": "2024",
+      "fonte": {
+        "nome": "ANP, Anuário Estatístico 2025, seção 2, itens 2.16 e 2.17",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Contagem por região da ANP. O dado mede destino comercial e não a trajetória do navio.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "brasil-petroleo-china",
+      "frase": "A China foi o maior destino do petróleo brasileiro em 2024, com 44% do volume exportado. Os Estados Unidos vieram em segundo lugar.",
+      "valor": 44,
+      "unidade": "% do volume brasileiro de exportação de petróleo",
+      "ano": "2024",
+      "fonte": {
+        "nome": "ANP, Anuário Estatístico 2025, seção 2, itens 2.16 e 2.17",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Ranking por país da ANP. O percentual da China já está incluído na região Ásia-Pacífico.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "brasil-importa-derivados",
+      "frase": "Em 2024, o Brasil importou 34,4 milhões de metros cúbicos de derivados de petróleo.",
+      "valor": 34.4,
+      "unidade": "milhões de m³ de derivados de petróleo importados",
+      "ano": "2024",
+      "fonte": {
+        "nome": "ANP, Anuário Estatístico 2025, seção 2, itens 2.16 e 2.17",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Importação bruta. Inclui produtos energéticos e não energéticos. Não desconta exportações.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "brasil-importa-diesel",
+      "frase": "O Brasil importou cerca de 14,3 milhões de metros cúbicos de óleo diesel em 2024.",
+      "valor": 14.3,
+      "unidade": "milhões de m³ de óleo diesel importado",
+      "ano": "2024",
+      "fonte": {
+        "nome": "ANP, Anuário Estatístico 2025, seção 2, itens 2.16 e 2.17",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Estimado multiplicando o volume total de derivados importados (34,4 milhões de m³) pela participação do diesel (41,7%). Ambos os dados de entrada já vêm arredondados.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "brasil-importa-gasolina-a",
+      "frase": "O Brasil importou cerca de 2,8 milhões de metros cúbicos de gasolina A em 2024, antes da mistura com etanol.",
+      "valor": 2.8,
+      "unidade": "milhões de m³ de gasolina A importada",
+      "ano": "2024",
+      "fonte": {
+        "nome": "ANP, Anuário Estatístico 2025, seção 2, itens 2.16 e 2.17",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "A ANP dá 8% dos 34,4 milhões de m³ importados. Multiplicação e arredondamento para uma casa. A gasolina que chega ao posto já leva etanol.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "brasil-capacidade-refino",
+      "frase": "Em 2024, a capacidade das refinarias brasileiras era de cerca de 2,3 milhões de barris por dia-calendário.",
+      "valor": 2.3,
+      "unidade": "milhões de barris por dia-calendário de capacidade de refino",
+      "ano": "2024",
+      "fonte": {
+        "nome": "ANP, Anuário Estatístico 2025, seção 2, item 2.9",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=12",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "A capacidade por dia-calendário considera um fator médio de 95% segundo os metadados da tabela 2.28. É capacidade de carga, não volume de diesel ou gasolina obtido.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "brasil-refino-diesel-demanda",
+      "frase": "O Brasil importa diesel para cobrir a parte da demanda que suas refinarias não atendem.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2025",
+      "fonte": {
+        "nome": "EPE/MME, PDE 2036, Caderno de Refino e Infraestrutura de Abastecimento (p. 35)",
+        "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/sntep/publicacoes/plano-decenal-de-expansao-de-energia/pde-2036/cadernos/pde-2036_caderno-de-refino-e-infraestrutura-de-abastecimento.pdf/%40%40download/file#page=35",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "É uma explicação do déficit por produto, sem medida nesta frase. O capítulo de óleo diesel A do PDE 2036 compara produção e demanda e registra importações líquidas em 2025. O cálculo de importação bruta da ANP usa outro recorte.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "brasil-preco-cotacao-cambio",
+      "frase": "A cotação internacional do petróleo e o câmbio influenciam o custo dos combustíveis no Brasil, inclusive quando o país exporta petróleo.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2021",
+      "fonte": {
+        "nome": "MME, Nota de esclarecimento sobre a prática de preços de mercado para os combustíveis no Brasil (2021)",
+        "url": "https://www.gov.br/mme/pt-br/assuntos/noticias/nota-de-esclarecimento-sobre-a-pratica-de-precos-de-mercado-para-os-combustiveis-no-brasil",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Explica um mecanismo econômico sem atribuir percentual de repasse ou regra de preços vigente à Petrobras.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "brasil-preco-na-bomba",
+      "frase": "Até chegar ao posto, o custo do combustível se soma ao de tributos, mistura de biocombustível, fretes e margens de distribuição e revenda.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "ANP, Composição e estruturas de formação dos preços dos combustíveis",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/composicao-e-estruturas-de-formacao-dos-precos",
+        "lido_em": "2026-12-15"
+      },
+      "obs": "Descrição da cadeia de custos, sem valor ou ano de uma medição. O preço varia com o produto, o local e o posto.",
+      "origem": "codex/entregas/C-34-fatos.json"
+    }
+  ]
+}
