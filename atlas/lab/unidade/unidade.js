@@ -13,6 +13,10 @@
  * Altura do mapa: telas que se respondem no painel (escolha, aconteceu, palpite, ordenar, conclusão) e a abertura deixam o mapa mais baixo
  * (.app[data-mapa="baixo"], no CSS); as outras, mais alto. O mapa se reenquadra quando a altura muda.
  *
+ * Fotos: tela com "imagem" (id de img/creditos.json) mostra a foto num canvas por cima do mapa, com legenda e crédito;
+ * "antes" cobre o mapa até a resposta, "depois" entra depois dela (ver "fotos", abaixo, e LEIAME.md). Sem
+ * creditos.json, sem a ficha ou sem o arquivo, a tela toca só com o mapa.
+ *
  * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), som.js (LabSom) e topojson-client (window.topojson). Sem o
  * mapa (contorno que não carrega, script que falha), o tocador segue sem países, com um aviso discreto.
  */
@@ -43,6 +47,7 @@
   let parte = null, sessao = null, avisouRevisao = false, maxProgresso = 0;
   let geracao = 0;          // cada tela nova invalida o que a anterior ainda ia fazer (promessas do mapa)
   let ui = null;            // a tela em andamento
+  let creditos = {};        // fichas das fotos (img/creditos.json), por id
 
   // mapa que não faz nada: o tocador segue sem países quando o mapa de verdade não pôde ser criado
   const SEM_MAPA = {
@@ -57,12 +62,18 @@
     if (!/^[a-z0-9-]+$/.test(uId)) { erroDeCarga(`O nome da unidade "${uId}" não é válido.`); return; }
     const pedir = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(new Error(`${u} (${r.status})`)));
     let u, fatos, lugares;
+    // as fichas das fotos são opcionais: sem elas, as telas tocam só com o mapa
+    const pedidoCreditos = pedir('img/creditos.json').catch(() => null);
     try {
       [u, fatos, lugares] = await Promise.all([pedir(`unidades/${uId}.json`), pedir('fatos.json'), pedir('lugares.json')]);
     } catch (e) {
       erroDeCarga(`Não consegui abrir a unidade "${uId}". ${e.message}`);
       return;
     }
+    const cred = await pedidoCreditos;
+    creditos = Object.fromEntries(lista(ehObjeto(cred) && cred.imagens)
+      .filter(f => ehObjeto(f) && typeof f.id === 'string' && typeof f.arquivo === 'string' && /^[a-z0-9-]+\.jpg$/.test(f.arquivo))
+      .map(f => [f.id, f]));
     if (!ehObjeto(u) || !ehObjeto(u.unidade)) { erroDeCarga(`O arquivo da unidade "${uId}" não está no formato esperado (falta o bloco "unidade").`); return; }
     unidade = u;
     dados = {
@@ -86,6 +97,7 @@
       $('mapa').append(aviso);
     }
     prepararBase();
+    prepararFoto();
     addEventListener('popstate', rotear);
     $('sair').addEventListener('click', () => ir(null));
     prepararFolha();
@@ -203,6 +215,7 @@
     descreverMapa('Mapa do mundo.');
   }
   function limparMapaExtras() {
+    tirarFoto();
     mapa.reservar(0, 40);
     $('mapa-fichas').replaceChildren();
     $('mapa-controles').replaceChildren();
@@ -250,6 +263,8 @@
     avisouRevisao = false;
     maxProgresso = 0;
     topo('parte');
+    // as fotos da parte começam a carregar já, para estarem prontas quando a tela delas chegar
+    for (const t of p.telas) { const im = N.imagemDaTela(t); if (im && creditos[im.id]) carregarFoto(im.id); }
     aberturaDaParte();
   }
 
@@ -323,7 +338,10 @@
     if (sessao.ehPrimeiraRevisao && !avisouRevisao) { avisoDeRevisao(); return; }
     const tela = ehObjeto(it.tela) ? it.tela : {};
     ui = { tela, geracao: minha, respondida: false, resposta: null, personagem: null, revisao: it.revisao };
-    alturaDoMapa(MAPA_BAIXO.includes(tela.tipo) && N.jogavel(tela) ? 'baixo' : 'alto');
+    // foto só em tela que toca de verdade (tipo conhecido e completo); "antes" pede o palco alto
+    const fotoInfo = TIPOS[tela.tipo] && N.jogavel(tela) ? fotoDaTela(tela) : null;
+    const fotoAntes = !!fotoInfo && fotoInfo.quando === 'antes';
+    alturaDoMapa(MAPA_BAIXO.includes(tela.tipo) && N.jogavel(tela) && !fotoAntes ? 'baixo' : 'alto');
 
     // fala e ação; selo de simulação e "Fonte" vão para o canto de baixo do mapa
     const c = $('conteudo');
@@ -348,6 +366,8 @@
     bloco.append(balao);
     c.append(bloco);
     fichasDaTela(tela);
+    // "antes" cobre o palco já, no mesmo passo em que o mapa da tela é montado (o mapa não aparece antes da foto)
+    if (fotoInfo) comecarFoto(fotoInfo);
 
     const tipo = tela.tipo;
     const desenho = TIPOS[tipo];
@@ -520,6 +540,8 @@
     const t = ui.tela;
     ui.respondida = true;
     const r = sessao.registrar(certo);
+    // "depois" só com a resposta certa à vista: quem errou e ainda vai rever a tela não vê a foto
+    fotoNaResposta(certo || r.mostrarCerta);
     if (certo) {
       trocarPose(t.tipo === 'conclusao' ? 'comemora' : 'certo', 'pula');
       window.LabSom.tocar('certo');
@@ -748,7 +770,7 @@
         trocarPose(acertou ? 'certo' : 'neutro', acertou ? 'pula' : null);
         window.LabSom.tocar(acertou ? 'certo' : 'revela');
         retorno('info', acertou ? 'Bom palpite!' : `A resposta: ${tela.opcoes[tela.certa]}`, tela.descoberta, acertou ? null : 'Palpite não conta como erro.');
-        mostrarDepois(tela);
+        fotoNaResposta(true, mostrarDepois(tela));
         principal('Continuar', seguir);
       }, true);
     },
@@ -902,7 +924,9 @@
         trocarPose('neutro');
         window.LabSom.tocar('revela');
         const minha = geracao;
-        mostrarDepois(tela).then(() => {
+        const fim = mostrarDepois(tela);
+        fotoNaResposta(true, fim);   // "antes" sai já; "depois" espera o movimento do mapa terminar
+        fim.then(() => {
           if (minha !== geracao) return;
           retorno('info', 'Descoberta', tela.descoberta);
           principal('Continuar', seguir).focus({ preventScroll: true });
@@ -971,6 +995,208 @@
     }
     $('conteudo').append(caixaCinza(motivo));
     principal('Continuar', seguir);
+  }
+
+  /* ============================================================ fotos
+   * A foto da tela ("imagem", formato em LEIAME.md) é desenhada num canvas por cima do mapa, cortada para encher o
+   * palco sem deformar (o ponto "foco" da imagem fica no centro, até onde a borda deixa). Canvas, e não <img> nem fundo
+   * de CSS, porque o Samsung Internet com tema escuro repinta cores por conta própria; canvas ele não repinta. Por cima
+   * da foto, em HTML: a legenda e o botão do crédito (cor escura só em fundo). O selo "simulação" e "Fonte" continuam
+   * por cima de tudo, no canto de baixo; a linha do crédito reserva a largura deles.
+   *   "antes": o palco fica escuro desde o começo da tela, a foto aparece quando a imagem chega e sai na resposta.
+   *   "depois": a foto entra FOTO_ESPERA ms depois da resposta (na animação, depois que o movimento do mapa termina),
+   *             e só com a resposta certa à vista.
+   * Enquanto a foto cobre o mapa, o mapa sai da leitura do leitor de tela (a descrição pode entregar a resposta). */
+  const FOTO_ESPERA = 1500;    // "depois": tempo para ver o que o mapa revelou antes de a foto entrar
+  const FOTO_ESMAECER = 300;   // entrada e saída (o CSS usa o mesmo tempo)
+  const reduzirMovimento = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const imagens = new Map();   // id -> { ficha, img, estado: 'carregando' | 'ok' | 'falhou', avisar: [] }
+  let camadaFoto = null;       // { el, canvas, legenda, credito, aviso }
+  let foto = null;             // a foto da tela em andamento: { id, quando, foco, zoom, im, estado, timers }
+
+  function carregarFoto(id) {
+    if (imagens.has(id)) return imagens.get(id);
+    const ficha = creditos[id];
+    const im = { ficha, img: null, estado: ficha ? 'carregando' : 'falhou', avisar: [] };
+    imagens.set(id, im);
+    if (!ficha) return im;
+    const img = new Image();
+    img.decoding = 'async';
+    const pronto = ok => {
+      im.estado = ok && img.naturalWidth > 0 ? 'ok' : 'falhou';
+      if (im.estado === 'ok') im.img = img;
+      const avisar = im.avisar; im.avisar = [];
+      for (const f of avisar) f();
+    };
+    img.onload = () => pronto(true);
+    img.onerror = () => pronto(false);
+    img.src = `img/${ficha.arquivo}`;
+    return im;
+  }
+  const quandoCarregar = (im, f) => { if (im.estado === 'carregando') im.avisar.push(f); else f(); };
+
+  // a foto que a tela vai mostrar, ou null (sem "imagem", combinação que não vale, ficha que falta ou imagem que falhou)
+  function fotoDaTela(tela) {
+    const info = N.imagemDaTela(tela);
+    if (!info || !camadaFoto || !creditos[info.id]) return null;
+    const im = carregarFoto(info.id);
+    return im.estado === 'falhou' ? null : { ...info, im };
+  }
+
+  function prepararFoto() {
+    const palco = document.querySelector('.palco-mapa');
+    if (!palco) return;
+    const d = el('div', 'mapa-foto');
+    d.hidden = true;
+    const canvas = el('canvas', 'foto-canvas');
+    if (!canvas.getContext || !canvas.getContext('2d')) return;   // sem canvas: as telas tocam só com o mapa
+    canvas.setAttribute('role', 'img');
+    const texto = el('div', 'foto-texto');
+    const legenda = el('p', 'foto-legenda');
+    legenda.setAttribute('aria-hidden', 'true');   // a legenda já é o nome do canvas: não ler duas vezes
+    const linha = el('div', 'foto-linha');
+    const credito = botao('foto-credito');
+    credito.setAttribute('aria-haspopup', 'dialog');
+    credito.addEventListener('click', () => { if (foto && foto.estado !== 'fora') abrirFolhaFoto(foto.im.ficha, credito); });
+    linha.append(credito);
+    texto.append(legenda, linha);
+    d.append(canvas, texto);
+    // aviso para o leitor de tela quando a foto entra depois da resposta (sem tirar o foco de onde está)
+    const aviso = el('p', 'so-leitor');
+    aviso.setAttribute('role', 'status');
+    palco.insertBefore(d, $('mapa-controles'));
+    palco.append(aviso);
+    camadaFoto = { el: d, canvas, legenda, credito, aviso };
+    if ('ResizeObserver' in window) new ResizeObserver(() => desenharFoto()).observe(d);
+    else window.addEventListener('resize', () => desenharFoto());
+  }
+
+  // desenha a foto no canvas, cortada como "cover" em volta do foco (e aproximada pelo "zoom"), com a densidade de pixels da tela até 2
+  function desenharFoto() {
+    const c = camadaFoto;
+    if (!c || !foto || c.el.hidden || foto.im.estado !== 'ok') return;
+    // a linha do crédito deixa livre, à direita, o lugar do selo "simulação" e de "Fonte"
+    const fichas = $('mapa-fichas');
+    const reserva = fichas && fichas.childElementCount ? Math.ceil(fichas.getBoundingClientRect().width) + 14 : 0;
+    c.el.style.setProperty('--fichas-largura', `${reserva}px`);
+    const r = c.el.getBoundingClientRect();
+    const w = Math.round(r.width), h = Math.round(r.height);
+    const ctx = c.canvas.getContext('2d');
+    if (!w || !h || !ctx) return;
+    const e = Math.min(2, window.devicePixelRatio || 1);
+    const cw = Math.round(w * e), ch = Math.round(h * e);
+    if (c.canvas.width !== cw) c.canvas.width = cw;
+    if (c.canvas.height !== ch) c.canvas.height = ch;
+    const img = foto.im.img, iw = img.naturalWidth, ih = img.naturalHeight;
+    const k = Math.max(w / iw, h / ih) * (foto.zoom || 1);   // escala que enche o palco, vezes o zoom da tela
+    const sw = Math.min(iw, w / k), sh = Math.min(ih, h / k); // o pedaço da imagem que aparece
+    const [fx, fy] = foto.foco;
+    const sx = Math.max(0, Math.min(iw - sw, fx * iw - sw / 2));
+    const sy = Math.max(0, Math.min(ih - sh, fy * ih - sh / 2));
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch);
+  }
+
+  // troca de tela: a foto sai na hora, sem esmaecer
+  function tirarFoto() {
+    if (foto) foto.timers.forEach(clearTimeout);
+    foto = null;
+    if (!camadaFoto) return;
+    camadaFoto.el.hidden = true;
+    camadaFoto.el.className = 'mapa-foto';
+    camadaFoto.aviso.textContent = '';
+    $('mapa').removeAttribute('aria-hidden');
+  }
+
+  // começo da tela: guarda a foto; "antes" cobre o palco já
+  function comecarFoto(info) {
+    foto = { ...info, estado: 'espera', timers: [] };
+    if (info.quando === 'antes') cobrir(foto, false);
+  }
+
+  // põe a camada por cima do mapa. "antes" (esmaecer = false): aparece escura na hora e a foto clareia quando a imagem
+  // chega. "depois" (esmaecer = true, imagem já carregada): a camada inteira esmaece de 0 a 1.
+  function cobrir(fo, esmaecer) {
+    const c = camadaFoto, ficha = fo.im.ficha;
+    fo.estado = 'cobrindo';
+    c.canvas.setAttribute('aria-label', typeof ficha.legenda === 'string' && ficha.legenda.trim() ? ficha.legenda : 'Foto');
+    c.legenda.textContent = typeof ficha.legenda === 'string' ? ficha.legenda : '';
+    c.credito.textContent = `Foto: ${ficha.credito_curto || ficha.credito || 'sem crédito'}`;
+    // some de verdade por um instante (a foto da tela anterior pode estar à vista): a transição parte do zero
+    c.el.hidden = true;
+    void c.el.offsetWidth;
+    c.el.className = esmaecer ? 'mapa-foto apagada' : 'mapa-foto';
+    c.el.hidden = false;
+    $('mapa').setAttribute('aria-hidden', 'true');
+    quandoCarregar(fo.im, () => {
+      if (foto !== fo || fo.estado !== 'cobrindo') return;
+      if (fo.im.estado !== 'ok') { descobrir(fo); return; }   // a imagem não veio: a tela segue só com o mapa
+      desenharFoto();   // mede o palco: o canvas, ainda transparente, entra no estado de partida da transição
+      c.el.classList.add('pronta');
+      if (esmaecer) { void c.el.offsetWidth; c.el.classList.remove('apagada'); }
+    });
+  }
+
+  // a foto sai esmaecendo e o mapa volta a ser lido
+  function descobrir(fo) {
+    if (foto !== fo || fo.estado === 'fora') return;
+    fo.estado = 'fora';
+    const c = camadaFoto;
+    if (c.el.contains(document.activeElement)) {
+      const p = $('rodape').querySelector('.primario');
+      if (p) p.focus({ preventScroll: true });
+    }
+    $('mapa').removeAttribute('aria-hidden');
+    c.el.classList.add('apagada');
+    fo.timers.push(setTimeout(() => {
+      if (foto !== fo) return;
+      c.el.hidden = true;
+      c.el.className = 'mapa-foto';
+    }, reduzirMovimento() ? 0 : FOTO_ESMAECER));
+  }
+
+  // a pessoa respondeu (ou tocou o botão da animação). "antes" sai já. "depois" entra se a resposta certa está à vista,
+  // FOTO_ESPERA ms depois de "fimDoMapa" (a promessa do movimento do mapa, quando há um), e é anunciada em "status".
+  function fotoNaResposta(certaAVista, fimDoMapa) {
+    const fo = foto;
+    if (!fo || fo.estado !== 'espera' && fo.estado !== 'cobrindo') return;
+    if (fo.quando === 'antes') { descobrir(fo); return; }
+    if (!certaAVista) return;
+    fo.estado = 'aguardando';
+    Promise.resolve(fimDoMapa).catch(() => {}).then(() => {
+      if (foto !== fo) return;
+      fo.timers.push(setTimeout(() => quandoCarregar(fo.im, () => {
+        if (foto !== fo || fo.im.estado !== 'ok') return;
+        cobrir(fo, true);
+        camadaFoto.aviso.textContent = `Foto: ${fo.im.ficha.legenda || ''}`;
+      }), FOTO_ESPERA));
+    });
+  }
+
+  function abrirFolhaFoto(ficha, origem) {
+    const corpo = $('folha-corpo');
+    const link = (texto, url) => {
+      if (typeof url !== 'string' || !/^https:\/\//.test(url)) return null;
+      const a = el('a', 'link', texto);
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      a.append(soLeitor(' (abre em nova aba)'));
+      return a;
+    };
+    const art = el('article', 'fato foto-ficha');
+    if (ficha.legenda) art.append(el('p', 'fato-frase', ficha.legenda));
+    art.append(el('p', 'fato-fonte', `Crédito: ${ficha.credito || 'sem crédito'}`));
+    if (ficha.licenca) {
+      const p = el('p', 'fato-fonte', 'Licença: ');
+      p.append(link(ficha.licenca, ficha.licenca_url) || ficha.licenca);
+      art.append(p);
+    }
+    const pagina = link('Página de origem', ficha.pagina);
+    if (pagina) art.append(pagina);
+    if (ficha.alteracao) art.append(el('p', 'fato-lido', `Alteração: ${ficha.alteracao}`));
+    corpo.replaceChildren(art);
+    $('folha-titulo').textContent = 'Foto';
+    voltarFoco = origem;
+    $('folha').hidden = false;
+    $('folha-fechar').focus({ preventScroll: true });
   }
 
   /* ============================================================ folha da fonte */

@@ -44,6 +44,7 @@ Toda parte (lição, `cena-A`, `cena-B`, `cena`) começa por uma tela de abertur
 | `frase` | só em `conclusao`: a frase com uma lacuna `___` (três sublinhados) por grupo de peças |
 | `quando` | só em `aconteceu`: a data do fato, até 40 caracteres (como "Março de 2021") |
 | `manchete` | só em `aconteceu`: o fato numa frase curta, até 90 caracteres. Se apoia no primeiro fato de `fatos`: não diga nada além do que ele sustenta, com os mesmos números e anos |
+| `imagem` | opcional: `{ "id": "ormuz-terra", "quando": "antes" \| "depois", "foco": [0.5, 0.5], "zoom": 1 }`. Uma foto real de `img/creditos.json` por cima do mapa, com legenda e crédito (abaixo, "A foto da tela") |
 
 Toda tela precisa de `mapa.lugar`, `descoberta` e pelo menos um fato ou uma simulação com premissa.
 
@@ -62,6 +63,25 @@ Toda tela precisa de `mapa.lugar`, `descoberta` e pelo menos um fato ou uma simu
 Tela que conta erro e foi errada não mostra a resposta: mostra `se_errar` e volta no fim da parte. Se for errada de novo na revisão, o tocador mostra a resposta certa e segue (não há terceira vez). O placar conta só os acertos de primeira.
 
 Tela de tipo desconhecido ou incompleta toca como caixa cinza com "Continuar". `tocar-no-mapa` com menos de dois candidatos conhecidos, ou com alvo que o tocador não conhece, também (e sem mapa, ela não tem como ser jogada).
+
+## A foto da tela
+
+`imagem.id` é o `id` de uma imagem de `img/creditos.json` (fichas e regras de uso em `img/LEIAME.md`). A foto cobre o palco do mapa, com a `legenda` (até duas linhas) e o botão "Foto: <credito_curto>" embaixo; o botão abre a folha com a legenda, o crédito completo, a licença com link, a página de origem e a alteração feita na imagem. O selo "simulação" e o botão "Fonte" continuam no canto de baixo, por cima da foto.
+
+| `quando` | O que acontece | Vale em |
+|---|---|---|
+| `"antes"` (padrão) | a foto cobre o mapa desde o começo da tela e sai quando a pessoa responde (na `animacao`, quando toca o botão), revelando o mapa como ele fica depois da resposta. Na `fala` não há resposta: a foto fica a tela toda. A tela usa o palco alto (que ainda cede altura se o conteúdo não couber, como sempre) | `escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`, `animacao`, `fala` |
+| `"depois"` | o mapa toca como sempre e a foto entra por cima dele 1,5 s depois da resposta (na `animacao`, 1,5 s depois de o movimento do mapa terminar). Em tela que conta erro, só quando a resposta certa aparece (acerto, ou revelação na revisão): quem errou e ainda vai rever a tela não vê a foto, que pode entregar a resposta | `tocar-no-mapa`, `escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`, `animacao` |
+
+`"antes"` em `tocar-no-mapa` (a foto cobriria os pontos), `"depois"` em `fala` (não há resposta) e qualquer `imagem` em `comparar` são erro no validador; o tocador ignora a imagem nesses casos e a tela toca como sempre.
+
+`foco` (opcional, padrão `[0.5, 0.5]`): o ponto da imagem, de 0 a 1 na largura e na altura (0 é a esquerda e o alto), que fica no centro quando a foto é cortada para encher o palco. O corte é do tipo "cover": a foto não deforma, e só se corta na direção em que sobra. O foco só pesa nessa direção, e a borda da imagem nunca entra no palco: palco mais estreito que a foto corta os lados (e o `foco` em y não muda nada); palco mais largo corta em cima e embaixo.
+
+`zoom` (opcional, de 1 a 3, padrão 1): aproxima a foto além do corte que enche o palco, em volta do `foco`. Com zoom, o corte acontece nas duas direções e o `foco` pesa em x e em y. Serve para deixar de fora um pedaço da foto que atrapalha: na amostra, a foto do posto leva `zoom` 1,45 e `foco` em `[0.5, 0.7]` para a placa com os preços de 2011 (no alto da imagem) não aparecer, em qualquer tamanho de palco. Zoom alto perde nitidez: as fotos têm 1280 px de largura.
+
+As fotos da parte começam a carregar quando a parte abre. Sem `img/creditos.json`, com um `id` que não está nele ou com a imagem que não carrega, a tela toca só com o mapa, sem aviso. Com `"antes"` e a imagem ainda a caminho, o palco fica escuro até ela chegar (o mapa não aparece por baixo antes da foto).
+
+O validador confere `imagem`: `id` texto que existe em `img/creditos.json`, com o arquivo `.jpg` na pasta `img/`; `quando` `"antes"` ou `"depois"`; `foco` com dois números de 0 a 1; `zoom` número de 1 a 3; e as combinações acima.
 
 ## Campos de máquina do mapa
 
@@ -100,6 +120,12 @@ Todo o desenho do mapa (oceano, terra, país aceso, contornos, rotas, lugar fech
 
 Por cima do canvas ficam só os pontos de `tocar-no-mapa` (botões de verdade), o selo "simulação", o botão "Fonte", os botões do `comparar` e a caixa do rascunho, em HTML. Nesse HTML, cor escura só em fundo: letra, borda e sombra são claras, porque o mesmo navegador repinta letra, borda e sombra escuras. O leitor de tela lê o mapa pela descrição que o tocador escreve (a de `mapa.descricao` ou a gerada), que é o nome acessível do canvas.
 
+## Como a foto é desenhada
+
+A foto da tela também sai de `<canvas>` (com `drawImage` e o corte calculado pelo tocador), não de `<img>` nem de fundo de CSS, pelo mesmo motivo do mapa: o Samsung Internet com tema escuro repinta cores por conta própria, e só canvas sai garantido. O canvas usa a densidade de pixels da tela até 2 e se redesenha quando o palco muda de tamanho (o palco muda de altura durante a tela). A camada da foto fica entre o mapa e o selo "simulação" e "Fonte"; a linha do crédito deixa livre, à direita, a largura deles. A legenda e o botão do crédito são HTML sobre uma faixa escura: cor escura só em fundo, letra e sublinhado claros, sem sombra. A foto entra e sai com um esmaecimento de 300 ms (na hora, com redução de movimento).
+
+Leitor de tela: o canvas da foto tem `role="img"` e a legenda como nome. Enquanto a foto cobre o palco, o mapa sai da leitura (a descrição dele pode entregar a resposta ou falar do que não está à vista); quando a foto sai, o mapa volta a ser descrito. A foto que entra depois da resposta é anunciada ("Foto: " e a legenda) numa região de status, sem tirar o foco do retorno.
+
 ## Os dois contornos do mapa
 
 O mapa abre com o contorno leve (`atlas/vendor/countries-110m.json`). Depois que a primeira tela aparece, o tocador busca o contorno detalhado (`atlas/lab/vendor/countries-50m.json`, origem e licença em `atlas/lab/vendor/LEIAME.md`) e o monta aos poucos, sem travar a tela. Com a economia de dados do navegador ligada, ou se a busca falhar, o tocador segue só com o leve, sem aviso.
@@ -112,4 +138,4 @@ Vista de perto (altura do mapa até 17° de latitude, como as telas do Golfo) us
 
 ## Versão dos arquivos
 
-Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas (hoje `?v=2026-12-18b`, também no texto "versão ..." do rodapé), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais.
+Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) está em `?v=2026-12-18c` e as páginas de `animacoes/` em `?v=2026-12-18b`.

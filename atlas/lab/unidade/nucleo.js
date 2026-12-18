@@ -11,13 +11,15 @@
  *   temCamposDeMaquina(mapa)     -> true se a tela traz algum campo de máquina no mapa
  *   jogavel(tela)                -> true se a tela tem o que o tipo precisa para ser jogada
  *   valePonto(tela)              -> true se a tela conta acerto e erro (e volta no fim quando errada)
+ *   imagemDaTela(tela)           -> { id, quando: 'antes' | 'depois', foco: [x, y], zoom } ou null (sem imagem, ou combinação que não vale)
  *   resolverNome(v, dados)       -> um item de "mapa.nomes": { id, texto, lat, lng, tipo: 'pais' | 'lugar' | 'mar' | 'regiao' } ou null
  *   partes(unidade)              -> [{ id, tipo: 'licao' | 'cena', titulo, subtitulo, objetivo, telas }]
  *   acharParte(unidade, id)      -> a parte pedida no endereço (l1, cena-A, cena-B, cena) ou null
  *   criarSessao(telas)           -> a fila de uma parte, com o erro voltando no fim (ver abaixo)
  *   conferirResposta(tela, resp) -> true | false
  *   validarUnidade(u, dados)     -> { erros: [], avisos: [] }
- *   dados = { fatos: { id: fato }, lugares: { chave: lugar }, paises: { A2: país } }
+ *   dados = { fatos: { id: fato }, lugares: { chave: lugar }, paises: { A2: país }, imagens?: { id: ficha de img/creditos.json } }
+ *   (com "imagens", o validador confere que o id da imagem existe; a ficha com arquivoExiste === false também é erro)
  */
 (function (raiz) {
   'use strict';
@@ -35,6 +37,10 @@
   const LACUNA = '___';
   const CAMPOS_MAQUINA = ['foco', 'caixa', 'marcar', 'acender', 'apagar', 'rota', 'fechado', 'alvo', 'candidatos', 'estados', 'depois', 'numero', 'nomes'];
   const NOME_ABERTURA = { A: 'descoberta', B: 'decisão' };
+  // campo "imagem" da tela: onde cada "quando" vale ("comparar" não leva imagem; "fala" não tem resposta, só "antes")
+  const IMAGEM_ANTES = ['escolha', 'aconteceu', 'palpite', 'ordenar', 'conclusao', 'animacao', 'fala'];
+  const IMAGEM_DEPOIS = ['tocar-no-mapa', 'escolha', 'aconteceu', 'palpite', 'ordenar', 'conclusao', 'animacao'];
+  const FOCO_PADRAO = [0.5, 0.5];
 
   const ehTexto = v => typeof v === 'string' && v.trim().length > 0;
   const ehLista = Array.isArray;
@@ -121,6 +127,18 @@
     }
   }
   const valePonto = t => !!t && VALEM_PONTO.includes(t.tipo) && jogavel(t);
+
+  // "imagem": { "id", "quando": "antes" | "depois" (padrão "antes"), "foco": [x, y] de 0 a 1 (padrão [0.5, 0.5]), "zoom": de 1 a 3 (padrão 1) }.
+  // Devolve a imagem que o tocador usa, ou null quando a combinação de tipo e "quando" não vale (a tela toca sem foto).
+  const ehFoco = v => ehLista(v) && v.length === 2 && v.every(x => typeof x === 'number' && isFinite(x) && x >= 0 && x <= 1);
+  const ehZoom = v => typeof v === 'number' && isFinite(v) && v >= 1 && v <= 3;
+  function imagemDaTela(t) {
+    if (!ehObjeto(t) || !ehObjeto(t.imagem) || !ehTexto(t.imagem.id)) return null;
+    const quando = t.imagem.quando == null ? 'antes' : t.imagem.quando;
+    const vale = quando === 'antes' ? IMAGEM_ANTES : quando === 'depois' ? IMAGEM_DEPOIS : [];
+    if (!vale.includes(t.tipo)) return null;
+    return { id: t.imagem.id.trim(), quando, foco: ehFoco(t.imagem.foco) ? t.imagem.foco.slice() : FOCO_PADRAO.slice(), zoom: ehZoom(t.imagem.zoom) ? t.imagem.zoom : 1 };
+  }
 
   function conferirResposta(t, resp) {
     switch (t.tipo) {
@@ -386,6 +404,33 @@
         }
         if (ehLista(t.mapa.estados)) t.mapa.estados.forEach((e, i) => conferirCamada(e, `${onde}.mapa.estados[${i}]`));
       }
+      if (t.imagem != null) conferirImagem(t, `${onde}.imagem`);
+    }
+
+    // "imagem": id de img/creditos.json (conferido quando dados.imagens vem, como no validador), "quando", "foco" e "zoom"
+    function conferirImagem(t, o) {
+      const im = t.imagem;
+      if (!ehObjeto(im)) { erro(o, 'tem de ser { "id": "...", "quando": "antes" | "depois", "foco": [x, y], "zoom": 1 }'); return; }
+      const extras = Object.keys(im).filter(k => !['id', 'quando', 'foco', 'zoom'].includes(k));
+      if (extras.length) aviso(o, `campo que a imagem não usa: ${extras.join(', ')} (use "id", "quando", "foco" e "zoom")`);
+      if (!ehTexto(im.id)) erro(o, '"id" tem de ser o id de uma imagem de img/creditos.json');
+      else if (dados && ehObjeto(dados.imagens)) {
+        const ficha = dados.imagens[im.id.trim()];
+        if (!ficha) erro(o, `imagem que não existe em img/creditos.json: ${JSON.stringify(im.id)}`);
+        else if (ficha.arquivoExiste === false) erro(o, `o arquivo da imagem ${im.id} (${JSON.stringify(ficha.arquivo)}) não está em img/`);
+      }
+      const quando = im.quando == null ? 'antes' : im.quando;
+      const quandoOk = quando === 'antes' || quando === 'depois';
+      if (!quandoOk) erro(o, `"quando" é "antes" ou "depois" (veio ${JSON.stringify(im.quando)})`);
+      if (im.foco != null && !ehFoco(im.foco)) erro(o, `"foco" tem de ser [x, y], dois números de 0 a 1 (veio ${JSON.stringify(im.foco)})`);
+      if (im.zoom != null && !ehZoom(im.zoom)) erro(o, `"zoom" tem de ser um número de 1 a 3 (veio ${JSON.stringify(im.zoom)})`);
+      if (!TIPOS.includes(t.tipo)) return;
+      if (t.tipo === 'comparar') erro(o, 'tela "comparar" não leva imagem');
+      else if (quandoOk && quando === 'antes' && !IMAGEM_ANTES.includes(t.tipo)) {
+        erro(o, `imagem "antes" (o padrão) não vale em "${t.tipo}": a foto cobriria o mapa em que a pessoa responde (use "depois")`);
+      } else if (quandoOk && quando === 'depois' && !IMAGEM_DEPOIS.includes(t.tipo)) {
+        erro(o, `imagem "depois" não vale em "${t.tipo}": a tela não tem resposta (use "antes")`);
+      }
     }
 
     function validarSequencia(telas, onde, contexto) {
@@ -467,8 +512,8 @@
   }
 
   raiz.LabNucleo = Object.freeze({
-    TIPOS, VALEM_PONTO, DISCIPLINAS, MAX_FALA, MAX_OBJETIVO, MAX_QUANDO, MAX_MANCHETE, LACUNA, CAMPOS_MAQUINA,
-    normalizar, resolverLugar, resolverNome, ehPontoDeDesenho, temCamposDeMaquina, jogavel, valePonto, conferirResposta,
+    TIPOS, VALEM_PONTO, DISCIPLINAS, MAX_FALA, MAX_OBJETIVO, MAX_QUANDO, MAX_MANCHETE, LACUNA, CAMPOS_MAQUINA, IMAGEM_ANTES, IMAGEM_DEPOIS,
+    normalizar, resolverLugar, resolverNome, ehPontoDeDesenho, temCamposDeMaquina, jogavel, valePonto, imagemDaTela, conferirResposta,
     partes, acharParte, criarSessao, validarUnidade,
   });
 })(typeof window !== 'undefined' ? window : globalThis);

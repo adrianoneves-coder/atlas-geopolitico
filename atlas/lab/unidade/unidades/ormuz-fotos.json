@@ -1,0 +1,685 @@
+{
+ "unidade": {
+  "id": "ormuz-fotos",
+  "pergunta": "Um estreito fecha do outro lado do mundo. Por que o diesel sobe no Brasil, se o Brasil exporta petróleo?",
+  "resposta_esperada": "A forte restrição em Ormuz reduziu a oferta. O petróleo ficou mais caro. Exportar bruto pode render mais, mas o Brasil importa parte do diesel. Cotação, câmbio e custos locais influenciam o posto. O diesel mais caro pode encarecer o transporte e pressionar o preço dos alimentos.",
+  "abertura": {
+   "fala": "Do Golfo Pérsico ao posto brasileiro, vamos seguir o petróleo e o diesel para entender o que mudou em 2026.",
+   "mapa": {
+    "lugar": "Brasil",
+    "mostra": "Rótulos de fundo: África, oceano Atlântico, oceano Índico, Golfo Pérsico. O Brasil aparece aceso e o Golfo Pérsico aparece do outro lado do mapa.",
+    "foco": [
+     "BR",
+     "Ormuz"
+    ],
+    "nomes": [
+     {
+      "texto": "África",
+      "em": [
+       20,
+       5
+      ],
+      "tipo": "regiao"
+     },
+     {
+      "texto": "oceano Atlântico",
+      "em": [
+       -22,
+       -12
+      ],
+      "tipo": "mar"
+     },
+     {
+      "texto": "oceano Índico",
+      "em": [
+       75,
+       -20
+      ],
+      "tipo": "mar"
+     },
+     {
+      "texto": "Golfo Pérsico",
+      "em": [
+       50.3,
+       27.6
+      ],
+      "tipo": "mar"
+     }
+    ],
+    "acender": [
+     "BR"
+    ],
+    "descricao": "Mapa do Brasil, do oceano Atlântico, da África e do Golfo Pérsico."
+   }
+  }
+ },
+ "cadeia": [
+  {
+   "n": 1,
+   "elo": "Ormuz é a única saída do Golfo Pérsico por mar.",
+   "fatos": [
+    "ormuz-saida-do-golfo",
+    "ormuz-dependencia"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 2,
+   "elo": "No primeiro semestre de 2025, cerca de um quarto do petróleo e derivados negociados por mar passou por ali. A Ásia recebeu 89% do bruto e condensado do estreito.",
+   "fatos": [
+    "ormuz-parte-do-petroleo",
+    "ormuz-destino-asia",
+    "ormuz-fluxo-2025"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 3,
+   "elo": "Os oleodutos saudita e emiradense desviam parte do petróleo bruto. Em 2026, mesmo com alternativas, o fluxo por Ormuz caiu fortemente.",
+   "fatos": [
+    "ormuz-duto-saudita",
+    "ormuz-duto-emirados",
+    "ormuz-abril-2026"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 4,
+   "elo": "O Brent à vista subiu no início da crise de 2026. A queda da oferta pressiona o preço quando a procura resiste.",
+   "fatos": [
+    "ormuz-quase-parou-2026",
+    "brent-fevereiro-2026",
+    "brent-marco-2026",
+    "abqaiq-brent-2019"
+   ],
+   "simulacao": {
+    "premissa": "Se a oferta disponível cai e a procura não recua na mesma medida, há pressão de alta. A intensidade depende das respostas do mercado. O exercício não estima a alta."
+   }
+  },
+  {
+   "n": 5,
+   "elo": "Vender o mesmo volume de petróleo bruto a um preço maior pode elevar a receita de exportação do Brasil.",
+   "fatos": [
+    "brasil-petroleo-asia-pacifico"
+   ],
+   "simulacao": {
+    "premissa": "Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+   }
+  },
+  {
+   "n": 6,
+   "elo": "O Brasil importa parte do diesel. A cotação externa e o câmbio influenciam o custo, e o diesel ficou mais caro nos postos em março de 2026.",
+   "fatos": [
+    "brasil-diesel-2025",
+    "diesel-cotacao-cambio-2026",
+    "diesel-s10-fevereiro-2026",
+    "diesel-s10-marco-2026",
+    "diesel-s10-composicao-2026"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 7,
+   "elo": "Diesel mais caro encarece a viagem de caminhão a diesel e pode pressionar o preço dos alimentos.",
+   "fatos": [
+    "brasil-carga-rodovia-2017",
+    "diesel-custo-indireto-2026"
+   ],
+   "simulacao": {
+    "premissa": "Mantidos a rota, a carga e os demais custos, diesel mais caro aumenta o custo de transportar em caminhão a diesel. O repasse ao alimento pode ser parcial ou demorar."
+   }
+  }
+ ],
+ "licoes": [
+  {
+   "id": "fotos",
+   "titulo": "Amostra: as sete fotos",
+   "objetivo": "Sete telas soltas do roteiro aprovado, uma por foto. Não é a lição na ordem.",
+   "elos": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "disciplina": "geografia",
+   "telas": [
+    {
+     "tipo": "tocar-no-mapa",
+     "quem": "rumo",
+     "fala": "O Golfo Pérsico se abre para o golfo de Omã por uma passagem estreita. Onde os dois se encontram?",
+     "acao": "Toque no ponto que liga os dois lados.",
+     "mapa": {
+      "lugar": "Omã",
+      "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, mar Vermelho, Irã, Omã. Três pontos sem nome. A resposta revela o nome da passagem entre os dois golfos.",
+      "foco": [
+       "Suez",
+       "Bab el-Mandeb",
+       "Ormuz"
+      ],
+      "nomes": [
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         50.3,
+         27.6
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "golfo de Omã",
+        "em": [
+         58.6,
+         24.6
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "mar Vermelho",
+        "em": [
+         38.3,
+         20.5
+        ],
+        "tipo": "mar"
+       },
+       "IR",
+       "OM"
+      ],
+      "alvo": "Ormuz",
+      "candidatos": [
+       "Suez",
+       "Ormuz",
+       "Bab el-Mandeb"
+      ],
+      "descricao": "Três pontos sem nome entre o mar Vermelho e o golfo de Omã. Os dois golfos aparecem no mapa."
+     },
+     "opcoes": null,
+     "certa": null,
+     "se_errar": "Ache a abertura entre o Golfo Pérsico e o golfo de Omã.",
+     "descoberta": "Ormuz liga o Golfo Pérsico ao golfo de Omã, entre Irã e Omã.",
+     "fatos": [
+      "ormuz-saida-do-golfo"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "ormuz-terra",
+      "quando": "depois"
+     }
+    },
+    {
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "Kuwait e Catar saem de portos diferentes. Em que trecho o problema de um navio também pode atrasar o outro?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Estreito de Ormuz",
+      "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Irã, Omã. Ormuz marcado e os dois países acesos.",
+      "foco": [
+       "KW",
+       "Ormuz",
+       "OM"
+      ],
+      "nomes": [
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         50.3,
+         27.6
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "golfo de Omã",
+        "em": [
+         58.6,
+         24.6
+        ],
+        "tipo": "mar"
+       },
+       "IR",
+       "OM"
+      ],
+      "acender": [
+       "KW",
+       "QA"
+      ],
+      "marcar": [
+       "Ormuz"
+      ],
+      "rota": {
+       "pontos": [
+        "KW",
+        [
+         48.6,
+         29
+        ],
+        [
+         49.6,
+         28.6
+        ],
+        [
+         51.3,
+         27.4
+        ],
+        [
+         53,
+         26.6
+        ],
+        [
+         55,
+         26.1
+        ],
+        "Ormuz"
+       ],
+       "estilo": "cheia",
+       "animar": true
+      }
+     },
+     "opcoes": [
+      "No canal de Suez, para qualquer destino",
+      "Na passagem por Ormuz",
+      "Na rota ao sul da Índia, para qualquer destino"
+     ],
+     "certa": 1,
+     "se_errar": "Acompanhe a saída dos dois portos antes de as rotas seguirem para destinos diferentes.",
+     "descoberta": "Kuwait e Catar dependem da mesma passagem marítima para chegar a outros oceanos.",
+     "fatos": [
+      "ormuz-dependencia",
+      "ormuz-saida-do-golfo"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "petroleiro-iraque",
+      "quando": "antes"
+     }
+    },
+    {
+     "tipo": "animacao",
+     "quem": "rumo",
+     "fala": "Siga uma rota ilustrativa do petróleo bruto de Ormuz até a Ásia.",
+     "acao": "Toque em “Abrir a rota”.",
+     "mapa": {
+      "lugar": "Estreito de Ormuz",
+      "mostra": "Rótulos de fundo: mar Arábico, Ásia, Índia, Japão. O enquadramento abre para a Ásia. No toque, uma rota ilustrativa segue até Malaca.",
+      "foco": [
+       "Ormuz",
+       "IN",
+       "JP",
+       "PH"
+      ],
+      "nomes": [
+       {
+        "texto": "mar Arábico",
+        "em": [
+         62,
+         16
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "Ásia",
+        "em": [
+         90,
+         30
+        ],
+        "tipo": "regiao"
+       },
+       "IN",
+       "JP"
+      ],
+      "marcar": [
+       "Ormuz"
+      ],
+      "depois": {
+       "marcar": [
+        "Malaca"
+       ],
+       "rota": {
+        "pontos": [
+         "Ormuz",
+         [
+          58.9,
+          24.6
+         ],
+         [
+          61,
+          20
+         ],
+         [
+          77,
+          4
+         ],
+         [
+          85,
+          3
+         ],
+         [
+          95,
+          5.6
+         ],
+         "Malaca"
+        ],
+        "estilo": "cheia",
+        "animar": true
+       }
+      }
+     },
+     "opcoes": null,
+     "certa": null,
+     "se_errar": null,
+     "descoberta": "O mapa mostra como uma rota sai de Ormuz em direção ao estreito de Malaca.",
+     "fatos": [
+      "ormuz-destino-asia",
+      "malaca-origem-golfo"
+     ],
+     "simulacao": null,
+     "botao": "Abrir a rota",
+     "imagem": {
+      "id": "singapura-noite",
+      "quando": "depois"
+     }
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "O Brasil exporta petróleo bruto. Se as refinarias já entregam o máximo de diesel disponível, como atender ao que ainda falta?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "Rótulos de fundo: oceano Atlântico. Brasil aceso. A parcela importada aparece na explicação após a resposta.",
+      "foco": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "acender": [
+       "BR"
+      ]
+     },
+     "opcoes": [
+      "Importando parte do combustível pronto",
+      "Guardando o petróleo bruto que iria para exportação",
+      "Vendendo mais petróleo para elevar a receita externa"
+     ],
+     "certa": 0,
+     "se_errar": "A pergunta é sobre a quantidade de combustível disponível. Onde obter o produto que falta?",
+     "descoberta": "Em 2025, o diesel importado correspondeu a 23% da demanda brasileira de óleo diesel, segundo o MME.",
+     "fatos": [
+      "brasil-diesel-2025",
+      "brasil-refino-diesel-demanda"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "refinaria-cubatao",
+      "quando": "antes"
+     }
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "Em 2017, rodovias fizeram 66,21% da carga por peso e distância. Por onde o diesel mais caro pode chegar a quem nem abastece?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "Rótulos de fundo: oceano Atlântico. Brasil aceso. Ao lado, a participação rodoviária medida pelo peso vezes a distância.",
+      "foco": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "acender": [
+       "BR"
+      ],
+      "numero": {
+       "lugar": "BR",
+       "valor": 66.21,
+       "sufixo": "% da carga × km",
+       "fato": "brasil-carga-rodovia-2017"
+      }
+     },
+     "opcoes": [
+      "Pelo custo de levar mercadorias em veículos a diesel",
+      "Pelo preço dos alimentos, mas só se forem importados",
+      "Pelas exportações de petróleo, na mesma proporção da alta na bomba"
+     ],
+     "certa": 0,
+     "se_errar": "Imagine a viagem de um alimento produzido no Brasil, da origem até a loja.",
+     "descoberta": "A alta do diesel pode afetar ampla parte do transporte de carga por estrada.",
+     "fatos": [
+      "brasil-carga-rodovia-2017",
+      "diesel-custo-indireto-2026"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "rodovia-br135",
+      "quando": "antes"
+     }
+    },
+    {
+     "tipo": "aconteceu",
+     "quem": "lia",
+     "fala": "No porto me pediram uma frase para explicar essa alta. O que você investigaria primeiro?",
+     "acao": "Leia o fato e escolha a consequência.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "Rótulos de fundo: África, oceano Atlântico, oceano Índico, Golfo Pérsico. Brasil com o preço medido; Ormuz marcado na outra ponta.",
+      "foco": [
+       "BR",
+       "Ormuz"
+      ],
+      "nomes": [
+       {
+        "texto": "África",
+        "em": [
+         20,
+         5
+        ],
+        "tipo": "regiao"
+       },
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "oceano Índico",
+        "em": [
+         75,
+         -20
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         50.3,
+         27.6
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "acender": [
+       "BR"
+      ],
+      "marcar": [
+       "Ormuz"
+      ],
+      "numero": {
+       "lugar": "BR",
+       "valor": 7.57,
+       "sufixo": " R$/litro",
+       "fato": "diesel-s10-marco-2026"
+      }
+     },
+     "opcoes": [
+      "Quanto mais o Brasil arrecadou exportando petróleo",
+      "Quanto vale o petróleo em relação a outros produtos que o Brasil exporta",
+      "Como a rota afetou o custo do diesel que chega ao Brasil"
+     ],
+     "certa": 2,
+     "se_errar": "A pergunta do porto é sobre o combustível usado aqui. Volte à rota e siga o custo até o posto.",
+     "descoberta": "A diferença entre produzir bruto e comprar diesel é parte da resposta que Lia procura.",
+     "fatos": [
+      "diesel-s10-marco-2026",
+      "brasil-diesel-2025"
+     ],
+     "simulacao": null,
+     "quando": "22 a 28 de março de 2026",
+     "manchete": "O diesel B S10 custava em média R$ 7,57 por litro no Brasil.",
+     "imagem": {
+      "id": "posto-bananal",
+      "quando": "antes",
+      "foco": [
+       0.5,
+       0.7
+      ],
+      "zoom": 1.45
+     }
+    },
+    {
+     "tipo": "animacao",
+     "quem": "lia",
+     "fala": "Agora abra o mapa para outro caso. Entre o mar Arábico e a Europa, veja o atalho do mar Vermelho e a volta pela África.",
+     "acao": "Toque em “Ver os caminhos”.",
+     "mapa": {
+      "lugar": "Bab el-Mandeb",
+      "mostra": "Rótulos de fundo: mar Vermelho, África, Europa, mar Arábico. Ao toque, aparece o caminho até Suez e o trecho alternativo até o cabo da Boa Esperança.",
+      "foco": [
+       "Suez",
+       "Bab el-Mandeb",
+       "Boa Esperanca",
+       "OM"
+      ],
+      "nomes": [
+       {
+        "texto": "mar Vermelho",
+        "em": [
+         38.3,
+         20.5
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "África",
+        "em": [
+         20,
+         5
+        ],
+        "tipo": "regiao"
+       },
+       {
+        "texto": "Europa",
+        "em": [
+         9,
+         48
+        ],
+        "tipo": "regiao"
+       },
+       {
+        "texto": "mar Arábico",
+        "em": [
+         62,
+         16
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "marcar": [
+       "Suez",
+       "Bab el-Mandeb",
+       "Boa Esperanca"
+      ],
+      "depois": {
+       "rota": [
+        {
+         "pontos": [
+          "OM",
+          [
+           58,
+           15
+          ],
+          [
+           50,
+           13
+          ],
+          "Bab el-Mandeb",
+          [
+           40.3,
+           18
+          ],
+          "Suez"
+         ],
+         "estilo": "cheia",
+         "animar": true
+        },
+        {
+         "pontos": [
+          "OM",
+          [
+           60,
+           15
+          ],
+          [
+           59,
+           -10
+          ],
+          [
+           43,
+           -31
+          ],
+          "Boa Esperanca"
+         ],
+         "estilo": "tracejada",
+         "animar": true
+        }
+       ]
+      }
+     },
+     "opcoes": null,
+     "certa": null,
+     "se_errar": null,
+     "descoberta": "A volta contorna o trecho do mar Vermelho e passa pelo sul da África.",
+     "fatos": [
+      "mar-vermelho-desvios",
+      "cabo-tempo-extra"
+     ],
+     "simulacao": null,
+     "botao": "Ver os caminhos",
+     "imagem": {
+      "id": "cabo-iss",
+      "quando": "depois"
+     }
+    }
+   ]
+  }
+ ],
+ "cena": {
+  "objetivo": "Explique a alta do diesel e teste o que muda quando a rota tem alternativa.",
+  "aberturas": {
+   "A": [],
+   "B": []
+  },
+  "telas": []
+ }
+}

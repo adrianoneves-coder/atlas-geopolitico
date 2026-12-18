@@ -13,7 +13,9 @@ Cada arquivo foi baixado do endereço original, reduzido para no máximo 1280 px
 | `posto-bananal.jpg` | Posto em Bananal (SP), 3 de abril de 2011 (arquivo; os preços das placas são históricos). | Eduardo P | CC BY-SA 3.0 Unported | [página](https://commons.wikimedia.org/wiki/File:Posto_de_gasolina_Petrobras,_em_Bananal.jpg) | cena-A-2 | 1280 × 960 | 161 kB |
 | `cabo-iss.jpg` | Sul da África visto da ISS, 5 de fevereiro de 2019 (ISS058-E-10543, arquivo). | Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center | Domínio público (NASA, fotografia de astronauta) | [página](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=10543&mission=ISS058&roll=E) | desfecho-7 | 1280 × 853 | 143 kB |
 
-A ficha completa de cada imagem (endereço do original, SHA-256 do original e do arquivo daqui, licença com endereço, o que foi alterado) está em `creditos.json`, que o tocador vai ler para mostrar a legenda e o crédito.
+A ficha completa de cada imagem (endereço do original, SHA-256 do original e do arquivo daqui, licença com endereço, o que foi alterado) está em `creditos.json`, que o tocador lê para mostrar a legenda e o crédito (campo `imagem` da tela, ver `../LEIAME.md`).
+
+`credito_curto` é o crédito que aparece sobre a foto, no botão "Foto: ..." (autor ou órgão e, nas imagens Creative Commons, a licença). O crédito completo, a licença com link, a página de origem e a alteração aparecem na folha que o botão abre.
 
 ## Regras de uso
 
