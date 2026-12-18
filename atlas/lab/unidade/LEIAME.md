@@ -109,3 +109,7 @@ Vista de perto (altura do mapa até 17° de latitude, como as telas do Golfo) us
 ## Dados de apoio
 
 `fatos.json` e `lugares.json` são gerados por `node atlas/lab/unidade/gerar-dados.mjs` (copia `codex/entregas/C-34-fatos.json` e, quando existir, `C-41-fatos.json`). Não editar à mão: fato ou lugar novo entra na fonte e o script roda de novo.
+
+## Versão dos arquivos
+
+Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas (hoje `?v=2026-12-18b`, também no texto "versão ..." do rodapé), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais.
