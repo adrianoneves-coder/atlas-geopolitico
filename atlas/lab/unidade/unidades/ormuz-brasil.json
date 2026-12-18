@@ -1,0 +1,789 @@
+{
+ "unidade": {
+  "id": "ormuz-brasil",
+  "pergunta": "Um estreito fecha do outro lado do mundo. Por que o diesel sobe no Brasil, se o Brasil exporta petróleo?",
+  "resposta_esperada": "A forte restrição em Ormuz reduziu a oferta. O petróleo ficou mais caro. Exportar bruto pode render mais, mas o Brasil importa parte do diesel. Cotação, câmbio e custos locais influenciam o posto. O diesel mais caro pode encarecer o transporte e pressionar o preço dos alimentos.",
+  "abertura": {
+   "fala": "Do Golfo Pérsico ao posto brasileiro, vamos seguir o petróleo e o diesel para entender o que mudou em 2026.",
+   "mapa": {
+    "lugar": "Brasil",
+    "mostra": "Rótulos de fundo: África, oceano Atlântico, oceano Índico, Golfo Pérsico. O Brasil aparece aceso e o Golfo Pérsico aparece do outro lado do mapa.",
+    "foco": [
+     "BR",
+     "Ormuz"
+    ],
+    "nomes": [
+     {
+      "texto": "África",
+      "em": [
+       20,
+       5
+      ],
+      "tipo": "regiao"
+     },
+     {
+      "texto": "oceano Atlântico",
+      "em": [
+       -22,
+       -12
+      ],
+      "tipo": "mar"
+     },
+     {
+      "texto": "oceano Índico",
+      "em": [
+       75,
+       -20
+      ],
+      "tipo": "mar"
+     },
+     {
+      "texto": "Golfo Pérsico",
+      "em": [
+       50.3,
+       27.6
+      ],
+      "tipo": "mar"
+     }
+    ],
+    "acender": [
+     "BR"
+    ],
+    "descricao": "Mapa do Brasil, do oceano Atlântico, da África e do Golfo Pérsico."
+   }
+  }
+ },
+ "cadeia": [
+  {
+   "n": 1,
+   "elo": "Ormuz é a única saída do Golfo Pérsico por mar.",
+   "fatos": [
+    "ormuz-saida-do-golfo",
+    "ormuz-dependencia"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 2,
+   "elo": "No primeiro semestre de 2025, cerca de um quarto do petróleo e derivados negociados por mar passou por ali. A Ásia recebeu 89% do bruto e condensado do estreito.",
+   "fatos": [
+    "ormuz-parte-do-petroleo",
+    "ormuz-destino-asia",
+    "ormuz-fluxo-2025"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 3,
+   "elo": "Os oleodutos saudita e emiradense desviam parte do petróleo bruto. Em 2026, mesmo com alternativas, o fluxo por Ormuz caiu fortemente.",
+   "fatos": [
+    "ormuz-duto-saudita",
+    "ormuz-duto-emirados",
+    "ormuz-abril-2026"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 4,
+   "elo": "O Brent à vista subiu no início da crise de 2026. A queda da oferta pressiona o preço quando a procura resiste.",
+   "fatos": [
+    "ormuz-quase-parou-2026",
+    "brent-fevereiro-2026",
+    "brent-marco-2026",
+    "abqaiq-brent-2019"
+   ],
+   "simulacao": {
+    "premissa": "Se a oferta disponível cai e a procura não recua na mesma medida, há pressão de alta. A intensidade depende das respostas do mercado. O exercício não estima a alta."
+   }
+  },
+  {
+   "n": 5,
+   "elo": "Vender o mesmo volume de petróleo bruto a um preço maior pode elevar a receita de exportação do Brasil.",
+   "fatos": [
+    "brasil-petroleo-asia-pacifico"
+   ],
+   "simulacao": {
+    "premissa": "Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+   }
+  },
+  {
+   "n": 6,
+   "elo": "O Brasil importa parte do diesel. A cotação externa e o câmbio influenciam o custo, e o diesel ficou mais caro nos postos em março de 2026.",
+   "fatos": [
+    "brasil-diesel-2025",
+    "diesel-cotacao-cambio-2026",
+    "diesel-s10-fevereiro-2026",
+    "diesel-s10-marco-2026",
+    "diesel-s10-composicao-2026"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 7,
+   "elo": "Diesel mais caro encarece a viagem de caminhão a diesel e pode pressionar o preço dos alimentos.",
+   "fatos": [
+    "brasil-carga-rodovia-2017",
+    "diesel-custo-indireto-2026"
+   ],
+   "simulacao": {
+    "premissa": "Mantidos a rota, a carga e os demais custos, diesel mais caro aumenta o custo de transportar em caminhão a diesel. O repasse ao alimento pode ser parcial ou demorar."
+   }
+  }
+ ],
+ "licoes": [
+  {
+   "id": "l1",
+   "titulo": "A saída do Golfo",
+   "objetivo": "Descubra por onde o petróleo sai e quem espera por ele.",
+   "elos": [
+    1,
+    2
+   ],
+   "disciplina": "geografia",
+   "duracao_segundos": 90,
+   "telas": [
+    {
+     "tipo": "tocar-no-mapa",
+     "quem": "rumo",
+     "fala": "O Golfo Pérsico se abre para o golfo de Omã por uma passagem estreita. Onde os dois se encontram?",
+     "acao": "Toque no ponto que liga os dois lados.",
+     "mapa": {
+      "lugar": "Omã",
+      "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, mar Vermelho, Irã, Omã. Três pontos sem nome. A resposta revela o nome da passagem entre os dois golfos.",
+      "foco": [
+       "Suez",
+       "Bab el-Mandeb",
+       "Ormuz"
+      ],
+      "nomes": [
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         50.3,
+         27.6
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "golfo de Omã",
+        "em": [
+         58.6,
+         24.6
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "mar Vermelho",
+        "em": [
+         38.3,
+         20.5
+        ],
+        "tipo": "mar"
+       },
+       "IR",
+       "OM"
+      ],
+      "alvo": "Ormuz",
+      "candidatos": [
+       "Suez",
+       "Ormuz",
+       "Bab el-Mandeb"
+      ],
+      "descricao": "Três pontos sem nome entre o mar Vermelho e o golfo de Omã. Os dois golfos aparecem no mapa."
+     },
+     "opcoes": null,
+     "certa": null,
+     "se_errar": "Ache a abertura entre o Golfo Pérsico e o golfo de Omã.",
+     "descoberta": "Ormuz liga o Golfo Pérsico ao golfo de Omã, entre Irã e Omã.",
+     "fatos": [
+      "ormuz-saida-do-golfo"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "ormuz-terra",
+      "quando": "depois"
+     }
+    },
+    {
+     "tipo": "animacao",
+     "quem": "rumo",
+     "fala": "Este é o Golfo Pérsico. Vamos seguir um petroleiro para entender por onde a carga chega ao oceano.",
+     "acao": "Toque em “Seguir o navio”.",
+     "mapa": {
+      "lugar": "Kuwait",
+      "mostra": "Rótulos de fundo: Golfo Pérsico, Kuwait, golfo de Omã, Irã. No toque, surge a rota do Kuwait até Ormuz e o estreito ganha nome.",
+      "foco": [
+       "KW",
+       "Ormuz",
+       "OM"
+      ],
+      "nomes": [
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         50.3,
+         27.6
+        ],
+        "tipo": "mar"
+       },
+       "KW",
+       {
+        "texto": "golfo de Omã",
+        "em": [
+         58.6,
+         24.6
+        ],
+        "tipo": "mar"
+       },
+       "IR"
+      ],
+      "depois": {
+       "marcar": [
+        "Ormuz"
+       ],
+       "rota": {
+        "pontos": [
+         "KW",
+         [
+          48.6,
+          29
+         ],
+         [
+          49.6,
+          28.6
+         ],
+         [
+          51.3,
+          27.4
+         ],
+         [
+          53,
+          26.6
+         ],
+         [
+          55,
+          26.1
+         ],
+         "Ormuz"
+        ],
+        "estilo": "cheia",
+        "animar": true
+       }
+      }
+     },
+     "opcoes": null,
+     "certa": null,
+     "se_errar": null,
+     "descoberta": "Um petroleiro que sai do Kuwait pelo Golfo Pérsico cruza Ormuz para chegar ao oceano.",
+     "fatos": [
+      "ormuz-saida-do-golfo",
+      "ormuz-dependencia"
+     ],
+     "simulacao": null,
+     "botao": "Seguir o navio"
+    },
+    {
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "Kuwait e Catar saem de portos diferentes. Em que trecho o problema de um navio também pode atrasar o outro?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Estreito de Ormuz",
+      "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Irã, Omã. Ormuz marcado e os dois países acesos.",
+      "foco": [
+       "KW",
+       "Ormuz",
+       "OM"
+      ],
+      "nomes": [
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         50.3,
+         27.6
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "golfo de Omã",
+        "em": [
+         58.6,
+         24.6
+        ],
+        "tipo": "mar"
+       },
+       "IR",
+       "OM"
+      ],
+      "acender": [
+       "KW",
+       "QA"
+      ],
+      "marcar": [
+       "Ormuz"
+      ],
+      "rota": {
+       "pontos": [
+        "KW",
+        [
+         48.6,
+         29
+        ],
+        [
+         49.6,
+         28.6
+        ],
+        [
+         51.3,
+         27.4
+        ],
+        [
+         53,
+         26.6
+        ],
+        [
+         55,
+         26.1
+        ],
+        "Ormuz"
+       ],
+       "estilo": "cheia",
+       "animar": true
+      }
+     },
+     "opcoes": [
+      "No canal de Suez, para qualquer destino",
+      "Na passagem por Ormuz",
+      "Na rota ao sul da Índia, para qualquer destino"
+     ],
+     "certa": 1,
+     "se_errar": "Acompanhe a saída dos dois portos antes de as rotas seguirem para destinos diferentes.",
+     "descoberta": "Kuwait e Catar dependem da mesma passagem marítima para chegar a outros oceanos.",
+     "fatos": [
+      "ormuz-dependencia",
+      "ormuz-saida-do-golfo"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "petroleiro-iraque",
+      "quando": "antes"
+     }
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "No primeiro semestre de 2025, de cada quatro barris de petróleo e derivados negociados por mar, quantos você acha que passavam por Ormuz?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Estreito de Ormuz",
+      "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Irã, Omã. Depois do palpite, aparece a fatia do primeiro semestre de 2025.",
+      "foco": [
+       "KW",
+       "Ormuz",
+       "OM"
+      ],
+      "nomes": [
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         50.3,
+         27.6
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "golfo de Omã",
+        "em": [
+         58.6,
+         24.6
+        ],
+        "tipo": "mar"
+       },
+       "IR",
+       "OM"
+      ],
+      "marcar": [
+       "Ormuz"
+      ],
+      "depois": {
+       "numero": {
+        "lugar": "Ormuz",
+        "valor": 25,
+        "sufixo": "%",
+        "fato": "ormuz-parte-do-petroleo"
+       }
+      }
+     },
+     "opcoes": [
+      "Cerca de um barril",
+      "Cerca de dois barris",
+      "Cerca de três barris"
+     ],
+     "certa": 0,
+     "se_errar": null,
+     "descoberta": "Cerca de 25% do petróleo e derivados negociados por mar cruzaram Ormuz no primeiro semestre de 2025.",
+     "fatos": [
+      "ormuz-parte-do-petroleo"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "Se um navio seguir para a Europa e outro para a Ásia, como o mesmo bloqueio pode atrasar os dois?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Estreito de Ormuz",
+      "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Irã, Omã. Ormuz marcado com o volume de comércio marítimo em 2025.",
+      "foco": [
+       "KW",
+       "Ormuz",
+       "OM"
+      ],
+      "nomes": [
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         50.3,
+         27.6
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "golfo de Omã",
+        "em": [
+         58.6,
+         24.6
+        ],
+        "tipo": "mar"
+       },
+       "IR",
+       "OM"
+      ],
+      "numero": {
+       "lugar": "Ormuz",
+       "valor": 25,
+       "sufixo": "%",
+       "fato": "ormuz-parte-do-petroleo"
+      }
+     },
+     "opcoes": [
+      "Um dos navios pode sempre trocar a saída para Suez",
+      "Os dois seguem juntos até o mercado de destino",
+      "Os dois precisam cruzar a saída antes de as rotas se separarem"
+     ],
+     "certa": 2,
+     "se_errar": "Pense no primeiro trecho, entre os portos do Golfo Pérsico e o mar aberto.",
+     "descoberta": "Cargas de vários países e destinos compartilham Ormuz antes de seguirem por rotas diferentes.",
+     "fatos": [
+      "ormuz-parte-do-petroleo",
+      "ormuz-dependencia"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "animacao",
+     "quem": "rumo",
+     "fala": "Siga uma rota ilustrativa do petróleo bruto de Ormuz até a Ásia.",
+     "acao": "Toque em “Abrir a rota”.",
+     "mapa": {
+      "lugar": "Estreito de Ormuz",
+      "mostra": "Rótulos de fundo: mar Arábico, Ásia, Índia, Japão. O enquadramento abre para a Ásia. No toque, uma rota ilustrativa segue até Malaca.",
+      "foco": [
+       "Ormuz",
+       "IN",
+       "JP",
+       "PH"
+      ],
+      "nomes": [
+       {
+        "texto": "mar Arábico",
+        "em": [
+         62,
+         16
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "Ásia",
+        "em": [
+         90,
+         30
+        ],
+        "tipo": "regiao"
+       },
+       "IN",
+       "JP"
+      ],
+      "marcar": [
+       "Ormuz"
+      ],
+      "depois": {
+       "marcar": [
+        "Malaca"
+       ],
+       "rota": {
+        "pontos": [
+         "Ormuz",
+         [
+          58.9,
+          24.6
+         ],
+         [
+          61,
+          20
+         ],
+         [
+          77,
+          4
+         ],
+         [
+          85,
+          3
+         ],
+         [
+          95,
+          5.6
+         ],
+         "Malaca"
+        ],
+        "estilo": "cheia",
+        "animar": true
+       }
+      }
+     },
+     "opcoes": null,
+     "certa": null,
+     "se_errar": null,
+     "descoberta": "O mapa mostra como uma rota sai de Ormuz em direção ao estreito de Malaca.",
+     "fatos": [
+      "ormuz-destino-asia",
+      "malaca-origem-golfo"
+     ],
+     "simulacao": null,
+     "botao": "Abrir a rota",
+     "imagem": {
+      "id": "singapura-noite",
+      "quando": "depois"
+     }
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "Imagine que as entregas pela rota mostrada diminuam. Quem precisa procurar mais petróleo em outras rotas?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Estreito de Ormuz",
+      "mostra": "Rótulos de fundo: mar Arábico, Ásia, Índia, Japão. A rota ilustrativa termina em Malaca. Índia e Japão aparecem como exemplos de destinos asiáticos.",
+      "foco": [
+       "Ormuz",
+       "IN",
+       "JP",
+       "PH"
+      ],
+      "nomes": [
+       {
+        "texto": "mar Arábico",
+        "em": [
+         62,
+         16
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "Ásia",
+        "em": [
+         90,
+         30
+        ],
+        "tipo": "regiao"
+       },
+       "IN",
+       "JP"
+      ],
+      "marcar": [
+       "Ormuz"
+      ],
+      "acender": [
+       "IN",
+       "JP"
+      ],
+      "rota": {
+       "pontos": [
+        "Ormuz",
+        [
+         58.9,
+         24.6
+        ],
+        [
+         61,
+         20
+        ],
+        [
+         77,
+         4
+        ],
+        [
+         85,
+         3
+        ],
+        [
+         95,
+         5.6
+        ],
+        "Malaca"
+       ],
+       "estilo": "cheia",
+       "animar": true
+      }
+     },
+     "opcoes": [
+      "Importadores do Atlântico, por comprarem de mais longe",
+      "Importadores asiáticos que recebem cargas de Ormuz",
+      "Importadores de todas as regiões em proporções parecidas"
+     ],
+     "certa": 1,
+     "se_errar": "Repare para que lado a rota cruza o oceano Índico.",
+     "descoberta": "A Ásia recebeu 89% do petróleo bruto e condensado que cruzou Ormuz no primeiro semestre de 2025.",
+     "fatos": [
+      "ormuz-destino-asia"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "ordenar",
+     "quem": "rumo",
+     "fala": "Monte a viagem do petróleo bruto do Kuwait para um comprador na Ásia.",
+     "acao": "Toque nas peças em ordem.",
+     "mapa": {
+      "lugar": "Estreito de Ormuz",
+      "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Ásia, Kuwait, Japão. O caminho já visto fica marcado até a entrada de Malaca.",
+      "foco": [
+       "KW",
+       "Ormuz",
+       "IN",
+       "JP"
+      ],
+      "nomes": [
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         50.3,
+         27.6
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "golfo de Omã",
+        "em": [
+         58.6,
+         24.6
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "Ásia",
+        "em": [
+         90,
+         30
+        ],
+        "tipo": "regiao"
+       },
+       "KW",
+       "JP"
+      ],
+      "marcar": [
+       "Ormuz",
+       "Malaca"
+      ],
+      "rota": [
+       {
+        "pontos": [
+         "KW",
+         [
+          48.6,
+          29
+         ],
+         [
+          49.6,
+          28.6
+         ],
+         [
+          51.3,
+          27.4
+         ],
+         [
+          53,
+          26.6
+         ],
+         [
+          55,
+          26.1
+         ],
+         "Ormuz"
+        ],
+        "estilo": "cheia",
+        "animar": true
+       },
+       {
+        "pontos": [
+         "Ormuz",
+         [
+          58.9,
+          24.6
+         ],
+         [
+          61,
+          20
+         ],
+         [
+          77,
+          4
+         ],
+         [
+          85,
+          3
+         ],
+         [
+          95,
+          5.6
+         ],
+         "Malaca"
+        ],
+        "estilo": "cheia",
+        "animar": true
+       }
+      ]
+     },
+     "opcoes": [
+      "Comprador na Ásia",
+      "Saída de Ormuz",
+      "Porto no Kuwait"
+     ],
+     "certa": [
+      2,
+      1,
+      0
+     ],
+     "se_errar": "Comece na costa do Golfo Pérsico e siga até a saída.",
+     "descoberta": "A rota liga produtores do Golfo Pérsico a compradores na Ásia por uma passagem compartilhada.",
+     "fatos": [
+      "ormuz-saida-do-golfo",
+      "ormuz-dependencia",
+      "ormuz-destino-asia"
+     ],
+     "simulacao": null,
+     "resumo": true
+    }
+   ]
+  }
+ ],
+ "cena": {
+  "objetivo": "Explique a alta do diesel e teste o que muda quando a rota tem alternativa.",
+  "aberturas": {
+   "A": [],
+   "B": []
+  },
+  "telas": []
+ }
+}

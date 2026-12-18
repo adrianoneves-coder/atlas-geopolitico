@@ -4,6 +4,8 @@ O tocador (`atlas/lab/unidade/`) lê uma unidade de `unidades/<id>.json` e toca 
 
 Conferir antes de entregar: `node atlas/lab/unidade/validar-unidade.mjs atlas/lab/unidade/unidades/<id>.json` (termina com "OK: nenhum erro").
 
+Unidades de hoje: `ormuz-amostra` (a amostra antiga), `ormuz-fotos` (sete telas soltas com fotos) e `ormuz-brasil`, a unidade do roteiro aprovado (`codex/entregas/C-41-quadros.json`). Por ora, `ormuz-brasil` tem só a lição 1 ("A saída do Golfo"), com as 8 telas na ordem do roteiro e sem mudança de texto, mais a `imagem` nas telas 1, 3 e 6; a cena está vazia (só o `objetivo`) e não aparece na lista.
+
 ## Estrutura
 
 ```json
@@ -30,7 +32,7 @@ Toda parte (lição, `cena-A`, `cena-B`, `cena`) começa por uma tela de abertur
 | Campo | O que é |
 |---|---|
 | `tipo` | um dos nove da tabela abaixo |
-| `quem` | `rumo`, `lia` ou `null`. Rumo aparece com as poses; Lia, por ora, numa caixa cinza |
+| `quem` | `rumo`, `lia` ou `null`. Rumo e Lia aparecem com as poses; a Lia, sem os arquivos da arte, numa caixa cinza (abaixo, "A arte da Lia") |
 | `fala` | até 140 caracteres |
 | `acao` | o que a pessoa faz, em uma frase curta; aparece em letra menor embaixo da fala, numa linha só (o excesso é cortado com reticências) |
 | `mapa` | `{ "lugar": "...", "mostra": "..." }` mais os campos de máquina (abaixo). `mostra` é nota de roteiro: aparece só na caixa cinza do rascunho e nunca é lida em voz alta, porque pode entregar a resposta. `descricao` (opcional) é o texto que o leitor de tela lê sobre o mapa antes da resposta; sem ela, o tocador gera uma descrição neutra (o que está em destaque, marcado ou fechado, rotas, número e quantos pontos há para tocar) |
@@ -126,6 +128,20 @@ A foto da tela também sai de `<canvas>` (com `drawImage` e o corte calculado pe
 
 Leitor de tela: o canvas da foto tem `role="img"` e a legenda como nome. Enquanto a foto cobre o palco, o mapa sai da leitura (a descrição dele pode entregar a resposta ou falar do que não está à vista); quando a foto sai, o mapa volta a ser descrito. A foto que entra depois da resposta é anunciada ("Foto: " e a legenda) numa região de status, sem tirar o foco do retorno.
 
+## A arte da Lia
+
+A Lia usa `arte/lia-<expressão>-128.png` (128 × 128, PNG com transparência), mostrada com 68 px, como o Rumo (120 px com `.grande`). Cada pose do tocador vira uma expressão dela:
+
+| Pose | Expressão |
+|---|---|
+| `neutro` | `neutra` |
+| `pensando` | `investigando` |
+| `certo` | `satisfeita` |
+| `errado` | `preocupada` |
+| `comemora` | `satisfeita` |
+
+As expressões começam a carregar quando abre uma parte com alguma tela da Lia. Enquanto a imagem não chegou, ou se o arquivo não existe, a tela mostra a caixa cinza "Lia · arte provisória"; quando a imagem chega, ela toma o lugar da caixa (a largura desliza de 88 para 68 px). Na resposta, a Lia com arte troca de expressão e pula ou balança, como o Rumo; se a expressão nova não carregar, fica a anterior. A imagem é `<img>` decorativo (`alt=""`): o leitor de tela já lê "Lia: " antes da fala.
+
 ## Os dois contornos do mapa
 
 O mapa abre com o contorno leve (`atlas/vendor/countries-110m.json`). Depois que a primeira tela aparece, o tocador busca o contorno detalhado (`atlas/lab/vendor/countries-50m.json`, origem e licença em `atlas/lab/vendor/LEIAME.md`) e o monta aos poucos, sem travar a tela. Com a economia de dados do navegador ligada, ou se a busca falhar, o tocador segue só com o leve, sem aviso.
@@ -138,4 +154,4 @@ Vista de perto (altura do mapa até 17° de latitude, como as telas do Golfo) us
 
 ## Versão dos arquivos
 
-Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) está em `?v=2026-12-18c` e as páginas de `animacoes/` em `?v=2026-12-18b`.
+Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) está em `?v=2026-12-18d` e as páginas de `animacoes/` em `?v=2026-12-18b`.
