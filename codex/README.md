@@ -54,6 +54,8 @@ Dá para rodar ao mesmo tempo as tarefas de pesquisa e redação (C-01 a C-06 e 
 | C-43 | [Jogo: do barril ao diesel, o modelo econômico da unidade de Ormuz](C-43-modelo-do-barril-ao-diesel.md) | Pesquisa de fonte, modelo em script e redação (meta Jogo, etapa 2) | — |
 | C-44 | [Jogo: nomes do mapa em português (países, mares e passagens)](C-44-nomes-do-mapa.md) | Pesquisa de fonte e dados (meta Jogo, etapa 2) | — |
 | C-45 | [Jogo: roteiro do teste com cinco pessoas](C-45-roteiro-do-teste.md) | Pesquisa de método e redação (meta Jogo, etapa 2) | — |
+| C-46 | [Jogo: plano visual da unidade de Ormuz, tela por tela](C-46-plano-visual-da-unidade.md) | Pesquisa de imagem e redação (meta Jogo, etapa 2) | C-41 mesclada |
+| C-47 | [Jogo: a Lia em três traços, com o Rumo e o porto](C-47-lia-em-tres-tracos.md) | Desenho e geração de imagem (meta Jogo, etapa 2) | C-41 mesclada |
 | C-08 | [Forma de governo e eleições no perfil](C-08-governo-no-perfil.md) | Implementação e dados (muda o aplicativo; fora do plano 1.3 a 2.0, fica depois das tarefas dele) | Guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14. Não pegar. |
 
 Na coluna "Depende de", `A-NN mesclada` é um item do loop do Claude: vale quando o pull request `A-NN · ...` aparece em `gh pr list --state merged`.
