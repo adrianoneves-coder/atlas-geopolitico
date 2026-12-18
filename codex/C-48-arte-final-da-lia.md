@@ -69,7 +69,7 @@ De cada busto (os cinco da Lia e o do Rumo), `…-128.png`, 128 × 128, reduzido
 
 - os cinco bustos da Lia e os seis do Rumo (os cinco de hoje e o novo) lado a lado;
 - uma montagem `codex/entregas/C-48-montagem.webp` (750 × 680, feita por script, não gerada) com o recorte de celular do porto, a Lia e o Rumo de corpo inteiro no cais, na escala que você propõe, deixando livre o quinto de baixo;
-- uma tira `codex/entregas/C-48-tira-68.png` (por script) com os onze bustos reduzidos a 68 px sobre o fundo escuro do tocador (`#0b101a`), que é como o jogador vê.
+- uma tira `codex/entregas/C-48-tira-68.png` (por script) com os onze bustos reduzidos a 68 px sobre o fundo escuro do tocador (`#0d111a`), que é como o jogador vê.
 
 ## Regras desta tarefa
 
