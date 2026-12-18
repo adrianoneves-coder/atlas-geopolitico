@@ -1,0 +1,291 @@
+{
+  "gerado_em": "2026-12-17",
+  "fatos": [
+    {
+      "id": "diesel-preco-base",
+      "missao": "petroleo-5",
+      "frase": "O diesel S10 custava em média R$ 6,09 por litro no Brasil na semana de 22 a 28 de fevereiro de 2026.",
+      "valor": 6.09,
+      "unidade": "R$/litro de diesel B S10",
+      "ano": "2026",
+      "fonte": {
+        "nome": "ANP, Síntese Semanal 09/2026, p. 6 e notas técnicas",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf#page=7",
+        "lido_em": "2026-12-17",
+        "tipo": "oficial",
+        "como_li": "página aberta",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "trecho": "Preço na bomba: R$ 6,09/L."
+      },
+      "obs": "Preço observado na bomba. As cinco parcelas publicadas somam R$ 6,09."
+    },
+    {
+      "id": "diesel-parcela-a",
+      "missao": "petroleo-5",
+      "frase": "R$ 2,97 do litro na bomba correspondiam ao diesel mineral (diesel A S10).",
+      "valor": 2.97,
+      "unidade": "R$/litro de diesel B S10",
+      "ano": "2026",
+      "fonte": {
+        "nome": "ANP, Síntese Semanal 09/2026, p. 6 e notas técnicas",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf#page=7",
+        "lido_em": "2026-12-17",
+        "tipo": "oficial",
+        "como_li": "página aberta",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "trecho": "Diesel A: R$ 2,97/L do produto final."
+      },
+      "obs": "Parcela no litro de diesel B, já ponderada pela mistura de 85% de diesel A e 15% de biodiesel (nota 8, p. 9)."
+    },
+    {
+      "id": "diesel-parcela-biodiesel",
+      "missao": "petroleo-5",
+      "frase": "A parcela do biodiesel no litro custava R$ 0,82.",
+      "valor": 0.82,
+      "unidade": "R$/litro de diesel B S10",
+      "ano": "2026",
+      "fonte": {
+        "nome": "ANP, Síntese Semanal 09/2026, p. 6 e notas técnicas",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf#page=7",
+        "lido_em": "2026-12-17",
+        "tipo": "oficial",
+        "como_li": "página aberta",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "trecho": "Biodiesel: R$ 0,82/L do produto final."
+      },
+      "obs": "Componente na revenda do diesel B na semana de 22 a 28/02/2026, ponderado pela mistura."
+    },
+    {
+      "id": "diesel-parcela-icms",
+      "missao": "petroleo-5",
+      "frase": "O tributo estadual na composição era R$ 1,17 por litro.",
+      "valor": 1.17,
+      "unidade": "R$/litro de diesel B S10",
+      "ano": "2026",
+      "fonte": {
+        "nome": "ANP, Síntese Semanal 09/2026, p. 6 e notas técnicas",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf#page=7",
+        "lido_em": "2026-12-17",
+        "tipo": "oficial",
+        "como_li": "página aberta",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "trecho": "Tributo estadual: R$ 1,17/L."
+      },
+      "obs": "Nota 10 da síntese (p. 9): ICMS ad rem, específico por litro, uniforme nos estados, conforme Convênio ICMS 199/2022 alterado pelo 113/2025."
+    },
+    {
+      "id": "diesel-parcela-federal",
+      "missao": "petroleo-5",
+      "frase": "Os tributos federais somavam R$ 0,32 no litro vendido ao consumidor.",
+      "valor": 0.32,
+      "unidade": "R$/litro de diesel B S10",
+      "ano": "2026",
+      "fonte": {
+        "nome": "ANP, Síntese Semanal 09/2026, p. 6 e notas técnicas",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf#page=7",
+        "lido_em": "2026-12-17",
+        "tipo": "oficial",
+        "como_li": "página aberta",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "trecho": "Tributos federais: R$ 0,32/L."
+      },
+      "obs": "Nota 9 da síntese (p. 9): PIS/Pasep e Cofins por litro de diesel A e biodiesel. Não entram impostos de importação e exportação."
+    },
+    {
+      "id": "diesel-parcela-distribuicao",
+      "missao": "petroleo-5",
+      "frase": "A distribuição e revenda respondiam por R$ 0,81 do preço médio estimado por litro.",
+      "valor": 0.81,
+      "unidade": "R$/litro de diesel B S10",
+      "ano": "2026",
+      "fonte": {
+        "nome": "ANP, Síntese Semanal 09/2026, p. 6 e notas técnicas",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf#page=7",
+        "lido_em": "2026-12-17",
+        "tipo": "oficial",
+        "como_li": "página aberta",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "trecho": "Distribuição e revenda: R$ 0,81/L."
+      },
+      "obs": "Parcela estimada pela ANP. A hipótese de constância está no modelo."
+    },
+    {
+      "id": "brent-base",
+      "missao": "petroleo-5",
+      "frase": "O Brent teve cotação média de US$ 71,36 por barril na semana que terminou em 27/02/2026.",
+      "valor": 71.36,
+      "unidade": "US$/barril",
+      "ano": "2026",
+      "fonte": {
+        "nome": "EIA, Weekly Europe Brent Spot Price FOB",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=RBRTE",
+        "lido_em": "2026-12-17",
+        "tipo": "governo estrangeiro",
+        "como_li": "página aberta",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "trecho": "Semana 27/02/2026: 71,36 USD/barril."
+      },
+      "obs": "Média semanal do preço spot. A referência representa a semana do preço brasileiro."
+    },
+    {
+      "id": "cambio-base",
+      "missao": "petroleo-5",
+      "frase": "A PTAX de venda do dólar fechou em R$ 5,1495 em 27 de fevereiro de 2026.",
+      "valor": 5.1495,
+      "unidade": "R$/US$",
+      "ano": "2026",
+      "fonte": {
+        "nome": "Banco Central do Brasil, SGS série 1",
+        "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=27/02/2026&dataFinal=27/03/2026",
+        "lido_em": "2026-12-17",
+        "tipo": "oficial",
+        "como_li": "página aberta",
+        "termos_url": "https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario",
+        "uso_comercial": "permitido",
+        "trecho": "27/02/2026: 5,1495."
+      },
+      "obs": "Fechamento do último dia útil da semana; a licença ODbL consta do catálogo. O modelo não usa cotações futuras."
+    },
+    {
+      "id": "brasil-exporta-bruto",
+      "missao": "petroleo-5",
+      "frase": "O Brasil exportou 637,3 milhões de barris de petróleo bruto em 2024.",
+      "valor": 637.3,
+      "unidade": "milhões de barris/ano",
+      "ano": "2024",
+      "fonte": {
+        "nome": "ANP, Anuário Estatístico 2025, seção 2, item 2.16",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17",
+        "lido_em": "2026-12-17",
+        "tipo": "oficial",
+        "como_li": "página aberta",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "trecho": "Exportação: 637,3 milhões de barris."
+      },
+      "obs": "Fluxo bruto, sem descontar importações."
+    },
+    {
+      "id": "brasil-importa-bruto",
+      "missao": "petroleo-5",
+      "frase": "O Brasil importou 103,2 milhões de barris de petróleo bruto em 2024.",
+      "valor": 103.2,
+      "unidade": "milhões de barris/ano",
+      "ano": "2024",
+      "fonte": {
+        "nome": "ANP, Anuário Estatístico 2025, seção 2, item 2.16",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17",
+        "lido_em": "2026-12-17",
+        "tipo": "oficial",
+        "como_li": "página aberta",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "trecho": "Importação: 103,2 milhões de barris."
+      },
+      "obs": "Fluxo bruto, separado dos derivados."
+    },
+    {
+      "id": "brasil-diesel-importacao-consumo",
+      "missao": "petroleo-5",
+      "frase": "No balanço energético de 2024, as importações brutas de diesel equivaliam a 18,6% do consumo total da série de óleo diesel.",
+      "valor": 18.6,
+      "unidade": "% do consumo total equivalente",
+      "ano": "2024",
+      "fonte": {
+        "nome": "EPE, BEN 2025, tabela 2.19",
+        "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=54",
+        "lido_em": "2026-12-17",
+        "tipo": "oficial",
+        "como_li": "página aberta",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "não conferido",
+        "trecho": "Importação 12.819 mil m³; consumo total 68.761 mil m³."
+      },
+      "obs": "Razão 12.819/68.761 × 100, arredondada a uma casa. A razão mede volumes equivalentes, não rastreia a origem de cada litro consumido. O BEN e a ANP publicam volumes de importação diferentes; não misture os denominadores."
+    },
+    {
+      "id": "brasil-cargas-rodovia",
+      "missao": "petroleo-5",
+      "frase": "O transporte rodoviário representava 61,1% da matriz de cargas brasileira em 2015.",
+      "valor": 61.1,
+      "unidade": "% da matriz de transporte de cargas",
+      "ano": "2015",
+      "fonte": {
+        "nome": "IBGE, Brasil em Números 2016, gráfico 15.1 (CNT, dez/2015)",
+        "url": "https://www.ibge.gov.br/biblioteca/visualizacao/periodicos/2/bn_2016_n24_art16.pdf#page=14",
+        "lido_em": "2026-12-17",
+        "tipo": "oficial",
+        "como_li": "página aberta",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "trecho": "Rodoviário: 61,1%."
+      },
+      "obs": "Retrato histórico da matriz CNT reproduzida pelo IBGE, não uma estimativa atual nem participação do diesel no custo de transporte."
+    },
+    {
+      "id": "ipca-alimentacao",
+      "missao": "petroleo-5",
+      "frase": "Alimentação e bebidas pesavam 21,27% no IPCA de agosto de 2024.",
+      "valor": 21.27,
+      "unidade": "% do IPCA",
+      "ano": "2024",
+      "fonte": {
+        "nome": "IBGE, SIDRA, tabela 7060, peso mensal de agosto de 2024",
+        "url": "https://api.sidra.ibge.gov.br/values/t/7060/n1/1/v/66/p/202408/c315/7170,7656/d/v66%202",
+        "lido_em": "2026-12-17",
+        "tipo": "oficial",
+        "como_li": "página aberta",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "trecho": "Categoria 7170: 21,27%."
+      },
+      "obs": "Grupo alimentação e bebidas, Brasil; é o peso no índice naquele mês, não uma previsão de alta."
+    },
+    {
+      "id": "ipca-combustiveis",
+      "missao": "petroleo-5",
+      "frase": "Os combustíveis de veículos pesavam 6,22% no IPCA de agosto de 2024.",
+      "valor": 6.22,
+      "unidade": "% do IPCA",
+      "ano": "2024",
+      "fonte": {
+        "nome": "IBGE, SIDRA, tabela 7060, peso mensal de agosto de 2024",
+        "url": "https://api.sidra.ibge.gov.br/values/t/7060/n1/1/v/66/p/202408/c315/7170,7656/d/v66%202",
+        "lido_em": "2026-12-17",
+        "tipo": "oficial",
+        "como_li": "página aberta",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "trecho": "Categoria 7656: 6,22%."
+      },
+      "obs": "Item combustíveis de veículos; não inclui combustíveis domésticos ou energia elétrica."
+    },
+    {
+      "id": "conversao-volume",
+      "missao": "petroleo-5",
+      "frase": "Um metro cúbico de líquido equivale a aproximadamente 6,2898 barris de petróleo em unidade de volume.",
+      "valor": 6.2898,
+      "unidade": "barris/m³",
+      "ano": "2024",
+      "fonte": {
+        "nome": "ANP, Metodologia de cálculo do preço de referência de petróleo, julho de 2024",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/royalties-e-outras-participacoes/arq-royalties/prp/mc/2024/metodologia-calculo-petroleo-07.pdf#page=2",
+        "lido_em": "2026-12-17",
+        "tipo": "oficial",
+        "como_li": "página aberta",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "trecho": "Constante de conversão volumétrica: 6,2898."
+      },
+      "obs": "Conversão de volume, não equivalência energética."
+    }
+  ],
+  "rotas": []
+}
