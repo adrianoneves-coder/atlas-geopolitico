@@ -200,7 +200,7 @@ O dono reabriu o laboratório depois da A-102 e disse, em 2026-12-18: "ainda tá
 - [x] Na onda, o nome "Ormuz" não fica mais debaixo do selo "Simulação".
 - [x] As páginas do laboratório carregam CSS e JavaScript com a versão no endereço e mostram "versão 2026-12-18b" (no tocador, só na tela inicial).
 - [x] Em 360 e 1280 px, sem rolagem nova, console sem erros, 60 quadros por segundo no computador nas cinco.
-- [ ] Cores certas no Samsung Internet com tema escuro: só o dono confirma, no aparelho.
+- [x] Cores certas no Samsung Internet com tema escuro: o dono confirmou no aparelho em 2026-12-18 ("Ficou certo", à pergunta sobre as animações com a versão 2026-12-18b no alto).
 - **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/128
 - **Resumo:** As cinco animações passam a ser desenhadas do jeito que o navegador da Samsung não repinta, e cada página do laboratório mostra qual versão abriu.
 - **Como testar:** Abrir https://adrianoneves-coder.github.io/atlas-geopolitico/lab/ no celular, tocar em "Protótipos de animação" e conferir no alto "versão 2026-12-18b"; abrir a onda, o fluxo e os navios e olhar a terra escura e os nomes legíveis.
