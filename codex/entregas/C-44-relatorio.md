@@ -22,7 +22,7 @@ Pesquisa em 17/12/2026, horário de Brasília. Dados do contorno detalhado já n
 | IPEA, nota 9 (recorte do Itamaraty) | 0 | 0 | 1 |
 | MAPA e MRE, notícia do Azerbaijão | 0 | 0 | 1 |
 | MCTI, referência ao estreito | 0 | 1 | 0 |
-| MME, relatório de estoques de combustíveis | 0 | 7 | 0 |
+| MME, relatório de estoques de combustíveis, p. 26 do PDF (folha 18), texto corrido | 0 | 2 | 0 |
 | Ministério da Agricultura, nomes de territórios do Caribe | 2 | 0 | 0 |
 | Ministério da Defesa, missões de paz | 0 | 0 | 1 |
 | Ministério do Esporte, notícia de Macau | 0 | 1 | 0 |
@@ -31,9 +31,9 @@ Pesquisa em 17/12/2026, horário de Brasília. Dados do contorno detalhado já n
 | Secretaria de Planejamento do RS, nota técnica | 0 | 1 | 0 |
 | Tratado da Antártida, art. IV, Itamaraty | 1 | 0 | 1 |
 | Universidade de Pernambuco, mapa de passagens | 0 | 4 | 0 |
-| Wikidata | 28 | 21 | 0 |
+| Wikidata | 28 | 26 | 0 |
 
-Entre as três listas, 49 nomes vieram somente do Wikidata. Em 19 registros, o Wikidata publica apenas a variante genérica pt, identificada como tal. A API retornou 429 em uma consulta complementar; não houve tentativa de contornar o limite. O único item que depende de trecho de busca é a composição do Golfo da Guiné (o Ministério de Gana não abriu). Os demais nomes e coordenadas foram lidos em páginas abertas ou nas respostas das APIs de dados.
+Entre as três listas, 54 nomes vieram somente do Wikidata. Em 19 registros, o Wikidata publica apenas a variante genérica pt, identificada como tal. A API retornou 429 em uma consulta complementar; não houve tentativa de contornar o limite. O único item que depende de trecho de busca é a composição do Golfo da Guiné (o Ministério de Gana não abriu). Os demais nomes e coordenadas foram lidos em páginas abertas ou nas respostas das APIs de dados.
 
 ### Diferenças de nome no Atlas
 
@@ -110,6 +110,7 @@ As divergências seguem a prioridade do IBGE. A forma breve alternativa, quando 
 - O ponto P625 foi preferido. O Bósforo caía em terra no contorno e foi deslocado para um ponto em água, preservando a coordenada original. Para o Ártico foi usada a segunda coordenada publicada, fora do polo. Foram verificadas interseções com os polígonos de terra, com normalização de longitude no antimeridiano.
 - Suez e Panamá são canais artificiais que o contorno administrativo 50m não recorta. Mantêm a posição P625, identificada como não verificável como água nessa malha. A integração deve decidir como exibir esses dois pontos.
 - As caixas vêm da extensão dos polígonos Natural Earth. São aproximadas, podem incluir terra e, no antimeridiano, são conservadoras. Para Ormuz, Suez, Panamá e Bering não se encontrou polígono específico: a caixa é uma janela editorial centrada no ponto (±0,5°), sem pretensão de medir a extensão.
+- A revisão das referências identificou que o texto corrido do MME confirma Golfo Pérsico e Mar Negro na folha 18, página 26 do PDF. Mar Mediterrâneo, Mar Vermelho, Mar Arábico, Golfo de Omã e Mar Cáspio foram redirecionados aos respectivos rótulos pt-BR do Wikidata (Q4918, Q23406, Q58705, Q79948 e Q5484), lidos na consulta de dados estruturados.
 - Golfo Pérsico é a forma do MME. O Itamaraty também registra Golfo Arábico em publicação para os Emirados; a variante é usada em países árabes. O jogo usa Golfo Pérsico.
 - Cabo da Boa Esperança, o oitavo gargalo do manual, é um cabo terrestre e não pertence a nenhuma classe de água solicitada. Manual do Atlas: 18,6° E, 34,6° S. [Wikidata Q4092](https://www.wikidata.org/wiki/Q4092), lido em 17/12/2026: Cabo da Boa Esperança, 18°28′19″ E, 34°21′29″ S. Segue no manual do Atlas.
 

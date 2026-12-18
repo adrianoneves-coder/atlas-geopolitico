@@ -85,9 +85,9 @@
       "uso_comercial": "Condições de reutilização comercial específicas não confirmadas; citada apenas informação factual."
     },
     "mme": {
-      "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/publicacoes-1/sistema-nacional-de-estoques-de-combustiveis-sinec/relatorio-final-gtp-sinec-2016.pdf#page=27",
+      "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/publicacoes-1/sistema-nacional-de-estoques-de-combustiveis-sinec/relatorio-final-gtp-sinec-2016.pdf#page=26",
       "lido_em": "2026-12-17",
-      "tipo": "MME, relatório de estoques de combustíveis",
+      "tipo": "MME, relatório de estoques de combustíveis, p. 26 do PDF (folha 18), texto corrido",
       "uso_comercial": "Condições de reutilização comercial específicas não confirmadas; citada apenas informação factual."
     },
     "golfo_arabico": {
@@ -6116,7 +6116,7 @@
     },
     {
       "nome": "Mar Mediterrâneo",
-      "fonte_nome": "mme",
+      "fonte_nome": "Q4918",
       "classe": "mar",
       "ponto": [
         17,
@@ -6138,11 +6138,11 @@
       "origem_caixa": "marine",
       "ponto_atlas": null,
       "curto": null,
-      "obs": "Sem ponto correspondente no manual do Atlas.; Forma curta dispensada (até 16 caracteres)."
+      "obs": "Sem ponto correspondente no manual do Atlas.; Forma curta dispensada (até 16 caracteres). Nome confirmado no rótulo pt-BR do mesmo item Wikidata utilizado para P625; o texto do MME não confirmou a grafia."
     },
     {
       "nome": "Mar Vermelho",
-      "fonte_nome": "mme",
+      "fonte_nome": "Q23406",
       "classe": "mar",
       "ponto": [
         38,
@@ -6164,11 +6164,11 @@
       "origem_caixa": "marine",
       "ponto_atlas": null,
       "curto": null,
-      "obs": "Sem ponto correspondente no manual do Atlas.; Forma curta dispensada (até 16 caracteres)."
+      "obs": "Sem ponto correspondente no manual do Atlas.; Forma curta dispensada (até 16 caracteres). Nome confirmado no rótulo pt-BR do mesmo item Wikidata utilizado para P625; o texto do MME não confirmou a grafia."
     },
     {
       "nome": "Mar Arábico",
-      "fonte_nome": "mme",
+      "fonte_nome": "Q58705",
       "classe": "mar",
       "ponto": [
         64,
@@ -6190,7 +6190,7 @@
       "origem_caixa": "marine",
       "ponto_atlas": null,
       "curto": null,
-      "obs": "Sem ponto correspondente no manual do Atlas.; Forma curta dispensada (até 16 caracteres)."
+      "obs": "Sem ponto correspondente no manual do Atlas.; Forma curta dispensada (até 16 caracteres). Nome confirmado no rótulo pt-BR do mesmo item Wikidata utilizado para P625; o texto do MME não confirmou a grafia."
     },
     {
       "nome": "Golfo Pérsico",
@@ -6216,11 +6216,11 @@
       "origem_caixa": "marine",
       "ponto_atlas": null,
       "curto": null,
-      "obs": "Alguns países árabes usam Golfo Arábico; o relatório MME e o jogo usam Golfo Pérsico. A referência do Itamaraty para EAU usa Golfo Arábico (golfo_arabico).; Sem ponto correspondente no manual do Atlas.; Forma curta dispensada (até 16 caracteres). Uso árabe da variante também documentado na Revista Marítima Brasileira (https://hemeroteca-pdf.bn.gov.br/008567/per008567_1987_00222.pdf#page=146; lido em 17/12/2026)."
+      "obs": "Alguns países árabes usam Golfo Arábico; o relatório MME e o jogo usam Golfo Pérsico. A referência do Itamaraty para EAU usa Golfo Arábico (golfo_arabico).; Sem ponto correspondente no manual do Atlas.; Forma curta dispensada (até 16 caracteres). Uso árabe da variante também documentado na Revista Marítima Brasileira (https://hemeroteca-pdf.bn.gov.br/008567/per008567_1987_00222.pdf#page=146; lido em 17/12/2026). O nome consta no texto corrido da folha 18 (p. 26 do PDF do MME)."
     },
     {
       "nome": "Golfo de Omã",
-      "fonte_nome": "mme",
+      "fonte_nome": "Q79948",
       "classe": "golfo",
       "ponto": [
         58,
@@ -6242,7 +6242,7 @@
       "origem_caixa": "marine",
       "ponto_atlas": null,
       "curto": null,
-      "obs": "Sem ponto correspondente no manual do Atlas.; Forma curta dispensada (até 16 caracteres)."
+      "obs": "Sem ponto correspondente no manual do Atlas.; Forma curta dispensada (até 16 caracteres). Nome confirmado no rótulo pt-BR do mesmo item Wikidata utilizado para P625; o texto do MME não confirmou a grafia."
     },
     {
       "nome": "Golfo de Áden",
@@ -6294,11 +6294,11 @@
       "origem_caixa": "marine",
       "ponto_atlas": null,
       "curto": null,
-      "obs": "Sem ponto correspondente no manual do Atlas.; Forma curta dispensada (até 16 caracteres)."
+      "obs": "Sem ponto correspondente no manual do Atlas.; Forma curta dispensada (até 16 caracteres). O nome consta no texto corrido da folha 18 (p. 26 do PDF do MME)."
     },
     {
       "nome": "Mar Cáspio",
-      "fonte_nome": "mme",
+      "fonte_nome": "Q5484",
       "classe": "mar",
       "ponto": [
         50.5,
@@ -6320,7 +6320,7 @@
       "origem_caixa": "marine",
       "ponto_atlas": null,
       "curto": null,
-      "obs": "Sem ponto correspondente no manual do Atlas.; Forma curta dispensada (até 16 caracteres)."
+      "obs": "Sem ponto correspondente no manual do Atlas.; Forma curta dispensada (até 16 caracteres). Nome confirmado no rótulo pt-BR do mesmo item Wikidata utilizado para P625; o texto do MME não confirmou a grafia."
     },
     {
       "nome": "Mar do Sul da China",
