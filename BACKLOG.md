@@ -57,7 +57,7 @@ O que o dono joga no momento 3 do plano: uma lição curta de 90 segundos e a ab
 - [x] Depende de A-97 na main (PR 115 mesclado em 2026-12-16).
 - [x] Depende de C-41 na main, com o roteiro aprovado pelo dono (momento 1): PR 119 mesclado em 2026-12-18.
 - [ ] A arte da Lia e as expressões do Rumo escolhidas pelo dono estão na main (C-47 entrega os três traços; a arte final vem depois da escolha).
-- [ ] O plano visual da C-46, com as imagens que o dono escolher, está na main: a lição não pode ser só mapa (retorno de 2026-12-18). O plano entrou na main em 2026-12-18 (PR 127). O dono autorizou o download ("Pode baixar") e as sete imagens de nota mais alta entraram em `atlas/lab/unidade/img/` (A-104, PR 129); falta o tocador mostrá-las.
+- [ ] O plano visual da C-46, com as imagens que o dono escolher, está na main: a lição não pode ser só mapa (retorno de 2026-12-18). O plano entrou na main em 2026-12-18 (PR 127). O dono autorizou o download ("Pode baixar") e as sete imagens de nota mais alta entraram em `atlas/lab/unidade/img/` (A-104, PR 129), e o tocador já sabe mostrá-las (A-105, PR 130, amostra em `?u=ormuz-fotos&parte=fotos`). Falta montar a lição na ordem do roteiro, com as fotos nas telas dela.
 - [ ] A lição e a abertura da cena seguem o roteiro aprovado, tela por tela.
 - [ ] Som de acerto e de erro, com botão de silenciar.
 - [ ] Funciona em 375 px e em 1280 px, com o console sem erros.
@@ -190,6 +190,20 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-105 · Tocador: fotos reais com legenda e crédito
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+- **Feito por:** Opus 5.5 (`dev-m`); zoom da foto e unidade de amostra, Fable 5.2 (orquestradora); revisão Sonnet 5.5 (`revisor`). PR 130 mesclado em 2026-12-18 (só mexe em `atlas/lab/`).
+O dono pediu a amostra em 2026-12-18 ("Faz a amostra"). Campo novo `imagem` na tela (`id`, `quando` "antes" ou "depois", `foco` e `zoom`): a foto é desenhada em canvas por cima do mapa, com legenda e botão de crédito que abre autor, licença, página de origem e alteração. Amostra `unidade/?u=ormuz-fotos&parte=fotos`: sete telas do roteiro aprovado, uma por foto, fora da ordem da lição.
+- [x] As sete telas tocam até o fim, com a foto certa no momento certo.
+- [x] Legenda e crédito sobre a foto; a folha mostra crédito completo, licença com link, página de origem e alteração.
+- [x] Tela errada não mostra a foto que entra depois da resposta; imagem que não carrega deixa a tela só com o mapa.
+- [x] A foto do posto foi aproximada (`zoom` 1,45) para a placa com os preços de 2011 ficar de fora.
+- [x] O roteiro aprovado (`codex/entregas/C-41-quadros.json`, 54 telas) valida no tocador: `fatos.json` regenerado com os fatos da C-41.
+- [x] A amostra antiga toca como antes; 375 px e 1280 px sem rolagem horizontal; console sem erros; validador e `check-data` passam.
+- [ ] Cores e fotos certas no Samsung Internet com tema escuro: falta o dono abrir no aparelho (versão 2026-12-18c).
+- Não testado: leitor de tela, movimento reduzido, fluidez no celular.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/130
 
 ### A-104 · Imagens reais da unidade de Ormuz
 - **Porte:** P · **Modelo:** Fable 5.2 · **Meta:** Jogo 2
