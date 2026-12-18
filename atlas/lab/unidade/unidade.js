@@ -76,7 +76,8 @@
       if (!topo || !window.LabMapa || !window.topojson) throw new Error('sem contorno');
       // os rótulos do mapa não cobrem o que é HTML por cima dele: selo, "Fonte", botões do comparar, rascunho
       const evitar = () => document.querySelectorAll('#mapa-fichas > *, #mapa-controles > *, #mapa-rascunho:not([hidden])');
-      mapa = window.LabMapa.criar($('mapa'), topo, dados.paises, { evitar });
+      // a descrição para o leitor de tela vira o nome acessível do desenho do mapa (canvas)
+      mapa = window.LabMapa.criar($('mapa'), topo, dados.paises, { evitar, descricao: $('mapa-descricao') });
       mapaOk = true;
     } catch {
       mapa = SEM_MAPA;
