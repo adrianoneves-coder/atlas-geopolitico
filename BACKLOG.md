@@ -110,7 +110,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 ## Ideias
 
-- **Laboratório: levar um movimento dos protótipos para o tocador** (C-42, 2026-12-17). O Codex e a orquestradora sugerem começar pela fila de navios: o tocador aceitaria, numa rota, a posição da passagem e um estado aberto ou fechado, e mostraria a fila ao fechar. O dono testou no Android em 2026-12-18: gostou das animações no computador, mas no Samsung Internet elas saem com as cores erradas por serem SVG. O movimento entra no tocador já em canvas (o mapa do tocador é canvas desde a A-102); falta ele dizer quais movimentos quer. Porte M.
+- **Laboratório: levar um movimento dos protótipos para o tocador** (C-42, 2026-12-17). O Codex e a orquestradora sugerem começar pela fila de navios: o tocador aceitaria, numa rota, a posição da passagem e um estado aberto ou fechado, e mostraria a fila ao fechar. O dono testou no Android em 2026-12-18: gostou das animações no computador, mas no Samsung Internet elas saíam com as cores erradas por serem SVG, o que a A-103 trocou por canvas. Falta ele confirmar no aparelho e dizer quais movimentos quer no tocador. Porte M.
 - **Laboratório: nome de mar não pode cair em terra** (visto na A-100, 2026-12-16). Na tela do estreito fechado, a rota ocupa a água e a colocação empurra "Golfo Pérsico" para cima do litoral da Arábia Saudita. Com o contorno detalhado isso aparece mais. Rótulo do tipo `mar` deveria ficar centrado no ponto ou sumir, em vez de ser deslocado. Porte P.
 - **Retorno do dono depois de jogar no celular, com a missão modelo já no ar** (chat, 2026-12-16; os três prints são da missão 2 da trilha, no formato antigo). O que ele disse: escolher as rotas é ruim ("n sei se isso é divertido"), embora ver as rotas no mapa seja interessante; "achei as perguntas muito idiotas" (exemplo dele: qual país produz mais petróleo entre 22 opções); muito texto, e quem fala deveria ser personagem do jogo, talvez com mais personagens; falta uma tela inicial para escolher entre trilha e país do dia; "só texto e o mapa ali atrás" não serve, faltam estímulos visuais e motion design moderno; falta um fio de ensino ("eu só recebia um monte de informação aleatória, poucas inferências"); a referência é o Duolingo ("gameficação insana"); a orquestradora pede poucos insumos a ele (livros, referências) e usa pouco o Codex, que poderia gerar personagens e melhorar as animações. Pedido dele: repensar e levantar possibilidades antes de continuar.
 - **Retorno do dono depois de jogar a etapa 1** (chat, 2026-12-16). Ele não gostou do resultado: "eu quero que nosso jogo faça ou pelo menos deixe a sensação que a pessoa tá conhecendo o mundo sem sair de casa". As ideias abaixo, até "Central de Projetos", saíram dessa conversa e esperam a definição da próxima meta.
@@ -190,6 +190,23 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-103 · Laboratório: animações desenhadas em canvas e versão nos arquivos
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+O dono reabriu o laboratório depois da A-102 e disse, em 2026-12-18: "ainda tá do mesmo jeito, da mesma tela que eu mandei". As telas que ele tinha mandado são das páginas de animação, que ainda desenhavam em SVG, e o site deixa o navegador guardar os arquivos por dez minutos ou mais sem nada dizer qual versão abriu.
+- [x] Nas cinco páginas de animação todo o desenho sai de canvas; nenhum SVG nas páginas.
+- [x] No Chrome cada animação fica igual à de antes (comparadas com a versão publicada, no fim e no meio do movimento).
+- [x] Medição de quadros por segundo, textos de estado, "De novo" e a lista de passos da onda continuam funcionando.
+- [x] Na onda, o nome "Ormuz" não fica mais debaixo do selo "Simulação".
+- [x] As páginas do laboratório carregam CSS e JavaScript com a versão no endereço e mostram "versão 2026-12-18b" (no tocador, só na tela inicial).
+- [x] Em 360 e 1280 px, sem rolagem nova, console sem erros, 60 quadros por segundo no computador nas cinco.
+- [ ] Cores certas no Samsung Internet com tema escuro: só o dono confirma, no aparelho.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/128
+- **Resumo:** As cinco animações passam a ser desenhadas do jeito que o navegador da Samsung não repinta, e cada página do laboratório mostra qual versão abriu.
+- **Como testar:** Abrir https://adrianoneves-coder.github.io/atlas-geopolitico/lab/ no celular, tocar em "Protótipos de animação" e conferir no alto "versão 2026-12-18b"; abrir a onda, o fluxo e os navios e olhar a terra escura e os nomes legíveis.
+- **Feito por:** Claude Opus 5.5 (dev-m); a orquestradora (Claude Fable 5.2) refez a pintura da terra, que deixava a onda em 41 quadros por segundo, e moveu o texto de versão para o alto; revisão de Claude Sonnet 5.5 (revisor), sem defeito que impeça.
+- **Não testado:** o Samsung Internet e a fluidez no celular; movimento reduzido no navegador. Os botões principais têm letra escura sobre fundo claro em HTML, caso que o teste de cores não cobriu.
+- **Mesclado:** PR 128 em 2026-12-18 pela orquestradora, sem esperar o dono, porque só mexe em `atlas/lab/` (regra "Laboratório" do plano aprovado).
 
 ### A-102 · Laboratório: mapa do tocador desenhado em canvas
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
