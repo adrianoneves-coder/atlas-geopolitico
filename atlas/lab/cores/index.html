@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>Teste de cores · Laboratório do Atlas</title>
+  <link rel="icon" href="../../img/icone-32.png">
+  <style>
+    :root { color-scheme: dark; --bg: #05070c; --panel: #0d111a; --interno: #182334; --contorno: #7288a4; --text: #f0efec; --muted: #aab6c8; --accent: #74b9ff; --foco: #ffe09a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 14px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 520px; margin: 0 auto; padding: 8px 12px; }
+    a.voltar { display: inline-block; color: var(--accent); font-size: 13px; text-decoration: none; }
+    h1 { font-size: 18px; margin: 2px 0 2px; }
+    p { margin: 0 0 6px; color: var(--muted); font-size: 12px; }
+    .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; margin-top: 6px; }
+    .etiqueta { font-size: 13px; font-weight: 700; color: var(--text); margin: 0 0 2px; line-height: 1.2; }
+    .etiqueta b { color: var(--foco); font-size: 15px; }
+    .quadro { position: relative; aspect-ratio: 16 / 10; background: #0a1220; border: 1px solid var(--contorno); border-radius: 6px; overflow: hidden; }
+    .quadro svg, .quadro canvas, .quadro img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .terra { fill: #182334; stroke: #5a5850; stroke-width: 0.7; }
+    .rota { fill: none; stroke: #74b9ff; stroke-width: 2.5; }
+    .ponto { fill: #74b9ff; stroke: #0a1220; stroke-width: 2; }
+    .rotulo { fill: #f0efec; font: 700 16px system-ui, -apple-system, "Segoe UI", sans-serif; stroke: #0a1220; stroke-width: 4; paint-order: stroke; stroke-linejoin: round; }
+    .somente-escuro, .somente-escuro svg { color-scheme: only dark; }
+    .nome-html { position: absolute; left: 51.25%; top: 39%; transform: translateY(-100%); color: #f0efec; font: 700 10px system-ui, -apple-system, "Segoe UI", sans-serif; background: rgba(10, 18, 32, 0.85); border-radius: 4px; padding: 0 4px; line-height: 1.2; white-space: nowrap; }
+    .diag { margin-top: 8px; padding: 6px 8px; background: var(--panel); border: 1px solid var(--contorno); border-radius: 6px; }
+    .diag p { color: var(--text); margin: 0; font-size: 12px; }
+    .legenda { margin-top: 6px; color: var(--text); font-size: 12px; }
+    #sonda { position: absolute; visibility: hidden; width: 1px; height: 1px; background-color: canvas; color-scheme: light; }
+    :focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="voltar" href="../">‹ Laboratório</a>
+    <h1>Teste de cores</h1>
+    <p>Abra no celular e mande uma captura desta tela inteira.</p>
+    <div class="grade" id="grade"></div>
+    <div class="diag">
+      <p id="diag-escuro">Escurecimento forçado: verificando…</p>
+      <p id="diag-nav">Navegador: verificando…</p>
+    </div>
+    <p class="legenda">Certo é: terra azul-escura, nome com letras claras e contorno escuro.</p>
+    <div id="sonda" aria-hidden="true"></div>
+  </main>
+  <script>
+    (function () {
+      var TERRA = '#182334', CONTORNO = '#5a5850', LINHA = '#74b9ff', OCEANO = '#0a1220', CLARO = '#f0efec';
+      var POLIGONO = '30,45 120,20 220,38 285,90 255,160 150,180 60,160 25,105';
+      var ROTA = 'M60 140 Q150 60 250 110';
+      var PONTO = { x: 152, y: 92 };
+      var TEXTO = { x: 164, y: 88 };
+
+      function degrade(id, cor) {
+        return '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">' +
+          '<stop offset="0" stop-color="' + cor + '"/><stop offset="1" stop-color="' + cor + '"/></linearGradient>';
+      }
+
+      // SVG com classes e cores sólidas (A, B).
+      function svgSolido() {
+        return '<svg viewBox="0 0 320 200" role="img" aria-label="Mapa de teste">' +
+          '<polygon class="terra" points="' + POLIGONO + '"/>' +
+          '<path class="rota" d="' + ROTA + '"/>' +
+          '<circle class="ponto" cx="' + PONTO.x + '" cy="' + PONTO.y + '" r="5"/>' +
+          '<text class="rotulo" x="' + TEXTO.x + '" y="' + TEXTO.y + '">Ormuz</text></svg>';
+      }
+
+      // SVG com degradês de uma cor só nas cores escuras (C, F).
+      function svgDegrade(prefixo, comNome) {
+        var t = prefixo + '-terra', p = prefixo + '-ponto', h = prefixo + '-halo';
+        var s = '<svg viewBox="0 0 320 200" role="img" aria-label="Mapa de teste"><defs>' +
+          degrade(t, TERRA) + degrade(p, OCEANO) + (comNome ? degrade(h, OCEANO) : '') + '</defs>' +
+          '<polygon fill="url(#' + t + ')" stroke="' + CONTORNO + '" stroke-width="0.7" points="' + POLIGONO + '"/>' +
+          '<path fill="none" stroke="' + LINHA + '" stroke-width="2.5" d="' + ROTA + '"/>' +
+          '<circle fill="' + LINHA + '" stroke="url(#' + p + ')" stroke-width="2" cx="' + PONTO.x + '" cy="' + PONTO.y + '" r="5"/>';
+        if (comNome) {
+          s += '<text x="' + TEXTO.x + '" y="' + TEXTO.y + '" fill="' + CLARO + '" stroke="url(#' + h + ')" stroke-width="4" ' +
+            'paint-order="stroke" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Ormuz</text>';
+        }
+        return s + '</svg>';
+      }
+
+      // SVG autossuficiente para a variante E.
+      function svgImagem() {
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">' +
+          '<polygon fill="' + TERRA + '" stroke="' + CONTORNO + '" stroke-width="0.7" points="' + POLIGONO + '"/>' +
+          '<path fill="none" stroke="' + LINHA + '" stroke-width="2.5" d="' + ROTA + '"/>' +
+          '<circle fill="' + LINHA + '" stroke="' + OCEANO + '" stroke-width="2" cx="' + PONTO.x + '" cy="' + PONTO.y + '" r="5"/>' +
+          '<text x="' + TEXTO.x + '" y="' + TEXTO.y + '" fill="' + CLARO + '" stroke="' + OCEANO + '" stroke-width="4" ' +
+          'paint-order="stroke" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Ormuz</text></svg>';
+      }
+
+      var variantes = [
+        { letra: 'A', nome: 'SVG de hoje', classe: '', html: svgSolido() },
+        { letra: 'B', nome: 'SVG só escuro', classe: 'somente-escuro', html: svgSolido() },
+        { letra: 'C', nome: 'SVG com degradê', classe: '', html: svgDegrade('gC', true) },
+        { letra: 'D', nome: 'Canvas', classe: '', html: '<canvas aria-label="Variante D"></canvas>' },
+        { letra: 'E', nome: 'SVG como imagem', classe: '', html: '<img alt="Variante E">' },
+        { letra: 'F', nome: 'Nome em HTML', classe: '', html: svgDegrade('gF', false) + '<span class="nome-html">Ormuz</span>' }
+      ];
+
+      var grade = document.getElementById('grade');
+      variantes.forEach(function (v) {
+        var cel = document.createElement('div');
+        cel.innerHTML = '<p class="etiqueta"><b>' + v.letra + '</b> · ' + v.nome + '</p>' +
+          '<div class="quadro ' + v.classe + '">' + v.html + '</div>';
+        grade.appendChild(cel);
+      });
+
+      // E: SVG como imagem.
+      var img = grade.querySelector('img');
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgImagem());
+
+      // D: canvas.
+      var canvas = grade.querySelector('canvas');
+      function desenhar() {
+        var dpr = window.devicePixelRatio || 1;
+        var r = canvas.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.round(r.width * dpr));
+        canvas.height = Math.max(1, Math.round(r.height * dpr));
+        var c = canvas.getContext('2d');
+        var k = canvas.width / 320;
+        c.setTransform(k, 0, 0, k, 0, 0);
+        c.clearRect(0, 0, 320, 200);
+        c.beginPath();
+        POLIGONO.split(' ').forEach(function (par, i) {
+          var xy = par.split(',');
+          if (i === 0) c.moveTo(+xy[0], +xy[1]); else c.lineTo(+xy[0], +xy[1]);
+        });
+        c.closePath();
+        c.fillStyle = TERRA; c.fill();
+        c.strokeStyle = CONTORNO; c.lineWidth = 0.7; c.stroke();
+        c.beginPath(); c.moveTo(60, 140); c.quadraticCurveTo(150, 60, 250, 110);
+        c.strokeStyle = LINHA; c.lineWidth = 2.5; c.stroke();
+        c.beginPath(); c.arc(PONTO.x, PONTO.y, 5, 0, Math.PI * 2);
+        c.fillStyle = LINHA; c.fill();
+        c.strokeStyle = OCEANO; c.lineWidth = 2; c.stroke();
+        c.font = '700 16px system-ui, sans-serif';
+        c.textBaseline = 'alphabetic';
+        c.lineJoin = 'round';
+        c.strokeStyle = OCEANO; c.lineWidth = 4;
+        c.strokeText('Ormuz', TEXTO.x, TEXTO.y);
+        c.fillStyle = CLARO;
+        c.fillText('Ormuz', TEXTO.x, TEXTO.y);
+      }
+      desenhar();
+      window.addEventListener('resize', desenhar);
+
+      // Diagnóstico: escurecimento forçado.
+      var sonda = document.getElementById('sonda');
+      var fundo = window.getComputedStyle(sonda).backgroundColor;
+      document.getElementById('diag-escuro').textContent =
+        'Escurecimento forçado: ' + (fundo !== 'rgb(255, 255, 255)' ? 'detectado' : 'sem sinal pelo estilo');
+
+      // Diagnóstico: navegador (só nome e versão principal).
+      var ua = navigator.userAgent || '';
+      var m, nav = 'não identificado';
+      if ((m = ua.match(/SamsungBrowser\/(\d+)/))) nav = 'Samsung Internet ' + m[1];
+      else if ((m = ua.match(/EdgA\/(\d+)/))) nav = 'Edge ' + m[1];
+      else if ((m = ua.match(/Firefox\/(\d+)/))) nav = 'Firefox ' + m[1];
+      else if ((m = ua.match(/Chrome\/(\d+)/))) nav = 'Chrome ' + m[1];
+      else if ((m = ua.match(/Version\/(\d+).*Safari/))) nav = 'Safari ' + m[1];
+      document.getElementById('diag-nav').textContent = 'Navegador: ' + nav;
+    })();
+  </script>
+</body>
+</html>
