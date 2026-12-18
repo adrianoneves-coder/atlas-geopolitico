@@ -1,0 +1,673 @@
+{
+  "lido_em": "2026-12-18",
+  "fonte_posicoes": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+  "lugares": [
+    {
+      "id": "suez",
+      "nome": "Canal de Suez",
+      "area": false,
+      "extraidos": [
+        "Suez"
+      ],
+      "textos": [
+        "Canal de Suez"
+      ],
+      "lat": 30.705,
+      "lng": 32.344166666667,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q899",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": {
+        "nome": "Suez",
+        "lat": 30.4,
+        "lng": 32.4,
+        "distancia_km": 34.3
+      },
+      "motivo_marcador": null
+    },
+    {
+      "id": "bab-el-mandeb",
+      "nome": "Bab el-Mandeb",
+      "area": false,
+      "extraidos": [
+        "Bab el-Mandeb"
+      ],
+      "textos": [],
+      "lat": 12.583333333333,
+      "lng": 43.333333333333,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q83318",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": {
+        "nome": "Bab el-Mandeb",
+        "lat": 12.6,
+        "lng": 43.4,
+        "distancia_km": 7.5
+      },
+      "motivo_marcador": null
+    },
+    {
+      "id": "ormuz",
+      "nome": "Estreito de Ormuz",
+      "area": false,
+      "extraidos": [
+        "Ormuz"
+      ],
+      "textos": [
+        "Ormuz",
+        "estreito de Ormuz"
+      ],
+      "lat": 26.6,
+      "lng": 56.5,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q79883",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": {
+        "nome": "Ormuz",
+        "lat": 26.5,
+        "lng": 56.4,
+        "distancia_km": 14.9
+      },
+      "motivo_marcador": null
+    },
+    {
+      "id": "malaca",
+      "nome": "Estreito de Malaca",
+      "area": false,
+      "extraidos": [
+        "Malaca"
+      ],
+      "textos": [
+        "Malaca",
+        "estreito de Malaca"
+      ],
+      "lat": 2.833,
+      "lng": 101.037,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q48359",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": {
+        "nome": "Malaca",
+        "lat": 2.5,
+        "lng": 101.3,
+        "distancia_km": 47.2
+      },
+      "motivo_marcador": null
+    },
+    {
+      "id": "bosforo",
+      "nome": "Bósforo",
+      "area": false,
+      "extraidos": [
+        "Bosforo"
+      ],
+      "textos": [],
+      "lat": 41.12,
+      "lng": 29.08,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q35958",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": {
+        "nome": "Bosforo",
+        "lat": 41.1,
+        "lng": 29.1,
+        "distancia_km": 2.8
+      },
+      "motivo_marcador": null
+    },
+    {
+      "id": "gibraltar",
+      "nome": "Estreito de Gibraltar",
+      "area": false,
+      "extraidos": [
+        "Gibraltar"
+      ],
+      "textos": [],
+      "lat": 35.97388888888889,
+      "lng": -5.516111111111111,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q36124",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": {
+        "nome": "Gibraltar",
+        "lat": 35.95,
+        "lng": -5.6,
+        "distancia_km": 8
+      },
+      "motivo_marcador": null
+    },
+    {
+      "id": "panama",
+      "nome": "Canal do Panamá",
+      "area": false,
+      "extraidos": [
+        "Panama"
+      ],
+      "textos": [],
+      "lat": 9.12,
+      "lng": -79.75,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q7350",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": {
+        "nome": "Panama",
+        "lat": 9.1,
+        "lng": -79.7,
+        "distancia_km": 5.9
+      },
+      "motivo_marcador": null
+    },
+    {
+      "id": "boa-esperanca",
+      "nome": "Cabo da Boa Esperança",
+      "area": false,
+      "extraidos": [
+        "Boa Esperanca"
+      ],
+      "textos": [
+        "cabo da Boa Esperança"
+      ],
+      "lat": -34.358055555556,
+      "lng": 18.471944444444,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q4092",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": {
+        "nome": "Boa Esperanca",
+        "lat": -34.6,
+        "lng": 18.6,
+        "distancia_km": 29.4
+      },
+      "motivo_marcador": null
+    },
+    {
+      "id": "golfo-persico",
+      "nome": "Golfo Pérsico",
+      "area": true,
+      "extraidos": [
+        "Golfo Pérsico"
+      ],
+      "textos": [
+        "Golfo Pérsico",
+        "Golfo"
+      ],
+      "lat": 26,
+      "lng": 52,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q34675",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "golfo-oma",
+      "nome": "Golfo de Omã",
+      "area": true,
+      "extraidos": [],
+      "textos": [
+        "golfo de Omã"
+      ],
+      "lat": 25,
+      "lng": 58,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q79948",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "mar-arabico",
+      "nome": "Mar Arábico",
+      "area": true,
+      "extraidos": [],
+      "textos": [
+        "mar Arábico"
+      ],
+      "lat": 16,
+      "lng": 64,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q58705",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "yanbu",
+      "nome": "Yanbu",
+      "area": false,
+      "extraidos": [],
+      "textos": [
+        "Yanbu"
+      ],
+      "lat": 24.089444444444446,
+      "lng": 38.06194444444444,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q466027",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "Q466027 traz posição de Yanbu; Q26198926 (cidade de Yanbu) não traz P625. Ponto urbano, sem precisão de terminal.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "fujairah",
+      "nome": "Fujairah",
+      "area": false,
+      "extraidos": [],
+      "textos": [
+        "Fujairah"
+      ],
+      "lat": 25.122222222222224,
+      "lng": 56.33444444444444,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q4045",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "Ponto da cidade, sem precisão de terminal.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "singapura",
+      "nome": "Singapura",
+      "area": true,
+      "extraidos": [],
+      "textos": [
+        "Singapura"
+      ],
+      "lat": 1.3,
+      "lng": 103.8,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q334",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "Incluída como cidade-estado e lugar urbano explicitamente pedido pela tarefa.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "canal-phillips",
+      "nome": "Canal Phillips",
+      "area": false,
+      "extraidos": [],
+      "textos": [
+        "canal Phillips"
+      ],
+      "lat": null,
+      "lng": null,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q11816200",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": "Wikidata apresenta dois P625 de mesma prioridade (1,08333 N; 103,7 E e 103,75 E), separados por cerca de 5,6 km. Escolha pendente.",
+      "obs": "Item Phillip Channel em inglês, estreito entre Indonésia e Singapura.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "sunda",
+      "nome": "Estreito de Sunda",
+      "area": false,
+      "extraidos": [],
+      "textos": [
+        "Sunda"
+      ],
+      "lat": -5.9702777777778,
+      "lng": 105.76972222222,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q192790",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "lombok",
+      "nome": "Estreito de Lombok",
+      "area": false,
+      "extraidos": [],
+      "textos": [
+        "Lombok"
+      ],
+      "lat": -8.5,
+      "lng": 115.83333333333,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q745025",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "mar-sul-china",
+      "nome": "Mar do Sul da China",
+      "area": true,
+      "extraidos": [],
+      "textos": [
+        "mar do Sul da China"
+      ],
+      "lat": 12,
+      "lng": 113,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q37660",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "costa-china",
+      "nome": "Costa da China no mar do Sul da China",
+      "area": true,
+      "extraidos": [
+        "costa da China, no mar do Sul da China"
+      ],
+      "textos": [
+        "costa da China"
+      ],
+      "lat": null,
+      "lng": null,
+      "fonte": {
+        "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Coast%20of%20China&language=en&format=json&limit=5",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbsearchentities"
+      },
+      "motivo_posicao": "Destino descreve um trecho costeiro sem porto ou ponto definido. Busca Wikidata por Coast of China não retornou item; o mar adjacente consta separadamente.",
+      "obs": "Não atribuir o centro do mar à costa.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "mar-vermelho",
+      "nome": "Mar Vermelho",
+      "area": true,
+      "extraidos": [],
+      "textos": [
+        "mar Vermelho"
+      ],
+      "lat": 22,
+      "lng": 38,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q23406",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "mediterraneo",
+      "nome": "Mar Mediterrâneo",
+      "area": true,
+      "extraidos": [],
+      "textos": [
+        "Mediterrâneo"
+      ],
+      "lat": 38,
+      "lng": 17,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q4918",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "golfo-aden",
+      "nome": "Golfo de Áden",
+      "area": true,
+      "extraidos": [],
+      "textos": [
+        "golfo de Áden"
+      ],
+      "lat": 12,
+      "lng": 48,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q41837",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "indico",
+      "nome": "Oceano Índico",
+      "area": true,
+      "extraidos": [],
+      "textos": [
+        "oceano Índico"
+      ],
+      "lat": -20,
+      "lng": 80,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q1239",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "atlantico",
+      "nome": "Oceano Atlântico",
+      "area": true,
+      "extraidos": [],
+      "textos": [
+        "Atlântico"
+      ],
+      "lat": 0,
+      "lng": -30,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q97",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "asia",
+      "nome": "Ásia",
+      "area": true,
+      "extraidos": [],
+      "textos": [
+        "Ásia"
+      ],
+      "lat": 35,
+      "lng": 108,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q48",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata. A declaração preferencial foi usada.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "leste-asia",
+      "nome": "Leste da Ásia",
+      "area": true,
+      "extraidos": [],
+      "textos": [
+        "leste da Ásia"
+      ],
+      "lat": 47.210277777777776,
+      "lng": 102.84777777777778,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q27231",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "europa",
+      "nome": "Europa",
+      "area": true,
+      "extraidos": [
+        "Europa, pelo Mediterrâneo",
+        "Europa, pelo Atlântico"
+      ],
+      "textos": [
+        "Europa"
+      ],
+      "lat": 53.5,
+      "lng": 15.5,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q46",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "Destino continental; rotas pelo Mediterrâneo e pelo Atlântico estão mapeadas também como lugares próprios. A declaração preferencial foi usada.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "africa",
+      "nome": "África",
+      "area": true,
+      "extraidos": [],
+      "textos": [
+        "África"
+      ],
+      "lat": 0,
+      "lng": 15,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q15",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "P625 do item, lida pela API do Wikidata. A declaração preferencial foi usada.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    },
+    {
+      "id": "sul-africa",
+      "nome": "Sul da África",
+      "area": true,
+      "extraidos": [],
+      "textos": [
+        "sul da África"
+      ],
+      "lat": -25.879105555556,
+      "lng": 23.097577777778,
+      "fonte": {
+        "url": "https://www.wikidata.org/wiki/Q27394",
+        "lido_em": "2026-12-18",
+        "licenca": "CC0",
+        "metodo": "API wbgetentities, propriedade P625"
+      },
+      "motivo_posicao": null,
+      "obs": "Ponto da região Southern Africa; para a passagem marítima concreta use o Cabo da Boa Esperança.",
+      "marcador_jogo": null,
+      "motivo_marcador": "Não consta em gargalos de manual.json."
+    }
+  ]
+}
