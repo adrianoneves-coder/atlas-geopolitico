@@ -1,0 +1,3173 @@
+{
+  "unidade": {
+    "id": "ormuz-brasil",
+    "pergunta": "Um estreito fecha do outro lado do mundo. Por que o diesel sobe no Brasil, se o Brasil exporta petróleo?",
+    "resposta_esperada": "A forte restrição em Ormuz reduziu a oferta. O petróleo ficou mais caro. Exportar bruto pode render mais, mas o Brasil importa parte do diesel. Cotação, câmbio e custos locais influenciam o posto. O diesel mais caro pode encarecer o transporte e pressionar o preço dos alimentos.",
+    "abertura": {
+      "fala": "Do Golfo Pérsico ao posto brasileiro, vamos seguir o petróleo e o diesel para entender o que mudou em 2026.",
+      "mapa": {
+        "lugar": "Brasil",
+        "mostra": "Rótulos de fundo: África, oceano Atlântico, oceano Índico, Golfo Pérsico. O Brasil aparece aceso e o Golfo Pérsico aparece do outro lado do mapa.",
+        "foco": [
+          "BR",
+          "Ormuz"
+        ],
+        "nomes": [
+          {
+            "texto": "África",
+            "em": [
+              20,
+              5
+            ],
+            "tipo": "regiao"
+          },
+          {
+            "texto": "oceano Atlântico",
+            "em": [
+              -22,
+              -12
+            ],
+            "tipo": "mar"
+          },
+          {
+            "texto": "oceano Índico",
+            "em": [
+              75,
+              -20
+            ],
+            "tipo": "mar"
+          },
+          {
+            "texto": "Golfo Pérsico",
+            "em": [
+              50.3,
+              27.6
+            ],
+            "tipo": "mar"
+          }
+        ],
+        "acender": [
+          "BR"
+        ],
+        "descricao": "Mapa do Brasil, do oceano Atlântico, da África e do Golfo Pérsico."
+      }
+    }
+  },
+  "cadeia": [
+    {
+      "n": 1,
+      "elo": "Ormuz é a única saída do Golfo Pérsico por mar.",
+      "fatos": [
+        "ormuz-saida-do-golfo",
+        "ormuz-dependencia"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 2,
+      "elo": "No primeiro semestre de 2025, cerca de um quarto do petróleo e derivados negociados por mar passou por ali. A Ásia recebeu 89% do bruto e condensado do estreito.",
+      "fatos": [
+        "ormuz-parte-do-petroleo",
+        "ormuz-destino-asia",
+        "ormuz-fluxo-2025"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 3,
+      "elo": "Os oleodutos saudita e emiradense desviam parte do petróleo bruto. Em 2026, mesmo com alternativas, o fluxo por Ormuz caiu fortemente.",
+      "fatos": [
+        "ormuz-duto-saudita",
+        "ormuz-duto-emirados",
+        "ormuz-abril-2026"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 4,
+      "elo": "O Brent à vista subiu no início da crise de 2026. A queda da oferta pressiona o preço quando a procura resiste.",
+      "fatos": [
+        "ormuz-quase-parou-2026",
+        "brent-fevereiro-2026",
+        "brent-marco-2026",
+        "abqaiq-brent-2019"
+      ],
+      "simulacao": {
+        "premissa": "Se a oferta disponível cai e a procura não recua na mesma medida, há pressão de alta. A intensidade depende das respostas do mercado. O exercício não estima a alta."
+      }
+    },
+    {
+      "n": 5,
+      "elo": "Vender o mesmo volume de petróleo bruto a um preço maior pode elevar a receita de exportação do Brasil.",
+      "fatos": [
+        "brasil-petroleo-asia-pacifico"
+      ],
+      "simulacao": {
+        "premissa": "Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+      }
+    },
+    {
+      "n": 6,
+      "elo": "O Brasil importa parte do diesel. A cotação externa e o câmbio influenciam o custo, e o diesel ficou mais caro nos postos em março de 2026.",
+      "fatos": [
+        "brasil-diesel-2025",
+        "diesel-cotacao-cambio-2026",
+        "diesel-s10-fevereiro-2026",
+        "diesel-s10-marco-2026",
+        "diesel-s10-composicao-2026"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 7,
+      "elo": "Diesel mais caro encarece a viagem de caminhão a diesel e pode pressionar o preço dos alimentos.",
+      "fatos": [
+        "brasil-carga-rodovia-2017",
+        "diesel-custo-indireto-2026"
+      ],
+      "simulacao": {
+        "premissa": "Mantidos a rota, a carga e os demais custos, diesel mais caro aumenta o custo de transportar em caminhão a diesel. O repasse ao alimento pode ser parcial ou demorar."
+      }
+    }
+  ],
+  "licoes": [
+    {
+      "id": "l1",
+      "titulo": "A saída do Golfo",
+      "objetivo": "Descubra por onde o petróleo sai e quem espera por ele.",
+      "elos": [
+        1,
+        2
+      ],
+      "disciplina": "geografia",
+      "duracao_segundos": 90,
+      "telas": [
+        {
+          "tipo": "tocar-no-mapa",
+          "quem": "rumo",
+          "fala": "O Golfo Pérsico se abre para o golfo de Omã por uma passagem estreita. Onde os dois se encontram?",
+          "acao": "Toque no ponto que liga os dois lados.",
+          "mapa": {
+            "lugar": "Omã",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, mar Vermelho, Irã, Omã. Três pontos sem nome. A resposta revela o nome da passagem entre os dois golfos.",
+            "foco": [
+              "Suez",
+              "Bab el-Mandeb",
+              "Ormuz"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "mar Vermelho",
+                "em": [
+                  38.3,
+                  20.5
+                ],
+                "tipo": "mar"
+              },
+              "IR",
+              "OM"
+            ],
+            "alvo": "Ormuz",
+            "candidatos": [
+              "Suez",
+              "Ormuz",
+              "Bab el-Mandeb"
+            ],
+            "descricao": "Três pontos sem nome entre o mar Vermelho e o golfo de Omã. Os dois golfos aparecem no mapa."
+          },
+          "opcoes": null,
+          "certa": null,
+          "se_errar": "Ache a abertura entre o Golfo Pérsico e o golfo de Omã.",
+          "descoberta": "Ormuz liga o Golfo Pérsico ao golfo de Omã, entre Irã e Omã.",
+          "fatos": [
+            "ormuz-saida-do-golfo"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "animacao",
+          "quem": "rumo",
+          "fala": "Este é o Golfo Pérsico. Vamos seguir um petroleiro para entender por onde a carga chega ao oceano.",
+          "acao": "Toque em “Seguir o navio”.",
+          "mapa": {
+            "lugar": "Kuwait",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, Kuwait, golfo de Omã, Irã. No toque, surge a rota do Kuwait até Ormuz e o estreito ganha nome.",
+            "foco": [
+              "KW",
+              "Ormuz",
+              "OM"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              "KW",
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              "IR"
+            ],
+            "depois": {
+              "marcar": [
+                "Ormuz"
+              ],
+              "rota": {
+                "pontos": [
+                  "KW",
+                  [
+                    48.6,
+                    29
+                  ],
+                  [
+                    49.6,
+                    28.6
+                  ],
+                  [
+                    51.3,
+                    27.4
+                  ],
+                  [
+                    53,
+                    26.6
+                  ],
+                  [
+                    55,
+                    26.1
+                  ],
+                  "Ormuz"
+                ],
+                "estilo": "cheia",
+                "animar": true
+              }
+            }
+          },
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Um petroleiro que sai do Kuwait pelo Golfo Pérsico cruza Ormuz para chegar ao oceano.",
+          "fatos": [
+            "ormuz-saida-do-golfo",
+            "ormuz-dependencia"
+          ],
+          "simulacao": null,
+          "botao": "Seguir o navio"
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Kuwait e Catar saem de portos diferentes. Em que trecho o problema de um navio também pode atrasar o outro?",
+          "acao": "Escolha uma resposta.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Irã, Omã. Ormuz marcado e os dois países acesos.",
+            "foco": [
+              "KW",
+              "Ormuz",
+              "OM"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              "IR",
+              "OM"
+            ],
+            "acender": [
+              "KW",
+              "QA"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "rota": {
+              "pontos": [
+                "KW",
+                [
+                  48.6,
+                  29
+                ],
+                [
+                  49.6,
+                  28.6
+                ],
+                [
+                  51.3,
+                  27.4
+                ],
+                [
+                  53,
+                  26.6
+                ],
+                [
+                  55,
+                  26.1
+                ],
+                "Ormuz"
+              ],
+              "estilo": "cheia",
+              "animar": true
+            }
+          },
+          "opcoes": [
+            "No canal de Suez, para qualquer destino",
+            "Na passagem por Ormuz",
+            "Na rota ao sul da Índia, para qualquer destino"
+          ],
+          "certa": 1,
+          "se_errar": "Acompanhe a saída dos dois portos antes de as rotas seguirem para destinos diferentes.",
+          "descoberta": "Kuwait e Catar dependem da mesma passagem marítima para chegar a outros oceanos.",
+          "fatos": [
+            "ormuz-dependencia",
+            "ormuz-saida-do-golfo"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "No primeiro semestre de 2025, de cada quatro barris de petróleo e derivados negociados por mar, quantos você acha que passavam por Ormuz?",
+          "acao": "Dê um palpite.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Irã, Omã. Depois do palpite, aparece a fatia do primeiro semestre de 2025.",
+            "foco": [
+              "KW",
+              "Ormuz",
+              "OM"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              "IR",
+              "OM"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "depois": {
+              "numero": {
+                "lugar": "Ormuz",
+                "valor": 25,
+                "sufixo": "%",
+                "fato": "ormuz-parte-do-petroleo"
+              }
+            }
+          },
+          "opcoes": [
+            "Cerca de um barril",
+            "Cerca de dois barris",
+            "Cerca de três barris"
+          ],
+          "certa": 0,
+          "se_errar": null,
+          "descoberta": "Cerca de 25% do petróleo e derivados negociados por mar cruzaram Ormuz no primeiro semestre de 2025.",
+          "fatos": [
+            "ormuz-parte-do-petroleo"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "escolha",
+          "quem": "lia",
+          "fala": "Se um navio seguir para a Europa e outro para a Ásia, como o mesmo bloqueio pode atrasar os dois?",
+          "acao": "Escolha uma resposta.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Irã, Omã. Ormuz marcado com o volume de comércio marítimo em 2025.",
+            "foco": [
+              "KW",
+              "Ormuz",
+              "OM"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              "IR",
+              "OM"
+            ],
+            "numero": {
+              "lugar": "Ormuz",
+              "valor": 25,
+              "sufixo": "%",
+              "fato": "ormuz-parte-do-petroleo"
+            }
+          },
+          "opcoes": [
+            "Um dos navios pode sempre trocar a saída para Suez",
+            "Os dois seguem juntos até o mercado de destino",
+            "Os dois precisam cruzar a saída antes de as rotas se separarem"
+          ],
+          "certa": 2,
+          "se_errar": "Pense no primeiro trecho, entre os portos do Golfo Pérsico e o mar aberto.",
+          "descoberta": "Cargas de vários países e destinos compartilham Ormuz antes de seguirem por rotas diferentes.",
+          "fatos": [
+            "ormuz-parte-do-petroleo",
+            "ormuz-dependencia"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "animacao",
+          "quem": "rumo",
+          "fala": "Siga uma rota ilustrativa do petróleo bruto de Ormuz até a Ásia.",
+          "acao": "Toque em “Abrir a rota”.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: mar Arábico, Ásia, Índia, Japão. O enquadramento abre para a Ásia. No toque, uma rota ilustrativa segue até Malaca.",
+            "foco": [
+              "Ormuz",
+              "IN",
+              "JP",
+              "PH"
+            ],
+            "nomes": [
+              {
+                "texto": "mar Arábico",
+                "em": [
+                  62,
+                  16
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Ásia",
+                "em": [
+                  90,
+                  30
+                ],
+                "tipo": "regiao"
+              },
+              "IN",
+              "JP"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "depois": {
+              "marcar": [
+                "Malaca"
+              ],
+              "rota": {
+                "pontos": [
+                  "Ormuz",
+                  [
+                    58.9,
+                    24.6
+                  ],
+                  [
+                    61,
+                    20
+                  ],
+                  [
+                    77,
+                    4
+                  ],
+                  [
+                    85,
+                    3
+                  ],
+                  [
+                    95,
+                    5.6
+                  ],
+                  "Malaca"
+                ],
+                "estilo": "cheia",
+                "animar": true
+              }
+            }
+          },
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "O mapa mostra como uma rota sai de Ormuz em direção ao estreito de Malaca.",
+          "fatos": [
+            "ormuz-destino-asia",
+            "malaca-origem-golfo"
+          ],
+          "simulacao": null,
+          "botao": "Abrir a rota"
+        },
+        {
+          "tipo": "escolha",
+          "quem": "lia",
+          "fala": "Imagine que as entregas pela rota mostrada diminuam. Quem precisa procurar mais petróleo em outras rotas?",
+          "acao": "Escolha uma resposta.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: mar Arábico, Ásia, Índia, Japão. A rota ilustrativa termina em Malaca. Índia e Japão aparecem como exemplos de destinos asiáticos.",
+            "foco": [
+              "Ormuz",
+              "IN",
+              "JP",
+              "PH"
+            ],
+            "nomes": [
+              {
+                "texto": "mar Arábico",
+                "em": [
+                  62,
+                  16
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Ásia",
+                "em": [
+                  90,
+                  30
+                ],
+                "tipo": "regiao"
+              },
+              "IN",
+              "JP"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "acender": [
+              "IN",
+              "JP"
+            ],
+            "rota": {
+              "pontos": [
+                "Ormuz",
+                [
+                  58.9,
+                  24.6
+                ],
+                [
+                  61,
+                  20
+                ],
+                [
+                  77,
+                  4
+                ],
+                [
+                  85,
+                  3
+                ],
+                [
+                  95,
+                  5.6
+                ],
+                "Malaca"
+              ],
+              "estilo": "cheia",
+              "animar": true
+            }
+          },
+          "opcoes": [
+            "Importadores do Atlântico, por comprarem de mais longe",
+            "Importadores asiáticos que recebem cargas de Ormuz",
+            "Importadores de todas as regiões em proporções parecidas"
+          ],
+          "certa": 1,
+          "se_errar": "Repare para que lado a rota cruza o oceano Índico.",
+          "descoberta": "A Ásia recebeu 89% do petróleo bruto e condensado que cruzou Ormuz no primeiro semestre de 2025.",
+          "fatos": [
+            "ormuz-destino-asia"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "ordenar",
+          "quem": "rumo",
+          "fala": "Monte a viagem do petróleo bruto do Kuwait para um comprador na Ásia.",
+          "acao": "Toque nas peças em ordem.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Ásia, Kuwait, Japão. O caminho já visto fica marcado até a entrada de Malaca.",
+            "foco": [
+              "KW",
+              "Ormuz",
+              "IN",
+              "JP"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Ásia",
+                "em": [
+                  90,
+                  30
+                ],
+                "tipo": "regiao"
+              },
+              "KW",
+              "JP"
+            ],
+            "marcar": [
+              "Ormuz",
+              "Malaca"
+            ],
+            "rota": [
+              {
+                "pontos": [
+                  "KW",
+                  [
+                    48.6,
+                    29
+                  ],
+                  [
+                    49.6,
+                    28.6
+                  ],
+                  [
+                    51.3,
+                    27.4
+                  ],
+                  [
+                    53,
+                    26.6
+                  ],
+                  [
+                    55,
+                    26.1
+                  ],
+                  "Ormuz"
+                ],
+                "estilo": "cheia",
+                "animar": true
+              },
+              {
+                "pontos": [
+                  "Ormuz",
+                  [
+                    58.9,
+                    24.6
+                  ],
+                  [
+                    61,
+                    20
+                  ],
+                  [
+                    77,
+                    4
+                  ],
+                  [
+                    85,
+                    3
+                  ],
+                  [
+                    95,
+                    5.6
+                  ],
+                  "Malaca"
+                ],
+                "estilo": "cheia",
+                "animar": true
+              }
+            ]
+          },
+          "opcoes": [
+            "Comprador na Ásia",
+            "Saída de Ormuz",
+            "Porto no Kuwait"
+          ],
+          "certa": [
+            2,
+            1,
+            0
+          ],
+          "se_errar": "Comece na costa do Golfo Pérsico e siga até a saída.",
+          "descoberta": "A rota liga produtores do Golfo Pérsico a compradores na Ásia por uma passagem compartilhada.",
+          "fatos": [
+            "ormuz-saida-do-golfo",
+            "ormuz-dependencia",
+            "ormuz-destino-asia"
+          ],
+          "simulacao": null,
+          "resumo": true
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "titulo": "Quando a passagem perdeu fluxo",
+      "objetivo": "Veja o que aconteceu em 2026 e quanto os desvios conseguiram cobrir.",
+      "elos": [
+        2,
+        3
+      ],
+      "disciplina": "história",
+      "duracao_segundos": 100,
+      "telas": [
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "As cargas do Golfo vão a destinos diferentes na Ásia. Que parte do trajeto faz um problema local afetar tantos compradores?",
+          "acao": "Escolha uma resposta.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: mar Arábico, Ásia, Índia, Japão. Ormuz está localizado entre os produtores do Golfo e os destinos na Ásia.",
+            "foco": [
+              "Ormuz",
+              "IN",
+              "JP",
+              "PH"
+            ],
+            "nomes": [
+              {
+                "texto": "mar Arábico",
+                "em": [
+                  62,
+                  16
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Ásia",
+                "em": [
+                  90,
+                  30
+                ],
+                "tipo": "regiao"
+              },
+              "IN",
+              "JP"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "acender": []
+          },
+          "opcoes": [
+            "A concentração de navios nos portos compradores",
+            "A saída que os produtores do Golfo compartilham",
+            "O trecho final de entrega em cada país comprador"
+          ],
+          "certa": 1,
+          "se_errar": "Volte ao ponto por onde passam as cargas antes de se espalharem pelos destinos.",
+          "descoberta": "A restrição atinge um ponto por onde passam cargas de vários produtores.",
+          "fatos": [
+            "ormuz-parte-do-petroleo",
+            "ormuz-destino-asia"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "comparar",
+          "quem": "lia",
+          "fala": "Compare o fluxo antes da guerra e no início de abril. Repare quanto ainda cruzava o estreito.",
+          "acao": "Alterne entre os dois estados.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Irã, Omã. Ormuz marcado. A comparação alterna os volumes sem sinal de fechamento total.",
+            "foco": [
+              "KW",
+              "Ormuz",
+              "OM"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              "IR",
+              "OM"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "estados": [
+              {
+                "rotulo": "Antes da crise",
+                "texto": "Fevereiro de 2026: mais de 20 milhões de barris por dia.",
+                "rota": {
+                  "pontos": [
+                    "KW",
+                    [
+                      48.6,
+                      29
+                    ],
+                    [
+                      49.6,
+                      28.6
+                    ],
+                    [
+                      51.3,
+                      27.4
+                    ],
+                    [
+                      53,
+                      26.6
+                    ],
+                    [
+                      55,
+                      26.1
+                    ],
+                    "Ormuz"
+                  ],
+                  "estilo": "cheia",
+                  "animar": true
+                }
+              },
+              {
+                "rotulo": "Abril: restrito",
+                "texto": "Início de abril de 2026: cerca de 3,8 milhões de barris por dia.",
+                "numero": {
+                  "lugar": "Ormuz",
+                  "valor": 3.8,
+                  "sufixo": " mi barris/dia",
+                  "fato": "ormuz-abril-2026"
+                }
+              }
+            ]
+          },
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Antes da crise, passavam mais de 20 milhões de barris por dia. No início de abril ainda cruzavam cerca de 3,8 milhões.",
+          "fatos": [
+            "ormuz-quase-parou-2026",
+            "ormuz-fevereiro-2026",
+            "ormuz-abril-2026"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "lia",
+          "fala": "A nota do governo fala em fechamento. Como essa descrição se encaixa na medição de abril?",
+          "acao": "Leia o fato e escolha a consequência.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Irã, Omã. Ormuz marcado e a média de passagem do início de abril em destaque.",
+            "foco": [
+              "KW",
+              "Ormuz",
+              "OM"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              "IR",
+              "OM"
+            ],
+            "numero": {
+              "lugar": "Ormuz",
+              "valor": 3.8,
+              "sufixo": " mi barris/dia",
+              "fato": "ormuz-abril-2026"
+            }
+          },
+          "opcoes": [
+            "Houve uma restrição severa e ainda passou algum petróleo",
+            "O trânsito estava normal, pois parte da carga ainda passava",
+            "A passagem zerou, e o número de abril descreve os oleodutos"
+          ],
+          "certa": 0,
+          "se_errar": "Compare a medição no próprio estreito antes da crise e no começo de abril.",
+          "descoberta": "O MME chamou a interrupção de fechamento do transporte de carga. A IEA ainda mediu passagem residual em Ormuz no início de abril.",
+          "fatos": [
+            "ormuz-fechamento-mme-2026",
+            "ormuz-abril-2026",
+            "ormuz-fevereiro-2026"
+          ],
+          "simulacao": null,
+          "quando": "Março de 2026",
+          "manchete": "O MME registrou o fechamento do transporte de carga em Ormuz."
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Compare o fluxo de novembro com o começo de abril e com o patamar de fevereiro. Em que ponto ficou a recuperação?",
+          "acao": "Escolha uma resposta.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Irã, Omã. Ormuz com o valor de novembro ao lado, comparável ao cartão anterior.",
+            "foco": [
+              "KW",
+              "Ormuz",
+              "OM"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              "IR",
+              "OM"
+            ],
+            "numero": {
+              "lugar": "Ormuz",
+              "valor": 11.8,
+              "sufixo": " mi barris/dia",
+              "fato": "ormuz-novembro-2026"
+            }
+          },
+          "opcoes": [
+            "O fluxo ficou perto do nível baixo de abril",
+            "O fluxo retomou o patamar de fevereiro",
+            "O fluxo aumentou em relação a abril e ficou abaixo de fevereiro"
+          ],
+          "certa": 2,
+          "se_errar": "Compare novembro primeiro com abril e depois com fevereiro.",
+          "descoberta": "O fluxo se recuperou parcialmente ao longo do ano, com forte restrição medida meses depois do início.",
+          "fatos": [
+            "ormuz-novembro-2026",
+            "ormuz-abril-2026",
+            "ormuz-fevereiro-2026"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "animacao",
+          "quem": "lia",
+          "fala": "Parte do petróleo bruto pode sair por terra. Veja onde ficam os países dos dois oleodutos.",
+          "acao": "Toque em “Ver os desvios”.",
+          "mapa": {
+            "lugar": "Arábia Saudita",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, mar Vermelho. Arábia Saudita e Emirados acendem ao toque. Ormuz segue marcado.",
+            "foco": [
+              "SA",
+              "AE",
+              "Ormuz"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "mar Vermelho",
+                "em": [
+                  38.3,
+                  20.5
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "depois": {
+              "acender": [
+                "SA",
+                "AE"
+              ]
+            }
+          },
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "O oleoduto saudita termina em Yanbu, no mar Vermelho. O emiradense termina em Fujairah, no golfo de Omã.",
+          "fatos": [
+            "ormuz-duto-saudita",
+            "ormuz-duto-emirados"
+          ],
+          "simulacao": null,
+          "botao": "Ver os desvios"
+        },
+        {
+          "tipo": "escolha",
+          "quem": "lia",
+          "fala": "Ormuz: 20,9 milhões de barris/dia no 1º semestre de 2025. Dutos: 5 e cerca de 1,8 milhão por dia. O que dá para concluir?",
+          "acao": "Escolha uma resposta.",
+          "mapa": {
+            "lugar": "Arábia Saudita",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, mar Vermelho, golfo de Omã. Arábia Saudita e Emirados acesos. A fala traz as capacidades de referência dos dois dutos.",
+            "foco": [
+              "SA",
+              "AE",
+              "Ormuz"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "mar Vermelho",
+                "em": [
+                  38.3,
+                  20.5
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "acender": [
+              "SA",
+              "AE"
+            ],
+            "numero": {
+              "lugar": "Ormuz",
+              "valor": 20.9,
+              "sufixo": " mi barris/dia",
+              "fato": "ormuz-fluxo-2025"
+            }
+          },
+          "opcoes": [
+            "Dá para desviar tudo, usando o fluxo residual de abril como referência",
+            "Os dutos podem ajudar com parte do bruto. A folga real exige outra conta",
+            "Toda a capacidade informada estaria disponível para receber a carga que antes passava pelo estreito"
+          ],
+          "certa": 1,
+          "se_errar": "Some as duas capacidades e compare com a rota antes da crise. Depois pense no uso que os dutos já tinham.",
+          "descoberta": "Mesmo somados, os dutos ficam abaixo da escala de Ormuz no primeiro semestre de 2025. A capacidade já ocupada reduz o espaço para desviar carga.",
+          "fatos": [
+            "ormuz-fluxo-2025",
+            "ormuz-duto-saudita",
+            "ormuz-duto-emirados"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "lia",
+          "fala": "Mesmo que um país distante compre também de outros fornecedores, por que uma restrição em Ormuz pode preocupar as Filipinas?",
+          "acao": "Leia o fato e escolha a consequência.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: mar Arábico, Ásia, Índia, Japão. Filipinas acesas e Ormuz marcado, com a Ásia em vista.",
+            "foco": [
+              "Ormuz",
+              "IN",
+              "JP",
+              "PH"
+            ],
+            "nomes": [
+              {
+                "texto": "mar Arábico",
+                "em": [
+                  62,
+                  16
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Ásia",
+                "em": [
+                  90,
+                  30
+                ],
+                "tipo": "regiao"
+              },
+              "IN",
+              "JP"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "acender": [
+              "PH"
+            ]
+          },
+          "opcoes": [
+            "A distância aumenta o custo de refinar petróleo nas Filipinas",
+            "A restrição expõe somente os compradores que contratam a carga diretamente com países do Golfo",
+            "Compradores disputam combustível em mercados ligados entre si"
+          ],
+          "certa": 2,
+          "se_errar": "Se um fornecedor atrasa, veja com quem os compradores passam a disputar as outras cargas.",
+          "descoberta": "O decreto filipino cita a restrição em Ormuz como risco ao abastecimento, mesmo a passagem ficando longe do país.",
+          "fatos": [
+            "filipinas-emergencia-2026",
+            "ormuz-destino-asia"
+          ],
+          "simulacao": null,
+          "quando": "24 de março de 2026",
+          "manchete": "As Filipinas decretaram emergência energética nacional."
+        },
+        {
+          "tipo": "ordenar",
+          "quem": "rumo",
+          "fala": "Ponha em ordem o que as lições mostraram, da passagem até a resposta de governo.",
+          "acao": "Toque nas peças em ordem.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: mar Arábico, Ásia, Índia, Japão. Ormuz e Filipinas em destaque.",
+            "foco": [
+              "Ormuz",
+              "IN",
+              "JP",
+              "PH"
+            ],
+            "nomes": [
+              {
+                "texto": "mar Arábico",
+                "em": [
+                  62,
+                  16
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Ásia",
+                "em": [
+                  90,
+                  30
+                ],
+                "tipo": "regiao"
+              },
+              "IN",
+              "JP"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "acender": [
+              "PH"
+            ]
+          },
+          "opcoes": [
+            "Risco ao abastecimento",
+            "Emergência energética nas Filipinas",
+            "Tráfego cai em Ormuz"
+          ],
+          "certa": [
+            2,
+            0,
+            1
+          ],
+          "se_errar": "Comece pelo que mudou na rota antes da resposta do governo.",
+          "descoberta": "Uma restrição em rota compartilhada pode levar países importadores a agir sobre o abastecimento.",
+          "fatos": [
+            "ormuz-quase-parou-2026",
+            "filipinas-emergencia-2026"
+          ],
+          "simulacao": null,
+          "resumo": true
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "titulo": "Quando falta barril",
+      "objetivo": "Entenda por que o Brent subiu e o que um exportador pode ganhar.",
+      "elos": [
+        4,
+        5
+      ],
+      "disciplina": "economia",
+      "duracao_segundos": 95,
+      "telas": [
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Passou menos petróleo por Ormuz. Se a procura seguir forte e os desvios cobrirem só parte, o que pode acontecer com o Brent?",
+          "acao": "Escolha uma resposta.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Irã, Omã. Volume de abril em destaque no estreito.",
+            "foco": [
+              "KW",
+              "Ormuz",
+              "OM"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              "IR",
+              "OM"
+            ],
+            "numero": {
+              "lugar": "Ormuz",
+              "valor": 3.8,
+              "sufixo": " mi barris/dia",
+              "fato": "ormuz-abril-2026"
+            }
+          },
+          "opcoes": [
+            "Subir, com compradores disputando menos barris disponíveis",
+            "Ficar no mesmo nível, pois os desvios mantêm os embarques regulares",
+            "Subir só nos países que compram direto do Golfo"
+          ],
+          "certa": 0,
+          "se_errar": "Pense no que ocorre quando compradores de países diferentes procuram cargas alternativas.",
+          "descoberta": "Com menos barris disponíveis e a procura ainda forte, aumenta a pressão sobre a cotação internacional.",
+          "fatos": [
+            "ormuz-abril-2026",
+            "ormuz-fevereiro-2026"
+          ],
+          "simulacao": {
+            "premissa": "Se a oferta disponível cai e a procura continua forte, os compradores passam a disputar menos barris."
+          }
+        },
+        {
+          "tipo": "palpite",
+          "quem": "lia",
+          "fala": "Da sexta anterior à guerra até a sexta seguinte, em que faixa você colocaria a alta do Brent por barril?",
+          "acao": "Dê um palpite.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Irã, Omã. Ormuz está marcado. Depois do palpite, aparece a cotação da sexta-feira seguinte ao início da guerra.",
+            "foco": [
+              "KW",
+              "Ormuz",
+              "OM"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              "IR",
+              "OM"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "depois": {
+              "numero": {
+                "lugar": "Ormuz",
+                "valor": 95.74,
+                "sufixo": " US$/barril",
+                "fato": "brent-marco-2026"
+              }
+            }
+          },
+          "opcoes": [
+            "Até US$ 10",
+            "Mais de US$ 10 até US$ 20",
+            "Mais de US$ 20"
+          ],
+          "certa": 2,
+          "se_errar": null,
+          "descoberta": "O Brent passou de US$ 71,32 para US$ 95,74 por barril entre 27 de fevereiro e 6 de março de 2026.",
+          "fatos": [
+            "brent-fevereiro-2026",
+            "brent-marco-2026"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Agora veja o Brent à vista, uma referência internacional, antes da crise e na semana seguinte.",
+          "acao": "Alterne entre os dois estados.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Irã, Omã. Alternam as cotações observadas, em dólares por barril, com Ormuz marcado.",
+            "foco": [
+              "KW",
+              "Ormuz",
+              "OM"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              "IR",
+              "OM"
+            ],
+            "estados": [
+              {
+                "rotulo": "27 fev. 2026",
+                "texto": "US$ 71,32 por barril.",
+                "numero": {
+                  "lugar": "Ormuz",
+                  "valor": 71.32,
+                  "sufixo": " US$/barril",
+                  "fato": "brent-fevereiro-2026"
+                }
+              },
+              {
+                "rotulo": "6 mar. 2026",
+                "texto": "US$ 95,74 por barril.",
+                "numero": {
+                  "lugar": "Ormuz",
+                  "valor": 95.74,
+                  "sufixo": " US$/barril",
+                  "fato": "brent-marco-2026"
+                }
+              }
+            ]
+          },
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "A cotação diária do Brent à vista subiu de US$ 71,32 para US$ 95,74 por barril entre as duas datas.",
+          "fatos": [
+            "brent-fevereiro-2026",
+            "brent-marco-2026"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "lia",
+          "fala": "O Brent chegou a esse valor depois de já ter subido em março. O que a trajetória até abril mostra?",
+          "acao": "Leia o fato e escolha a consequência.",
+          "mapa": {
+            "lugar": "Estreito de Ormuz",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã, Irã, Omã. Ormuz permanece marcado e o mapa mostra a cotação de abril.",
+            "foco": [
+              "KW",
+              "Ormuz",
+              "OM"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              },
+              "IR",
+              "OM"
+            ],
+            "numero": {
+              "lugar": "Ormuz",
+              "valor": 138.21,
+              "sufixo": " US$/barril",
+              "fato": "brent-abril-dezembro-2026"
+            }
+          },
+          "opcoes": [
+            "A alta ficou concentrada na semana inicial e depois se desfez",
+            "A alta avançou além da primeira semana",
+            "O preço já havia chegado a esse nível em fevereiro"
+          ],
+          "certa": 1,
+          "se_errar": "Compare o preço do início de março com o preço mostrado agora.",
+          "descoberta": "O Brent chegou a US$ 138,21 em 7 de abril de 2026. Em 15 de dezembro estava em US$ 83,33 por barril.",
+          "fatos": [
+            "brent-abril-dezembro-2026",
+            "brent-marco-2026",
+            "brent-fevereiro-2026",
+            "ormuz-quase-parou-2026"
+          ],
+          "simulacao": null,
+          "quando": "7 de abril de 2026",
+          "manchete": "O Brent à vista chegou a US$ 138,21 por barril."
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "rumo",
+          "fala": "Em 2019 caiu a produção saudita. Em 2026 caiu o tráfego em Ormuz. O que aproxima os dois casos?",
+          "acao": "Leia o fato e escolha a consequência.",
+          "mapa": {
+            "lugar": "Arábia Saudita",
+            "mostra": "Rótulos de fundo: Golfo Pérsico, golfo de Omã. Arábia Saudita acesa e Ormuz marcado para situar os dois episódios.",
+            "foco": [
+              "SA",
+              "Ormuz"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "golfo de Omã",
+                "em": [
+                  58.6,
+                  24.6
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "SA"
+            ],
+            "marcar": [
+              "Ormuz"
+            ]
+          },
+          "opcoes": [
+            "A redução da oferta disponível para os compradores",
+            "A queda da produção nos dois casos",
+            "A alta da demanda dos compradores nos dois casos"
+          ],
+          "certa": 0,
+          "se_errar": "Num caso o petróleo deixa de ser produzido. No outro, fica mais difícil entregá-lo.",
+          "descoberta": "Uma interrupção na produção e outra no transporte podem pressionar o preço da mesma matéria-prima.",
+          "fatos": [
+            "abqaiq-brent-2019",
+            "abqaiq-interrupcao-2019",
+            "ormuz-quase-parou-2026"
+          ],
+          "simulacao": null,
+          "quando": "14 a 16 de setembro de 2019",
+          "manchete": "Após um ataque na Arábia Saudita, o Brent subiu US$ 7,17 por barril."
+        },
+        {
+          "tipo": "escolha",
+          "quem": "lia",
+          "fala": "Se compradores asiáticos procurarem outro fornecedor de petróleo bruto, qual fluxo do mapa já mostra uma alternativa?",
+          "acao": "Escolha uma resposta.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: oceano Atlântico, oceano Índico, Ásia. Brasil e China acesos para situar origem e um destino asiático.",
+            "foco": [
+              "BR",
+              "CN"
+            ],
+            "nomes": [
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "oceano Índico",
+                "em": [
+                  75,
+                  -20
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Ásia",
+                "em": [
+                  90,
+                  30
+                ],
+                "tipo": "regiao"
+              }
+            ],
+            "acender": [
+              "BR",
+              "CN"
+            ]
+          },
+          "opcoes": [
+            "Diesel refinado na Ásia vindo para o Brasil",
+            "Petróleo bruto vindo da Ásia para o Brasil",
+            "Petróleo bruto exportado do Brasil para a Ásia"
+          ],
+          "certa": 2,
+          "se_errar": "Localize quem vende a matéria-prima e quem pode comprá-la.",
+          "descoberta": "Em 2024, a Ásia-Pacífico recebeu 56,1% do petróleo exportado pelo Brasil.",
+          "fatos": [
+            "brasil-petroleo-asia-pacifico",
+            "brasil-petroleo-china"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Se o Brasil vender o mesmo volume de bruto por um preço maior, o que você já pode concluir sobre essa venda?",
+          "acao": "Escolha uma resposta.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: oceano Atlântico. Brasil aceso. Setas do exercício são indicadas no texto, com selo de simulação.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ]
+          },
+          "opcoes": [
+            "O saldo do país com todos os combustíveis melhora na mesma proporção",
+            "A receita bruta da exportação de petróleo aumenta",
+            "A receita só aumenta se o volume exportado também crescer"
+          ],
+          "certa": 1,
+          "se_errar": "Faça a conta da venda separadamente: multiplique a quantidade mantida pelo preço por barril.",
+          "descoberta": "Ao vender o mesmo volume por um preço maior, a receita bruta de exportação aumenta.",
+          "fatos": [
+            "brasil-petroleo-asia-pacifico"
+          ],
+          "simulacao": {
+            "premissa": "Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+          }
+        },
+        {
+          "tipo": "conclusao",
+          "quem": "lia",
+          "fala": "Feche a ligação entre perda de oferta e receita de exportação.",
+          "acao": "Complete a explicação.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: África, oceano Atlântico, oceano Índico, Golfo Pérsico. Ormuz e Brasil em destaque para ligar o choque ao exportador.",
+            "foco": [
+              "BR",
+              "Ormuz"
+            ],
+            "nomes": [
+              {
+                "texto": "África",
+                "em": [
+                  20,
+                  5
+                ],
+                "tipo": "regiao"
+              },
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "oceano Índico",
+                "em": [
+                  75,
+                  -20
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ],
+            "marcar": [
+              "Ormuz"
+            ]
+          },
+          "opcoes": [
+            [
+              "menos",
+              "mais"
+            ],
+            [
+              "cair",
+              "subir"
+            ],
+            [
+              "subir",
+              "cair"
+            ]
+          ],
+          "certa": [
+            0,
+            1,
+            0
+          ],
+          "se_errar": "Lembre o que mudou no fluxo e no preço pago por barril.",
+          "descoberta": "Menos oferta pode elevar o Brent e a receita de um exportador. As datas da crise não medem quanto da alta veio de Ormuz.",
+          "fatos": [
+            "brent-marco-2026",
+            "brasil-petroleo-asia-pacifico"
+          ],
+          "simulacao": {
+            "premissa": "Se a oferta disponível cai e a procura não recua na mesma medida, há pressão de alta. A intensidade depende das respostas do mercado. O exercício não estima a alta. Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+          },
+          "frase": "Com ___ oferta, o preço tende a ___. Se o Brasil vender o mesmo volume mais caro, sua receita de exportação pode ___.",
+          "resumo": true
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "titulo": "Do barril à mesa",
+      "objetivo": "Veja por que o Brasil compra diesel e como o custo chega às famílias.",
+      "elos": [
+        6,
+        7
+      ],
+      "disciplina": "economia",
+      "duracao_segundos": 100,
+      "telas": [
+        {
+          "tipo": "escolha",
+          "quem": "lia",
+          "fala": "O Brasil exporta petróleo bruto. Se as refinarias já entregam o máximo de diesel disponível, como atender ao que ainda falta?",
+          "acao": "Escolha uma resposta.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: oceano Atlântico. Brasil aceso. A parcela importada aparece na explicação após a resposta.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ]
+          },
+          "opcoes": [
+            "Importando parte do combustível pronto",
+            "Guardando o petróleo bruto que iria para exportação",
+            "Vendendo mais petróleo para elevar a receita externa"
+          ],
+          "certa": 0,
+          "se_errar": "A pergunta é sobre a quantidade de combustível disponível. Onde obter o produto que falta?",
+          "descoberta": "Em 2025, o diesel importado correspondeu a 23% da demanda brasileira de óleo diesel, segundo o MME.",
+          "fatos": [
+            "brasil-diesel-2025",
+            "brasil-refino-diesel-demanda"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Quanto subiu o litro do diesel B S10 nos postos brasileiros, da última semana medida de fevereiro à de março de 2026?",
+          "acao": "Dê um palpite.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: oceano Atlântico. Brasil aceso. Depois do palpite aparece o preço médio de março.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ],
+            "depois": {
+              "numero": {
+                "lugar": "BR",
+                "valor": 7.57,
+                "sufixo": " R$/litro",
+                "fato": "diesel-s10-marco-2026"
+              }
+            }
+          },
+          "opcoes": [
+            "Mais de R$ 2,00",
+            "Mais de R$ 1,00 até R$ 2,00",
+            "Até R$ 1,00"
+          ],
+          "certa": 1,
+          "se_errar": null,
+          "descoberta": "A média nacional foi de R$ 6,09 a R$ 7,57 por litro entre as duas semanas da ANP.",
+          "fatos": [
+            "diesel-s10-fevereiro-2026",
+            "diesel-s10-marco-2026"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "comparar",
+          "quem": "lia",
+          "fala": "Veja a média semanal do diesel B S10 nos postos antes e depois da alta do Brent.",
+          "acao": "Alterne entre os dois estados.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: oceano Atlântico. Dois recortes da pesquisa semanal da ANP.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ],
+            "estados": [
+              {
+                "rotulo": "Fevereiro de 2026",
+                "texto": "22 a 28 de fevereiro: R$ 6,09 por litro.",
+                "numero": {
+                  "lugar": "BR",
+                  "valor": 6.09,
+                  "sufixo": " R$/litro",
+                  "fato": "diesel-s10-fevereiro-2026"
+                }
+              },
+              {
+                "rotulo": "Março de 2026",
+                "texto": "22 a 28 de março: R$ 7,57 por litro.",
+                "numero": {
+                  "lugar": "BR",
+                  "valor": 7.57,
+                  "sufixo": " R$/litro",
+                  "fato": "diesel-s10-marco-2026"
+                }
+              }
+            ]
+          },
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "A média do diesel B S10 nos postos do Brasil foi de R$ 6,09 a R$ 7,57 por litro entre as semanas comparadas.",
+          "fatos": [
+            "diesel-s10-fevereiro-2026",
+            "diesel-s10-marco-2026"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "lia",
+          "fala": "Se dois países pagam o mesmo preço em dólar pelo diesel, por que a alta em suas bombas pode ser diferente?",
+          "acao": "Leia o fato e escolha a consequência.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: oceano Atlântico. Brasil aceso. A média da semana fica junto ao país.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ],
+            "numero": {
+              "lugar": "BR",
+              "valor": 7.57,
+              "sufixo": " R$/litro",
+              "fato": "diesel-s10-marco-2026"
+            }
+          },
+          "opcoes": [
+            "A diferença aparece só na quantidade de bruto que exportam",
+            "A alta em moeda local acompanha apenas o Brent",
+            "Câmbio, tributos e outros componentes do litro podem variar"
+          ],
+          "certa": 2,
+          "se_errar": "Siga o custo do diesel até a bomba. Pense na conversão da moeda, na mistura e nos tributos.",
+          "descoberta": "Em reais, o mesmo preço em dólar pode variar com o câmbio. A bomba também inclui biodiesel, tributos, distribuição e revenda.",
+          "fatos": [
+            "diesel-s10-marco-2026",
+            "diesel-s10-composicao-2026",
+            "diesel-cotacao-cambio-2026"
+          ],
+          "simulacao": null,
+          "quando": "22 a 28 de março de 2026",
+          "manchete": "A média nacional do diesel B S10 nos postos chegou a R$ 7,57 por litro."
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "rumo",
+          "fala": "Se o Brasil produz petróleo bruto, qual risco ainda justifica monitorar o diesel rodoviário?",
+          "acao": "Leia o fato e escolha a consequência.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: oceano Atlântico. Brasil aceso, com o preço médio da semana de 22 a 28 de março.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ],
+            "numero": {
+              "lugar": "BR",
+              "valor": 7.57,
+              "sufixo": " R$/litro",
+              "fato": "diesel-s10-marco-2026"
+            }
+          },
+          "opcoes": [
+            "Uma queda automática da receita do petróleo exportado",
+            "Uma falta de diesel pronto que a produção nacional pode não cobrir",
+            "Um aumento de consumo interno provocado pela exportação de bruto"
+          ],
+          "certa": 1,
+          "se_errar": "Separe a matéria-prima que o país exporta do combustível que precisa estar disponível aqui.",
+          "descoberta": "O governo passou a monitorar o abastecimento porque parte do diesel consumido vem de fora.",
+          "fatos": [
+            "brasil-monitora-diesel-2026",
+            "brasil-diesel-2025"
+          ],
+          "simulacao": null,
+          "quando": "23 de março de 2026",
+          "manchete": "O Brasil criou uma sala para monitorar o abastecimento de diesel rodoviário."
+        },
+        {
+          "tipo": "escolha",
+          "quem": "lia",
+          "fala": "Em 2017, rodovias fizeram 66,21% da carga por peso e distância. Por onde o diesel mais caro pode chegar a quem nem abastece?",
+          "acao": "Escolha uma resposta.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: oceano Atlântico. Brasil aceso. Ao lado, a participação rodoviária medida pelo peso vezes a distância.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ],
+            "numero": {
+              "lugar": "BR",
+              "valor": 66.21,
+              "sufixo": "% da carga × km",
+              "fato": "brasil-carga-rodovia-2017"
+            }
+          },
+          "opcoes": [
+            "Pelo custo de levar mercadorias em veículos a diesel",
+            "Pelo preço dos alimentos, mas só se forem importados",
+            "Pelas exportações de petróleo, na mesma proporção da alta na bomba"
+          ],
+          "certa": 0,
+          "se_errar": "Imagine a viagem de um alimento produzido no Brasil, da origem até a loja.",
+          "descoberta": "A alta do diesel pode afetar ampla parte do transporte de carga por estrada.",
+          "fatos": [
+            "brasil-carga-rodovia-2017",
+            "diesel-custo-indireto-2026"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "ordenar",
+          "quem": "rumo",
+          "fala": "Agora siga o efeito do diesel mais caro até a mesa. Ponha os passos em ordem.",
+          "acao": "Toque nas peças em ordem.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: oceano Atlântico. Brasil aceso. O deslocamento estrada–mesa é indicado na fala, com selo de simulação.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ]
+          },
+          "opcoes": [
+            "Pressão no preço dos alimentos",
+            "Diesel mais caro",
+            "Custo maior para levar a carga por estrada"
+          ],
+          "certa": [
+            1,
+            2,
+            0
+          ],
+          "se_errar": "Comece no posto. Em seguida, pense na viagem da carga.",
+          "descoberta": "Quando o custo do transporte sobe, parte pode chegar aos alimentos. O efeito pode demorar e variar.",
+          "fatos": [
+            "diesel-custo-indireto-2026",
+            "brasil-carga-rodovia-2017"
+          ],
+          "simulacao": {
+            "premissa": "Mantidos a rota, a carga e os demais custos, diesel mais caro aumenta o custo de transportar em caminhão a diesel. O repasse ao alimento pode ser parcial ou demorar."
+          }
+        },
+        {
+          "tipo": "conclusao",
+          "quem": "lia",
+          "fala": "Junte as duas pontas da história no Brasil.",
+          "acao": "Complete a explicação.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: oceano Atlântico. Brasil centralizado; o posto e a produção entram na frase, sem empilhar rótulos.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ]
+          },
+          "opcoes": [
+            [
+              "petróleo bruto",
+              "diesel da bomba"
+            ],
+            [
+              "petróleo bruto exportado",
+              "diesel"
+            ],
+            [
+              "transporte por estrada",
+              "valor do dólar sozinho"
+            ]
+          ],
+          "certa": [
+            0,
+            1,
+            0
+          ],
+          "se_errar": "Diferencie a matéria-prima do combustível e lembre a viagem da carga.",
+          "descoberta": "Exportar a matéria-prima e importar o combustível cria efeitos que podem coexistir.",
+          "fatos": [
+            "brasil-petroleo-asia-pacifico",
+            "brasil-diesel-2025",
+            "diesel-custo-indireto-2026"
+          ],
+          "simulacao": null,
+          "frase": "O Brasil exporta ___, mas importa parte do ___. A alta do combustível pode encarecer o ___.",
+          "resumo": true
+        }
+      ]
+    }
+  ],
+  "cena": {
+    "objetivo": "Explique a alta do diesel e teste o que muda quando a rota tem alternativa.",
+    "aberturas": {
+      "A": [
+        {
+          "tipo": "animacao",
+          "quem": "lia",
+          "fala": "Olhe o Golfo Pérsico e o Brasil no mapa. Como uma passagem tão longe chegou ao preço do diesel no posto?",
+          "acao": "Toque em “Aproximar a passagem”.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: África, oceano Atlântico, oceano Índico, Golfo Pérsico. Ao toque, surge um trajeto ilustrativo entre o Kuwait e Ormuz, enquanto o Brasil segue aceso.",
+            "foco": [
+              "BR",
+              "Ormuz"
+            ],
+            "nomes": [
+              {
+                "texto": "África",
+                "em": [
+                  20,
+                  5
+                ],
+                "tipo": "regiao"
+              },
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "oceano Índico",
+                "em": [
+                  75,
+                  -20
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "depois": {
+              "rota": {
+                "pontos": [
+                  "KW",
+                  [
+                    48.6,
+                    29
+                  ],
+                  [
+                    49.6,
+                    28.6
+                  ],
+                  [
+                    51.3,
+                    27.4
+                  ],
+                  [
+                    53,
+                    26.6
+                  ],
+                  [
+                    55,
+                    26.1
+                  ],
+                  "Ormuz"
+                ],
+                "estilo": "cheia",
+                "animar": true
+              }
+            }
+          },
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "A viagem da notícia começa numa passagem perto dos produtores do Golfo Pérsico.",
+          "fatos": [
+            "ormuz-saida-do-golfo",
+            "diesel-s10-marco-2026"
+          ],
+          "simulacao": null,
+          "botao": "Aproximar a passagem"
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "lia",
+          "fala": "No porto me pediram uma frase para explicar essa alta. O que você investigaria primeiro?",
+          "acao": "Leia o fato e escolha a consequência.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: África, oceano Atlântico, oceano Índico, Golfo Pérsico. Brasil com o preço medido; Ormuz marcado na outra ponta.",
+            "foco": [
+              "BR",
+              "Ormuz"
+            ],
+            "nomes": [
+              {
+                "texto": "África",
+                "em": [
+                  20,
+                  5
+                ],
+                "tipo": "regiao"
+              },
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "oceano Índico",
+                "em": [
+                  75,
+                  -20
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "numero": {
+              "lugar": "BR",
+              "valor": 7.57,
+              "sufixo": " R$/litro",
+              "fato": "diesel-s10-marco-2026"
+            }
+          },
+          "opcoes": [
+            "Quanto mais o Brasil arrecadou exportando petróleo",
+            "Quanto vale o petróleo em relação a outros produtos que o Brasil exporta",
+            "Como a rota afetou o custo do diesel que chega ao Brasil"
+          ],
+          "certa": 2,
+          "se_errar": "A pergunta do porto é sobre o combustível usado aqui. Volte à rota e siga o custo até o posto.",
+          "descoberta": "A diferença entre produzir bruto e comprar diesel é parte da resposta que Lia procura.",
+          "fatos": [
+            "diesel-s10-marco-2026",
+            "brasil-diesel-2025"
+          ],
+          "simulacao": null,
+          "quando": "22 a 28 de março de 2026",
+          "manchete": "O diesel B S10 custava em média R$ 7,57 por litro no Brasil."
+        },
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Se a gente vende petróleo caro, ganha mais na venda. Que peça falta para explicar o que aconteceu no posto?",
+          "acao": "Dê um palpite.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: África, oceano Atlântico, oceano Índico, Golfo Pérsico. Brasil e Ormuz em vista. Depois do palpite, surge a parcela do diesel importado.",
+            "foco": [
+              "BR",
+              "Ormuz"
+            ],
+            "nomes": [
+              {
+                "texto": "África",
+                "em": [
+                  20,
+                  5
+                ],
+                "tipo": "regiao"
+              },
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "oceano Índico",
+                "em": [
+                  75,
+                  -20
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "depois": {
+              "numero": {
+                "lugar": "BR",
+                "valor": 23,
+                "sufixo": "% importado",
+                "fato": "brasil-diesel-2025"
+              }
+            }
+          },
+          "opcoes": [
+            "O custo do diesel comprado de fora",
+            "O destino de todo o petróleo exportado",
+            "A quantidade de poços em produção no Brasil"
+          ],
+          "certa": 0,
+          "se_errar": null,
+          "descoberta": "Uma frase sobre exportações deixa de fora o efeito sobre quem importa e usa diesel.",
+          "fatos": [
+            "brasil-petroleo-asia-pacifico",
+            "brasil-diesel-2025"
+          ],
+          "simulacao": {
+            "premissa": "Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+          }
+        }
+      ],
+      "B": [
+        {
+          "tipo": "palpite",
+          "quem": "lia",
+          "fala": "No porto preciso explicar por que o diesel subiu. Qual destas hipóteses você investigaria primeiro?",
+          "acao": "Dê um palpite.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: oceano Atlântico. Brasil aceso. Depois do palpite, aparece a parcela importada de diesel em 2025.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ],
+            "depois": {
+              "numero": {
+                "lugar": "BR",
+                "valor": 23,
+                "sufixo": "% importado",
+                "fato": "brasil-diesel-2025"
+              }
+            }
+          },
+          "opcoes": [
+            "A alta veio do ganho do Brasil com a exportação de bruto",
+            "Ficou mais caro repor parte do diesel que o Brasil compra de fora",
+            "O choque só chegou a países que compram direto do Golfo"
+          ],
+          "certa": 1,
+          "se_errar": null,
+          "descoberta": "O Brasil também compra diesel. O recado precisa ligar as duas pontas.",
+          "fatos": [
+            "brasil-petroleo-asia-pacifico",
+            "brasil-diesel-2025"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "fala",
+          "quem": "rumo",
+          "fala": "Eu mandaria: a gente vende petróleo, então sai ganhando. Mas acho que meu bico pulou uma parte.",
+          "acao": "Toque para seguir.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: África, oceano Atlântico, oceano Índico, Golfo Pérsico. Ormuz marcado e Brasil aceso.",
+            "foco": [
+              "BR",
+              "Ormuz"
+            ],
+            "nomes": [
+              {
+                "texto": "África",
+                "em": [
+                  20,
+                  5
+                ],
+                "tipo": "regiao"
+              },
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "oceano Índico",
+                "em": [
+                  75,
+                  -20
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ],
+            "marcar": [
+              "Ormuz"
+            ]
+          },
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Receita de quem vende bruto e custo de quem usa diesel podem subir juntos.",
+          "fatos": [
+            "brasil-diesel-2025",
+            "brasil-petroleo-asia-pacifico"
+          ],
+          "simulacao": {
+            "premissa": "Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "lia",
+          "fala": "Qual notícia identifica o choque na oferta de petróleo que o palpite do Rumo deixou de fora?",
+          "acao": "Escolha uma resposta.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rótulos de fundo: África, oceano Atlântico, oceano Índico, Golfo Pérsico. Estreito marcado junto ao Golfo Pérsico; Brasil é o segundo destaque.",
+            "foco": [
+              "BR",
+              "Ormuz"
+            ],
+            "nomes": [
+              {
+                "texto": "África",
+                "em": [
+                  20,
+                  5
+                ],
+                "tipo": "regiao"
+              },
+              {
+                "texto": "oceano Atlântico",
+                "em": [
+                  -22,
+                  -12
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "oceano Índico",
+                "em": [
+                  75,
+                  -20
+                ],
+                "tipo": "mar"
+              },
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  50.3,
+                  27.6
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "acender": [
+              "BR"
+            ],
+            "marcar": [
+              "Ormuz"
+            ]
+          },
+          "opcoes": [
+            "O Brasil recebe mais por barril exportado",
+            "O custo do diesel no Brasil também depende do câmbio",
+            "A queda do tráfego numa passagem usada por vários produtores"
+          ],
+          "certa": 2,
+          "se_errar": "Procure a notícia que muda a oferta disponível para vários compradores ao mesmo tempo.",
+          "descoberta": "A história começa com a forte queda no fluxo pelo estreito.",
+          "fatos": [
+            "ormuz-quase-parou-2026",
+            "ormuz-dependencia",
+            "brasil-petroleo-asia-pacifico"
+          ],
+          "simulacao": null
+        }
+      ]
+    },
+    "telas": [
+      {
+        "tipo": "ordenar",
+        "quem": "lia",
+        "fala": "Vamos montar o recado. Qual foi a ordem da passagem até a pressão no preço?",
+        "acao": "Toque nas peças em ordem.",
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Rótulos de fundo: África, oceano Atlântico, oceano Índico, Golfo Pérsico. Ormuz em destaque com Brasil no mesmo quadro.",
+          "foco": [
+            "BR",
+            "Ormuz"
+          ],
+          "nomes": [
+            {
+              "texto": "África",
+              "em": [
+                20,
+                5
+              ],
+              "tipo": "regiao"
+            },
+            {
+              "texto": "oceano Atlântico",
+              "em": [
+                -22,
+                -12
+              ],
+              "tipo": "mar"
+            },
+            {
+              "texto": "oceano Índico",
+              "em": [
+                75,
+                -20
+              ],
+              "tipo": "mar"
+            },
+            {
+              "texto": "Golfo Pérsico",
+              "em": [
+                50.3,
+                27.6
+              ],
+              "tipo": "mar"
+            }
+          ],
+          "acender": [
+            "BR"
+          ],
+          "marcar": [
+            "Ormuz"
+          ]
+        },
+        "opcoes": [
+          "Pressão de alta no Brent",
+          "Fluxo cai em Ormuz",
+          "Menos petróleo chega por essa rota"
+        ],
+        "certa": [
+          1,
+          2,
+          0
+        ],
+        "se_errar": "O que mudou na passagem vem antes do preço.",
+        "descoberta": "A restrição em Ormuz reduz a oferta da rota. Com procura resistente, a cotação fica sob pressão.",
+        "fatos": [
+          "ormuz-quase-parou-2026",
+          "ormuz-abril-2026",
+          "brent-marco-2026"
+        ],
+        "simulacao": null
+      },
+      {
+        "tipo": "escolha",
+        "quem": "rumo",
+        "fala": "Meu palpite de que o Brasil ganha com o barril mais caro valia para qual pedaço da história?",
+        "acao": "Escolha uma resposta.",
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Rótulos de fundo: oceano Atlântico. Brasil aceso para situar a origem das exportações.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            {
+              "texto": "oceano Atlântico",
+              "em": [
+                -22,
+                -12
+              ],
+              "tipo": "mar"
+            }
+          ],
+          "acender": [
+            "BR"
+          ]
+        },
+        "opcoes": [
+          "Para a receita de quem vende o mesmo volume de bruto mais caro",
+          "Para a conta de quem importa diesel",
+          "Para o saldo total do país, sem depender de outras transações"
+        ],
+        "certa": 0,
+        "se_errar": "Pense em qual dos três mostra só a receita das vendas de petróleo.",
+        "descoberta": "Vender o mesmo volume mais caro pode aumentar a receita das exportações de petróleo.",
+        "fatos": [
+          "brasil-petroleo-asia-pacifico"
+        ],
+        "simulacao": {
+          "premissa": "Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+        }
+      },
+      {
+        "tipo": "escolha",
+        "quem": "lia",
+        "fala": "O diesel importado fica mais caro em reais. Em que parte da vida de quem nem dirige isso pode aparecer?",
+        "acao": "Escolha uma resposta.",
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Rótulos de fundo: oceano Atlântico. Brasil aceso e média de revenda da semana de 22 a 28 de março.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            {
+              "texto": "oceano Atlântico",
+              "em": [
+                -22,
+                -12
+              ],
+              "tipo": "mar"
+            }
+          ],
+          "acender": [
+            "BR"
+          ],
+          "numero": {
+            "lugar": "BR",
+            "valor": 7.57,
+            "sufixo": " R$/litro",
+            "fato": "diesel-s10-marco-2026"
+          }
+        },
+        "opcoes": [
+          "Na renda de todo brasileiro pela mesma via das exportações",
+          "No preço dos bens que dependem de transporte a diesel",
+          "Só no preço de mercadorias transportadas desde o exterior"
+        ],
+        "certa": 1,
+        "se_errar": "Siga o combustível do posto até a viagem de uma carga vendida no mercado interno.",
+        "descoberta": "A alta do diesel pode atingir tanto o posto quanto o custo do transporte.",
+        "fatos": [
+          "diesel-s10-marco-2026",
+          "diesel-custo-indireto-2026"
+        ],
+        "simulacao": null
+      },
+      {
+        "tipo": "fala",
+        "quem": "rumo",
+        "fala": "Já entendi por que meu palpite ficou curto. Quem vende o barril e quem abastece o caminhão sentem a mesma alta de jeitos diferentes.",
+        "acao": "Toque para seguir.",
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Rótulos de fundo: oceano Atlântico. Brasil aceso. Entra a imagem de caminhão em paralelo ao navio, junto do painel de diálogo.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            {
+              "texto": "oceano Atlântico",
+              "em": [
+                -22,
+                -12
+              ],
+              "tipo": "mar"
+            }
+          ],
+          "acender": [
+            "BR"
+          ]
+        },
+        "opcoes": null,
+        "certa": null,
+        "se_errar": null,
+        "descoberta": "O mesmo choque pode favorecer receita de exportação e pressionar custos domésticos.",
+        "fatos": [
+          "brasil-petroleo-asia-pacifico",
+          "diesel-s10-marco-2026"
+        ],
+        "simulacao": {
+          "premissa": "Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+        }
+      },
+      {
+        "tipo": "conclusao",
+        "quem": "lia",
+        "fala": "Mande para o porto a resposta à pergunta que abriu a viagem.",
+        "acao": "Complete a explicação.",
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Rótulos de fundo: África, oceano Atlântico, oceano Índico, Golfo Pérsico. Ormuz marcado, Brasil aceso. A frase final fica ao lado dos dois lugares.",
+          "foco": [
+            "BR",
+            "Ormuz"
+          ],
+          "nomes": [
+            {
+              "texto": "África",
+              "em": [
+                20,
+                5
+              ],
+              "tipo": "regiao"
+            },
+            {
+              "texto": "oceano Atlântico",
+              "em": [
+                -22,
+                -12
+              ],
+              "tipo": "mar"
+            },
+            {
+              "texto": "oceano Índico",
+              "em": [
+                75,
+                -20
+              ],
+              "tipo": "mar"
+            },
+            {
+              "texto": "Golfo Pérsico",
+              "em": [
+                50.3,
+                27.6
+              ],
+              "tipo": "mar"
+            }
+          ],
+          "acender": [
+            "BR"
+          ],
+          "marcar": [
+            "Ormuz"
+          ]
+        },
+        "opcoes": [
+          [
+            "restrito",
+            "com fluxo normal"
+          ],
+          [
+            "petróleo bruto",
+            "só diesel"
+          ],
+          [
+            "parte do diesel",
+            "o seu petróleo exportado"
+          ],
+          [
+            "à mesa, pelo transporte",
+            "só aos navios em Ormuz"
+          ]
+        ],
+        "certa": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "se_errar": "Passe da restrição ao preço. Depois ligue o combustível que o Brasil compra à viagem da carga.",
+        "descoberta": "Menos oferta pressiona o barril. Exportar bruto não protege o posto, e o diesel mais caro pode pesar na mesa.",
+        "fatos": [
+          "ormuz-abril-2026",
+          "brent-marco-2026",
+          "brasil-petroleo-asia-pacifico",
+          "brasil-diesel-2025",
+          "diesel-custo-indireto-2026"
+        ],
+        "simulacao": null,
+        "frase": "Ormuz ficou ___ e a oferta caiu. O Brasil exporta ___, mas também importa ___. Quando o combustível encarece, o custo pode chegar ___.",
+        "resumo": true
+      },
+      {
+        "tipo": "escolha",
+        "quem": "rumo",
+        "fala": "Se os desvios entregassem o mesmo volume no mesmo prazo, como mudaria a pressão no preço pela falta de petróleo?",
+        "acao": "Escolha uma resposta.",
+        "mapa": {
+          "lugar": "Arábia Saudita",
+          "mostra": "Rótulos de fundo: Golfo Pérsico, mar Vermelho, golfo de Omã. Arábia Saudita, Emirados e Ormuz em destaque, com selo de simulação.",
+          "foco": [
+            "SA",
+            "AE",
+            "Ormuz"
+          ],
+          "nomes": [
+            {
+              "texto": "Golfo Pérsico",
+              "em": [
+                50.3,
+                27.6
+              ],
+              "tipo": "mar"
+            },
+            {
+              "texto": "mar Vermelho",
+              "em": [
+                38.3,
+                20.5
+              ],
+              "tipo": "mar"
+            },
+            {
+              "texto": "golfo de Omã",
+              "em": [
+                58.6,
+                24.6
+              ],
+              "tipo": "mar"
+            }
+          ],
+          "acender": [
+            "SA",
+            "AE"
+          ],
+          "marcar": [
+            "Ormuz"
+          ]
+        },
+        "opcoes": [
+          "Ficaria igual, pois o estreito continuaria fechado",
+          "Aumentaria, pois o desvio exige que os importadores comprem barris adicionais",
+          "Diminuiria, pois voltaria a chegar o mesmo volume"
+        ],
+        "certa": 2,
+        "se_errar": "Compare os dois cenários pelo petróleo que chega ao comprador e pelo prazo da entrega.",
+        "descoberta": "Se o desvio preserva volume e prazo, ele reduz a pressão causada pela falta de oferta.",
+        "fatos": [
+          "ormuz-duto-saudita",
+          "ormuz-duto-emirados"
+        ],
+        "simulacao": {
+          "premissa": "Todo o volume interrompido chega aos compradores no mesmo prazo por alternativas. Procura e os demais fatores ficam constantes. O exercício estima apenas a direção da pressão."
+        }
+      },
+      {
+        "tipo": "animacao",
+        "quem": "lia",
+        "fala": "Agora abra o mapa para outro caso. Entre o mar Arábico e a Europa, veja o atalho do mar Vermelho e a volta pela África.",
+        "acao": "Toque em “Ver os caminhos”.",
+        "mapa": {
+          "lugar": "Bab el-Mandeb",
+          "mostra": "Rótulos de fundo: mar Vermelho, África, Europa, mar Arábico. Ao toque, aparece o caminho até Suez e o trecho alternativo até o cabo da Boa Esperança.",
+          "foco": [
+            "Suez",
+            "Bab el-Mandeb",
+            "Boa Esperanca",
+            "OM"
+          ],
+          "nomes": [
+            {
+              "texto": "mar Vermelho",
+              "em": [
+                38.3,
+                20.5
+              ],
+              "tipo": "mar"
+            },
+            {
+              "texto": "África",
+              "em": [
+                20,
+                5
+              ],
+              "tipo": "regiao"
+            },
+            {
+              "texto": "Europa",
+              "em": [
+                9,
+                48
+              ],
+              "tipo": "regiao"
+            },
+            {
+              "texto": "mar Arábico",
+              "em": [
+                62,
+                16
+              ],
+              "tipo": "mar"
+            }
+          ],
+          "marcar": [
+            "Suez",
+            "Bab el-Mandeb",
+            "Boa Esperanca"
+          ],
+          "depois": {
+            "rota": [
+              {
+                "pontos": [
+                  "OM",
+                  [
+                    58,
+                    15
+                  ],
+                  [
+                    50,
+                    13
+                  ],
+                  "Bab el-Mandeb",
+                  [
+                    40.3,
+                    18
+                  ],
+                  "Suez"
+                ],
+                "estilo": "cheia",
+                "animar": true
+              },
+              {
+                "pontos": [
+                  "OM",
+                  [
+                    60,
+                    15
+                  ],
+                  [
+                    59,
+                    -10
+                  ],
+                  [
+                    43,
+                    -31
+                  ],
+                  "Boa Esperanca"
+                ],
+                "estilo": "tracejada",
+                "animar": true
+              }
+            ]
+          }
+        },
+        "opcoes": null,
+        "certa": null,
+        "se_errar": null,
+        "descoberta": "A volta contorna o trecho do mar Vermelho e passa pelo sul da África.",
+        "fatos": [
+          "mar-vermelho-desvios",
+          "cabo-tempo-extra"
+        ],
+        "simulacao": null,
+        "botao": "Ver os caminhos"
+      },
+      {
+        "tipo": "escolha",
+        "quem": "rumo",
+        "fala": "A rota pelo sul da África mantém a carga em movimento. Por que o comprador ainda pode sentir a mudança?",
+        "acao": "Escolha uma resposta.",
+        "mapa": {
+          "lugar": "Bab el-Mandeb",
+          "mostra": "Rótulos de fundo: mar Vermelho, África, Europa, mar Arábico. As duas rotas aparecem no mapa para comparar a distância. A estimativa de dias aparece após a resposta.",
+          "foco": [
+            "Suez",
+            "Bab el-Mandeb",
+            "Boa Esperanca",
+            "OM"
+          ],
+          "nomes": [
+            {
+              "texto": "mar Vermelho",
+              "em": [
+                38.3,
+                20.5
+              ],
+              "tipo": "mar"
+            },
+            {
+              "texto": "África",
+              "em": [
+                20,
+                5
+              ],
+              "tipo": "regiao"
+            },
+            {
+              "texto": "Europa",
+              "em": [
+                9,
+                48
+              ],
+              "tipo": "regiao"
+            },
+            {
+              "texto": "mar Arábico",
+              "em": [
+                62,
+                16
+              ],
+              "tipo": "mar"
+            }
+          ],
+          "marcar": [
+            "Suez",
+            "Bab el-Mandeb",
+            "Boa Esperanca"
+          ],
+          "rota": [
+            {
+              "pontos": [
+                "OM",
+                [
+                  58,
+                  15
+                ],
+                [
+                  50,
+                  13
+                ],
+                "Bab el-Mandeb",
+                [
+                  40.3,
+                  18
+                ],
+                "Suez"
+              ],
+              "estilo": "cheia",
+              "animar": true
+            },
+            {
+              "pontos": [
+                "OM",
+                [
+                  60,
+                  15
+                ],
+                [
+                  59,
+                  -10
+                ],
+                [
+                  43,
+                  -31
+                ],
+                "Boa Esperanca"
+              ],
+              "estilo": "tracejada",
+              "animar": true
+            }
+          ]
+        },
+        "opcoes": [
+          "A viagem mais longa pode atrasar a entrega",
+          "O mesmo volume sempre chega no mesmo prazo",
+          "O volume entregue necessariamente cai, mesmo com todos os navios chegando"
+        ],
+        "certa": 0,
+        "se_errar": "Compare os percursos no mapa e pense em quando chega a mesma carga.",
+        "descoberta": "No trajeto comparado em 2024, a EIA estimou cerca de 15 dias a mais pela volta da África.",
+        "fatos": [
+          "cabo-tempo-extra",
+          "mar-vermelho-desvios"
+        ],
+        "simulacao": null,
+        "resumo": true
+      }
+    ]
+  }
+}
