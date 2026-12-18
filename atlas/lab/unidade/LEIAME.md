@@ -94,6 +94,12 @@ Sem `foco` nem `caixa`, o tocador enquadra tudo o que a tela cita (pontos de des
 
 **Altura do mapa.** Nas telas respondidas no painel (`escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`) e na abertura da parte, o mapa fica mais baixo, para as opções caberem no celular sem rolar; nas outras, mais alto. Se mesmo assim o conteúdo da tela não couber no painel, o mapa cede a altura que falta (até o mínimo de 120 px) antes da resposta; depois da resposta ele não muda mais, para não pular. O enquadramento (e a colocação dos rótulos) se refaz quando a altura muda. O selo "simulação" e o botão "Fonte" ficam no canto de baixo do mapa; no `comparar`, os dois botões de estado ficam no alto do mapa.
 
+## Como o mapa é desenhado
+
+Todo o desenho do mapa (oceano, terra, país aceso, contornos, rotas, lugar fechado, pontos, nomes com halo, número e a nota "trajeto ilustrativo") sai de `<canvas>`, não de SVG. Motivo: o Samsung Internet com tema escuro repinta por conta própria as cores escuras de forma e de texto dentro de SVG (a terra fica cinza-claro, o halo escuro dos nomes fica branco) e ignora `color-scheme: dark`; canvas ele não repinta (teste em `atlas/lab/cores/`, variante D). São duas telas de canvas, uma sobre a outra: a de baixo com oceano e países, a de cima com o resto. As cores vêm das variáveis de `unidade.css`, lidas uma vez quando o mapa é criado. O canvas usa a densidade de pixels da tela até 2 e se redesenha quando o mapa muda de tamanho; fora do voo da câmera, da rota que se desenha, do número que sobe e do país que acende, ele não redesenha nada.
+
+Por cima do canvas ficam só os pontos de `tocar-no-mapa` (botões de verdade), o selo "simulação", o botão "Fonte", os botões do `comparar` e a caixa do rascunho, em HTML. Nesse HTML, cor escura só em fundo: letra, borda e sombra são claras, porque o mesmo navegador repinta letra, borda e sombra escuras. O leitor de tela lê o mapa pela descrição que o tocador escreve (a de `mapa.descricao` ou a gerada), que é o nome acessível do canvas.
+
 ## Os dois contornos do mapa
 
 O mapa abre com o contorno leve (`atlas/vendor/countries-110m.json`). Depois que a primeira tela aparece, o tocador busca o contorno detalhado (`atlas/lab/vendor/countries-50m.json`, origem e licença em `atlas/lab/vendor/LEIAME.md`) e o monta aos poucos, sem travar a tela. Com a economia de dados do navegador ligada, ou se a busca falhar, o tocador segue só com o leve, sem aviso.
