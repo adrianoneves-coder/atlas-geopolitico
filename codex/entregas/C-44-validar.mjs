@@ -156,4 +156,3 @@ if (erros.length) {
 } else {
   console.log('OK: nenhum erro');
 }
-
