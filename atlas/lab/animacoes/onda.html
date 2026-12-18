@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <title>A onda da consequência · Laboratório do Atlas</title>
   <link rel="icon" href="../../img/icone-32.png">
-  <link rel="stylesheet" href="animacoes.css">
+  <link rel="stylesheet" href="animacoes.css?v=2026-12-18b">
 </head>
 <body data-prototipo="onda">
   <main>
@@ -16,7 +16,7 @@
     <section class="palco mapa" aria-label="A onda da consequência">
       <p class="selo">Simulação</p>
       <p class="fps">FPS · aguardando</p>
-      <div class="janela-mapa"><svg viewBox="0 0 480 256" role="img" aria-label="Siga o efeito de Ormuz até o diesel no Brasil."></svg></div>
+      <div class="janela-mapa"><canvas width="480" height="256" role="img" aria-label="Siga o efeito de Ormuz até o diesel no Brasil."></canvas></div>
       <ol class="elos" aria-label="Cadeia de consequências">
         <li>Ormuz fecha</li>
         <li>Chega menos petróleo</li>
@@ -29,8 +29,9 @@
       <button class="disparar" disabled>Ver a sequência</button>
       <button class="repetir" disabled>De novo</button>
     </div>
+    <p class="versao">versão 2026-12-18b</p>
   </main>
   <script defer src="../../vendor/topojson-client.min.js"></script>
-  <script type="module" src="animacoes.js"></script>
+  <script type="module" src="animacoes.js?v=2026-12-18b"></script>
 </body>
 </html>
