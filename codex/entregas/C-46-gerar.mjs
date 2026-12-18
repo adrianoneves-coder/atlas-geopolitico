@@ -64,7 +64,7 @@ for (const [id, titulo] of Object.entries(titulos)) {
     linhas.push(t.tela + '. **' + t.resumo + '** · ' + tipo + '. ' + t.aparece);
     if (t.numero) {
       const n = t.numero;
-      linhas.push('   - ' + br(n.valor) + ' ' + n.unidade + ' · ' + n.fonte + ' ([fonte](' + fatos.get(n.fato_id).fonte.url + ')).');
+      linhas.push('   - ' + br(n.valor) + ' ' + n.unidade + ' · ' + n.fonte + ', ' + n.ano + ' ([fonte](' + fatos.get(n.fato_id).fonte.url + ')).');
     }
     if (t.grafico) {
       const g = t.grafico;
@@ -75,13 +75,16 @@ for (const [id, titulo] of Object.entries(titulos)) {
       const d = t.documento;
       linhas.push('   - [' + d.orgao + ', ' + d.data + ' · ' + d.titulo + '](' + d.url + ') — “' + d.citacao + '”.' + (d.obs ? ' ' + d.obs : ''));
     }
+    const simulacao = t.simulacao ?? t.animacao;
+    if (simulacao) linhas.push('   - **Simulação.** ' + simulacao.premissa);
     const lista = mapaTelas.get(chave(t));
     if (lista?.candidatas.length) {
       const melhores = lista.candidatas.map(c => mapaImagens.get(c)).sort((a, b) =>
         b.nota - a.nota || Number(b.classe === 'livre') - Number(a.classe === 'livre'));
       const m = melhores[0];
       linhas.push('', '   ![' + m.legenda + '](<' + m.arquivo + '>)', '',
-        '   *' + m.legenda + ' — ' + m.credito + ' · [' + m.licenca + '](' + m.licenca_url + ') · [ficha da imagem](' + m.pagina + ').*');
+        '   *' + m.legenda + ' — ' + m.titulo + ' · ' + m.credito + ' · [' + m.licenca + '](' + m.licenca_url + ') · [ficha da imagem](' + m.pagina + ').*');
+      if (m.condicoes) linhas.push('   - ' + m.condicoes);
       if (melhores.length > 1) linhas.push('   - Alternativas: ' + melhores.slice(1).map(i => '[' + i.legenda + '](' + i.pagina + ')').join(' / ') + '.');
     } else if (lista) {
       linhas.push('   - Imagem pendente: ' + lista.motivo);
