@@ -1,5 +1,5 @@
 {
-  "_nota": "GERADO por atlas/lab/unidade/gerar-dados.mjs. Não editar à mão. Cópia dos campos que o tocador mostra, lidos de: codex/entregas/C-34-fatos.json.",
+  "_nota": "GERADO por atlas/lab/unidade/gerar-dados.mjs. Não editar à mão. Cópia dos campos que o tocador mostra, lidos de: codex/entregas/C-34-fatos.json, codex/entregas/C-41-fatos.json.",
   "fatos": [
     {
       "id": "ormuz-saida-do-golfo",
@@ -434,6 +434,286 @@
       },
       "obs": "Descrição da cadeia de custos, sem valor ou ano de uma medição. O preço varia com o produto, o local e o posto.",
       "origem": "codex/entregas/C-34-fatos.json"
+    },
+    {
+      "id": "ormuz-fluxo-2025",
+      "frase": "Ormuz movimentou em média 20,9 milhões de barris por dia de petróleo e derivados no primeiro semestre de 2025.",
+      "valor": 20.9,
+      "unidade": "milhões de barris por dia",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA — World Oil Transit Chokepoints",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "Inclui bruto, condensado e derivados. As capacidades dos oleodutos são de petróleo bruto e não medem capacidade ociosa.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "ormuz-quase-parou-2026",
+      "frase": "Depois do início da guerra em 28 de fevereiro de 2026, o tráfego de petroleiros por Ormuz quase parou, segundo a IEA.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2026",
+      "fonte": {
+        "nome": "IEA — Oil Market Report, março de 2026",
+        "url": "https://www.iea.org/reports/oil-market-report-march-2026",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "Fato qualitativo. A avaliação de março descreve forte restrição, com tráfego residual. Os termos da IEA condicionam a licença pública de excertos a uso sem finalidade comercial; o quadro usa fato atribuído.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "ormuz-fevereiro-2026",
+      "frase": "Antes da crise, em fevereiro de 2026, mais de 20 milhões de barris por dia passavam por Ormuz.",
+      "valor": 20,
+      "unidade": "milhões de barris por dia",
+      "ano": "2026",
+      "fonte": {
+        "nome": "IEA — Oil Market Report, abril de 2026",
+        "url": "https://www.iea.org/reports/oil-market-report-april-2026",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "20 é um limite inferior; inclui bruto, líquidos de gás natural e derivados. Os termos da IEA condicionam a licença pública de excertos a uso sem finalidade comercial; o quadro usa fato atribuído.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "ormuz-abril-2026",
+      "frase": "No início de abril de 2026, cerca de 3,8 milhões de barris por dia de petróleo e derivados ainda passavam por Ormuz.",
+      "valor": 3.8,
+      "unidade": "milhões de barris por dia",
+      "ano": "2026",
+      "fonte": {
+        "nome": "IEA — Oil Market Report, abril de 2026",
+        "url": "https://www.iea.org/reports/oil-market-report-april-2026",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "Inclui bruto, líquidos de gás natural e derivados refinados. É média do início de abril, não do mês inteiro. Os termos da IEA condicionam a licença pública de excertos a uso sem finalidade comercial; o quadro usa fato atribuído.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "ormuz-novembro-2026",
+      "frase": "Em novembro de 2026, o fluxo por Ormuz ficou em 11,8 milhões de barris por dia, segundo a IEA.",
+      "valor": 11.8,
+      "unidade": "milhões de barris por dia",
+      "ano": "2026",
+      "fonte": {
+        "nome": "IEA — Oil Market Report, dezembro de 2026",
+        "url": "https://www.iea.org/reports/oil-market-report-december-2026",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "Relatório publicado em 11 de dezembro de 2026. É fluxo pelo estreito, sem as rotas alternativas. O dado é de novembro. Os termos da IEA condicionam a licença pública de excertos a uso sem finalidade comercial; o quadro usa fato atribuído.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "brent-fevereiro-2026",
+      "frase": "O Brent à vista foi cotado a US$ 71,32 por barril em 27 de fevereiro de 2026.",
+      "valor": 71.32,
+      "unidade": "US$ por barril",
+      "ano": "2026",
+      "fonte": {
+        "nome": "EIA — Europe Brent Spot Price FOB",
+        "url": "https://www.eia.gov/dnav/pet/hist/rbrteD.htm",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "Série diária à vista, antes do início do conflito em 28 de fevereiro.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "brent-marco-2026",
+      "frase": "O Brent à vista foi cotado a US$ 95,74 por barril em 6 de março de 2026.",
+      "valor": 95.74,
+      "unidade": "US$ por barril",
+      "ano": "2026",
+      "fonte": {
+        "nome": "EIA — Europe Brent Spot Price FOB",
+        "url": "https://www.eia.gov/dnav/pet/hist/rbrteD.htm",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "Primeira sexta-feira após o início da guerra. Variação observada entre duas datas, sem isolar causas.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "abqaiq-interrupcao-2019",
+      "frase": "Um ataque em 14 de setembro de 2019 interrompeu parte da produção de petróleo da Arábia Saudita.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2019",
+      "fonte": {
+        "nome": "EIA — Efeito da interrupção de produção na Arábia Saudita",
+        "url": "https://www.eia.gov/Todayinenergy/detail.php?id=41413",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "Fato qualitativo. A interrupção foi na produção e no processamento.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "abqaiq-brent-2019",
+      "frase": "O Brent à vista subiu US$ 7,17 por barril de 13 a 16 de setembro de 2019, de US$ 61,25 para US$ 68,42 por barril.",
+      "valor": 7.17,
+      "unidade": "US$ por barril",
+      "ano": "2019",
+      "fonte": {
+        "nome": "EIA — Europe Brent Spot Price FOB",
+        "url": "https://www.eia.gov/dnav/pet/hist/rbrteD.htm",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "Diferença calculada entre a sexta anterior ao ataque e a segunda seguinte. A série registra US$ 65,59 por barril em 17 de setembro.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "filipinas-emergencia-2026",
+      "frase": "Em 24 de março de 2026, as Filipinas decretaram emergência energética nacional e citaram a restrição em Ormuz.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2026",
+      "fonte": {
+        "nome": "Filipinas — Ordem Executiva 110, Biblioteca da Suprema Corte",
+        "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/5/101100",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "O ato trata de segurança do abastecimento e autoriza medidas de resposta. Não é uma medição de escassez. O art. 176 exige autorização prévia para explorar obra estatal com fins lucrativos.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "brasil-diesel-2025",
+      "frase": "Segundo o MME, o diesel importado respondeu por 23% da demanda brasileira por óleo diesel em 2025.",
+      "valor": 23,
+      "unidade": "% da demanda brasileira por óleo diesel",
+      "ano": "2025",
+      "fonte": {
+        "nome": "MME — Nota Informativa 13/2026",
+        "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/abastecimento-de-combustiveis/sala-de-monitoramento-do-abastecimento-marco-de-2026/documentos/nota-informativa-no-132026-dcdp-snpgb.pdf#page=1",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "O MME usa o dado de 2025 para explicar a exposição do Brasil em março de 2026.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "diesel-s10-fevereiro-2026",
+      "frase": "Na semana de 22 a 28 de fevereiro de 2026, o diesel B S10 custou em média R$ 6,09 por litro nos postos brasileiros.",
+      "valor": 6.09,
+      "unidade": "R$ por litro",
+      "ano": "2026",
+      "fonte": {
+        "nome": "ANP — Síntese Semanal 09/2026",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-09.pdf",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "Média nacional semanal de revenda; a semana termina na data de início do conflito.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "diesel-s10-marco-2026",
+      "frase": "Na semana de 22 a 28 de março de 2026, o diesel B S10 custou em média R$ 7,57 por litro nos postos brasileiros.",
+      "valor": 7.57,
+      "unidade": "R$ por litro",
+      "ano": "2026",
+      "fonte": {
+        "nome": "ANP — Síntese Semanal 13/2026",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-13.pdf",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "Média nacional semanal de revenda. A diferença entre médias não mede o repasse isolado de Ormuz.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "diesel-s10-composicao-2026",
+      "frase": "Em março de 2026, a ANP apresentou o preço do diesel B S10 com diesel A, biodiesel, tributos, distribuição e revenda.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2026",
+      "fonte": {
+        "nome": "ANP — Síntese Semanal 13/2026",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-13.pdf",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "Fato qualitativo. A estrutura é da edição de 22 a 28 de março. Cada parcela pode variar.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "brasil-monitora-diesel-2026",
+      "frase": "Em 23 de março de 2026, o governo federal instituiu uma Sala de Situação para monitorar o abastecimento de diesel rodoviário.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2026",
+      "fonte": {
+        "nome": "MME — Nota Informativa 13/2026",
+        "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/abastecimento-de-combustiveis/sala-de-monitoramento-do-abastecimento-marco-de-2026/documentos/nota-informativa-no-132026-dcdp-snpgb.pdf#page=1",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "A nota atribui a medida aos riscos da conjuntura internacional e da interrupção em Ormuz.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "brasil-carga-rodovia-2017",
+      "frase": "Em 2017, as rodovias responderam por 66,21% do transporte de carga do Brasil, medido em toneladas-quilômetro úteis.",
+      "valor": 66.21,
+      "unidade": "% das toneladas-quilômetro úteis",
+      "ano": "2017",
+      "fonte": {
+        "nome": "PRF — Atlas das Rodovias Federais, tabela 10",
+        "url": "https://www.gov.br/prf/pt-br/assuntos/atlas-da-prf/atlas-das-rodovias-federais/atlas_rodovias_fed.pdf/@@display-file/file#page=26",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "É peso multiplicado pela distância transportada, não percentual de caminhões, viagens, toneladas ou da carga em 2026.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "diesel-custo-indireto-2026",
+      "frase": "Segundo o Banco Central, o custo mais alto do diesel pode ser transmitido a outros bens e serviços ao longo da produção e do transporte.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2026",
+      "fonte": {
+        "nome": "Banco Central do Brasil — Relatório de Política Monetária, setembro de 2026",
+        "url": "https://60anos.bcb.gov.br/content/ri/relatorioinflacao/202609/rpm202609b6p.pdf",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "Fato qualitativo. O relatório ressalta que separar o efeito do diesel de outros fatores é difícil e que o repasse pode ser gradual. A política do BC permite reproduzir conteúdo com crédito e integridade; não trata expressamente de uso comercial.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "diesel-cotacao-cambio-2026",
+      "frase": "Na referência da subvenção ao diesel de 2026, a ANP usou cotações internacionais e uma conversão de dólar para real.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2026",
+      "fonte": {
+        "nome": "ANP — Nota Técnica 18/2026, página 4",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/consultas-e-audiencias-publicas/consulta-audiencia-publica/2026/arquivos/cp-04-2026/nt-18-2026.pdf#page=4",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "A nota mostra os dois fatores que entram na referência do diesel para a subvenção. O cálculo não é uma regra de preço na bomba.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "ormuz-fechamento-mme-2026",
+      "frase": "O MME descreveu a interrupção em Ormuz em 2026 como fechamento do transporte de carga.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2026",
+      "fonte": {
+        "nome": "MME — Nota Informativa 13/2026",
+        "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/abastecimento-de-combustiveis/sala-de-monitoramento-do-abastecimento-marco-de-2026/documentos/nota-informativa-no-132026-dcdp-snpgb.pdf#page=1",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "O item 1.1 usa a palavra fechamento. A IEA mediu fluxo residual no início de abril. A nota descreve o evento sem quantificar passagem de cargas nesta frase.",
+      "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "brent-abril-dezembro-2026",
+      "frase": "Em 2026, o Brent à vista chegou a US$ 138,21 por barril em 7 de abril e estava em US$ 83,33 em 15 de dezembro.",
+      "valor": 138.21,
+      "unidade": "US$ por barril",
+      "ano": "2026",
+      "fonte": {
+        "nome": "EIA — Europe Brent Spot Price FOB",
+        "url": "https://www.eia.gov/dnav/pet/hist/rbrteD.htm",
+        "lido_em": "2026-12-17"
+      },
+      "obs": "A segunda medição da mesma série foi de US$ 83,33. Na semana de 6 de abril a célula de segunda-feira está vazia. O preço de US$ 138,21 está na terça-feira, dia 7.",
+      "origem": "codex/entregas/C-41-fatos.json"
     }
   ]
 }

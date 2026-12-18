@@ -14,7 +14,9 @@
    "aconteceu" com quando (até 40), manchete (até 90) e pelo menos um fato;
    unidade.abertura (fala até 140, mapa); objetivo da lição e da cena (até
    90); mapa.nomes (lugar conhecido ou rótulo livre com texto, [lng, lat] e
-   tipo "mar" ou "regiao") sem nenhum candidato de tocar-no-mapa.
+   tipo "mar" ou "regiao") sem nenhum candidato de tocar-no-mapa; "imagem"
+   (id de img/creditos.json com o .jpg na pasta img/, "quando" "antes" ou
+   "depois" no tipo de tela em que vale, "foco" com dois números de 0 a 1).
    Termina com "OK: nenhum erro" ou lista os erros e sai com código 1.
    Avisos não derrubam. Sem dependências: só Node 18+.
    ========================================================================== */
@@ -38,10 +40,25 @@ catch (e) { console.error(`ERRO  não consegui ler ${nomeCurto}: ${e.message}`);
 
 const fatosJson = await lerJson(path.join(AQUI, 'fatos.json'));
 const lugaresJson = await lerJson(path.join(AQUI, 'lugares.json'));
+// fichas das fotos (img/creditos.json), com a marca de que o arquivo .jpg está na pasta
+const PASTA_IMG = path.join(AQUI, 'img');
+let creditosJson = { imagens: [] };
+try { creditosJson = await lerJson(path.join(PASTA_IMG, 'creditos.json')); }
+catch (e) { console.log(`AVISO não consegui ler img/creditos.json (${e.message}): toda "imagem" das telas vai ser acusada`); }
+const imagens = {};
+for (const f of Array.isArray(creditosJson.imagens) ? creditosJson.imagens : []) {
+  if (!f || typeof f.id !== 'string') continue;
+  const arquivoOk = typeof f.arquivo === 'string' && /^[a-z0-9-]+\.jpg$/.test(f.arquivo);
+  let existe = false;
+  if (arquivoOk) { try { existe = (await fs.stat(path.join(PASTA_IMG, f.arquivo))).isFile(); } catch { existe = false; } }
+  imagens[f.id] = { ...f, arquivoExiste: existe };
+}
+
 const dados = {
   fatos: Object.fromEntries((fatosJson.fatos || []).map(f => [f.id, f])),
   lugares: lugaresJson.lugares || {},
   paises: lugaresJson.paises || {},
+  imagens,
 };
 
 const { erros, avisos } = N.validarUnidade(unidade, dados);
