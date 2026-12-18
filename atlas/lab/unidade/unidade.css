@@ -363,6 +363,10 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   padding: 6px 4px;
 }
 .personagem.lia .personagem-nome { font-size: 16px; color: var(--text); }
+/* a Lia com a arte (arte/lia-*.png): o mesmo tamanho do Rumo; a largura desliza da caixa (88 px) para 68 px, sem salto no balão */
+.personagem.lia { transition: width var(--transicao) ease-out; }
+.personagem.lia.com-arte { width: 68px; min-height: 0; padding: 0; }
+.personagem.lia.com-arte.grande { width: 120px; }
 .provisorio { font-size: 14px; line-height: 1.2; color: var(--muted); }
 .balao {
   flex: 1 1 auto;

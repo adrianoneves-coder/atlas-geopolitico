@@ -27,6 +27,10 @@
   const $ = id => document.getElementById(id);
   const AMOSTRA = 'ormuz-amostra';
   const POSE = p => `../../jogo/img/guia-${p}-128.png`;
+  // a Lia tem expressões próprias; cada pose do tocador usa uma delas (arte em arte/, ver LEIAME.md)
+  const LIA = e => `arte/lia-${e}-128.png`;
+  const EXPRESSAO_LIA = { neutro: 'neutra', pensando: 'investigando', certo: 'satisfeita', errado: 'preocupada', comemora: 'satisfeita' };
+  const expressaoLia = pose => EXPRESSAO_LIA[pose] || 'neutra';
   const PERGUNTAM = ['tocar-no-mapa', 'escolha', 'aconteceu', 'ordenar', 'conclusao', 'palpite'];
   const MAPA_BAIXO = ['escolha', 'aconteceu', 'palpite', 'ordenar', 'conclusao'];
   const MUNDO = [-170, -56, 180, 78];
@@ -265,6 +269,8 @@
     topo('parte');
     // as fotos da parte começam a carregar já, para estarem prontas quando a tela delas chegar
     for (const t of p.telas) { const im = N.imagemDaTela(t); if (im && creditos[im.id]) carregarFoto(im.id); }
+    // e as expressões da Lia, se ela fala na parte: a troca de pose na resposta não pisca
+    if (p.telas.some(t => ehObjeto(t) && t.quem === 'lia')) for (const e of new Set(Object.values(EXPRESSAO_LIA))) carregarLia(e);
     aberturaDaParte();
   }
 
@@ -460,9 +466,12 @@
       return d;
     }
     if (quem === 'lia') {
+      // caixa cinza até a arte carregar (ou para sempre, se o arquivo não existir); com a arte, a imagem no lugar
       const d = el('div', 'personagem lia caixa-cinza');
       d.setAttribute('aria-hidden', 'true');
       d.append(el('span', 'personagem-nome', 'Lia'), el('span', 'provisorio', 'arte provisória'));
+      d.dataset.pose = pose;
+      poseDaLia(d, pose);
       return d;
     }
     return null;
@@ -470,9 +479,16 @@
   // troca de pose com um movimento curto: pulo no acerto, balanço no erro (o CSS tira com redução de movimento)
   function trocarPose(pose, movimento) {
     const p = ui && ui.personagem;
-    if (!p || !p.classList.contains('rumo')) return;
-    p.querySelector('img').src = POSE(pose);
-    p.dataset.pose = pose;
+    if (!p) return;
+    if (p.classList.contains('lia')) {
+      // a Lia ainda na caixa cinza não se mexe; a expressão nova entra quando (e se) a imagem dela carregar
+      p.dataset.pose = pose;
+      poseDaLia(p, pose);
+      if (!p.classList.contains('com-arte')) return;
+    } else if (p.classList.contains('rumo')) {
+      p.querySelector('img').src = POSE(pose);
+      p.dataset.pose = pose;
+    } else return;
     if (movimento) {
       p.classList.remove('pula', 'balanca');
       void p.offsetWidth;
@@ -480,6 +496,61 @@
     }
   }
   function caixaCinza(texto) { return el('div', 'caixa-cinza', texto); }
+
+  // Arte da Lia: cada expressão carrega uma vez só (num Image fora da tela) e guarda se deu certo. O <img> da tela só
+  // recebe endereço que já carregou: sem a arte, nada de ícone de imagem quebrada nem erro; fica a caixa cinza.
+  const artesLia = new Map();   // expressão -> { estado: 'carregando' | 'ok' | 'falhou', avisar: [] }
+  function carregarLia(expr) {
+    if (artesLia.has(expr)) return artesLia.get(expr);
+    const a = { estado: 'carregando', avisar: [] };
+    artesLia.set(expr, a);
+    const img = new Image();
+    const pronto = ok => {
+      a.estado = ok && img.naturalWidth > 0 ? 'ok' : 'falhou';
+      const avisar = a.avisar; a.avisar = [];
+      for (const f of avisar) { try { f(); } catch { /* um aviso que falha não derruba os outros */ } }
+    };
+    img.onload = () => pronto(true);
+    img.onerror = () => pronto(false);
+    img.src = LIA(expr);
+    return a;
+  }
+  // põe a expressão da pose na Lia "d" quando a imagem estiver pronta; se ela falhar, fica o que está (caixa ou a
+  // expressão anterior). Só vale o último pedido: uma resposta rápida não é desfeita por uma imagem que chegou atrasada.
+  let pedidoLia = 0;
+  function poseDaLia(d, pose) {
+    const expr = expressaoLia(pose);
+    const meu = ++pedidoLia;
+    d.dataset.pedido = String(meu);
+    const a = carregarLia(expr);
+    const aplicar = () => {
+      if (a.estado !== 'ok' || d.dataset.pedido !== String(meu)) return;
+      let img = d.querySelector('img');
+      if (!img) {
+        img = el('img');
+        img.alt = '';
+        img.width = 128; img.height = 128;
+        // por garantia: se o <img> falhar mesmo depois do pré-carregamento, volta à expressão que já estava à vista
+        // (e, sem nenhuma que valha, volta a caixa cinza: nada de ícone de imagem quebrada)
+        img.onerror = () => {
+          if (d.dataset.arte && img.getAttribute('src') !== d.dataset.arte) img.src = d.dataset.arte;
+          else {
+            // nenhuma expressão vale: volta a caixa cinza, em vez de deixar um espaço vazio
+            delete d.dataset.arte;
+            d.classList.remove('com-arte');
+            d.classList.add('caixa-cinza');
+            d.replaceChildren(el('span', 'personagem-nome', 'Lia'), el('span', 'provisorio', 'arte provisória'));
+          }
+        };
+        img.onload = () => { img.style.visibility = ''; d.dataset.arte = img.getAttribute('src'); };
+        d.classList.remove('caixa-cinza');
+        d.classList.add('com-arte');
+        d.replaceChildren(img);
+      }
+      img.src = LIA(expr);
+    };
+    if (a.estado === 'carregando') a.avisar.push(aplicar); else aplicar();
+  }
 
   // simulações da tela: a da própria tela e as dos números do mapa (base, "depois" e estados)
   function simulacoesDaTela(tela) {
