@@ -57,7 +57,7 @@ O que o dono joga no momento 3 do plano: uma lição curta de 90 segundos e a ab
 - [x] Depende de A-97 na main (PR 115 mesclado em 2026-12-16).
 - [x] Depende de C-41 na main, com o roteiro aprovado pelo dono (momento 1): PR 119 mesclado em 2026-12-18.
 - [ ] A arte da Lia e as expressões do Rumo escolhidas pelo dono estão na main (C-47 entrega os três traços; a arte final vem depois da escolha).
-- [ ] O plano visual da C-46, com as imagens que o dono escolher, está na main: a lição não pode ser só mapa (retorno de 2026-12-18). O plano entrou na main em 2026-12-18 (PR 127); faltam a escolha e o download das imagens.
+- [ ] O plano visual da C-46, com as imagens que o dono escolher, está na main: a lição não pode ser só mapa (retorno de 2026-12-18). O plano entrou na main em 2026-12-18 (PR 127). O dono autorizou o download ("Pode baixar") e as sete imagens de nota mais alta entraram em `atlas/lab/unidade/img/` (A-104, PR 129); falta o tocador mostrá-las.
 - [ ] A lição e a abertura da cena seguem o roteiro aprovado, tela por tela.
 - [ ] Som de acerto e de erro, com botão de silenciar.
 - [ ] Funciona em 375 px e em 1280 px, com o console sem erros.
@@ -190,6 +190,17 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-104 · Imagens reais da unidade de Ormuz
+- **Porte:** P · **Modelo:** Fable 5.2 · **Meta:** Jogo 2
+- **Feito por:** Fable 5.2 (orquestradora), com as fichas da C-46 do Codex; revisão Opus 5.5 (`revisor`). PR 129 mesclado em 2026-12-18 (só mexe em `atlas/lab/`).
+As sete fotos e imagens de satélite que o plano visual da C-46 pede, baixadas com a autorização do dono ("Pode baixar", 2026-12-18), reduzidas para no máximo 1280 px e guardadas em `atlas/lab/unidade/img/` com `creditos.json` (legenda, crédito, licença, origem e SHA-256) e `LEIAME.md` (regras de uso).
+- [x] As sete autorizadas e só elas: Ormuz (MODIS, 2020), petroleiro no Iraque (2009), Singapura à noite (2024), sul da África (2019), refinaria de Cubatão (2014), BR-135 (2012) e posto em Bananal (2011).
+- [x] Download com o número de bytes igual ao da ficha da C-46 nas sete.
+- [x] JPEG válido, no máximo 1280 px, proporção mantida, sem metadados; 1,1 MB no total.
+- [x] Legenda, crédito, licença, endereço e data iguais aos da ficha, conferidos por script.
+- [x] As sete carregam no navegador com as medidas do `creditos.json`; console sem erros; `check-data` passa.
+- Fica para a montagem (A-98): enquadramento em 375 px e 1280 px; link do crédito do petroleiro para a página conferida em dvidshub.net (o texto de atribuição do DVIDS escreve dvidshub.site); a foto do posto só com a legenda à vista (preços de 2011 na placa).
 
 ### A-103 · Laboratório: animações desenhadas em canvas e versão nos arquivos
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
