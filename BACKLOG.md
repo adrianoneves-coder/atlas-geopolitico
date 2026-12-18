@@ -191,6 +191,22 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 
 ## Feito
 
+### A-102 · Laboratório: mapa do tocador desenhado em canvas
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+O dono mandou a captura da página de teste (A-101) no Samsung Internet 31 com tema escuro, em 2026-12-18: só o desenho em canvas sai com as cores certas; SVG com cores sólidas, SVG "só escuro" e SVG como imagem saem errados; o degradê salva o contorno do nome e deixa a terra quase preta; nome em HTML com fundo escuro sai certo; e não dá para detectar o problema por código. O mapa do tocador troca as duas camadas de SVG por dois canvas.
+- [x] Todo o desenho do mapa (oceano, terra, país aceso, contornos, rotas, lugar fechado, pontos, nomes, número, notas) sai de canvas; nenhum SVG pinta o mapa.
+- [x] No Chrome as telas da amostra ficam iguais às de antes: seis telas comparadas com a versão publicada.
+- [x] Voo de câmera, troca entre contorno leve e detalhado, rota animada, país aceso, lugar fechado, número e nomes de fundo continuam funcionando; a lição roda até a revisão final.
+- [x] Pontos de tocar continuam botões HTML, alinhados com o desenho, inclusive depois de redimensionar.
+- [x] Funciona em 300, 360 e 1280 px, com o console sem erros.
+- [ ] Cores certas no Samsung Internet com tema escuro: só o dono confirma, no aparelho.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/126
+- **Resumo:** O mapa do tocador passa a ser desenhado de um jeito que o navegador da Samsung com tema escuro não repinta. No computador a aparência é a mesma de antes.
+- **Como testar:** Abrir https://adrianoneves-coder.github.io/atlas-geopolitico/lab/ no celular, tocar em "Tocador de unidades" e jogar "A porta do Golfo". Conferir a terra escura, os nomes legíveis e dizer se ficou mais leve ou mais travado.
+- **Feito por:** Claude Opus 5.5 (dev-m), com um ajuste da orquestradora (Claude Fable 5.2); revisão de Claude Sonnet 5.5 (revisor), sem defeito que impeça, com um ajuste de acessibilidade aplicado.
+- **Não testado:** o Samsung Internet e a fluidez no celular. Telas de densidade 3 usam densidade 2 (letras um pouco menos nítidas). As páginas de `atlas/lab/animacoes/` continuam em SVG e continuam erradas nesse navegador: a correção vem quando cada movimento for para o tocador (ver "Ideias").
+- **Mesclado:** PR 126 em 2026-12-18 pela orquestradora, sem esperar o dono, porque só mexe em `atlas/lab/` (regra "Laboratório" do plano aprovado).
+
 ### A-101 · Laboratório: teste de cores para o Android
 - **Porte:** P · **Modelo:** Sonnet 5.5 · **Meta:** Jogo 2
 O dono testou as animações no celular (retorno de 2026-12-18, com três capturas): "Ficou zuado o design e as cores no Android". No Samsung Internet com tema escuro, a terra do mapa sai cinza-clara e os nomes viram um borrão branco, o mesmo defeito que ele tinha visto nas letras do mapa do tocador. As páginas já se declaram escuras; o navegador repinta mesmo assim as cores escuras das formas e dos textos do SVG, e deixa certos os selos em HTML. Não há esse navegador no computador de desenvolvimento: esta página serve para ele mandar uma captura e mostrar qual técnica escapa.
