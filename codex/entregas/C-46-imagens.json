@@ -1,0 +1,329 @@
+{
+  "lido_em": "2026-12-18",
+  "fontes": [
+    {
+      "nome": "Wikimedia Commons",
+      "termos": "https://commons.wikimedia.org/wiki/Commons:Reuse",
+      "lido_em": "2026-12-18",
+      "observacao": "Licença verificada arquivo a arquivo. Domínio público ou Creative Commons não NC; conservar atribuição e, em BY-SA, licença compatível se adaptar."
+    },
+    {
+      "nome": "NASA — uso de imagens e mídia",
+      "termos": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "lido_em": "2026-12-18",
+      "observacao": "Imagens próprias em uso factual e educacional; creditar e evitar aparência de endosso e pessoas identificáveis."
+    },
+    {
+      "nome": "NASA — Gateway to Astronaut Photography of Earth",
+      "termos": "https://eol.jsc.nasa.gov/FAQ/#download",
+      "lido_em": "2026-12-18",
+      "observacao": "Crédito pedido e número da foto; permite reprodução de fotografia sem direitos reservados, sem simular endosso."
+    },
+    {
+      "nome": "DVIDS",
+      "termos": "https://www.dvidshub.net/about/copyright",
+      "lido_em": "2026-12-18",
+      "observacao": "Arquivo individual marcado PUBLIC DOMAIN; manter aviso de não endosso e não usar marcas militares em publicidade."
+    },
+    {
+      "nome": "Agência Brasil",
+      "termos": "https://agenciabrasil.ebc.com.br/sobre",
+      "lido_em": "2026-12-18",
+      "observacao": "A política atual exige contato para uso comercial; nenhuma imagem incorporada."
+    },
+    {
+      "nome": "Ministério de Portos e Aeroportos",
+      "termos": "https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/noticias/2025/12/refinaria-no-porto-de-suape-pe-recebe-investimentos-para-obras-de-expansao-e-modernizacao",
+      "lido_em": "2026-12-18",
+      "observacao": "CC BY-ND 3.0 no rodapé da matéria. Foto de grupo tem rostos identificáveis; descartada."
+    },
+    {
+      "nome": "Flickr — Programa de Aceleração do Crescimento",
+      "termos": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "lido_em": "2026-12-18",
+      "observacao": "Fotos de Repar/Replan com CC BY-NC-SA 2.0. Descartadas para produto pago."
+    }
+  ],
+  "imagens": [
+    {
+      "id": "ormuz-terra",
+      "tipo": "satelite",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Strait_of_Hormuz_(MODIS_2020-12-04).jpg",
+      "arquivo": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Strait_of_Hormuz_%28MODIS_2020-12-04%29.jpg",
+      "titulo": "Strait of Hormuz (MODIS 2020-12-04).jpg",
+      "credito": "MODIS Land Rapid Response Team, NASA GSFC",
+      "licenca": "Domínio público (NASA)",
+      "licenca_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "classe": "livre",
+      "lido_em": "2026-12-18",
+      "data_foto": "2020-12-02",
+      "episodio_2026": false,
+      "largura": 2235,
+      "altura": 1741,
+      "bytes": 361052,
+      "legenda": "Ormuz visto do espaço, 2 de dezembro de 2020 (arquivo).",
+      "mostra": "Imagem em cor natural do estreito entre Golfo Pérsico e golfo de Omã, com a península de Musandam e Qeshm.",
+      "rotulos": "Sem texto embutido.",
+      "rosto_identificavel": false,
+      "nota": 3,
+      "motivo_nota": "A abertura entre as duas massas de terra fica nítida.",
+      "como_conferiu": "Página da imagem e termos abertos; arquivo aberto em visualização temporária, sem imagem no repositório.",
+      "tamanho_fonte": "Content-Length da resposta HEAD 200."
+    },
+    {
+      "id": "ormuz-iss",
+      "tipo": "satelite",
+      "pagina": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=33602&mission=ISS023&roll=E",
+      "arquivo": "https://eol.jsc.nasa.gov/DatabaseImages/ESC/large/ISS023/ISS023-E-33602.JPG",
+      "titulo": "Astronaut Photo ISS023-E-33602 IRAN",
+      "credito": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+      "licenca": "Domínio público (NASA, fotografia de astronauta)",
+      "licenca_url": "https://eol.jsc.nasa.gov/FAQ/#download",
+      "classe": "livre",
+      "lido_em": "2026-12-18",
+      "data_foto": "2010-05-06",
+      "episodio_2026": false,
+      "largura": 4256,
+      "altura": 2913,
+      "bytes": 690613,
+      "legenda": "Ormuz de perto, 6 de maio de 2010 (ISS023-E-33602, arquivo).",
+      "mostra": "Fotografia orbital catalogada com Ormuz, Musandam e Qeshm entre as feições.",
+      "rotulos": "Código ISS023E033602 na margem inferior; sem texto geográfico.",
+      "rosto_identificavel": false,
+      "nota": 2,
+      "motivo_nota": "A aproximação dá sensação orbital, mas nuvens e recorte escondem parte da passagem.",
+      "como_conferiu": "Página da imagem e termos abertos; arquivo aberto em visualização temporária, sem imagem no repositório.",
+      "tamanho_fonte": "Content-Length da resposta HEAD 200."
+    },
+    {
+      "id": "petroleiro-iraque",
+      "tipo": "foto",
+      "pagina": "https://www.dvidshub.net/image/9153036/oil-tanker-loads-up-al-basrah-oil-terminal-persian-gulf",
+      "arquivo": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2507/9153036/1000w_q95.jpg",
+      "titulo": "Oil Tanker Loads Up at Al Basrah Oil Terminal in Persian Gulf [Image 3 of 4]",
+      "credito": "U.S. Army photo by Spc. Darryl L. Montgomery. Courtesy Photo, War.gov, via DVIDS (https://www.dvidshub.site/image/9153036/oil-tanker-loads-up-al-basrah-oil-terminal-persian-gulf).",
+      "licenca": "Domínio público (DVIDS), com aviso de não endosso",
+      "licenca_url": "https://www.dvidshub.net/about/copyright",
+      "classe": "livre com condição",
+      "lido_em": "2026-12-18",
+      "data_foto": "2009-09-05",
+      "episodio_2026": false,
+      "largura": 1000,
+      "altura": 670,
+      "bytes": 251340,
+      "legenda": "Petroleiro carregando em Al Basrah, Iraque, 5 de setembro de 2009 (arquivo).",
+      "mostra": "Petroleiro atracado no terminal Al Basrah, no Golfo Pérsico, durante o carregamento.",
+      "rotulos": "Nome próprio do navio no casco; sem rótulo geográfico.",
+      "rosto_identificavel": false,
+      "nota": 3,
+      "motivo_nota": "A escala do casco junto ao terminal dá uma visão concreta do embarque.",
+      "como_conferiu": "Página da imagem e termos abertos; arquivo aberto em visualização temporária, sem imagem no repositório.",
+      "tamanho_fonte": "Content-Length da resposta HEAD 200.",
+      "condicoes": "The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+      "versao": "Versão pública exibida na página (1000 px); dimensões conferidas nessa versão, não no original de 1200 × 804."
+    },
+    {
+      "id": "singapura-noite",
+      "tipo": "satelite",
+      "pagina": "https://science.nasa.gov/earth/earth-observatory/singapore-and-malaysia-at-night-154170/",
+      "arquivo": "https://eol.jsc.nasa.gov/DatabaseImages/EO/highres/ISS070/ISS070-E-80842.JPG",
+      "titulo": "Singapore and Malaysia at Night",
+      "credito": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+      "licenca": "Domínio público (NASA, fotografia da ISS)",
+      "licenca_url": "https://eol.jsc.nasa.gov/FAQ/#download",
+      "classe": "livre",
+      "lido_em": "2026-12-18",
+      "data_foto": "2024-01-26",
+      "episodio_2026": false,
+      "largura": 3601,
+      "altura": 3001,
+      "bytes": 5743069,
+      "legenda": "Singapura e Malásia à noite, 26 de janeiro de 2024 (ISS070-E-80842, arquivo).",
+      "mostra": "Fotografia da estação espacial com portos iluminados e barcos no estreito de Singapura.",
+      "rotulos": "Sem texto embutido.",
+      "rosto_identificavel": false,
+      "nota": 3,
+      "motivo_nota": "A iluminação dá outra escala da logística portuária, em contraste com a vista diurna de Ormuz.",
+      "como_conferiu": "Página NASA Earth Observatory, ficha ISS070-E-80842 e termos abertos; visualização temporária da versão dinâmica e HEAD do recorte original.",
+      "tamanho_fonte": "Content-Length da resposta HEAD 200, arquivo EO de alta resolução da ficha ISS070-E-80842.",
+      "versao": "Recorte sem anotações da Earth Observatory, disponível na ficha da ISS. Visual conferido na versão dinâmica de 1280 × 1066 da mesma imagem."
+    },
+    {
+      "id": "cabo-iss",
+      "tipo": "satelite",
+      "pagina": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=10543&mission=ISS058&roll=E",
+      "arquivo": "https://eol.jsc.nasa.gov/DatabaseImages/ESC/large/ISS058/ISS058-E-10543.JPG",
+      "titulo": "Astronaut Photo ISS058-E-10543 REPUBLIC SOUTH AFRICA",
+      "credito": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+      "licenca": "Domínio público (NASA, fotografia de astronauta)",
+      "licenca_url": "https://eol.jsc.nasa.gov/FAQ/#download",
+      "classe": "livre",
+      "lido_em": "2026-12-18",
+      "data_foto": "2019-02-05",
+      "episodio_2026": false,
+      "largura": 5568,
+      "altura": 3712,
+      "bytes": 4565962,
+      "legenda": "Sul da África visto da ISS, 5 de fevereiro de 2019 (ISS058-E-10543, arquivo).",
+      "mostra": "A ficha da fotografia orbital identifica o cabo da Boa Esperança e Cape Point.",
+      "rotulos": "Sem rótulos geográficos embutidos.",
+      "rosto_identificavel": false,
+      "nota": 3,
+      "motivo_nota": "A perspectiva oblíqua e o horizonte dão sensação de viagem.",
+      "como_conferiu": "Página da imagem e termos abertos; arquivo aberto em visualização temporária, sem imagem no repositório.",
+      "tamanho_fonte": "Content-Length da resposta HEAD 200."
+    },
+    {
+      "id": "refinaria-cubatao",
+      "tipo": "foto",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Refinaria_Presidente_Bernardes_-_panoramio_(1).jpg",
+      "arquivo": "https://upload.wikimedia.org/wikipedia/commons/8/87/Refinaria_Presidente_Bernardes_-_panoramio_%281%29.jpg",
+      "titulo": "Refinaria Presidente Bernardes - panoramio (1).jpg",
+      "credito": "enioprado",
+      "licenca": "CC BY-SA 3.0 Unported",
+      "licenca_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "classe": "livre com condição",
+      "data_foto": "2014-04-12",
+      "largura": 4928,
+      "altura": 3280,
+      "bytes": 6875051,
+      "legenda": "Refinaria Presidente Bernardes, Cubatão (SP), 12 de abril de 2014 (arquivo).",
+      "mostra": "Vista da Refinaria Presidente Bernardes, identificada pelo autor em Cubatão.",
+      "rotulos": "Sem rótulos geográficos; inscrições industriais distantes.",
+      "nota": 3,
+      "motivo_nota": "Tanques e torres aparecem numa vista externa com vegetação no primeiro plano.",
+      "tamanho_fonte": "Content-Length da resposta GET 200 (visualização temporária).",
+      "condicoes": "Creditar, indicar alterações e manter licença compatível em obra derivada.",
+      "lido_em": "2026-12-18",
+      "episodio_2026": false,
+      "rosto_identificavel": false,
+      "como_conferiu": "Página do arquivo e licença abertas; imagem aberta em visualização temporária. Nenhum arquivo de imagem no repositório."
+    },
+    {
+      "id": "rodovia-br135",
+      "tipo": "foto",
+      "pagina": "https://commons.wikimedia.org/wiki/File:BR-135_no_Maranh%C3%A3o_-_2012.jpg",
+      "arquivo": "https://upload.wikimedia.org/wikipedia/commons/7/77/BR-135_no_Maranh%C3%A3o_-_2012.jpg",
+      "titulo": "BR-135 no Maranhão - 2012.jpg",
+      "credito": "Agência CNT de Rodovias",
+      "licenca": "CC BY 2.0 Generic",
+      "licenca_url": "https://creativecommons.org/licenses/by/2.0/",
+      "classe": "livre com condição",
+      "data_foto": "2012-07-24",
+      "largura": 2500,
+      "altura": 1875,
+      "bytes": 273777,
+      "legenda": "Caminhões na BR-135, Maranhão, 24 de julho de 2012 (arquivo).",
+      "mostra": "Vista da rodovia BR-135 no Maranhão, conforme a ficha, com caminhões visíveis na estrada.",
+      "rotulos": "Sem textos explicativos; inscrições veiculares pequenas.",
+      "nota": 3,
+      "motivo_nota": "A estrada em perspectiva coloca a pessoa à altura de uma viagem de carga.",
+      "tamanho_fonte": "Content-Length da resposta HEAD 200, confirmado no GET.",
+      "condicoes": "Crédito, título e link da licença; indicar modificações se houver.",
+      "lido_em": "2026-12-18",
+      "episodio_2026": false,
+      "rosto_identificavel": false,
+      "como_conferiu": "Página do arquivo e licença abertas; imagem aberta em visualização temporária. Nenhum arquivo de imagem no repositório."
+    },
+    {
+      "id": "posto-bananal",
+      "tipo": "foto",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Posto_de_gasolina_Petrobras,_em_Bananal.jpg",
+      "arquivo": "https://upload.wikimedia.org/wikipedia/commons/2/26/Posto_de_gasolina_Petrobras%2C_em_Bananal.jpg",
+      "titulo": "Posto de gasolina Petrobras, em Bananal.jpg",
+      "credito": "Eduardo P",
+      "licenca": "CC BY-SA 3.0 Unported",
+      "licenca_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "classe": "livre com condição",
+      "data_foto": "2011-04-03",
+      "largura": 4288,
+      "altura": 3216,
+      "bytes": 3044674,
+      "legenda": "Posto em Bananal (SP), 3 de abril de 2011 (arquivo; os preços das placas são históricos).",
+      "mostra": "Posto de gasolina Petrobras em Bananal, estado de São Paulo, conforme a ficha.",
+      "rotulos": "Português; marca BR, nomes de produtos e preços antigos de gasolina e etanol. Nenhum dos preços serve como dado de 2026.",
+      "nota": 2,
+      "motivo_nota": "O lugar é reconhecível e as bombas estão em primeiro plano, mas as placas antigas exigem legenda clara.",
+      "tamanho_fonte": "Content-Length da resposta GET 200 (visualização temporária).",
+      "condicoes": "Crédito, link da licença, indicação de mudanças e licença compatível em obra derivada. Uso factual, sem sugerir patrocínio.",
+      "lido_em": "2026-12-18",
+      "episodio_2026": false,
+      "rosto_identificavel": false,
+      "como_conferiu": "Página do arquivo e licença abertas; imagem aberta em visualização temporária. Nenhum arquivo de imagem no repositório."
+    }
+  ],
+  "telas": [
+    {
+      "bloco": "l1",
+      "tela": 1,
+      "candidatas": [
+        "ormuz-terra",
+        "ormuz-iss"
+      ]
+    },
+    {
+      "bloco": "l1",
+      "tela": 3,
+      "candidatas": [
+        "petroleiro-iraque"
+      ]
+    },
+    {
+      "bloco": "l1",
+      "tela": 6,
+      "candidatas": [
+        "singapura-noite"
+      ]
+    },
+    {
+      "bloco": "l2",
+      "tela": 1,
+      "candidatas": [
+        "ormuz-terra",
+        "ormuz-iss"
+      ]
+    },
+    {
+      "bloco": "l3",
+      "tela": 1,
+      "candidatas": [
+        "petroleiro-iraque"
+      ]
+    },
+    {
+      "bloco": "l4",
+      "tela": 1,
+      "candidatas": [
+        "refinaria-cubatao"
+      ]
+    },
+    {
+      "bloco": "l4",
+      "tela": 6,
+      "candidatas": [
+        "rodovia-br135"
+      ]
+    },
+    {
+      "bloco": "cena-A",
+      "tela": 2,
+      "candidatas": [
+        "posto-bananal"
+      ]
+    },
+    {
+      "bloco": "desfecho",
+      "tela": 3,
+      "candidatas": [
+        "rodovia-br135"
+      ]
+    },
+    {
+      "bloco": "desfecho",
+      "tela": 7,
+      "candidatas": [
+        "cabo-iss"
+      ]
+    }
+  ]
+}

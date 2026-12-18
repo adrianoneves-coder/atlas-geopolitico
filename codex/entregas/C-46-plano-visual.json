@@ -1,0 +1,820 @@
+{
+  "unidade": "ormuz-brasil",
+  "lido_em": "2026-12-18",
+  "fatos_novos": [
+    {
+      "id": "visual-ormuz-parte",
+      "frase": "Cerca de um quarto do comércio marítimo mundial de petróleo passou por Ormuz no primeiro semestre de 2025.",
+      "valor": 25,
+      "unidade": "% do comércio marítimo de petróleo e derivados",
+      "ano": 2025,
+      "fonte": {
+        "nome": "EIA — World Oil Transit Chokepoints",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "lido_em": "2026-12-18",
+        "como_li": "página aberta"
+      },
+      "obs": "Reconferência do fato ormuz-parte-do-petroleo da C-34; aproximação publicada pela EIA."
+    },
+    {
+      "id": "visual-ormuz-asia",
+      "frase": "A Ásia recebeu 89% do bruto e condensado que passaram por Ormuz no primeiro semestre de 2025.",
+      "valor": 89,
+      "unidade": "% do bruto e condensado que transitaram por Ormuz",
+      "ano": 2025,
+      "fonte": {
+        "nome": "EIA — World Oil Transit Chokepoints",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "lido_em": "2026-12-18",
+        "como_li": "página aberta"
+      },
+      "obs": "Reconferência de ormuz-destino-asia da C-34; exclui derivados e GNL."
+    },
+    {
+      "id": "visual-duto-saudita",
+      "frase": "O duto saudita Leste–Oeste tem capacidade de projeto de 5 milhões de barris por dia.",
+      "valor": 5,
+      "unidade": "milhões de barris de bruto por dia (capacidade de projeto)",
+      "ano": 2025,
+      "fonte": {
+        "nome": "EIA — Amid regional conflict, the Strait of Hormuz remains critical oil chokepoint",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
+        "lido_em": "2026-12-18",
+        "como_li": "página aberta"
+      },
+      "obs": "Reconferência de ormuz-duto-saudita da C-34. Capacidade de projeto; há ampliação reportada pela IEA, sem confirmar vazão sustentada."
+    },
+    {
+      "id": "visual-duto-emirados",
+      "frase": "O duto dos Emirados até Fujairah tem capacidade reportada de cerca de 1,8 milhão de barris por dia.",
+      "valor": 1.8,
+      "unidade": "milhão de barris de bruto por dia (capacidade reportada)",
+      "ano": 2025,
+      "fonte": {
+        "nome": "EIA — Amid regional conflict, the Strait of Hormuz remains critical oil chokepoint",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
+        "lido_em": "2026-12-18",
+        "como_li": "página aberta"
+      },
+      "obs": "Reconferência de ormuz-duto-emirados da C-34. Capacidade reportada, sem estimar folga."
+    }
+  ],
+  "telas": [
+    {
+      "bloco": "l1",
+      "tela": 1,
+      "resumo": "Onde os dois golfos se encontram?",
+      "tipo": "mapa",
+      "aparece": "Mapa com três pontos sem nome; após acertar, aproximação e foto orbital de Ormuz, com suas duas margens.",
+      "motivo": "A localização vem primeiro; a fotografia confirma que o gargalo existe.",
+      "apoio": "satelite"
+    },
+    {
+      "bloco": "l1",
+      "tela": 2,
+      "resumo": "Siga o petroleiro para fora do Golfo",
+      "tipo": "animacao",
+      "aparece": "Antes, navio no porto do Kuwait; ao tocar, ele navega até a saída e revela Ormuz.",
+      "motivo": "Transforma o contorno do mapa numa viagem.",
+      "animacao": {
+        "movimento": "Navios na rota, adaptado para passagem aberta",
+        "selo": "simulação",
+        "premissa": "Trajeto ilustrativo de Kuwait ao mar aberto, sem observar um navio real."
+      }
+    },
+    {
+      "bloco": "l1",
+      "tela": 3,
+      "resumo": "Onde os navios de Kuwait e Catar se cruzam?",
+      "tipo": "foto",
+      "aparece": "Foto de um petroleiro no terminal iraquiano como exemplo de embarque no Golfo; pequenos cartões das duas origens. Após a resposta, mapa com a passagem comum.",
+      "motivo": "Dá escala à carga e mostra por que portos distintos compartilham um gargalo.",
+      "apoio": "mapa"
+    },
+    {
+      "bloco": "l1",
+      "tela": 4,
+      "resumo": "Quantos barris negociados por mar passam por Ormuz?",
+      "tipo": "numero",
+      "aparece": "Antes do palpite, quatro silhuetas neutras de barril; depois, aparece apenas a proporção observada em destaque.",
+      "motivo": "Quantifica a importância mundial sem entregar o palpite.",
+      "numero": {
+        "fato_id": "visual-ormuz-parte",
+        "valor": 25,
+        "unidade": "% do comércio marítimo mundial de petróleo e derivados (cerca de um quarto)",
+        "ano": 2025,
+        "fonte": "EIA, World Oil Transit Chokepoints, 1º semestre"
+      }
+    },
+    {
+      "bloco": "l1",
+      "tela": 5,
+      "resumo": "Por que um bloqueio afeta Europa e Ásia?",
+      "tipo": "mapa",
+      "aparece": "Duas rotas de cores diferentes partem de portos e se abrem depois de Ormuz; o trecho comum acende após a escolha.",
+      "motivo": "A geometria explica a vulnerabilidade compartilhada."
+    },
+    {
+      "bloco": "l1",
+      "tela": 6,
+      "resumo": "Abra a rota até a Ásia",
+      "tipo": "animacao",
+      "aparece": "Ao toque, câmera acompanha a linha até Malaca; no fim, vista orbital de Singapura e Malásia, na saída oriental da rota.",
+      "motivo": "Liga o trajeto desenhado a portos e embarcações reais.",
+      "animacao": {
+        "movimento": "Fluxo que seca, adaptado para rota aberta",
+        "selo": "simulação",
+        "premissa": "Rota ilustrativa, sem rastreamento de uma carga específica."
+      },
+      "apoio": "satelite"
+    },
+    {
+      "bloco": "l1",
+      "tela": 7,
+      "resumo": "Quem precisa procurar outras cargas?",
+      "tipo": "grafico",
+      "aparece": "Antes, rota e destinos do roteiro como pista; depois da resposta, barra de participação da Ásia, com escala de 0 a 100%.",
+      "motivo": "Mostra a concentração dos compradores sem deixar parecer que todos dependem igualmente.",
+      "grafico": {
+        "tipo": "barras",
+        "unidade": "% do bruto e condensado de Ormuz",
+        "pontos": [
+          {
+            "rotulo": "Ásia",
+            "valor": 89,
+            "fato_id": "visual-ormuz-asia"
+          }
+        ],
+        "destaque": "89% em 1º semestre de 2025",
+        "aprendizado": "A maior parte do bruto e condensado de Ormuz ia para a Ásia."
+      },
+      "apoio": "mapa"
+    },
+    {
+      "bloco": "l1",
+      "tela": 8,
+      "resumo": "Monte a viagem do Kuwait à Ásia",
+      "tipo": "mapa",
+      "aparece": "O caminho aparece com as três peças embaralhadas; após completar, a linha percorre as etapas corretas.",
+      "motivo": "Reconstitui a relação origem, passagem e destino."
+    },
+    {
+      "bloco": "l2",
+      "tela": 1,
+      "resumo": "Qual parte do trajeto afeta tantos compradores?",
+      "tipo": "satelite",
+      "aparece": "Vista orbital da península de Musandam e da margem iraniana sem rótulo de resposta; após a escolha, seta marca a saída comum.",
+      "motivo": "A imagem real aproxima a geografia que explica a interrupção.",
+      "apoio": "mapa"
+    },
+    {
+      "bloco": "l2",
+      "tela": 2,
+      "resumo": "Compare fevereiro e o início de abril",
+      "tipo": "grafico",
+      "aparece": "Alterne duas barras com a mesma escala; fevereiro termina em seta acima de 20, abril em cerca de 3,8, sem zerar.",
+      "motivo": "Distingue forte redução de interrupção absoluta.",
+      "grafico": {
+        "tipo": "barras",
+        "unidade": "milhões de barris/dia",
+        "pontos": [
+          {
+            "rotulo": "Fevereiro 2026",
+            "valor": 20,
+            "fato_id": "ormuz-fevereiro-2026",
+            "qualificador": "mais de"
+          },
+          {
+            "rotulo": "Início de abril 2026",
+            "valor": 3.8,
+            "fato_id": "ormuz-abril-2026",
+            "qualificador": "cerca de"
+          }
+        ],
+        "destaque": "A passagem residual de abril",
+        "aprendizado": "O fluxo caiu muito e ainda havia passagem."
+      }
+    },
+    {
+      "bloco": "l2",
+      "tela": 3,
+      "resumo": "O que a nota de fechamento significa?",
+      "tipo": "documento",
+      "aparece": "Cartão oficial do MME, com trecho curto em aspas, e abaixo a medição IEA de abril; depois da escolha, destaque para a coexistência.",
+      "motivo": "Distingue a descrição governamental da medida de fluxo.",
+      "documento": {
+        "fato_id": "ormuz-fechamento-mme-2026",
+        "orgao": "Ministério de Minas e Energia",
+        "data": "2026-04-02",
+        "titulo": "Nota Informativa nº 13/2026/DCDP/SNPGB",
+        "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/abastecimento-de-combustiveis/sala-de-monitoramento-do-abastecimento-marco-de-2026/documentos/nota-informativa-no-132026-dcdp-snpgb.pdf#page=1",
+        "citacao": "fechamento do transporte de carga do Estreito de Ormuz",
+        "lido_em": "2026-12-18",
+        "obs": "A nota assinada em 02/04 trata da sala instituída em 23/03. Usar a data de assinatura no cartão; mantém a manchete do roteiro sobre o episódio de março."
+      }
+    },
+    {
+      "bloco": "l2",
+      "tela": 4,
+      "resumo": "Quanto do fluxo se recuperou em novembro?",
+      "tipo": "grafico",
+      "aparece": "Três barras rotuladas no mesmo eixo. Após a escolha, contorno de novembro em relação a abril e ao limite de fevereiro.",
+      "motivo": "A escala visual distingue recuperação parcial de retorno ao nível anterior.",
+      "grafico": {
+        "tipo": "barras",
+        "unidade": "milhões de barris/dia",
+        "pontos": [
+          {
+            "rotulo": "Fevereiro 2026",
+            "valor": 20,
+            "fato_id": "ormuz-fevereiro-2026",
+            "qualificador": "mais de"
+          },
+          {
+            "rotulo": "Início de abril 2026",
+            "valor": 3.8,
+            "fato_id": "ormuz-abril-2026",
+            "qualificador": "cerca de"
+          },
+          {
+            "rotulo": "Novembro 2026",
+            "valor": 11.8,
+            "fato_id": "ormuz-novembro-2026"
+          }
+        ],
+        "destaque": "Novembro entre abril e fevereiro",
+        "aprendizado": "A recuperação permaneceu parcial."
+      }
+    },
+    {
+      "bloco": "l2",
+      "tela": 5,
+      "resumo": "Veja os desvios por terra",
+      "tipo": "animacao",
+      "aparece": "Ao toque, linhas de oleodutos percorrem a Arábia Saudita até Yanbu e os Emirados até Fujairah; passagem ainda marcada.",
+      "motivo": "Mostra que há saídas alternativas com trajetos e produtos diferentes.",
+      "animacao": {
+        "movimento": "Novo movimento de dutos, derivado de fluxo",
+        "selo": "simulação",
+        "premissa": "Percursos esquemáticos de dutos de bruto; sem estimar volume desviado."
+      }
+    },
+    {
+      "bloco": "l2",
+      "tela": 6,
+      "resumo": "Os dutos cobrem toda a passagem?",
+      "tipo": "grafico",
+      "aparece": "Barras de fluxo e capacidades em grupos com rótulos distintos; depois da resposta, destaque para a diferença de escala e aviso de capacidade já usada.",
+      "motivo": "Evita confundir capacidade instalada com folga e fluxo de todos os derivados.",
+      "grafico": {
+        "tipo": "barras",
+        "unidade": "milhões de barris/dia",
+        "pontos": [
+          {
+            "rotulo": "Ormuz (fluxo de petróleo e derivados, 1º sem. 2025)",
+            "valor": 20.9,
+            "fato_id": "ormuz-fluxo-2025"
+          },
+          {
+            "rotulo": "Leste–Oeste (capacidade de projeto, bruto)",
+            "valor": 5,
+            "fato_id": "visual-duto-saudita"
+          },
+          {
+            "rotulo": "Fujairah (capacidade reportada, bruto)",
+            "valor": 1.8,
+            "fato_id": "visual-duto-emirados",
+            "qualificador": "cerca de"
+          }
+        ],
+        "destaque": "Capacidades de bruto em barras hachuradas, separadas do fluxo",
+        "aprendizado": "Os desvios ajudam, mas não medem toda a perda nem a capacidade ociosa."
+      }
+    },
+    {
+      "bloco": "l2",
+      "tela": 7,
+      "resumo": "Por que as Filipinas declararam emergência?",
+      "tipo": "documento",
+      "aparece": "Cartão da ordem presidencial com data, frase em inglês e tradução curta em português; mapa auxiliar situa a distância. Após escolha, destaque para a segurança de abastecimento.",
+      "motivo": "Mostra que a ligação de mercados levou a uma resposta concreta.",
+      "documento": {
+        "fato_id": "filipinas-emergencia-2026",
+        "orgao": "Presidência das Filipinas",
+        "data": "2026-03-24",
+        "titulo": "Executive Order No. 110",
+        "url": "https://lawphil.net/executive/execord/eo2026/pdf/eo_110_2026.pdf#page=1",
+        "citacao": "A state of national energy emergency is hereby declared",
+        "lido_em": "2026-12-18",
+        "obs": "Tradução: Declara-se uma emergência energética nacional. Fac-símile do ato hospedado no Lawphil; a biblioteca judicial não abriu integralmente nesta leitura."
+      },
+      "apoio": "mapa"
+    },
+    {
+      "bloco": "l2",
+      "tela": 8,
+      "resumo": "Ordene a restrição até a resposta de governo",
+      "tipo": "personagem",
+      "aparece": "Lia no porto organiza cartões embaralhados sobre a prancheta. Ao terminar, pousa o cartão da emergência no fim da sequência.",
+      "motivo": "A prancheta materializa a explicação que será usada na cena.",
+      "personagem": {
+        "quem": "Lia",
+        "expressao": "olhar atento, mão aberta",
+        "cenario": "porto, mesa de trabalho",
+        "acao": "desliza os cartões sem indicar a ordem"
+      }
+    },
+    {
+      "bloco": "l3",
+      "tela": 1,
+      "resumo": "O que ocorre com o Brent se falta oferta?",
+      "tipo": "foto",
+      "aparece": "Petroleiro real atracado no Golfo, de outra época, junto a silhuetas neutras de carga disponível e selo de simulação. Após responder, ilustra-se a pressão de compra, sem valor estimado.",
+      "motivo": "A disputa se refere a barris que precisam chegar a compradores.",
+      "animacao": {
+        "movimento": "Silhuetas de cargas, sem quantidades",
+        "selo": "simulação",
+        "premissa": "Menos oferta disponível, procura ainda forte e desvios parciais; apenas direção de pressão."
+      },
+      "apoio": "animacao",
+      "simulacao": {
+        "selo": "simulação",
+        "premissa": "Se a oferta disponível cai e a procura continua forte, os compradores passam a disputar menos barris."
+      }
+    },
+    {
+      "bloco": "l3",
+      "tela": 2,
+      "resumo": "Qual foi a faixa de alta do Brent?",
+      "tipo": "numero",
+      "aparece": "Antes, preço coberto e três palpites; depois aparece US$ 95,74 por barril, ao lado da data, e a fala compara com a sexta anterior.",
+      "motivo": "A surpresa abre caminho para a comparação de cotações.",
+      "numero": {
+        "fato_id": "brent-marco-2026",
+        "valor": 95.74,
+        "unidade": "US$ por barril de Brent à vista",
+        "ano": 2026,
+        "fonte": "EIA, 06/03/2026"
+      }
+    },
+    {
+      "bloco": "l3",
+      "tela": 3,
+      "resumo": "Compare o Brent antes e depois da guerra",
+      "tipo": "grafico",
+      "aparece": "Duas barras observadas em escala única, alternando com o controle do roteiro; datas e preços ficam visíveis após ver as duas.",
+      "motivo": "Permite comparar a alta em vez de confundir tendência com previsão.",
+      "grafico": {
+        "tipo": "barras",
+        "unidade": "US$/barril",
+        "pontos": [
+          {
+            "rotulo": "27/02/2026",
+            "valor": 71.32,
+            "fato_id": "brent-fevereiro-2026"
+          },
+          {
+            "rotulo": "06/03/2026",
+            "valor": 95.74,
+            "fato_id": "brent-marco-2026"
+          }
+        ],
+        "destaque": "A diferença entre as duas sextas",
+        "aprendizado": "O barril ficou mais caro na semana seguinte."
+      }
+    },
+    {
+      "bloco": "l3",
+      "tela": 4,
+      "resumo": "O que a trajetória até abril mostra?",
+      "tipo": "grafico",
+      "aparece": "Três barras com as datas observadas, sem interpolação; após escolha, a de abril recebe realce.",
+      "motivo": "A data adicional deixa claro que a alta continuou além da primeira semana.",
+      "grafico": {
+        "tipo": "barras",
+        "unidade": "US$/barril",
+        "pontos": [
+          {
+            "rotulo": "27/02/2026",
+            "valor": 71.32,
+            "fato_id": "brent-fevereiro-2026"
+          },
+          {
+            "rotulo": "06/03/2026",
+            "valor": 95.74,
+            "fato_id": "brent-marco-2026"
+          },
+          {
+            "rotulo": "07/04/2026",
+            "valor": 138.21,
+            "fato_id": "brent-abril-dezembro-2026"
+          }
+        ],
+        "destaque": "A cotação de 7 de abril",
+        "aprendizado": "A alta prosseguiu até abril; esses pontos não isolam a causa."
+      }
+    },
+    {
+      "bloco": "l3",
+      "tela": 5,
+      "resumo": "O que aproxima os choques de 2019 e 2026?",
+      "tipo": "documento",
+      "aparece": "Cartão de 2019 da EIA com trecho original e tradução; depois, duas ilustrações de produção e transporte interrompidos.",
+      "motivo": "Apresenta evidência histórica independente e separa tipos de choque.",
+      "documento": {
+        "fato_id": "abqaiq-interrupcao-2019",
+        "orgao": "EIA",
+        "data": "2019-09-23",
+        "titulo": "Saudi Arabia crude oil production outage affects global crude oil and gasoline prices",
+        "url": "https://www.eia.gov/TodayinEnergy/detail.php?id=41413",
+        "citacao": "an attack damaged the Saudi Aramco Abqaiq oil processing facility",
+        "lido_em": "2026-12-18",
+        "obs": "Tradução: um ataque danificou a instalação de processamento de petróleo de Abqaiq."
+      }
+    },
+    {
+      "bloco": "l3",
+      "tela": 6,
+      "resumo": "Que fluxo brasileiro pode atender compradores asiáticos?",
+      "tipo": "mapa",
+      "aparece": "Brasil e destinos asiáticos em destaque; após a escolha, a direção da exportação e o dado aprovado no roteiro aparecem.",
+      "motivo": "A direção importa para distinguir quem vende bruto de quem compra."
+    },
+    {
+      "bloco": "l3",
+      "tela": 7,
+      "resumo": "O que muda na venda de igual volume mais caro?",
+      "tipo": "animacao",
+      "aparece": "Dois lotes com o mesmo número de barris; ao responder, o preço de um aumenta e o total da venda acompanha. Sem moeda ou valores inventados.",
+      "motivo": "Visualiza quantidade constante vezes preço sem inferir saldo nacional.",
+      "animacao": {
+        "movimento": "Novo movimento de cartões de venda",
+        "selo": "simulação",
+        "premissa": "Mesmo volume de bruto vendido por preço maior; receita bruta sobe; sem estimar saldo líquido."
+      },
+      "simulacao": {
+        "selo": "simulação",
+        "premissa": "Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+      }
+    },
+    {
+      "bloco": "l3",
+      "tela": 8,
+      "resumo": "Feche a ligação entre oferta e receita",
+      "tipo": "personagem",
+      "aparece": "Rumo no porto segura o cartão incompleto da venda. Lia acompanha enquanto o jogador completa os espaços; depois sinaliza que falta entender o diesel.",
+      "motivo": "Mostra que se explicou uma parte da cadeia, preservando a próxima pergunta.",
+      "personagem": {
+        "quem": "Rumo e Lia",
+        "expressao": "Rumo pensativo; Lia atenta",
+        "cenario": "porto, mural de recados",
+        "acao": "completam o raciocínio junto das peças"
+      },
+      "simulacao": {
+        "selo": "simulação",
+        "premissa": "Se a oferta disponível cai e a procura não recua na mesma medida, há pressão de alta. A intensidade depende das respostas do mercado. O exercício não estima a alta. Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+      }
+    },
+    {
+      "bloco": "l4",
+      "tela": 1,
+      "resumo": "Como atender a demanda de diesel que falta?",
+      "tipo": "foto",
+      "aparece": "Vista externa de refinaria brasileira, com símbolos neutros de bruto e produtos; só após responder aparece a parcela importada do roteiro.",
+      "motivo": "Materializa a etapa industrial entre matéria-prima e combustível."
+    },
+    {
+      "bloco": "l4",
+      "tela": 2,
+      "resumo": "Quanto subiu o diesel no posto?",
+      "tipo": "numero",
+      "aparece": "Antes três palpites com valor oculto; depois o preço médio da semana de março aparece grande com data, seguido da comparação verbal.",
+      "motivo": "Mostra o preço observado sem antecipar a resposta.",
+      "numero": {
+        "fato_id": "diesel-s10-marco-2026",
+        "valor": 7.57,
+        "unidade": "R$/litro de diesel B S10",
+        "ano": 2026,
+        "fonte": "ANP, síntese 13/2026, semana 22–28/03"
+      }
+    },
+    {
+      "bloco": "l4",
+      "tela": 3,
+      "resumo": "Compare as médias semanais do diesel",
+      "tipo": "grafico",
+      "aparece": "Dois preços em barras da mesma escala alternam pelo comando de comparação.",
+      "motivo": "Torna a diferença no posto perceptível.",
+      "grafico": {
+        "tipo": "barras",
+        "unidade": "R$/litro de diesel B S10",
+        "pontos": [
+          {
+            "rotulo": "22–28/02/2026",
+            "valor": 6.09,
+            "fato_id": "diesel-s10-fevereiro-2026"
+          },
+          {
+            "rotulo": "22–28/03/2026",
+            "valor": 7.57,
+            "fato_id": "diesel-s10-marco-2026"
+          }
+        ],
+        "destaque": "Média de março",
+        "aprendizado": "A média de revenda subiu entre as semanas medidas."
+      }
+    },
+    {
+      "bloco": "l4",
+      "tela": 4,
+      "resumo": "Por que o preço na bomba pode variar por país?",
+      "tipo": "grafico",
+      "aparece": "Antes da escolha, barra empilhada da composição brasileira de fevereiro, com legenda e unidade; após, realce das parcelas e lembrete de conversão cambial.",
+      "motivo": "O custo do insumo é só uma parte do preço; os componentes podem variar.",
+      "grafico": {
+        "tipo": "barra empilhada",
+        "unidade": "R$/litro de diesel B S10",
+        "pontos": [
+          {
+            "rotulo": "Diesel A",
+            "valor": 2.97,
+            "fato_id": "diesel-parcela-a"
+          },
+          {
+            "rotulo": "Biodiesel",
+            "valor": 0.82,
+            "fato_id": "diesel-parcela-biodiesel"
+          },
+          {
+            "rotulo": "ICMS",
+            "valor": 1.17,
+            "fato_id": "diesel-parcela-icms"
+          },
+          {
+            "rotulo": "Tributos federais",
+            "valor": 0.32,
+            "fato_id": "diesel-parcela-federal"
+          },
+          {
+            "rotulo": "Distribuição e revenda",
+            "valor": 0.81,
+            "fato_id": "diesel-parcela-distribuicao"
+          }
+        ],
+        "destaque": "Composição observada em 22–28/02/2026",
+        "aprendizado": "O preço final também depende da mistura, dos tributos, da distribuição e do câmbio."
+      }
+    },
+    {
+      "bloco": "l4",
+      "tela": 5,
+      "resumo": "Por que monitorar o abastecimento brasileiro?",
+      "tipo": "documento",
+      "aparece": "Cartão do MME identifica a sala de monitoramento, com trecho curto e data; após resposta, o preço da semana de março volta como referência.",
+      "motivo": "Liga a importação de produto pronto a uma ação concreta de abastecimento.",
+      "documento": {
+        "fato_id": "brasil-monitora-diesel-2026",
+        "orgao": "Ministério de Minas e Energia",
+        "data": "2026-04-02",
+        "titulo": "Nota Informativa nº 13/2026/DCDP/SNPGB",
+        "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/abastecimento-de-combustiveis/sala-de-monitoramento-do-abastecimento-marco-de-2026/documentos/nota-informativa-no-132026-dcdp-snpgb.pdf#page=1",
+        "citacao": "Sala de Situação de Monitoramento, instituída pela Resolução CGC",
+        "lido_em": "2026-12-18",
+        "obs": "A resolução é de 23/03, assinatura da nota de 02/04; o roteiro mantém o acontecimento de março."
+      }
+    },
+    {
+      "bloco": "l4",
+      "tela": 6,
+      "resumo": "Por onde o preço chega a quem não abastece?",
+      "tipo": "foto",
+      "aparece": "Fotografia de rodovia brasileira com caminhão, junto ao dado rodoviário aprovado. Depois, destaque de um percurso da carga até a cidade.",
+      "motivo": "Conecta a bomba a uma viagem de mercadoria real."
+    },
+    {
+      "bloco": "l4",
+      "tela": 7,
+      "resumo": "Ordene o caminho do diesel até a mesa",
+      "tipo": "animacao",
+      "aparece": "Cartões de posto, caminhão e mercado aparecem em ordem embaralhada; depois do acerto, movimento acompanha o encadeamento com selo.",
+      "motivo": "Mostra a transmissão de custo e o caráter parcial ou demorado do repasse.",
+      "animacao": {
+        "movimento": "Onda da consequência, adaptada para posto–caminhão–mesa",
+        "selo": "simulação",
+        "premissa": "Mesma rota, carga e demais custos; diesel mais caro aumenta custo do frete, repasse pode ser parcial ou demorar."
+      },
+      "simulacao": {
+        "selo": "simulação",
+        "premissa": "Mantidos a rota, a carga e os demais custos, diesel mais caro aumenta o custo de transportar em caminhão a diesel. O repasse ao alimento pode ser parcial ou demorar."
+      }
+    },
+    {
+      "bloco": "l4",
+      "tela": 8,
+      "resumo": "Junte as duas pontas da história no Brasil",
+      "tipo": "personagem",
+      "aparece": "Lia aponta dois cartões no porto, venda de bruto e compra de combustível; após completar, reúne os dois no recado.",
+      "motivo": "Dá continuidade ao problema narrativo e deixa os dois efeitos coexistirem.",
+      "personagem": {
+        "quem": "Lia",
+        "expressao": "olhar atento, depois sorriso discreto",
+        "cenario": "porto, prancheta",
+        "acao": "reúne os dois cartões"
+      }
+    },
+    {
+      "bloco": "cena-A",
+      "tela": 1,
+      "resumo": "Como Ormuz chegou ao preço do diesel?",
+      "tipo": "mapa",
+      "aparece": "Voo de câmera do Golfo Pérsico até o Brasil com os pontos do roteiro; sem mostrar o encadeamento de resposta.",
+      "motivo": "A distância física dá dimensão ao mistério."
+    },
+    {
+      "bloco": "cena-A",
+      "tela": 2,
+      "resumo": "O que investigar para explicar a alta?",
+      "tipo": "foto",
+      "aparece": "Imagem histórica de um posto brasileiro, claramente datada, sem exibir preço atual; depois do palpite, volta ao painel de investigação.",
+      "motivo": "Traz a questão para um lugar cotidiano e separa a foto do preço observado."
+    },
+    {
+      "bloco": "cena-A",
+      "tela": 3,
+      "resumo": "Que peça falta para explicar o posto?",
+      "tipo": "personagem",
+      "aparece": "Rumo no porto inclina a cabeça enquanto Lia segura a prancheta aberta. Após o palpite, ambos mantêm o recado incompleto.",
+      "motivo": "Estabelece o conflito de ideias para a viagem.",
+      "personagem": {
+        "quem": "Rumo e Lia",
+        "expressao": "Rumo confiante que fica pensativo; Lia atenta",
+        "cenario": "porto",
+        "acao": "discutem diante de uma prancheta com espaço em branco"
+      },
+      "simulacao": {
+        "selo": "simulação",
+        "premissa": "Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+      }
+    },
+    {
+      "bloco": "cena-B",
+      "tela": 1,
+      "resumo": "Qual hipótese investigar primeiro?",
+      "tipo": "personagem",
+      "aparece": "Lia no porto recebe o pedido por uma mensagem visual e coloca três hipóteses sobre a prancheta; apenas a selecionada é marcada.",
+      "motivo": "A investigação começa com uma finalidade concreta.",
+      "personagem": {
+        "quem": "Lia",
+        "expressao": "testa franzida, pequena prancheta",
+        "cenario": "porto",
+        "acao": "lê o pedido e oferece três hipóteses"
+      }
+    },
+    {
+      "bloco": "cena-B",
+      "tela": 2,
+      "resumo": "Rumo acha que pulou parte da explicação",
+      "tipo": "personagem",
+      "aparece": "Rumo abre as asas de leve e depois recolhe uma, pensativo; Lia olha o cartão de bruto sem completá-lo.",
+      "motivo": "O próprio personagem revisa seu raciocínio.",
+      "personagem": {
+        "quem": "Rumo e Lia",
+        "expressao": "Rumo pensativo; Lia com olhar atento",
+        "cenario": "porto",
+        "acao": "Rumo aponta a venda e percebe que falta uma peça"
+      },
+      "simulacao": {
+        "selo": "simulação",
+        "premissa": "Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+      }
+    },
+    {
+      "bloco": "cena-B",
+      "tela": 3,
+      "resumo": "Qual notícia identifica o choque de oferta?",
+      "tipo": "documento",
+      "aparece": "Antes da escolha, cartões com manchetes do roteiro sem realce. Depois, cartão da IEA com data, frase curta no original e tradução.",
+      "motivo": "A evidência selecionada inicia a investigação da restrição, sem entregar a opção.",
+      "documento": {
+        "fato_id": "ormuz-quase-parou-2026",
+        "orgao": "IEA",
+        "data": "2026-03",
+        "titulo": "Oil Market Report — March 2026",
+        "url": "https://www.iea.org/reports/oil-market-report-march-2026",
+        "citacao": "near halt in tanker movements through the Strait of Hormuz",
+        "lido_em": "2026-12-18",
+        "obs": "Tradução: quase paralisação do movimento de petroleiros pelo estreito de Ormuz."
+      }
+    },
+    {
+      "bloco": "desfecho",
+      "tela": 1,
+      "resumo": "Monte a sequência da passagem à pressão no preço",
+      "tipo": "animacao",
+      "aparece": "Antes, três ícones neutros em ordem embaralhada. Após acertar, onda percorre o estreito, a carga e o preço.",
+      "motivo": "Consolida o elo causal sem estimar tamanho da alta.",
+      "animacao": {
+        "movimento": "Onda da consequência com três etapas",
+        "selo": "simulação",
+        "premissa": "Representação qualitativa da cadeia; sem atribuir valor da alta exclusivamente a Ormuz."
+      }
+    },
+    {
+      "bloco": "desfecho",
+      "tela": 2,
+      "resumo": "Em qual parte Rumo tinha razão?",
+      "tipo": "personagem",
+      "aparece": "Rumo no porto aponta para um cartão de venda sem valores; depois da escolha, sorri discretamente e deixa outro cartão aberto.",
+      "motivo": "O ganho bruto de um vendedor cabe numa peça da explicação.",
+      "personagem": {
+        "quem": "Rumo",
+        "expressao": "pensativo, depois sorriso discreto",
+        "cenario": "porto",
+        "acao": "reconhece a parte da explicação que sustentava o palpite"
+      },
+      "simulacao": {
+        "selo": "simulação",
+        "premissa": "Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+      }
+    },
+    {
+      "bloco": "desfecho",
+      "tela": 3,
+      "resumo": "Onde o diesel caro afeta quem não dirige?",
+      "tipo": "foto",
+      "aparece": "Caminhão em rodovia brasileira, foto de arquivo; após escolha, conexão ilustrativa da estrada até um mercado.",
+      "motivo": "Torna visível o custo que pode afetar quem não compra diesel."
+    },
+    {
+      "bloco": "desfecho",
+      "tela": 4,
+      "resumo": "Rumo distingue a venda do barril e o frete",
+      "tipo": "personagem",
+      "aparece": "Rumo e Lia entre duas imagens ilustradas, navio e caminhão. Rumo move a mão do cartão de receita para o de custo, sem números.",
+      "motivo": "Encena a síntese de dois efeitos econômicos.",
+      "personagem": {
+        "quem": "Rumo e Lia",
+        "expressao": "Rumo com sorriso discreto; Lia atenta",
+        "cenario": "porto, mural de recados",
+        "acao": "comparam desenho de navio e caminhão"
+      },
+      "simulacao": {
+        "selo": "simulação",
+        "premissa": "Com o mesmo volume exportado e um preço maior por barril, a receita bruta de exportação sobe. O cenário não estima o saldo líquido do país."
+      }
+    },
+    {
+      "bloco": "desfecho",
+      "tela": 5,
+      "resumo": "Mande a resposta ao porto",
+      "tipo": "personagem",
+      "aparece": "Lia preenche a mensagem junto ao jogador e a envia após completar os espaços; Rumo comemora com asas recolhidas.",
+      "motivo": "Fecha a finalidade narrativa com a explicação do jogador.",
+      "personagem": {
+        "quem": "Lia e Rumo",
+        "expressao": "Lia concentrada e depois satisfeita; Rumo sorriso discreto",
+        "cenario": "porto",
+        "acao": "envia o recado pronto"
+      }
+    },
+    {
+      "bloco": "desfecho",
+      "tela": 6,
+      "resumo": "E se os desvios mantivessem volume e prazo?",
+      "tipo": "animacao",
+      "aparece": "Duas rotas em movimentos alternáveis; antes da escolha só a premissa aparece. Após a escolha, o mesmo volume chega no mesmo prazo e a pressão diminui.",
+      "motivo": "O contrafactual testa se o jogador entende a relação entre oferta e preço.",
+      "animacao": {
+        "movimento": "Novo movimento de comparação de desvios",
+        "selo": "simulação",
+        "premissa": "Mesmo volume e prazo por alternativas; procura e demais fatores constantes; só direção da pressão."
+      },
+      "simulacao": {
+        "selo": "simulação",
+        "premissa": "Todo o volume interrompido chega aos compradores no mesmo prazo por alternativas. Procura e os demais fatores ficam constantes. O exercício estima apenas a direção da pressão."
+      }
+    },
+    {
+      "bloco": "desfecho",
+      "tela": 7,
+      "resumo": "Veja o atalho e a volta pela África",
+      "tipo": "animacao",
+      "aparece": "Ao tocar, duas linhas percorrem Suez e o sul da África; depois, foto orbital do cabo com legenda histórica.",
+      "motivo": "Mostra a extensão da alternativa e um lugar real.",
+      "animacao": {
+        "movimento": "Fluxo que seca, adaptado para duas rotas",
+        "selo": "simulação",
+        "premissa": "Trajetos ilustrativos de mar Arábico até Europa; sem rastreamento real."
+      },
+      "apoio": "satelite"
+    },
+    {
+      "bloco": "desfecho",
+      "tela": 8,
+      "resumo": "Por que a volta pode afetar o comprador?",
+      "tipo": "mapa",
+      "aparece": "As duas rotas ficam abertas com início e fim comuns; estimativa de dias do roteiro surge após a resposta.",
+      "motivo": "Transfere a ideia de gargalo para um caso diferente."
+    }
+  ]
+}
