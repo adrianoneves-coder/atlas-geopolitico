@@ -57,6 +57,9 @@ Dá para rodar ao mesmo tempo as tarefas de pesquisa e redação (C-01 a C-06 e 
 | C-46 | [Jogo: plano visual da unidade de Ormuz, tela por tela](C-46-plano-visual-da-unidade.md) | Pesquisa de imagem e redação (meta Jogo, etapa 2) | C-41 mesclada |
 | C-47 | [Jogo: a Lia em três traços, com o Rumo e o porto](C-47-lia-em-tres-tracos.md) | Desenho e geração de imagem (meta Jogo, etapa 2) | C-41 mesclada |
 | C-48 | [Jogo: arte final da Lia no traço 1, com o porto](C-48-arte-final-da-lia.md) | Desenho e geração de imagem (meta Jogo, etapa 2) | C-47 mesclada |
+| C-49 | [Trilha do petróleo: roteiro da unidade 1 (O que sobe quando "o petróleo sobe")](C-49-trilha-unidade-1-bruto-e-derivado.md) | Roteiro, pesquisa de fonte e redação (meta Jogo, etapa 2; trilha do petróleo) | — |
+| C-50 | [Trilha do petróleo: roteiro da unidade 2 (Sobra e falta)](C-50-trilha-unidade-2-sobra-e-falta.md) | Roteiro, pesquisa de fonte e redação (meta Jogo, etapa 2; trilha do petróleo) | — |
+| C-51 | [Trilha do petróleo: roteiro da unidade 3 (Quem tem e quem precisa)](C-51-trilha-unidade-3-quem-tem-e-quem-precisa.md) | Roteiro, pesquisa de fonte e redação (meta Jogo, etapa 2; trilha do petróleo) | — |
 | C-08 | [Forma de governo e eleições no perfil](C-08-governo-no-perfil.md) | Implementação e dados (muda o aplicativo; fora do plano 1.3 a 2.0, fica depois das tarefas dele) | Guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14. Não pegar. |
 
 Na coluna "Depende de", `A-NN mesclada` é um item do loop do Claude: vale quando o pull request `A-NN · ...` aparece em `gh pr list --state merged`.
