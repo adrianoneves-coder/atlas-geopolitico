@@ -28,6 +28,8 @@ A ordem combinada no mesmo dia, depois desta etapa: (2) as cinco missões no for
 
 **Retorno do dono sobre o laboratório (2026-12-16, depois de jogar a amostra do tocador).** Palavras dele: "crl ficou quente agr !!! É isso que eu to imaginando", "tá fluindo legal", "achei as trocas de telas iradas", "to sentindo que esse é o caminho". O que ele pediu que melhore: o desenho do mapa ("talvez colocar o nome ali"); a pergunta "Toque na saída do Golfo" ficou vaga ("n tinha entendido ainda oq a gente tava estudando e vendo"); o roteiro da amostra ficou curto; trazer o fechamento real de Ormuz e fatos históricos ("noticias ou fatos históricos que já aconteceram pra contextualizar com as consequências economicas e sociais"); e mais fato depois das animações ("mais detalhes ou numa proxima tela ou outras fatos aqui deixaria mais interessante"). O que é do tocador virou o item A-99; o que é do roteiro foi ao Codex pela caixa (P-0030, complemento da C-41). O caminho está aprovado; o formato só fecha no momento 4 do plano.
 
+**A trilha do petróleo é redesenhada pela ordem de aprendizado (decisões do dono em 2026-12-19).** Ele deu o retorno e as respostas na sessão "Melhorias e novo jogo", que as repassou; a orquestradora registra aqui o que recebeu e não ouviu dele direto. O retorno: "precisamos criar um fluxo de aprendizado melhor"; "como se fosse o duolingo no ingles, ele já n começar pelo present perfect, então n sei se começar pelas rotas é uma boa ideia"; sobre a tela do posto, "essa pergunta ficou horrível". O que ele decidiu: a trilha não abre pelas rotas; o aluno é quem lê notícia de economia ("acho que a pessoa lê noticias de economia é a persona"); a unidade 1 parte da manchete "o petróleo subiu" e ensina que o barril da notícia não é o que vai no tanque (opção "Bruto x derivado"); a história é "o tempero entre as unidades"; o Brasil aparece em toda unidade, num momento "E no Brasil?", e tem duas unidades próprias ("vamos até lava jato no brasil"); Ormuz "vira unidade do meio", e a lição 1 publicada "é muito promissora, mas ela n vai ser a primeira do nosso app"; a primeira entrega é a Seção A, as unidades 1 a 3 jogáveis, e só então ele diz se a ordem flui; as fontes são misturadas e as mais recentes possíveis ("n fique monofonte"), com um livro brasileiro que ele vai trazer; depois do petróleo vem a geopolítica do Oriente Médio. **Ainda não aprovado por ele:** a lista das 12 unidades e a ordem das unidades 4 a 12. O fio proposto está em `propostas/Atlas_Jogo_Trilha_do_Petroleo_Fio.md` (fora do repositório, como as notas de leitura, que ficam no vault dele). Regras de conteúdo que saem do retorno: pergunta respondível com o que a pessoa já viu; palavra nova só depois de apresentada; o cartão e a pergunta falam da mesma coisa; foto e fato da mesma época, ou a legenda diz a diferença antes da pergunta. **O que isso muda no plano de 2026-12-16:** o piloto de Ormuz deixa de ser a primeira unidade (passa a ser a 4, e a pergunta do diesel no Brasil, a 8); os momentos 3 e 4 dão lugar à Seção A jogável; personagens, tocador, fotos e mapa se mantêm. Pedidos de decisão ao dono vão em questionário, com opções, não em perguntas soltas no texto.
+
 **Todo PR espera a aprovação do dono, menos o que só mexe em `atlas/lab/`** (ver "Laboratório", acima). A exceção de merge sem aceite, registrada abaixo, valeu para a etapa 1 e acabou com ela em 2026-12-16.
 
 A meta "Jogo, etapa 1 — versão jogável e grátis" (decidida pelo dono em 2026-12-14, no lugar do plano 1.3 a 2.0) foi concluída em 2026-12-16. Texto da meta anterior: O Atlas passa a ser tratado como plataforma de ensino para o adulto curioso: missões de 3 minutos respondidas no globo e um país do dia. Entram na meta os itens marcados com `**Meta:** Jogo 1` e as tarefas C-32 e C-33 do Codex. O roteiro está em `docs/jogo-etapa-1.md`. O jogo é uma página separada, em `atlas/jogo/`; a página atual não muda nesta etapa.
@@ -51,8 +53,13 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
+_(nenhum item: o que vem a seguir são as unidades 1 a 3 da trilha do petróleo, que entram aqui quando o roteiro delas existir)_
+
+## Bloqueadas
+
 ### A-98 · Piloto: lição curta e abertura da cena de Ormuz
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+- **Bloqueada:** A lição 1 está publicada (PR 135), mas você decidiu em 2026-12-19 que a trilha não abre por Ormuz e que primeiro vêm as unidades 1 a 3. O que falta deste item (a abertura da cena de Ormuz, o número grande e o gráfico) fica para a unidade 4, ou você ainda quer jogar a abertura da cena antes?
 O que o dono joga no momento 3 do plano: uma lição curta de 90 segundos e a abertura da cena, 45 segundos, com o roteiro que ele aprovou no momento 1 e a arte da Lia que ele escolheu no momento 2. Fica em `atlas/lab/`.
 - [x] Depende de A-97 na main (PR 115 mesclado em 2026-12-16).
 - [x] Depende de C-41 na main, com o roteiro aprovado pelo dono (momento 1): PR 119 mesclado em 2026-12-18.
@@ -61,10 +68,6 @@ O que o dono joga no momento 3 do plano: uma lição curta de 90 segundos e a ab
 - [ ] A lição e a abertura da cena seguem o roteiro aprovado, tela por tela. Lição 1 feita (PR 135: oito telas iguais às do roteiro, conferidas por script; implementação Opus 5.5, revisão Sonnet 5.5). Falta a abertura da cena.
 - [ ] Som de acerto e de erro, com botão de silenciar.
 - [ ] Funciona em 375 px e em 1280 px, com o console sem erros.
-
-## Bloqueadas
-
-_(nenhum item)_
 
 ## Com o Codex
 
