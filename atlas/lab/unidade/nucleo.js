@@ -12,6 +12,9 @@
  *   jogavel(tela)                -> true se a tela tem o que o tipo precisa para ser jogada
  *   valePonto(tela)              -> true se a tela conta acerto e erro (e volta no fim quando errada)
  *   imagemDaTela(tela)           -> { id, quando: 'antes' | 'depois', foco: [x, y], zoom } ou null (sem imagem, ou combinação que não vale)
+ *   problemasDoGrafico(tela)     -> { erros, avisos } do campo "grafico" (formato e combinação com o tipo da tela)
+ *   graficoDaTela(tela)          -> o gráfico normalizado (linha ou partes), ou null (sem gráfico ou com erro)
+ *   graficoTocavel(tela)         -> true para "tocar-no-mapa" que se responde num ponto do gráfico de linha
  *   resolverNome(v, dados)       -> um item de "mapa.nomes": { id, texto, lat, lng, tipo: 'pais' | 'lugar' | 'mar' | 'regiao' } ou null
  *   partes(unidade)              -> [{ id, tipo: 'licao' | 'cena', titulo, subtitulo, objetivo, telas }]
  *   acharParte(unidade, id)      -> a parte pedida no endereço (l1, cena-A, cena-B, cena) ou null
@@ -41,6 +44,23 @@
   const IMAGEM_ANTES = ['escolha', 'aconteceu', 'palpite', 'ordenar', 'conclusao', 'animacao', 'fala'];
   const IMAGEM_DEPOIS = ['tocar-no-mapa', 'escolha', 'aconteceu', 'palpite', 'ordenar', 'conclusao', 'animacao'];
   const FOCO_PADRAO = [0.5, 0.5];
+  // campo "grafico" da tela (linha ou partes): onde cada "quando" vale. "antes" ocupa o palco do mapa a tela toda; em
+  // "tocar-no-mapa", só a linha com "alvo" e "candidatos" (a pessoa toca num ponto da série). "depois" entra por cima
+  // do mapa depois da resposta, como a foto. "comparar" não leva gráfico.
+  const TIPOS_GRAFICO = ['linha', 'partes'];
+  const GRAFICO_ANTES = ['tocar-no-mapa', 'escolha', 'aconteceu', 'palpite', 'ordenar', 'conclusao', 'fala'];
+  const GRAFICO_DEPOIS = ['tocar-no-mapa', 'escolha', 'aconteceu', 'palpite', 'ordenar', 'conclusao', 'animacao'];
+  const MAX_TITULO_GRAFICO = 60;
+  const MAX_UNIDADE_GRAFICO = 50;
+  const MAX_NOTA_GRAFICO = 140;
+  const MAX_ROTULO_DESTAQUE = 24;
+  const MAX_NOME_PARTE = 30;
+  const MAX_PARTES = 6;
+  const MAX_DESTAQUES = 3;
+  const MIN_SERIE = 2, MAX_SERIE = 60;
+  // dois pontos tocáveis da linha ficam a pelo menos 1/5 da largura do traçado um do outro: num celular de 320 px
+  // (traçado de uns 260 px), são uns 52 px, e cada um tem os 44 px de toque sem cobrir o vizinho
+  const SEPARACAO_TOQUE = 1 / 5;
 
   const ehTexto = v => typeof v === 'string' && v.trim().length > 0;
   const ehLista = Array.isArray;
@@ -115,6 +135,8 @@
           && op.every(g => ehLista(g) && g.length >= 2 && g.length <= 4 && g.every(ehTexto))
           && ehLista(t.certa) && t.certa.length === op.length && t.certa.every((c, i) => ehInteiro(c) && c >= 0 && c < op[i].length);
       case 'tocar-no-mapa':
+        // com gráfico de linha "antes", a pessoa toca num ponto da série (grafico.alvo e grafico.candidatos)
+        if (graficoTocavel(t)) return true;
         return ehObjeto(t.mapa) && ehTexto(t.mapa.alvo) && ehLista(t.mapa.candidatos) && t.mapa.candidatos.length >= 2
           && t.mapa.candidatos.length <= 4 && t.mapa.candidatos.includes(t.mapa.alvo);
       case 'comparar':
@@ -140,10 +162,183 @@
     return { id: t.imagem.id.trim(), quando, foco: ehFoco(t.imagem.foco) ? t.imagem.foco.slice() : FOCO_PADRAO.slice(), zoom: ehZoom(t.imagem.zoom) ? t.imagem.zoom : 1 };
   }
 
+  /* ------------------------------------------------------------ gráfico da tela
+   * "grafico": { "tipo": "linha" | "partes", "quando": "antes" | "depois" (padrão "antes"), "titulo", "unidade",
+   *   "nota"?, "fonte": { "nome", "detalhe"?, "ano", "url", "lido_em"? }, e
+   *   linha:  "serie": [{ "ano", "valor" }] (anos inteiros em ordem crescente), "destaques"?: [{ "ano", "rotulo"? }]
+   *           (até 3), e só em "tocar-no-mapa" com "antes": "alvo" (um ano) e "candidatos" (2 a 4 anos da série)
+   *   partes: "partes": [{ "nome", "valor" } | { "nome", "diferenca": true }] (2 a 6), "total"? (o todo; obrigatório
+   *           com uma parte por diferença, que o tocador calcula: total menos a soma das outras)
+   * problemasDoGrafico(t) -> { erros, avisos }: o que está errado no campo (e na combinação com o tipo da tela).
+   * graficoDaTela(t)      -> o gráfico pronto para desenhar (com "casas", as casas decimais dos números, e o valor da
+   *                          parte por diferença já calculado) ou null (sem gráfico, ou com algum erro). */
+  const ehAno = v => ehInteiro(v) && v >= 1800 && v <= 2200;
+  const ehNumero = v => typeof v === 'number' && isFinite(v);
+  const casasDe = v => { const s = String(v); const i = s.indexOf('.'); return i < 0 || /e/i.test(s) ? 0 : s.length - i - 1; };
+  const textoAte = (v, max) => ehTexto(v) && v.trim().length <= max;
+  function problemasDoGrafico(t) {
+    const erros = [], avisos = [];
+    const g = ehObjeto(t) ? t.grafico : null;
+    if (!ehObjeto(g)) { erros.push('tem de ser { "tipo": "linha" | "partes", "quando", "titulo", "unidade", "fonte", ... }'); return { erros, avisos }; }
+    const conhecidos = ['tipo', 'quando', 'titulo', 'unidade', 'nota', 'fonte'].concat(g.tipo === 'linha' ? ['serie', 'destaques', 'alvo', 'candidatos'] : g.tipo === 'partes' ? ['partes', 'total'] : []);
+    const extras = Object.keys(g).filter(k => !conhecidos.includes(k));
+    if (extras.length) avisos.push(`campo que o gráfico "${g.tipo}" não usa: ${extras.join(', ')}`);
+    if (!TIPOS_GRAFICO.includes(g.tipo)) erros.push(`"tipo" é "linha" ou "partes" (veio ${JSON.stringify(g.tipo)})`);
+    const quando = g.quando == null ? 'antes' : g.quando;
+    const quandoOk = quando === 'antes' || quando === 'depois';
+    if (!quandoOk) erros.push(`"quando" é "antes" ou "depois" (veio ${JSON.stringify(g.quando)})`);
+    if (!ehTexto(g.titulo)) erros.push('falta o "titulo" (curto, até 60 caracteres)');
+    else if (g.titulo.trim().length > MAX_TITULO_GRAFICO) erros.push(`"titulo" com ${g.titulo.trim().length} caracteres (máximo ${MAX_TITULO_GRAFICO})`);
+    if (!ehTexto(g.unidade)) erros.push('falta a "unidade" (como "dólares por barril")');
+    else if (g.unidade.trim().length > MAX_UNIDADE_GRAFICO) erros.push(`"unidade" com ${g.unidade.trim().length} caracteres (máximo ${MAX_UNIDADE_GRAFICO})`);
+    if (g.nota != null && !textoAte(g.nota, MAX_NOTA_GRAFICO)) erros.push(`"nota" tem de ser texto de até ${MAX_NOTA_GRAFICO} caracteres`);
+    // fonte: obrigatória, com nome, ano e endereço
+    const f = g.fonte;
+    if (!ehObjeto(f)) erros.push('falta a "fonte": { "nome", "ano", "url" } (todo número mostrado leva fonte e ano)');
+    else {
+      if (!ehTexto(f.nome)) erros.push('"fonte.nome" falta');
+      else if (f.nome.trim().length > 40) erros.push(`"fonte.nome" com ${f.nome.trim().length} caracteres (máximo 40; o nome longo vai em "fonte.detalhe")`);
+      if (f.detalhe != null && !textoAte(f.detalhe, 120)) erros.push('"fonte.detalhe" tem de ser texto de até 120 caracteres');
+      if (!(ehAno(f.ano) || textoAte(f.ano, 20))) erros.push(`"fonte.ano" é o ano do dado: um ano (2025) ou um texto curto ("2010 a 2025") (veio ${JSON.stringify(f.ano)})`);
+      if (!(typeof f.url === 'string' && /^https:\/\/\S+$/.test(f.url))) erros.push(`"fonte.url" tem de ser um endereço https:// (veio ${JSON.stringify(f.url)})`);
+      if (f.lido_em != null && !(typeof f.lido_em === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(f.lido_em))) erros.push('"fonte.lido_em" é a data da leitura, AAAA-MM-DD');
+    }
+    if (g.tipo === 'linha') {
+      const s = g.serie;
+      let anosOk = false;
+      if (!ehLista(s) || s.length < MIN_SERIE || s.length > MAX_SERIE) erros.push(`"serie" tem de ser uma lista de ${MIN_SERIE} a ${MAX_SERIE} pontos { "ano", "valor" }`);
+      else {
+        let ok = true;
+        s.forEach((p, i) => {
+          if (!ehObjeto(p) || !ehAno(p.ano) || !ehNumero(p.valor)) { ok = false; erros.push(`"serie[${i}]" tem de ser { "ano": inteiro, "valor": número } (veio ${JSON.stringify(p)})`); }
+        });
+        if (ok) {
+          for (let i = 1; i < s.length; i++) {
+            if (s[i].ano <= s[i - 1].ano) { ok = false; erros.push(`"serie": os anos vão em ordem crescente, sem repetir (${s[i - 1].ano} vem antes de ${s[i].ano})`); break; }
+          }
+        }
+        anosOk = ok;
+      }
+      const anos = anosOk ? s.map(p => p.ano) : [];
+      if (g.destaques != null) {
+        if (!ehLista(g.destaques) || g.destaques.length > MAX_DESTAQUES) erros.push(`"destaques" tem de ser uma lista de até ${MAX_DESTAQUES} { "ano", "rotulo" }`);
+        else {
+          const vistos = new Set();
+          g.destaques.forEach((d, i) => {
+            const o = `"destaques[${i}]"`;
+            if (!ehObjeto(d) || !ehAno(d.ano)) { erros.push(`${o} tem de ser { "ano", "rotulo" } com um ano da série`); return; }
+            if (anosOk && !anos.includes(d.ano)) erros.push(`${o}: o ano ${d.ano} não está na série`);
+            if (vistos.has(d.ano)) erros.push(`${o}: ano repetido (${d.ano})`);
+            vistos.add(d.ano);
+            if (d.rotulo != null && !textoAte(d.rotulo, MAX_ROTULO_DESTAQUE)) erros.push(`${o}: "rotulo" tem de ser texto de até ${MAX_ROTULO_DESTAQUE} caracteres (o número o tocador escreve sozinho)`);
+            else if (typeof d.rotulo === 'string' && /\d/.test(d.rotulo)) erros.push(`${o}: "rotulo" sem número (o ano e o valor o tocador escreve sozinho, da série)`);
+          });
+        }
+      }
+      const temToque = g.alvo != null || g.candidatos != null;
+      if (temToque) {
+        const c = g.candidatos;
+        if (!ehLista(c) || c.length < 2 || c.length > 4 || !c.every(ehAno) || new Set(c).size !== c.length) erros.push('"candidatos" tem de ser uma lista de 2 a 4 anos diferentes da série');
+        else {
+          if (anosOk) {
+            for (const a of c) if (!anos.includes(a)) erros.push(`"candidatos": o ano ${a} não está na série`);
+            const vao = anos[anos.length - 1] - anos[0];
+            const ord = c.slice().sort((a, b) => a - b);
+            for (let i = 1; i < ord.length; i++) {
+              if (vao > 0 && (ord[i] - ord[i - 1]) / vao < SEPARACAO_TOQUE) {
+                erros.push(`"candidatos": ${ord[i - 1]} e ${ord[i]} ficam perto demais para tocar no celular (deixe pelo menos ${Math.ceil(vao * SEPARACAO_TOQUE)} anos entre dois candidatos)`);
+              }
+            }
+          }
+          if (!c.includes(g.alvo)) erros.push(`"alvo" tem de ser um dos "candidatos" (veio ${JSON.stringify(g.alvo)})`);
+        }
+      }
+      if (ehObjeto(t) && TIPOS.includes(t.tipo) && quandoOk) {
+        if (t.tipo === 'tocar-no-mapa' && quando === 'antes' && !temToque) erros.push('gráfico "antes" em "tocar-no-mapa" precisa de "alvo" e "candidatos": a pessoa responde tocando num ponto da série');
+        if (temToque && !(t.tipo === 'tocar-no-mapa' && quando === 'antes')) erros.push('"alvo" e "candidatos" do gráfico só valem em "tocar-no-mapa" com "quando": "antes"');
+      }
+    } else if (g.tipo === 'partes') {
+      const ps = g.partes;
+      const total = g.total;
+      if (total != null && !(ehNumero(total) && total > 0)) erros.push('"total" tem de ser um número maior que zero');
+      if (!ehLista(ps) || ps.length < 2 || ps.length > MAX_PARTES) erros.push(`"partes" tem de ser uma lista de 2 a ${MAX_PARTES} { "nome", "valor" }`);
+      else {
+        let soma = 0, porDiferenca = 0, ok = true;
+        const nomes = new Set();
+        ps.forEach((p, i) => {
+          const o = `"partes[${i}]"`;
+          if (!ehObjeto(p)) { ok = false; erros.push(`${o} tem de ser { "nome", "valor" }`); return; }
+          if (!ehTexto(p.nome)) erros.push(`${o}: falta o "nome"`);
+          else if (p.nome.trim().length > MAX_NOME_PARTE) erros.push(`${o}: "nome" com ${p.nome.trim().length} caracteres (máximo ${MAX_NOME_PARTE})`);
+          else if (nomes.has(normalizar(p.nome))) erros.push(`${o}: nome repetido (${p.nome})`);
+          else nomes.add(normalizar(p.nome));
+          if (p.diferenca === true) {
+            porDiferenca++;
+            if (p.valor != null) erros.push(`${o}: parte por diferença não leva "valor" (o tocador calcula: "total" menos a soma das outras)`);
+          } else {
+            if (p.diferenca != null) erros.push(`${o}: "diferenca" é true ou fica de fora`);
+            if (!(ehNumero(p.valor) && p.valor > 0)) { ok = false; erros.push(`${o}: "valor" tem de ser um número maior que zero`); }
+            else soma += p.valor;
+          }
+        });
+        if (porDiferenca > 1) erros.push('só uma parte pode ser calculada por diferença');
+        if (porDiferenca && total == null) erros.push('parte por diferença precisa de "total" (o todo de onde se tira a diferença)');
+        if (ok && ehNumero(total) && total > 0) {
+          const casas = Math.max(casasDe(total), ...ps.filter(p => ehObjeto(p) && ehNumero(p.valor)).map(p => casasDe(p.valor)));
+          const resto = Math.round((total - soma) * 10 ** casas) / 10 ** casas;
+          if (resto < 0) erros.push(`a soma das partes (${soma}) passa do "total" (${total})`);
+          else if (porDiferenca && resto <= 0) erros.push(`a parte por diferença ficaria em ${resto}: o "total" (${total}) tem de passar da soma das outras (${soma})`);
+        }
+      }
+    }
+    if (ehObjeto(t) && TIPOS.includes(t.tipo) && quandoOk && TIPOS_GRAFICO.includes(g.tipo)) {
+      if (t.tipo === 'comparar') erros.push('tela "comparar" não leva gráfico');
+      else if (quando === 'antes' && !GRAFICO_ANTES.includes(t.tipo)) erros.push(`gráfico "antes" não vale em "${t.tipo}": ele cobriria o mapa que se mexe (use "depois")`);
+      else if (quando === 'antes' && t.tipo === 'tocar-no-mapa' && g.tipo !== 'linha') erros.push('em "tocar-no-mapa", o gráfico "antes" é só o de linha (a pessoa toca num ponto da série)');
+      else if (quando === 'depois' && !GRAFICO_DEPOIS.includes(t.tipo)) erros.push(`gráfico "depois" não vale em "${t.tipo}": a tela não tem resposta (use "antes")`);
+    }
+    return { erros, avisos };
+  }
+  function graficoDaTela(t) {
+    if (!ehObjeto(t) || t.grafico == null) return null;
+    if (problemasDoGrafico(t).erros.length) return null;
+    const g = t.grafico, f = g.fonte;
+    const out = {
+      tipo: g.tipo, quando: g.quando == null ? 'antes' : g.quando, titulo: g.titulo.trim(), unidade: g.unidade.trim(),
+      nota: ehTexto(g.nota) ? g.nota.trim() : null,
+      fonte: { nome: f.nome.trim(), detalhe: ehTexto(f.detalhe) ? f.detalhe.trim() : null, ano: typeof f.ano === 'string' ? f.ano.trim() : f.ano, url: f.url, lido_em: f.lido_em || null },
+    };
+    if (g.tipo === 'linha') {
+      out.serie = g.serie.map(p => ({ ano: p.ano, valor: p.valor }));
+      out.casas = Math.max(...out.serie.map(p => casasDe(p.valor)));
+      out.destaques = (ehLista(g.destaques) ? g.destaques : []).map(d => ({ ano: d.ano, valor: out.serie.find(p => p.ano === d.ano).valor, rotulo: ehTexto(d.rotulo) ? d.rotulo.trim() : null }));
+      out.alvo = g.alvo != null ? g.alvo : null;
+      out.candidatos = ehLista(g.candidatos) ? g.candidatos.slice() : null;
+    } else {
+      const total = ehNumero(g.total) ? g.total : null;
+      const medidas = g.partes.filter(p => p.diferenca !== true);
+      out.casas = Math.max(total == null ? 0 : casasDe(total), ...medidas.map(p => casasDe(p.valor)));
+      const soma = medidas.reduce((s, p) => s + p.valor, 0);
+      const k = 10 ** out.casas;
+      out.total = total;
+      out.casasTotal = total == null ? 0 : casasDe(total);   // o total escrito como no arquivo (100, não 100,0)
+      out.partes = g.partes.map(p => p.diferenca === true
+        ? { nome: p.nome.trim(), valor: Math.round((total - soma) * k) / k, diferenca: true }
+        : { nome: p.nome.trim(), valor: p.valor, diferenca: false });
+    }
+    return out;
+  }
+  // a tela "tocar-no-mapa" que se responde no gráfico de linha (e não no mapa)
+  function graficoTocavel(t) {
+    if (!ehObjeto(t) || t.tipo !== 'tocar-no-mapa' || !ehObjeto(t.grafico)) return false;
+    const g = graficoDaTela(t);
+    return !!g && g.quando === 'antes' && g.alvo != null;
+  }
+
   function conferirResposta(t, resp) {
     switch (t.tipo) {
       case 'escolha': case 'aconteceu': case 'palpite': return resp === t.certa;
-      case 'tocar-no-mapa': return resp === t.mapa.alvo;
+      case 'tocar-no-mapa': return graficoTocavel(t) ? resp === t.grafico.alvo : resp === t.mapa.alvo;
       case 'ordenar': return ehLista(resp) && resp.length === t.certa.length && resp.every((v, i) => v === t.certa[i]);
       case 'conclusao': return ehLista(resp) && resp.length === t.certa.length && resp.every((v, i) => v === t.certa[i]);
       default: return true;
@@ -344,17 +539,32 @@
       if (typeof t.fala === 'string' && t.fala.length > MAX_FALA) erro(onde, `fala com ${t.fala.length} caracteres (máximo ${MAX_FALA})`);
       if (!ehTexto(t.fala)) aviso(onde, 'tela sem fala');
       if (!ehTexto(t.descoberta)) erro(onde, 'falta a "descoberta"');
-      if (!ehObjeto(t.mapa) || !ehTexto(t.mapa.lugar)) erro(onde, 'falta "mapa.lugar"');
-      else if (!resolverLugar(t.mapa.lugar, dados)) aviso(onde, `o tocador não conhece o lugar "${t.mapa.lugar}": enquadra pelos campos de máquina ou mostra o mundo`);
+      // gráfico "antes" ocupa o palco a tela toda: o mapa fica opcional (e, se vier, não aparece)
+      // (vale a intenção do arquivo: um gráfico com erro já é acusado abaixo, sem somar a falta do mapa)
+      const grafCobre = ehObjeto(t.grafico) && (t.grafico.quando == null || t.grafico.quando === 'antes');
+      if (grafCobre) {
+        if (t.mapa != null) aviso(onde, 'com gráfico "antes", o mapa não aparece: o campo "mapa" pode sair');
+      } else {
+        if (!ehObjeto(t.mapa) || !ehTexto(t.mapa.lugar)) erro(onde, 'falta "mapa.lugar"');
+        else if (!resolverLugar(t.mapa.lugar, dados)) aviso(onde, `o tocador não conhece o lugar "${t.mapa.lugar}": enquadra pelos campos de máquina ou mostra o mundo`);
+        if (ehObjeto(t.mapa) && !temCamposDeMaquina(t.mapa)) aviso(onde, 'mapa sem campos de máquina: toca como rascunho (caixa cinza com "mapa.mostra")');
+      }
       if (ehObjeto(t.mapa) && t.mapa.descricao != null && !ehTexto(t.mapa.descricao)) erro(onde, '"mapa.descricao" tem de ser texto');
-      if (ehObjeto(t.mapa) && !temCamposDeMaquina(t.mapa)) aviso(onde, 'mapa sem campos de máquina: toca como rascunho (caixa cinza com "mapa.mostra")');
 
       const fs = t.fatos == null ? [] : t.fatos;
       if (!ehLista(fs)) erro(onde, '"fatos" tem de ser uma lista');
       else for (const id of fs) if (!fatos[id]) erro(onde, `fato que não existe em fatos.json: ${id}`);
       validarSimulacao(t.simulacao, onde);
       const temSim = ehObjeto(t.simulacao) && ehTexto(t.simulacao.premissa);
-      if (!(ehLista(fs) && fs.length) && !temSim) erro(onde, 'a tela precisa de pelo menos um fato ou de uma simulação com premissa');
+      // a fonte do gráfico vale como fonte da tela (os números da tela vêm dele)
+      const temFonteGrafico = ehObjeto(t.grafico) && ehObjeto(t.grafico.fonte) && ehTexto(t.grafico.fonte.nome);
+      if (!(ehLista(fs) && fs.length) && !temSim && !temFonteGrafico) erro(onde, 'a tela precisa de pelo menos um fato, uma simulação com premissa ou um gráfico com fonte');
+      if (t.grafico != null) {
+        const pg = problemasDoGrafico(t);
+        for (const m of pg.erros) erro(`${onde}.grafico`, m);
+        for (const m of pg.avisos) aviso(`${onde}.grafico`, m);
+        if (t.imagem != null) erro(onde, 'tela com "grafico" não leva "imagem" (os dois ocupam o palco do mapa)');
+      }
 
       if (ehLista(t.opcoes) && t.opcoes.length > 4) erro(onde, `${t.opcoes.length} opções (máximo 4)`);
       if (VALEM_PONTO.includes(t.tipo) && !ehTexto(t.se_errar)) erro(onde, 'falta "se_errar"');
@@ -365,7 +575,7 @@
           'palpite': '"opcoes" com 2 a 4 textos e "certa" com o índice da resposta (começa em 0)',
           'ordenar': '"opcoes" com 3 ou 4 peças e "certa" com os índices na ordem certa, como [2, 0, 1]',
           'conclusao': `"frase" com uma lacuna "${LACUNA}" por grupo, "opcoes" com um grupo de 2 a 4 peças por lacuna e "certa" com o índice certo de cada grupo`,
-          'tocar-no-mapa': '"mapa.alvo" e "mapa.candidatos" (2 a 4 lugares, o alvo entre eles)',
+          'tocar-no-mapa': '"mapa.alvo" e "mapa.candidatos" (2 a 4 lugares, o alvo entre eles), ou um gráfico de linha "antes" com "alvo" e "candidatos" sem erro',
           'comparar': '"mapa.estados" com dois estados, cada um com "rotulo"',
         }[t.tipo];
         erro(onde, `tela "${t.tipo}" incompleta: precisa de ${o}`);
@@ -380,7 +590,7 @@
         if (t.quando != null) aviso(onde, '"quando" só é usado em "aconteceu"');
         if (t.manchete != null) aviso(onde, '"manchete" só é usado em "aconteceu"');
       }
-      if (t.tipo === 'tocar-no-mapa' && ehObjeto(t.mapa) && ehLista(t.mapa.candidatos)) {
+      if (t.tipo === 'tocar-no-mapa' && !graficoTocavel(t) && ehObjeto(t.mapa) && ehLista(t.mapa.candidatos)) {
         // os pontos de tocar ficam sem nome até a resposta: nenhum candidato pode aparecer em "nomes"
         const cand = t.mapa.candidatos.map(c => resolverLugar(c, dados)).filter(Boolean);
         const ids = new Set(cand.map(c => c.id)), textos = new Set(cand.map(c => normalizar(c.nome)));
@@ -513,7 +723,9 @@
 
   raiz.LabNucleo = Object.freeze({
     TIPOS, VALEM_PONTO, DISCIPLINAS, MAX_FALA, MAX_OBJETIVO, MAX_QUANDO, MAX_MANCHETE, LACUNA, CAMPOS_MAQUINA, IMAGEM_ANTES, IMAGEM_DEPOIS,
+    TIPOS_GRAFICO, GRAFICO_ANTES, GRAFICO_DEPOIS,
     normalizar, resolverLugar, resolverNome, ehPontoDeDesenho, temCamposDeMaquina, jogavel, valePonto, imagemDaTela, conferirResposta,
+    problemasDoGrafico, graficoDaTela, graficoTocavel,
     partes, acharParte, criarSessao, validarUnidade,
   });
 })(typeof window !== 'undefined' ? window : globalThis);

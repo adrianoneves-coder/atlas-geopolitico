@@ -16,7 +16,12 @@
    90); mapa.nomes (lugar conhecido ou rótulo livre com texto, [lng, lat] e
    tipo "mar" ou "regiao") sem nenhum candidato de tocar-no-mapa; "imagem"
    (id de img/creditos.json com o .jpg na pasta img/, "quando" "antes" ou
-   "depois" no tipo de tela em que vale, "foco" com dois números de 0 a 1).
+   "depois" no tipo de tela em que vale, "foco" com dois números de 0 a 1);
+   "grafico" (linha ou partes: título, unidade, fonte com nome, ano e https,
+   anos da série em ordem, até 3 destaques, alvo e candidatos só em
+   tocar-no-mapa "antes", até 6 partes, parte por diferença com total, e o
+   tipo de tela em que cada "quando" vale; a fonte do gráfico vale como a
+   fonte da tela, e com gráfico "antes" o mapa é opcional).
    Termina com "OK: nenhum erro" ou lista os erros e sai com código 1.
    Avisos não derrubam. Sem dependências: só Node 18+.
    ========================================================================== */
