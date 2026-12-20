@@ -303,6 +303,8 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 .grafico-fonte:hover { color: var(--text); }
 /* a tabela para o leitor de tela fica no canto de cima, fora da vista (no pé, ela empurraria o palco) */
 .mapa-grafico > .so-leitor { top: 0; left: 0; }
+/* o ano ao lado do ponto tocável do gráfico não recebe toque: perto do vizinho, o toque vai para o ponto de baixo */
+.grafico-alvo .mapa-alvo-rotulo { pointer-events: none; }
 
 /* ------------------------------------------------------------ caixas provisórias */
 .caixa-cinza {

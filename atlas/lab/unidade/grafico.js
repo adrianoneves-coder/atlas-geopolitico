@@ -24,8 +24,8 @@
  *
  * API: LabGrafico.criar(palco, opcoes) -> camada (ou null sem canvas)
  *   opcoes.antesDe: elemento do palco antes do qual a camada entra (os botões do mapa ficam por cima dela)
- *   opcoes.reservaDireita(): largura, em px, que a linha da fonte deixa livre à direita (selo e "Fonte" da tela)
  *   opcoes.aoTocarFonte(g, botao): a pessoa tocou na linha da fonte
+ *   camada.reservar(px)                largura que a linha da fonte deixa livre à direita (selo e "Fonte" da tela)
  *   camada.mostrar(g, { animar, esmaecer, revelar }) põe o gráfico g (de LabNucleo.graficoDaTela) por cima do mapa
  *   camada.pontos(anos, aoEscolher)    pontos tocáveis nos anos dados
  *   camada.travar()                     os pontos deixam de responder
@@ -197,7 +197,8 @@
     function pontos(anos, aoEscolher) {
       tirarPontos();
       if (!g || g.tipo !== 'linha') return [];
-      tocaveis = anos.map(ano => {
+      // em ordem de ano: a ordem do Tab segue a da tela, da esquerda para a direita
+      tocaveis = anos.slice().sort((a, b) => a - b).map(ano => {
         const p = g.serie.find(x => x.ano === ano);
         const b = el('button', 'mapa-alvo grafico-alvo');
         b.type = 'button';
@@ -306,7 +307,8 @@
       const topo = Math.ceil(vMax / passo) * passo, base = Math.floor(vMin / passo) * passo;
       const casasEixo = casasDoPasso(passo);
       const rotulosY = [];
-      for (let v = base; v <= topo + passo / 2; v += passo) rotulosY.push(v);
+      // cada marca é base + k × passo, arredondada nas casas do passo (somar 0,1 dez vezes não dá 1 em ponto flutuante)
+      for (let k = 0; base + k * passo <= topo + passo / 2; k++) rotulosY.push(Number((base + k * passo).toFixed(casasEixo)));
       const esq = Math.ceil(Math.max(...rotulosY.map(v => medir(formatar(v, casasEixo), 12)))) + 12;
       // à direita, metade de um botão de toque (o último ponto pode ser tocável)
       const dir = 26, cima = 14, baixo = 22;
@@ -418,11 +420,15 @@
       const todo = g.total != null ? Math.max(g.total, soma) : soma;
       const m = 12;
       const larg = w - 2 * m;
-      const alturaBarra = h >= 170 ? 40 : h >= 120 ? 32 : 26;
-      const yb = 8;
+      // palco baixo: a legenda (em duas colunas, 16 px por linha) tem de caber; se não cabe, a barra afina e a escala
+      // embaixo dela sai (o total continua na legenda da tabela e na folha da fonte)
+      const linhasMin = Math.ceil(partes.length / (w < 300 ? 1 : 2)) * 16 + 4;
+      const apertado = h < 8 + 26 + 22 + linhasMin;
+      const alturaBarra = apertado ? 22 : h >= 170 ? 40 : h >= 120 ? 32 : 26;
+      const yb = apertado ? 4 : 8;
       // a escala embaixo da barra: 0 e o total (só quando o arquivo diz qual é o todo)
-      const temEscala = g.total != null;
-      const yLeg = yb + alturaBarra + (temEscala ? 22 : 10);
+      const temEscala = g.total != null && !apertado;
+      const yLeg = yb + alturaBarra + (temEscala ? 22 : apertado ? 4 : 10);
       let xx = m;
       let indiceCor = 0;
       const cores = partes.map(p => (p.diferenca ? null : CORES[indiceCor++ % CORES.length]));
@@ -444,9 +450,8 @@
           }
         }
         xx += largura;
-        // vão entre as partes, da cor do fundo
-        ctx.fillStyle = cor.oceano;
-        ctx.fillRect(xx - 1, yb, 2, alturaBarra);
+        // vão entre as partes, da cor do fundo (parte de menos de 4 px fica sem vão, para não sumir debaixo dele)
+        if (largura >= 4 && i < partes.length - 1) { ctx.fillStyle = cor.oceano; ctx.fillRect(xx - 1, yb, 2, alturaBarra); }
       });
       // o que falta até o total (sem parte por diferença): contorno tracejado, sem cor
       if (g.total != null && soma < g.total && progresso >= 1) {

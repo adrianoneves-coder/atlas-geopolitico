@@ -193,7 +193,7 @@
   // O mapa cede altura quando o conteúdo da tela não cabe no painel: a pessoa vê a fala e todas as opções sem
   // rolar. Roda depois de montar a tela (e quando a janela muda); não roda depois da resposta, para o mapa não pular.
   const MAPA_MINIMO = 120;
-  const GRAFICO_MINIMO = 200;   // com gráfico na tela, o palco não cede abaixo disto (o gráfico precisa de altura para ser lido)
+  const GRAFICO_MINIMO = 240;   // com gráfico na tela, o palco não cede abaixo disto (o gráfico precisa de altura para ser lido)
   let medirBase = () => {};
   function encaixar() {
     const palco = document.querySelector('.palco-mapa'), painel = $('painel');

@@ -58,9 +58,9 @@
   const MAX_PARTES = 6;
   const MAX_DESTAQUES = 3;
   const MIN_SERIE = 2, MAX_SERIE = 60;
-  // dois pontos tocáveis da linha ficam a pelo menos 1/6 da largura do gráfico um do outro: num celular de 320 px,
-  // cada um tem os 44 px de toque sem cobrir o vizinho
-  const SEPARACAO_TOQUE = 1 / 6;
+  // dois pontos tocáveis da linha ficam a pelo menos 1/5 da largura do traçado um do outro: num celular de 320 px
+  // (traçado de uns 260 px), são uns 52 px, e cada um tem os 44 px de toque sem cobrir o vizinho
+  const SEPARACAO_TOQUE = 1 / 5;
 
   const ehTexto = v => typeof v === 'string' && v.trim().length > 0;
   const ehLista = Array.isArray;
@@ -231,6 +231,7 @@
             if (vistos.has(d.ano)) erros.push(`${o}: ano repetido (${d.ano})`);
             vistos.add(d.ano);
             if (d.rotulo != null && !textoAte(d.rotulo, MAX_ROTULO_DESTAQUE)) erros.push(`${o}: "rotulo" tem de ser texto de até ${MAX_ROTULO_DESTAQUE} caracteres (o número o tocador escreve sozinho)`);
+            else if (typeof d.rotulo === 'string' && /\d/.test(d.rotulo)) erros.push(`${o}: "rotulo" sem número (o ano e o valor o tocador escreve sozinho, da série)`);
           });
         }
       }
