@@ -1,0 +1,190 @@
+{
+  "palavras": [
+    {
+      "palavra": "reserva",
+      "definicao": "Petróleo conhecido que se pode extrair nas condições de hoje.",
+      "apresentada_em": "l1-1",
+      "explicacao": "Reserva é o óleo conhecido que dá para extrair com a técnica e os preços de hoje."
+    },
+    {
+      "palavra": "produção",
+      "definicao": "Quanto petróleo sai dos poços por dia ou por ano.",
+      "apresentada_em": "l1-2",
+      "explicacao": "Produção é quanto sai dos poços por dia ou por ano."
+    },
+    {
+      "palavra": "Golfo Pérsico",
+      "definicao": "Braço de mar entre o Irã e a Península Arábica.",
+      "apresentada_em": "l1-5",
+      "explicacao": "O Golfo Pérsico é este braço de mar."
+    },
+    {
+      "palavra": "importador",
+      "definicao": "País que compra de outro.",
+      "apresentada_em": "l2-1",
+      "explicacao": "Importador é quem compra de outro país."
+    },
+    {
+      "palavra": "exportador",
+      "definicao": "País que vende para outro.",
+      "apresentada_em": "l2-1",
+      "explicacao": "Exportador é quem vende para fora."
+    },
+    {
+      "palavra": "xisto",
+      "definicao": "Tipo de rocha compacta onde pode ficar preso o petróleo.",
+      "apresentada_em": "l2-7",
+      "explicacao": "parte do óleo fica presa em rocha compacta, como o xisto."
+    },
+    {
+      "palavra": "pré-sal",
+      "definicao": "Camada de rochas sob o sal onde se encontrou petróleo no mar brasileiro.",
+      "apresentada_em": "brasil-3",
+      "explicacao": "O pré-sal fica sob uma camada de sal no fundo do mar."
+    }
+  ],
+  "perguntas": [
+    {
+      "tela": "l1-3",
+      "responde_com": [
+        "l1-2",
+        "unidade-anterior"
+      ]
+    },
+    {
+      "tela": "l1-4",
+      "responde_com": [
+        "l1-1",
+        "l1-2"
+      ]
+    },
+    {
+      "tela": "l1-6",
+      "responde_com": [
+        "l1-5"
+      ]
+    },
+    {
+      "tela": "l1-7",
+      "responde_com": [
+        "l1-2",
+        "l1-3",
+        "unidade-anterior"
+      ]
+    },
+    {
+      "tela": "l2-2",
+      "responde_com": [
+        "l1-2",
+        "l2-1"
+      ]
+    },
+    {
+      "tela": "l2-4",
+      "responde_com": [
+        "l2-1",
+        "l2-3"
+      ]
+    },
+    {
+      "tela": "l2-6",
+      "responde_com": [
+        "l2-5"
+      ]
+    },
+    {
+      "tela": "l2-8",
+      "responde_com": [
+        "l1-2",
+        "l2-7"
+      ]
+    },
+    {
+      "tela": "l3-3",
+      "responde_com": [
+        "l2-1",
+        "l3-1",
+        "l3-2"
+      ]
+    },
+    {
+      "tela": "l3-5",
+      "responde_com": [
+        "l2-1",
+        "l3-4"
+      ]
+    },
+    {
+      "tela": "l3-7",
+      "responde_com": [
+        "l3-6"
+      ]
+    },
+    {
+      "tela": "brasil-2",
+      "responde_com": [
+        "l2-1",
+        "l3-4",
+        "brasil-1"
+      ]
+    },
+    {
+      "tela": "brasil-6",
+      "responde_com": [
+        "brasil-5",
+        "l3-3"
+      ]
+    },
+    {
+      "tela": "cena-A-3",
+      "responde_com": [
+        "brasil-5",
+        "cena-A-1"
+      ]
+    },
+    {
+      "tela": "cena-1",
+      "responde_com": [
+        "brasil-5",
+        "cena-A-3"
+      ]
+    },
+    {
+      "tela": "cena-2",
+      "responde_com": [
+        "brasil-6",
+        "cena-A-2"
+      ]
+    },
+    {
+      "tela": "cena-3",
+      "responde_com": [
+        "l2-1",
+        "cena-2"
+      ]
+    },
+    {
+      "tela": "cena-4",
+      "responde_com": [
+        "cena-1",
+        "cena-2",
+        "cena-3"
+      ]
+    },
+    {
+      "tela": "cena-5",
+      "responde_com": [
+        "l1-5",
+        "l3-6",
+        "cena-4"
+      ]
+    },
+    {
+      "tela": "cena-6",
+      "responde_com": [
+        "l1-6",
+        "l3-6"
+      ]
+    }
+  ]
+}
