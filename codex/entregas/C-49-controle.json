@@ -3,42 +3,50 @@
     {
       "palavra": "barril",
       "definicao": "Medida de volume que equivale a cerca de 159 litros.",
-      "apresentada_em": "l1-1"
+      "apresentada_em": "l1-1",
+      "explicacao": "Um barril mede volume, como o litro."
     },
     {
       "palavra": "petróleo bruto",
       "definicao": "Óleo como sai do poço, antes de virar combustível.",
-      "apresentada_em": "l1-2"
+      "apresentada_em": "l1-2",
+      "explicacao": "O óleo que sai do poço é o petróleo bruto. Compare o preço de um barril de um tipo desse óleo em 2026."
     },
     {
       "palavra": "refinaria",
       "definicao": "Lugar onde o óleo é separado e transformado.",
-      "apresentada_em": "l1-5"
+      "apresentada_em": "l1-5",
+      "explicacao": "A refinaria é onde o óleo é separado e transformado. Esse processo é o refino. O calor ajuda a separar as partes."
     },
     {
       "palavra": "refino",
       "definicao": "Conjunto de etapas que separam e transformam o óleo.",
-      "apresentada_em": "l1-5"
+      "apresentada_em": "l1-5",
+      "explicacao": "A refinaria é onde o óleo é separado e transformado. Esse processo é o refino. O calor ajuda a separar as partes."
     },
     {
       "palavra": "derivado",
       "definicao": "Produto feito a partir do petróleo bruto.",
-      "apresentada_em": "l2-2"
+      "apresentada_em": "l2-2",
+      "explicacao": "Cada produto feito do bruto é um derivado. Veja dois combustíveis que saem do refino."
     },
     {
       "palavra": "gasolina",
       "definicao": "Derivado usado como combustível em muitos carros.",
-      "apresentada_em": "l2-2"
+      "apresentada_em": "l2-2",
+      "explicacao": "Combustível de muitos carros."
     },
     {
       "palavra": "diesel",
       "definicao": "Derivado que move muitos caminhões.",
-      "apresentada_em": "l2-2"
+      "apresentada_em": "l2-2",
+      "explicacao": "Combustível de muitos caminhões."
     },
     {
       "palavra": "querosene",
       "definicao": "Derivado usado em lamparinas e, em versão própria, em aviões a jato.",
-      "apresentada_em": "l2-4"
+      "apresentada_em": "l2-4",
+      "explicacao": "O querosene é um derivado que já serviu para iluminar casas. Veja como ele também move aviões."
     }
   ],
   "perguntas": [
@@ -100,13 +108,13 @@
     {
       "tela": "l3-1",
       "responde_com": [
-        "l2-4"
+        "l2-4",
+        "l2-6"
       ]
     },
     {
       "tela": "l3-3",
       "responde_com": [
-        "l2-2",
         "l3-2"
       ]
     },
@@ -118,66 +126,81 @@
       ]
     },
     {
-      "tela": "l3-6",
+      "tela": "l3-7",
       "responde_com": [
-        "l2-2",
-        "l2-3"
+        "l3-6"
       ]
     },
     {
       "tela": "brasil-1",
       "responde_com": [
-        "l3-2",
-        "l3-5"
+        "l3-4",
+        "l3-7"
       ]
     },
     {
-      "tela": "brasil-3",
+      "tela": "brasil-2",
       "responde_com": [
         "l1-2",
-        "brasil-2"
+        "l3-2",
+        "brasil-1"
       ]
     },
     {
-      "tela": "brasil-5",
+      "tela": "brasil-4",
+      "responde_com": [
+        "brasil-3",
+        "l2-6"
+      ]
+    },
+    {
+      "tela": "brasil-6",
       "responde_com": [
         "brasil-2",
-        "brasil-4",
-        "l1-5"
+        "brasil-5",
+        "l1-6"
       ]
     },
     {
       "tela": "cena-A-3",
       "responde_com": [
-        "brasil-2",
-        "brasil-4"
+        "l1-5",
+        "l2-4"
       ]
     },
     {
       "tela": "cena-1",
       "responde_com": [
-        "l1-6",
-        "l2-3"
+        "l2-6",
+        "cena-A-3"
       ]
     },
     {
       "tela": "cena-2",
       "responde_com": [
-        "brasil-2"
+        "l1-5",
+        "l3-6",
+        "cena-A-3"
+      ]
+    },
+    {
+      "tela": "cena-3",
+      "responde_com": [
+        "l3-2",
+        "l3-4"
       ]
     },
     {
       "tela": "cena-4",
       "responde_com": [
-        "brasil-4",
-        "brasil-5",
-        "cena-3"
+        "l3-4",
+        "l3-7"
       ]
     },
     {
       "tela": "cena-5",
       "responde_com": [
-        "cena-2",
+        "cena-1",
         "cena-4"
       ]
     },
@@ -185,13 +208,15 @@
       "tela": "cena-6",
       "responde_com": [
         "l1-7",
+        "cena-A-3",
         "cena-1"
       ]
     },
     {
       "tela": "cena-7",
       "responde_com": [
-        "l2-4",
+        "l1-3",
+        "l2-2",
         "cena-6"
       ]
     }

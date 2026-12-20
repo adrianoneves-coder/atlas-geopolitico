@@ -4,21 +4,21 @@
     {
       "id": "barril-litros",
       "missao": "petroleo-1",
-      "frase": "Em 2014, o Serviço Geológico do Brasil descreveu o barril de petróleo como medida de cerca de 159 litros.",
+      "frase": "Um barril de petróleo equivale a cerca de 159 litros.",
       "valor": 159,
       "unidade": "litros por barril",
-      "ano": "2014",
+      "ano": "s/d",
       "fonte": {
         "nome": "SGB — Petróleo",
         "url": "https://sgb.gov.br/petroleo",
         "tipo": "oficial",
         "termos_url": "https://sgb.gov.br/petroleo",
-        "uso_comercial": "não diz",
+        "uso_comercial": "não conferido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Um barril a 159 litros."
+        "trecho": "equivalendo um barril a 159 litros."
       },
-      "obs": "Arredondado. A conversão da ANP em 2024 dá 1.000 ÷ 6,2898 ≈ 159 litros. Rodapé com direitos reservados."
+      "obs": "Medida de volume, sem ano de observação. A página é de 18/08/2014. A conversão da ANP em 2024 dá 1.000 ÷ 6,2898 ≈ 159. Rodapé do SGB com direitos reservados, sem licença de uso comercial identificada."
     },
     {
       "id": "luz-drake",
@@ -35,7 +35,7 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Drake extraiu óleo em 1859 e o separou para obter querosene. Descartou outros produtos, inclusive gasolina."
+        "trecho": "in Pennsylvania in 1859 and distilled the oil to produce kerosene for lighting. […] Drake had no use for them, so he discarded them."
       },
       "obs": "The Prize, Daniel Yergin (1991), pp. 10 e 26 do extrato. Episódio do poço americano, sem reivindicar primazia mundial."
     },
@@ -54,7 +54,7 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Separation, conversion, treatment. As partes se separam por ponto de ebulição."
+        "trecho": "the liquids and vapors separate into petroleum components, called fractions, according to their boiling points."
       },
       "obs": "Descrição de processo, sem ano de observação."
     },
@@ -73,9 +73,9 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Distillate fuel, most of which is sold as diesel fuel."
+        "trecho": "motor gasoline […] distillate fuel, most of which is sold as diesel fuel […] 3 to 5 gallons of jet fuel"
       },
-      "obs": "Explicação técnica sem período específico. A categoria também inclui outros combustíveis."
+      "obs": "Explicação técnica sem período específico. A categoria também inclui outros combustíveis. A EIA agrupa diesel e óleo de aquecimento em https://www.eia.gov/energyexplained/heating-oil/ (leitura em 20/12/2026)."
     },
     {
       "id": "projeto-refinaria",
@@ -94,15 +94,22 @@
         "como_li": "página aberta",
         "trecho": "Most U.S. refineries are designed to run medium to heavy crude oil."
       },
-      "obs": "The New Map, Daniel Yergin (2020), pp. 59–60 do extrato. Explicação confirmada na EIA. Há como adaptar o processamento."
+      "obs": "The New Map, Daniel Yergin (2020), pp. 59–60 do extrato. Explicação confirmada na EIA. Há como adaptar o processamento. A comparação de peso usa recipientes de mesmo volume.",
+      "livro": {
+        "titulo": "The New Map",
+        "autor": "Daniel Yergin",
+        "edicao_ano": 2020,
+        "pagina": "59–60",
+        "ideia": "A refinaria é projetada para processar certos tipos de bruto."
+      }
     },
     {
       "id": "rendimento-eua",
       "missao": "petroleo-1",
-      "frase": "Nos Estados Unidos em 2025, a gasolina automotiva representou cerca de 43,3% do volume de saída calculado a partir dos rendimentos do refino.",
-      "valor": 43.3,
-      "unidade": "% da saída estimada",
-      "ano": "2025",
+      "frase": "Nos Estados Unidos, por 100 barris em 2025, saíram 45,9 de gasolina, 30,0 de destilados (incluem diesel) e 11,0 de querosene de aviação. Em 2020 saíram 6,9 de querosene de aviação.",
+      "valor": 45.9,
+      "unidade": "barris de gasolina automotiva por 100 de entrada",
+      "ano": "2020-2025",
       "fonte": {
         "nome": "EIA — U.S. Refinery Yield",
         "url": "https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm",
@@ -111,9 +118,9 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "2025. Gasolina 45,9, destilados 30,0, querosene de aviação 11,0 e ganho de volume de 5,9 por 100 de entrada."
+        "trecho": "Finished Motor Gasoline […] 45.9 […] Kerosene-Type Jet Fuel 6.9 […] 11.0 […] Distillate Fuel Oil […] 30.0 […] Processing Gain(-) or Loss(+) […] -5.9"
       },
-      "obs": "Entrada de bruto ajustada por óleos inacabados. Saída ≈ 105,9. Partes da saída em % = (45,9 | 30 | 11 | 19) × 100 / 105,9 ≈ 43,3 | 28,3 | 10,4 | 17,9. Outros por diferença. Arredondamento independente."
+      "obs": "Rendimento sobre bruto e saldo de óleos inacabados. Ganho de volume de 5,9 por 100. Restante estimado por diferença para consulta, 100 + 5,9 − 45,9 − 30,0 − 11,0 = 19,0. Não somar como partes de 100. Tabela em porcentagens. As três medidas são rendimentos, sem separar diesel puro. A tabela de 2020 a 2025 é anual. A comparação usa os extremos."
     },
     {
       "id": "transporte-mundo",
@@ -129,8 +136,8 @@
         "termos_url": "https://www.iea.org/reports/energy-efficiency-2024",
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
-        "como_li": "página aberta",
-        "trecho": "In 2022 accounted for almost 91% of total transport energy demand."
+        "como_li": "página aberta pelo leitor web, texto do PDF público, página 66",
+        "trecho": "oil, which in 2022 accounted for almost 91% of total transport energy demand."
       },
       "obs": "É quase 91%, não uma medida do número de veículos. IEA, Paris, 2024, CC BY 4.0."
     },
@@ -149,9 +156,9 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Produção nacional de petróleo em 2025 de 3,8 milhões de barris/dia."
+        "trecho": "A produção nacional de petróleo em 2025 foi de 3,8 milhões de barris/dia"
       },
-      "obs": "Valor arredondado do resumo do Anuário 2026."
+      "obs": "Comunicado da ANP de 30/06/2026. Produção de petróleo, sem somar gás."
     },
     {
       "id": "br-origem",
@@ -168,7 +175,7 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Da Arábia Saudita foi importado um volume de 23,6 milhões de barris."
+        "trecho": "Da Arábia Saudita foi importado um volume de 23,6 milhões de barris"
       },
       "obs": "Origem das compras de bruto, não do diesel."
     },
@@ -187,7 +194,7 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "17 refinarias de petróleo. A Replan (SP) tinha a maior capacidade instalada."
+        "trecho": "17 refinarias de petróleo […] a Replan (SP) a de maior capacidade instalada"
       },
       "obs": "Capacidade e produção efetiva são medidas diferentes."
     },
@@ -206,9 +213,9 @@
         "uso_comercial": "não conferido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "gasolina automotiva, total transformação, 31.902 mil m³."
+        "trecho": "TOTAL TRANSFORMAÇÃO 17.251 31.902"
       },
-      "obs": "Saída da transformação. Gasolina automotiva inclui outras transformações. Diesel separado do biodiesel."
+      "obs": "Produção na linha Total transformação, coluna do produto."
     },
     {
       "id": "ben-gasolina-consumo",
@@ -225,47 +232,47 @@
         "uso_comercial": "não conferido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "gasolina automotiva, consumo final, 32.267 mil m³."
+        "trecho": "CONSUMO FINAL 2.095 32.267"
       },
-      "obs": "Consumo final, exclui usos na transformação. A coluna de diesel separa o biodiesel."
+      "obs": "Consumo final na coluna do produto. Não inclui uso em transformação."
     },
     {
       "id": "ben-diesel-producao",
       "missao": "petroleo-1",
-      "frase": "Em 2024, a produção de diesel de petróleo no Brasil foi de 48.918 mil metros cúbicos.",
-      "valor": 48918,
+      "frase": "Em 2024, a produção de óleo diesel no Brasil, incluindo biodiesel, foi de 57.985 mil metros cúbicos.",
+      "valor": 57985,
       "unidade": "mil m³",
       "ano": "2024",
       "fonte": {
-        "nome": "EPE — BEN 2025, anexo X, unidades comerciais",
-        "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=308",
+        "nome": "EPE — BEN 2025, tabela 2.19",
+        "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=54",
         "tipo": "oficial",
         "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
         "uso_comercial": "não conferido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "diesel de petróleo, total transformação, 48.918 mil m³."
+        "trecho": "PRODUÇÃO […] 57.985"
       },
-      "obs": "Saída da transformação. Gasolina automotiva inclui outras transformações. Diesel separado do biodiesel."
+      "obs": "Óleo diesel total com biodiesel, mesma tabela da razão de importações. Mil metros cúbicos equivalem a um milhão de litros."
     },
     {
       "id": "ben-diesel-consumo",
       "missao": "petroleo-1",
-      "frase": "Em 2024, o consumo final de diesel de petróleo no Brasil foi de 58.471 mil metros cúbicos.",
-      "valor": 58471,
+      "frase": "Em 2024, o consumo total de óleo diesel no Brasil, incluindo biodiesel, foi de 68.761 mil metros cúbicos.",
+      "valor": 68761,
       "unidade": "mil m³",
       "ano": "2024",
       "fonte": {
-        "nome": "EPE — BEN 2025, anexo X, unidades comerciais",
-        "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=308",
+        "nome": "EPE — BEN 2025, tabela 2.19",
+        "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=54",
         "tipo": "oficial",
         "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
         "uso_comercial": "não conferido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "diesel de petróleo, consumo final, 58.471 mil m³."
+        "trecho": "CONSUMO TOTAL […] 68.761"
       },
-      "obs": "Consumo final, exclui usos na transformação. A coluna de diesel separa o biodiesel."
+      "obs": "Óleo diesel total com biodiesel, mesma tabela da razão de importações. Mil metros cúbicos equivalem a um milhão de litros."
     },
     {
       "id": "ben-querosene-producao",
@@ -282,9 +289,9 @@
         "uso_comercial": "não conferido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "querosene de aviação, total transformação, 5.861 mil m³."
+        "trecho": "TOTAL TRANSFORMAÇÃO […] 6 5.861"
       },
-      "obs": "Saída da transformação. Gasolina automotiva inclui outras transformações. Diesel separado do biodiesel."
+      "obs": "Produção na linha Total transformação, coluna do produto."
     },
     {
       "id": "ben-querosene-consumo",
@@ -301,9 +308,9 @@
         "uso_comercial": "não conferido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "querosene de aviação, consumo final, 4.096 mil m³."
+        "trecho": "CONSUMO FINAL […] 7 4.096"
       },
-      "obs": "Consumo final, exclui usos na transformação. A coluna de diesel separa o biodiesel."
+      "obs": "Consumo final na coluna do produto. Não inclui uso em transformação."
     },
     {
       "id": "gasolina-carro",
@@ -320,7 +327,7 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Most gasoline is used in cars and light trucks."
+        "trecho": "Most gasoline is used in cars and light trucks"
       },
       "obs": "Exemplo de uso sem ano específico."
     },
@@ -339,9 +346,47 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Diesel engines in trucks, trains, boats, and barges."
+        "trecho": "Diesel engines in trucks, trains, boats, and barges help transport nearly all products people consume."
       },
       "obs": "Exemplo de uso sem ano específico."
+    },
+    {
+      "id": "voos-pandemia",
+      "missao": "petroleo-1",
+      "frase": "Na pandemia em 2020, o tráfego aéreo de passageiros caiu 66% em relação a 2019. Caiu também o uso de combustível de aviação e querosene.",
+      "valor": 66,
+      "unidade": "% de queda no tráfego aéreo de passageiros",
+      "ano": "2020",
+      "fonte": {
+        "nome": "IEA — Global Energy Review 2021, Oil",
+        "url": "https://www.iea.org/reports/global-energy-review-2021/oil",
+        "tipo": "organismo internacional",
+        "termos_url": "https://www.iea.org/reports/global-energy-review-2021",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta pelo leitor web, texto público da seção Oil, primeiro parágrafo",
+        "trecho": "Jet fuel and kerosene demand dropped […] with air passenger traffic 66% below 2019 levels"
+      },
+      "obs": "O percentual é do tráfego de passageiros, não do combustível. IEA, Paris, 2021. CC BY 4.0."
+    },
+    {
+      "id": "oleo-e-processo",
+      "missao": "petroleo-1",
+      "frase": "Em 2024, a EIA explicou que o óleo mais pesado precisa de etapas adicionais para dar produtos como gasolina e diesel.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2024",
+      "fonte": {
+        "nome": "EIA — Refining crude oil, inputs and outputs",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Heavy crude oils require additional, more expensive processing to produce high-value products."
+      },
+      "obs": "Explicação técnica atualizada em 2024. A comparação é entre óleos de diferentes densidades."
     }
   ],
   "rotas": []
