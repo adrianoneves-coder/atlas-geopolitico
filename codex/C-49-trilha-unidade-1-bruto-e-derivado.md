@@ -10,7 +10,7 @@
 
 O dono jogou a lição de Ormuz e decidiu, em 2026-12-19, que a trilha do petróleo **não abre pelas rotas**. Palavras dele: "precisamos criar um fluxo de aprendizado melhor"; "como se fosse o duolingo no ingles, ele já n começar pelo present perfect". O que ele decidiu:
 
-- **Quem joga** é quem lê notícia de economia e não sabe o que há por trás da manchete. Começar pelo dia a dia é básico demais para essa pessoa.
+- **Quem joga** é quem acompanha notícia do mundo (guerra, eleição, petróleo, dólar) e quer entender o porquê (decisão do dono em 2026-12-20). Não é só quem lê sobre economia: não suponha que a pessoa conhece termo de economia ou de mercado. A trilha começa do básico, e a porta de entrada continua sendo a manchete.
 - **A trilha abre pela manchete "o petróleo subiu"** e sobe um degrau por unidade. A primeira entrega é a Seção A, "Ler a manchete": unidade 1 (bruto e derivado), unidade 2 (sobra e falta) e unidade 3 (quem tem e quem precisa). Ormuz vira a unidade 4.
 - **A história é tempero**, não a espinha: entra como episódio dentro da unidade do mecanismo que ela ilustra.
 - **O Brasil aparece em toda unidade**, num momento "E no Brasil?".
