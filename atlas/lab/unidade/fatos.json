@@ -1,5 +1,5 @@
 {
-  "_nota": "GERADO por atlas/lab/unidade/gerar-dados.mjs. Não editar à mão. Cópia dos campos que o tocador mostra, lidos de: codex/entregas/C-34-fatos.json, codex/entregas/C-41-fatos.json.",
+  "_nota": "GERADO por atlas/lab/unidade/gerar-dados.mjs. Não editar à mão. Cópia dos campos que o tocador mostra, lidos de: codex/entregas/C-34-fatos.json, codex/entregas/C-41-fatos.json, atlas/lab/unidade/fatos-lab.json.",
   "fatos": [
     {
       "id": "ormuz-saida-do-golfo",
@@ -714,6 +714,76 @@
       },
       "obs": "A segunda medição da mesma série foi de US$ 83,33. Na semana de 6 de abril a célula de segunda-feira está vazia. O preço de US$ 138,21 está na terça-feira, dia 7.",
       "origem": "codex/entregas/C-41-fatos.json"
+    },
+    {
+      "id": "barril-litros",
+      "frase": "Um barril de petróleo equivale a cerca de 159 litros.",
+      "valor": 159,
+      "unidade": "litros por barril",
+      "ano": "s/d",
+      "fonte": {
+        "nome": "SGB — Petróleo",
+        "url": "https://sgb.gov.br/petroleo",
+        "lido_em": "2026-12-20"
+      },
+      "obs": "Medida de volume, sem ano de observação. A página é de 18/08/2014. A conversão da ANP em 2024 dá 1.000 ÷ 6,2898 ≈ 159.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "separar-bruto",
+      "frase": "No refino, o petróleo bruto é aquecido e se separa em partes, conforme a temperatura em que cada uma ferve. Depois a refinaria transforma essas partes.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "EIA — The refining process",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php",
+        "lido_em": "2026-12-20"
+      },
+      "obs": "Descrição de processo, sem ano de observação. A mesma página diz que as refinarias convertem o petróleo bruto em produtos usados como combustível.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "produtos-tanque",
+      "frase": "Refinarias fazem do petróleo bruto gasolina, combustível de avião e um grupo de produtos vendido, na maior parte, como diesel.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "EIA — Refining crude oil",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil.php",
+        "lido_em": "2026-12-20"
+      },
+      "obs": "Explicação sem período específico, sobre as refinarias dos Estados Unidos. O grupo do diesel (destilados) inclui outros combustíveis, como o óleo de aquecimento.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "rendimento-eua",
+      "frase": "Nas refinarias dos Estados Unidos, em 2025, de cada 100 barris de petróleo saíram 45,9 de gasolina, 30,0 de destilados (o grupo do diesel) e 11,0 de querosene de aviação.",
+      "valor": 45.9,
+      "unidade": "barris de gasolina por 100 de petróleo",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA — U.S. Refinery Yield",
+        "url": "https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm",
+        "lido_em": "2026-12-20"
+      },
+      "obs": "Tabela anual, em porcentagem do que entra. No refino o volume cresce (5,9 por 100 em 2025): somados, os produtos passam de 100, e por isso não se somam como partes de 100. Os destilados não separam o diesel do óleo de aquecimento.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "bruto-br-2025",
+      "frase": "Em 2025, a produção brasileira de petróleo foi de 3,8 milhões de barris por dia.",
+      "valor": 3.8,
+      "unidade": "milhões de barris por dia",
+      "ano": "2025",
+      "fonte": {
+        "nome": "ANP — Dados consolidados de 2025",
+        "url": "https://www.gov.br/anp/pt-br/canais_atendimento/imprensa/noticias-comunicados/anp-divulga-dados-consolidados-do-setor-regulado-em-2025",
+        "lido_em": "2026-12-20"
+      },
+      "obs": "Comunicado da ANP de 30/06/2026. Produção de petróleo, sem somar gás.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
     }
   ]
 }

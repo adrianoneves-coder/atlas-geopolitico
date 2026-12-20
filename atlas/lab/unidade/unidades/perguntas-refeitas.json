@@ -1,0 +1,198 @@
+{
+ "unidade": {
+  "id": "perguntas-refeitas",
+  "pergunta": "Por que o diesel sobe no Brasil, se o Brasil exporta petróleo?",
+  "resposta_esperada": "As refinarias do Brasil não fazem todo o diesel que o país usa, e parte dele vem de fora. A maior parte da carga anda por estrada. Em março de 2026, com Ormuz fechado, o litro do diesel subiu quase R$ 1,50 em um mês."
+ },
+ "licoes": [
+  {
+   "id": "refeitas",
+   "titulo": "Três perguntas refeitas",
+   "objetivo": "As telas 4, 5 e 6 do “Tocador com fotos”: mesmas fotos e fatos, perguntas novas.",
+   "disciplina": "economia",
+   "telas": [
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "O Brasil vende petróleo bruto e ainda compra diesel de fora. Quem não dá conta de todo o diesel do país?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "Depois da resposta, a foto sai e o mapa mostra o Brasil aceso, com a parte do diesel que veio de fora em 2025.",
+      "foco": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "acender": [
+       "BR"
+      ],
+      "numero": {
+       "lugar": "BR",
+       "valor": 23,
+       "sufixo": "% do diesel veio de fora",
+       "fato": "brasil-diesel-2025"
+      },
+      "descricao": "Mapa do Brasil, em destaque, com a parte do diesel que veio de fora em 2025: 23%."
+     },
+     "opcoes": [
+      "Os poços",
+      "As refinarias",
+      "Os postos"
+     ],
+     "certa": 1,
+     "se_errar": "Petróleo bruto não falta: o país até vende. O que falta é transformar em diesel.",
+     "descoberta": "As refinarias daqui não fazem todo o diesel que o país usa: em 2025, quase um quarto veio de fora.",
+     "fatos": [
+      "brasil-diesel-2025",
+      "brasil-refino-diesel-demanda"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "refinaria-cubatao",
+      "quando": "antes"
+     }
+    },
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "Da carga que cruza o Brasil, quanto vai por estrada, como na foto?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "Depois do palpite, a foto sai e o mapa mostra o Brasil aceso, com a parte da carga que foi por estrada em 2017.",
+      "foco": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "acender": [
+       "BR"
+      ],
+      "depois": {
+       "numero": {
+        "lugar": "BR",
+        "valor": 66.21,
+        "sufixo": "% da carga, por estrada",
+        "fato": "brasil-carga-rodovia-2017"
+       }
+      },
+      "descricao": "Mapa do Brasil, em destaque."
+     },
+     "opcoes": [
+      "Um terço",
+      "Metade",
+      "Dois terços"
+     ],
+     "certa": 2,
+     "se_errar": null,
+     "descoberta": "Em 2017, 66% da carga do Brasil foi por estrada. Diesel mais caro pode encarecer o que o caminhão leva.",
+     "fatos": [
+      "brasil-carga-rodovia-2017",
+      "diesel-custo-indireto-2026"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "rodovia-br135",
+      "quando": "antes"
+     }
+    },
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "Fim de fevereiro de 2026: o litro do diesel custava uns R$ 6,10. Um mês depois, com Ormuz fechado, quanto custava?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "Depois do palpite, a foto sai e o mapa mostra o Brasil com o preço de março de 2026 e Ormuz marcado na outra ponta.",
+      "foco": [
+       "BR",
+       "Ormuz"
+      ],
+      "nomes": [
+       {
+        "texto": "África",
+        "em": [
+         20,
+         5
+        ],
+        "tipo": "regiao"
+       },
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "oceano Índico",
+        "em": [
+         75,
+         -20
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "acender": [
+       "BR"
+      ],
+      "fechado": [
+       "Ormuz"
+      ],
+      "depois": {
+       "numero": {
+        "lugar": "BR",
+        "valor": 7.57,
+        "sufixo": " reais por litro",
+        "fato": "diesel-s10-marco-2026"
+       }
+      },
+      "descricao": "Mapa com o Brasil em destaque e o estreito de Ormuz, fechado, do outro lado."
+     },
+     "opcoes": [
+      "Uns R$ 6,40",
+      "Uns R$ 7,60",
+      "Uns R$ 9,00"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "descoberta": "Em um mês, o litro do diesel subiu quase R$ 1,50 no Brasil: de R$ 6,09 para R$ 7,57.",
+     "fatos": [
+      "diesel-s10-marco-2026",
+      "diesel-s10-fevereiro-2026",
+      "ormuz-fechamento-mme-2026",
+      "brasil-diesel-2025"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "posto-bananal",
+      "quando": "antes",
+      "foco": [
+       0.5,
+       0.7
+      ],
+      "zoom": 1.45
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+  "_nota": "Fatos que o laboratório usa e que ainda não estão em codex/entregas/ na main. gerar-dados.mjs lê este arquivo depois dos do Codex. Os cinco de hoje foram levantados pelo Codex na C-49 (ainda em revisão) e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Quando o arquivo de fatos da C-49 entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro.",
+  "fatos": [
+    {
+      "id": "barril-litros",
+      "frase": "Um barril de petróleo equivale a cerca de 159 litros.",
+      "valor": 159,
+      "unidade": "litros por barril",
+      "ano": "s/d",
+      "fonte": {
+        "nome": "SGB — Petróleo",
+        "url": "https://sgb.gov.br/petroleo",
+        "tipo": "oficial",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "equivalendo um barril a 159 litros."
+      },
+      "obs": "Medida de volume, sem ano de observação. A página é de 18/08/2014. A conversão da ANP em 2024 dá 1.000 ÷ 6,2898 ≈ 159."
+    },
+    {
+      "id": "separar-bruto",
+      "frase": "No refino, o petróleo bruto é aquecido e se separa em partes, conforme a temperatura em que cada uma ferve. Depois a refinaria transforma essas partes.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "EIA — The refining process",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "the liquids and vapors separate into petroleum components, called fractions, according to their boiling points."
+      },
+      "obs": "Descrição de processo, sem ano de observação. A mesma página diz que as refinarias convertem o petróleo bruto em produtos usados como combustível."
+    },
+    {
+      "id": "produtos-tanque",
+      "frase": "Refinarias fazem do petróleo bruto gasolina, combustível de avião e um grupo de produtos vendido, na maior parte, como diesel.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "EIA — Refining crude oil",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil.php",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Petroleum refineries convert crude oil and other liquids into many petroleum products […] motor gasoline […] distillate fuel, most of which is sold as diesel fuel […] jet fuel"
+      },
+      "obs": "Explicação sem período específico, sobre as refinarias dos Estados Unidos. O grupo do diesel (destilados) inclui outros combustíveis, como o óleo de aquecimento."
+    },
+    {
+      "id": "rendimento-eua",
+      "frase": "Nas refinarias dos Estados Unidos, em 2025, de cada 100 barris de petróleo saíram 45,9 de gasolina, 30,0 de destilados (o grupo do diesel) e 11,0 de querosene de aviação.",
+      "valor": 45.9,
+      "unidade": "barris de gasolina por 100 de petróleo",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA — U.S. Refinery Yield",
+        "url": "https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Finished Motor Gasoline […] 45.9 […] Kerosene-Type Jet Fuel […] 11.0 […] Distillate Fuel Oil […] 30.0"
+      },
+      "obs": "Tabela anual, em porcentagem do que entra. No refino o volume cresce (5,9 por 100 em 2025): somados, os produtos passam de 100, e por isso não se somam como partes de 100. Os destilados não separam o diesel do óleo de aquecimento."
+    },
+    {
+      "id": "bruto-br-2025",
+      "frase": "Em 2025, a produção brasileira de petróleo foi de 3,8 milhões de barris por dia.",
+      "valor": 3.8,
+      "unidade": "milhões de barris por dia",
+      "ano": "2025",
+      "fonte": {
+        "nome": "ANP — Dados consolidados de 2025",
+        "url": "https://www.gov.br/anp/pt-br/canais_atendimento/imprensa/noticias-comunicados/anp-divulga-dados-consolidados-do-setor-regulado-em-2025",
+        "tipo": "oficial",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "A produção nacional de petróleo em 2025 foi de 3,8 milhões de barris/dia"
+      },
+      "obs": "Comunicado da ANP de 30/06/2026. Produção de petróleo, sem somar gás."
+    }
+  ]
+}

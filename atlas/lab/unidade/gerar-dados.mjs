@@ -7,7 +7,9 @@
    fatos.json   cópia dos fatos de codex/entregas/C-34-fatos.json (e de
                 codex/entregas/C-41-fatos.json, se existir), só com os campos
                 que o tocador mostra. O site publica só a pasta atlas/, por
-                isso o tocador não lê codex/ direto.
+                isso o tocador não lê codex/ direto. Por último entram os de
+                atlas/lab/unidade/fatos-lab.json: fatos que o laboratório usa
+                e que ainda não estão em codex/entregas/ (id repetido é erro).
    lugares.json posições que JÁ EXISTEM no repositório, cada uma com a origem:
                 - gargalos de atlas/data/manual.json;
                 - lugares de atlas/jogo/lugares.json (Wikidata, com a fonte);
@@ -32,6 +34,7 @@ const rel = p => path.relative(RAIZ, p).split(path.sep).join('/');
 const FONTES_FATOS = [
   path.join(RAIZ, 'codex', 'entregas', 'C-34-fatos.json'),
   path.join(RAIZ, 'codex', 'entregas', 'C-41-fatos.json'),   // opcional: só quando o Codex entregar
+  path.join(AQUI, 'fatos-lab.json'),                          // opcional: fatos do laboratório que ainda não estão em codex/entregas/
 ];
 const MANUAL = path.join(RAIZ, 'atlas', 'data', 'manual.json');
 const LUGARES_JOGO = path.join(RAIZ, 'atlas', 'jogo', 'lugares.json');
