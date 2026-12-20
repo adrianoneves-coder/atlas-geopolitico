@@ -4,7 +4,7 @@ O tocador (`atlas/lab/unidade/`) lê uma unidade de `unidades/<id>.json` e toca 
 
 Conferir antes de entregar: `node atlas/lab/unidade/validar-unidade.mjs atlas/lab/unidade/unidades/<id>.json` (termina com "OK: nenhum erro").
 
-Unidades de hoje: `ormuz-amostra` (a amostra antiga), `ormuz-fotos` (sete telas soltas com fotos) e `ormuz-brasil`, a unidade do roteiro aprovado (`codex/entregas/C-41-quadros.json`). Por ora, `ormuz-brasil` tem só a lição 1 ("A saída do Golfo"), com as 8 telas na ordem do roteiro e sem mudança de texto, mais a `imagem` nas telas 1, 3 e 6; a cena está vazia (só o `objetivo`) e não aparece na lista.
+Unidades de hoje: `ormuz-amostra` (a amostra antiga), `ormuz-fotos` (sete telas soltas com fotos), `amostra-graficos` (cinco telas com o gráfico de linha e o de partes, com números da EIA) e `ormuz-brasil`, a unidade do roteiro aprovado (`codex/entregas/C-41-quadros.json`). Por ora, `ormuz-brasil` tem só a lição 1 ("A saída do Golfo"), com as 8 telas na ordem do roteiro e sem mudança de texto, mais a `imagem` nas telas 1, 3 e 6; a cena está vazia (só o `objetivo`) e não aparece na lista.
 
 ## Estrutura
 
@@ -47,12 +47,13 @@ Toda parte (lição, `cena-A`, `cena-B`, `cena`) começa por uma tela de abertur
 | `quando` | só em `aconteceu`: a data do fato, até 40 caracteres (como "Março de 2021") |
 | `manchete` | só em `aconteceu`: o fato numa frase curta, até 90 caracteres. Se apoia no primeiro fato de `fatos`: não diga nada além do que ele sustenta, com os mesmos números e anos |
 | `imagem` | opcional: `{ "id": "ormuz-terra", "quando": "antes" \| "depois", "foco": [0.5, 0.5], "zoom": 1 }`. Uma foto real de `img/creditos.json` por cima do mapa, com legenda e crédito (abaixo, "A foto da tela") |
+| `grafico` | opcional: um gráfico de linha (ano e valor) ou de partes (um todo dividido), com unidade e fonte, no lugar do mapa (`"antes"`) ou por cima dele depois da resposta (`"depois"`). Abaixo, "O gráfico da tela". Tela com `grafico` não leva `imagem` |
 
-Toda tela precisa de `mapa.lugar`, `descoberta` e pelo menos um fato ou uma simulação com premissa.
+Toda tela precisa de `mapa.lugar` (menos a de gráfico `"antes"`, em que o mapa não aparece), `descoberta` e pelo menos um fato, uma simulação com premissa ou um gráfico com fonte.
 
 | Tipo | Precisa de | Conta erro? |
 |---|---|---|
-| `tocar-no-mapa` | `mapa.alvo` e `mapa.candidatos` (2 a 4 lugares, o alvo entre eles). Os pontos aparecem como "Ponto 1, 2..." sem nome | sim |
+| `tocar-no-mapa` | `mapa.alvo` e `mapa.candidatos` (2 a 4 lugares, o alvo entre eles). Os pontos aparecem como "Ponto 1, 2..." sem nome. Ou, no lugar do mapa, um gráfico de linha `"antes"` com `alvo` e `candidatos` (anos): a pessoa toca num ponto da série (abaixo, "O gráfico da tela") | sim |
 | `escolha` | `opcoes` (2 a 4 textos) e `certa` (índice) | sim |
 | `aconteceu` | `quando`, `manchete`, `opcoes` (2 a 4 textos), `certa` (índice) e pelo menos um fato em `fatos` (simulação não basta). No painel, acima da fala, um cartão de fato real: a etiqueta "Aconteceu" com `quando`, a `manchete` e a linha "Fonte: <fonte>, <ano>" do primeiro fato (tocar nela abre a folha da fonte). Depois, a fala (a pergunta sobre a consequência) e as opções, como em `escolha` | sim |
 | `ordenar` | `opcoes` (3 ou 4 peças, na ordem em que aparecem) e `certa` (os índices na ordem certa, como `[1, 3, 0, 2]`) | sim |
@@ -84,6 +85,80 @@ Tela de tipo desconhecido ou incompleta toca como caixa cinza com "Continuar". `
 As fotos da parte começam a carregar quando a parte abre. Sem `img/creditos.json`, com um `id` que não está nele ou com a imagem que não carrega, a tela toca só com o mapa, sem aviso. Com `"antes"` e a imagem ainda a caminho, o palco fica escuro até ela chegar (o mapa não aparece por baixo antes da foto).
 
 O validador confere `imagem`: `id` texto que existe em `img/creditos.json`, com o arquivo `.jpg` na pasta `img/`; `quando` `"antes"` ou `"depois"`; `foco` com dois números de 0 a 1; `zoom` número de 1 a 3; e as combinações acima.
+
+## O gráfico da tela
+
+`grafico` põe um gráfico desenhado em canvas no palco do mapa. São dois tipos: `linha` (uma série de ano e valor, como o preço médio do barril ano a ano) e `partes` (um todo dividido em até seis partes, como o que sai de 100 barris numa refinaria). Os números vêm do próprio campo, com a fonte nele: o gráfico não usa `fatos.json`, e a fonte do gráfico vale como a fonte da tela.
+
+Linha (com a pergunta respondida tocando num ponto, numa tela `tocar-no-mapa`):
+
+```json
+"grafico": {
+  "tipo": "linha",
+  "quando": "antes",
+  "titulo": "Petróleo Brent: preço médio do ano",
+  "unidade": "dólares por barril",
+  "nota": "Dólares de cada ano, sem correção pela inflação.",
+  "serie": [{ "ano": 2010, "valor": 79.61 }, { "ano": 2011, "valor": 111.26 }, "...", { "ano": 2025, "valor": 69.14 }],
+  "destaques": [{ "ano": 2012, "rotulo": "o mais caro" }],
+  "alvo": 2020,
+  "candidatos": [2010, 2016, 2020],
+  "fonte": { "nome": "EIA (EUA)", "detalhe": "série Europe Brent Spot Price FOB, média de cada ano", "ano": "2010 a 2025", "url": "https://www.eia.gov/...", "lido_em": "2026-12-20" }
+}
+```
+
+Partes (com uma parte calculada por diferença):
+
+```json
+"grafico": {
+  "tipo": "partes",
+  "quando": "depois",
+  "titulo": "O que sai de 100 barris nas refinarias dos EUA",
+  "unidade": "barris de produto a cada 100 de petróleo, em 2025",
+  "nota": "O resto é a diferença até 100. No refino o volume cresce: somados, os produtos passam de 100 barris.",
+  "total": 100,
+  "partes": [
+    { "nome": "gasolina", "valor": 45.9 },
+    { "nome": "destilados (grupo do diesel)", "valor": 30.0 },
+    { "nome": "querosene de aviação", "valor": 11.0 },
+    { "nome": "o resto, até 100", "diferenca": true }
+  ],
+  "fonte": { "nome": "EIA (EUA)", "detalhe": "tabela U.S. Refinery Yield, dado anual", "ano": 2025, "url": "https://www.eia.gov/...", "lido_em": "2026-12-20" }
+}
+```
+
+| Campo | O que é |
+|---|---|
+| `tipo` | `"linha"` ou `"partes"` |
+| `quando` | `"antes"` (padrão) ou `"depois"` (tabela abaixo) |
+| `titulo` | o que o gráfico mostra, até 60 caracteres. Aparece no alto do gráfico |
+| `unidade` | a unidade dos números, até 50 caracteres ("dólares por barril"). Aparece embaixo do título |
+| `nota` | opcional, até 140 caracteres: o que a pessoa precisa saber para ler os números (inflação, parte por diferença). Aparece embaixo da unidade, em até duas linhas, e inteira na folha da fonte |
+| `fonte` | obrigatória: `nome` (até 40 caracteres; aparece na linha "Fonte: <nome>, <ano>" embaixo do gráfico), `ano` (o ano do dado: um ano, como `2025`, ou um texto curto, como `"2010 a 2025"`), `url` (`https://`), `detalhe` (opcional, até 120 caracteres: o nome da série ou da tabela, só na folha) e `lido_em` (opcional, `AAAA-MM-DD`) |
+| `serie` | só na linha: 2 a 60 pontos `{ "ano", "valor" }`, com os anos inteiros em ordem crescente, sem repetir |
+| `destaques` | só na linha, opcional: até 3 `{ "ano", "rotulo" }`, com anos da série. O ponto fica amarelo, com a caixa "ano: valor" (o número o tocador escreve, da série) e o `rotulo` em cima, se houver (até 24 caracteres, sem número). Em `tocar-no-mapa`, os destaques só aparecem com a resposta certa à vista |
+| `alvo`, `candidatos` | só na linha, só em `tocar-no-mapa` com `"antes"`: os anos tocáveis (2 a 4, da série) e o certo entre eles. Dois candidatos ficam a pelo menos 1/6 do intervalo de anos um do outro, para cada ponto ter 44 px de toque num celular de 320 px |
+| `partes` | só em partes: 2 a 6 `{ "nome", "valor" }` (nome até 30 caracteres, sem repetir; valor maior que zero), na ordem da barra. Uma delas pode ser `{ "nome", "diferenca": true }`, sem valor |
+| `total` | só em partes, opcional: o todo. Com ele, a barra vai de 0 ao total (marcados embaixo dela); sem ele, a barra é a soma das partes. Obrigatório com uma parte por diferença, cujo valor o tocador calcula (o total menos a soma das outras) e mostra com listras e "(diferença)" |
+
+Os números aparecem com as casas decimais do arquivo (`30.0` ao lado de `45.9` vira "30,0"; o total, como está escrito). A soma das partes não pode passar do total; se ficar abaixo e não houver parte por diferença, o que falta fica tracejado, sem cor.
+
+| `quando` | O que acontece | Vale em |
+|---|---|---|
+| `"antes"` (padrão) | o gráfico ocupa o palco do mapa a tela toda; o mapa não aparece (o campo `mapa` pode sair da tela). A linha se desenha da esquerda para a direita e a barra cresce. Em `tocar-no-mapa`, só o gráfico de linha, com `alvo` e `candidatos` | `tocar-no-mapa`, `escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`, `fala` |
+| `"depois"` | o mapa toca como sempre; o gráfico entra por cima dele 1,5 s depois da resposta (no `palpite` e na `animacao`, depois de o movimento do mapa terminar), como a foto: em tela que conta erro, só quando a resposta certa aparece. Antes disso, a tela mostra o botão "Fonte" no canto do mapa, que abre a fonte do gráfico | `tocar-no-mapa`, `escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`, `animacao` |
+
+`"antes"` em `animacao` (o gráfico cobriria o mapa que se mexe), `"depois"` em `fala` (não há resposta), gráfico de partes `"antes"` em `tocar-no-mapa` e qualquer gráfico em `comparar` são erro no validador; o tocador ignora o gráfico com erro e a tela toca como se ele não existisse.
+
+**Tocar num ponto da série.** Na tela `tocar-no-mapa` com gráfico de linha `"antes"`, os `candidatos` viram pontos tocáveis no lugar dos pontos da série, com o ano ao lado, iguais aos do mapa (botões de 44 px, com foco de teclado). A resposta é o ano tocado; a certa é `alvo`. Depois de conferir, o certo ganha "✓" e a escolha errada, "✗", como no mapa. A tela não precisa de `mapa`.
+
+**Altura.** Tela com gráfico usa o palco alto. Se o conteúdo da tela não couber, o palco cede altura como sempre, mas não abaixo de 200 px (o mapa sozinho cede até 120).
+
+**Como o gráfico é desenhado.** O desenho (eixos, linha, pontos, destaques, barra e legenda das partes) sai de `<canvas>`, pelo mesmo motivo do mapa e da foto: o Samsung Internet com tema escuro repinta as cores de SVG. Título, unidade, nota, a linha da fonte e os pontos tocáveis são HTML com cor escura só em fundo. As cores são as do tocador (`unidade.css`): a linha em azul (`--accent`), os destaques em amarelo (`--warning`) e as partes, na ordem, em azul, amarelo, verde, laranja, creme e cinza-azulado; a parte por diferença leva listras cinza. Cor nunca vale sozinha: o valor vai dentro da parte quando cabe, e a legenda dá nome e valor de cada uma. O canvas usa a densidade de pixels da tela até 2 e se redesenha quando muda de tamanho. Com redução de movimento, o gráfico aparece pronto, sem a linha se desenhar nem a barra crescer.
+
+**Leitor de tela.** O canvas não é lido; os mesmos números vão numa tabela fora da vista (ano e valor, ou parte e valor, com o total e a parte por diferença explicada), com o título, a unidade, a nota e a fonte na legenda da tabela. Enquanto o gráfico cobre o palco, o mapa sai da leitura. O gráfico que entra depois da resposta é anunciado numa região de status. A linha da fonte é um botão que abre a folha da fonte (o que o gráfico mostra, a nota, a parte por diferença, a fonte com o ano, o link e a data da leitura).
+
+O validador confere `grafico`: os tipos e os limites acima, a fonte com nome, ano e endereço `https://`, os anos da série em ordem, os destaques e candidatos com anos da série, a parte por diferença com `total`, a soma das partes até o total e as combinações com o tipo da tela.
 
 ## Campos de máquina do mapa
 
@@ -154,4 +229,4 @@ Vista de perto (altura do mapa até 17° de latitude, como as telas do Golfo) us
 
 ## Versão dos arquivos
 
-Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) está em `?v=2026-12-18d` e as páginas de `animacoes/` em `?v=2026-12-18b`.
+Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) está em `?v=2026-12-20a` e as páginas de `animacoes/` em `?v=2026-12-18b`.

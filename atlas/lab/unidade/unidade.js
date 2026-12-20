@@ -17,7 +17,11 @@
  * "antes" cobre o mapa até a resposta, "depois" entra depois dela (ver "fotos", abaixo, e LEIAME.md). Sem
  * creditos.json, sem a ficha ou sem o arquivo, a tela toca só com o mapa.
  *
- * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), som.js (LabSom) e topojson-client (window.topojson). Sem o
+ * Gráficos: tela com "grafico" (linha ou partes) desenha o gráfico num canvas que cobre o palco do mapa (grafico.js);
+ * "antes" fica a tela toda (o mapa nem aparece), "depois" entra depois da resposta certa, como a foto. Na tela
+ * "tocar-no-mapa" com gráfico de linha, a pessoa toca num ponto da série (ver "gráficos", abaixo, e LEIAME.md).
+ *
+ * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), grafico.js (LabGrafico), som.js (LabSom) e topojson-client (window.topojson). Sem o
  * mapa (contorno que não carrega, script que falha), o tocador segue sem países, com um aviso discreto.
  */
 (function () {
@@ -102,6 +106,7 @@
     }
     prepararBase();
     prepararFoto();
+    prepararGrafico();
     addEventListener('popstate', rotear);
     $('sair').addEventListener('click', () => ir(null));
     prepararFolha();
@@ -188,6 +193,7 @@
   // O mapa cede altura quando o conteúdo da tela não cabe no painel: a pessoa vê a fala e todas as opções sem
   // rolar. Roda depois de montar a tela (e quando a janela muda); não roda depois da resposta, para o mapa não pular.
   const MAPA_MINIMO = 120;
+  const GRAFICO_MINIMO = 200;   // com gráfico na tela, o palco não cede abaixo disto (o gráfico precisa de altura para ser lido)
   let medirBase = () => {};
   function encaixar() {
     const palco = document.querySelector('.palco-mapa'), painel = $('painel');
@@ -197,7 +203,8 @@
     const daClasse = palco.getBoundingClientRect().height;
     medirBase();
     const sobra = painel.scrollHeight - painel.clientHeight;
-    const alvo = sobra > 0 ? Math.max(MAPA_MINIMO, Math.floor(daClasse - sobra)) : daClasse;
+    const minimo = ui && ui.grafico ? GRAFICO_MINIMO : MAPA_MINIMO;
+    const alvo = sobra > 0 ? Math.max(minimo, Math.floor(daClasse - sobra)) : daClasse;
     palco.style.height = `${antes}px`;
     void palco.offsetHeight;
     palco.style.transition = '';
@@ -220,6 +227,7 @@
   }
   function limparMapaExtras() {
     tirarFoto();
+    tirarGrafico();
     mapa.reservar(0, 40);
     $('mapa-fichas').replaceChildren();
     $('mapa-controles').replaceChildren();
@@ -344,10 +352,14 @@
     if (sessao.ehPrimeiraRevisao && !avisouRevisao) { avisoDeRevisao(); return; }
     const tela = ehObjeto(it.tela) ? it.tela : {};
     ui = { tela, geracao: minha, respondida: false, resposta: null, personagem: null, revisao: it.revisao };
-    // foto só em tela que toca de verdade (tipo conhecido e completo); "antes" pede o palco alto
-    const fotoInfo = TIPOS[tela.tipo] && N.jogavel(tela) ? fotoDaTela(tela) : null;
+    // foto e gráfico só em tela que toca de verdade (tipo conhecido e completo); com gráfico, a foto fica de fora.
+    // "antes" e qualquer gráfico pedem o palco alto (o gráfico precisa de altura para ser lido)
+    const tocaDeVerdade = !!TIPOS[tela.tipo] && N.jogavel(tela);
+    const graficoInfo = tocaDeVerdade ? graficoDaTela(tela) : null;
+    ui.grafico = graficoInfo;
+    const fotoInfo = tocaDeVerdade && !graficoInfo ? fotoDaTela(tela) : null;
     const fotoAntes = !!fotoInfo && fotoInfo.quando === 'antes';
-    alturaDoMapa(MAPA_BAIXO.includes(tela.tipo) && N.jogavel(tela) && !fotoAntes ? 'baixo' : 'alto');
+    alturaDoMapa(MAPA_BAIXO.includes(tela.tipo) && N.jogavel(tela) && !fotoAntes && !graficoInfo ? 'baixo' : 'alto');
 
     // fala e ação; selo de simulação e "Fonte" vão para o canto de baixo do mapa
     const c = $('conteudo');
@@ -374,6 +386,7 @@
     fichasDaTela(tela);
     // "antes" cobre o palco já, no mesmo passo em que o mapa da tela é montado (o mapa não aparece antes da foto)
     if (fotoInfo) comecarFoto(fotoInfo);
+    if (graficoInfo) comecarGrafico(graficoInfo);
 
     const tipo = tela.tipo;
     const desenho = TIPOS[tipo];
@@ -566,9 +579,12 @@
   function fichasDaTela(tela) {
     const fatos = lista(tela.fatos);
     const sims = simulacoesDaTela(tela);
+    // o gráfico "antes" tem a linha da fonte dele; o "depois" ainda não está à vista: a tela ganha o "Fonte" de sempre
+    const g = N.graficoDaTela(tela);
+    const graficoDepois = !!g && g.quando === 'depois';
     const d = $('mapa-fichas');
     d.replaceChildren();
-    if (!fatos.length && !sims.length) return;
+    if (!fatos.length && !sims.length && !graficoDepois) return;
     if (sims.length) {
       const s = el('span', 'selo-simulacao');
       const i = el('span', 'selo-icone', '≈');
@@ -576,7 +592,7 @@
       s.append(i, 'simulação');
       d.append(s);
     }
-    const b = botao('fonte', sims.length && !fatos.length ? 'Premissa' : 'Fonte');
+    const b = botao('fonte', sims.length && !fatos.length && !g ? 'Premissa' : 'Fonte');
     b.setAttribute('aria-haspopup', 'dialog');
     b.addEventListener('click', () => abrirFolha(tela, b));
     d.append(b);
@@ -613,6 +629,7 @@
     const r = sessao.registrar(certo);
     // "depois" só com a resposta certa à vista: quem errou e ainda vai rever a tela não vê a foto
     fotoNaResposta(certo || r.mostrarCerta);
+    graficoNaResposta(certo || r.mostrarCerta);
     if (certo) {
       trocarPose(t.tipo === 'conclusao' ? 'comemora' : 'certo', 'pula');
       window.LabSom.tocar('certo');
@@ -705,6 +722,14 @@
   }
 
   function mapaDaTela(tela, extras) {
+    if (ui.grafico && ui.grafico.quando === 'antes') {
+      // o gráfico ocupa o palco a tela toda: por baixo, o mundo sem nada (e fora da leitura, ver comecarGrafico)
+      ui.lugar = null;
+      ui.base = camadaDe({});
+      ui.caixa = MUNDO;
+      descreverMapa('Mapa.');
+      return mostrarNoMapa(MUNDO, ui.base);
+    }
     const m = ehObjeto(tela.mapa) ? tela.mapa : {};
     const lugar = N.resolverLugar(m.lugar, dados);
     ui.lugar = lugar;
@@ -841,12 +866,20 @@
         trocarPose(acertou ? 'certo' : 'neutro', acertou ? 'pula' : null);
         window.LabSom.tocar(acertou ? 'certo' : 'revela');
         retorno('info', acertou ? 'Bom palpite!' : `A resposta: ${tela.opcoes[tela.certa]}`, tela.descoberta, acertou ? null : 'Palpite não conta como erro.');
-        fotoNaResposta(true, mostrarDepois(tela));
+        const fimDoMapa = mostrarDepois(tela);
+        fotoNaResposta(true, fimDoMapa);
+        graficoNaResposta(true, fimDoMapa);
         principal('Continuar', seguir);
       }, true);
     },
 
     'tocar-no-mapa'(tela) {
+      // com gráfico de linha "antes", a pessoa toca num ponto da série
+      if (N.graficoTocavel(tela)) {
+        if (ui.grafico) tocarNoGrafico(tela);
+        else telaDesconhecida(tela, 'Esta tela se responde num gráfico que não pôde ser desenhado e toca como rascunho.');
+        return;
+      }
       const m = tela.mapa;
       const resolvidos = m.candidatos.map(n => ({ n, l: N.resolverLugar(n, dados) })).filter(x => x.l);
       const alvo = N.resolverLugar(m.alvo, dados);
@@ -997,6 +1030,7 @@
         const minha = geracao;
         const fim = mostrarDepois(tela);
         fotoNaResposta(true, fim);   // "antes" sai já; "depois" espera o movimento do mapa terminar
+        graficoNaResposta(true, fim);
         fim.then(() => {
           if (minha !== geracao) return;
           retorno('info', 'Descoberta', tela.descoberta);
@@ -1270,6 +1304,122 @@
     $('folha-fechar').focus({ preventScroll: true });
   }
 
+  /* ============================================================ gráficos
+   * O gráfico da tela ("grafico", formato em LEIAME.md; desenho em grafico.js) cobre o palco do mapa.
+   *   "antes": aparece com a tela e fica até ela acabar; o mapa por baixo é o mundo vazio e sai da leitura. Na tela
+   *            "tocar-no-mapa", os pontos tocáveis são os anos de "candidatos", e os destaques só aparecem com a
+   *            resposta certa à vista (podem entregar o ponto).
+   *   "depois": o mapa toca como sempre; o gráfico entra FOTO_ESPERA ms depois da resposta (na animação e no palpite,
+   *             depois que o movimento do mapa termina), só com a resposta certa à vista, e é anunciado em "status".
+   * Para o leitor de tela, os números do gráfico estão numa tabela fora da vista (grafico.js). */
+  let camadaGrafico = null;    // LabGrafico.criar(...)
+  let grafico = null;          // o gráfico da tela em andamento: { info, estado: 'espera' | 'cobrindo' | 'aguardando', timers }
+  let avisoGrafico = null;
+
+  function prepararGrafico() {
+    const palco = document.querySelector('.palco-mapa');
+    if (!palco || !window.LabGrafico) return;   // sem o script: as telas com gráfico tocam sem ele
+    camadaGrafico = window.LabGrafico.criar(palco, { antesDe: $('mapa-controles'), aoTocarFonte: (g, b) => abrirFolhaGrafico(g, b) });
+    if (!camadaGrafico) return;
+    avisoGrafico = el('p', 'so-leitor');
+    avisoGrafico.setAttribute('role', 'status');
+    palco.append(avisoGrafico);
+  }
+  // o gráfico que a tela vai mostrar, ou null (sem "grafico", com erro, ou sem como desenhar)
+  function graficoDaTela(tela) { return camadaGrafico ? N.graficoDaTela(tela) : null; }
+
+  // troca de tela: o gráfico sai na hora
+  function tirarGrafico() {
+    if (grafico) grafico.timers.forEach(clearTimeout);
+    grafico = null;
+    if (!camadaGrafico) return;
+    camadaGrafico.esconder();
+    avisoGrafico.textContent = '';
+    $('mapa').removeAttribute('aria-hidden');
+  }
+  // a linha da fonte do gráfico deixa livre, à direita, o lugar do selo "simulação" e de "Fonte"
+  function reservaDasFichas() {
+    const f = $('mapa-fichas');
+    return f && f.childElementCount ? Math.ceil(f.getBoundingClientRect().width) + 14 : 10;
+  }
+  function comecarGrafico(info) {
+    grafico = { info, estado: 'espera', timers: [] };
+    if (info.quando === 'antes') cobrirComGrafico(grafico, { animar: true, esmaecer: false, revelar: !N.graficoTocavel(ui.tela) });
+  }
+  function cobrirComGrafico(gr, opcoes) {
+    gr.estado = 'cobrindo';
+    camadaGrafico.reservar(reservaDasFichas());
+    // o foco não fica preso num ponto do mapa que some debaixo do gráfico
+    if ($('mapa').contains(document.activeElement)) {
+      const p = $('rodape').querySelector('.primario');
+      if (p) p.focus({ preventScroll: true });
+    }
+    camadaGrafico.mostrar(gr.info, opcoes);
+    $('mapa').setAttribute('aria-hidden', 'true');
+  }
+  // a pessoa respondeu: "antes" mostra os destaques que esperavam a resposta certa; "depois" entra, se a resposta
+  // certa está à vista, FOTO_ESPERA ms depois de "fimDoMapa" (a promessa do movimento do mapa, quando há um)
+  function graficoNaResposta(certaAVista, fimDoMapa) {
+    const gr = grafico;
+    if (!gr || !camadaGrafico) return;
+    if (gr.info.quando === 'antes') { if (certaAVista) camadaGrafico.revelar(); return; }
+    if (!certaAVista || gr.estado !== 'espera') return;
+    gr.estado = 'aguardando';
+    Promise.resolve(fimDoMapa).catch(() => {}).then(() => {
+      if (grafico !== gr) return;
+      gr.timers.push(setTimeout(() => {
+        if (grafico !== gr) return;
+        cobrirComGrafico(gr, { animar: true, esmaecer: true });
+        avisoGrafico.textContent = `Gráfico: ${gr.info.titulo}. Os números estão na tabela do gráfico.`;
+      }, FOTO_ESPERA));
+    });
+  }
+
+  // tocar-no-mapa com gráfico de linha: os pontos tocáveis são os anos de "candidatos"; a resposta é um ano
+  function tocarNoGrafico(tela) {
+    const g = ui.grafico;
+    mapaDaTela(tela);
+    const escolhido = el('p', 'escolhido');
+    $('conteudo').append(instrucao(tela, 'Toque num dos pontos do gráfico.'), escolhido);
+    camadaGrafico.pontos(g.candidatos, ano => {
+      if (ui.respondida) return;
+      ui.resposta = ano;
+      escolhido.textContent = `Escolhido: ${ano}.`;
+      botaoP.disabled = false;
+    });
+    const botaoP = principal('Verificar', () => {
+      const certo = N.conferirResposta(tela, ui.resposta);
+      camadaGrafico.travar();
+      camadaGrafico.marcar(ui.resposta, certo ? g.alvo : null);
+      conferir(certo, () => camadaGrafico.marcar(null, g.alvo));
+    }, true);
+  }
+
+  // a fonte do gráfico, na folha: o que ele mostra, a nota, a parte por diferença e a fonte com o ano e o link
+  function artigoDoGrafico(g) {
+    const fmt = v => (window.LabGrafico ? window.LabGrafico.formatar(v, g.casas) : String(v));
+    const art = el('article', 'fato');
+    art.append(el('p', 'fato-frase', `Gráfico: ${g.titulo} (${g.unidade}).`));
+    if (g.nota) art.append(el('p', 'fato-lido', g.nota));
+    const dif = g.tipo === 'partes' ? g.partes.find(p => p.diferenca) : null;
+    if (dif) art.append(el('p', 'fato-lido', `"${dif.nome}" (${fmt(dif.valor)}) não está na fonte: é o total, ${window.LabGrafico ? window.LabGrafico.formatar(g.total, g.casasTotal) : g.total}, menos a soma das outras partes.`));
+    const ano = typeof g.fonte.ano === 'number' ? String(g.fonte.ano) : g.fonte.ano;
+    art.append(el('p', 'fato-fonte', `Fonte: ${g.fonte.nome}${g.fonte.detalhe ? `, ${g.fonte.detalhe}` : ''} · ano do dado: ${ano}`));
+    const a = el('a', 'link', 'Abrir a fonte');
+    a.href = g.fonte.url; a.target = '_blank'; a.rel = 'noopener';
+    a.append(soLeitor(' (abre em nova aba)'));
+    art.append(a);
+    if (g.fonte.lido_em) art.append(el('p', 'fato-lido', `Lida em ${dataBr(g.fonte.lido_em)}`));
+    return art;
+  }
+  function abrirFolhaGrafico(g, origem) {
+    $('folha-corpo').replaceChildren(artigoDoGrafico(g));
+    $('folha-titulo').textContent = 'Fonte do gráfico';
+    voltarFoco = origem;
+    $('folha').hidden = false;
+    $('folha-fechar').focus({ preventScroll: true });
+  }
+
   /* ============================================================ folha da fonte */
   let voltarFoco = null;
   function prepararFolha() {
@@ -1324,7 +1474,9 @@
       }
       corpo.append(art);
     }
-    $('folha-titulo').textContent = sims.length && !lista(tela.fatos).length ? 'Premissa' : 'Fonte';
+    const g = N.graficoDaTela(tela);
+    if (g) corpo.append(artigoDoGrafico(g));
+    $('folha-titulo').textContent = sims.length && !lista(tela.fatos).length && !g ? 'Premissa' : 'Fonte';
     voltarFoco = origem;
     $('folha').hidden = false;
     $('folha-fechar').focus({ preventScroll: true });

@@ -1,0 +1,449 @@
+{
+ "unidade": {
+  "id": "amostra-graficos",
+  "pergunta": "Como ler o preço do petróleo e o que sai de um barril?",
+  "resposta_esperada": "A linha mostra o preço médio de cada ano: o ponto mais alto é o mais caro. A barra mostra em que produtos o refino divide o barril."
+ },
+ "licoes": [
+  {
+   "id": "l1",
+   "titulo": "Dois gráficos do petróleo",
+   "objetivo": "Ler a linha do preço ano a ano e a barra do que o refino tira do barril.",
+   "disciplina": "economia",
+   "telas": [
+    {
+     "tipo": "tocar-no-mapa",
+     "quem": "rumo",
+     "fala": "Este gráfico mostra o preço médio do barril de petróleo Brent em cada ano. Em que ano ele ficou mais barato?",
+     "acao": "Toque num dos pontos do gráfico.",
+     "grafico": {
+      "tipo": "linha",
+      "quando": "antes",
+      "titulo": "Petróleo Brent: preço médio do ano",
+      "unidade": "dólares por barril",
+      "nota": "Dólares de cada ano, sem correção pela inflação.",
+      "serie": [
+       {
+        "ano": 2010,
+        "valor": 79.61
+       },
+       {
+        "ano": 2011,
+        "valor": 111.26
+       },
+       {
+        "ano": 2012,
+        "valor": 111.63
+       },
+       {
+        "ano": 2013,
+        "valor": 108.56
+       },
+       {
+        "ano": 2014,
+        "valor": 98.97
+       },
+       {
+        "ano": 2015,
+        "valor": 52.32
+       },
+       {
+        "ano": 2016,
+        "valor": 43.64
+       },
+       {
+        "ano": 2017,
+        "valor": 54.13
+       },
+       {
+        "ano": 2018,
+        "valor": 71.34
+       },
+       {
+        "ano": 2019,
+        "valor": 64.3
+       },
+       {
+        "ano": 2020,
+        "valor": 41.96
+       },
+       {
+        "ano": 2021,
+        "valor": 70.86
+       },
+       {
+        "ano": 2022,
+        "valor": 100.93
+       },
+       {
+        "ano": 2023,
+        "valor": 82.49
+       },
+       {
+        "ano": 2024,
+        "valor": 80.52
+       },
+       {
+        "ano": 2025,
+        "valor": 69.14
+       }
+      ],
+      "destaques": [
+       {
+        "ano": 2012,
+        "rotulo": "o mais caro"
+       },
+       {
+        "ano": 2020,
+        "rotulo": "o mais barato"
+       }
+      ],
+      "alvo": 2020,
+      "candidatos": [
+       2010,
+       2016,
+       2020
+      ],
+      "fonte": {
+       "nome": "EIA (EUA)",
+       "detalhe": "U.S. Energy Information Administration, série Europe Brent Spot Price FOB, média de cada ano",
+       "ano": "2010 a 2025",
+       "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=A",
+       "lido_em": "2026-12-20"
+      }
+     },
+     "se_errar": "Procure o ponto mais perto da base do gráfico: quanto mais baixo, mais barato.",
+     "descoberta": "Em 2020, o barril custou em média 41,96 dólares, o menor preço médio de 2010 a 2025.",
+     "fatos": [],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "ordenar",
+     "quem": "rumo",
+     "fala": "Agora ponha estes três anos em ordem, do barril mais caro para o mais barato.",
+     "acao": "Toque do mais caro ao mais barato.",
+     "grafico": {
+      "tipo": "linha",
+      "quando": "antes",
+      "titulo": "Petróleo Brent: preço médio do ano",
+      "unidade": "dólares por barril",
+      "nota": "Dólares de cada ano, sem correção pela inflação.",
+      "serie": [
+       {
+        "ano": 2010,
+        "valor": 79.61
+       },
+       {
+        "ano": 2011,
+        "valor": 111.26
+       },
+       {
+        "ano": 2012,
+        "valor": 111.63
+       },
+       {
+        "ano": 2013,
+        "valor": 108.56
+       },
+       {
+        "ano": 2014,
+        "valor": 98.97
+       },
+       {
+        "ano": 2015,
+        "valor": 52.32
+       },
+       {
+        "ano": 2016,
+        "valor": 43.64
+       },
+       {
+        "ano": 2017,
+        "valor": 54.13
+       },
+       {
+        "ano": 2018,
+        "valor": 71.34
+       },
+       {
+        "ano": 2019,
+        "valor": 64.3
+       },
+       {
+        "ano": 2020,
+        "valor": 41.96
+       },
+       {
+        "ano": 2021,
+        "valor": 70.86
+       },
+       {
+        "ano": 2022,
+        "valor": 100.93
+       },
+       {
+        "ano": 2023,
+        "valor": 82.49
+       },
+       {
+        "ano": 2024,
+        "valor": 80.52
+       },
+       {
+        "ano": 2025,
+        "valor": 69.14
+       }
+      ],
+      "fonte": {
+       "nome": "EIA (EUA)",
+       "detalhe": "U.S. Energy Information Administration, série Europe Brent Spot Price FOB, média de cada ano",
+       "ano": "2010 a 2025",
+       "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=A",
+       "lido_em": "2026-12-20"
+      }
+     },
+     "opcoes": [
+      "2010",
+      "2015",
+      "2022"
+     ],
+     "certa": [
+      2,
+      0,
+      1
+     ],
+     "se_errar": "Compare a altura dos três pontos no gráfico: o mais alto é o mais caro.",
+     "descoberta": "Em 2022 o barril custou em média 100,93 dólares; em 2010, 79,61; em 2015, 52,32.",
+     "fatos": [],
+     "simulacao": null
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "De 2014 para 2015, o preço médio do barril mudou muito. Qual foi o tamanho da mudança?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "O mundo, sem destaque. Depois da resposta, o gráfico da linha entra por cima do mapa.",
+      "caixa": [
+       -170,
+       -56,
+       180,
+       78
+      ],
+      "descricao": "Mapa do mundo, sem destaque."
+     },
+     "opcoes": [
+      "Subiu quase o dobro",
+      "Caiu quase pela metade",
+      "Ficou quase igual"
+     ],
+     "certa": 1,
+     "grafico": {
+      "tipo": "linha",
+      "quando": "depois",
+      "titulo": "Petróleo Brent: preço médio do ano",
+      "unidade": "dólares por barril",
+      "nota": "Dólares de cada ano, sem correção pela inflação.",
+      "serie": [
+       {
+        "ano": 2010,
+        "valor": 79.61
+       },
+       {
+        "ano": 2011,
+        "valor": 111.26
+       },
+       {
+        "ano": 2012,
+        "valor": 111.63
+       },
+       {
+        "ano": 2013,
+        "valor": 108.56
+       },
+       {
+        "ano": 2014,
+        "valor": 98.97
+       },
+       {
+        "ano": 2015,
+        "valor": 52.32
+       },
+       {
+        "ano": 2016,
+        "valor": 43.64
+       },
+       {
+        "ano": 2017,
+        "valor": 54.13
+       },
+       {
+        "ano": 2018,
+        "valor": 71.34
+       },
+       {
+        "ano": 2019,
+        "valor": 64.3
+       },
+       {
+        "ano": 2020,
+        "valor": 41.96
+       },
+       {
+        "ano": 2021,
+        "valor": 70.86
+       },
+       {
+        "ano": 2022,
+        "valor": 100.93
+       },
+       {
+        "ano": 2023,
+        "valor": 82.49
+       },
+       {
+        "ano": 2024,
+        "valor": 80.52
+       },
+       {
+        "ano": 2025,
+        "valor": 69.14
+       }
+      ],
+      "destaques": [
+       {
+        "ano": 2014
+       },
+       {
+        "ano": 2015
+       }
+      ],
+      "fonte": {
+       "nome": "EIA (EUA)",
+       "detalhe": "U.S. Energy Information Administration, série Europe Brent Spot Price FOB, média de cada ano",
+       "ano": "2010 a 2025",
+       "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=A",
+       "lido_em": "2026-12-20"
+      }
+     },
+     "descoberta": "A média foi de 98,97 dólares em 2014 para 52,32 em 2015: o barril ficou quase pela metade do preço.",
+     "fatos": [],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "Numa refinaria dos Estados Unidos, o petróleo vira vários produtos. Qual deles sai em maior quantidade?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "Os Estados Unidos acesos. Depois da resposta certa, o gráfico do barril entra por cima do mapa.",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque."
+     },
+     "opcoes": [
+      "Querosene de aviação",
+      "Gasolina",
+      "Destilados, o grupo do diesel"
+     ],
+     "certa": 1,
+     "se_errar": "Não foi esse. Uma das opções é quase metade de cada barril.",
+     "grafico": {
+      "tipo": "partes",
+      "quando": "depois",
+      "titulo": "O que sai de 100 barris nas refinarias dos EUA",
+      "unidade": "barris de produto a cada 100 de petróleo, em 2025",
+      "nota": "O resto é a diferença até 100. No refino o volume cresce: somados, os produtos passam de 100 barris.",
+      "total": 100,
+      "partes": [
+       {
+        "nome": "gasolina",
+        "valor": 45.9
+       },
+       {
+        "nome": "destilados (grupo do diesel)",
+        "valor": 30.0
+       },
+       {
+        "nome": "querosene de aviação",
+        "valor": 11.0
+       },
+       {
+        "nome": "o resto, até 100",
+        "diferenca": true
+       }
+      ],
+      "fonte": {
+       "nome": "EIA (EUA)",
+       "detalhe": "U.S. Energy Information Administration, tabela U.S. Refinery Yield, dado anual",
+       "ano": 2025,
+       "url": "https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm",
+       "lido_em": "2026-12-20"
+      }
+     },
+     "descoberta": "Em 2025, de cada 100 barris de petróleo nas refinarias dos EUA, saíram 45,9 barris de gasolina.",
+     "fatos": [],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "Somando a gasolina e os destilados, quantos barris saem de cada 100 que entram?",
+     "acao": "Escolha uma resposta.",
+     "grafico": {
+      "tipo": "partes",
+      "quando": "antes",
+      "titulo": "O que sai de 100 barris nas refinarias dos EUA",
+      "unidade": "barris de produto a cada 100 de petróleo, em 2025",
+      "nota": "O resto é a diferença até 100. No refino o volume cresce: somados, os produtos passam de 100 barris.",
+      "total": 100,
+      "partes": [
+       {
+        "nome": "gasolina",
+        "valor": 45.9
+       },
+       {
+        "nome": "destilados (grupo do diesel)",
+        "valor": 30.0
+       },
+       {
+        "nome": "querosene de aviação",
+        "valor": 11.0
+       },
+       {
+        "nome": "o resto, até 100",
+        "diferenca": true
+       }
+      ],
+      "fonte": {
+       "nome": "EIA (EUA)",
+       "detalhe": "U.S. Energy Information Administration, tabela U.S. Refinery Yield, dado anual",
+       "ano": 2025,
+       "url": "https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm",
+       "lido_em": "2026-12-20"
+      }
+     },
+     "opcoes": [
+      "Cerca de 50",
+      "Cerca de 76",
+      "Cerca de 95"
+     ],
+     "certa": 1,
+     "se_errar": "Some os valores da gasolina e dos destilados, na legenda do gráfico.",
+     "descoberta": "Gasolina e destilados somam 75,9 barris de cada 100 que entram: três quartos do barril.",
+     "fatos": [],
+     "simulacao": null,
+     "resumo": true
+    }
+   ]
+  }
+ ]
+}
