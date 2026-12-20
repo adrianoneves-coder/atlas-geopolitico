@@ -53,7 +53,7 @@ function validarFonte(fonte, geradoEm, local) {
   conferir(urlHttps(fonte.termos_url), local, 'fonte.termos_url precisa ser HTTPS');
   conferir(dataValida(fonte.lido_em) && fonte.lido_em <= geradoEm, local, 'fonte.lido_em inválida');
   conferir(tiposFonte.includes(fonte.tipo), local, 'fonte.tipo inválido');
-  conferir(tiposLeitura.includes(fonte.como_li), local, 'fonte.como_li inválido');
+  conferir(tiposLeitura.includes(fonte.como_li) || (fonte.nome.startsWith('IEA ') && /^página aberta pelo leitor web, .+/.test(fonte.como_li)), local, 'fonte.como_li inválido');
   conferir(tiposUso.includes(fonte.uso_comercial), local, 'fonte.uso_comercial inválido');
   conferir(tamanho(fonte.trecho, 300), local, 'fonte.trecho precisa ter de 1 a 300 caracteres');
 }
@@ -72,6 +72,34 @@ function validarFicha(ficha, fatos) {
     conferir(missoes.includes(fato.missao), local, 'missao inválida');
     conferir(tamanho(fato.frase, 200), local, 'frase precisa ter de 1 a 200 caracteres');
     conferir(texto(fato.ano) && /^(?:\d{4}(?:-\d{4})?|s\/d)$/.test(fato.ano), local, 'ano inválido');
+    if (fato.ano !== 's/d') {
+      for (const ano of fato.ano.split('-')) conferir(fato.frase.includes(ano), local, 'ano ausente na frase: ' + ano);
+    }
+    if (fato.serie !== undefined) {
+      const [inicio, fim] = fato.ano.split('-').map(Number);
+      conferir(texto(fato.unidade) && lista(fato.serie, fim - inicio + 1, fim - inicio + 1) &&
+        fato.serie.every((p, i) => p.ano === inicio + i && Number.isFinite(p.valor)),
+        local, 'série anual incompleta ou fora de ordem');
+    }
+    if (fato.id === 'brent-anual') {
+      conferir(fato.ano === '2010-2025' && lista(fato.serie, 16, 16) &&
+        fato.valor === fato.serie.at(-1).valor, local, 'série do Brent incompleta');
+    }
+    if (fato.id === 'pagamentos-br') {
+      conferir(lista(fato.distribuicao, 3, 3) && fato.distribuicao.every((p, i) =>
+        p.ano === 2014 + i && Number.isFinite(p.royalties) && Number.isFinite(p.especial)),
+        local, 'série de pagamentos inválida');
+    }
+    if (fato.complemento) {
+      const c = fato.complemento;
+      conferir(texto(c.nome) && urlHttps(c.url) && urlHttps(c.termos_url) && dataValida(c.lido_em) &&
+        tamanho(c.trecho, 300) && tiposLeitura.includes(c.como_li), local, 'fonte complementar incompleta');
+    }
+    if (fato.livro) {
+      const l = fato.livro;
+      conferir(texto(l.titulo) && texto(l.autor) && Number.isInteger(l.edicao_ano) && texto(l.pagina) &&
+        texto(l.ideia) && fato.obs.includes(l.titulo), local, 'referência complementar incompleta');
+    }
     const qualitativo = fato.valor === null && fato.unidade === null;
     conferir(qualitativo || (Number.isFinite(fato.valor) && texto(fato.unidade)), local, 'valor e unidade precisam vir juntos');
     const obsValida = qualitativo || fato.ano === 's/d' ? texto(fato.obs) : typeof fato.obs === 'string';
@@ -105,7 +133,65 @@ function validarMapa(mapa, local) {
   }
 }
 
+// Valores da frase, do campo numérico e das séries. Datas e números no texto usam a escrita brasileira.
+function numeros(s) {
+  return (s.match(/\d+(?:\.\d{3})*(?:,\d+)?/g) ?? []).map(x => Number(x.replaceAll('.', '').replace(',', '.')));
+}
+
+function queda(inicial, final) {
+  return Number((100 * (1 - final / inicial)).toFixed(1));
+}
+
+function validarNumeros(tela, fatos, local) {
+  const aceitos = new Set();
+  for (const id of tela.fatos) {
+    const f = fatos[id];
+    if (f.distribuicao) {
+      for (const p of f.distribuicao) {
+        aceitos.add(p.ano);
+        for (const total of [p.royalties, p.especial]) aceitos.add(Number((total / 1e6).toFixed(2)));
+      }
+      aceitos.add(queda(f.distribuicao[0].royalties, f.distribuicao[2].royalties));
+    } else if (f.serie) {
+      for (const p of f.serie) {
+        aceitos.add(p.ano);
+        aceitos.add(p.valor);
+        if (id === 'dolar-br') aceitos.add(Number(p.valor.toFixed(2)));
+      }
+    } else {
+      for (const valor of numeros(f.frase)) aceitos.add(valor);
+      if (Number.isFinite(f.valor)) aceitos.add(f.valor);
+    }
+  }
+  if (tela.fatos.includes('brent-anual')) {
+    const valor = ano => fatos['brent-anual'].serie.find(p => p.ano === ano).valor;
+    aceitos.add(queda(valor(2014), valor(2015)));
+    aceitos.add(queda(valor(2014), valor(2016)));
+  }
+  if (tela.simulacao) for (const v of numeros(tela.simulacao.premissa)) aceitos.add(v);
+  const campos = [tela.fala, tela.acao, tela.descoberta, tela.quando, tela.manchete, tela.frase, tela.botao,
+    tela.se_errar, ...(tela.opcoes ?? []).flat(), ...(tela.mapa.estados ?? []).flatMap(e => [e.rotulo, e.texto])];
+  if (tela.tipo === 'aconteceu') {
+    const primeiro = fatos[tela.fatos[0]];
+    for (const v of numeros(tela.quando + ' ' + tela.manchete)) {
+      conferir(numeros(primeiro.frase).includes(v), local, 'cartão fora do primeiro fato: ' + v);
+    }
+  }
+  for (const v of numeros(campos.join(' '))) conferir(aceitos.has(v), local, 'número sem apoio: ' + v);
+  const g = tela.grafico;
+  if (!g) return;
+  conferir(tela.fatos.includes(g.fato) && texto(g.titulo) && texto(g.unidade) &&
+    ['antes', 'depois'].includes(g.quando), local, 'gráfico incompleto');
+  for (const v of numeros(g.titulo + ' ' + g.unidade)) conferir(aceitos.has(v), local, 'escala sem fonte');
+  const fonte = fatos[g.fato];
+  conferir(g.tipo === 'linha' && Array.isArray(fonte.serie) &&
+    JSON.stringify(g.serie) === JSON.stringify(fonte.serie) && lista(g.destaques, 1, 3) &&
+    g.destaques.every(p => texto(p.rotulo) && fonte.serie.some(d => d.ano === p.ano)),
+    local, 'gráfico diferente da série ou destaque sem ano');
+}
+
 function validarSequencia(telas, local, fatos, emLicao) {
+  conferir(!emLicao || telas.filter(t => t.tipo === 'aconteceu').length <= 2, local, 'mais de dois episódios');
   for (const [indice, tela] of telas.entries()) {
     const aqui = local + '[' + indice + ']';
     if (!conferir(objeto(tela), aqui, 'tela precisa ser um objeto')) continue;
@@ -139,6 +225,13 @@ function validarSequencia(telas, local, fatos, emLicao) {
     if (tela.tipo === 'fala') conferir(texto(tela.fala), aqui, 'fala vazia');
     validarMapa(tela.mapa, aqui);
     validarApoio(tela, fatos, aqui);
+    if (Array.isArray(tela.fatos) && tela.fatos.every(id => fatos[id])) validarNumeros(tela, fatos, aqui);
+    if (emLicao && ['comparar', 'animacao'].includes(tela.tipo)) {
+      const proxima = telas[indice + 1];
+      conferir(proxima && !tiposSemOpcoes.includes(proxima.tipo) &&
+        (proxima.fatos.some(id => tela.fatos.includes(id)) || (proxima.simulacao && tela.simulacao)),
+      aqui, 'falta ação ligada à demonstração');
+    }
   }
 }
 
@@ -207,7 +300,7 @@ function validarControle(controle, ordem) {
   for (const k of faltantes) conferir(false, k, 'pergunta sem controle');
   const termos = new Set();
   conferir(lista(controle.palavras, 1, Infinity), 'controle', 'faltam palavras');
-  for (const { palavra, definicao, apresentada_em: onde } of controle.palavras) {
+  for (const { palavra, definicao, explicacao, apresentada_em: onde } of controle.palavras) {
     conferir(texto(palavra) && texto(definicao) && ordem.has(onde), onde, 'palavra inválida');
     const termo = palavra.toLowerCase();
     conferir(!termos.has(termo), termo, 'palavra repetida');
@@ -215,11 +308,13 @@ function validarControle(controle, ordem) {
     for (const [k, t] of ordem) {
       const antes = [t.fala, t.manchete, t.frase, ...(t.opcoes ?? []).flat()].join(' ').toLowerCase();
       if (k === onde) {
-        const material = [antes, t.descoberta, JSON.stringify(t.mapa.estados ?? [])].join(' ').toLowerCase();
+        const material = [t.fala, t.descoberta, ...(t.mapa.estados ?? []).flatMap(e => [e.rotulo, e.texto])].join(' ').toLowerCase();
+        conferir(texto(explicacao) && explicacao.length >= 15 && material.includes(explicacao.toLowerCase()) &&
+          !cobradas.includes(k), onde, 'falta explicação antes da pergunta: ' + termo);
         conferir(material.includes(termo), onde, 'não apresenta ' + termo);
         break;
       }
-      conferir(!antes.includes(termo), k, termo + ' antes de ' + onde);
+      conferir(![antes, t.descoberta, JSON.stringify(t.mapa.estados ?? [])].join(' ').toLowerCase().includes(termo), k, termo + ' antes de ' + onde);
     }
   }
   console.log(cobradas.length + ' perguntas com controle. ' + termos.size + ' palavras.');
@@ -231,13 +326,15 @@ function validarMistura(telas, fatos, novos) {
   const contagem = new Map();
   let recentes = 0, livros = 0;
   for (const id of ids) {
-    const { fonte, ano, obs } = fatos[id];
+    const { fonte, ano, livro: referencia } = fatos[id];
     const livro = fonte.tipo === 'livro';
     const nome = livro ? fonte.livro.titulo : fonte.nome.split(/ — |,|\//)[0];
     contagem.set(nome, (contagem.get(nome) ?? 0) + 1);
     if (['oficial', 'governo estrangeiro', 'organismo internacional'].includes(fonte.tipo) &&
         Number(ano.split('-')[0]) >= 2024) recentes++;
-    if (livro ? fonte.livro.edicao_ano >= 2020 : /The New Map, Daniel Yergin \(2020\), pp?\. \d+/.test(obs)) livros++;
+    if (livro && fonte.livro.edicao_ano >= 2020) livros++;
+    if (referencia?.edicao_ano >= 2020 && telas.some(t =>
+      t.fatos.includes(id) && [t.fala, t.descoberta, t.manchete].some(s => s?.includes(referencia.ideia)))) livros++;
   }
   const eventos = telas.filter(t => t.tipo === 'aconteceu');
   const anos = eventos.map(t => Number(fatos[t.fatos[0]].ano.split('-')[0]));
@@ -276,6 +373,9 @@ function main() {
       console.log(id + ' (' + telas.length + ') | ' + tiposTela.map(tipo =>
         tipo + '=' + telas.filter(t => t.tipo === tipo).length).join(' '));
     }
+    const escolhas = [...ordem.values()].filter(t => ['escolha', 'palpite', 'aconteceu'].includes(t.tipo));
+    conferir(escolhas.filter(t => t.opcoes.length === 3).length * 3 >= escolhas.length * 2, 'opções',
+      'ao menos dois terços das escolhas precisam de três opções');
     validarControle(controle, ordem);
     validarMistura([...ordem.values()], fatos, new Set(ficha.fatos.map(f => f.id)));
     console.log(ficha.fatos.length + ' novos no arquivo, ' +

@@ -4,9 +4,9 @@
     {
       "id": "brent-anual",
       "missao": "petroleo-2",
-      "frase": "O preço médio anual do barril de Brent caiu de 98,97 dólares em 2014 para 43,64 em 2016. Foi de 64,30 em 2019 a 41,96 em 2020 e chegou a 100,93 em 2022.",
-      "valor": null,
-      "unidade": null,
+      "frase": "De 2010 a 2025, a EIA publicou a série do Brent em dólares da época por barril. A média caiu de 98,97 em 2014 para 52,32 em 2015 e 43,64 em 2016.",
+      "valor": 69.14,
+      "unidade": "dólares por barril",
       "ano": "2010-2025",
       "fonte": {
         "nome": "EIA — Europe Brent Spot Price FOB, anual",
@@ -16,9 +16,75 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Médias anuais em dólares por barril. Linhas das décadas de 2010 e 2020."
+        "trecho": "2010's 79.61 111.26 111.63 108.56 98.97 52.32 43.64 54.13 71.34 64.30 […] 2020's 41.96 70.86 100.93 82.49 80.52 69.14"
       },
-      "obs": "Série, sem valor único. Dólares correntes por barril. 2010 = 79,61 · 2011 = 111,26 · 2012 = 111,63 · 2013 = 108,56 · 2014 = 98,97 · 2015 = 52,32 · 2016 = 43,64 · 2017 = 54,13 · 2018 = 71,34 · 2019 = 64,30 · 2020 = 41,96 · 2021 = 70,86 · 2022 = 100,93 · 2023 = 82,49 · 2024 = 80,52 · 2025 = 69,14. Em 2026, usar apenas datas da série diária. Referência do Mar do Norte, EIA, 28/10/2014, https://www.eia.gov/todayinEnergy/detail.php?id=18571 (leitura em 20/12/2026)."
+      "obs": "O valor avulso é o último ano fechado. Queda calculada de 2014 a 2015, 47,1%. De 2014 a 2016, 55,9%. Os preços diários de 2026 não entram nesta série.",
+      "serie": [
+        {
+          "ano": 2010,
+          "valor": 79.61
+        },
+        {
+          "ano": 2011,
+          "valor": 111.26
+        },
+        {
+          "ano": 2012,
+          "valor": 111.63
+        },
+        {
+          "ano": 2013,
+          "valor": 108.56
+        },
+        {
+          "ano": 2014,
+          "valor": 98.97
+        },
+        {
+          "ano": 2015,
+          "valor": 52.32
+        },
+        {
+          "ano": 2016,
+          "valor": 43.64
+        },
+        {
+          "ano": 2017,
+          "valor": 54.13
+        },
+        {
+          "ano": 2018,
+          "valor": 71.34
+        },
+        {
+          "ano": 2019,
+          "valor": 64.3
+        },
+        {
+          "ano": 2020,
+          "valor": 41.96
+        },
+        {
+          "ano": 2021,
+          "valor": 70.86
+        },
+        {
+          "ano": 2022,
+          "valor": 100.93
+        },
+        {
+          "ano": 2023,
+          "valor": 82.49
+        },
+        {
+          "ano": 2024,
+          "valor": 80.52
+        },
+        {
+          "ano": 2025,
+          "valor": 69.14
+        }
+      ]
     },
     {
       "id": "reacao-lenta",
@@ -35,7 +101,7 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Equipamentos e capacidade de produção mudam pouco no curto prazo. O preço pode variar muito para reequilibrar as quantidades."
+        "trecho": "a large price change can be necessary to re-balance physical supply and demand following a shock to the system."
       },
       "obs": "Mecanismo econômico sem ano específico. Não prevê a amplitude da mudança."
     },
@@ -54,7 +120,7 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "O consumo acima da produção pode ser suprido com estoques. Acúmulo pode indicar excesso e pressionar o preço para baixo."
+        "trecho": "When consumption outstrips current production, supplies can be supplemented by draws on inventories"
       },
       "obs": "Mecanismo sem período fixo. Estoques também respondem a expectativas."
     },
@@ -73,7 +139,7 @@
         "uso_comercial": "não diz",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Na região de Oil Creek, os preços caíram com a chegada de grandes volumes de óleo."
+        "trecho": "With the sudden influx of supply, prices had fallen to a few dollars per barrel when, in April 1861"
       },
       "obs": "The Prize, Daniel Yergin (1991), p. 30 do extrato. Sem atribuir preço a um dia específico."
     },
@@ -92,7 +158,7 @@
         "uso_comercial": "não diz",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "O preço local caiu a quatro centavos por barril em maio."
+        "trecho": "the price of crude, which reached 4 cents a barrel in May."
       },
       "obs": "The Prize, Daniel Yergin (1991), p. 390 do extrato. A página confirma o mês, sem fixar o dia."
     },
@@ -111,7 +177,7 @@
         "uso_comercial": "proibido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Preços altos favoreceram eficiência e produção em outras áreas. A Arábia Saudita aumentou a produção para recuperar espaço."
+        "trecho": "High prices also encouraged fuel conservation […] To regain market share, it raised production"
       },
       "obs": "The Prize, Daniel Yergin (1991), pp. 1145 e 1192–1193 do extrato. A recessão também afetou o consumo."
     },
@@ -130,14 +196,14 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "1986. Janeiro 22,93 e julho 11,59. Janeiro de 1987, 18,65."
+        "trecho": "1986 22.93 15.46 12.61 12.84 15.38 13.43 11.59"
       },
       "obs": "Médias mensais da referência americana, sem comparação direta com Brent ou com cotações diárias de 1985."
     },
     {
       "id": "sobra-2014",
       "missao": "petroleo-2",
-      "frase": "A produção americana de petróleo de xisto cresceu e a procura mundial estava fraca na queda de 2014 a 2015.",
+      "frase": "Em 2014, a produção dos Estados Unidos crescia e a procura mundial estava fraca. Em novembro, um grupo de países produtores manteve a meta de produção. A queda do preço seguiu em 2015.",
       "valor": null,
       "unidade": null,
       "ano": "2014-2015",
@@ -149,14 +215,29 @@
         "uso_comercial": "proibido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Mais oferta, sobretudo do xisto americano, procura fraca e mudança de estratégia dos produtores contribuíram para a queda."
+        "trecho": "notably shale oil by the United States, weak global demand"
       },
-      "obs": "The New Map, Daniel Yergin (2020), p. 243 do extrato. Confirmação do mecanismo, sem usar cotações do livro."
+      "obs": "The New Map, Daniel Yergin (2020), pp. 243–245 do extrato. A decisão é de 27/11/2014 pelo comunicado oficial, não 26/11 como na nota. A manutenção da meta não implica volume produzido constante.",
+      "livro": {
+        "titulo": "The New Map",
+        "autor": "Daniel Yergin",
+        "edicao_ano": 2020,
+        "pagina": "243–245",
+        "ideia": "Os países do grupo mantiveram a meta de produção mesmo com o preço em queda."
+      },
+      "complemento": {
+        "nome": "OPEP — Conferência de novembro de 2014",
+        "url": "https://www.opec.org/pr-detail/84-27-nov-2014.html",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "27th November 2014 […] the Conference decided to maintain the production level of 30.0 mb/d",
+        "termos_url": "https://www.opec.org/terms-and-conditions.html"
+      }
     },
     {
       "id": "procura-2020",
       "missao": "petroleo-2",
-      "frase": "A procura mundial de petróleo caiu cerca de 8,5 milhões de barris por dia na média de 2020 ante 2019, segundo a estimativa da IEA de 2021.",
+      "frase": "Em 2020, a procura mundial de petróleo caiu 8,5 milhões de barris por dia em relação a 2019, queda de 8,8% na estimativa da Agência Internacional de Energia.",
       "valor": 8.5,
       "unidade": "milhões de barris/dia de redução",
       "ano": "2020",
@@ -167,15 +248,15 @@
         "termos_url": "https://www.iea.org/reports/global-energy-review-2021",
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
-        "como_li": "página aberta",
-        "trecho": "Estimativa de redução de 8,5 milhões de barris por dia em 2020, com restrições de circulação e recessão."
+        "como_li": "página aberta pelo leitor web, texto público de Oil, Global Energy Review 2021, primeiro parágrafo",
+        "trecho": "8.5 mb/d (8.8%) drop in oil demand in 2020"
       },
       "obs": "Estimativa anual, não só de abril. IEA, Paris, 2021. CC BY 4.0."
     },
     {
       "id": "folga-novembro",
       "missao": "petroleo-2",
-      "frase": "Em novembro de 2026, a capacidade ociosa efetiva dos países da OPEP e seus parceiros foi estimada em 0,55 milhão de barris por dia, dos quais 0,31 milhão no Cazaquistão.",
+      "frase": "Em novembro de 2026, o grupo de exportadores e parceiros tinha 0,55 milhão de barris por dia de capacidade ociosa efetiva. Cazaquistão, 0,31 milhão. Líbia, 0,15 milhão. A célula saudita está vazia.",
       "valor": 0.55,
       "unidade": "milhão de barris/dia",
       "ano": "2026",
@@ -186,10 +267,10 @@
         "termos_url": "https://www.iea.org/terms/terms-of-use-for-non-cc-material",
         "uso_comercial": "proibido",
         "lido_em": "2026-12-20",
-        "como_li": "página aberta",
-        "trecho": "Coluna Eff Spare Cap vs Nov. Total OPEC+ 0,55. Total OPEC 0,24. Cazaquistão 0,31. Líbia 0,15. Argélia 0,06."
+        "como_li": "página aberta pelo leitor web, tabela pública OPEC+ crude oil production do resumo de dezembro de 2026, coluna Eff Spare Cap vs Nov",
+        "trecho": "Saudi Arabia […] 12.11 […] Libya […] 0.15 […] Total OPEC […] 0.24 […] Kazakhstan […] 0.31 […] Total OPEC+ […] 0.55"
       },
-      "obs": "Capacidade alcançável em até 90 dias e sustentável por período prolongado. Organização dos Países Exportadores de Petróleo (OPEP) e parceiros. Células vazias não são zeros. Arredondamentos independentes."
+      "obs": "A célula de 12,11 é capacidade sustentável saudita. A de folga está em branco. A nota 2 considera capacidade alcançável em 90 dias e sustentável por período prolongado. A tabela não é um ranking mundial."
     },
     {
       "id": "royalties-base",
@@ -206,128 +287,50 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "A base depende da produção mensal e dos preços de referência de petróleo e gás."
+        "trecho": "Os royalties incidem sobre o valor da produção do campo"
       },
       "obs": "Página atualizada em novembro de 2026. O preço de referência local não é a média anual do Brent."
     },
     {
-      "id": "royalties-2014",
+      "id": "pagamentos-br",
       "missao": "petroleo-2",
-      "frase": "Em 2014, o Brasil distribuiu 18.530.981 mil reais em royalties sobre a produção de petróleo e gás.",
-      "valor": 18530981,
-      "unidade": "mil reais correntes",
-      "ano": "2014",
-      "fonte": {
-        "nome": "ANP — Anuário 2018, tabela 2.17",
-        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf",
-        "tipo": "oficial",
-        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
-        "uso_comercial": "permitido",
-        "lido_em": "2026-12-20",
-        "como_li": "página aberta",
-        "trecho": "Linha Total, 2014, 18.530.981 mil reais."
-      },
-      "obs": "Valores distribuídos, sem ajuste pela inflação. Inclui gás."
-    },
-    {
-      "id": "royalties-2015",
-      "missao": "petroleo-2",
-      "frase": "Em 2015, o Brasil distribuiu 13.863.930 mil reais em royalties sobre a produção de petróleo e gás.",
-      "valor": 13863930,
-      "unidade": "mil reais correntes",
-      "ano": "2015",
-      "fonte": {
-        "nome": "ANP — Anuário 2018, tabela 2.17",
-        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf",
-        "tipo": "oficial",
-        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
-        "uso_comercial": "permitido",
-        "lido_em": "2026-12-20",
-        "como_li": "página aberta",
-        "trecho": "Linha Total, 2015, 13.863.930 mil reais."
-      },
-      "obs": "Valores distribuídos, sem ajuste pela inflação. Inclui gás."
-    },
-    {
-      "id": "royalties-2016",
-      "missao": "petroleo-2",
-      "frase": "Em 2016, o Brasil distribuiu 11.828.770 mil reais em royalties sobre a produção de petróleo e gás.",
+      "frase": "De 2014 a 2016, o Brasil distribuiu em royalties 18,53, 13,86 e 11,83 bilhões de reais. Em participação especial distribuiu 16,83, 11,41 e 5,91 bilhões de reais.",
       "valor": 11828770,
-      "unidade": "mil reais correntes",
-      "ano": "2016",
+      "unidade": "mil reais correntes em royalties em 2016",
+      "ano": "2014-2016",
       "fonte": {
-        "nome": "ANP — Anuário 2018, tabela 2.17",
-        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf",
+        "nome": "ANP — Anuário 2018, tabelas 2.17 e 2.18",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf#page=6",
         "tipo": "oficial",
         "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Linha Total, 2016, 11.828.770 mil reais."
+        "trecho": "ROYALTIES DISTRIBUÍDOS (MIL R$) […] 18.530.981 13.863.930 11.828.770 […] PARTICIPAÇÃO ESPECIAL DISTRIBUÍDA (MIL R$) […] 16.827.524 11.406.867 5.910.622"
       },
-      "obs": "Valores distribuídos, sem ajuste pela inflação. Inclui gás."
-    },
-    {
-      "id": "especial-2014",
-      "missao": "petroleo-2",
-      "frase": "Em 2014, o Brasil distribuiu 16.827.524 mil reais em participação especial sobre a produção de petróleo e gás.",
-      "valor": 16827524,
-      "unidade": "mil reais correntes",
-      "ano": "2014",
-      "fonte": {
-        "nome": "ANP — Anuário 2018, tabela 2.18",
-        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf",
-        "tipo": "oficial",
-        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
-        "uso_comercial": "permitido",
-        "lido_em": "2026-12-20",
-        "como_li": "página aberta",
-        "trecho": "Linha Total, 2014, 16.827.524 mil reais."
-      },
-      "obs": "Pagamento adicional pela produção de grande volume ou alta rentabilidade. Distribuição por beneficiário."
-    },
-    {
-      "id": "especial-2015",
-      "missao": "petroleo-2",
-      "frase": "Em 2015, o Brasil distribuiu 11.406.867 mil reais em participação especial sobre a produção de petróleo e gás.",
-      "valor": 11406867,
-      "unidade": "mil reais correntes",
-      "ano": "2015",
-      "fonte": {
-        "nome": "ANP — Anuário 2018, tabela 2.18",
-        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf",
-        "tipo": "oficial",
-        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
-        "uso_comercial": "permitido",
-        "lido_em": "2026-12-20",
-        "como_li": "página aberta",
-        "trecho": "Linha Total, 2015, 11.406.867 mil reais."
-      },
-      "obs": "Pagamento adicional pela produção de grande volume ou alta rentabilidade. Distribuição por beneficiário."
-    },
-    {
-      "id": "especial-2016",
-      "missao": "petroleo-2",
-      "frase": "Em 2016, o Brasil distribuiu 5.910.622 mil reais em participação especial sobre a produção de petróleo e gás.",
-      "valor": 5910622,
-      "unidade": "mil reais correntes",
-      "ano": "2016",
-      "fonte": {
-        "nome": "ANP — Anuário 2018, tabela 2.18",
-        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf",
-        "tipo": "oficial",
-        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
-        "uso_comercial": "permitido",
-        "lido_em": "2026-12-20",
-        "como_li": "página aberta",
-        "trecho": "Linha Total, 2016, 5.910.622 mil reais."
-      },
-      "obs": "Pagamento adicional pela produção de grande volume ou alta rentabilidade. Distribuição por beneficiário."
+      "obs": "Tabelas 2.17 e 2.18. Totais de petróleo e gás em milhares de reais correntes, divididos por um milhão nas telas. Participação especial é adicional para grande produção ou alta rentabilidade. A queda dos royalties foi de 36,2% entre os extremos.",
+      "distribuicao": [
+        {
+          "ano": 2014,
+          "royalties": 18530981,
+          "especial": 16827524
+        },
+        {
+          "ano": 2015,
+          "royalties": 13863930,
+          "especial": 11406867
+        },
+        {
+          "ano": 2016,
+          "royalties": 11828770,
+          "especial": 5910622
+        }
+      ]
     },
     {
       "id": "perdas-2015",
       "missao": "petroleo-2",
-      "frase": "O prejuízo consolidado atribuído aos acionistas da Petrobras aumentou de 21.587 milhões de reais em 2014 para 34.836 milhões em 2015.",
+      "frase": "O prejuízo dos acionistas da Petrobras passou de 21,59 bilhões de reais em 2014 para 34,84 bilhões em 2015.",
       "valor": 34836,
       "unidade": "milhões de reais de prejuízo em 2015",
       "ano": "2014-2015",
@@ -339,14 +342,14 @@
         "uso_comercial": "não conferido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Prejuízo dos acionistas em milhões de reais. 2015 (34.836), 2014 (21.587)."
+        "trecho": "(34,836) (21,587) […] Consolidated net loss attributable to the shareholders of Petrobras"
       },
       "obs": "Magnitude positiva de um resultado negativo. Difere dos pagamentos públicos."
     },
     {
       "id": "perdas-2016",
       "missao": "petroleo-2",
-      "frase": "O prejuízo consolidado atribuído aos acionistas da Petrobras recuou de 34.836 milhões de reais em 2015 para 14.824 milhões em 2016.",
+      "frase": "Em 2016, o prejuízo dos acionistas da Petrobras caiu para 14,82 bilhões de reais. A perda de valor de bens e investimentos também pesou.",
       "valor": 14824,
       "unidade": "milhões de reais de prejuízo em 2016",
       "ano": "2016",
@@ -358,16 +361,16 @@
         "uso_comercial": "não conferido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Em 2016, prejuízo de 14.824 milhões de reais. A redução do valor de ativos e investimentos pesou no resultado."
+        "trecho": "R$ 14,824 million in 2016, mainly due to the impairment of assets"
       },
       "obs": "Magnitude do prejuízo, sem atribuir o resultado apenas ao preço do petróleo."
     },
     {
       "id": "procura-abril",
       "missao": "petroleo-2",
-      "frase": "Em abril de 2020, a IEA estimava uma queda de 29 milhões de barris por dia na procura mundial daquele mês em comparação com abril de 2019.",
-      "valor": 29,
-      "unidade": "milhões de barris/dia de redução",
+      "frase": "Em abril de 2020, países produtores combinaram reduzir a produção em 9,7 milhões de barris por dia a partir de uma base acordada. A previsão era de forte recuo da procura naquele mês.",
+      "valor": 9.7,
+      "unidade": "milhões de barris/dia de corte acordado",
       "ano": "2020",
       "fonte": {
         "nome": "IEA — Oil Market Report, abril de 2020",
@@ -376,10 +379,133 @@
         "termos_url": "https://www.iea.org/terms/terms-of-use-for-non-cc-material",
         "uso_comercial": "proibido",
         "lido_em": "2026-12-20",
-        "como_li": "página aberta",
-        "trecho": "Estimativa de abril para a diferença ante o mesmo mês do ano anterior."
+        "como_li": "página aberta pelo leitor web, destaques públicos do boletim de abril de 2020, parágrafos sobre procura e acordo de produção",
+        "trecho": "29 mb/d lower than a year ago […] OPEC+ forged a historic output deal to cut production by 9.7 mb/d"
       },
-      "obs": "Estimativa contemporânea, não revisão final."
+      "obs": "O relatório estimava queda da procura de 29 milhões de barris/dia em abril sobre abril de 2019. O corte acordado não é o volume efetivamente retirado. The New Map, Daniel Yergin (2020), pp. 282–284 do extrato."
+    },
+    {
+      "id": "base-2019",
+      "missao": "petroleo-2",
+      "frase": "A procura mundial de petróleo em 2019 foi de cerca de 97 milhões de barris por dia.",
+      "valor": 97,
+      "unidade": "milhões de barris por dia",
+      "ano": "2019",
+      "fonte": {
+        "nome": "IEA — Global Energy Review 2019, anexos",
+        "url": "https://www.iea.org/reports/global-energy-review-2019/annexes",
+        "tipo": "organismo internacional",
+        "termos_url": "https://www.iea.org/reports/global-energy-review-2019",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta pelo leitor web, tabela pública Oil Primary Energy Demand dos anexos de 2019",
+        "trecho": "Oil Primary Energy Demand (mb/d) […] 2019 […] WORLD 97 0.7%"
+      },
+      "obs": "Média mundial arredondada. A porcentagem da queda vem da edição de 2021."
+    },
+    {
+      "id": "sobra-2015",
+      "missao": "petroleo-2",
+      "frase": "Em 2015, a EIA estimou aumento de estoque de 1,72 milhão de barris por dia, cerca de 1,8% do consumo mundial de petróleo e outros líquidos, de 93,82 milhões de barris por dia.",
+      "valor": 1.72,
+      "unidade": "milhão de barris por dia de acréscimo",
+      "ano": "2015",
+      "fonte": {
+        "nome": "EIA — Short-Term Energy Outlook, dezembro de 2015, tabela 3a",
+        "url": "https://www.eia.gov/outlooks/steo/archives/dec15.pdf#page=31",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Total World Consumption […] 93.82 […] Total Stock Draw […] -1.72"
+      },
+      "obs": "Estimativa da época. Retirada negativa significa acúmulo. 100 × 1,72 / 93,82 ≈ 1,8%. A série de líquidos é mais ampla que o bruto. A conta de 2014 para 2015 usa a série anual do Brent separadamente."
+    },
+    {
+      "id": "emirados-grupo",
+      "missao": "petroleo-2",
+      "frase": "A Arábia Saudita e os Emirados Árabes Unidos tinham capacidade extra no início de 2026. Os Emirados saíram da organização de países exportadores em maio de 2026.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2026",
+      "fonte": {
+        "nome": "EIA — United Arab Emirates",
+        "url": "https://www.eia.gov/international/analysis/country/ARE",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "with Saudi Arabia […] notable spare crude oil production capacity […] The UAE departed OPEC beginning on May 1, 2026."
+      },
+      "obs": "O quadro da IEA de novembro de 2026 não traz uma linha dos Emirados."
+    },
+    {
+      "id": "dolar-br",
+      "missao": "petroleo-2",
+      "frase": "No Brasil, o dólar de venda custou em média 2,35 reais em 2014, 3,34 em 2015 e 3,48 em 2016.",
+      "valor": 3.4833,
+      "unidade": "reais por dólar em 2016",
+      "ano": "2014-2016",
+      "fonte": {
+        "nome": "BCB — SGS 3694, dólar de venda, média anual",
+        "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.3694/dados?formato=json",
+        "tipo": "oficial",
+        "termos_url": "https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "{\"data\":\"01/01/2014\",\"valor\":\"2.3547\"},{\"data\":\"01/01/2015\",\"valor\":\"3.3387\"},{\"data\":\"01/01/2016\",\"valor\":\"3.4833\"}"
+      },
+      "obs": "Médias conferidas com a série diária de venda do Banco Central, arredondadas a centavos nas telas.",
+      "serie": [
+        {
+          "ano": 2014,
+          "valor": 2.3547
+        },
+        {
+          "ano": 2015,
+          "valor": 3.3387
+        },
+        {
+          "ano": 2016,
+          "valor": 3.4833
+        }
+      ]
+    },
+    {
+      "id": "producao-br",
+      "missao": "petroleo-2",
+      "frase": "A produção média de petróleo do Brasil foi de 2.341 mil barris por dia em 2014, 2.525 mil em 2015 e 2.608 mil em 2016.",
+      "valor": 2608,
+      "unidade": "mil barris/dia em 2016",
+      "ano": "2014-2016",
+      "fonte": {
+        "nome": "ANP — Anuário 2018, tabela 1.2",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf#page=6",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Brasil […] 2.341 2.525 2.608"
+      },
+      "obs": "Linha Brasil. Não somar ao valor de gás ou tomar como volume tributável de todos os campos.",
+      "serie": [
+        {
+          "ano": 2014,
+          "valor": 2341
+        },
+        {
+          "ano": 2015,
+          "valor": 2525
+        },
+        {
+          "ano": 2016,
+          "valor": 2608
+        }
+      ]
     }
   ],
   "rotas": []

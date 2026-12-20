@@ -4,64 +4,69 @@ Por que o preço despenca e dispara, se o consumo quase não muda? O consumo e a
 
 ## Cadeia
 
-1. A oferta é quanto chega para venda. A procura é quanto se quer comprar a esse preço. (reacao-lenta, guardar-oleo)
+1. A oferta indica quanto se põe à venda a certo preço. A procura indica quanto se quer comprar por esse preço. (reacao-lenta, guardar-oleo)
 2. Quando sobra petróleo, os estoques podem crescer e o preço tende a cair. (guardar-oleo, sobra-2014)
 3. Se falta óleo e é difícil mudar o consumo logo, a disputa pelo que resta pode elevar muito o preço. (reacao-lenta) Simulação. A quantidade procurada se mantém ao preço anterior e chega menos óleo. Sem reposição imediata, compradores disputam o que resta.
-4. Usar estoques ou ativar capacidade ociosa pode aliviar a falta. (guardar-oleo, folga-novembro)
+4. Usar estoques ou ativar capacidade ociosa pode aliviar a falta. Cortar a produção pode reduzir uma sobra. (guardar-oleo, folga-novembro, procura-abril)
 5. Com tempo, preços altos incentivam economia e nova produção. A pressão pode virar para baixo. (reacao-1986) Simulação. Com preço alto por tempo suficiente, há como economizar e ampliar a produção. A intensidade da resposta varia.
-6. No Brasil, o preço entra no cálculo dos royalties. O resultado da Petrobras depende também de outros fatores. (royalties-base, royalties-2014, royalties-2015, royalties-2016, perdas-2015, perdas-2016)
+6. No Brasil, o preço entra no cálculo dos royalties. O resultado da Petrobras depende também de outros fatores. (royalties-base, pagamentos-br, dolar-br, producao-br, perdas-2015, perdas-2016)
 
 A próxima unidade mostra onde o petróleo é produzido e usado. As rotas e o caminho até o preço no posto ficam para depois.
 
 ## Palavras e conferência
 
 - l1-2 · Brent
-- l1-3 · oferta
-- l1-3 · procura
-- l1-5 · excedente
-- l1-5 · estoque
-- l2-5 · capacidade ociosa
+- l1-4 · oferta
+- l1-4 · procura
+- l1-6 · excedente
+- l1-6 · estoque
+- l2-6 · capacidade ociosa
 - brasil-2 · royalties
 - brasil-2 · participação especial
 
 Compare cada pergunta com as telas listadas no controle. As durações são estimativas. O texto começa pela manchete e a primeira ação dispensa conhecimento de mercado. A contagem usa identificadores distintos nas telas, sem repetir a cadeia. Quando um livro é confirmado, o órgão conta uma vez e a contribuição do livro aparece em separado.
 
 ~~~text
-l1 (7) | tocar-no-mapa=0 escolha=1 aconteceu=2 ordenar=0 palpite=0 animacao=1 comparar=2 conclusao=1 fala=0
-l2 (7) | tocar-no-mapa=0 escolha=1 aconteceu=2 ordenar=0 palpite=0 animacao=0 comparar=3 conclusao=1 fala=0
-l3 (7) | tocar-no-mapa=0 escolha=2 aconteceu=2 ordenar=1 palpite=0 animacao=0 comparar=2 conclusao=0 fala=0
-brasil (6) | tocar-no-mapa=0 escolha=3 aconteceu=0 ordenar=0 palpite=0 animacao=0 comparar=3 conclusao=0 fala=0
+l1 (9) | tocar-no-mapa=0 escolha=3 aconteceu=2 ordenar=0 palpite=0 animacao=1 comparar=3 conclusao=0 fala=0
+l2 (8) | tocar-no-mapa=0 escolha=3 aconteceu=1 ordenar=0 palpite=0 animacao=0 comparar=3 conclusao=1 fala=0
+l3 (8) | tocar-no-mapa=0 escolha=2 aconteceu=2 ordenar=1 palpite=0 animacao=0 comparar=3 conclusao=0 fala=0
+brasil (6) | tocar-no-mapa=0 escolha=4 aconteceu=0 ordenar=0 palpite=0 animacao=0 comparar=2 conclusao=0 fala=0
 cena-A (3) | tocar-no-mapa=0 escolha=1 aconteceu=0 ordenar=0 palpite=1 animacao=0 comparar=0 conclusao=0 fala=1
-cena (7) | tocar-no-mapa=0 escolha=5 aconteceu=0 ordenar=0 palpite=0 animacao=0 comparar=1 conclusao=1 fala=0
-23 perguntas com controle. 8 palavras.
-EIA | 7 de 24
+cena (6) | tocar-no-mapa=0 escolha=4 aconteceu=0 ordenar=1 palpite=0 animacao=0 comparar=0 conclusao=1 fala=0
+26 perguntas com controle. 8 palavras.
+EIA | 8 de 24
 Banco Mundial | 2 de 24
 Biblioteca do Congresso | 1 de 24
 Arquivo do Texas | 1 de 24
-IEA | 4 de 24
-ANP | 7 de 24
+IEA | 6 de 24
+ANP | 3 de 24
+BCB | 1 de 24
 Petrobras | 2 de 24
-Em tela: 19 novos, 5 reaproveitados, 7 públicos desde 2024, 1 com livro recente.
+Em tela: 20 novos, 4 reaproveitados, 7 públicos desde 2024, 1 com livro recente.
 20 novos no arquivo, 0 só pelo extrato, 0 só por busca.
 OK: nenhum erro
 ~~~
 
 ## Fontes e limites
 
-Abri as fontes listadas abaixo. Os livros só foram lidos pelos extratos. A Biblioteca do Congresso e o arquivo do Texas confirmam os episódios de *The Prize*. O Banco Mundial confirma o papel do aumento da produção americana e da procura fraca de *The New Map* (2020, p. 243). O livro brasileiro continua pendente para a interpretação histórica da queda no país.
+Abri as fontes do inventário. Os trechos são literais, com […] para omissões e espaços no lugar de separadores de células. Os seis pagamentos anuais agora ocupam uma ficha da ANP, com duas colunas. Isso abriu espaço para os novos dados. Os livros foram consultados pelos extratos. A Biblioteca do Congresso e o arquivo do Texas confirmam os episódios de *The Prize*. O livro brasileiro segue pendente para interpretar a queda no país.
 
-- **1985 a 1987.** *The Prize* (pp. 1192–1193) e *Black Wave* (p. 200) dão pontos de partida e chegada diferentes. A série mensal americana da EIA começa em 1986. Não confirma o dia de 1985 nem identifica a referência do segundo livro. Usei 22,93 e 11,59 dólares por barril em janeiro e julho de 1986, sem emendar com o Brent.
-- **Brent.** A observação do primeiro fato registra todas as médias anuais de 2010 a 2025. As datas de fevereiro, março, abril e dezembro de 2026 são diárias. O [guia da EIA](https://www.eia.gov/todayinEnergy/detail.php?id=18571) explica a referência. Nenhuma média anual de 2026 foi presumida.
-- **Pandemia.** A nota de *The New Map* (pp. 276 e 283) cita quedas de 8 milhões de barris por dia no trimestre e 27 milhões em abril. Para abril ante o mesmo mês de 2019, a estimativa contemporânea da IEA era de 29 milhões. A lição usa a média anual da IEA, queda de 8,5 milhões de barris por dia. Períodos e revisões diferentes impedem tratar esses números como equivalentes.
-- **Produção extra.** O boletim de dezembro da IEA traz novembro de 2026 por país. O total do grupo ampliado é 0,55 milhão de barris por dia, com 0,31 milhão no Cazaquistão. A parcela dos membros da organização sem os parceiros soma 0,24 milhão, com destaque para a Líbia. Célula vazia não significa zero. A [EIA, tabela 3d](https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf#page=37) projeta 0,01 milhão para a organização no quarto trimestre. A comparação direta entre estimativas de metodologias e períodos diferentes fica em aberto.
-- **Brasil.** Usei os pagamentos distribuídos da ANP, em reais correntes, convertidos de mil para bilhões e arredondados a duas casas. O [boletim de arrecadação do ministério](https://www.gov.br/mme/pt-br/arquivos/boletim-anual-de-exploracao-e-producao-de-petroleo-e-gas-natural-2016.pdf#page=17) traz totais diferentes em 2016. A conciliação entre arrecadação e distribuição não foi confirmada. O prejuízo da Petrobras é o atribuído aos acionistas, em módulo. Não estimei a parcela causada pela queda do barril.
+### Comparações e divergências
 
-Consultas adicionais em 20/12/2026 (UTC). A EIA permite reúso com crédito. A IEA indica CC BY 4.0 para o relatório anual de 2021 e restringe o uso comercial de excertos do boletim mensal. Os termos gerais do Banco Mundial restringem uso comercial salvo autorização. A ANP disponibiliza dados abertos. Licença comercial específica dos arquivos históricos e comunicados da Petrobras não confirmada. A unidade relata os fatos em texto próprio.
+- **1985 a 1987.** *The Prize* (pp. 1192–1193) e *Black Wave* (p. 200) usam extremos diferentes. A série americana mensal da EIA começa em 1986. A cotação do dia de 1985 e a referência usada no segundo livro continuam **não confirmadas**. A tela usa médias de janeiro e julho de 1986, de 22,93 a 11,59 dólares pelo barril americano.
+- **2014.** O Banco Mundial confirma o aumento da oferta americana e a procura fraca. A decisão de manter a meta de produção em *The New Map* (pp. 243–245) entra em l1-4 e l3-8. O [comunicado da organização](https://www.opec.org/pr-detail/84-27-nov-2014.html) registra 27/11/2014. A nota diz dia 26. Mantive o ano na tela. A ficha inclui o comunicado como complemento da análise do Banco Mundial.
+- **2015.** A EIA estimou acúmulo diário de 1,72 milhão de barris para consumo de 93,82 milhões, cerca de 1,8%. Usei a tabela 3a de dezembro, petróleo e outros líquidos. A queda do Brent é outra medida. A [nota da EIA](https://www.eia.gov/Todayinenergy/detail.php?id=24432) informa queda de 53%, mas 52,32 ÷ 98,97 dá cerca de 53% **do preço anterior**. A série anual pedida na tarefa dá queda de 47,1%. A divergência textual fica para revisão. Não atribuí toda a queda ao acúmulo.
+- **2020.** A Agência Internacional de Energia informa cerca de 97 milhões de barris diários em 2019 e estima queda de 8,5 milhões por dia, 8,8%, em 2020. A redução anual foi excepcional. Em abril, a estimativa contemporânea era de 29 milhões a menos por dia ante abril de 2019. O extrato cita 27 milhões no mês e 8 milhões no trimestre. A tela usa o ano. O corte de 9,7 milhões foi acordado em abril sobre uma base negociada. Não medi a execução.
+- **2026.** O leitor web abriu o texto público das páginas da IEA sem login. Em dezembro, a tabela de produção estava no próprio resumo, abaixo do comentário. Li a coluna de capacidade efetiva de novembro. A Arábia Saudita tem célula vazia e os Emirados saíram do grupo em maio. Os destaques do Cazaquistão e da Líbia não constituem ranking mundial. A [EIA, tabela 3d](https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf#page=37) tem outra estimativa trimestral. Conciliação com a medida mensal **não confirmada**. Ormuz usa fevereiro e início de abril. As cotações diárias de fevereiro e março são uma comparação separada.
+- **Brasil.** De 2014 a 2016, o Brent caiu 55,9% em dólares e os royalties distribuídos caíram 36,2% em reais correntes. Recalculei as médias do Banco Central com a [série diária de venda](https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/01/2014&dataFinal=31/12/2016). A alta do dólar e a maior produção podem compensar parte da queda. A ANP inclui gás nos pagamentos e usa preços próprios. A contribuição isolada de cada fator continua **não confirmada**. O [boletim de arrecadação do ministério](https://www.gov.br/mme/pt-br/arquivos/boletim-anual-de-exploracao-e-producao-de-petroleo-e-gas-natural-2016.pdf#page=17) tem totais diferentes. Mantive as distribuições da ANP. A única tela da Petrobras usa a magnitude do prejuízo atribuído aos acionistas.
 
-### Montagem
+Consultas adicionais em 20/12/2026 (UTC). A EIA permite reúso com crédito. A IEA indica CC BY 4.0 nos relatórios anuais e restringe excertos comerciais dos boletins. A ANP disponibiliza dados abertos. A série diária do Banco Central indica ODbL. Os termos do Banco Mundial e da organização de exportadores restringem reprodução. Licença comercial específica dos arquivos históricos e comunicados da Petrobras **não confirmada**. A unidade relata os episódios em texto próprio.
 
-- Não proponho novo tipo de tela. As abas comparam valores sem exigir gráfico de linha. Os destaques e rótulos usam o mapa existente.
-- Desenhos atuais de tanque e boletim sobre o cais, sem foto histórica ou som novo. O toque mostra o efeito no texto. Sem implementação ou teste de tempo com jogadores.
+### O que o roteiro pede e o tocador ainda não tem
+
+- Em l1-2, proposta de gráfico de linha para A-106. O campo `grafico` traz tipo, título, unidade, fato, momento, série anual e destaques com ano e rótulo. A linha mostra reversões que duas abas não mostram juntas. Tocar em um ano revela o preço. Destacar 2014, 2016 e 2020 e disponibilizar a lista em texto. As abas continuam suficientes para responder. Não juntar os dias de 2026 às médias anuais. O validador compara a linha integral com a série, os números das telas e as variações calculadas.
+- Tanque ilustrado na lição 1, na lição 2 e no início da lição 3. Cais, navio atrasado, marcador de nível e boletim na cena. Lia verifica o tanque e Rumo revê a manchete. A cena acompanha uma única alta e aplica a conclusão a um vizinho atingido pelo mesmo atraso.
+- As demais telas funcionam com mapas, abas, cartões e escolhas atuais. As ilustrações são opcionais. Não pedi fotos ou sons novos. A coerência das relações de causa ainda exige leitura editorial.
 
 ### Inventário · consulta em 20/12/2026 (UTC)
 
@@ -71,7 +76,6 @@ Reuso | ormuz-fevereiro-2026 | [IEA — Oil Market Report, abril de 2026](https:
 Reuso | ormuz-abril-2026 | [IEA — Oil Market Report, abril de 2026](https://www.iea.org/reports/oil-market-report-april-2026) | 2026
 Reuso | brent-fevereiro-2026 | [EIA — Europe Brent Spot Price FOB](https://www.eia.gov/dnav/pet/hist/rbrteD.htm) | 2026
 Reuso | brent-marco-2026 | [EIA — Europe Brent Spot Price FOB](https://www.eia.gov/dnav/pet/hist/rbrteD.htm) | 2026
-Reuso | brent-abril-dezembro-2026 | [EIA — Europe Brent Spot Price FOB](https://www.eia.gov/dnav/pet/hist/rbrteD.htm) | 2026
 Novo | brent-anual | [EIA — Europe Brent Spot Price FOB, anual](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=A) | 2010-2025
 Novo | reacao-lenta | [EIA — Spot prices](https://www.eia.gov/finance/markets/crudeoil/spot_prices.php) | s/d
 Novo | guardar-oleo | [EIA — Balance](https://www.eia.gov/finance/markets/crudeoil/balance.php) | s/d
@@ -83,19 +87,19 @@ Novo | sobra-2014 | [Banco Mundial — Oil price crash](https://thedocs.worldban
 Novo | procura-2020 | [IEA — Global Energy Review 2021, Oil](https://www.iea.org/reports/global-energy-review-2021/oil) | 2020
 Novo | folga-novembro | [IEA — Oil Market Report, dezembro de 2026](https://www.iea.org/reports/oil-market-report-december-2026) | 2026
 Novo | royalties-base | [ANP — Royalties](https://www.gov.br/anp/pt-br/assuntos/royalties-e-outras-participacoes/royalties) | 2026
-Novo | royalties-2014 | [ANP — Anuário 2018, tabela 2.17](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf) | 2014
-Novo | royalties-2015 | [ANP — Anuário 2018, tabela 2.17](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf) | 2015
-Novo | royalties-2016 | [ANP — Anuário 2018, tabela 2.17](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf) | 2016
-Novo | especial-2014 | [ANP — Anuário 2018, tabela 2.18](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf) | 2014
-Novo | especial-2015 | [ANP — Anuário 2018, tabela 2.18](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf) | 2015
-Novo | especial-2016 | [ANP — Anuário 2018, tabela 2.18](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf) | 2016
+Novo | pagamentos-br | [ANP — Anuário 2018, tabelas 2.17 e 2.18](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf#page=6) | 2014-2016
 Novo | perdas-2015 | [Petrobras — Resultados de 2015, registro na SEC](https://www.sec.gov/Archives/edgar/data/1119639/000129281416003911/pbrarmf4q15rs_6k.htm) | 2014-2015
 Novo | perdas-2016 | [Petrobras — Resultados de 2016, registro na SEC](https://www.sec.gov/Archives/edgar/data/1119639/000156459017005025/pbr-6k_20170331.htm) | 2016
-Só consulta | procura-abril | [IEA — Oil Market Report, abril de 2020](https://www.iea.org/reports/oil-market-report-april-2020) | 2020
+Novo | procura-abril | [IEA — Oil Market Report, abril de 2020](https://www.iea.org/reports/oil-market-report-april-2020) | 2020
+Novo | base-2019 | [IEA — Global Energy Review 2019, anexos](https://www.iea.org/reports/global-energy-review-2019/annexes) | 2019
+Novo | sobra-2015 | [EIA — Short-Term Energy Outlook, dezembro de 2015, tabela 3a](https://www.eia.gov/outlooks/steo/archives/dec15.pdf#page=31) | 2015
+Novo | emirados-grupo | [EIA — United Arab Emirates](https://www.eia.gov/international/analysis/country/ARE) | 2026
+Novo | dolar-br | [BCB — SGS 3694, dólar de venda, média anual](https://api.bcb.gov.br/dados/serie/bcdata.sgs.3694/dados?formato=json) | 2014-2016
+Novo | producao-br | [ANP — Anuário 2018, tabela 1.2](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf#page=6) | 2014-2016
 
 ## Como reproduzir
 
-Rode `node --check codex/entregas/C-50-validar.mjs`, `node codex/entregas/C-50-validar.mjs` e `node atlas/tools/check-data.mjs`. Passaram. O último avisou que faltava o cache local para comparar a cobertura. Em memória, o validador recusou referência futura, palavra antecipada, concentração de fonte, fato ausente, opção inválida e pergunta sem controle.
+Rode `node --check codex/entregas/C-50-validar.mjs`, `node codex/entregas/C-50-validar.mjs` e `node atlas/tools/check-data.mjs`. Passaram. O último avisou que faltava o cache local para comparar a cobertura. Em memória, o validador recusou referência futura, palavra antecipada, concentração de fonte, fato ausente, opção inválida, pergunta sem controle, número sem apoio e explicação ausente.
 
 O validador da entrega usa o núcleo do tocador com os quatro catálogos. O comando abaixo usa o catálogo atual do laboratório e aponta somente fatos ausentes. A integração e o teste no celular ficam para a montagem.
 
@@ -110,80 +114,95 @@ ERRO  cadeia[1]: fato que não existe em fatos.json: sobra-2014
 ERRO  cadeia[2]: fato que não existe em fatos.json: reacao-lenta
 ERRO  cadeia[3]: fato que não existe em fatos.json: guardar-oleo
 ERRO  cadeia[3]: fato que não existe em fatos.json: folga-novembro
+ERRO  cadeia[3]: fato que não existe em fatos.json: procura-abril
 ERRO  cadeia[4]: fato que não existe em fatos.json: reacao-1986
 ERRO  cadeia[5]: fato que não existe em fatos.json: royalties-base
-ERRO  cadeia[5]: fato que não existe em fatos.json: royalties-2014
-ERRO  cadeia[5]: fato que não existe em fatos.json: royalties-2015
-ERRO  cadeia[5]: fato que não existe em fatos.json: royalties-2016
+ERRO  cadeia[5]: fato que não existe em fatos.json: pagamentos-br
+ERRO  cadeia[5]: fato que não existe em fatos.json: dolar-br
+ERRO  cadeia[5]: fato que não existe em fatos.json: producao-br
 ERRO  cadeia[5]: fato que não existe em fatos.json: perdas-2015
 ERRO  cadeia[5]: fato que não existe em fatos.json: perdas-2016
 ERRO  licoes[0].telas[0]: fato que não existe em fatos.json: brent-anual
 ERRO  licoes[0].telas[1]: fato que não existe em fatos.json: brent-anual
-ERRO  licoes[0].telas[2]: fato que não existe em fatos.json: sobra-2014
-ERRO  licoes[0].telas[2]: fato que não existe em fatos.json: guardar-oleo
-ERRO  licoes[0].telas[3]: fato que não existe em fatos.json: pensilvania-1861
+ERRO  licoes[0].telas[2]: fato que não existe em fatos.json: brent-anual
+ERRO  licoes[0].telas[3]: fato que não existe em fatos.json: sobra-2014
 ERRO  licoes[0].telas[3]: fato que não existe em fatos.json: guardar-oleo
+ERRO  licoes[0].telas[4]: fato que não existe em fatos.json: pensilvania-1861
 ERRO  licoes[0].telas[4]: fato que não existe em fatos.json: guardar-oleo
-ERRO  licoes[0].telas[5]: fato que não existe em fatos.json: texas-1933
 ERRO  licoes[0].telas[5]: fato que não existe em fatos.json: guardar-oleo
-ERRO  licoes[0].telas[6]: fato que não existe em fatos.json: sobra-2014
-ERRO  licoes[0].telas[6]: fato que não existe em fatos.json: brent-anual
+ERRO  licoes[0].telas[6]: fato que não existe em fatos.json: texas-1933
 ERRO  licoes[0].telas[6]: fato que não existe em fatos.json: guardar-oleo
+ERRO  licoes[0].telas[7]: fato que não existe em fatos.json: sobra-2015
+ERRO  licoes[0].telas[7]: fato que não existe em fatos.json: brent-anual
+ERRO  licoes[0].telas[7]: fato que não existe em fatos.json: sobra-2014
+ERRO  licoes[0].telas[8]: fato que não existe em fatos.json: brent-anual
+ERRO  licoes[0].telas[8]: fato que não existe em fatos.json: sobra-2015
+ERRO  licoes[0].telas[8]: fato que não existe em fatos.json: sobra-2014
 ERRO  licoes[1].telas[0]: fato que não existe em fatos.json: guardar-oleo
 ERRO  licoes[1].telas[1]: fato que não existe em fatos.json: reacao-lenta
 ERRO  licoes[1].telas[2]: fato que não existe em fatos.json: reacao-lenta
-ERRO  licoes[1].telas[4]: fato que não existe em fatos.json: folga-novembro
-ERRO  licoes[1].telas[4]: fato que não existe em fatos.json: guardar-oleo
+ERRO  licoes[1].telas[4]: fato que não existe em fatos.json: reacao-lenta
 ERRO  licoes[1].telas[5]: fato que não existe em fatos.json: folga-novembro
-ERRO  licoes[1].telas[6]: fato que não existe em fatos.json: reacao-lenta
-ERRO  licoes[1].telas[6]: fato que não existe em fatos.json: guardar-oleo
+ERRO  licoes[1].telas[5]: fato que não existe em fatos.json: emirados-grupo
+ERRO  licoes[1].telas[5]: fato que não existe em fatos.json: guardar-oleo
 ERRO  licoes[1].telas[6]: fato que não existe em fatos.json: folga-novembro
-ERRO  licoes[2].telas[0]: fato que não existe em fatos.json: reacao-lenta
+ERRO  licoes[1].telas[6]: fato que não existe em fatos.json: emirados-grupo
+ERRO  licoes[1].telas[7]: fato que não existe em fatos.json: reacao-lenta
+ERRO  licoes[1].telas[7]: fato que não existe em fatos.json: folga-novembro
+ERRO  licoes[1].telas[7]: fato que não existe em fatos.json: guardar-oleo
+ERRO  licoes[2].telas[0]: fato que não existe em fatos.json: folga-novembro
+ERRO  licoes[2].telas[0]: fato que não existe em fatos.json: guardar-oleo
 ERRO  licoes[2].telas[1]: fato que não existe em fatos.json: reacao-1986
 ERRO  licoes[2].telas[2]: fato que não existe em fatos.json: reacao-1986
 ERRO  licoes[2].telas[2]: fato que não existe em fatos.json: preco-1986
 ERRO  licoes[2].telas[3]: fato que não existe em fatos.json: reacao-1986
 ERRO  licoes[2].telas[4]: fato que não existe em fatos.json: procura-2020
+ERRO  licoes[2].telas[4]: fato que não existe em fatos.json: base-2019
 ERRO  licoes[2].telas[4]: fato que não existe em fatos.json: guardar-oleo
-ERRO  licoes[2].telas[5]: fato que não existe em fatos.json: brent-anual
+ERRO  licoes[2].telas[4]: fato que não existe em fatos.json: sobra-2015
+ERRO  licoes[2].telas[5]: fato que não existe em fatos.json: procura-abril
+ERRO  licoes[2].telas[5]: fato que não existe em fatos.json: procura-2020
+ERRO  licoes[2].telas[5]: fato que não existe em fatos.json: guardar-oleo
 ERRO  licoes[2].telas[6]: fato que não existe em fatos.json: brent-anual
-ERRO  licoes[2].telas[6]: fato que não existe em fatos.json: procura-2020
+ERRO  licoes[2].telas[7]: fato que não existe em fatos.json: brent-anual
+ERRO  licoes[2].telas[7]: fato que não existe em fatos.json: procura-2020
+ERRO  licoes[2].telas[7]: fato que não existe em fatos.json: sobra-2014
+ERRO  licoes[2].telas[7]: fato que não existe em fatos.json: procura-abril
 ERRO  licoes[3].telas[0]: fato que não existe em fatos.json: brent-anual
 ERRO  licoes[3].telas[1]: fato que não existe em fatos.json: royalties-base
-ERRO  licoes[3].telas[1]: fato que não existe em fatos.json: especial-2014
+ERRO  licoes[3].telas[1]: fato que não existe em fatos.json: pagamentos-br
 ERRO  licoes[3].telas[2]: fato que não existe em fatos.json: royalties-base
-ERRO  licoes[3].telas[3]: fato que não existe em fatos.json: royalties-2014
-ERRO  licoes[3].telas[3]: fato que não existe em fatos.json: royalties-2015
-ERRO  licoes[3].telas[3]: fato que não existe em fatos.json: royalties-2016
-ERRO  licoes[3].telas[3]: fato que não existe em fatos.json: especial-2014
-ERRO  licoes[3].telas[3]: fato que não existe em fatos.json: especial-2015
-ERRO  licoes[3].telas[3]: fato que não existe em fatos.json: especial-2016
-ERRO  licoes[3].telas[4]: fato que não existe em fatos.json: perdas-2015
-ERRO  licoes[3].telas[4]: fato que não existe em fatos.json: perdas-2016
-ERRO  licoes[3].telas[4]: fato que não existe em fatos.json: royalties-2014
-ERRO  licoes[3].telas[4]: fato que não existe em fatos.json: royalties-2015
-ERRO  licoes[3].telas[4]: fato que não existe em fatos.json: royalties-2016
-ERRO  licoes[3].telas[4]: fato que não existe em fatos.json: especial-2014
-ERRO  licoes[3].telas[4]: fato que não existe em fatos.json: especial-2015
-ERRO  licoes[3].telas[4]: fato que não existe em fatos.json: especial-2016
+ERRO  licoes[3].telas[2]: fato que não existe em fatos.json: brent-anual
+ERRO  licoes[3].telas[3]: fato que não existe em fatos.json: dolar-br
+ERRO  licoes[3].telas[3]: fato que não existe em fatos.json: producao-br
+ERRO  licoes[3].telas[3]: fato que não existe em fatos.json: pagamentos-br
+ERRO  licoes[3].telas[3]: fato que não existe em fatos.json: brent-anual
+ERRO  licoes[3].telas[4]: fato que não existe em fatos.json: brent-anual
+ERRO  licoes[3].telas[4]: fato que não existe em fatos.json: dolar-br
+ERRO  licoes[3].telas[4]: fato que não existe em fatos.json: producao-br
+ERRO  licoes[3].telas[4]: fato que não existe em fatos.json: pagamentos-br
+ERRO  licoes[3].telas[4]: fato que não existe em fatos.json: royalties-base
 ERRO  licoes[3].telas[5]: fato que não existe em fatos.json: perdas-2015
 ERRO  licoes[3].telas[5]: fato que não existe em fatos.json: perdas-2016
-ERRO  licoes[3].telas[5]: fato que não existe em fatos.json: royalties-2014
-ERRO  licoes[3].telas[5]: fato que não existe em fatos.json: royalties-2015
-ERRO  licoes[3].telas[5]: fato que não existe em fatos.json: royalties-2016
+ERRO  licoes[3].telas[5]: fato que não existe em fatos.json: sobra-2014
+ERRO  licoes[3].telas[5]: fato que não existe em fatos.json: brent-anual
 ERRO  cena.aberturas.A.telas[0]: fato que não existe em fatos.json: reacao-lenta
 ERRO  cena.aberturas.A.telas[0]: fato que não existe em fatos.json: guardar-oleo
 ERRO  cena.aberturas.A.telas[1]: fato que não existe em fatos.json: reacao-lenta
 ERRO  cena.aberturas.A.telas[2]: fato que não existe em fatos.json: reacao-lenta
 ERRO  cena.telas[0]: fato que não existe em fatos.json: reacao-lenta
+ERRO  cena.telas[0]: fato que não existe em fatos.json: guardar-oleo
 ERRO  cena.telas[1]: fato que não existe em fatos.json: guardar-oleo
 ERRO  cena.telas[2]: fato que não existe em fatos.json: folga-novembro
+ERRO  cena.telas[3]: fato que não existe em fatos.json: reacao-lenta
+ERRO  cena.telas[3]: fato que não existe em fatos.json: guardar-oleo
+ERRO  cena.telas[3]: fato que não existe em fatos.json: folga-novembro
+ERRO  cena.telas[4]: fato que não existe em fatos.json: reacao-lenta
 ERRO  cena.telas[5]: fato que não existe em fatos.json: reacao-lenta
+ERRO  cena.telas[5]: fato que não existe em fatos.json: folga-novembro
 ERRO  cena.telas[5]: fato que não existe em fatos.json: guardar-oleo
-ERRO  cena.telas[6]: fato que não existe em fatos.json: reacao-lenta
-ERRO  cena.telas[6]: fato que não existe em fatos.json: guardar-oleo
-C-50-quadros.json: 5 parte(s), 37 tela(s) ao todo
-79 erro(s).
+C-50-quadros.json: 5 parte(s), 40 tela(s) ao todo
+94 erro(s).
 ~~~
 
 </details>

@@ -6,24 +6,25 @@
     "abertura": {
       "fala": "“Petróleo despenca.” “Petróleo dispara.” Vamos descobrir como cabem as duas manchetes.",
       "mapa": {
-        "lugar": "Reino Unido",
-        "mostra": "Mapa de abertura.",
+        "lugar": "Brasil",
         "foco": [
-          "GB"
+          "BR"
         ],
-        "nomes": [
-          "GB"
+        "nomes": [],
+        "caixa": [
+          -176,
+          -55,
+          176,
+          75
         ],
-        "acender": [
-          "GB"
-        ]
+        "mostra": "Mapa mundial atual, sem país em destaque."
       }
     }
   },
   "cadeia": [
     {
       "n": 1,
-      "elo": "A oferta é quanto chega para venda. A procura é quanto se quer comprar a esse preço.",
+      "elo": "A oferta indica quanto se põe à venda a certo preço. A procura indica quanto se quer comprar por esse preço.",
       "fatos": [
         "reacao-lenta",
         "guardar-oleo"
@@ -51,10 +52,11 @@
     },
     {
       "n": 4,
-      "elo": "Usar estoques ou ativar capacidade ociosa pode aliviar a falta.",
+      "elo": "Usar estoques ou ativar capacidade ociosa pode aliviar a falta. Cortar a produção pode reduzir uma sobra.",
       "fatos": [
         "guardar-oleo",
-        "folga-novembro"
+        "folga-novembro",
+        "procura-abril"
       ],
       "simulacao": null
     },
@@ -73,9 +75,9 @@
       "elo": "No Brasil, o preço entra no cálculo dos royalties. O resultado da Petrobras depende também de outros fatores.",
       "fatos": [
         "royalties-base",
-        "royalties-2014",
-        "royalties-2015",
-        "royalties-2016",
+        "pagamentos-br",
+        "dolar-br",
+        "producao-br",
         "perdas-2015",
         "perdas-2016"
       ],
@@ -92,7 +94,7 @@
         2
       ],
       "disciplina": "economia",
-      "duracao_segundos": 84,
+      "duracao_segundos": 108,
       "telas": [
         {
           "tipo": "escolha",
@@ -112,22 +114,24 @@
           ],
           "simulacao": null,
           "mapa": {
-            "lugar": "Reino Unido",
-            "mostra": "Europa, de 2014 a 2016. Manchete sobre o preço do óleo.",
+            "lugar": "Brasil",
+            "mostra": "Mundo, de 2014 a 2016. Manchete sobre o preço do óleo.",
             "foco": [
-              "GB",
-              "NO"
+              "BR"
             ],
-            "nomes": [
-              "GB",
-              "NO"
+            "nomes": [],
+            "caixa": [
+              -176,
+              -55,
+              176,
+              75
             ]
           }
         },
         {
           "tipo": "comparar",
           "quem": "rumo",
-          "fala": "O Brent serve de referência para o preço do petróleo bruto. Compare a média do barril em cada ano.",
+          "fala": "O Brent é uma referência para o preço do petróleo bruto. Compare as médias anuais por barril, em dólares da época.",
           "acao": "Alterne as duas abas.",
           "opcoes": null,
           "certa": null,
@@ -138,43 +142,164 @@
           ],
           "simulacao": null,
           "mapa": {
-            "lugar": "Reino Unido",
-            "mostra": "Europa, 2014 a 2016. Médias anuais em abas.",
+            "lugar": "Brasil",
+            "mostra": "Proposta de linha mundial do Brent de 2010 a 2025. As abas destacam 2014 e 2016.",
             "foco": [
-              "GB",
-              "NO"
+              "BR"
             ],
-            "nomes": [
-              "GB",
-              "NO"
-            ],
+            "nomes": [],
             "estados": [
               {
                 "rotulo": "2014",
                 "texto": "98,97 dólares.",
-                "acender": [
-                  "GB"
-                ]
+                "acender": []
               },
               {
                 "rotulo": "2016",
                 "texto": "43,64 dólares.",
-                "acender": [
-                  "GB"
-                ]
+                "acender": []
               }
+            ],
+            "caixa": [
+              -176,
+              -55,
+              176,
+              75
+            ]
+          },
+          "grafico": {
+            "tipo": "linha",
+            "titulo": "Brent de 2010 a 2025",
+            "unidade": "dólares da época por barril",
+            "fato": "brent-anual",
+            "quando": "antes",
+            "serie": [
+              {
+                "ano": 2010,
+                "valor": 79.61
+              },
+              {
+                "ano": 2011,
+                "valor": 111.26
+              },
+              {
+                "ano": 2012,
+                "valor": 111.63
+              },
+              {
+                "ano": 2013,
+                "valor": 108.56
+              },
+              {
+                "ano": 2014,
+                "valor": 98.97
+              },
+              {
+                "ano": 2015,
+                "valor": 52.32
+              },
+              {
+                "ano": 2016,
+                "valor": 43.64
+              },
+              {
+                "ano": 2017,
+                "valor": 54.13
+              },
+              {
+                "ano": 2018,
+                "valor": 71.34
+              },
+              {
+                "ano": 2019,
+                "valor": 64.3
+              },
+              {
+                "ano": 2020,
+                "valor": 41.96
+              },
+              {
+                "ano": 2021,
+                "valor": 70.86
+              },
+              {
+                "ano": 2022,
+                "valor": 100.93
+              },
+              {
+                "ano": 2023,
+                "valor": 82.49
+              },
+              {
+                "ano": 2024,
+                "valor": 80.52
+              },
+              {
+                "ano": 2025,
+                "valor": 69.14
+              }
+            ],
+            "destaques": [
+              {
+                "ano": 2014,
+                "rotulo": "Antes da queda"
+              },
+              {
+                "ano": 2016,
+                "rotulo": "Depois da queda"
+              },
+              {
+                "ano": 2020,
+                "rotulo": "Pandemia"
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "O Brent caiu de 98,97 dólares em 2014 para 43,64 em 2016. Qual comparação permite escrever essa notícia?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Preço do diesel e preço do bruto",
+            "Preço do mesmo barril de referência em anos diferentes",
+            "Quantidade de barris que saiu dos poços"
+          ],
+          "certa": 1,
+          "se_errar": "Qual produto e qual medida ficaram iguais nas duas datas?",
+          "descoberta": "O preço mudou. Ainda precisamos explicar o que aconteceu com o petróleo disponível.",
+          "fatos": [
+            "brent-anual"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Mapa mundial da época do episódio.",
+            "foco": [
+              "US",
+              "SA"
+            ],
+            "nomes": [
+              "US",
+              "SA"
+            ],
+            "caixa": [
+              -176,
+              -55,
+              176,
+              75
             ]
           }
         },
         {
           "tipo": "comparar",
           "quem": "rumo",
-          "fala": "Oferta é quanto se põe à venda. Procura é quanto se quer comprar a esse preço. Compare os dois lados em 2014.",
+          "fala": "Oferta é quanto se põe à venda a um preço. Procura é quanto se quer comprar a esse preço. Veja o que houve em 2014.",
           "acao": "Alterne as duas abas.",
           "opcoes": null,
           "certa": null,
           "se_errar": null,
-          "descoberta": "Com mais óleo à venda do que compradores dispostos a levá-lo, sobrou petróleo.",
+          "descoberta": "Sobrou óleo. Os países do grupo mantiveram a meta de produção mesmo com o preço em queda.",
           "fatos": [
             "sobra-2014",
             "guardar-oleo"
@@ -192,14 +317,14 @@
             "estados": [
               {
                 "rotulo": "Oferta",
-                "texto": "Mais óleo veio dos Estados Unidos.",
+                "texto": "Os Estados Unidos produziram mais. Um grupo de países exportadores podia combinar uma redução.",
                 "acender": [
                   "US"
                 ]
               },
               {
                 "rotulo": "Procura",
-                "texto": "No mundo, a vontade de comprar não acompanhou o aumento.",
+                "texto": "A procura mundial não acompanhou o aumento da oferta.",
                 "acender": [
                   "US"
                 ]
@@ -210,15 +335,16 @@
         {
           "tipo": "aconteceu",
           "quem": "rumo",
-          "fala": "Se as compras não acompanham o óleo que chega, o que acontece com a quantidade à venda?",
+          "fala": "Se os poços entregam mais e a procura fica igual, o que se espera ao preço anterior?",
           "acao": "Escolha uma resposta.",
           "opcoes": [
-            "Sobra óleo",
-            "Falta óleo"
+            "Todo o óleo extra é vendido",
+            "Parte do óleo fica sem comprador",
+            "A procura cresce junto com a produção"
           ],
-          "certa": 0,
-          "se_errar": "Compare os dois lados que vimos em 2014.",
-          "descoberta": "Na Pensilvânia, em 1861, a abundância derrubou o preço.",
+          "certa": 1,
+          "se_errar": "Um poço novo aumenta o que se põe à venda. O que acontece se ninguém quiser comprar mais?",
+          "descoberta": "Havia óleo sobrando. Na Pensilvânia em 1861, o preço caiu.",
           "fatos": [
             "pensilvania-1861",
             "guardar-oleo"
@@ -228,7 +354,7 @@
           "manchete": "Novos poços na Pensilvânia fizeram o petróleo jorrar em abundância.",
           "mapa": {
             "lugar": "Estados Unidos",
-            "mostra": "Pensilvânia em 1861. Rótulo na região dos poços.",
+            "mostra": "Pensilvânia, 1861. Região dos poços.",
             "foco": [
               "US"
             ],
@@ -258,7 +384,7 @@
             "guardar-oleo"
           ],
           "simulacao": {
-            "premissa": "No período ilustrado, o uso segue igual, chega mais óleo e há espaço para guardar a sobra."
+            "premissa": "O consumo segue igual, chega mais óleo e há espaço para guardar a sobra."
           },
           "botao": "Guardar a sobra",
           "mapa": {
@@ -283,25 +409,26 @@
         {
           "tipo": "aconteceu",
           "quem": "rumo",
-          "fala": "Com mais óleo à venda do que se queria comprar, por que o preço caiu?",
+          "fala": "O Texas tentou limitar a produção, mas ainda saiu óleo demais. Por que alguém aceitaria vender por menos?",
           "acao": "Escolha uma resposta.",
           "opcoes": [
-            "Ficou mais difícil encontrar óleo",
-            "Quem vendia tinha motivo para oferecer desconto"
+            "Para liberar petróleo que estava sobrando",
+            "Porque faltava petróleo para atender à procura",
+            "Porque havia mais compradores disputando o óleo"
           ],
-          "certa": 1,
-          "se_errar": "Lembre o que podia fazer quem queria vender a sobra.",
-          "descoberta": "Com tanto óleo sobrando, baixar o preço era uma forma de tentar vender mais.",
+          "certa": 0,
+          "se_errar": "Lembre o que acontece com o óleo que ninguém leva ao preço anterior.",
+          "descoberta": "O desconto ajuda a vender o excedente.",
           "fatos": [
             "texas-1933",
             "guardar-oleo"
           ],
           "simulacao": null,
           "quando": "Maio de 1933",
-          "manchete": "No Texas, a produção escapou dos limites e o barril caiu a quatro centavos de dólar.",
+          "manchete": "No Texas, o barril chegou a quatro centavos de dólar.",
           "mapa": {
             "lugar": "Estados Unidos",
-            "mostra": "Texas em maio de 1933. Rótulo do estado no mapa.",
+            "mostra": "Texas, maio de 1933. Rótulo do estado.",
             "foco": [
               "US"
             ],
@@ -319,41 +446,86 @@
           }
         },
         {
-          "tipo": "conclusao",
+          "tipo": "comparar",
           "quem": "rumo",
-          "fala": "Volte à queda de 2014. Que combinação ajuda a explicar o movimento do Brent?",
-          "acao": "Complete a frase.",
-          "opcoes": [
-            [
-              "oferta",
-              "procura"
-            ],
-            [
-              "sobra",
-              "falta"
-            ]
-          ],
-          "certa": [
-            0,
-            0
-          ],
-          "se_errar": "Recupere o lado que cresceu nos Estados Unidos.",
-          "descoberta": "Mais produção e compras fracas ajudaram a derrubar o preço.",
+          "fala": "Em 2015, compare a sobra mundial de petróleo e outros líquidos com a queda do Brent. Cada porcentagem tem uma base diferente.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "A sobra foi pequena perto do consumo. A queda do preço foi grande. Não existe uma proporção fixa entre elas.",
           "fatos": [
-            "sobra-2014",
+            "sobra-2015",
             "brent-anual",
-            "guardar-oleo"
+            "sobra-2014"
           ],
           "simulacao": null,
-          "frase": "A ___ cresceu mais que as compras. Houve ___ de petróleo.",
           "mapa": {
             "lugar": "Estados Unidos",
-            "mostra": "Estados Unidos, 2014. O país produtor em destaque.",
+            "mostra": "Mundo, 2014 e 2015. Percentuais lado a lado com as bases indicadas.",
             "foco": [
-              "US"
+              "US",
+              "SA"
             ],
             "nomes": [
-              "US"
+              "US",
+              "SA"
+            ],
+            "caixa": [
+              -176,
+              -55,
+              176,
+              75
+            ],
+            "estados": [
+              {
+                "rotulo": "Sobra",
+                "texto": "O estoque cresceu 1,72 milhão de barris por dia, cerca de 1,8% do consumo de 93,82 milhões por dia.",
+                "acender": []
+              },
+              {
+                "rotulo": "Queda",
+                "texto": "De 2014 a 2015, o barril caiu de 98,97 para 52,32 dólares em média. Queda de 47,1%.",
+                "acender": []
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Em 2015, a sobra equivalia a 1,8% do consumo e o Brent caiu 47,1%. Qual conclusão cabe nos dados?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Para cair tanto, a procura teve de cair 47,1%",
+            "Toda sobra de 1,8% sempre causa a mesma queda",
+            "Uma sobra pequena pode acompanhar uma queda grande"
+          ],
+          "certa": 2,
+          "se_errar": "O primeiro percentual compara volumes. O segundo compara preços.",
+          "descoberta": "Os números medem coisas diferentes. O preço pode mudar muito mais que a quantidade.",
+          "fatos": [
+            "brent-anual",
+            "sobra-2015",
+            "sobra-2014"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Mapa mundial da época do episódio.",
+            "foco": [
+              "US",
+              "SA"
+            ],
+            "nomes": [
+              "US",
+              "SA"
+            ],
+            "caixa": [
+              -176,
+              -55,
+              176,
+              75
             ]
           }
         }
@@ -368,30 +540,30 @@
         4
       ],
       "disciplina": "geografia",
-      "duracao_segundos": 84,
+      "duracao_segundos": 96,
       "telas": [
         {
           "tipo": "escolha",
           "quem": "rumo",
-          "fala": "Chega mais petróleo do que se usa e todo o excedente vai para os tanques. O que aumenta?",
+          "fala": "Um país extrai mais petróleo. O consumo fica igual e os tanques começam a encher. Qual explicação combina com as pistas?",
           "acao": "Escolha uma resposta.",
           "opcoes": [
-            "O estoque",
-            "O tamanho do barril",
-            "A falta de óleo"
+            "A procura cresceu mais que a oferta",
+            "O excedente virou estoque",
+            "A falta de óleo obrigou a esvaziar os tanques"
           ],
-          "certa": 0,
-          "se_errar": "Pense no nome do óleo guardado.",
-          "descoberta": "Petróleo no tanque pode ser usado mais tarde.",
+          "certa": 1,
+          "se_errar": "O que entrou nos tanques ainda não foi usado.",
+          "descoberta": "O estoque cresceu porque o consumo não acompanhou a produção.",
           "fatos": [
             "guardar-oleo"
           ],
           "simulacao": {
-            "premissa": "No período ilustrado, o uso segue igual, chega mais óleo e há espaço para guardar a sobra."
+            "premissa": "O consumo fica igual e a produção cresce. Há espaço para guardar o excedente."
           },
           "mapa": {
             "lugar": "Estados Unidos",
-            "mostra": "Mapa mundial atual. Exemplo simulado.",
+            "mostra": "Tanques atuais em cenário simulado.",
             "foco": [
               "US",
               "SA"
@@ -416,7 +588,7 @@
           "opcoes": null,
           "certa": null,
           "se_errar": null,
-          "descoberta": "Se muitos ainda precisam comprar e chega menos óleo, a disputa pode elevar muito o preço, mesmo com pouca mudança no uso.",
+          "descoberta": "Se muitos ainda precisam comprar e chega menos óleo, a disputa pode elevar muito o preço, mesmo com pouca mudança no consumo.",
           "fatos": [
             "reacao-lenta"
           ],
@@ -444,16 +616,12 @@
               {
                 "rotulo": "Hoje",
                 "texto": "Não dá para trocar de motor de uma hora para outra.",
-                "acender": [
-                  "US"
-                ]
+                "acender": []
               },
               {
                 "rotulo": "Mais tarde",
                 "texto": "É possível mudar de veículo ou abrir novos poços.",
-                "acender": [
-                  "US"
-                ]
+                "acender": []
               }
             ]
           }
@@ -461,15 +629,16 @@
         {
           "tipo": "aconteceu",
           "quem": "rumo",
-          "fala": "No início de abril de 2026, passaram cerca de 3,8 milhões por dia. Se nada repõe a perda e a procura fica igual, o que é mais provável?",
+          "fala": "No início de abril, passaram cerca de 3,8 milhões de barris por dia. Se nada repõe a perda e a procura fica igual, o que tende a ocorrer?",
           "acao": "Escolha uma resposta.",
           "opcoes": [
-            "Queda do preço",
-            "Alta do preço"
+            "O preço cai com o menor volume",
+            "O preço sobe pela disputa pelo óleo",
+            "O preço fica igual porque a procura não mudou"
           ],
           "certa": 1,
-          "se_errar": "Pense na disputa de quem ainda precisa comprar.",
-          "descoberta": "Por essa passagem no mar circulam petróleo e derivados. Uma queda no fluxo pode pressionar o preço para cima.",
+          "se_errar": "Há a mesma necessidade e menos para repartir.",
+          "descoberta": "Com menos óleo chegando por mar, a disputa pode elevar o preço mesmo que o consumo demore a mudar.",
           "fatos": [
             "ormuz-fevereiro-2026",
             "ormuz-abril-2026",
@@ -477,10 +646,10 @@
           ],
           "simulacao": null,
           "quando": "2026",
-          "manchete": "Em fevereiro, mais de 20 milhões de barris por dia passaram pelo estreito de Ormuz.",
+          "manchete": "Ormuz é uma passagem no mar. Em fevereiro, passaram mais de 20 milhões de barris por dia.",
           "mapa": {
             "lugar": "Arábia Saudita",
-            "mostra": "Golfo Pérsico, fevereiro e início de abril de 2026. Passagem assinalada.",
+            "mostra": "Passagem marítima de Ormuz, 2026.",
             "foco": [
               "SA",
               "Ormuz"
@@ -508,102 +677,143 @@
           ],
           "simulacao": null,
           "mapa": {
-            "lugar": "Reino Unido",
-            "mostra": "Europa, 2026. Valores diários separados das médias anuais.",
+            "lugar": "Brasil",
+            "mostra": "Mundo, 2026. Valores diários separados das médias anuais.",
             "foco": [
-              "GB",
-              "NO"
+              "BR"
             ],
-            "nomes": [
-              "GB",
-              "NO"
-            ],
+            "nomes": [],
             "estados": [
               {
                 "rotulo": "27 de fevereiro",
                 "texto": "71,32 dólares por barril.",
-                "acender": [
-                  "GB"
-                ]
+                "acender": []
               },
               {
                 "rotulo": "6 de março",
                 "texto": "95,74 dólares por barril.",
-                "acender": [
-                  "GB"
-                ]
+                "acender": []
               }
+            ],
+            "caixa": [
+              -176,
+              -55,
+              176,
+              75
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "De 27 de fevereiro a 6 de março de 2026, o Brent foi de 71,32 a 95,74 dólares. O que podemos dizer sem outra informação?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "A alta mede o tamanho da falta",
+            "O consumo cresceu na mesma proporção",
+            "O preço subiu, mas falta medir quanto óleo deixou de chegar"
+          ],
+          "certa": 2,
+          "se_errar": "Dólares por barril medem preço ou quantidade disponível?",
+          "descoberta": "As datas confirmam a alta do barril. Para medir a falta, precisamos de volumes no mesmo período.",
+          "fatos": [
+            "brent-fevereiro-2026",
+            "brent-marco-2026",
+            "reacao-lenta"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Mapa mundial da época do episódio.",
+            "foco": [
+              "US",
+              "SA"
+            ],
+            "nomes": [
+              "US",
+              "SA"
+            ],
+            "caixa": [
+              -176,
+              -55,
+              176,
+              75
             ]
           }
         },
         {
           "tipo": "comparar",
           "quem": "rumo",
-          "fala": "Capacidade ociosa é produção extra que pode começar logo e se manter. Compare com o óleo já guardado.",
+          "fala": "Capacidade ociosa é produção extra que pode começar logo e se manter. Estoque é o óleo já guardado. Compare dois momentos de 2026.",
           "acao": "Alterne as duas abas.",
           "opcoes": null,
           "certa": null,
           "se_errar": null,
-          "descoberta": "A Líbia também tinha como extrair mais. Só a segunda saída aumenta a produção.",
+          "descoberta": "Campo vazio não significa zero. A tabela não cobre todos os produtores do mundo.",
           "fatos": [
             "folga-novembro",
+            "emirados-grupo",
             "guardar-oleo"
           ],
           "simulacao": null,
           "mapa": {
-            "lugar": "Cazaquistão",
-            "mostra": "Cazaquistão e Líbia, novembro de 2026. A retirada do tanque é um exemplo.",
+            "lugar": "Arábia Saudita",
+            "mostra": "Arábia Saudita e Emirados em 2026. Mostrar os dois países sem atribuir zero.",
             "foco": [
-              "KZ",
-              "LY"
+              "SA",
+              "AE"
             ],
             "nomes": [
-              "KZ",
-              "LY"
+              "SA",
+              "AE"
             ],
             "estados": [
               {
-                "rotulo": "Estoque",
-                "texto": "Usar óleo já extraído e guardado em tanques.",
-                "acender": []
+                "rotulo": "Início do ano",
+                "texto": "Arábia Saudita e Emirados Árabes Unidos tinham capacidade extra.",
+                "acender": [
+                  "SA",
+                  "AE"
+                ]
               },
               {
-                "rotulo": "Capacidade ociosa",
-                "texto": "Extrair mais. Em novembro de 2026 o Cazaquistão tinha essa possibilidade.",
-                "acender": [
-                  "LY",
-                  "KZ"
-                ]
+                "rotulo": "Novembro",
+                "texto": "Na tabela dos exportadores e parceiros, falta o número da Arábia Saudita. Os Emirados saíram do grupo em maio.",
+                "acender": []
               }
             ]
           }
         },
         {
-          "tipo": "aconteceu",
+          "tipo": "escolha",
           "quem": "rumo",
-          "fala": "Se o país usar essa capacidade ociosa, de onde virá o petróleo adicional?",
+          "fala": "Em novembro de 2026, a tabela mostra capacidade extra no Cazaquistão e na Líbia. Por que não dá para dizer que só eles podiam produzir mais?",
           "acao": "Escolha uma resposta.",
           "opcoes": [
-            "De um tanque já cheio",
-            "De nova produção"
+            "Há países fora da tabela e campos sem número",
+            "A tabela mede só o petróleo guardado",
+            "Países sem número já usaram toda a capacidade"
           ],
-          "certa": 1,
-          "se_errar": "Lembre qual saída exige retirar óleo do poço.",
-          "descoberta": "É a possibilidade de produzir mais. O óleo ainda precisa ser extraído.",
+          "certa": 0,
+          "se_errar": "O que a ausência dos Emirados e o campo saudita permitem concluir?",
+          "descoberta": "O grupo tinha 0,55 milhão de barris por dia de capacidade extra. O Cazaquistão tinha 0,31 milhão e a Líbia, 0,15 milhão.",
           "fatos": [
-            "folga-novembro"
+            "folga-novembro",
+            "emirados-grupo"
           ],
           "simulacao": null,
-          "quando": "Novembro de 2026",
-          "manchete": "O Cazaquistão podia extrair mais 310 mil barris por dia, segundo estimativa.",
           "mapa": {
             "lugar": "Cazaquistão",
-            "mostra": "Cazaquistão, novembro de 2026. Estimativa diária.",
+            "mostra": "Cazaquistão e Líbia, novembro de 2026. Exemplos da tabela, sem ranking mundial.",
             "foco": [
               "KZ",
               "LY"
             ],
             "nomes": [
+              "KZ",
+              "LY"
+            ],
+            "acender": [
               "KZ",
               "LY"
             ]
@@ -612,12 +822,12 @@
         {
           "tipo": "conclusao",
           "quem": "rumo",
-          "fala": "O uso continua igual. Complete o recado sobre como aliviar a falta.",
+          "fala": "O consumo continua igual. Complete as duas formas de aliviar a falta.",
           "acao": "Complete a frase.",
           "opcoes": [
             [
               "estoque",
-              "preço alto"
+              "petróleo ainda no poço"
             ],
             [
               "capacidade ociosa",
@@ -628,15 +838,15 @@
             0,
             0
           ],
-          "se_errar": "Separe o que já está no tanque do que ainda pode sair do poço.",
-          "descoberta": "Ter óleo guardado e poder extrair mais são formas diferentes de reagir.",
+          "se_errar": "Separe o petróleo disponível agora daquele que ainda pode ser produzido.",
+          "descoberta": "Uma medida usa petróleo já extraído. A outra aumenta o que sai dos poços.",
           "fatos": [
             "reacao-lenta",
-            "guardar-oleo",
-            "folga-novembro"
+            "folga-novembro",
+            "guardar-oleo"
           ],
           "simulacao": {
-            "premissa": "A quantidade procurada se mantém ao preço anterior e chega menos óleo. Sem reposição imediata, compradores disputam o que resta."
+            "premissa": "Há petróleo armazenado e produção adicional disponível em prazo curto."
           },
           "mapa": {
             "lugar": "Estados Unidos",
@@ -656,7 +866,7 @@
               75
             ]
           },
-          "frase": "Dá para usar o ___ ou produzir mais com a ___."
+          "frase": "Retirar óleo do ___ ou produzir mais com a ___."
         }
       ]
     },
@@ -668,30 +878,31 @@
         5
       ],
       "disciplina": "história",
-      "duracao_segundos": 84,
+      "duracao_segundos": 96,
       "telas": [
         {
           "tipo": "escolha",
           "quem": "rumo",
-          "fala": "A oferta encolheu e ainda é difícil mudar o consumo. Por que o preço pode disparar?",
+          "fala": "A produção não aumentou, mas o país conseguiu cobrir a falta por alguns dias com o que já tinha. O que mudou?",
           "acao": "Escolha uma resposta.",
           "opcoes": [
-            "Há disputa pelo óleo que resta",
-            "Todos podem mudar de motor hoje",
-            "Os barris ficaram menores"
+            "O estoque diminuiu",
+            "A capacidade ociosa virou produção",
+            "O estoque aumentou"
           ],
           "certa": 0,
-          "se_errar": "Pense em quem ainda precisa do mesmo combustível.",
-          "descoberta": "O tempo para reagir faz diferença.",
+          "se_errar": "Procure a saída que dispensa produzir mais.",
+          "descoberta": "Usar o que está guardado ajuda por um tempo. Uma alta duradoura permite outras respostas.",
           "fatos": [
-            "reacao-lenta"
+            "folga-novembro",
+            "guardar-oleo"
           ],
           "simulacao": {
-            "premissa": "A quantidade procurada se mantém ao preço anterior e chega menos óleo. Sem reposição imediata, compradores disputam o que resta."
+            "premissa": "Produção constante e estoque consumido durante uma interrupção temporária."
           },
           "mapa": {
             "lugar": "Estados Unidos",
-            "mostra": "Mapa mundial atual. Exemplo simulado.",
+            "mostra": "Tanque em desenho atual. Cenário simulado.",
             "foco": [
               "US",
               "SA"
@@ -716,7 +927,7 @@
           "opcoes": null,
           "certa": null,
           "se_errar": null,
-          "descoberta": "Menos uso e mais óleo à venda podem transformar falta em sobra. A queda não é automática.",
+          "descoberta": "Menor consumo e mais óleo à venda podem transformar falta em sobra. A queda não é automática.",
           "fatos": [
             "reacao-1986"
           ],
@@ -755,11 +966,12 @@
         {
           "tipo": "aconteceu",
           "quem": "rumo",
-          "fala": "Depois de anos de preço alto, havia mais óleo à venda. Com compras fracas, o que essa mudança favorecia?",
+          "fala": "Depois de anos de preço alto, havia mais óleo à venda. Com a procura fraca, o que essa mudança favorecia?",
           "acao": "Escolha uma resposta.",
           "opcoes": [
-            "Mais disputa entre compradores",
-            "Queda do preço"
+            "Maior disputa entre compradores",
+            "Queda do preço",
+            "Redução imediata da produção em todos os países"
           ],
           "certa": 1,
           "se_errar": "Compare a quantidade à venda com o que se queria comprar.",
@@ -769,7 +981,7 @@
             "preco-1986"
           ],
           "simulacao": null,
-          "quando": "1985 e 1986",
+          "quando": "1986",
           "manchete": "A Arábia Saudita voltou a produzir mais num período de procura fraca.",
           "mapa": {
             "lugar": "Arábia Saudita",
@@ -836,25 +1048,74 @@
           }
         },
         {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Na pandemia, o consumo mudou muito. Compare o tamanho da procura mundial de petróleo antes da pandemia com a queda em 2020.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "A procura caiu de repente. Se a produção demora a mudar, sobra petróleo. É uma situação diferente da pequena sobra de 2015.",
+          "fatos": [
+            "procura-2020",
+            "base-2019",
+            "guardar-oleo",
+            "sobra-2015"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Mundo, 2019 e 2020. Volume de partida e redução.",
+            "foco": [
+              "US",
+              "SA"
+            ],
+            "nomes": [
+              "US",
+              "SA"
+            ],
+            "caixa": [
+              -176,
+              -55,
+              176,
+              75
+            ],
+            "estados": [
+              {
+                "rotulo": "2019",
+                "texto": "Cerca de 97 milhões de barris por dia.",
+                "acender": []
+              },
+              {
+                "rotulo": "2020",
+                "texto": "A procura caiu 8,5 milhões de barris por dia, ou 8,8% em relação a 2019.",
+                "acender": []
+              }
+            ]
+          }
+        },
+        {
           "tipo": "aconteceu",
           "quem": "rumo",
-          "fala": "Na pandemia, o consumo mudou muito. Se a produção demora a cair, o que tende a acontecer com os estoques?",
+          "fala": "Com a procura em queda na pandemia, por que os países combinaram esse corte?",
           "acao": "Escolha uma resposta.",
           "opcoes": [
-            "Crescem",
-            "Esvaziam"
+            "Para aumentar o estoque que já crescia",
+            "Para reduzir a sobra e conter a queda do preço",
+            "Para repor o que faltava nos tanques"
           ],
-          "certa": 0,
-          "se_errar": "Se o uso cai primeiro, para onde vai o que continua chegando?",
-          "descoberta": "Em 2020, a procura caiu de repente. Também pode sobrar petróleo quando as compras recuam.",
+          "certa": 1,
+          "se_errar": "Considere o que acontece com a sobra se entra menos óleo.",
+          "descoberta": "Com menos petróleo à venda, pode sobrar menos. O número do acordo é uma meta, não a medição do corte realizado.",
           "fatos": [
+            "procura-abril",
             "procura-2020",
             "guardar-oleo"
           ],
           "simulacao": null,
           "mapa": {
             "lugar": "Estados Unidos",
-            "mostra": "Mundo em 2020. Queda em relação a 2019.",
+            "mostra": "Mapa mundial, abril de 2020. Corte combinado pelos produtores.",
             "foco": [
               "US",
               "SA"
@@ -870,13 +1131,13 @@
               75
             ]
           },
-          "quando": "2020",
-          "manchete": "A procura mundial caiu cerca de 8,5 milhões de barris por dia ante 2019."
+          "quando": "Abril de 2020",
+          "manchete": "Produtores combinaram cortar 9,7 milhões de barris por dia em relação à base acordada."
         },
         {
           "tipo": "comparar",
           "quem": "rumo",
-          "fala": "Compare o Brent na queda e na recuperação. São médias anuais em dólares por barril.",
+          "fala": "Veja o Brent em dólares da época por barril. A média caiu na pandemia e depois subiu.",
           "acao": "Alterne as duas abas.",
           "opcoes": null,
           "certa": null,
@@ -887,62 +1148,68 @@
           ],
           "simulacao": null,
           "mapa": {
-            "lugar": "Reino Unido",
-            "mostra": "Europa. Abas com as médias de 2019 a 2022.",
+            "lugar": "Brasil",
+            "mostra": "Mundo, médias de 2019 a 2022. Abas com os pares de anos.",
             "foco": [
-              "GB",
-              "NO"
+              "BR"
             ],
-            "nomes": [
-              "GB",
-              "NO"
-            ],
+            "nomes": [],
             "estados": [
               {
                 "rotulo": "2019 e 2020",
                 "texto": "De 64,30 para 41,96 dólares.",
-                "acender": [
-                  "GB"
-                ]
+                "acender": []
               },
               {
                 "rotulo": "2021 e 2022",
                 "texto": "De 70,86 para 100,93 dólares.",
-                "acender": [
-                  "GB"
-                ]
+                "acender": []
               }
+            ],
+            "caixa": [
+              -176,
+              -55,
+              176,
+              75
             ]
           }
         },
         {
           "tipo": "escolha",
           "quem": "rumo",
-          "fala": "O Brent caiu de 64,30 dólares em 2019 para 41,96 em 2020. Qual mudança vimos naquele período?",
+          "fala": "Em 2020, a procura caiu 8,8% e produtores combinaram um corte. O que o grupo fez de diferente na queda de 2014?",
           "acao": "Escolha uma resposta.",
           "opcoes": [
-            "A procura disparou",
-            "A procura encolheu",
-            "A produção parou no mundo inteiro"
+            "Os produtores cortaram na mesma proporção",
+            "Os produtores passaram a vender só o estoque",
+            "O grupo de produtores manteve a meta de produção"
           ],
-          "certa": 1,
-          "se_errar": "Compare as compras na pandemia com as do ano anterior.",
-          "descoberta": "Uma queda da procura pode empurrar o preço para baixo mesmo sem novos poços.",
+          "certa": 2,
+          "se_errar": "Lembre a escolha de 2014 quando começou a sobrar óleo.",
+          "descoberta": "Em 2014, o grupo manteve a meta. Em 2020, combinou uma redução para aliviar a sobra.",
           "fatos": [
             "brent-anual",
-            "procura-2020"
+            "procura-2020",
+            "sobra-2014",
+            "procura-abril"
           ],
           "simulacao": null,
           "mapa": {
-            "lugar": "Reino Unido",
-            "mostra": "Europa, 2019 e 2020. Par de médias anuais.",
+            "lugar": "Estados Unidos",
+            "mostra": "Mapa mundial, decisões de 2014 e de 2020.",
             "foco": [
-              "GB",
-              "NO"
+              "US",
+              "SA"
             ],
             "nomes": [
-              "GB",
-              "NO"
+              "US",
+              "SA"
+            ],
+            "caixa": [
+              -176,
+              -55,
+              176,
+              75
             ]
           }
         }
@@ -961,22 +1228,25 @@
         {
           "tipo": "escolha",
           "quem": "rumo",
-          "fala": "De 2014 a 2016, o Brent caiu de 98,97 para 43,64 dólares por barril. O preço sozinho revela toda a causa?",
+          "fala": "Imagine o Brasil vendendo a mesma quantidade de óleo. O barril caiu de 98,97 dólares em 2014 para 43,64 em 2016. O que dá para afirmar?",
           "acao": "Escolha uma resposta.",
           "opcoes": [
-            "Sim, só pode ter faltado óleo",
-            "Não, é preciso olhar oferta e procura"
+            "Recebe menos dólares",
+            "Recebe a mesma quantia por vender igual volume",
+            "O valor em reais cai na mesma proporção"
           ],
-          "certa": 1,
-          "se_errar": "Lembre as duas maneiras de sobrar petróleo.",
-          "descoberta": "É preciso separar o movimento do preço das suas causas e efeitos.",
+          "certa": 0,
+          "se_errar": "A quantidade ficou igual. Veja quanto entrou por barril na moeda da notícia.",
+          "descoberta": "Com o mesmo volume, entram menos dólares. Para saber quanto vale em reais, precisamos do preço do dólar.",
           "fatos": [
             "brent-anual"
           ],
-          "simulacao": null,
+          "simulacao": {
+            "premissa": "O Brasil vende a mesma quantidade de petróleo ao preço médio do Brent de cada ano."
+          },
           "mapa": {
             "lugar": "Brasil",
-            "mostra": "Brasil, de 2014 a 2016. Preço internacional em dólares por barril.",
+            "mostra": "Brasil, 2014 a 2016. Valores da época.",
             "foco": [
               "BR"
             ],
@@ -988,20 +1258,20 @@
         {
           "tipo": "comparar",
           "quem": "rumo",
-          "fala": "O poder público recebe pagamentos pela produção de petróleo e gás. Compare dois deles.",
+          "fala": "O Brasil recebe pagamentos pela produção de petróleo e gás. Compare duas formas de pagamento ao poder público.",
           "acao": "Alterne as duas abas.",
           "opcoes": null,
           "certa": null,
           "se_errar": null,
-          "descoberta": "Se só o preço usado na conta cai, o valor da mesma produção cai e os royalties também.",
+          "descoberta": "Se só o preço em reais cair, o mesmo volume vale menos e os royalties caem.",
           "fatos": [
             "royalties-base",
-            "especial-2014"
+            "pagamentos-br"
           ],
           "simulacao": null,
           "mapa": {
             "lugar": "Brasil",
-            "mostra": "Brasil. Explicação atual aplicada às contas de 2014 a 2016.",
+            "mostra": "Brasil. Regra de cálculo e pagamentos de 2014 a 2016.",
             "foco": [
               "BR"
             ],
@@ -1011,7 +1281,7 @@
             "estados": [
               {
                 "rotulo": "Royalties",
-                "texto": "Dependem do preço e da quantidade produzida.",
+                "texto": "Uma parcela do valor da produção. Depende do preço em reais e do volume produzido.",
                 "acender": [
                   "BR"
                 ]
@@ -1029,25 +1299,26 @@
         {
           "tipo": "escolha",
           "quem": "rumo",
-          "fala": "No Brasil, só o preço usado no cálculo caiu. A quantidade e a porcentagem ficaram iguais. O que ocorre com os royalties?",
+          "fala": "O barril ficou mais barato em dólares. Cada dólar passou a valer mais reais. Com produção igual, o que suaviza a queda dos royalties?",
           "acao": "Escolha uma resposta.",
           "opcoes": [
-            "Caem",
-            "Sobem",
-            "Ficam iguais"
+            "Receber menos dólares por barril",
+            "Trocar cada dólar por mais reais",
+            "Produzir o mesmo volume de óleo"
           ],
-          "certa": 0,
-          "se_errar": "O valor da produção depende também do preço.",
-          "descoberta": "Com o mesmo volume, o preço menor reduz a base do pagamento.",
+          "certa": 1,
+          "se_errar": "O que acontece quando se converte a mesma quantia em dólares para reais?",
+          "descoberta": "O dólar mais caro em reais pode compensar parte da queda do barril em dólares.",
           "fatos": [
-            "royalties-base"
+            "royalties-base",
+            "brent-anual"
           ],
           "simulacao": {
-            "premissa": "Mesma quantidade produzida e mesma porcentagem cobrada. Só cai o preço de referência em reais."
+            "premissa": "A cotação do barril em dólares cai. A produção e a regra de cobrança não mudam. O dólar sobe em reais."
           },
           "mapa": {
             "lugar": "Brasil",
-            "mostra": "Brasil atual. Exemplo simulado.",
+            "mostra": "Brasil. Exemplo simulado de conversão.",
             "foco": [
               "BR"
             ],
@@ -1059,24 +1330,22 @@
         {
           "tipo": "comparar",
           "quem": "rumo",
-          "fala": "Veja os valores distribuídos por ano no Brasil. Alterne as abas para comparar os pagamentos em bilhões de reais.",
+          "fala": "No Brasil, de 2014 a 2016, o Brent caiu 55,9% em dólares e os royalties caíram 36,2% em reais. O que mais mudou?",
           "acao": "Alterne as duas abas.",
           "opcoes": null,
           "certa": null,
           "se_errar": null,
-          "descoberta": "Os dois pagamentos diminuíram. Outros fatores, como a quantidade produzida, também entram na conta.",
+          "descoberta": "A alta do dólar e a produção maior podem amortecer a queda dos royalties. As médias não isolam cada efeito.",
           "fatos": [
-            "royalties-2014",
-            "royalties-2015",
-            "royalties-2016",
-            "especial-2014",
-            "especial-2015",
-            "especial-2016"
+            "dolar-br",
+            "producao-br",
+            "pagamentos-br",
+            "brent-anual"
           ],
           "simulacao": null,
           "mapa": {
             "lugar": "Brasil",
-            "mostra": "Brasil, de 2014 a 2016. Valores em reais da época.",
+            "mostra": "Brasil, 2014 a 2016. Valores da época.",
             "foco": [
               "BR"
             ],
@@ -1085,62 +1354,15 @@
             ],
             "estados": [
               {
-                "rotulo": "Royalties",
-                "texto": "2014 — 18,53. Em 2015, 13,86. Em 2016, 11,83.",
+                "rotulo": "Dólar em reais",
+                "texto": "2014 — 2,35. Em 2015, 3,34. Em 2016, 3,48.",
                 "acender": [
                   "BR"
                 ]
               },
               {
-                "rotulo": "Participação especial",
-                "texto": "2014 — 16,83. Em 2015, 11,41. Em 2016, 5,91.",
-                "acender": [
-                  "BR"
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "tipo": "comparar",
-          "quem": "rumo",
-          "fala": "Agora veja o prejuízo da Petrobras, em bilhões de reais. É outra conta, que também depende de mudanças no valor dos bens da empresa.",
-          "acao": "Alterne as duas abas.",
-          "opcoes": null,
-          "certa": null,
-          "se_errar": null,
-          "descoberta": "O prejuízo piorou e depois encolheu. Os pagamentos ao poder público caíram nas duas comparações.",
-          "fatos": [
-            "perdas-2015",
-            "perdas-2016",
-            "royalties-2014",
-            "royalties-2015",
-            "royalties-2016",
-            "especial-2014",
-            "especial-2015",
-            "especial-2016"
-          ],
-          "simulacao": null,
-          "mapa": {
-            "lugar": "Brasil",
-            "mostra": "Brasil, de 2014 a 2016. Valores em reais da época.",
-            "foco": [
-              "BR"
-            ],
-            "nomes": [
-              "BR"
-            ],
-            "estados": [
-              {
-                "rotulo": "2014 e 2015",
-                "texto": "O prejuízo aumentou de 21,59 para 34,84.",
-                "acender": [
-                  "BR"
-                ]
-              },
-              {
-                "rotulo": "2015 e 2016",
-                "texto": "O prejuízo diminuiu de 34,84 para 14,82.",
+                "rotulo": "Petróleo produzido",
+                "texto": "Em mil barris por dia, 2.341 em 2014, 2.525 em 2015 e 2.608 em 2016.",
                 "acender": [
                   "BR"
                 ]
@@ -1151,27 +1373,58 @@
         {
           "tipo": "escolha",
           "quem": "rumo",
-          "fala": "De 2015 para 2016, o prejuízo encolheu e os royalties caíram. Qual frase respeita os dados?",
+          "fala": "Os royalties passaram de 18,53 bilhões de reais em 2014 a 11,83 bilhões em 2016. Por que a queda pode diferir da do Brent em dólares?",
           "acao": "Escolha uma resposta.",
           "opcoes": [
-            "A Petrobras voltou a ter lucro",
-            "O preço do barril explica tudo",
-            "O prejuízo diminuiu, mas continuou existindo"
+            "Só o preço em dólares entra no cálculo",
+            "O preço em reais e a quantidade também mudaram",
+            "A alta do dólar reduziu o valor de cada dólar recebido"
           ],
-          "certa": 2,
-          "se_errar": "Prejuízo menor ainda é prejuízo.",
-          "descoberta": "O preço pesa nas contas. Ele sozinho não explica o resultado da Petrobras.",
+          "certa": 1,
+          "se_errar": "Compare a moeda usada no cálculo com a da notícia.",
+          "descoberta": "Em 2015, foram 13,86 bilhões de reais. A participação especial também caiu, de 16,83 em 2014 para 11,41 em 2015 e 5,91 bilhões em 2016.",
           "fatos": [
-            "perdas-2015",
-            "perdas-2016",
-            "royalties-2014",
-            "royalties-2015",
-            "royalties-2016"
+            "brent-anual",
+            "dolar-br",
+            "producao-br",
+            "pagamentos-br",
+            "royalties-base"
           ],
           "simulacao": null,
           "mapa": {
             "lugar": "Brasil",
-            "mostra": "Brasil, de 2014 a 2016. Valores em reais da época.",
+            "mostra": "Brasil, 2014 a 2016. Valores da época.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "De 2014 a 2016, o Brent caiu. O prejuízo da Petrobras foi de 21,59 a 34,84 e depois a 14,82 bilhões de reais. O que dá para dizer?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "O prejuízo seguiu o preço a cada ano",
+            "A sobra explica todo o prejuízo",
+            "O preço sozinho não explica a mudança do prejuízo"
+          ],
+          "certa": 2,
+          "se_errar": "Compare a direção das mudanças nos dois intervalos.",
+          "descoberta": "O preço caiu nos dois intervalos. O prejuízo cresceu em 2015 e diminuiu em 2016. Mudanças no valor dos bens também pesaram.",
+          "fatos": [
+            "perdas-2015",
+            "perdas-2016",
+            "sobra-2014",
+            "brent-anual"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Brasil, 2014 a 2016. Valores da época.",
             "foco": [
               "BR"
             ],
@@ -1184,13 +1437,13 @@
     }
   ],
   "cena": {
-    "objetivo": "Ajude Lia a explicar no boletim por que o preço mudou tanto.",
+    "objetivo": "Ajude Lia a explicar a alta do barril durante o atraso de um navio.",
     "aberturas": {
       "A": [
         {
           "tipo": "fala",
           "quem": "lia",
-          "fala": "Tenho que explicar uma alta no boletim do porto. Chegou menos petróleo, mas o país continua usando quase a mesma quantidade.",
+          "fala": "Um navio atrasou. Chegou menos petróleo e o consumo quase não mudou. Preciso explicar a alta do preço no boletim do porto.",
           "acao": "Continue a conversa.",
           "opcoes": null,
           "certa": null,
@@ -1201,7 +1454,7 @@
             "guardar-oleo"
           ],
           "simulacao": {
-            "premissa": "Lia monta um boletim fictício no porto. No primeiro momento chega menos óleo e o uso continua igual."
+            "premissa": "Um navio atrasou. Chegou menos óleo, o consumo quase não mudou e o preço disparou."
           },
           "mapa": {
             "lugar": "Brasil",
@@ -1217,7 +1470,7 @@
         {
           "tipo": "palpite",
           "quem": "rumo",
-          "fala": "Se o país usa quase o mesmo, aposto que o preço mal se mexe. Posso escrever isso?",
+          "fala": "Com o consumo quase igual, o preço devia mudar pouco. Posso dizer que a alta é um erro?",
           "acao": "Dê seu palpite.",
           "opcoes": [
             "Sim",
@@ -1230,7 +1483,7 @@
             "reacao-lenta"
           ],
           "simulacao": {
-            "premissa": "Lia monta um boletim fictício no porto. No primeiro momento chega menos óleo e o uso continua igual."
+            "premissa": "Um navio atrasou. Chegou menos óleo, o consumo quase não mudou e o preço disparou."
           },
           "mapa": {
             "lugar": "Brasil",
@@ -1246,24 +1499,25 @@
         {
           "tipo": "escolha",
           "quem": "lia",
-          "fala": "O uso quase não mudou e chegou menos óleo. Qual lado encolheu no primeiro momento?",
+          "fala": "Chegou menos óleo, o consumo mal mudou e o preço disparou. Qual manchete devo descartar por falta de prova?",
           "acao": "Escolha uma resposta.",
           "opcoes": [
-            "A oferta",
-            "A procura por combustível"
+            "Menos petróleo chegou ao país",
+            "O consumo disparou junto com o preço",
+            "O preço aumentou mesmo com consumo estável"
           ],
-          "certa": 0,
-          "se_errar": "Procure o lado que mostra quanto chega para venda.",
-          "descoberta": "Chegou menos petróleo para atender a uma necessidade parecida.",
+          "certa": 1,
+          "se_errar": "Separe a quantidade que chegou do quanto o país consumiu.",
+          "descoberta": "O boletim mostra uma queda da oferta. A alta do preço não prova que a procura disparou.",
           "fatos": [
             "reacao-lenta"
           ],
           "simulacao": {
-            "premissa": "Lia monta um boletim fictício no porto. No primeiro momento chega menos óleo e o uso continua igual."
+            "premissa": "Um navio atrasou. Chegou menos óleo, o consumo quase não mudou e o preço disparou."
           },
           "mapa": {
             "lugar": "Brasil",
-            "mostra": "Desenho atual do cais e do boletim de Lia.",
+            "mostra": "Desenho atual do porto. Lia compara o tanque com o boletim.",
             "foco": [
               "BR"
             ],
@@ -1279,24 +1533,26 @@
       {
         "tipo": "escolha",
         "quem": "rumo",
-        "fala": "Os veículos ainda precisam rodar e há menos óleo disponível. Em que direção vai a pressão sobre o preço?",
+        "fala": "O consumo ficou estável e a produção local também. Que pista mostraria que o país usou óleo guardado para compensar o atraso?",
         "acao": "Escolha uma resposta.",
         "opcoes": [
-          "Para baixo",
-          "Para cima"
+          "Tanques mais vazios",
+          "Mais petróleo saindo dos poços",
+          "Mais óleo parado nos tanques"
         ],
-        "certa": 1,
-        "se_errar": "Lembre a disputa por barris quando não dá para trocar de motor.",
-        "descoberta": "Muita gente ainda tenta comprar o que ficou mais escasso.",
+        "certa": 0,
+        "se_errar": "O que acontece com um tanque quando se retira óleo?",
+        "descoberta": "Se o estoque diminuiu, óleo guardado pode ter coberto parte da falta.",
         "fatos": [
-          "reacao-lenta"
+          "reacao-lenta",
+          "guardar-oleo"
         ],
         "simulacao": {
-          "premissa": "Lia monta um boletim fictício no porto. No primeiro momento chega menos óleo e o uso continua igual."
+          "premissa": "No exercício de Lia, chega menos petróleo ao país. O consumo demora a mudar e o preço sobe. Há óleo guardado e a produção extra leva tempo."
         },
         "mapa": {
           "lugar": "Brasil",
-          "mostra": "Desenho atual do cais e do boletim de Lia.",
+          "mostra": "Desenho atual do porto. Lia compara o tanque com o boletim.",
           "foco": [
             "BR"
           ],
@@ -1308,25 +1564,25 @@
       {
         "tipo": "escolha",
         "quem": "lia",
-        "fala": "O país tem petróleo guardado. Qual medida libera óleo sem esperar que um poço produza mais?",
+        "fala": "A equipe confirma que o nível dos tanques baixou. O próximo navio ainda vai demorar. Qual é o risco de repetir essa solução?",
         "acao": "Escolha uma resposta.",
         "opcoes": [
-          "Abrir um poço novo",
-          "Aumentar o consumo",
-          "Usar o estoque"
+          "O país pode ficar sem capacidade de extração",
+          "O consumo pode cair na proporção da retirada",
+          "O óleo guardado pode acabar antes da chegada"
         ],
         "certa": 2,
-        "se_errar": "Procure o óleo que já saiu do chão.",
-        "descoberta": "O estoque ajuda a ganhar tempo enquanto chega menos óleo.",
+        "se_errar": "Acompanhe o nível do tanque se só houver retiradas.",
+        "descoberta": "O estoque compra tempo, mas precisa ser reposto.",
         "fatos": [
           "guardar-oleo"
         ],
         "simulacao": {
-          "premissa": "Lia monta um boletim fictício no porto. No primeiro momento chega menos óleo e o uso continua igual."
+          "premissa": "No exercício de Lia, chega menos petróleo ao país. O consumo demora a mudar e o preço sobe. Há óleo guardado e a produção extra leva tempo."
         },
         "mapa": {
           "lugar": "Brasil",
-          "mostra": "Desenho atual do cais e do boletim de Lia.",
+          "mostra": "Desenho atual do porto. Lia compara o tanque com o boletim.",
           "foco": [
             "BR"
           ],
@@ -1338,24 +1594,25 @@
       {
         "tipo": "escolha",
         "quem": "rumo",
-        "fala": "Outro país consegue aumentar a produção logo e manter esse aumento. O que ele tem?",
+        "fala": "Os poços podem produzir mais em breve. Posso somar esse petróleo ao que já temos nos tanques?",
         "acao": "Escolha uma resposta.",
         "opcoes": [
-          "Capacidade ociosa",
-          "Somente óleo em tanques"
+          "Sim, a capacidade já conta como estoque",
+          "Ainda não, esse óleo precisa ser extraído",
+          "Sim, se o país já tiver decidido produzir"
         ],
-        "certa": 0,
-        "se_errar": "Desta vez é possível extrair mais.",
-        "descoberta": "Essa capacidade pode ajudar se o óleo adicional chegar a quem precisa.",
+        "certa": 1,
+        "se_errar": "Onde está o petróleo que ainda podemos extrair?",
+        "descoberta": "Capacidade ociosa permite aumentar a produção. O boletim precisa distinguir o que está disponível hoje.",
         "fatos": [
           "folga-novembro"
         ],
         "simulacao": {
-          "premissa": "Outro país consegue produzir mais em pouco tempo e sustentar o aumento."
+          "premissa": "No exercício de Lia, chega menos petróleo ao país. O consumo demora a mudar e o preço sobe. Há óleo guardado e a produção extra leva tempo."
         },
         "mapa": {
           "lugar": "Brasil",
-          "mostra": "Desenho atual do cais e do boletim de Lia.",
+          "mostra": "Desenho atual do porto. Lia compara o tanque com o boletim.",
           "foco": [
             "BR"
           ],
@@ -1365,114 +1622,72 @@
         }
       },
       {
-        "tipo": "comparar",
+        "tipo": "ordenar",
         "quem": "lia",
-        "fala": "Encontrei duas datas para o boletim. Compare o preço do barril de Brent em 2026.",
-        "acao": "Alterne as duas abas.",
-        "opcoes": null,
-        "certa": null,
-        "se_errar": null,
-        "descoberta": "O preço caiu entre as duas datas. Precisamos de mais pistas para explicar por quê.",
-        "fatos": [
-          "brent-abril-dezembro-2026"
-        ],
-        "simulacao": null,
-        "mapa": {
-          "lugar": "Reino Unido",
-          "mostra": "Europa, abril e dezembro de 2026. Duas datas, sem supor queda contínua.",
-          "foco": [
-            "GB",
-            "NO"
-          ],
-          "nomes": [
-            "GB",
-            "NO"
-          ],
-          "estados": [
-            {
-              "rotulo": "7 de abril",
-              "texto": "138,21 dólares.",
-              "acender": [
-                "GB"
-              ]
-            },
-            {
-              "rotulo": "15 de dezembro",
-              "texto": "83,33 dólares.",
-              "acender": [
-                "GB"
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "tipo": "escolha",
-        "quem": "rumo",
-        "fala": "Em 2026, o barril foi de 138,21 dólares em 7 de abril para 83,33 em 15 de dezembro. O que dá para escrever só com esses dados?",
-        "acao": "Escolha uma resposta.",
+        "fala": "O navio continua atrasado. Organize a resposta para atravessar a falta com o que temos hoje e o que virá depois.",
+        "acao": "Toque na ordem certa.",
         "opcoes": [
-          "O uso caiu pela metade",
-          "O preço caiu entre as datas",
-          "Todos os países abriram poços"
+          "Receber o petróleo extra dos poços",
+          "Confirmar a falta causada pelo atraso",
+          "Usar parte do óleo guardado enquanto a produção aumenta"
         ],
-        "certa": 1,
-        "se_errar": "Repare no que foi medido em dólares.",
-        "descoberta": "O boletim pode afirmar a queda, sem inventar a causa.",
+        "certa": [
+          1,
+          2,
+          0
+        ],
+        "se_errar": "Qual medida usa petróleo já disponível?",
+        "descoberta": "O país pode usar o estoque durante a espera pela produção extra.",
         "fatos": [
-          "brent-abril-dezembro-2026"
+          "reacao-lenta",
+          "guardar-oleo",
+          "folga-novembro"
         ],
-        "simulacao": null,
+        "simulacao": {
+          "premissa": "No exercício de Lia, chega menos petróleo ao país. O consumo demora a mudar e o preço sobe. Há óleo guardado e a produção extra leva tempo."
+        },
         "mapa": {
-          "lugar": "Reino Unido",
-          "mostra": "Europa, 2026. Rumo confere as datas.",
+          "lugar": "Brasil",
+          "mostra": "Desenho atual do porto. Lia compara o tanque com o boletim.",
           "foco": [
-            "GB",
-            "NO"
+            "BR"
           ],
           "nomes": [
-            "GB",
-            "NO"
+            "BR"
           ]
         }
       },
       {
         "tipo": "conclusao",
         "quem": "lia",
-        "fala": "Volte à falta no porto. Por que o preço despenca e dispara, se o consumo quase não muda?",
+        "fala": "Feche o boletim. Como o preço disparou se o consumo quase não mudou?",
         "acao": "Complete a frase.",
         "opcoes": [
           [
-            "leva tempo",
-            "é imediato"
+            "menos",
+            "mais"
           ],
           [
-            "subir",
-            "cair"
-          ],
-          [
-            "subir",
-            "cair"
+            "aumentou",
+            "diminuiu"
           ]
         ],
         "certa": [
           0,
-          0,
-          1
+          0
         ],
-        "se_errar": "Pense na disputa pelo último barril e no desconto para vender a sobra.",
-        "descoberta": "Quem usa e quem produz precisam de tempo. Uma diferença pequena pode mexer muito no preço.",
+        "se_errar": "Pense na disputa pela quantidade menor que chegou.",
+        "descoberta": "A procura demorou a mudar. Uma pequena falta pode provocar uma grande alta, assim como uma pequena sobra pode provocar uma grande queda.",
         "fatos": [
-          "reacao-lenta",
-          "guardar-oleo"
+          "reacao-lenta"
         ],
         "simulacao": {
-          "premissa": "Lia monta um boletim fictício no porto. No primeiro momento chega menos óleo e o uso continua igual."
+          "premissa": "No exercício de Lia, chega menos petróleo ao país. O consumo demora a mudar e o preço sobe. Há óleo guardado e a produção extra leva tempo."
         },
-        "frase": "Ajustar o uso ___. Se falta óleo, o preço pode ___. Se sobra, pode ___.",
+        "frase": "Chegou ___ petróleo. A disputa pelo que restou ___.",
         "mapa": {
           "lugar": "Brasil",
-          "mostra": "Cais atual. Lia termina o boletim.",
+          "mostra": "Lia e Rumo conferem a manchete no cais atual.",
           "foco": [
             "BR"
           ],
@@ -1484,32 +1699,32 @@
       {
         "tipo": "escolha",
         "quem": "lia",
-        "fala": "Agora chega o mesmo volume a outro país, mas o uso cai. Há espaço nos tanques. O que pode acontecer?",
+        "fala": "O atraso também afeta um país vizinho. Lá não há estoque, mas os poços podem produzir mais logo. O que pode aliviar a falta?",
         "acao": "Escolha uma resposta.",
         "opcoes": [
-          "Estoque cresce e preço tende a cair",
-          "Estoque encolhe e preço tende a subir"
+          "Cortar a produção para defender o preço",
+          "Esperar que o consumo caia imediatamente",
+          "Ativar a capacidade ociosa"
         ],
-        "certa": 0,
-        "se_errar": "Compare o que chega com a quantidade menor que sai.",
-        "descoberta": "Pode sobrar aqui e faltar em outro lugar. A seguir, veja quem tem petróleo e quem precisa trazê-lo de longe.",
+        "certa": 2,
+        "se_errar": "Qual medida amplia a oferta sem depender de óleo guardado?",
+        "descoberta": "Produzir mais pode aliviar a falta. A seguir, vamos localizar os países que têm petróleo e os que precisam trazê-lo de longe.",
         "fatos": [
           "reacao-lenta",
+          "folga-novembro",
           "guardar-oleo"
         ],
         "simulacao": {
-          "premissa": "Em outro país continua chegando o mesmo volume e o consumo diminui. Há espaço para guardar a sobra."
+          "premissa": "O mesmo navio atrasado atende também o vizinho. O vizinho não tem estoque, mas pode ampliar a produção em breve."
         },
         "mapa": {
           "lugar": "Brasil",
-          "mostra": "Novo cenário ilustrativo, mapa mundial atual.",
+          "mostra": "Mapa atual ilustrativo. O mesmo navio atende países vizinhos.",
           "foco": [
-            "BR",
-            "US"
+            "BR"
           ],
           "nomes": [
-            "BR",
-            "US"
+            "BR"
           ],
           "caixa": [
             -176,
