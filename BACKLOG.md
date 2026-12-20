@@ -55,17 +55,7 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-106 · Tocador: gráfico de linha e gráfico de partes
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
-Pedido do dono em 2026-12-20 ("Passa pro Opus", à pergunta "passo ao Opus a tela de gráfico e de número grande do tocador?"). O número grande sobre o mapa o tocador já tem (campo `numero`); o que falta é gráfico. Os roteiros das unidades 1 e 2 (C-49 e C-50) precisam de dois: o barril que se divide em produtos e a linha do preço ao longo dos anos. Fica em `atlas/lab/`. A tela ganha um campo opcional `grafico`, desenhado em canvas (o Samsung Internet repinta SVG), no lugar do mapa ou por cima dele.
-- [ ] Gráfico de linha: série de ano e valor, com unidade, título curto, até três pontos destacados com rótulo, e fonte com ano.
-- [ ] Gráfico de partes: um todo dividido em até seis partes com nome e valor, com unidade e fonte com ano.
-- [ ] O gráfico pode entrar antes ou depois da resposta (como a foto) e, na linha, a pessoa pode responder tocando num ponto da série.
-- [ ] Leitor de tela recebe os mesmos números em texto; movimento reduzido desenha sem animação.
-- [ ] Cores das paletas já usadas no tocador; legível em 375 px, sem rolagem horizontal; nenhum texto escuro em SVG.
-- [ ] `validar-unidade.mjs` confere o campo novo; `LEIAME.md` do tocador documenta; a versão (`?v=`) muda.
-- [ ] Unidade de amostra com um gráfico de cada tipo, só com números conferidos na fonte (preço médio anual do Brent, EIA, 2010 a 2025; rendimento do refino nos EUA, EIA, 2025), e cartão no índice do laboratório.
-- [ ] As unidades que já existem tocam como antes; 375 px e 1280 px; console sem erros; `check-data` passa.
+_(nenhum item: o que vem a seguir são as unidades 1 a 3 da trilha do petróleo, que entram aqui quando os roteiros corrigidos estiverem na main)_
 
 ## Bloqueadas
 
@@ -200,6 +190,23 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-106 · Tocador: gráfico de linha e gráfico de partes
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+- **Feito por:** Opus 5.5 (sessão própria, a pedido do dono); revisão Sonnet 5.5 (`revisor`); conferência no navegador pela Fable 5.2 (orquestradora). PR 140 mesclado em 2026-12-20 (só mexe em `atlas/lab/`).
+Pedido do dono em 2026-12-20 ("Passa pro Opus", à pergunta "passo ao Opus a tela de gráfico e de número grande do tocador?"). O número grande sobre o mapa o tocador já tem (campo `numero`); o que falta é gráfico. Os roteiros das unidades 1 e 2 (C-49 e C-50) precisam de dois: o barril que se divide em produtos e a linha do preço ao longo dos anos. Fica em `atlas/lab/`. A tela ganha um campo opcional `grafico`, desenhado em canvas (o Samsung Internet repinta SVG), no lugar do mapa ou por cima dele.
+- [x] Gráfico de linha: série de ano e valor, com unidade, título curto, até três pontos destacados com rótulo, e fonte com ano.
+- [x] Gráfico de partes: um todo dividido em até seis partes com nome e valor, com unidade e fonte com ano.
+- [x] O gráfico pode entrar antes ou depois da resposta (como a foto) e, na linha, a pessoa pode responder tocando num ponto da série.
+- [x] Leitor de tela recebe os mesmos números em texto; movimento reduzido desenha sem animação.
+- [x] Cores das paletas já usadas no tocador; legível em 375 px, sem rolagem horizontal; nenhum texto escuro em SVG.
+- [x] `validar-unidade.mjs` confere o campo novo; `LEIAME.md` do tocador documenta; a versão (`?v=`) muda.
+- [x] Unidade de amostra com um gráfico de cada tipo, só com números conferidos na fonte (preço médio anual do Brent, EIA, 2010 a 2025; rendimento do refino nos EUA, EIA, 2025), e cartão no índice do laboratório.
+- [x] As unidades que já existem tocam como antes; 375 px e 1280 px; console sem erros; `check-data` passa.
+- [ ] Cores certas no Samsung Internet com tema escuro: falta o dono abrir no aparelho (versão 2026-12-20a).
+- Não testado: leitor de tela real, celular de 320 px no aparelho. Na conferência da orquestradora a amostra foi jogada com um erro de propósito até a tela errada voltar; o placar final foi visto só pela sessão que implementou.
+- **Como testar:** laboratório, cartão "Tocador com gráficos", ou `lab/unidade/?u=amostra-graficos&parte=l1`.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/140
 
 ### A-98 · Piloto: lição curta e abertura da cena de Ormuz
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
