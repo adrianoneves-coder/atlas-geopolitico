@@ -59,17 +59,7 @@ _(nenhum item: o que vem a seguir são as unidades 1 a 3 da trilha do petróleo,
 
 ## Bloqueadas
 
-### A-98 · Piloto: lição curta e abertura da cena de Ormuz
-- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
-- **Bloqueada:** A lição 1 está publicada (PR 135), mas você decidiu em 2026-12-19 que a trilha não abre por Ormuz e que primeiro vêm as unidades 1 a 3. O que falta deste item (a abertura da cena de Ormuz, o número grande e o gráfico) fica para a unidade 4, ou você ainda quer jogar a abertura da cena antes?
-O que o dono joga no momento 3 do plano: uma lição curta de 90 segundos e a abertura da cena, 45 segundos, com o roteiro que ele aprovou no momento 1 e a arte da Lia que ele escolheu no momento 2. Fica em `atlas/lab/`.
-- [x] Depende de A-97 na main (PR 115 mesclado em 2026-12-16).
-- [x] Depende de C-41 na main, com o roteiro aprovado pelo dono (momento 1): PR 119 mesclado em 2026-12-18.
-- [ ] A arte da Lia e as expressões do Rumo escolhidas pelo dono estão na main (C-47 entregou os três traços e o dono escolheu o traço 1 em 2026-12-18: "Aprova, traço 1"; a arte final é a C-48). A arte final chegou no PR 133 (C-48), revisada pela orquestradora, e espera o dono; o tocador já usa a arte da Lia quando os arquivos existirem (PR 135).
-- [ ] O plano visual da C-46, com as imagens que o dono escolher, está na main: a lição não pode ser só mapa (retorno de 2026-12-18). O plano entrou na main em 2026-12-18 (PR 127). O dono autorizou o download ("Pode baixar") e as sete imagens de nota mais alta entraram em `atlas/lab/unidade/img/` (A-104, PR 129), e o tocador já sabe mostrá-las (A-105, PR 130, amostra em `?u=ormuz-fotos&parte=fotos`). A lição 1 está montada na ordem do roteiro, com as três fotos dela (PR 135, mesclado em 2026-12-18, pedido do dono: "Monta a lição 1"; `?u=ormuz-brasil&parte=l1`). Faltam o número grande da tela 4 e o gráfico da tela 7, que o tocador ainda não desenha.
-- [ ] A lição e a abertura da cena seguem o roteiro aprovado, tela por tela. Lição 1 feita (PR 135: oito telas iguais às do roteiro, conferidas por script; implementação Opus 5.5, revisão Sonnet 5.5). Falta a abertura da cena.
-- [ ] Som de acerto e de erro, com botão de silenciar.
-- [ ] Funciona em 375 px e em 1280 px, com o console sem erros.
+_(nenhum item)_
 
 ## Com o Codex
 
@@ -119,6 +109,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 ## Ideias
 
+- **Trilha do petróleo: Ormuz como unidade 4** (decisão do dono em 2026-12-20: "ormuz fica para unidade 4, tem coisas ali que vamos precisar ajustar, mas eu curti muito as animações"). O que já existe: o roteiro de 54 telas (C-41) e a lição 1 publicada (A-98, PR 135). O que falta e vem da A-98: a abertura da cena, o número grande da tela 4 e o gráfico da tela 7, que o tocador ainda não desenha. O que ajustar o dono ainda não disse; perguntar quando as unidades 1 a 3 estiverem jogáveis. O roteiro terá de ser revisto para a pessoa chegar sabendo o que as unidades 1 a 3 ensinam.
 - **Laboratório: levar um movimento dos protótipos para o tocador** (C-42, 2026-12-17). O Codex e a orquestradora sugerem começar pela fila de navios: o tocador aceitaria, numa rota, a posição da passagem e um estado aberto ou fechado, e mostraria a fila ao fechar. O dono testou no Android em 2026-12-18: gostou das animações no computador, mas no Samsung Internet elas saíam com as cores erradas por serem SVG, o que a A-103 trocou por canvas. Falta ele confirmar no aparelho e dizer quais movimentos quer no tocador. Porte M.
 - **Laboratório: nome de mar não pode cair em terra** (visto na A-100, 2026-12-16). Na tela do estreito fechado, a rota ocupa a água e a colocação empurra "Golfo Pérsico" para cima do litoral da Arábia Saudita. Com o contorno detalhado isso aparece mais. Rótulo do tipo `mar` deveria ficar centrado no ponto ou sumir, em vez de ser deslocado. Porte P.
 - **Retorno do dono depois de jogar no celular, com a missão modelo já no ar** (chat, 2026-12-16; os três prints são da missão 2 da trilha, no formato antigo). O que ele disse: escolher as rotas é ruim ("n sei se isso é divertido"), embora ver as rotas no mapa seja interessante; "achei as perguntas muito idiotas" (exemplo dele: qual país produz mais petróleo entre 22 opções); muito texto, e quem fala deveria ser personagem do jogo, talvez com mais personagens; falta uma tela inicial para escolher entre trilha e país do dia; "só texto e o mapa ali atrás" não serve, faltam estímulos visuais e motion design moderno; falta um fio de ensino ("eu só recebia um monte de informação aleatória, poucas inferências"); a referência é o Duolingo ("gameficação insana"); a orquestradora pede poucos insumos a ele (livros, referências) e usa pouco o Codex, que poderia gerar personagens e melhorar as animações. Pedido dele: repensar e levantar possibilidades antes de continuar.
@@ -199,6 +190,20 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-98 · Piloto: lição curta e abertura da cena de Ormuz
+- **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
+- **Feito por:** Opus 5.5 (`dev-m`) na lição 1, com correção da Fable 5.2 (orquestradora); revisão Sonnet 5.5 (`revisor`). PR 135 mesclado em 2026-12-18 (só mexe em `atlas/lab/`).
+- **Encerrado em parte, por decisão do dono (2026-12-20).** À pergunta sobre o que falta deste item, respondeu: "ormuz fica para unidade 4, tem coisas ali que vamos precisar ajustar, mas eu curti muito as animações etc... estamos evoluindo". A lição 1 fica publicada como está. A abertura da cena, o número grande da tela 4 e o gráfico da tela 7 não foram feitos e passam para a unidade 4 (ver "Ideias").
+O que o dono joga no momento 3 do plano: uma lição curta de 90 segundos e a abertura da cena, 45 segundos, com o roteiro que ele aprovou no momento 1 e a arte da Lia que ele escolheu no momento 2. Fica em `atlas/lab/`.
+- [x] Depende de A-97 na main (PR 115 mesclado em 2026-12-16).
+- [x] Depende de C-41 na main, com o roteiro aprovado pelo dono (momento 1): PR 119 mesclado em 2026-12-18.
+- [x] A arte da Lia e as expressões do Rumo escolhidas pelo dono estão na main (C-47 entregou os três traços e o dono escolheu o traço 1 em 2026-12-18: "Aprova, traço 1"; a arte final é a C-48). A arte final entrou na main em 2026-12-20 (PR 133, C-48, aprovado pelo dono: "Aprova o 133") e a Lia aparece desenhada na lição publicada; o tocador já usa a arte da Lia quando os arquivos existirem (PR 135).
+- [x] O plano visual da C-46, com as imagens que o dono escolher, está na main: a lição não pode ser só mapa (retorno de 2026-12-18). O plano entrou na main em 2026-12-18 (PR 127). O dono autorizou o download ("Pode baixar") e as sete imagens de nota mais alta entraram em `atlas/lab/unidade/img/` (A-104, PR 129), e o tocador já sabe mostrá-las (A-105, PR 130, amostra em `?u=ormuz-fotos&parte=fotos`). A lição 1 está montada na ordem do roteiro, com as três fotos dela (PR 135, mesclado em 2026-12-18, pedido do dono: "Monta a lição 1"; `?u=ormuz-brasil&parte=l1`). Faltam o número grande da tela 4 e o gráfico da tela 7, que o tocador ainda não desenha.
+- [ ] A lição e a abertura da cena seguem o roteiro aprovado, tela por tela. Lição 1 feita (PR 135: oito telas iguais às do roteiro, conferidas por script; implementação Opus 5.5, revisão Sonnet 5.5). A abertura da cena não foi feita: passou para a unidade 4.
+- [x] Som de acerto e de erro, com botão de silenciar. Vale para a lição 1.
+- [x] Funciona em 375 px e em 1280 px, com o console sem erros. Vale para a lição 1 (PR 135) e para a Lia com a arte final, conferida no site publicado em 375 px em 2026-12-20.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/135
 
 ### A-105 · Tocador: fotos reais com legenda e crédito
 - **Porte:** M · **Modelo:** Opus 5.5 · **Meta:** Jogo 2
