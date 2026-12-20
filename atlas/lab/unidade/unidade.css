@@ -303,8 +303,47 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 .grafico-fonte:hover { color: var(--text); }
 /* a tabela para o leitor de tela fica no canto de cima, fora da vista (no pé, ela empurraria o palco) */
 .mapa-grafico > .so-leitor { top: 0; left: 0; }
-/* o ano ao lado do ponto tocável do gráfico não recebe toque: perto do vizinho, o toque vai para o ponto de baixo */
-.grafico-alvo .mapa-alvo-rotulo { pointer-events: none; }
+/* o ano do ponto tocável do gráfico: só no ponto escolhido e nos marcados depois de conferir (os anos dos pontos ficam
+   no eixo), embaixo ou em cima do ponto, para não cobrir a linha (grafico.js escolhe o lado e o --rotulo-dx que o traz
+   para dentro perto da borda). Não recebe toque: perto do vizinho, o toque vai para o ponto de baixo */
+.grafico-alvo .mapa-alvo-rotulo {
+  display: none;
+  pointer-events: none;
+  left: 50%;
+  transform: translateX(calc(-50% + var(--rotulo-dx, 0px)));
+}
+.grafico-alvo.rotulo-abaixo .mapa-alvo-rotulo { top: calc(100% - 4px); }
+.grafico-alvo.rotulo-acima .mapa-alvo-rotulo { top: auto; bottom: calc(100% - 4px); }
+.grafico-alvo[aria-pressed="true"] .mapa-alvo-rotulo,
+.grafico-alvo.certo .mapa-alvo-rotulo,
+.grafico-alvo.errado .mapa-alvo-rotulo { display: block; }
+.grafico-alvo[aria-pressed="true"]:not(.certo):not(.errado) .mapa-alvo-rotulo { color: var(--foco); }
+
+/* botões do palco depois da resposta: "Rever" e a troca entre o mapa e a foto (ou o gráfico), no alto do mapa, à
+   direita, por cima da foto e do gráfico. Ficam no lugar desde o começo da tela, invisíveis (os nomes do mapa já são
+   colocados fora deles), e aparecem quando o movimento do mapa termina. Cor escura só em fundo, como "Fonte" */
+.mapa-controles.controles-palco { left: auto; display: flex; gap: 6px; justify-content: flex-end; pointer-events: none; }
+.palco-botao {
+  min-height: var(--alvo);
+  padding: 0 14px;
+  background: rgba(5, 7, 12, 0.88);
+  border: 1px solid var(--contorno);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.palco-botao:hover { border-color: var(--accent); }
+.palco-botao.esperando { visibility: hidden; }
+.palco-botao[aria-disabled="true"] { color: var(--muted); border-color: var(--hair); cursor: default; }
+.palco-botao-icone { margin-right: 6px; font-weight: 700; }
+/* "Ver a foto" e "Ver o gráfico": a borda e a letra azuis e um pulso curto ao aparecer chamam a pessoa */
+.palco-botao.chama { border-color: var(--accent); color: var(--accent); }
+.palco-botao.chama.chegou { animation: pulso 1.6s ease-in-out 3; }
+/* com os botões no alto, o título do gráfico deixa livre a largura deles */
+.palco-mapa .grafico-cabeca { padding-right: var(--controles-largura, 12px); }
 
 /* ------------------------------------------------------------ caixas provisórias */
 .caixa-cinza {

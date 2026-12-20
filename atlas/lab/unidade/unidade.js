@@ -14,12 +14,15 @@
  * (.app[data-mapa="baixo"], no CSS); as outras, mais alto. O mapa se reenquadra quando a altura muda.
  *
  * Fotos: tela com "imagem" (id de img/creditos.json) mostra a foto num canvas por cima do mapa, com legenda e crédito;
- * "antes" cobre o mapa até a resposta, "depois" entra depois dela (ver "fotos", abaixo, e LEIAME.md). Sem
- * creditos.json, sem a ficha ou sem o arquivo, a tela toca só com o mapa.
+ * "antes" cobre o mapa até a resposta, "depois" entra quando a pessoa pede, depois dela (ver "fotos", abaixo, e
+ * LEIAME.md). Sem creditos.json, sem a ficha ou sem o arquivo, a tela toca só com o mapa.
  *
  * Gráficos: tela com "grafico" (linha ou partes) desenha o gráfico num canvas que cobre o palco do mapa (grafico.js);
- * "antes" fica a tela toda (o mapa nem aparece), "depois" entra depois da resposta certa, como a foto. Na tela
- * "tocar-no-mapa" com gráfico de linha, a pessoa toca num ponto da série (ver "gráficos", abaixo, e LEIAME.md).
+ * "antes" fica a tela toda (o mapa nem aparece), "depois" entra, como a foto, quando a pessoa pede, depois da resposta
+ * certa. Na tela "tocar-no-mapa" com gráfico de linha, a pessoa toca num ponto da série (ver "gráficos", abaixo).
+ *
+ * Botões do palco: depois da resposta, no alto do mapa, "Rever a rota" (o movimento do mapa toca de novo) e a troca
+ * entre o mapa e a foto ou o gráfico (ver "botões do palco", abaixo, e LEIAME.md).
  *
  * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), grafico.js (LabGrafico), som.js (LabSom) e topojson-client (window.topojson). Sem o
  * mapa (contorno que não carrega, script que falha), o tocador segue sem países, com um aviso discreto.
@@ -107,6 +110,7 @@
     prepararBase();
     prepararFoto();
     prepararGrafico();
+    prepararControles();
     addEventListener('popstate', rotear);
     $('sair').addEventListener('click', () => ir(null));
     prepararFolha();
@@ -228,6 +232,7 @@
   function limparMapaExtras() {
     tirarFoto();
     tirarGrafico();
+    tirarControles();
     mapa.reservar(0, 40);
     $('mapa-fichas').replaceChildren();
     $('mapa-controles').replaceChildren();
@@ -387,6 +392,8 @@
     // "antes" cobre o palco já, no mesmo passo em que o mapa da tela é montado (o mapa não aparece antes da foto)
     if (fotoInfo) comecarFoto(fotoInfo);
     if (graficoInfo) comecarGrafico(graficoInfo);
+    // os botões do palco entram já, invisíveis: o mapa coloca os nomes fora do lugar deles
+    if (tocaDeVerdade) montarControles(tela, fotoInfo, graficoInfo);
 
     const tipo = tela.tipo;
     const desenho = TIPOS[tipo];
@@ -628,8 +635,9 @@
     ui.respondida = true;
     const r = sessao.registrar(certo);
     // "depois" só com a resposta certa à vista: quem errou e ainda vai rever a tela não vê a foto
-    fotoNaResposta(certo || r.mostrarCerta);
+    fotoNaResposta();
     graficoNaResposta(certo || r.mostrarCerta);
+    controlesNaResposta(certo || r.mostrarCerta);
     if (certo) {
       trocarPose(t.tipo === 'conclusao' ? 'comemora' : 'certo', 'pula');
       window.LabSom.tocar('certo');
@@ -867,8 +875,9 @@
         window.LabSom.tocar(acertou ? 'certo' : 'revela');
         retorno('info', acertou ? 'Bom palpite!' : `A resposta: ${tela.opcoes[tela.certa]}`, tela.descoberta, acertou ? null : 'Palpite não conta como erro.');
         const fimDoMapa = mostrarDepois(tela);
-        fotoNaResposta(true, fimDoMapa);
-        graficoNaResposta(true, fimDoMapa);
+        fotoNaResposta();
+        graficoNaResposta(true);
+        controlesNaResposta(true, fimDoMapa);   // "Rever" e a troca aparecem quando o movimento do mapa termina
         principal('Continuar', seguir);
       }, true);
     },
@@ -1029,8 +1038,9 @@
         window.LabSom.tocar('revela');
         const minha = geracao;
         const fim = mostrarDepois(tela);
-        fotoNaResposta(true, fim);   // "antes" sai já; "depois" espera o movimento do mapa terminar
-        graficoNaResposta(true, fim);
+        fotoNaResposta();   // "antes" sai já
+        graficoNaResposta(true);
+        controlesNaResposta(true, fim);   // "Rever" e a troca aparecem quando o movimento do mapa termina
         fim.then(() => {
           if (minha !== geracao) return;
           retorno('info', 'Descoberta', tela.descoberta);
@@ -1109,15 +1119,15 @@
    * da foto, em HTML: a legenda e o botão do crédito (cor escura só em fundo). O selo "simulação" e "Fonte" continuam
    * por cima de tudo, no canto de baixo; a linha do crédito reserva a largura deles.
    *   "antes": o palco fica escuro desde o começo da tela, a foto aparece quando a imagem chega e sai na resposta.
-   *   "depois": a foto entra FOTO_ESPERA ms depois da resposta (na animação, depois que o movimento do mapa termina),
-   *             e só com a resposta certa à vista.
+   *            Depois, o botão "Ver a foto" do palco a traz de volta.
+   *   "depois": a foto não entra sozinha: depois da resposta (na animação, depois que o movimento do mapa termina), e
+   *             só com a resposta certa à vista, o palco ganha o botão "Ver a foto" (ver "botões do palco").
    * Enquanto a foto cobre o mapa, o mapa sai da leitura do leitor de tela (a descrição pode entregar a resposta). */
-  const FOTO_ESPERA = 1500;    // "depois": tempo para ver o que o mapa revelou antes de a foto entrar
   const FOTO_ESMAECER = 300;   // entrada e saída (o CSS usa o mesmo tempo)
   const reduzirMovimento = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const imagens = new Map();   // id -> { ficha, img, estado: 'carregando' | 'ok' | 'falhou', avisar: [] }
   let camadaFoto = null;       // { el, canvas, legenda, credito, aviso }
-  let foto = null;             // a foto da tela em andamento: { id, quando, foco, zoom, im, estado, timers }
+  let foto = null;             // a foto da tela em andamento: { id, quando, foco, zoom, im, estado: 'espera' | 'cobrindo' | 'fora', timers }
 
   function carregarFoto(id) {
     if (imagens.has(id)) return imagens.get(id);
@@ -1253,28 +1263,24 @@
     $('mapa').removeAttribute('aria-hidden');
     c.el.classList.add('apagada');
     fo.timers.push(setTimeout(() => {
-      if (foto !== fo) return;
+      if (foto !== fo || fo.estado !== 'fora') return;   // a pessoa trouxe a foto de volta no meio da saída
       c.el.hidden = true;
       c.el.className = 'mapa-foto';
     }, reduzirMovimento() ? 0 : FOTO_ESMAECER));
   }
 
-  // a pessoa respondeu (ou tocou o botão da animação). "antes" sai já. "depois" entra se a resposta certa está à vista,
-  // FOTO_ESPERA ms depois de "fimDoMapa" (a promessa do movimento do mapa, quando há um), e é anunciada em "status".
-  function fotoNaResposta(certaAVista, fimDoMapa) {
+  // a pessoa respondeu (ou tocou o botão da animação): "antes" sai já. "depois" fica esperando a pessoa pedir (o botão
+  // "Ver a foto" aparece com os outros do palco, em controlesNaResposta)
+  function fotoNaResposta() {
     const fo = foto;
-    if (!fo || fo.estado !== 'espera' && fo.estado !== 'cobrindo') return;
-    if (fo.quando === 'antes') { descobrir(fo); return; }
-    if (!certaAVista) return;
-    fo.estado = 'aguardando';
-    Promise.resolve(fimDoMapa).catch(() => {}).then(() => {
-      if (foto !== fo) return;
-      fo.timers.push(setTimeout(() => quandoCarregar(fo.im, () => {
-        if (foto !== fo || fo.im.estado !== 'ok') return;
-        cobrir(fo, true);
-        camadaFoto.aviso.textContent = `Foto: ${fo.im.ficha.legenda || ''}`;
-      }), FOTO_ESPERA));
-    });
+    if (fo && fo.quando === 'antes' && fo.estado === 'cobrindo') descobrir(fo);
+  }
+  // a pessoa pediu a foto (botão do palco): entra esmaecendo e é anunciada em "status"
+  function trazerFoto() {
+    const fo = foto;
+    if (!fo || fo.estado === 'cobrindo' || fo.im.estado !== 'ok') return;
+    cobrir(fo, true);
+    camadaFoto.aviso.textContent = `Foto: ${fo.im.ficha.legenda || ''}`;
   }
 
   function abrirFolhaFoto(ficha, origem) {
@@ -1309,11 +1315,12 @@
    *   "antes": aparece com a tela e fica até ela acabar; o mapa por baixo é o mundo vazio e sai da leitura. Na tela
    *            "tocar-no-mapa", os pontos tocáveis são os anos de "candidatos", e os destaques só aparecem com a
    *            resposta certa à vista (podem entregar o ponto).
-   *   "depois": o mapa toca como sempre; o gráfico entra FOTO_ESPERA ms depois da resposta (na animação e no palpite,
-   *             depois que o movimento do mapa termina), só com a resposta certa à vista, e é anunciado em "status".
+   *   "depois": o mapa toca como sempre; o gráfico não entra sozinho: depois da resposta (na animação e no palpite,
+   *             depois que o movimento do mapa termina), só com a resposta certa à vista, o palco ganha o botão "Ver o
+   *             gráfico" (ver "botões do palco"). Ao entrar, é anunciado em "status".
    * Para o leitor de tela, os números do gráfico estão numa tabela fora da vista (grafico.js). */
   let camadaGrafico = null;    // LabGrafico.criar(...)
-  let grafico = null;          // o gráfico da tela em andamento: { info, estado: 'espera' | 'cobrindo' | 'aguardando', timers }
+  let grafico = null;          // o gráfico da tela em andamento: { info, estado: 'espera' | 'cobrindo' | 'fora', timers }
   let avisoGrafico = null;
 
   function prepararGrafico() {
@@ -1357,22 +1364,27 @@
     camadaGrafico.mostrar(gr.info, opcoes);
     $('mapa').setAttribute('aria-hidden', 'true');
   }
-  // a pessoa respondeu: "antes" mostra os destaques que esperavam a resposta certa; "depois" entra, se a resposta
-  // certa está à vista, FOTO_ESPERA ms depois de "fimDoMapa" (a promessa do movimento do mapa, quando há um)
-  function graficoNaResposta(certaAVista, fimDoMapa) {
+  // a pessoa respondeu: "antes" mostra os destaques que esperavam a resposta certa; "depois" fica esperando a pessoa
+  // pedir (o botão "Ver o gráfico" aparece com os outros do palco, em controlesNaResposta)
+  function graficoNaResposta(certaAVista) {
     const gr = grafico;
-    if (!gr || !camadaGrafico) return;
-    if (gr.info.quando === 'antes') { if (certaAVista) camadaGrafico.revelar(); return; }
-    if (!certaAVista || gr.estado !== 'espera') return;
-    gr.estado = 'aguardando';
-    Promise.resolve(fimDoMapa).catch(() => {}).then(() => {
-      if (grafico !== gr) return;
-      gr.timers.push(setTimeout(() => {
-        if (grafico !== gr) return;
-        cobrirComGrafico(gr, { animar: true, esmaecer: true });
-        avisoGrafico.textContent = `Gráfico: ${gr.info.titulo}. Os números estão na tabela do gráfico.`;
-      }, FOTO_ESPERA));
-    });
+    if (gr && camadaGrafico && gr.info.quando === 'antes' && certaAVista) camadaGrafico.revelar();
+  }
+  // a pessoa pediu o gráfico "depois" (botão do palco): entra esmaecendo, a linha se desenha (a barra cresce) de novo
+  function trazerGrafico() {
+    const gr = grafico;
+    if (!gr || !camadaGrafico || gr.estado === 'cobrindo') return;
+    cobrirComGrafico(gr, { animar: true, esmaecer: true });
+    avisoGrafico.textContent = `Gráfico: ${gr.info.titulo}. Os números estão na tabela do gráfico.`;
+  }
+  // "Ver o mapa": o gráfico "depois" sai esmaecendo e o mapa volta a ser lido
+  function recolherGrafico() {
+    const gr = grafico;
+    if (!gr || !camadaGrafico || gr.estado !== 'cobrindo') return;
+    gr.estado = 'fora';
+    camadaGrafico.esconder({ esmaecer: true });
+    avisoGrafico.textContent = '';
+    $('mapa').removeAttribute('aria-hidden');
   }
 
   // tocar-no-mapa com gráfico de linha: os pontos tocáveis são os anos de "candidatos"; a resposta é um ano
@@ -1418,6 +1430,140 @@
     voltarFoco = origem;
     $('folha').hidden = false;
     $('folha-fechar').focus({ preventScroll: true });
+  }
+
+  /* ============================================================ botões do palco
+   * Depois da resposta, no alto do mapa, à direita (por cima da foto e do gráfico):
+   *   "Rever a rota" (ou "Rever no mapa", sem rota): o mapa volta ao começo da tela e o movimento toca de novo (a rota
+   *     que se desenha, o número que sobe, a câmera que voa), quantas vezes a pessoa quiser. Vale em "palpite" e
+   *     "animacao" com "mapa.depois", e na tela com foto "antes" cujo mapa se mexeu escondido debaixo dela (rota que se
+   *     desenha ou número). Só redesenha o mapa: não conta erro, não muda placar, progresso nem o botão de baixo. Com a
+   *     foto ou o gráfico por cima, eles saem primeiro.
+   *   Troca, "Ver a foto" / "Ver o gráfico" e "Ver o mapa": a foto e o gráfico "depois" só cobrem o mapa quando a
+   *     pessoa pede, e saem do mesmo jeito; a foto "antes", que sai na resposta, pode voltar. Só com a resposta certa à
+   *     vista (foto e gráfico "depois") ou sempre (foto "antes"), e só com a imagem carregada.
+   * Os botões entram com a tela, invisíveis, para os nomes do mapa já ficarem fora do lugar deles, e aparecem quando
+   * o movimento do mapa depois da resposta termina (sem movimento, logo na resposta), anunciados em "status". */
+  const REVER_PAUSA = 500;     // o mapa fica no começo da tela por este tempo antes de o movimento tocar de novo
+  let controles = null;        // { cobre: 'foto' | 'grafico' | null, mov: { depois, rota } | null, rever, trocar, rotuloRever, revendo }
+  let avisoControles = null;
+  const esperar = ms => new Promise(r => setTimeout(r, ms));
+
+  function prepararControles() {
+    const palco = document.querySelector('.palco-mapa');
+    if (!palco) return;
+    avisoControles = el('p', 'so-leitor');
+    avisoControles.setAttribute('role', 'status');
+    palco.append(avisoControles);
+  }
+  // o que o mapa faz depois da resposta e dá para rever, ou null
+  function movimentoDaTela(tela, fotoInfo, graficoInfo) {
+    if (!mapaOk || (graficoInfo && graficoInfo.quando === 'antes')) return null;
+    const m = ehObjeto(tela.mapa) ? tela.mapa : null;
+    if (!m || !N.temCamposDeMaquina(m)) return null;
+    const anima = c => rotasDe(c).some(r => r.animar);
+    if ((tela.tipo === 'palpite' || tela.tipo === 'animacao') && N.temCamposDeMaquina(m.depois)) return { depois: true, rota: anima(m.depois) || anima(m) };
+    // a foto "antes" escondeu a rota que se desenhou (ou o número que subiu) no começo da tela
+    const escondido = !!fotoInfo && fotoInfo.quando === 'antes' && tela.tipo !== 'fala' && (anima(m) || ehObjeto(m.numero));
+    return escondido ? { depois: false, rota: anima(m) } : null;
+  }
+  function montarControles(tela, fotoInfo, graficoInfo) {
+    const cobre = tela.tipo === 'fala' ? null : fotoInfo ? 'foto' : graficoInfo && graficoInfo.quando === 'depois' ? 'grafico' : null;
+    const mov = movimentoDaTela(tela, fotoInfo, graficoInfo);
+    if (!cobre && !mov) return;
+    const caixa = $('mapa-controles');
+    caixa.classList.add('controles-palco');
+    const c = { cobre, mov, rever: null, trocar: null, rotuloRever: '', revendo: false };
+    if (mov) {
+      c.rotuloRever = mov.rota ? 'Rever a rota' : 'Rever no mapa';
+      c.rever = botao('palco-botao esperando');
+      const icone = el('span', 'palco-botao-icone', '↻');
+      icone.setAttribute('aria-hidden', 'true');
+      c.rever.append(icone, c.rotuloRever);
+      c.rever.addEventListener('click', () => reverMovimento(c));
+      caixa.append(c.rever);
+    }
+    if (cobre) {
+      c.trocar = botao('palco-botao esperando');
+      c.trocar.addEventListener('click', () => trocarCobertura(c));
+      caixa.append(c.trocar);
+    }
+    controles = c;
+    rotularTroca(c);
+    // o título do gráfico "depois" deixa livre, à direita, a largura dos botões
+    const palco = document.querySelector('.palco-mapa');
+    palco.style.setProperty('--controles-largura', `${Math.ceil(caixa.getBoundingClientRect().width) + 16}px`);
+  }
+  function tirarControles() {
+    controles = null;
+    $('mapa-controles').classList.remove('controles-palco');
+    const palco = document.querySelector('.palco-mapa');
+    if (palco) palco.style.removeProperty('--controles-largura');
+    if (avisoControles) avisoControles.textContent = '';
+  }
+  // a foto ou o gráfico está por cima do mapa agora?
+  function coberto(c) {
+    return c.cobre === 'foto' ? !!foto && foto.estado === 'cobrindo' : !!grafico && grafico.estado === 'cobrindo';
+  }
+  function rotularTroca(c) {
+    if (!c.trocar) return;
+    const naFrente = coberto(c);
+    c.trocar.textContent = naFrente ? 'Ver o mapa' : c.cobre === 'foto' ? 'Ver a foto' : 'Ver o gráfico';
+    c.trocar.classList.toggle('chama', !naFrente);
+  }
+  function aparecer(b) {
+    b.classList.remove('esperando');
+    if (b.classList.contains('chama')) b.classList.add('chegou');
+  }
+  // a pessoa respondeu: os botões aparecem quando "fimDoMapa" (o movimento do mapa, quando há um) termina
+  function controlesNaResposta(certaAVista, fimDoMapa) {
+    const c = controles;
+    if (!c) return;
+    Promise.resolve(fimDoMapa).catch(() => {}).then(() => {
+      if (controles !== c) return;
+      const anunciar = nomes => { if (nomes.length && avisoControles) avisoControles.textContent = `No alto do mapa: ${nomes.join(' e ')}.`; };
+      const nomes = [];
+      if (c.rever) { aparecer(c.rever); nomes.push(c.rotuloRever); }
+      const podeTrocar = c.cobre === 'foto' ? !!foto && (foto.quando === 'antes' || certaAVista) : c.cobre === 'grafico' && !!grafico && certaAVista;
+      if (!podeTrocar) { anunciar(nomes); return; }
+      if (c.cobre === 'grafico') { rotularTroca(c); aparecer(c.trocar); nomes.push(c.trocar.textContent); anunciar(nomes); return; }
+      // a foto só ganha o botão se a imagem chegou (as fotos da parte carregam quando ela abre: quase sempre já chegou)
+      const fo = foto;
+      quandoCarregar(fo.im, () => {
+        if (controles !== c) return;
+        if (foto === fo && fo.im.estado === 'ok') { rotularTroca(c); aparecer(c.trocar); nomes.push(c.trocar.textContent); }
+        anunciar(nomes);
+      });
+    });
+  }
+  function trocarCobertura(c) {
+    if (controles !== c) return;
+    if (coberto(c)) tirarCobertura(c);
+    else if (c.cobre === 'foto') trazerFoto();
+    else trazerGrafico();
+    rotularTroca(c);
+    c.trocar.classList.remove('chegou');
+  }
+  function tirarCobertura(c) {
+    if (c.cobre === 'foto') { if (foto) descobrir(foto); if (camadaFoto) camadaFoto.aviso.textContent = ''; }
+    else recolherGrafico();
+    rotularTroca(c);
+  }
+  // o mapa volta ao começo da tela e o movimento toca de novo; o botão fica sem efeito até o movimento acabar
+  function reverMovimento(c) {
+    if (controles !== c || c.revendo || !ui) return;
+    const minha = geracao, tela = ui.tela;
+    c.revendo = true;
+    c.rever.setAttribute('aria-disabled', 'true');
+    if (c.trocar && coberto(c)) tirarCobertura(c);
+    descreverCamada(ui.base);
+    let fim = mostrarNoMapa(ui.caixa, ui.base);
+    if (c.mov.depois) fim = fim.then(() => esperar(REVER_PAUSA)).then(() => (minha === geracao ? mostrarDepois(tela) : null));
+    fim.catch(() => {}).then(() => {
+      if (minha !== geracao || controles !== c) return;
+      c.revendo = false;
+      c.rever.removeAttribute('aria-disabled');
+    });
   }
 
   /* ============================================================ folha da fonte */
