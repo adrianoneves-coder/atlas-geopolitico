@@ -55,7 +55,16 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-_(nenhum item: o que vem a seguir são as unidades 1 a 3 da trilha do petróleo, que entram aqui quando os roteiros corrigidos estiverem na main)_
+### A-107 · Roteiro pelo Fable: lição 1 da unidade 1 e perguntas refeitas
+- **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2
+- Pedido do dono em 2026-12-20, depois de jogar as telas de fotos e a amostra de gráficos: "passa algumas tarefas de roteiro pro Fable, vamos ver oq ele entrega, como fica, pq alguns do codex n ficou bom". É uma amostra para comparar com os roteiros do Codex (C-49 e C-50, que seguem com ele). Só mexe em `atlas/lab/`.
+- [ ] Lição 1 da unidade 1 da trilha do petróleo ("O que sobe quando o petróleo sobe"), de 6 a 9 telas, jogável no laboratório, para quem chega sem saber nada.
+- [ ] As três perguntas que o dono criticou nas telas de fotos (refinarias, rodovias, alta do diesel) refeitas com as mesmas fotos e os mesmos fatos, jogáveis ao lado das antigas.
+- [ ] Todo número de tela com fonte e ano à vista; fonte nova aberta no navegador, sem baixar arquivo.
+- [ ] Perguntas curtas, opções curtas e do mesmo tipo, pergunta ligada ao que está na tela; nenhuma que se responda só com "subiu" ou "caiu".
+- [ ] Validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
+- [ ] Funciona em 375 px e 1280 px, sem erro no console.
+- [ ] O PR lista cada pergunta com as opções e a certa, para o dono ler no celular.
 
 ## Bloqueadas
 
