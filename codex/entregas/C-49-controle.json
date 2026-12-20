@@ -92,13 +92,6 @@
       ]
     },
     {
-      "tela": "l2-5",
-      "responde_com": [
-        "l2-2",
-        "l2-4"
-      ]
-    },
-    {
       "tela": "l2-6",
       "responde_com": [
         "l2-2",
@@ -134,16 +127,8 @@
     {
       "tela": "brasil-1",
       "responde_com": [
-        "l3-4",
-        "l3-7"
-      ]
-    },
-    {
-      "tela": "brasil-2",
-      "responde_com": [
-        "l1-2",
-        "l3-2",
-        "brasil-1"
+        "l2-4",
+        "l3-2"
       ]
     },
     {
@@ -151,14 +136,6 @@
       "responde_com": [
         "brasil-3",
         "l2-6"
-      ]
-    },
-    {
-      "tela": "brasil-6",
-      "responde_com": [
-        "brasil-2",
-        "brasil-5",
-        "l1-6"
       ]
     },
     {
@@ -171,16 +148,15 @@
     {
       "tela": "cena-1",
       "responde_com": [
-        "l2-6",
+        "l1-6",
         "cena-A-3"
       ]
     },
     {
       "tela": "cena-2",
       "responde_com": [
-        "l1-5",
         "l3-6",
-        "cena-A-3"
+        "l3-7"
       ]
     },
     {
@@ -194,13 +170,13 @@
       "tela": "cena-4",
       "responde_com": [
         "l3-4",
-        "l3-7"
+        "cena-3"
       ]
     },
     {
       "tela": "cena-5",
       "responde_com": [
-        "cena-1",
+        "cena-A-2",
         "cena-4"
       ]
     },
@@ -215,8 +191,7 @@
     {
       "tela": "cena-7",
       "responde_com": [
-        "l1-3",
-        "l2-2",
+        "l2-3",
         "cena-6"
       ]
     }

@@ -35,7 +35,10 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "in Pennsylvania in 1859 and distilled the oil to produce kerosene for lighting. […] Drake had no use for them, so he discarded them."
+        "trecho": "in Pennsylvania in 1859 and distilled the oil to produce kerosene for lighting.",
+        "trechos": [
+          "Drake had no use for them, so he discarded them."
+        ]
       },
       "obs": "The Prize, Daniel Yergin (1991), pp. 10 e 26 do extrato. Episódio do poço americano, sem reivindicar primazia mundial."
     },
@@ -73,7 +76,11 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "motor gasoline […] distillate fuel, most of which is sold as diesel fuel […] 3 to 5 gallons of jet fuel"
+        "trecho": "motor gasoline",
+        "trechos": [
+          "distillate fuel, most of which is sold as diesel fuel",
+          "3 to 5 gallons of jet fuel"
+        ]
       },
       "obs": "Explicação técnica sem período específico. A categoria também inclui outros combustíveis. A EIA agrupa diesel e óleo de aquecimento em https://www.eia.gov/energyexplained/heating-oil/ (leitura em 20/12/2026)."
     },
@@ -118,7 +125,16 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "Finished Motor Gasoline […] 45.9 […] Kerosene-Type Jet Fuel 6.9 […] 11.0 […] Distillate Fuel Oil […] 30.0 […] Processing Gain(-) or Loss(+) […] -5.9"
+        "trecho": "Finished Motor Gasoline",
+        "trechos": [
+          "45.9",
+          "Kerosene-Type Jet Fuel 6.9",
+          "11.0",
+          "Distillate Fuel Oil",
+          "30.0",
+          "Processing Gain(-) or Loss(+)",
+          "-5.9"
+        ]
       },
       "obs": "Rendimento sobre bruto e saldo de óleos inacabados. Ganho de volume de 5,9 por 100. Restante estimado por diferença para consulta, 100 + 5,9 − 45,9 − 30,0 − 11,0 = 19,0. Não somar como partes de 100. Tabela em porcentagens. As três medidas são rendimentos, sem separar diesel puro. A tabela de 2020 a 2025 é anual. A comparação usa os extremos."
     },
@@ -194,7 +210,10 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "17 refinarias de petróleo […] a Replan (SP) a de maior capacidade instalada"
+        "trecho": "17 refinarias de petróleo",
+        "trechos": [
+          "a Replan (SP) a de maior capacidade instalada"
+        ]
       },
       "obs": "Capacidade e produção efetiva são medidas diferentes."
     },
@@ -251,7 +270,10 @@
         "uso_comercial": "não conferido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "PRODUÇÃO […] 57.985"
+        "trecho": "PRODUÇÃO",
+        "trechos": [
+          "57.985"
+        ]
       },
       "obs": "Óleo diesel total com biodiesel, mesma tabela da razão de importações. Mil metros cúbicos equivalem a um milhão de litros."
     },
@@ -270,7 +292,10 @@
         "uso_comercial": "não conferido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "CONSUMO TOTAL […] 68.761"
+        "trecho": "CONSUMO TOTAL",
+        "trechos": [
+          "68.761"
+        ]
       },
       "obs": "Óleo diesel total com biodiesel, mesma tabela da razão de importações. Mil metros cúbicos equivalem a um milhão de litros."
     },
@@ -289,7 +314,10 @@
         "uso_comercial": "não conferido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "TOTAL TRANSFORMAÇÃO […] 6 5.861"
+        "trecho": "TOTAL TRANSFORMAÇÃO",
+        "trechos": [
+          "6 5.861"
+        ]
       },
       "obs": "Produção na linha Total transformação, coluna do produto."
     },
@@ -308,7 +336,10 @@
         "uso_comercial": "não conferido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "CONSUMO FINAL […] 7 4.096"
+        "trecho": "CONSUMO FINAL",
+        "trechos": [
+          "7 4.096"
+        ]
       },
       "obs": "Consumo final na coluna do produto. Não inclui uso em transformação."
     },
@@ -365,7 +396,10 @@
         "uso_comercial": "permitido",
         "lido_em": "2026-12-20",
         "como_li": "página aberta pelo leitor web, texto público da seção Oil, primeiro parágrafo",
-        "trecho": "Jet fuel and kerosene demand dropped […] with air passenger traffic 66% below 2019 levels"
+        "trecho": "Jet fuel and kerosene demand dropped",
+        "trechos": [
+          "with air passenger traffic 66% below 2019 levels"
+        ]
       },
       "obs": "O percentual é do tráfego de passageiros, não do combustível. IEA, Paris, 2021. CC BY 4.0."
     },

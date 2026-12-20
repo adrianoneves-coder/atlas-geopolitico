@@ -55,6 +55,8 @@ function validarFonte(fonte, geradoEm, local) {
   conferir(tiposFonte.includes(fonte.tipo), local, 'fonte.tipo inválido');
   conferir(tiposLeitura.includes(fonte.como_li) || (fonte.nome.startsWith('IEA ') && /^página aberta pelo leitor web, .+/.test(fonte.como_li)), local, 'fonte.como_li inválido');
   conferir(tiposUso.includes(fonte.uso_comercial), local, 'fonte.uso_comercial inválido');
+  if (fonte.trechos) conferir(fonte.trechos.every(t => tamanho(t, 300) && !t.includes('…')),
+    local, 'trecho adicional inválido');
   conferir(tamanho(fonte.trecho, 300), local, 'fonte.trecho precisa ter de 1 a 300 caracteres');
 }
 
@@ -139,12 +141,17 @@ function validarNumeros(tela, fatos, local) {
     }
   }
   if (tela.simulacao) for (const v of numeros(tela.simulacao.premissa)) aceitos.add(v);
+  for (const v of [...aceitos]) aceitos.add(Math.round(v));
+  // O BEN apresenta milhões de litros. As abas mostram bilhões arredondados.
+  for (const id of ['ben-diesel-producao', 'ben-diesel-consumo']) {
+    if (tela.fatos.includes(id)) aceitos.add(Math.round(fatos[id].valor / 1000));
+  }
   const campos = [tela.fala, tela.acao, tela.descoberta, tela.quando, tela.manchete, tela.frase, tela.botao,
     tela.se_errar, ...(tela.opcoes ?? []).flat(), ...(tela.mapa.estados ?? []).flatMap(e => [e.rotulo, e.texto])];
   if (tela.tipo === 'aconteceu') {
     const primeiro = fatos[tela.fatos[0]];
     for (const v of numeros(tela.quando + ' ' + tela.manchete)) {
-      conferir(numeros(primeiro.frase).includes(v), local, 'cartão fora do primeiro fato: ' + v);
+      conferir(numeros(primeiro.frase).some(x => x === v || Math.round(x) === v), local, 'cartão fora do primeiro fato: ' + v);
     }
   }
   for (const v of numeros(campos.join(' '))) conferir(aceitos.has(v), local, 'número sem apoio: ' + v);
@@ -154,8 +161,11 @@ function validarNumeros(tela, fatos, local) {
     ['antes', 'depois'].includes(g.quando), local, 'gráfico incompleto');
   for (const v of numeros(g.titulo + ' ' + g.unidade)) conferir(aceitos.has(v), local, 'escala sem fonte');
   const fonte = fatos[g.fato];
+  conferir(g.fonte?.url === fonte.fonte.url && texto(g.fonte.nome) && g.fonte.ano &&
+    !['comparar', 'animacao'].includes(tela.tipo), local, 'fonte ou tela do gráfico inválida');
+  conferir(g.total === 100 && g.partes.at(-1).diferenca === true, local, 'escala de entrada incompleta');
   conferir(g.tipo === 'partes' && aceitos.has(g.ano) && lista(g.partes, 2, 6) &&
-    g.partes.every(p => texto(p.nome) && Number.isFinite(p.valor) && numeros(fonte.frase).includes(p.valor)),
+    g.partes.slice(0, -1).every(p => texto(p.nome) && Number.isFinite(p.valor) && numeros(fonte.frase).includes(p.valor)),
     local, 'partes sem apoio no fato');
 }
 
@@ -192,6 +202,10 @@ function validarSequencia(telas, local, fatos, emLicao) {
     if ('botao' in tela) conferir(texto(tela.botao), aqui, 'botão inválido');
     if (tela.tipo === 'animacao') conferir(objeto(tela.mapa?.depois), aqui, 'falta efeito do toque');
     if (tela.tipo === 'fala') conferir(texto(tela.fala), aqui, 'fala vazia');
+    if (tela.opcoes || tela.tipo === 'tocar-no-mapa') {
+      conferir(tela.fala.trim().split(/\s+/).length <= 12 && !tela.fala.includes('\n'), aqui, 'pergunta longa');
+      conferir((tela.opcoes ?? []).flat().every(s => s.trim().split(/\s+/).length <= 5), aqui, 'opção longa');
+    }
     validarMapa(tela.mapa, aqui);
     validarApoio(tela, fatos, aqui);
     if (Array.isArray(tela.fatos) && tela.fatos.every(id => fatos[id])) validarNumeros(tela, fatos, aqui);

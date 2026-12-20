@@ -3,7 +3,7 @@
 1. O barril mede volume. A manchete fala do preço dessa medida de petróleo bruto.
 2. O óleo sai do poço e vai para a refinaria, onde o calor ajuda a separar suas partes.
 3. O refino dá vários derivados. Gasolina, diesel e querosene têm usos diferentes.
-4. O tipo de óleo e a refinaria influem no que sai de cada barril.
+4. A parcela que vira querosene pode mudar. Na pandemia, caiu a procura por combustível de aviação.
 5. Por isso, vender bruto e precisar comprar diesel de fora são coisas compatíveis. O Brasil fez as duas em 2024.
 
 A próxima unidade explica as altas e quedas do barril. O caminho até o preço do diesel no Brasil fica para a unidade 8.
@@ -23,23 +23,23 @@ A próxima unidade explica as altas e quedas do barril. O caminho até o preço 
 
 O sinal ✓ marca a resposta certa.
 
-## O que subiu? · economia · elos 1 e 2
+## O que subiu?
 
 Descubra o que a notícia mede e onde o óleo começa a mudar.
 
-### 1 · Rumo · Simulação
+### 1 · Rumo
 
-**Aparece** Um barril mede volume, como o litro. Se o preço dobrar, o que acontece com o volume de um barril?
+**Aparece** *Situação imaginada.* Quantos litros cabem num barril de petróleo?
 
-**A pessoa faz** Dê seu palpite. **✓ Fica igual** · Também dobra · Cai pela metade
+**A pessoa faz** Dê seu palpite. 50 litros · **✓ 159 litros** · 500 litros
 
-**Descobre** Um barril equivale a cerca de 159 litros.
+**Descobre** Um barril mede volume, como o litro. São cerca de 159 litros.
 
-*Visual* · Mapa atual do Brasil. Mostrar a medida no texto após o toque.
+*Visual* · Brasil atual. Medida do barril revelada após o palpite.
 
 ### 2 · Rumo
 
-**Aparece** O óleo que sai do poço é o petróleo bruto. Compare o preço de um barril de um tipo desse óleo em 2026. **27 de fevereiro** 71,32 dólares por barril. **6 de março** 95,74 dólares por barril.
+**Aparece** O óleo que sai do poço é o petróleo bruto. Compare o preço de um barril de um tipo desse óleo em 2026. **27 de fevereiro** Cerca de 71 dólares por barril. **6 de março** Cerca de 96 dólares por barril.
 
 **A pessoa faz** Alterne as duas abas.
 
@@ -49,21 +49,21 @@ Descubra o que a notícia mede e onde o óleo começa a mudar.
 
 ### 3 · Rumo
 
-**Aparece** De 27 de fevereiro a 6 de março de 2026, o barril passou de 71,32 para 95,74 dólares. O que mudou?
+**Aparece** Em março, qual era o preço aproximado do barril?
 
-**A pessoa faz** Escolha uma resposta. O tamanho do barril · **✓ O preço da mesma medida** · O volume de cada litro
+**A pessoa faz** Escolha uma resposta. 71 dólares · 159 dólares · **✓ 96 dólares**
 
-**Descobre** O preço mudou para a mesma quantidade de óleo.
+**Descobre** O preço mudou. A quantidade de litros por barril continuou igual.
 
-*Visual* · Mapa mundial atual. Comparação de preços de 2026.
+*Visual* · Dois preços nas abas anteriores. Destacar março no calendário.
 
 ### 4 · Rumo
 
-**Aparece** 1859 · Na Pensilvânia, Drake encontrou petróleo para fazer óleo de iluminação. Siga o óleo desde a origem. O que saiu desse poço?
+**Aparece** 1859 · Na Pensilvânia, Drake encontrou óleo no poço e fez combustível para lamparinas. Qual óleo ainda precisava passar por uma transformação?
 
-**A pessoa faz** Escolha uma resposta. **✓ Petróleo bruto** · Óleo de iluminação pronto · Combustível já separado
+**A pessoa faz** Escolha uma resposta. **✓ O do poço** · O da lamparina
 
-**Descobre** O poço forneceu o óleo que ainda seria transformado.
+**Descobre** O poço forneceu o petróleo bruto. Só depois veio o óleo para iluminar.
 
 *Visual* · Mapa dos Estados Unidos com rótulo na Pensilvânia. Episódio de 1859.
 
@@ -73,17 +73,17 @@ Descubra o que a notícia mede e onde o óleo começa a mudar.
 
 **A pessoa faz** Toque em “Localizar a maior”.
 
-**Descobre** Em 2024, o Brasil tinha 17 refinarias. A maior em capacidade ficava em São Paulo. As partes do óleo fervem a temperaturas diferentes.
+**Descobre** O Brasil tinha 17 refinarias em 2024. A maior ficava em São Paulo. As partes do óleo fervem a temperaturas diferentes.
 
 *Visual* · Brasil, 2024. Rótulo do estado após o toque.
 
 ### 6 · Rumo
 
-**Aparece** Do poço até obter produtos diferentes, qual é a sequência?
+**Aparece** Como o óleo chega à torre que separa suas partes?
 
-**A pessoa faz** Toque na ordem certa. Separar as partes pelo calor · Tirar o óleo do poço · Levar o bruto à refinaria
+**A pessoa faz** Toque na ordem certa. Aquecer na torre · Extrair no poço · Levar à refinaria
 
-**✓ Ordem** Tirar o óleo do poço → Levar o bruto à refinaria → Separar as partes pelo calor
+**✓ Ordem** Extrair no poço → Levar à refinaria → Aquecer na torre
 
 **Descobre** O óleo chega à refinaria antes da separação pelo calor.
 
@@ -91,27 +91,27 @@ Descubra o que a notícia mede e onde o óleo começa a mudar.
 
 ### 7 · Rumo
 
-**Aparece** Leia de novo “O petróleo subiu”. Qual é a tradução para este caso? “Subiu o … do barril de ….”
+**Aparece** O que os jornais mediram em dólares por barril? “Subiu o … do barril de ….”
 
 **A pessoa faz** Complete a frase.
 
-1) **✓ preço** · tamanho
+1) **✓ preço** · volume
 
-2) **✓ petróleo bruto** · óleo já separado
+2) **✓ petróleo bruto** · óleo de iluminação
 
 **Descobre** A notícia acompanha o preço do óleo antes do refino.
 
 *Visual* · Mapa mundial atual. Comparação de preços de 2026.
 
-## A luz e o motor · história · elo 3
+## A luz e o motor
 
 Siga produtos diferentes até o mesmo poço.
 
 ### 1 · Rumo
 
-**Aparece** O óleo chegou à refinaria. O que ajuda a separar suas partes?
+**Aparece** Na torre, o que faz o óleo começar a ferver?
 
-**A pessoa faz** Escolha uma resposta. Mudar o tamanho do barril · **✓ Aquecer o óleo** · Trocar o nome do poço
+**A pessoa faz** Escolha uma resposta. Resfriar o óleo · **✓ Aquecer o óleo** · Agitar o óleo
 
 **Descobre** O calor separa partes do óleo que fervem em temperaturas diferentes.
 
@@ -123,17 +123,17 @@ Siga produtos diferentes até o mesmo poço.
 
 **A pessoa faz** Alterne as duas abas.
 
-**Descobre** Do mesmo óleo saem vários derivados. Em 2022, o petróleo forneceu quase 91% da energia dos transportes no mundo.
+**Descobre** Da mesma refinaria podem sair os dois combustíveis.
 
-*Visual* · Desenhos atuais de carro e caminhão. Mapa mundial com o dado de 2022.
+*Visual* · Carro e caminhão atuais, um por aba.
 
 ### 3 · Rumo
 
-**Aparece** Um caminhão usa diesel. Em que ponto da viagem do petróleo ele encontra seu combustível?
+**Aparece** O caminhão parou na bomba. Qual combustível escolher?
 
-**A pessoa faz** Escolha uma resposta. Na saída do poço · Antes de aquecer o bruto · **✓ Depois do refino**
+**A pessoa faz** Escolha uma resposta. Gasolina · **✓ Diesel**
 
-**Descobre** O caminhão recebe um derivado.
+**Descobre** O caminhão do exemplo usa diesel, um dos derivados do petróleo.
 
 *Visual* · Desenho atual de caminhão junto à bomba.
 
@@ -149,67 +149,67 @@ Siga produtos diferentes até o mesmo poço.
 
 ### 5 · Rumo
 
-**Aparece** 1859 · Ao produzir querosene para iluminação, Drake também obteve gasolina e a descartou. Drake queria iluminar casas. Como outro produto apareceu junto?
+**Aparece** Em 1859, o que Drake descartou ao fazer querosene?
 
-**A pessoa faz** Escolha uma resposta. **✓ O refino dá vários produtos** · O poço já fornecia gasolina pronta · A luz mudou o volume do barril
+**A pessoa faz** Dê seu palpite. Diesel · Querosene de aviação · **✓ Gasolina**
 
-**Descobre** Mesmo buscando só querosene, ele obteve outros derivados.
+**Descobre** Drake queria querosene e descartou a gasolina. O refino rende mais de um produto.
 
 *Visual* · Pensilvânia, 1859. Desenho de lamparina e recipiente separado.
 
 ### 6 · Rumo
 
-**Aparece** Ligue cada uso a um combustível que vimos. “… para o carro, … para o caminhão e … para o jato.”
+**Aparece** Qual combustível vai para cada veículo da fila? “… para o carro, … para o caminhão e … para o jato.”
 
 **A pessoa faz** Complete a frase.
 
-1) Petróleo bruto · **✓ Gasolina** · Querosene de aviação
+1) **✓ Gasolina** · Diesel · Querosene de aviação
 
-2) **✓ diesel** · óleo do poço · querosene de aviação
+2) Gasolina · **✓ Diesel** · Querosene de aviação
 
-3) gasolina · **✓ querosene de aviação** · diesel
+3) Gasolina · Diesel · **✓ Querosene de aviação**
 
 **Descobre** Um só ponto de partida pode abastecer veículos bem diferentes.
 
 *Visual* · Desenho atual de carro, caminhão e jato.
 
-## O que cabe na conta · economia · elo 4
+## O que cabe na conta
 
 Compare o que entra na refinaria com os produtos que saem.
 
 ### 1 · Rumo
 
-**Aparece** 2020 · Na pandemia, o tráfego aéreo de passageiros caiu 66% em relação a 2019. Com menos passageiros voando, qual produto do refino perdeu um uso direto?
+**Aparece** 2020 · Na pandemia, o movimento de passageiros em voos caiu 66% ante o ano anterior. Com menos voos, qual combustível os jatos deixaram de gastar?
 
-**A pessoa faz** Escolha uma resposta. Gasolina dos carros · **✓ Querosene de aviação** · Diesel dos caminhões
+**A pessoa faz** Escolha uma resposta. Gasolina · **✓ Querosene de aviação** · Diesel
 
-**Descobre** Na pandemia, o uso de combustível de aviação e querosene também caiu. A queda do cartão mede o tráfego de passageiros.
+**Descobre** A procura por combustível de aviação também caiu. A porcentagem mede o movimento de passageiros.
 
 *Visual* · Mapa mundial em 2020. Ícone de avião, sem foto.
 
 ### 2 · Rumo
 
-**Aparece** Nos Estados Unidos em 2025, para cada 100 barris que entraram no refino, quantos saíram de cada produto? Veja as duas abas. **Carros e caminhões** 45,9 de gasolina. Outros 30,0 de combustíveis que incluem diesel e óleo para aquecimento. **Aviões** 11,0 de querosene de aviação. Também saíram outros produtos.
+**Aparece** Nos Estados Unidos, qual produto rendeu mais por barril? **Após responder** O que sai de 100 barris (barris por 100 de entrada). Gasolina · 45,9 / Diesel e outros combustíveis · 30 / Querosene de aviação · 11 / Até completar a escala
 
-**A pessoa faz** Alterne as duas abas.
+**A pessoa faz** Dê seu palpite. **✓ Gasolina** · Diesel e outros combustíveis · Querosene de aviação
 
-**Descobre** O diesel está somado a outros combustíveis. A tabela não diz quanto saiu só de diesel. A gasolina foi a maior das parcelas mostradas.
+**Descobre** A gasolina ocupou quase metade da escala. O grupo do diesel inclui outros combustíveis.
 
-*Visual* · Estados Unidos em 2025. Gráfico proposto do barril que se divide em produtos. Manter as abas como alternativa.
+*Visual* · Barra após o palpite. Refinarias americanas em 2025.
 
 ### 3 · Rumo
 
-**Aparece** O jornal chamou os 30,0 barris de 2025 de “diesel para caminhões”. Qual é o problema da legenda?
+**Aparece** Quais produtos entram na faixa de 30 barris? **Gráfico** O que sai de 100 barris (barris por 100 de entrada). Gasolina · 45,9 / Diesel e outros combustíveis · 30 / Querosene de aviação · 11 / Até completar a escala
 
-**A pessoa faz** Escolha uma resposta. **✓ O número também inclui outros combustíveis** · O número já inclui a gasolina dos carros · O número representa só o querosene de aviação
+**A pessoa faz** Escolha uma resposta. Só diesel · **✓ Diesel e outros combustíveis** · Só óleo de aquecimento
 
 **Descobre** Somar o diesel a outros combustíveis impede saber quantos barris foram só de diesel.
 
-*Visual* · Estados Unidos, 2025. Legenda sobre o mapa.
+*Visual* · A mesma barra americana de 2025, agora antes da escolha.
 
 ### 4 · Rumo
 
-**Aparece** Mantenha a entrada de 100 barris e siga apenas o querosene de aviação nas refinarias americanas. **2020** 6,9 barris de querosene de aviação. **2025** 11,0 barris de querosene de aviação.
+**Aparece** Compare o querosene de aviação por 100 barris de entrada nos Estados Unidos. **2020** Cerca de 7 barris. **2025** 11 barris.
 
 **A pessoa faz** Alterne as duas abas.
 
@@ -219,95 +219,95 @@ Compare o que entra na refinaria com os produtos que saem.
 
 ### 5 · Rumo
 
-**Aparece** Ao ler que entrou a mesma quantidade de óleo em dois anos, o que dá para afirmar sobre o querosene?
+**Aparece** Qual ano rendeu menos querosene pela mesma entrada?
 
-**A pessoa faz** Escolha uma resposta. Sempre sai o mesmo volume · Sai o mesmo volume que de gasolina · **✓ A parte que vira querosene pode mudar**
+**A pessoa faz** Escolha uma resposta. **✓ 2020** · 2025
 
-**Descobre** A divisão de um ano não é uma receita fixa.
+**Descobre** A parcela variou. A comparação sozinha não revela a causa.
 
 *Visual* · Estados Unidos, 2020 e 2025. Dois recipientes graduados.
 
 ### 6 · Rumo
 
-**Aparece** Imagine encher recipientes iguais. Alguns óleos pesam mais. Compare o que a refinaria precisa fazer para obter gasolina. **Óleo mais leve** A separação pelo calor já permite obter gasolina. **Óleo mais pesado** Para obter gasolina são necessárias etapas extras.
+**Aparece** O óleo mais pesado dá mais trabalho. Compare a separação com o que vem depois. **Na torre** O calor separa as partes do óleo. **Óleo pesado** Obter produtos como gasolina exige etapas extras.
 
 **A pessoa faz** Alterne as duas abas.
 
 **Descobre** Em 2016, a maioria das refinarias americanas era projetada para óleo de peso intermediário ou pesado.
 
-*Visual* · Estados Unidos, 2016. Recipientes de mesmo volume na balança.
+*Visual* · Refinaria americana. Torre e etapas adicionais em abas separadas.
 
 ### 7 · Rumo
 
-**Aparece** Uma refinaria preparada apenas para separar pelo calor recebe um óleo mais pesado. O que pode faltar para tirar gasolina dele?
+**Aparece** Chegou óleo pesado. O que falta depois da torre?
 
-**A pessoa faz** Escolha uma resposta. Mais espaço para guardar gasolina · **✓ Equipamento para as etapas extras** · Uma medida de volume maior
+**A pessoa faz** Escolha uma resposta. Guardar o óleo · **✓ Processar mais o óleo** · Transportar o óleo
 
 **Descobre** A refinaria é projetada para processar certos tipos de bruto. Trocar o óleo pode exigir etapas extras.
 
 *Visual* · Desenho atual de torre de separação e equipamento adicional.
 
-## E no Brasil? · geografia · elo 5
+## E no Brasil?
 
 Descubra como sai petróleo do país enquanto chega combustível.
 
 ### 1 · Rumo
 
-**Aparece** Em 2025, o Brasil produziu 3,8 milhões de barris de petróleo por dia. Qual dado falta para saber quanto diesel ficou pronto?
+**Aparece** O Brasil extraiu óleo. Qual conta mede o combustível dos jatos?
 
-**A pessoa faz** Escolha uma resposta. Quanto bruto cabe num barril · A divisão americana de produtos · **✓ Quanto diesel o Brasil produziu no refino**
+**A pessoa faz** Escolha uma resposta. Barris de gasolina · Barris de diesel · **✓ Barris de querosene**
 
-**Descobre** O total de bruto não informa quanto virou diesel. A divisão de produtos pode mudar.
+**Descobre** Em 2025, o Brasil extraiu quase quatro milhões de barris de petróleo por dia. Só parte vira combustível de aviação.
 
-*Visual* · Brasil, 2025. Volume diário no texto.
+*Visual* · Brasil em 2025. Poço e pista de pouso.
 
 ### 2 · Rumo
 
-**Aparece** Em 2024, o Brasil vendeu 637,3 milhões de barris de bruto e comprou 103,2 milhões. O que esses números mostram?
+**Aparece** Em 2024, quem mais comprou petróleo bruto do Brasil?
 
-**A pessoa faz** Escolha a conclusão. **✓ Vendeu mais bruto do que comprou** · Produziu mais diesel do que usou · Precisou comprar gasolina na mesma proporção
+**A pessoa faz** Dê seu palpite. Arábia Saudita · **✓ China** · Estados Unidos
 
-**Descobre** A China foi o maior destino do bruto. A Arábia Saudita foi a maior origem das compras brasileiras, com 23,6 milhões de barris.
+**Descobre** A China foi o principal destino. No sentido inverso, a Arábia Saudita foi quem mais vendeu bruto ao Brasil.
 
-*Visual* · Brasil em 2024. Principais origem e destino em destaque.
+*Visual* · Mapa de 2024. Revelar o destino depois do palpite.
 
 ### 3 · Rumo
 
-**Aparece** No Brasil em 2024, compare quanto foi produzido e quanto chegou ao uso final, em milhões de litros. **Gasolina de carro** Produção de 31.902 e uso de 32.267. **Querosene de aviação** Produção de 5.861 e uso de 4.096.
+**Aparece** Nas abas do Brasil em 2024, veja qual combustível sobrou depois do uso no país. **Gasolina de carro** O uso passou da produção. **Querosene de aviação** O uso ficou abaixo da produção.
 
 **A pessoa faz** Alterne as duas abas.
 
-**Descobre** A produção ficou abaixo do uso para a gasolina e acima para o querosene. Cada produto tem sua conta.
+**Descobre** Compare cada combustível com o seu próprio uso.
 
-*Visual* · Mapa do Brasil em 2024. Valores em milhões de litros.
+*Visual* · Brasil em 2024. Saldo de cada combustível nas abas.
 
 ### 4 · Rumo
 
-**Aparece** Se o país produz mais querosene do que usa, o que dá para concluir sobre a gasolina?
+**Aparece** Qual combustível teve produção menor que o uso?
 
-**A pessoa faz** Escolha uma resposta. Também sobrou gasolina · **✓ É preciso comparar a gasolina separadamente** · O querosene cobriu a falta de gasolina
+**A pessoa faz** Escolha uma resposta. Querosene de aviação · **✓ Gasolina de carro**
 
-**Descobre** Mesmo vindos do mesmo óleo, os dois produtos têm usos e volumes diferentes.
+**Descobre** O consumo de gasolina superou a produção. Já o querosene ficou acima do uso.
 
 *Visual* · Mapa do Brasil em 2024. Valores em milhões de litros.
 
 ### 5 · Rumo
 
-**Aparece** No diesel, a conta brasileira de 2024 inclui o biodiesel, combustível misturado ao diesel de petróleo. Compare os milhões de litros. **Produção** 57.985 milhões de litros. **Consumo total** 68.761 milhões de litros.
+**Aparece** Compare o diesel produzido e usado no Brasil em 2024. A conta inclui biodiesel, combustível misturado ao diesel de petróleo. **Produção** Cerca de 58 bilhões de litros. **Consumo total** Quase 69 bilhões de litros.
 
 **A pessoa faz** Alterne as duas abas.
 
-**Descobre** O Brasil usou mais diesel do que produziu e comprou parte de fora. A conta inclui biodiesel dos dois lados.
+**Descobre** A diferença mostra quanto faltou produzir. O total comprado fora vem de outra conta.
 
-*Visual* · Mapa do Brasil em 2024. Valores em milhões de litros.
+*Visual* · Brasil em 2024. Um volume de diesel por aba.
 
 ### 6 · Rumo
 
-**Aparece** 2024 · O diesel comprado de fora equivalia a 18,6% do consumo total brasileiro de diesel. Como explicar a compra de diesel pelo Brasil no mesmo ano em que vendeu petróleo bruto?
+**Aparece** Quanto do diesel usado no Brasil veio de fora?
 
-**A pessoa faz** Escolha uma resposta. **✓ O refino local não cobriu todo o consumo de diesel** · O óleo enviado para fora já era diesel · O país comprou diesel para transformar em bruto
+**A pessoa faz** Dê seu palpite. **✓ Quase um quinto** · Quase metade · Quase tudo
 
-**Descobre** Vender óleo e precisar de combustível pronto podem acontecer no mesmo ano.
+**Descobre** Em 2024, as compras externas equivaleram a cerca de 19% do uso. O Brasil vendeu bruto e comprou diesel no mesmo ano.
 
 *Visual* · Brasil, 2024. Vendas de óleo e compras de combustível.
 
@@ -315,9 +315,9 @@ Descubra como sai petróleo do país enquanto chega combustível.
 
 Ajude Lia a abastecer um aeroporto enquanto a refinaria está parada.
 
-### 1 · Lia · Simulação
+### 1 · Lia
 
-**Aparece** Uma tempestade parou a refinaria. O porto está aberto. Há petróleo guardado, mas acabou o querosene para os voos. Preciso pedir uma carga!
+**Aparece** *Situação imaginada.* Imagine uma tempestade. A refinaria parou, o porto está aberto e os jatos ficaram sem combustível. Só tenho petróleo bruto no cais.
 
 **A pessoa faz** Continue a conversa.
 
@@ -325,21 +325,21 @@ Ajude Lia a abastecer um aeroporto enquanto a refinaria está parada.
 
 *Visual* · Desenho atual do cais com Lia e a pista ao fundo.
 
-### 2 · Rumo · Simulação
+### 2 · Rumo
 
-**Aparece** Tem óleo no porto e um caminhão livre. Vamos mandar o óleo direto para os aviões?
+**Aparece** *Situação imaginada.* Eu mandaria o bruto. Qual carga libera os voos agora?
 
-**A pessoa faz** Dê seu palpite. Mandar agora · **✓ Esperar e conferir a carga**
+**A pessoa faz** Dê seu palpite. Petróleo bruto · **✓ Querosene de aviação** · Diesel
 
-**Descobre** O caminhão muda o óleo de lugar. Ainda falta transformá-lo em combustível de aviação.
+**Descobre** O querosene pode seguir direto para o aeroporto. O petróleo do cais ainda precisa de refino.
 
 *Visual* · Rumo aponta para o tanque de óleo no cais atual.
 
-### 3 · Lia · Simulação
+### 3 · Lia
 
-**Aparece** O poço continua funcionando. Qual etapa da viagem até o avião a tempestade interrompeu?
+**Aparece** *Situação imaginada.* Qual etapa a tempestade interrompeu entre poço e pista?
 
-**A pessoa faz** Escolha uma resposta. A extração no poço · **✓ O refino do petróleo** · A chegada de navios
+**A pessoa faz** Escolha uma resposta. Extrair o óleo · **✓ Refinar o óleo** · Receber navios
 
 **Descobre** O aeroporto precisa de algo que a refinaria parada não consegue entregar.
 
@@ -347,53 +347,53 @@ Ajude Lia a abastecer um aeroporto enquanto a refinaria está parada.
 
 ## Cena no porto · Desfecho
 
-### 1 · Lia · Simulação
+### 1 · Lia
 
-**Aparece** Há três cargas disponíveis no porto. Qual delas resolve o problema de hoje sem passar pela refinaria local?
+**Aparece** *Situação imaginada.* Para onde mando o bruto quando a tempestade passar?
 
-**A pessoa faz** Escolha uma resposta. Óleo mais leve · Diesel já refinado · **✓ Querosene de aviação**
+**A pessoa faz** Escolha uma resposta. Para a pista · **✓ Para a refinaria** · Para o posto
 
-**Descobre** O querosene de aviação chega pronto para o uso que falta.
+**Descobre** O bruto guardado pode abastecer a refinaria assim que ela reabrir.
 
-*Visual* · Desenho atual do cais com Lia e a pista ao fundo.
+*Visual* · Cais, pista e refinaria no exercício.
 
-### 2 · Rumo · Simulação
+### 2 · Rumo
 
-**Aparece** O Rumo encontrou óleo mais leve. Por que ele ainda não serve para o voo de hoje?
+**Aparece** *Situação imaginada.* Sobrou óleo pesado. Qual etapa vem depois da separação?
 
-**A pessoa faz** Escolha uma resposta. **✓ Ainda precisa passar pelo refino** · Só pode dar gasolina · Já é combustível de carro
+**A pessoa faz** Escolha uma resposta. **✓ Processar mais o óleo** · Abastecer os jatos · Encher as bombas
 
-**Descobre** Mesmo o óleo leve precisa ser processado.
+**Descobre** O óleo pesado exige mais etapas para dar produtos como gasolina.
 
 *Visual* · Rumo observa duas amostras no cais atual.
 
-### 3 · Lia · Simulação
+### 3 · Lia
 
-**Aparece** A refinaria vai reabrir. Receber um barril de óleo garante um barril inteiro de querosene?
+**Aparece** *Situação imaginada.* Na barra, qual produto ocupa a menor faixa colorida? **Gráfico** O que sai de 100 barris (barris por 100 de entrada). Gasolina · 45,9 / Diesel e outros combustíveis · 30 / Querosene de aviação · 11 / Até completar a escala
 
-**A pessoa faz** Escolha uma resposta. Sim, se o óleo for leve · Sim, pois o barril mede o mesmo volume · **✓ Não, também saem outros produtos**
+**A pessoa faz** Escolha uma resposta. Gasolina · Diesel e outros combustíveis · **✓ Querosene de aviação**
 
-**Descobre** O volume de óleo recebido não é uma promessa de igual volume de querosene.
+**Descobre** A faixa verde é o querosene. Só uma parte da entrada voltou como combustível de aviação.
 
-*Visual* · Lia confere a previsão na prancheta, cais atual.
+*Visual* · Barra americana de 2025 na prancheta de Lia.
 
-### 4 · Rumo · Simulação
+### 4 · Rumo
 
-**Aparece** Na prancheta, copiei a divisão americana de 2025 para a refinaria local. O que preciso conferir?
+**Aparece** *Situação imaginada.* Para prever os voos daqui, qual produção conta?
 
-**A pessoa faz** Escolha uma resposta. O tamanho do barril local · **✓ Quanto querosene esta refinaria consegue produzir** · Quantos barris de diesel cabem no navio
+**A pessoa faz** Escolha uma resposta. A americana da pandemia · **✓ A da refinaria local** · A americana mais recente
 
-**Descobre** A divisão pode mudar com o óleo e com os equipamentos. Uma média estrangeira não garante o resultado local.
+**Descobre** Até nos Estados Unidos a parcela mudou de um ano para outro. Lia precisa da previsão local.
 
 *Visual* · Prancheta atual com a referência americana de 2025.
 
-### 5 · Lia · Simulação
+### 5 · Lia
 
-**Aparece** Feche meu pedido de hoje e deixe uma orientação para quando a refinaria voltar. “Hoje, pedir …. Na reabertura, conferir ….”
+**Aparece** *Situação imaginada.* Como fica o pedido de Lia até a refinaria reabrir? “Hoje, pedir …. Na reabertura, conferir ….”
 
 **A pessoa faz** Complete a frase.
 
-1) **✓ querosene de aviação** · óleo leve
+1) **✓ querosene de aviação** · petróleo bruto · gasolina
 
 2) **✓ a produção de querosene** · o total de bruto
 
@@ -401,51 +401,45 @@ Ajude Lia a abastecer um aeroporto enquanto a refinaria está parada.
 
 *Visual* · Lia sorri ao receber a prancheta no cais atual.
 
-### 6 · Rumo · Simulação
+### 6 · Rumo
 
-**Aparece** Eu ia mandar óleo direto para o avião. Afinal, o barril da notícia é o que você põe no tanque?
+**Aparece** *Situação imaginada.* Qual barril da notícia ficou parado no cais?
 
-**A pessoa faz** Escolha uma resposta. É o mesmo produto, vendido em litros · **✓ A notícia acompanha o bruto e o tanque recebe um derivado** · A notícia mede só o combustível que sai da refinaria
+**A pessoa faz** Escolha uma resposta. O de gasolina · **✓ O de petróleo bruto** · O de querosene
 
-**Descobre** Entre o barril da notícia e o tanque existe o refino.
+**Descobre** A notícia acompanha o bruto. Para abastecer o avião, Lia precisou de um derivado.
 
 *Visual* · Rumo revê o pedido no cais atual.
 
-### 7 · Lia · Simulação
+### 7 · Lia
 
-**Aparece** Em outro país, a notícia diz “Petróleo despenca”. O que falta para saber se ficou mais barato abastecer um carro a gasolina?
+**Aparece** *Situação imaginada.* Agora falta combustível para caminhões. Qual preço acompanha esse gasto?
 
-**A pessoa faz** Escolha uma resposta. **✓ O preço da gasolina no posto antes e depois** · O tamanho do barril usado na notícia · A quantidade de bruto guardada no porto
+**A pessoa faz** Escolha uma resposta. **✓ O do diesel** · O da gasolina · O do bruto
 
-**Descobre** Precisamos do preço do derivado. A seguir, vamos descobrir por que o barril despenca ou dispara.
+**Descobre** O caminhão do exemplo usa diesel. A seguir, por que o preço do barril dispara ou despenca?
 
-*Visual* · Desenho atual de carro e posto, sem preços fictícios.
+*Visual* · Caminhão junto à bomba do posto em outro país.
 
 ## Fontes
 
 Consulta em 20/12/2026 (UTC). As datas indicam o período do dado ou o ano da publicação.
 
-- [SGB — Petróleo](https://sgb.gov.br/petroleo) · s/d
-- [EIA — History of gasoline](https://www.eia.gov/energyexplained/gasoline/history-of-gasoline.php) · 1859
-- [EIA — The refining process](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php) · s/d
-- [EIA — Refining crude oil](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil.php) · s/d
-- [EIA — Recent U.S. imports of oil tend to be heavier than domestic production](https://www.eia.gov/Todayinenergy/detail.php?id=26132) · 2016
-- [EIA — U.S. Refinery Yield](https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm) · 2020-2025
-- [IEA — Energy Efficiency 2024, p. 66](https://www.iea.org/files/f304f2ba-e9a2-4e6d-b529-fb67cd13f646/EnergyEfficiency2024.pdf#page=66) · 2022
-- [ANP — Dados consolidados de 2025](https://www.gov.br/anp/pt-br/canais_atendimento/imprensa/noticias-comunicados/anp-divulga-dados-consolidados-do-setor-regulado-em-2025) · 2025
-- [ANP — Anuário 2025, 2.16](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=16) · 2024
-- [ANP — Anuário 2025, 2.9](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=12) · 2024
-- [EPE — BEN 2025, anexo X, unidades comerciais](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=309) · 2024
-- [EPE — BEN 2025, tabela 2.19](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=54) · 2024
-- [EIA — Use of gasoline](https://www.eia.gov/energyexplained/gasoline/use-of-gasoline.php) · s/d
-- [EIA — Use of diesel](https://www.eia.gov/energyexplained/diesel-fuel/use-of-diesel.php) · s/d
-- [IEA — Global Energy Review 2021, Oil](https://www.iea.org/reports/global-energy-review-2021/oil) · 2020
-- [EIA — Refining crude oil, inputs and outputs](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php) · 2024
-- [ANP, Anuário Estatístico 2025, seção 2, itens 2.16 e 2.17](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17) · 2024
+- [SGB](https://sgb.gov.br/petroleo) · s/d
+- [EIA](https://www.eia.gov/energyexplained/gasoline/history-of-gasoline.php) · 1859
+- [EIA](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php) · s/d
+- [EIA](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil.php) · s/d
+- [EIA](https://www.eia.gov/Todayinenergy/detail.php?id=26132) · 2016
+- [EIA](https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm) · 2020-2025
+- [ANP](https://www.gov.br/anp/pt-br/canais_atendimento/imprensa/noticias-comunicados/anp-divulga-dados-consolidados-do-setor-regulado-em-2025) · 2025
+- [ANP](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=16) · 2024
+- [EPE](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=309) · 2024
+- [EIA](https://www.eia.gov/energyexplained/gasoline/use-of-gasoline.php) · s/d
+- [EIA](https://www.eia.gov/energyexplained/diesel-fuel/use-of-diesel.php) · s/d
+- [IEA](https://www.iea.org/reports/global-energy-review-2021/oil) · 2020
+- [EIA](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php) · 2024
 - [EPE/MME, PDE 2036, Caderno de Refino e Infraestrutura de Abastecimento (p. 35)](https://www.gov.br/mme/pt-br/assuntos/secretarias/sntep/publicacoes/plano-decenal-de-expansao-de-energia/pde-2036/cadernos/pde-2036_caderno-de-refino-e-infraestrutura-de-abastecimento.pdf/%40%40download/file#page=35) · 2025
-- [EIA — Europe Brent Spot Price FOB](https://www.eia.gov/dnav/pet/hist/rbrteD.htm) · 2026
-- [ANP, Anuário Estatístico 2025, seção 2, item 2.16](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17) · 2024
-- [EPE, BEN 2025, tabela 2.19](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=54) · 2024
+- [EIA](https://www.eia.gov/dnav/pet/hist/rbrteD.htm) · 2026
 - [ANP, Metodologia de cálculo do preço de referência de petróleo, julho de 2024](https://www.gov.br/anp/pt-br/assuntos/royalties-e-outras-participacoes/arq-royalties/prp/mc/2024/metodologia-calculo-petroleo-07.pdf#page=2) · 2024
 
 Notas de leitura de Daniel Yergin, *The Prize* (1991, pp. 10 e 26) e *The New Map* (2020, pp. 59–60).
