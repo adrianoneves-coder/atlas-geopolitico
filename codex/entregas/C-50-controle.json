@@ -1,0 +1,205 @@
+{
+  "palavras": [
+    {
+      "palavra": "Brent",
+      "definicao": "Referência internacional para o preço do petróleo bruto.",
+      "apresentada_em": "l1-2"
+    },
+    {
+      "palavra": "oferta",
+      "definicao": "Quanto petróleo se põe à venda a um dado preço.",
+      "apresentada_em": "l1-3"
+    },
+    {
+      "palavra": "procura",
+      "definicao": "Quanto se quer comprar a esse preço.",
+      "apresentada_em": "l1-3"
+    },
+    {
+      "palavra": "excedente",
+      "definicao": "Óleo que sobra quando há mais à venda do que se quer comprar.",
+      "apresentada_em": "l1-5"
+    },
+    {
+      "palavra": "estoque",
+      "definicao": "Petróleo guardado para usar depois.",
+      "apresentada_em": "l1-5"
+    },
+    {
+      "palavra": "capacidade ociosa",
+      "definicao": "Produção extra que pode começar em pouco tempo e ser mantida.",
+      "apresentada_em": "l2-5"
+    },
+    {
+      "palavra": "royalties",
+      "definicao": "Pagamentos ao poder público calculados sobre o valor da produção de petróleo e gás.",
+      "apresentada_em": "brasil-2"
+    },
+    {
+      "palavra": "participação especial",
+      "definicao": "Pagamento adicional em casos de grande produção ou alta rentabilidade.",
+      "apresentada_em": "brasil-2"
+    }
+  ],
+  "perguntas": [
+    {
+      "tela": "l1-1",
+      "responde_com": [
+        "unidade-anterior"
+      ]
+    },
+    {
+      "tela": "l1-4",
+      "responde_com": [
+        "l1-3"
+      ]
+    },
+    {
+      "tela": "l1-6",
+      "responde_com": [
+        "l1-4",
+        "l1-5"
+      ]
+    },
+    {
+      "tela": "l1-7",
+      "responde_com": [
+        "l1-2",
+        "l1-3",
+        "l1-5"
+      ]
+    },
+    {
+      "tela": "l2-1",
+      "responde_com": [
+        "l1-5"
+      ]
+    },
+    {
+      "tela": "l2-3",
+      "responde_com": [
+        "l2-2"
+      ]
+    },
+    {
+      "tela": "l2-6",
+      "responde_com": [
+        "l2-5"
+      ]
+    },
+    {
+      "tela": "l2-7",
+      "responde_com": [
+        "l2-1",
+        "l2-5",
+        "l2-6"
+      ]
+    },
+    {
+      "tela": "l3-1",
+      "responde_com": [
+        "l2-2",
+        "l2-3"
+      ]
+    },
+    {
+      "tela": "l3-3",
+      "responde_com": [
+        "l1-5",
+        "l3-2"
+      ]
+    },
+    {
+      "tela": "l3-4",
+      "responde_com": [
+        "l3-2",
+        "l1-5"
+      ]
+    },
+    {
+      "tela": "l3-5",
+      "responde_com": [
+        "l1-5",
+        "l2-1"
+      ]
+    },
+    {
+      "tela": "l3-7",
+      "responde_com": [
+        "l3-5",
+        "l3-6"
+      ]
+    },
+    {
+      "tela": "brasil-1",
+      "responde_com": [
+        "l1-7",
+        "l3-6"
+      ]
+    },
+    {
+      "tela": "brasil-3",
+      "responde_com": [
+        "brasil-2"
+      ]
+    },
+    {
+      "tela": "brasil-6",
+      "responde_com": [
+        "brasil-4",
+        "brasil-5"
+      ]
+    },
+    {
+      "tela": "cena-A-3",
+      "responde_com": [
+        "l1-3",
+        "l2-2"
+      ]
+    },
+    {
+      "tela": "cena-1",
+      "responde_com": [
+        "l2-2",
+        "cena-A-3"
+      ]
+    },
+    {
+      "tela": "cena-2",
+      "responde_com": [
+        "l2-1",
+        "l2-5"
+      ]
+    },
+    {
+      "tela": "cena-3",
+      "responde_com": [
+        "l2-5",
+        "l2-6"
+      ]
+    },
+    {
+      "tela": "cena-5",
+      "responde_com": [
+        "l3-6",
+        "cena-4"
+      ]
+    },
+    {
+      "tela": "cena-6",
+      "responde_com": [
+        "l1-5",
+        "l2-2",
+        "cena-1"
+      ]
+    },
+    {
+      "tela": "cena-7",
+      "responde_com": [
+        "l1-5",
+        "l3-5",
+        "cena-6"
+      ]
+    }
+  ]
+}
