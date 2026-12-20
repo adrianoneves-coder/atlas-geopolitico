@@ -66,6 +66,16 @@ _(máximo de 3 itens)_
 - [ ] Funciona em 375 px e 1280 px, sem erro no console.
 - [ ] O PR lista cada pergunta com as opções e a certa, para o dono ler no celular.
 
+### A-108 · Tocador: rever a rota, foto que não some e anos fora do gráfico
+- **Porte:** M · **Modelo:** Opus 5.5 (sessão própria, a pedido do dono) · **Meta:** Jogo 2
+- Retorno do dono em 2026-12-20, jogando as amostras: "n gostei dos anos ali no gráfico"; "as imagens trocam muito rápidas para o mapa, talvez um botão pra rever a rota ou animação seria interessante". À pergunta sobre quem faz, respondeu "Passa pro Opus". Só mexe em `atlas/lab/`.
+- [ ] Gráfico de linha com pontos de resposta: os rótulos de ano saem de cima da linha; o ano aparece no ponto que a pessoa tocou, e os anos do eixo continuam legíveis.
+- [ ] Tela de animação: depois que a rota ou a animação passa, há um botão para rever, quantas vezes a pessoa quiser, sem contar erro nem mudar o placar.
+- [ ] Tela com foto e mapa: a foto não some sozinha antes de a pessoa agir, e dá para voltar a ela depois de ver o mapa.
+- [ ] Nada de SVG: tudo em canvas ou imagem, por causa do Samsung Internet.
+- [ ] As unidades que já existem tocam como antes; validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
+- [ ] Funciona em 375 px e 1280 px, com teclado e leitor de tela (rótulos acessíveis), sem erro no console.
+
 ## Bloqueadas
 
 _(nenhum item)_
