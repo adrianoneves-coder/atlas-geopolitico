@@ -1,0 +1,348 @@
+{
+  "gerado_em": "2026-12-20",
+  "fatos": [
+    {
+      "id": "barril-litros",
+      "missao": "petroleo-1",
+      "frase": "Em 2014, o Serviço Geológico do Brasil descreveu o barril de petróleo como medida de cerca de 159 litros.",
+      "valor": 159,
+      "unidade": "litros por barril",
+      "ano": "2014",
+      "fonte": {
+        "nome": "SGB — Petróleo",
+        "url": "https://sgb.gov.br/petroleo",
+        "tipo": "oficial",
+        "termos_url": "https://sgb.gov.br/petroleo",
+        "uso_comercial": "não diz",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Um barril a 159 litros."
+      },
+      "obs": "Arredondado. A conversão da ANP em 2024 dá 1.000 ÷ 6,2898 ≈ 159 litros. Rodapé com direitos reservados."
+    },
+    {
+      "id": "luz-drake",
+      "missao": "petroleo-1",
+      "frase": "Na Pensilvânia, em 1859, Drake buscava querosene para iluminar. Também obteve gasolina e a descartou.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1859",
+      "fonte": {
+        "nome": "EIA — History of gasoline",
+        "url": "https://www.eia.gov/energyexplained/gasoline/history-of-gasoline.php",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Drake extraiu óleo em 1859 e o separou para obter querosene. Descartou outros produtos, inclusive gasolina."
+      },
+      "obs": "The Prize, Daniel Yergin (1991), pp. 10 e 26 do extrato. Episódio do poço americano, sem reivindicar primazia mundial."
+    },
+    {
+      "id": "separar-bruto",
+      "missao": "petroleo-1",
+      "frase": "No refino, o aquecimento permite separar partes do petróleo bruto pelas temperaturas em que fervem. A refinaria também transforma essas partes.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "EIA — The refining process",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Separation, conversion, treatment. As partes se separam por ponto de ebulição."
+      },
+      "obs": "Descrição de processo, sem ano de observação."
+    },
+    {
+      "id": "produtos-tanque",
+      "missao": "petroleo-1",
+      "frase": "Refinarias produzem gasolina, combustível de avião e um grupo de produtos que inclui o diesel. A maior parte desse grupo é vendida como diesel nos Estados Unidos.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "EIA — Refining crude oil",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil.php",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Distillate fuel, most of which is sold as diesel fuel."
+      },
+      "obs": "Explicação técnica sem período específico. A categoria também inclui outros combustíveis."
+    },
+    {
+      "id": "projeto-refinaria",
+      "missao": "petroleo-1",
+      "frase": "Em 2016, a EIA explicou que a maioria das refinarias dos Estados Unidos foi projetada para óleo médio a pesado. O tipo de bruto importa.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2016",
+      "fonte": {
+        "nome": "EIA — Recent U.S. imports of oil tend to be heavier than domestic production",
+        "url": "https://www.eia.gov/Todayinenergy/detail.php?id=26132",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Most U.S. refineries are designed to run medium to heavy crude oil."
+      },
+      "obs": "The New Map, Daniel Yergin (2020), pp. 59–60 do extrato. Explicação confirmada na EIA. Há como adaptar o processamento."
+    },
+    {
+      "id": "rendimento-eua",
+      "missao": "petroleo-1",
+      "frase": "Nos Estados Unidos em 2025, a gasolina automotiva representou cerca de 43,3% do volume de saída calculado a partir dos rendimentos do refino.",
+      "valor": 43.3,
+      "unidade": "% da saída estimada",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA — U.S. Refinery Yield",
+        "url": "https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "2025. Gasolina 45,9, destilados 30,0, querosene de aviação 11,0 e ganho de volume de 5,9 por 100 de entrada."
+      },
+      "obs": "Entrada de bruto ajustada por óleos inacabados. Saída ≈ 105,9. Partes da saída em % = (45,9 | 30 | 11 | 19) × 100 / 105,9 ≈ 43,3 | 28,3 | 10,4 | 17,9. Outros por diferença. Arredondamento independente."
+    },
+    {
+      "id": "transporte-mundo",
+      "missao": "petroleo-1",
+      "frase": "Em 2022, o petróleo respondia por quase 91% da energia usada pelos transportes no mundo.",
+      "valor": 91,
+      "unidade": "% aproximado da energia do transporte mundial",
+      "ano": "2022",
+      "fonte": {
+        "nome": "IEA — Energy Efficiency 2024, p. 66",
+        "url": "https://www.iea.org/files/f304f2ba-e9a2-4e6d-b529-fb67cd13f646/EnergyEfficiency2024.pdf#page=66",
+        "tipo": "organismo internacional",
+        "termos_url": "https://www.iea.org/reports/energy-efficiency-2024",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "In 2022 accounted for almost 91% of total transport energy demand."
+      },
+      "obs": "É quase 91%, não uma medida do número de veículos. IEA, Paris, 2024, CC BY 4.0."
+    },
+    {
+      "id": "bruto-br-2025",
+      "missao": "petroleo-1",
+      "frase": "Em 2025, a produção brasileira de petróleo foi de 3,8 milhões de barris por dia.",
+      "valor": 3.8,
+      "unidade": "milhões de barris/dia",
+      "ano": "2025",
+      "fonte": {
+        "nome": "ANP — Dados consolidados de 2025",
+        "url": "https://www.gov.br/anp/pt-br/canais_atendimento/imprensa/noticias-comunicados/anp-divulga-dados-consolidados-do-setor-regulado-em-2025",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Produção nacional de petróleo em 2025 de 3,8 milhões de barris/dia."
+      },
+      "obs": "Valor arredondado do resumo do Anuário 2026."
+    },
+    {
+      "id": "br-origem",
+      "missao": "petroleo-1",
+      "frase": "Em 2024, a Arábia Saudita foi a principal origem do petróleo que o Brasil comprou do exterior, com 23,6 milhões de barris.",
+      "valor": 23.6,
+      "unidade": "milhões de barris",
+      "ano": "2024",
+      "fonte": {
+        "nome": "ANP — Anuário 2025, 2.16",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=16",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Da Arábia Saudita foi importado um volume de 23,6 milhões de barris."
+      },
+      "obs": "Origem das compras de bruto, não do diesel."
+    },
+    {
+      "id": "br-refinarias",
+      "missao": "petroleo-1",
+      "frase": "Em 2024, o Brasil tinha 17 refinarias de petróleo. A de maior capacidade ficava no estado de São Paulo.",
+      "valor": 17,
+      "unidade": "refinarias",
+      "ano": "2024",
+      "fonte": {
+        "nome": "ANP — Anuário 2025, 2.9",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=12",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "17 refinarias de petróleo. A Replan (SP) tinha a maior capacidade instalada."
+      },
+      "obs": "Capacidade e produção efetiva são medidas diferentes."
+    },
+    {
+      "id": "ben-gasolina-producao",
+      "missao": "petroleo-1",
+      "frase": "Em 2024, a produção de gasolina automotiva no Brasil foi de 31.902 mil metros cúbicos.",
+      "valor": 31902,
+      "unidade": "mil m³",
+      "ano": "2024",
+      "fonte": {
+        "nome": "EPE — BEN 2025, anexo X, unidades comerciais",
+        "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=309",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "não conferido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "gasolina automotiva, total transformação, 31.902 mil m³."
+      },
+      "obs": "Saída da transformação. Gasolina automotiva inclui outras transformações. Diesel separado do biodiesel."
+    },
+    {
+      "id": "ben-gasolina-consumo",
+      "missao": "petroleo-1",
+      "frase": "Em 2024, o consumo final de gasolina automotiva no Brasil foi de 32.267 mil metros cúbicos.",
+      "valor": 32267,
+      "unidade": "mil m³",
+      "ano": "2024",
+      "fonte": {
+        "nome": "EPE — BEN 2025, anexo X, unidades comerciais",
+        "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=309",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "não conferido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "gasolina automotiva, consumo final, 32.267 mil m³."
+      },
+      "obs": "Consumo final, exclui usos na transformação. A coluna de diesel separa o biodiesel."
+    },
+    {
+      "id": "ben-diesel-producao",
+      "missao": "petroleo-1",
+      "frase": "Em 2024, a produção de diesel de petróleo no Brasil foi de 48.918 mil metros cúbicos.",
+      "valor": 48918,
+      "unidade": "mil m³",
+      "ano": "2024",
+      "fonte": {
+        "nome": "EPE — BEN 2025, anexo X, unidades comerciais",
+        "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=308",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "não conferido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "diesel de petróleo, total transformação, 48.918 mil m³."
+      },
+      "obs": "Saída da transformação. Gasolina automotiva inclui outras transformações. Diesel separado do biodiesel."
+    },
+    {
+      "id": "ben-diesel-consumo",
+      "missao": "petroleo-1",
+      "frase": "Em 2024, o consumo final de diesel de petróleo no Brasil foi de 58.471 mil metros cúbicos.",
+      "valor": 58471,
+      "unidade": "mil m³",
+      "ano": "2024",
+      "fonte": {
+        "nome": "EPE — BEN 2025, anexo X, unidades comerciais",
+        "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=308",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "não conferido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "diesel de petróleo, consumo final, 58.471 mil m³."
+      },
+      "obs": "Consumo final, exclui usos na transformação. A coluna de diesel separa o biodiesel."
+    },
+    {
+      "id": "ben-querosene-producao",
+      "missao": "petroleo-1",
+      "frase": "Em 2024, a produção de querosene de aviação no Brasil foi de 5.861 mil metros cúbicos.",
+      "valor": 5861,
+      "unidade": "mil m³",
+      "ano": "2024",
+      "fonte": {
+        "nome": "EPE — BEN 2025, anexo X, unidades comerciais",
+        "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=309",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "não conferido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "querosene de aviação, total transformação, 5.861 mil m³."
+      },
+      "obs": "Saída da transformação. Gasolina automotiva inclui outras transformações. Diesel separado do biodiesel."
+    },
+    {
+      "id": "ben-querosene-consumo",
+      "missao": "petroleo-1",
+      "frase": "Em 2024, o consumo final de querosene de aviação no Brasil foi de 4.096 mil metros cúbicos.",
+      "valor": 4096,
+      "unidade": "mil m³",
+      "ano": "2024",
+      "fonte": {
+        "nome": "EPE — BEN 2025, anexo X, unidades comerciais",
+        "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=309",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "não conferido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "querosene de aviação, consumo final, 4.096 mil m³."
+      },
+      "obs": "Consumo final, exclui usos na transformação. A coluna de diesel separa o biodiesel."
+    },
+    {
+      "id": "gasolina-carro",
+      "missao": "petroleo-1",
+      "frase": "Carros estão entre os veículos que usam gasolina.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "EIA — Use of gasoline",
+        "url": "https://www.eia.gov/energyexplained/gasoline/use-of-gasoline.php",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Most gasoline is used in cars and light trucks."
+      },
+      "obs": "Exemplo de uso sem ano específico."
+    },
+    {
+      "id": "diesel-caminhao",
+      "missao": "petroleo-1",
+      "frase": "Muitos caminhões usam diesel para mover o motor.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "EIA — Use of diesel",
+        "url": "https://www.eia.gov/energyexplained/diesel-fuel/use-of-diesel.php",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Diesel engines in trucks, trains, boats, and barges."
+      },
+      "obs": "Exemplo de uso sem ano específico."
+    }
+  ],
+  "rotas": []
+}

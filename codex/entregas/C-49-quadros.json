@@ -1,0 +1,1324 @@
+{
+  "unidade": {
+    "id": "petroleo-1-bruto-e-derivado",
+    "pergunta": "O barril da notícia é o que você põe no tanque?",
+    "resposta_esperada": "Não. A notícia fala do preço do bruto. A gasolina e o diesel são derivados obtidos pelo refino.",
+    "abertura": {
+      "fala": "“O petróleo subiu.” Vamos seguir o óleo do poço até o posto.",
+      "mapa": {
+        "lugar": "Brasil",
+        "mostra": "Mapa de abertura.",
+        "foco": [
+          "BR"
+        ],
+        "nomes": [
+          "BR"
+        ],
+        "acender": [
+          "BR"
+        ]
+      }
+    }
+  },
+  "cadeia": [
+    {
+      "n": 1,
+      "elo": "O barril mede volume. A manchete fala do preço dessa medida de petróleo bruto.",
+      "fatos": [
+        "barril-litros",
+        "conversao-volume",
+        "brent-fevereiro-2026",
+        "brent-marco-2026"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 2,
+      "elo": "O óleo sai do poço e vai para a refinaria, onde o calor ajuda a separar suas partes.",
+      "fatos": [
+        "luz-drake",
+        "separar-bruto"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 3,
+      "elo": "O refino dá vários derivados. Gasolina, diesel e querosene têm usos diferentes.",
+      "fatos": [
+        "produtos-tanque",
+        "luz-drake"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 4,
+      "elo": "O tipo de óleo e a refinaria influem no que sai de cada barril.",
+      "fatos": [
+        "projeto-refinaria",
+        "rendimento-eua",
+        "produtos-tanque"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 5,
+      "elo": "Por isso, vender bruto e precisar comprar diesel de fora são coisas compatíveis. O Brasil fez as duas em 2024.",
+      "fatos": [
+        "brasil-exporta-bruto",
+        "brasil-diesel-importacao-consumo",
+        "brasil-refino-diesel-demanda"
+      ],
+      "simulacao": null
+    }
+  ],
+  "licoes": [
+    {
+      "id": "l1",
+      "titulo": "O que subiu?",
+      "objetivo": "Descubra o que a notícia mede e onde o óleo começa a mudar.",
+      "elos": [
+        1,
+        2
+      ],
+      "disciplina": "economia",
+      "duracao_segundos": 84,
+      "telas": [
+        {
+          "tipo": "animacao",
+          "quem": "rumo",
+          "fala": "Um barril mede volume. Toque para ver quantos litros cabem nessa medida.",
+          "acao": "Toque para revelar.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "São cerca de 159 litros. Barril é uma forma de dizer quanto óleo há.",
+          "fatos": [
+            "barril-litros",
+            "conversao-volume"
+          ],
+          "simulacao": null,
+          "botao": "Ver em litros",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Mapa atual do Brasil. Mostrar a medida no texto após o toque.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "depois": {
+              "acender": [
+                "BR"
+              ]
+            }
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "O óleo que sai do poço é o petróleo bruto. Compare o preço de um barril de um tipo desse óleo em 2026.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "O preço subiu. A medida continuou igual.",
+          "fatos": [
+            "brent-fevereiro-2026",
+            "brent-marco-2026"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Reino Unido",
+            "mostra": "Europa, 2026. Dois preços da mesma referência em abas.",
+            "foco": [
+              "GB",
+              "NO"
+            ],
+            "nomes": [
+              "GB",
+              "NO"
+            ],
+            "estados": [
+              {
+                "rotulo": "27 de fevereiro",
+                "texto": "71,32 dólares por barril.",
+                "acender": [
+                  "GB"
+                ]
+              },
+              {
+                "rotulo": "6 de março",
+                "texto": "95,74 dólares por barril.",
+                "acender": [
+                  "GB"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "De 27 de fevereiro a 6 de março de 2026, o barril passou de 71,32 para 95,74 dólares. O que mudou?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "O tamanho do barril",
+            "O preço da mesma medida",
+            "O volume de cada litro"
+          ],
+          "certa": 1,
+          "se_errar": "Veja o que está em dólares.",
+          "descoberta": "O preço mudou para a mesma quantidade de óleo.",
+          "fatos": [
+            "brent-fevereiro-2026",
+            "brent-marco-2026",
+            "barril-litros",
+            "conversao-volume"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Reino Unido",
+            "mostra": "Europa, 2026. Datas junto dos valores.",
+            "foco": [
+              "GB",
+              "NO"
+            ],
+            "nomes": [
+              "GB",
+              "NO"
+            ]
+          }
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "rumo",
+          "fala": "Siga o óleo desde a origem. O que saiu desse poço?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Petróleo bruto",
+            "Combustível pronto para o posto"
+          ],
+          "certa": 0,
+          "se_errar": "Volte ao nome do óleo assim que sai do poço.",
+          "descoberta": "O poço forneceu o óleo que ainda seria transformado.",
+          "fatos": [
+            "luz-drake"
+          ],
+          "simulacao": null,
+          "quando": "1859",
+          "manchete": "Na Pensilvânia, Drake encontrou petróleo para fazer óleo de iluminação.",
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Mapa dos Estados Unidos com rótulo na Pensilvânia. Episódio de 1859.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US",
+              {
+                "texto": "Pensilvânia",
+                "em": [
+                  -77,
+                  41
+                ],
+                "tipo": "regiao"
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "animacao",
+          "quem": "rumo",
+          "fala": "Na refinaria, o óleo é aquecido, separado e transformado. Essas etapas formam o refino. Veja onde isso acontece no Brasil.",
+          "acao": "Toque para revelar.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Em 2024, a maior refinaria do Brasil em capacidade ficava em São Paulo. O calor separa partes que fervem a temperaturas diferentes.",
+          "fatos": [
+            "separar-bruto",
+            "br-refinarias"
+          ],
+          "simulacao": null,
+          "botao": "Localizar a maior",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Brasil, 2024. Rótulo do estado após o toque.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "depois": {
+              "acender": [
+                "BR"
+              ],
+              "nomes": [
+                {
+                  "texto": "São Paulo",
+                  "em": [
+                    -48,
+                    -22
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tipo": "ordenar",
+          "quem": "rumo",
+          "fala": "Do poço até obter produtos diferentes, qual é a sequência?",
+          "acao": "Toque na ordem certa.",
+          "opcoes": [
+            "Separar as partes pelo calor",
+            "Tirar o óleo do poço",
+            "Levar o bruto à refinaria"
+          ],
+          "certa": [
+            1,
+            2,
+            0
+          ],
+          "se_errar": "Primeiro localize a origem do óleo.",
+          "descoberta": "O óleo chega à refinaria antes da separação pelo calor.",
+          "fatos": [
+            "separar-bruto",
+            "luz-drake"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Desenho atual de poço e torre no Brasil.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "conclusao",
+          "quem": "rumo",
+          "fala": "Leia de novo “O petróleo subiu”. Qual é a tradução para este caso?",
+          "acao": "Complete a frase.",
+          "opcoes": [
+            [
+              "preço",
+              "tamanho"
+            ],
+            [
+              "petróleo bruto",
+              "óleo já separado"
+            ]
+          ],
+          "certa": [
+            0,
+            0
+          ],
+          "se_errar": "A unidade continua igual. Pense no que veio do poço.",
+          "descoberta": "A notícia acompanha o preço do óleo antes do refino.",
+          "fatos": [
+            "brent-fevereiro-2026",
+            "brent-marco-2026",
+            "barril-litros",
+            "conversao-volume"
+          ],
+          "simulacao": null,
+          "frase": "Subiu o ___ do barril de ___.",
+          "mapa": {
+            "lugar": "Reino Unido",
+            "mostra": "Europa, 2026. Manchete sobre o mapa.",
+            "foco": [
+              "GB",
+              "NO"
+            ],
+            "nomes": [
+              "GB",
+              "NO"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "titulo": "A luz e o motor",
+      "objetivo": "Siga produtos diferentes até o mesmo poço.",
+      "elos": [
+        3
+      ],
+      "disciplina": "história",
+      "duracao_segundos": 72,
+      "telas": [
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "O óleo chegou à refinaria. O que ajuda a separar suas partes?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Mudar o tamanho do barril",
+            "Aquecer o óleo",
+            "Trocar o nome do poço"
+          ],
+          "certa": 1,
+          "se_errar": "Lembre o que faz o óleo ferver.",
+          "descoberta": "O calor separa partes do óleo que fervem em temperaturas diferentes.",
+          "fatos": [
+            "separar-bruto"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Desenho atual de uma torre de refino.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Cada produto feito do bruto é um derivado. Veja dois combustíveis que saem do refino.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Gasolina e diesel são derivados diferentes. Um mesmo óleo pode dar os dois.",
+          "fatos": [
+            "produtos-tanque",
+            "ben-gasolina-producao",
+            "ben-diesel-producao",
+            "gasolina-carro",
+            "diesel-caminhao"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Brasil, 2024. Desenhos de carro e caminhão, um por aba.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "estados": [
+              {
+                "rotulo": "Gasolina",
+                "texto": "Move muitos carros. Em 2024, o Brasil produziu gasolina para veículos.",
+                "acender": [
+                  "BR"
+                ]
+              },
+              {
+                "rotulo": "Diesel",
+                "texto": "Move muitos caminhões. O Brasil também produziu diesel de petróleo em 2024.",
+                "acender": [
+                  "BR"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Um caminhão usa diesel. Em que ponto da viagem do petróleo ele encontra seu combustível?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Na saída do poço",
+            "Antes de aquecer o bruto",
+            "Depois do refino"
+          ],
+          "certa": 2,
+          "se_errar": "O que saiu do poço ainda precisa ser transformado.",
+          "descoberta": "O caminhão recebe um derivado.",
+          "fatos": [
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Desenho atual de caminhão junto à bomba.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "O querosene também vem do bruto. Compare a luz de uma casa com o motor de um avião.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "O querosene teve usos diferentes ao longo do tempo.",
+          "fatos": [
+            "luz-drake",
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Desenhos datados separadamente, lamparina de 1859 e jato atual.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ],
+            "estados": [
+              {
+                "rotulo": "Em 1859",
+                "texto": "Na Pensilvânia, querosene para iluminar.",
+                "acender": [
+                  "US"
+                ]
+              },
+              {
+                "rotulo": "Hoje",
+                "texto": "Uma versão própria para aviões a jato.",
+                "acender": [
+                  "US"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "rumo",
+          "fala": "Drake queria iluminar casas. Como outro produto apareceu junto?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "O refino dá vários produtos",
+            "O poço já fornecia gasolina pronta",
+            "A luz mudou o volume do barril"
+          ],
+          "certa": 0,
+          "se_errar": "Lembre os dois combustíveis que podem sair do mesmo óleo.",
+          "descoberta": "Mesmo buscando só querosene, ele obteve outros derivados.",
+          "fatos": [
+            "luz-drake",
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "quando": "1859",
+          "manchete": "Ao produzir querosene para iluminação, Drake também obteve gasolina e a descartou.",
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Pensilvânia, 1859. Desenho de lamparina e recipiente separado.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ]
+          }
+        },
+        {
+          "tipo": "conclusao",
+          "quem": "rumo",
+          "fala": "Ligue cada uso a um combustível que vimos.",
+          "acao": "Complete a frase.",
+          "opcoes": [
+            [
+              "Petróleo bruto",
+              "Gasolina"
+            ],
+            [
+              "diesel",
+              "óleo do poço"
+            ],
+            [
+              "gasolina",
+              "querosene de aviação"
+            ]
+          ],
+          "certa": [
+            1,
+            0,
+            1
+          ],
+          "se_errar": "Compare o que vai à estrada com o que vai ao ar.",
+          "descoberta": "Um só ponto de partida pode abastecer veículos bem diferentes.",
+          "fatos": [
+            "produtos-tanque",
+            "luz-drake",
+            "gasolina-carro",
+            "diesel-caminhao"
+          ],
+          "simulacao": null,
+          "frase": "___ para o carro, ___ para o caminhão e ___ para o jato.",
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Desenho atual de carro, caminhão e jato.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "titulo": "O que cabe na conta",
+      "objetivo": "Compare o que entra na refinaria com os produtos que saem.",
+      "elos": [
+        4
+      ],
+      "disciplina": "economia",
+      "duracao_segundos": 72,
+      "telas": [
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "O avião a jato precisa de combustível. Qual derivado vimos nesse uso?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Óleo recém-extraído",
+            "Querosene de aviação",
+            "Diesel de caminhão"
+          ],
+          "certa": 1,
+          "se_errar": "Lembre o produto que também teve uma versão para iluminar casas.",
+          "descoberta": "O querosene de aviação é uma das saídas do refino.",
+          "fatos": [
+            "produtos-tanque",
+            "luz-drake"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Desenho de jato atual.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ]
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Nos Estados Unidos em 2025, compare as partes do volume que saiu do refino. O grupo do diesel inclui outros combustíveis.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "A gasolina sozinha ficou abaixo da metade. São parcelas aproximadas da saída.",
+          "fatos": [
+            "rendimento-eua",
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Estados Unidos, 2025. Abas com as parcelas, arredondadas.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ],
+            "estados": [
+              {
+                "rotulo": "Estrada e outros usos",
+                "texto": "Gasolina de carro, 43,3%. Grupo do diesel, 28,3%.",
+                "acender": [
+                  "US"
+                ]
+              },
+              {
+                "rotulo": "Aviação e demais",
+                "texto": "Querosene de aviação, 10,4%. Outros produtos, 17,9%.",
+                "acender": [
+                  "US"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "rumo",
+          "fala": "É possível contar todo o volume que saiu como gasolina?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Sim, basta medir em barris",
+            "Não, parte saiu como outros derivados"
+          ],
+          "certa": 1,
+          "se_errar": "Localize a parcela do querosene.",
+          "descoberta": "Medir tudo em barris não torna os produtos iguais.",
+          "fatos": [
+            "rendimento-eua",
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "quando": "2025",
+          "manchete": "Nos Estados Unidos, a gasolina de carro foi cerca de 43,3% do volume de saída.",
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Estados Unidos, 2025. Número grande sobre o mapa.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ]
+          }
+        },
+        {
+          "tipo": "animacao",
+          "quem": "rumo",
+          "fala": "O óleo de alguns poços é mais pesado que o de outros. Veja para qual tipo a maioria das refinarias americanas foi projetada.",
+          "acao": "Toque para revelar.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Em 2016, a maioria era feita para óleo médio a pesado. O tipo de óleo importa para o refino.",
+          "fatos": [
+            "projeto-refinaria"
+          ],
+          "simulacao": null,
+          "botao": "Ver o tipo de óleo",
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Estados Unidos, 2016. Mapa acende após o toque.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ],
+            "depois": {
+              "acender": [
+                "US"
+              ]
+            }
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "O tipo de óleo muda e as refinarias também. Dá para prometer a mesma divisão de produtos em todo lugar?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Não, é preciso saber qual óleo e qual refinaria",
+            "Sim, basta que o barril tenha o mesmo tamanho"
+          ],
+          "certa": 0,
+          "se_errar": "Pense no óleo para o qual a refinaria foi feita.",
+          "descoberta": "A divisão que vimos é uma média de um país em um ano.",
+          "fatos": [
+            "projeto-refinaria",
+            "rendimento-eua",
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Mapa dos Estados Unidos. Exemplo de 2025.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ]
+          }
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "rumo",
+          "fala": "Nos transportes, como o petróleo chega ao tanque de um caminhão a diesel?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Direto do poço",
+            "Depois de passar pelo refino"
+          ],
+          "certa": 1,
+          "se_errar": "O diesel já passou por uma transformação.",
+          "descoberta": "A conta mundial inclui a energia dos derivados usados nos veículos.",
+          "fatos": [
+            "transporte-mundo",
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "quando": "2022",
+          "manchete": "O petróleo forneceu quase 91% da energia dos transportes no mundo.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Mapa mundial de 2022. Parcela aproximada da energia.",
+            "foco": [
+              "BR",
+              "US"
+            ],
+            "nomes": [
+              "BR",
+              "US"
+            ],
+            "caixa": [
+              -175,
+              -55,
+              175,
+              76
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "brasil",
+      "titulo": "E no Brasil?",
+      "objetivo": "Descubra como sai petróleo do país enquanto chega combustível.",
+      "elos": [
+        5
+      ],
+      "disciplina": "geografia",
+      "duracao_segundos": 60,
+      "telas": [
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "O Brasil produziu 3,8 milhões de barris de petróleo por dia em 2025. Isso já diz quanto diesel ficou pronto?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Sim, basta passar para litros",
+            "Não, o bruto pode virar vários produtos"
+          ],
+          "certa": 1,
+          "se_errar": "A mesma medida serve para produtos diferentes.",
+          "descoberta": "Para saber quanto diesel saiu, precisamos olhar o refino.",
+          "fatos": [
+            "bruto-br-2025",
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Brasil, 2025. Produção diária de óleo.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Em 2024, o Brasil vendeu e comprou petróleo bruto. Siga as duas direções no mapa.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Saiu mais bruto do que entrou. Ainda falta olhar o diesel.",
+          "fatos": [
+            "br-origem",
+            "brasil-petroleo-china",
+            "brasil-exporta-bruto",
+            "brasil-importa-bruto"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Mapa de 2024. China e Arábia Saudita se alternam.",
+            "foco": [
+              "BR",
+              "SA",
+              "CN"
+            ],
+            "nomes": [
+              "BR",
+              "SA",
+              "CN"
+            ],
+            "estados": [
+              {
+                "rotulo": "Saída",
+                "texto": "Vendeu 637,3 milhões de barris. A China foi o maior destino.",
+                "acender": [
+                  "CN"
+                ]
+              },
+              {
+                "rotulo": "Entrada",
+                "texto": "Comprou 103,2 milhões de barris. A Arábia Saudita foi a maior origem.",
+                "acender": [
+                  "SA"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Em 2024, a China foi o principal destino das vendas que vimos. Qual produto o Brasil enviou para lá?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Óleo antes do refino",
+            "Diesel pronto para uso"
+          ],
+          "certa": 0,
+          "se_errar": "O mapa mostrou a viagem do óleo que sai do poço.",
+          "descoberta": "O mapa acompanhou as vendas de bruto. O diesel fica em outra conta.",
+          "fatos": [
+            "brasil-exporta-bruto",
+            "brasil-petroleo-china"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Mapa Brasil e China, 2024.",
+            "foco": [
+              "BR",
+              "CN"
+            ],
+            "nomes": [
+              "BR",
+              "CN"
+            ]
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Em 2024, compare o diesel de petróleo feito no Brasil com o que foi usado no país. Os números estão em milhões de litros.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "A produção ficou abaixo do uso. O Brasil comprou diesel de fora para completar.",
+          "fatos": [
+            "ben-diesel-producao",
+            "ben-diesel-consumo",
+            "brasil-diesel-importacao-consumo",
+            "brasil-refino-diesel-demanda"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Mapa do Brasil em 2024. Duas abas na mesma unidade de volume.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "estados": [
+              {
+                "rotulo": "Feito aqui",
+                "texto": "48.918 milhões de litros.",
+                "acender": [
+                  "BR"
+                ]
+              },
+              {
+                "rotulo": "Uso final",
+                "texto": "58.471 milhões de litros.",
+                "acender": [
+                  "BR"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "rumo",
+          "fala": "O Brasil vendeu bruto em 2024. Por que ainda comprou diesel de fora?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Todo óleo vendido era diesel",
+            "O país não tinha refinarias",
+            "Faltou diesel feito aqui para cobrir o uso"
+          ],
+          "certa": 2,
+          "se_errar": "Compare a produção com o uso do mesmo combustível.",
+          "descoberta": "O Brasil vendeu óleo e comprou parte do combustível pronto.",
+          "fatos": [
+            "brasil-diesel-importacao-consumo",
+            "brasil-refino-diesel-demanda",
+            "brasil-exporta-bruto"
+          ],
+          "simulacao": null,
+          "quando": "2024",
+          "manchete": "As compras externas de diesel equivaliam a 18,6% do consumo total brasileiro de diesel.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Mapa do Brasil em 2024.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "cena": {
+    "objetivo": "Ajude Lia a corrigir um aviso do porto sobre o que entrou e saiu do Brasil.",
+    "aberturas": {
+      "A": [
+        {
+          "tipo": "fala",
+          "quem": "lia",
+          "fala": "Chegaram os dados de 2024. No aviso do porto, juntaram o óleo que saiu e o diesel que entrou numa linha só!",
+          "acao": "Continue a conversa.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Lia precisa separar os produtos antes de publicar o aviso.",
+          "fatos": [
+            "brasil-exporta-bruto",
+            "brasil-diesel-importacao-consumo",
+            "brasil-refino-diesel-demanda"
+          ],
+          "simulacao": {
+            "premissa": "Lia prepara um aviso fictício no porto brasileiro sobre os dados de 2024."
+          },
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Cais atual. Lia preocupada com o aviso de 2024.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Se o Brasil vendeu petróleo, sobrou diesel também. Posso riscar a compra do aviso?",
+          "acao": "Dê seu palpite.",
+          "opcoes": [
+            "Pode riscar",
+            "Mantenha a compra"
+          ],
+          "certa": 1,
+          "se_errar": null,
+          "descoberta": "Vender petróleo bruto não garante diesel suficiente.",
+          "fatos": [
+            "brasil-exporta-bruto",
+            "brasil-diesel-importacao-consumo",
+            "brasil-refino-diesel-demanda"
+          ],
+          "simulacao": {
+            "premissa": "Lia prepara um aviso fictício no porto brasileiro sobre os dados de 2024."
+          },
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Cais atual. Rumo confiante diante do aviso de 2024.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "lia",
+          "fala": "Antes de mexer no aviso de 2024, qual par de produtos precisamos separar?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Bruto e diesel",
+            "Barril e litro",
+            "Poço e porto"
+          ],
+          "certa": 0,
+          "se_errar": "Procure produtos, não medidas ou lugares.",
+          "descoberta": "O aviso mistura um óleo que ainda vai mudar com um combustível pronto.",
+          "fatos": [
+            "brasil-exporta-bruto",
+            "brasil-diesel-importacao-consumo",
+            "brasil-refino-diesel-demanda"
+          ],
+          "simulacao": {
+            "premissa": "Lia prepara um aviso fictício no porto brasileiro sobre os dados de 2024."
+          },
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Desenho atual do cais, com a prancheta de Lia.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        }
+      ],
+      "B": []
+    },
+    "telas": [
+      {
+        "tipo": "ordenar",
+        "quem": "lia",
+        "fala": "Mostre ao Rumo o caminho até o caminhão.",
+        "acao": "Toque na ordem certa.",
+        "opcoes": [
+          "Abastecer com diesel",
+          "Extrair petróleo bruto",
+          "Refinar o óleo"
+        ],
+        "certa": [
+          1,
+          2,
+          0
+        ],
+        "se_errar": "Lembre o que o caminhão recebe.",
+        "descoberta": "O refino fica entre o poço e o tanque.",
+        "fatos": [
+          "separar-bruto",
+          "produtos-tanque"
+        ],
+        "simulacao": {
+          "premissa": "Lia prepara um aviso fictício no porto brasileiro sobre os dados de 2024."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Desenho atual do cais, com a prancheta de Lia.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            "BR"
+          ]
+        }
+      },
+      {
+        "tipo": "escolha",
+        "quem": "rumo",
+        "fala": "Lia abriu a linha das vendas brasileiras de bruto em 2024. Que destino ficou em primeiro lugar?",
+        "acao": "Escolha uma resposta.",
+        "opcoes": [
+          "Arábia Saudita",
+          "China"
+        ],
+        "certa": 1,
+        "se_errar": "A Arábia Saudita apareceu nas compras brasileiras.",
+        "descoberta": "A China foi o principal destino do bruto brasileiro.",
+        "fatos": [
+          "brasil-exporta-bruto",
+          "brasil-petroleo-china"
+        ],
+        "simulacao": {
+          "premissa": "Lia prepara um aviso fictício no porto brasileiro sobre os dados de 2024."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Brasil e China, 2024. Aviso em primeiro plano.",
+          "foco": [
+            "BR",
+            "CN"
+          ],
+          "nomes": [
+            "BR",
+            "CN"
+          ]
+        }
+      },
+      {
+        "tipo": "comparar",
+        "quem": "lia",
+        "fala": "Agora confira a linha do diesel de petróleo em 2024. Alterne entre a produção e o uso final.",
+        "acao": "Alterne as duas abas.",
+        "opcoes": null,
+        "certa": null,
+        "se_errar": null,
+        "descoberta": "O uso foi maior que a produção.",
+        "fatos": [
+          "ben-diesel-producao",
+          "ben-diesel-consumo"
+        ],
+        "simulacao": {
+          "premissa": "Lia prepara um aviso fictício no porto brasileiro sobre os dados de 2024."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Mapa do Brasil em 2024. O aviso ganha duas colunas.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            "BR"
+          ],
+          "estados": [
+            {
+              "rotulo": "Produção",
+              "texto": "48.918 milhões de litros.",
+              "acender": [
+                "BR"
+              ]
+            },
+            {
+              "rotulo": "Uso final",
+              "texto": "58.471 milhões de litros.",
+              "acender": [
+                "BR"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "tipo": "escolha",
+        "quem": "rumo",
+        "fala": "Como o Brasil cobriu parte da diferença em 2024?",
+        "acao": "Escolha uma resposta.",
+        "opcoes": [
+          "Contou o óleo vendido como diesel",
+          "Trouxe diesel de fora"
+        ],
+        "certa": 1,
+        "se_errar": "Volte à linha de entrada do combustível.",
+        "descoberta": "A compra de diesel precisa aparecer no aviso.",
+        "fatos": [
+          "ben-diesel-producao",
+          "ben-diesel-consumo",
+          "brasil-diesel-importacao-consumo",
+          "brasil-refino-diesel-demanda"
+        ],
+        "simulacao": {
+          "premissa": "Lia prepara um aviso fictício no porto brasileiro sobre os dados de 2024."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Desenho atual do cais, com a prancheta de Lia.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            "BR"
+          ]
+        }
+      },
+      {
+        "tipo": "conclusao",
+        "quem": "lia",
+        "fala": "Vamos fechar o aviso do porto sobre 2024.",
+        "acao": "Complete a frase.",
+        "opcoes": [
+          [
+            "bruto",
+            "só diesel"
+          ],
+          [
+            "óleo do poço",
+            "diesel"
+          ]
+        ],
+        "certa": [
+          0,
+          1
+        ],
+        "se_errar": "Confira de qual produto o uso superou a produção.",
+        "descoberta": "O aviso distingue o que saiu do país e o que entrou.",
+        "fatos": [
+          "brasil-exporta-bruto",
+          "brasil-diesel-importacao-consumo",
+          "brasil-refino-diesel-demanda"
+        ],
+        "simulacao": {
+          "premissa": "Lia prepara um aviso fictício no porto brasileiro sobre os dados de 2024."
+        },
+        "frase": "O Brasil vendeu ___ e comprou parte do ___ que usou.",
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Lia sorri ao separar as linhas do aviso de 2024.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            "BR"
+          ]
+        }
+      },
+      {
+        "tipo": "escolha",
+        "quem": "rumo",
+        "fala": "Meu bico pulou a refinaria! Então o barril da notícia é o que você põe no tanque?",
+        "acao": "Escolha uma resposta.",
+        "opcoes": [
+          "Não. A notícia fala do bruto e o tanque recebe um derivado",
+          "Sim. É o mesmo óleo com outra medida"
+        ],
+        "certa": 0,
+        "se_errar": "Refaça o caminho do poço ao tanque.",
+        "descoberta": "A manchete acompanha o preço do bruto. Saber o preço do combustível exige mais informações.",
+        "fatos": [
+          "produtos-tanque",
+          "brent-fevereiro-2026",
+          "brent-marco-2026"
+        ],
+        "simulacao": {
+          "premissa": "Lia prepara um aviso fictício no porto brasileiro sobre os dados de 2024."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Cais atual. Rumo aponta para o poço e o posto.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            "BR"
+          ]
+        }
+      },
+      {
+        "tipo": "escolha",
+        "quem": "lia",
+        "fala": "Outra notícia diz “Petróleo despenca”. O que você pode afirmar sobre o combustível de um jato?",
+        "acao": "Escolha uma resposta.",
+        "opcoes": [
+          "Caiu na mesma proporção",
+          "É um derivado e a notícia só dá o preço do bruto"
+        ],
+        "certa": 1,
+        "se_errar": "Separe o produto da notícia daquele que abastece o avião.",
+        "descoberta": "A notícia não diz quanto custa o querosene. A seguir, vamos descobrir por que o barril despenca ou dispara.",
+        "fatos": [
+          "produtos-tanque",
+          "brent-fevereiro-2026",
+          "brent-marco-2026"
+        ],
+        "simulacao": {
+          "premissa": "Outra manchete fictícia anuncia uma queda no preço do bruto e não informa o preço do combustível de aviação."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Desenho atual de um jato sobre a nova manchete.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            "BR"
+          ]
+        }
+      }
+    ]
+  }
+}
