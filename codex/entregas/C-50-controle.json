@@ -34,7 +34,7 @@
       "palavra": "capacidade ociosa",
       "definicao": "Produção extra que pode começar em pouco tempo e ser mantida.",
       "apresentada_em": "l2-6",
-      "explicacao": "Capacidade ociosa é produção extra que pode começar logo e se manter. Estoque é o óleo já guardado. Compare dois momentos de 2026."
+      "explicacao": "Capacidade ociosa é produção extra que pode começar logo e se manter. Compare a folga de dois países em novembro de 2026."
     },
     {
       "palavra": "royalties",
@@ -168,22 +168,6 @@
       ]
     },
     {
-      "tela": "brasil-5",
-      "responde_com": [
-        "brasil-2",
-        "brasil-3",
-        "brasil-4"
-      ]
-    },
-    {
-      "tela": "brasil-6",
-      "responde_com": [
-        "l1-2",
-        "l1-9",
-        "brasil-4"
-      ]
-    },
-    {
       "tela": "cena-A-3",
       "responde_com": [
         "l2-2",
@@ -200,7 +184,7 @@
     {
       "tela": "cena-2",
       "responde_com": [
-        "l3-1",
+        "l2-6",
         "cena-1"
       ]
     },
