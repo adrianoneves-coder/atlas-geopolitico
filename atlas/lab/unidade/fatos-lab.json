@@ -3,7 +3,7 @@
   "fatos": [
     {
       "id": "barril-litros",
-      "frase": "Um barril de petróleo equivale a cerca de 159 litros.",
+      "frase": "A produção e a venda de petróleo são medidas em barris. Um barril equivale a 159 litros.",
       "valor": 159,
       "unidade": "litros por barril",
       "ano": "s/d",
@@ -13,7 +13,7 @@
         "tipo": "oficial",
         "lido_em": "2026-12-20",
         "como_li": "página aberta",
-        "trecho": "equivalendo um barril a 159 litros."
+        "trecho": "A produção e comercialização de petróleo é medida em barris, equivalendo um barril a 159 litros."
       },
       "obs": "Medida de volume, sem ano de observação. A página é de 18/08/2014. A conversão da ANP em 2024 dá 1.000 ÷ 6,2898 ≈ 159."
     },

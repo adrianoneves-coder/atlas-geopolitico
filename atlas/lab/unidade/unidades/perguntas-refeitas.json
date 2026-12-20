@@ -2,7 +2,7 @@
  "unidade": {
   "id": "perguntas-refeitas",
   "pergunta": "Por que o diesel sobe no Brasil, se o Brasil exporta petróleo?",
-  "resposta_esperada": "As refinarias do Brasil não fazem todo o diesel que o país usa, e parte dele vem de fora. A maior parte da carga anda por estrada. Em março de 2026, com Ormuz fechado, o litro do diesel subiu quase R$ 1,50 em um mês."
+  "resposta_esperada": "As refinarias do Brasil não fazem todo o diesel que o país usa, e parte dele vem de fora. A maior parte da carga anda por estrada. Em março de 2026, com Ormuz fechado, o litro do diesel custava quase R$ 1,50 a mais que um mês antes; a conta não separa quanto dessa alta veio de Ormuz."
  },
  "licoes": [
   {
@@ -14,11 +14,11 @@
     {
      "tipo": "escolha",
      "quem": "lia",
-     "fala": "O Brasil vende petróleo bruto e ainda compra diesel de fora. Quem não dá conta de todo o diesel do país?",
+     "fala": "O Brasil vende petróleo bruto, mas em 2025 comprou de fora 23% do diesel que usou. O que falta ao país?",
      "acao": "Escolha uma resposta.",
      "mapa": {
       "lugar": "Brasil",
-      "mostra": "Depois da resposta, a foto sai e o mapa mostra o Brasil aceso, com a parte do diesel que veio de fora em 2025.",
+      "mostra": "Brasil aceso, com a parte do diesel que veio de fora em 2025. Depois da resposta certa, a foto da refinaria entra por cima do mapa.",
       "foco": [
        "BR"
       ],
@@ -44,27 +44,28 @@
       "descricao": "Mapa do Brasil, em destaque, com a parte do diesel que veio de fora em 2025: 23%."
      },
      "opcoes": [
-      "Os poços",
-      "As refinarias",
-      "Os postos"
+      "Petróleo",
+      "Refinaria",
+      "Transporte"
      ],
      "certa": 1,
-     "se_errar": "Petróleo bruto não falta: o país até vende. O que falta é transformar em diesel.",
-     "descoberta": "As refinarias daqui não fazem todo o diesel que o país usa: em 2025, quase um quarto veio de fora.",
+     "se_errar": "Petróleo bruto o país tem, e até vende. Pense no que transforma o bruto em diesel.",
+     "descoberta": "As refinarias daqui não fazem todo o diesel que o país usa. O que falta, o Brasil compra pronto de fora.",
      "fatos": [
       "brasil-diesel-2025",
-      "brasil-refino-diesel-demanda"
+      "brasil-refino-diesel-demanda",
+      "brasil-petroleo-china"
      ],
      "simulacao": null,
      "imagem": {
       "id": "refinaria-cubatao",
-      "quando": "antes"
+      "quando": "depois"
      }
     },
     {
      "tipo": "palpite",
      "quem": "lia",
-     "fala": "Da carga que cruza o Brasil, quanto vai por estrada, como na foto?",
+     "fala": "Em 2017, mediram a carga que cruzou o Brasil. Quanto foi por estrada, como na foto?",
      "acao": "Dê um palpite.",
      "mapa": {
       "lugar": "Brasil",
@@ -89,7 +90,7 @@
        "numero": {
         "lugar": "BR",
         "valor": 66.21,
-        "sufixo": "% da carga, por estrada",
+        "sufixo": "% da carga × km",
         "fato": "brasil-carga-rodovia-2017"
        }
       },
@@ -102,7 +103,7 @@
      ],
      "certa": 2,
      "se_errar": null,
-     "descoberta": "Em 2017, 66% da carga do Brasil foi por estrada. Diesel mais caro pode encarecer o que o caminhão leva.",
+     "descoberta": "Em 2017, 66% da carga do Brasil foi por estrada, contando peso e distância. Diesel mais caro pode encarecer esse transporte.",
      "fatos": [
       "brasil-carga-rodovia-2017",
       "diesel-custo-indireto-2026"
@@ -174,12 +175,11 @@
      ],
      "certa": 1,
      "se_errar": null,
-     "descoberta": "Em um mês, o litro do diesel subiu quase R$ 1,50 no Brasil: de R$ 6,09 para R$ 7,57.",
+     "descoberta": "O litro foi de R$ 6,09 para R$ 7,57 em um mês. A conta não separa quanto dessa alta veio de Ormuz.",
      "fatos": [
       "diesel-s10-marco-2026",
       "diesel-s10-fevereiro-2026",
-      "ormuz-fechamento-mme-2026",
-      "brasil-diesel-2025"
+      "ormuz-fechamento-mme-2026"
      ],
      "simulacao": null,
      "imagem": {
