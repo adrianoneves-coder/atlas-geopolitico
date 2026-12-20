@@ -4,7 +4,7 @@ O tocador (`atlas/lab/unidade/`) lê uma unidade de `unidades/<id>.json` e toca 
 
 Conferir antes de entregar: `node atlas/lab/unidade/validar-unidade.mjs atlas/lab/unidade/unidades/<id>.json` (termina com "OK: nenhum erro").
 
-Unidades de hoje: `ormuz-amostra` (a amostra antiga), `ormuz-fotos` (sete telas soltas com fotos), `amostra-graficos` (cinco telas com o gráfico de linha e o de partes, com números da EIA) e `ormuz-brasil`, a unidade do roteiro aprovado (`codex/entregas/C-41-quadros.json`). Por ora, `ormuz-brasil` tem só a lição 1 ("A saída do Golfo"), com as 8 telas na ordem do roteiro e sem mudança de texto, mais a `imagem` nas telas 1, 3 e 6; a cena está vazia (só o `objetivo`) e não aparece na lista.
+Unidades de hoje: `ormuz-amostra` (a amostra antiga), `ormuz-fotos` (sete telas soltas com fotos), `amostra-graficos` (cinco telas com o gráfico de linha e o de partes, com números da EIA) e `ormuz-brasil`, a unidade do roteiro aprovado (`codex/entregas/C-41-quadros.json`). Por ora, `ormuz-brasil` tem só a lição 1 ("A saída do Golfo"), com as 8 telas na ordem do roteiro e sem mudança de texto, mais a `imagem` nas telas 1, 3 e 6; a cena está vazia (só o `objetivo`) e não aparece na lista. Duas amostras de roteiro (A-107): `petroleo-u1-fable` (lição 1 da unidade 1 da trilha do petróleo, 7 telas) e `perguntas-refeitas` (parte `refeitas`: as telas 4, 5 e 6 de `ormuz-fotos` com as mesmas fotos e fatos e perguntas novas; `ormuz-fotos` fica como estava, para comparar).
 
 ## Estrutura
 
@@ -236,7 +236,7 @@ Vista de perto (altura do mapa até 17° de latitude, como as telas do Golfo) us
 
 ## Dados de apoio
 
-`fatos.json` e `lugares.json` são gerados por `node atlas/lab/unidade/gerar-dados.mjs` (copia `codex/entregas/C-34-fatos.json` e, quando existir, `C-41-fatos.json`). Não editar à mão: fato ou lugar novo entra na fonte e o script roda de novo.
+`fatos.json` e `lugares.json` são gerados por `node atlas/lab/unidade/gerar-dados.mjs` (copia `codex/entregas/C-34-fatos.json`, `C-41-fatos.json` quando existir e, por último, `fatos-lab.json`, desta pasta). Não editar à mão: fato ou lugar novo entra na fonte e o script roda de novo. `fatos-lab.json` guarda os fatos que o laboratório usa e que ainda não estão em `codex/entregas/` na `main`, no formato dos arquivos do Codex (fonte, endereço, data da leitura e o trecho lido); quando o arquivo do Codex com o mesmo fato entrar no gerador, o fato sai de `fatos-lab.json`, porque `id` repetido faz o gerador parar.
 
 ## Versão dos arquivos
 

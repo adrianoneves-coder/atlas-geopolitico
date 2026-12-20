@@ -1,0 +1,417 @@
+{
+ "unidade": {
+  "id": "petroleo-u1-fable",
+  "pergunta": "O barril da notícia é o que você põe no tanque?",
+  "resposta_esperada": "Não. O barril da notícia é de petróleo bruto, como sai do poço. O que vai no tanque é um derivado, como a gasolina e o diesel, feito do bruto na refinaria. Por isso um país pode produzir muito petróleo bruto e ainda comprar derivado de fora.",
+  "abertura": {
+   "fala": "A notícia diz: “o petróleo subiu”. Mas que petróleo é esse? E o que ele tem a ver com o posto?"
+  }
+ },
+ "cadeia": [
+  {
+   "n": 1,
+   "elo": "Petróleo se mede e se vende em barris. Um barril são 159 litros.",
+   "fatos": [
+    "barril-litros"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 2,
+   "elo": "O petróleo da notícia é o bruto. A refinaria separa e transforma o bruto em gasolina, diesel e querosene de avião: os derivados.",
+   "fatos": [
+    "separar-bruto",
+    "produtos-tanque"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 3,
+   "elo": "Os mesmos barris dão vários derivados de uma vez. Nos Estados Unidos, em 2025, menos da metade virou gasolina.",
+   "fatos": [
+    "rendimento-eua"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 4,
+   "elo": "Ter petróleo bruto não é ter derivado pronto: o Brasil produziu 3,8 milhões de barris por dia em 2025 e comprou de fora 23% do diesel.",
+   "fatos": [
+    "bruto-br-2025",
+    "brasil-diesel-2025"
+   ],
+   "simulacao": null
+  }
+ ],
+ "licoes": [
+  {
+   "id": "l1",
+   "titulo": "O petróleo da notícia",
+   "objetivo": "O que é o petróleo da notícia, e por que não é ele que você compra no posto.",
+   "elos": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "disciplina": "economia",
+   "telas": [
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "Este navio está enchendo de petróleo, no Iraque. Petróleo se vende por barril. Quantos litros tem um barril?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Iraque",
+      "mostra": "Depois do palpite, a foto sai e o mapa mostra o Iraque aceso, com o Golfo Pérsico ao lado.",
+      "foco": [
+       "IQ",
+       "Ormuz"
+      ],
+      "acender": [
+       "IQ"
+      ],
+      "nomes": [
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         50.3,
+         27.6
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do Iraque, em destaque, com o Golfo Pérsico ao lado."
+     },
+     "opcoes": [
+      "Uns 50 litros",
+      "Uns 160 litros",
+      "Uns 500 litros"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "descoberta": "Um barril são 159 litros. É em barris que o petróleo é medido e vendido.",
+     "fatos": [
+      "barril-litros"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "petroleiro-iraque",
+      "quando": "antes"
+     }
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "Ninguém põe petróleo no tanque. Antes ele passa por uma refinaria, como esta, em Cubatão (SP). O que sai dela?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "Depois do palpite, a foto sai e o mapa mostra o Brasil aceso.",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do Brasil, em destaque."
+     },
+     "opcoes": [
+      "Petróleo mais limpo",
+      "Só gasolina",
+      "Vários combustíveis"
+     ],
+     "certa": 2,
+     "se_errar": null,
+     "descoberta": "O petróleo da notícia é o bruto, como sai do poço. A refinaria faz dele gasolina, diesel e querosene de avião: os derivados.",
+     "fatos": [
+      "separar-bruto",
+      "produtos-tanque"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "refinaria-cubatao",
+      "quando": "antes"
+     },
+     "resumo": true
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "Refinarias dos Estados Unidos, 2025. De cada 100 barris de petróleo bruto, quantos viraram gasolina?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "Os Estados Unidos acesos. Depois do palpite, a barra do que sai de 100 barris entra por cima do mapa.",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque."
+     },
+     "opcoes": [
+      "Um quarto",
+      "Quase metade",
+      "Quase tudo"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "grafico": {
+      "tipo": "partes",
+      "quando": "depois",
+      "titulo": "O que sai de 100 barris de petróleo bruto",
+      "unidade": "barris de cada derivado, nos EUA, em 2025",
+      "nota": "O resto é a diferença até 100. No refino o volume cresce: somados, os produtos passam de 100 barris.",
+      "total": 100,
+      "partes": [
+       {
+        "nome": "gasolina",
+        "valor": 45.9
+       },
+       {
+        "nome": "grupo do diesel",
+        "valor": 30.0
+       },
+       {
+        "nome": "querosene de avião",
+        "valor": 11.0
+       },
+       {
+        "nome": "o resto, até 100",
+        "diferenca": true
+       }
+      ],
+      "fonte": {
+       "nome": "EIA (EUA)",
+       "detalhe": "U.S. Energy Information Administration, tabela U.S. Refinery Yield, dado anual",
+       "ano": 2025,
+       "url": "https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm",
+       "lido_em": "2026-12-20"
+      }
+     },
+     "descoberta": "Foram 46 de cada 100. O resto virou diesel, querosene de avião e outros derivados.",
+     "fatos": [
+      "rendimento-eua"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "Olhe a barra. Para saírem 60 barris do grupo do diesel, quantos de petróleo bruto entram?",
+     "acao": "Escolha uma resposta.",
+     "grafico": {
+      "tipo": "partes",
+      "quando": "antes",
+      "titulo": "O que sai de 100 barris de petróleo bruto",
+      "unidade": "barris de cada derivado, nos EUA, em 2025",
+      "nota": "O resto é a diferença até 100. No refino o volume cresce: somados, os produtos passam de 100 barris.",
+      "total": 100,
+      "partes": [
+       {
+        "nome": "gasolina",
+        "valor": 45.9
+       },
+       {
+        "nome": "grupo do diesel",
+        "valor": 30.0
+       },
+       {
+        "nome": "querosene de avião",
+        "valor": 11.0
+       },
+       {
+        "nome": "o resto, até 100",
+        "diferenca": true
+       }
+      ],
+      "fonte": {
+       "nome": "EIA (EUA)",
+       "detalhe": "U.S. Energy Information Administration, tabela U.S. Refinery Yield, dado anual",
+       "ano": 2025,
+       "url": "https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm",
+       "lido_em": "2026-12-20"
+      }
+     },
+     "opcoes": [
+      "60 barris",
+      "100 barris",
+      "200 barris"
+     ],
+     "certa": 2,
+     "se_errar": "De cada 100 barris que entram, só 30 saem como grupo do diesel. Para 60, é o dobro.",
+     "descoberta": "Para 60 do grupo do diesel entram 200 barris. A gasolina e o querosene saem junto: o mesmo barril dá vários derivados.",
+     "fatos": [
+      "rendimento-eua"
+     ],
+     "simulacao": {
+      "premissa": "Conta feita com a proporção média das refinarias dos Estados Unidos em 2025. Cada refinaria pode ajustar um pouco a mistura do que produz."
+     },
+     "resumo": true
+    },
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "O mapa mostra o petróleo bruto que o Brasil produziu em 2025. Do diesel que o país usou, quanto veio de fora?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "Brasil aceso, com a produção de petróleo bruto de 2025 ao lado. Depois do palpite, o número troca para a parte do diesel que veio de fora.",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "numero": {
+       "lugar": "BR",
+       "valor": 3.8,
+       "sufixo": " milhões de barris/dia",
+       "fato": "bruto-br-2025"
+      },
+      "depois": {
+       "numero": {
+        "lugar": "BR",
+        "valor": 23,
+        "sufixo": "% do diesel veio de fora",
+        "fato": "brasil-diesel-2025"
+       }
+      },
+      "descricao": "Mapa do Brasil, em destaque, com a produção de petróleo bruto de 2025: 3,8 milhões de barris por dia."
+     },
+     "opcoes": [
+      "Nada",
+      "Quase um quarto",
+      "Mais da metade"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "descoberta": "Em 2025, 23% do diesel usado no Brasil veio de fora. Ter petróleo bruto não é ter diesel pronto.",
+     "fatos": [
+      "bruto-br-2025",
+      "brasil-diesel-2025"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "ordenar",
+     "quem": "lia",
+     "fala": "Siga um diesel que chega pronto ao Brasil, de navio. Ponha o caminho dele em ordem, do começo ao fim.",
+     "acao": "Toque na ordem do caminho.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "Brasil aceso, com o oceano Atlântico ao lado. Sem rota: o caminho é a pessoa que monta.",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do Brasil, em destaque, com o oceano Atlântico ao lado."
+     },
+     "opcoes": [
+      "Navio",
+      "Posto",
+      "Poço",
+      "Refinaria"
+     ],
+     "certa": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "se_errar": "Se o diesel chega pronto, ele já passou pela refinaria antes de entrar no navio.",
+     "descoberta": "O diesel importado foi refinado lá fora: o petróleo bruto virou derivado antes de embarcar.",
+     "fatos": [
+      "brasil-diesel-2025"
+     ],
+     "simulacao": {
+      "premissa": "Caminho simplificado do diesel que o Brasil compra de fora e recebe por mar. Não descreve uma carga específica."
+     }
+    },
+    {
+     "tipo": "conclusao",
+     "quem": "rumo",
+     "fala": "Então: o barril da notícia é o que você põe no tanque? Complete a resposta.",
+     "acao": "Escolha a peça de cada lacuna.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "Depois da resposta, a foto do posto sai e o mapa mostra o Brasil aceso.",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "descricao": "Mapa do Brasil, em destaque."
+     },
+     "frase": "Na notícia, o barril é de petróleo ___. No posto, o que se vende é ___.",
+     "opcoes": [
+      [
+       "refinado",
+       "bruto"
+      ],
+      [
+       "um derivado",
+       "petróleo bruto"
+      ]
+     ],
+     "certa": [
+      1,
+      0
+     ],
+     "se_errar": "Do poço sai o bruto. Da refinaria sai o derivado, e é ele que vai para o posto.",
+     "descoberta": "O barril da notícia é petróleo bruto. O que vai no tanque é um derivado, feito dele na refinaria.",
+     "fatos": [
+      "produtos-tanque",
+      "separar-bruto"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "posto-bananal",
+      "quando": "antes",
+      "foco": [
+       0.5,
+       0.7
+      ],
+      "zoom": 1.45
+     }
+    }
+   ]
+  }
+ ]
+}
