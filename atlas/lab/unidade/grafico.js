@@ -15,7 +15,10 @@
  * anos mostra o primeiro, o último e os do meio que couberem. Os destaques são um ponto amarelo com "ano: valor" (e o
  * rótulo do arquivo, se houver), numa caixa escura colocada onde não cobre outra caixa nem um ponto tocável.
  * Pontos tocáveis (tela "tocar-no-mapa" com gráfico de linha): botões de verdade de 44 px, como os do mapa, no lugar
- * do ponto da série, com o ano ao lado.
+ * do ponto da série. O ano deles não fica escrito ao lado do ponto (cobriria a linha): os anos dos pontos tocáveis
+ * entram sempre no eixo, em letra mais forte, e só o ponto escolhido ganha o ano junto dele (embaixo do ponto num vale
+ * da linha, em cima num pico), com uma guia tracejada até o eixo e o ano do eixo aceso. Depois de conferir, o certo e
+ * o errado ganham "✓ ano" e "✗ ano" do mesmo jeito.
  * Partes: barra empilhada na ordem do arquivo, com um vão entre as partes e o valor dentro da parte quando cabe; a
  * parte por diferença leva listras. Embaixo, a legenda (cor, nome e valor), em uma coluna ou em duas.
  *
@@ -31,7 +34,7 @@
  *   camada.travar()                     os pontos deixam de responder
  *   camada.marcar(escolhido, certo)     depois de conferir: ✓ no certo, ✗ no escolhido errado
  *   camada.revelar()                    mostra os destaques que esperavam a resposta
- *   camada.esconder()                   tira a camada (troca de tela)
+ *   camada.esconder({ esmaecer })       tira a camada (troca de tela na hora; com esmaecer, sai em 300 ms)
  *   camada.visivel                      true enquanto cobre o palco
  */
 (function () {
@@ -41,6 +44,7 @@
   const DURACAO = 700;
   const FAMILIA = 'system-ui, -apple-system, "Segoe UI", sans-serif';
   const ALVO = 44;
+  const DURACAO_SAIDA = 300;   // o esmaecimento da camada (o CSS usa o mesmo tempo)
 
   const reduzirMovimento = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const el = (tag, classe, texto) => {
@@ -63,7 +67,7 @@
     return {
       fundo: v('--bg', '#05070c'), oceano: v('--oceano', '#0a1220'), texto: v('--text', '#f0efec'), texto2: v('--text-2', '#c3c2b7'),
       apagado: v('--muted', '#aab6c8'), accent: v('--accent', '#74b9ff'), certo: v('--ui-certo', '#56dcb1'), errado: v('--ui-errado', '#ff9978'),
-      aviso: v('--warning', '#fab219'), creme: v('--nome-pais', '#fff3d6'), cinza: v('--cinza', '#2a2e36'), cinzaBorda: v('--cinza-borda', '#8d939e'),
+      aviso: v('--warning', '#fab219'), foco: v('--foco', '#ffe09a'), creme: v('--nome-pais', '#fff3d6'), cinza: v('--cinza', '#2a2e36'), cinzaBorda: v('--cinza-borda', '#8d939e'),
       grade: 'rgba(255, 255, 255, 0.12)',
     };
   }
@@ -112,7 +116,9 @@
     let progresso = 1;            // 0 a 1 enquanto a linha se desenha ou a barra cresce
     let quadro = 0, inicio = 0;
     let revelado = true;          // destaques à vista
-    let tocaveis = [];            // [{ ano, botao }]
+    let tocaveis = [];            // [{ ano, valor, botao }]
+    let escolhido = null;         // o ano do ponto tocado (guia até o eixo e o ano do eixo aceso)
+    let saida = 0;                // o esmaecimento da saída (esconder com esmaecer)
     let caixasOcupadas = [];      // onde estão os botões tocáveis e os nomes deles (para os destaques não cobrirem)
     let escala = null;            // { x(ano), y(valor) } da linha desenhada por último
 
@@ -150,6 +156,7 @@
     function mostrar(novo, o) {
       const opc = o || {};
       parar();
+      clearTimeout(saida); saida = 0;
       g = novo;
       revelado = opc.revelar !== false;
       tirarPontos();
@@ -183,17 +190,20 @@
       }
     }
     function parar() { if (quadro) cancelAnimationFrame(quadro); quadro = 0; progresso = 1; }
-    function esconder() {
+    function esconder(o) {
       parar();
-      g = null;
+      clearTimeout(saida); saida = 0;
       tirarPontos();
-      camada.hidden = true;
-      camada.className = 'mapa-grafico';
-      tabela.replaceChildren();
+      const sumir = () => { saida = 0; g = null; camada.hidden = true; camada.className = 'mapa-grafico'; tabela.replaceChildren(); };
+      // com esmaecer, a camada apaga (o CSS leva 300 ms) e só então sai; um mostrar() no meio cancela a saída
+      if (o && o.esmaecer && !camada.hidden && !reduzirMovimento()) {
+        camada.classList.add('apagada');
+        saida = setTimeout(sumir, DURACAO_SAIDA);
+      } else sumir();
     }
 
     /* ---------------------------------------------------------- pontos tocáveis (linha) */
-    function tirarPontos() { toques.replaceChildren(); tocaveis = []; caixasOcupadas = []; }
+    function tirarPontos() { toques.replaceChildren(); tocaveis = []; caixasOcupadas = []; escolhido = null; }
     function pontos(anos, aoEscolher) {
       tirarPontos();
       if (!g || g.tipo !== 'linha') return [];
@@ -212,6 +222,9 @@
         b.addEventListener('click', () => {
           if (b.disabled) return;
           for (const t of tocaveis) t.botao.setAttribute('aria-pressed', String(t.botao === b));
+          escolhido = ano;
+          posicionarPontos();
+          desenhar();
           aoEscolher(ano);
         });
         toques.append(b);
@@ -239,21 +252,43 @@
       desenhar();
     }
     function revelar() { if (!revelado) { revelado = true; desenhar(); } }
-    // os botões ficam no ponto da série; o ano vai à direita, ou à esquerda perto da borda
+    // Os botões ficam no ponto da série. O ano só aparece no ponto escolhido e nos marcados depois de conferir (o CSS
+    // esconde os outros), embaixo do ponto quando ele está num vale da linha e em cima num pico: assim ele não cobre a
+    // linha. Sem lugar (borda do gráfico, ou o ano de outro ponto já ali), vai para o outro lado. Perto das bordas, o
+    // ano desliza para dentro (--rotulo-dx).
+    const ALTURA_ROT = 24;
+    function rotuloVisivel(b) { return b.getAttribute('aria-pressed') === 'true' || b.classList.contains('certo') || b.classList.contains('errado'); }
     function posicionarPontos() {
       caixasOcupadas = [];
-      if (!escala || !tocaveis.length) return;
-      const largura = area.clientWidth;
+      if (!escala || !tocaveis.length || !g) return;
+      // embaixo, o ano não desce até a faixa dos anos do eixo (tamparia o ano aceso e a guia)
+      const largura = area.clientWidth, altura = escala.fundo != null ? escala.fundo : area.clientHeight;
+      const rotulos = [];
       for (const t of tocaveis) {
         const x = escala.x(t.ano), y = escala.y(t.valor);
         t.botao.style.left = `${x}px`;
         t.botao.style.top = `${y}px`;
-        const esquerda = x > largura - 90;
-        t.botao.classList.toggle('rotulo-esquerda', esquerda);
+        caixasOcupadas.push({ x: x - ALVO / 2, y: y - ALVO / 2, w: ALVO, h: ALVO });
         const rot = t.botao.querySelector('.mapa-alvo-rotulo');
         const larguraRot = Math.max(40, (rot.textContent.length * 9) + 14);
-        caixasOcupadas.push({ x: x - ALVO / 2, y: y - ALVO / 2, w: ALVO, h: ALVO });
-        caixasOcupadas.push({ x: esquerda ? x - 38 - larguraRot : x + 38 - 4, y: y - 12, w: larguraRot, h: 24 });
+        // vale ou pico: a média dos vizinhos na série, acima ou abaixo do ponto
+        const i = g.serie.findIndex(p => p.ano === t.ano);
+        const viz = [g.serie[i - 1], g.serie[i + 1]].filter(Boolean).map(p => p.valor);
+        const media = viz.length ? viz.reduce((s, v) => s + v, 0) / viz.length : t.valor;
+        const cabeAbaixo = y + ALVO / 2 - 4 + ALTURA_ROT <= altura, cabeAcima = y - ALVO / 2 + 4 - ALTURA_ROT >= 0;
+        let abaixo = media >= t.valor ? cabeAbaixo || !cabeAcima : !(cabeAcima || !cabeAbaixo);
+        const dx = Math.max(2 - (x - larguraRot / 2), Math.min(0, largura - 2 - (x + larguraRot / 2)));
+        const caixa = lado => ({ x: x - larguraRot / 2 + dx, y: lado ? y + ALVO / 2 - 4 : y - ALVO / 2 + 4 - ALTURA_ROT, w: larguraRot, h: ALTURA_ROT });
+        if (rotuloVisivel(t.botao)) {
+          // o ano de outro ponto já está ali: troca de lado, se o outro lado cabe
+          if (rotulos.some(r => cruzam(r, caixa(abaixo))) && (abaixo ? cabeAcima : cabeAbaixo)) abaixo = !abaixo;
+          const c = caixa(abaixo);
+          rotulos.push(c);
+          caixasOcupadas.push(c);
+        }
+        t.botao.classList.toggle('rotulo-abaixo', abaixo);
+        t.botao.classList.toggle('rotulo-acima', !abaixo);
+        t.botao.style.setProperty('--rotulo-dx', `${Math.round(dx)}px`);
       }
     }
 
@@ -315,7 +350,7 @@
       const pw = Math.max(10, w - esq - dir), ph = Math.max(10, h - cima - baixo);
       const x = ano => esq + (a1 === a0 ? pw / 2 : ((ano - a0) / (a1 - a0)) * pw);
       const y = v => cima + ((topo - v) / (topo - base)) * ph;
-      escala = { x, y };
+      escala = { x, y, fundo: cima + ph };
 
       // grade e valores do eixo
       ctx.lineWidth = 1;
@@ -325,24 +360,50 @@
         ctx.beginPath(); ctx.moveTo(esq, yy); ctx.lineTo(esq + pw, yy); ctx.stroke();
         texto(formatar(v, casasEixo), esq - 8, yy, { cor: cor.apagado, alinhar: 'right' });
       }
-      // anos do eixo: o primeiro, o último e os do meio que couberem (de "salto" em "salto")
+      // anos do eixo, por prioridade: os dos pontos tocáveis (a pessoa acha no eixo o ano de cada ponto, sem o ano
+      // escrito ao lado dele), o primeiro e o último, e os do meio de "salto" em "salto". Um ano só entra se não
+      // encostar num que já entrou. O primeiro e o último ficam alinhados à ponta; os outros, centrados no ano.
+      const anosTocaveis = tocaveis.map(t => t.ano);
       const porAno = a1 === a0 ? pw : pw / (a1 - a0);
       const larguraAno = medir('0000', 12) + 14;
       let salto = 1;
       for (const s of [1, 2, 5, 10, 20, 25, 50, 100]) { salto = s; if (s * porAno >= larguraAno) break; }
-      const anosEixo = [a0];
-      for (let a = Math.ceil((a0 + 1) / salto) * salto; a < a1; a += salto) {
-        // o primeiro e o último ficam encostados na ponta (alinhados à esquerda e à direita): pedem mais folga
-        const anterior = anosEixo[anosEixo.length - 1];
-        const folga = anterior === a0 ? larguraAno * 1.5 : larguraAno;
-        if (x(a) - x(anterior) >= folga && x(a1) - x(a) >= larguraAno * 1.5) anosEixo.push(a);
-      }
-      if (a1 !== a0) anosEixo.push(a1);
+      const alinhar = a => (a === a0 && a1 !== a0 ? 'left' : a === a1 && a1 !== a0 ? 'right' : 'center');
+      const faixa = a => {
+        const lw = medir(String(a), 12, 700), xx = x(a), al = alinhar(a);
+        return al === 'left' ? [xx, xx + lw] : al === 'right' ? [xx - lw, xx] : [xx - lw / 2, xx + lw / 2];
+      };
+      const anosEixo = [];
+      const tentar = (a, sempre) => {
+        if (anosEixo.includes(a)) return;
+        if (sempre) { anosEixo.push(a); return; }
+        const [l, r] = faixa(a);
+        if (anosEixo.some(b => { const [l2, r2] = faixa(b); return l < r2 + 10 && l2 < r + 10; })) return;
+        anosEixo.push(a);
+      };
+      // os dos pontos tocáveis entram sempre (o validador já os põe a 1/5 do intervalo um do outro)
+      anosTocaveis.forEach(a => tentar(a, true));
+      tentar(a0); tentar(a1);
+      for (let a = Math.ceil((a0 + 1) / salto) * salto; a < a1; a += salto) tentar(a);
       for (const a of anosEixo) {
-        const xx = x(a);
-        ctx.strokeStyle = cor.grade;
-        ctx.beginPath(); ctx.moveTo(Math.round(xx) + 0.5, cima + ph); ctx.lineTo(Math.round(xx) + 0.5, cima + ph + 4); ctx.stroke();
-        texto(String(a), xx, cima + ph + 13, { cor: cor.apagado, alinhar: a === a0 ? 'left' : a === a1 ? 'right' : 'center' });
+        const xx = x(a), tocavel = anosTocaveis.includes(a), aceso = a === escolhido;
+        ctx.strokeStyle = aceso ? cor.foco : tocavel ? 'rgba(255, 255, 255, 0.45)' : cor.grade;
+        ctx.lineWidth = tocavel ? 1.5 : 1;
+        ctx.beginPath(); ctx.moveTo(Math.round(xx) + 0.5, cima + ph); ctx.lineTo(Math.round(xx) + 0.5, cima + ph + (tocavel ? 6 : 4)); ctx.stroke();
+        texto(String(a), xx, cima + ph + 13, { cor: aceso ? cor.foco : tocavel ? cor.texto : cor.apagado, peso: tocavel ? 700 : 400, alinhar: alinhar(a) });
+      }
+      ctx.lineWidth = 1;
+      // guia tracejada do ponto escolhido até o ano dele no eixo
+      const pe = escolhido != null ? serie.find(p => p.ano === escolhido) : null;
+      if (pe) {
+        const gx = Math.round(x(pe.ano)) + 0.5;
+        ctx.save();
+        ctx.setLineDash([3, 4]);
+        ctx.strokeStyle = cor.foco;
+        ctx.globalAlpha = 0.7;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(gx, y(pe.valor) + 14); ctx.lineTo(gx, cima + ph); ctx.stroke();
+        ctx.restore();
       }
 
       // a linha (se desenha da esquerda para a direita enquanto "progresso" < 1)

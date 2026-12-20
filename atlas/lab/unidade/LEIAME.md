@@ -73,8 +73,8 @@ Tela de tipo desconhecido ou incompleta toca como caixa cinza com "Continuar". `
 
 | `quando` | O que acontece | Vale em |
 |---|---|---|
-| `"antes"` (padrão) | a foto cobre o mapa desde o começo da tela e sai quando a pessoa responde (na `animacao`, quando toca o botão), revelando o mapa como ele fica depois da resposta. Na `fala` não há resposta: a foto fica a tela toda. A tela usa o palco alto (que ainda cede altura se o conteúdo não couber, como sempre) | `escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`, `animacao`, `fala` |
-| `"depois"` | o mapa toca como sempre e a foto entra por cima dele 1,5 s depois da resposta (na `animacao`, 1,5 s depois de o movimento do mapa terminar). Em tela que conta erro, só quando a resposta certa aparece (acerto, ou revelação na revisão): quem errou e ainda vai rever a tela não vê a foto, que pode entregar a resposta | `tocar-no-mapa`, `escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`, `animacao` |
+| `"antes"` (padrão) | a foto cobre o mapa desde o começo da tela e sai quando a pessoa responde (na `animacao`, quando toca o botão), revelando o mapa como ele fica depois da resposta. Depois, o botão "Ver a foto" traz a foto de volta (abaixo, "Os botões do palco"). Na `fala` não há resposta: a foto fica a tela toda. A tela usa o palco alto (que ainda cede altura se o conteúdo não couber, como sempre) | `escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`, `animacao`, `fala` |
+| `"depois"` | o mapa toca como sempre e a foto não entra sozinha: depois da resposta (na `animacao`, depois de o movimento do mapa terminar), o palco ganha o botão "Ver a foto", e a foto só cobre o mapa quando a pessoa toca nele. Em tela que conta erro, o botão só aparece quando a resposta certa aparece (acerto, ou revelação na revisão): quem errou e ainda vai rever a tela não vê a foto, que pode entregar a resposta | `tocar-no-mapa`, `escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`, `animacao` |
 
 `"antes"` em `tocar-no-mapa` (a foto cobriria os pontos), `"depois"` em `fala` (não há resposta) e qualquer `imagem` em `comparar` são erro no validador; o tocador ignora a imagem nesses casos e a tela toca como sempre.
 
@@ -146,11 +146,11 @@ Os números aparecem com as casas decimais do arquivo (`30.0` ao lado de `45.9` 
 | `quando` | O que acontece | Vale em |
 |---|---|---|
 | `"antes"` (padrão) | o gráfico ocupa o palco do mapa a tela toda; o mapa não aparece (o campo `mapa` pode sair da tela). A linha se desenha da esquerda para a direita e a barra cresce. Em `tocar-no-mapa`, só o gráfico de linha, com `alvo` e `candidatos` | `tocar-no-mapa`, `escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`, `fala` |
-| `"depois"` | o mapa toca como sempre; o gráfico entra por cima dele 1,5 s depois da resposta (no `palpite` e na `animacao`, depois de o movimento do mapa terminar), como a foto: em tela que conta erro, só quando a resposta certa aparece. Antes disso, a tela mostra o botão "Fonte" no canto do mapa, que abre a fonte do gráfico | `tocar-no-mapa`, `escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`, `animacao` |
+| `"depois"` | o mapa toca como sempre; o gráfico não entra sozinho: depois da resposta (no `palpite` e na `animacao`, depois de o movimento do mapa terminar), o palco ganha o botão "Ver o gráfico", como a foto (acima, "Os botões do palco"): em tela que conta erro, só quando a resposta certa aparece. A tela mostra o botão "Fonte" no canto do mapa, que abre a fonte do gráfico | `tocar-no-mapa`, `escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`, `animacao` |
 
 `"antes"` em `animacao` (o gráfico cobriria o mapa que se mexe), `"depois"` em `fala` (não há resposta), gráfico de partes `"antes"` em `tocar-no-mapa` e qualquer gráfico em `comparar` são erro no validador; o tocador ignora o gráfico com erro e a tela toca como se ele não existisse.
 
-**Tocar num ponto da série.** Na tela `tocar-no-mapa` com gráfico de linha `"antes"`, os `candidatos` viram pontos tocáveis no lugar dos pontos da série, com o ano ao lado, iguais aos do mapa (botões de 44 px, com foco de teclado). A resposta é o ano tocado; a certa é `alvo`. Depois de conferir, o certo ganha "✓" e a escolha errada, "✗", como no mapa. A tela não precisa de `mapa`.
+**Tocar num ponto da série.** Na tela `tocar-no-mapa` com gráfico de linha `"antes"`, os `candidatos` viram pontos tocáveis no lugar dos pontos da série, iguais aos do mapa (botões de 44 px, com foco de teclado). O ano não fica escrito ao lado de cada ponto, por cima da linha: os anos dos candidatos entram sempre no eixo, em letra mais forte e com a marca mais longa (os outros anos do eixo só entram onde não encostam neles). Ao tocar num ponto, o ano dele aparece junto do ponto (embaixo, num vale da linha; em cima, num pico), o ano do eixo acende em amarelo-claro e uma guia tracejada liga o ponto ao eixo. A resposta é o ano tocado; a certa é `alvo`. Depois de conferir, o certo ganha "✓ ano" e a escolha errada, "✗ ano", do mesmo jeito. Os nomes para o leitor de tela continuam "Ponto de 2016". A tela não precisa de `mapa`.
 
 **Altura.** Tela com gráfico usa o palco alto. Se o conteúdo da tela não couber, o palco cede altura como sempre, mas não abaixo de 240 px (o mapa sozinho cede até 120). Em palco baixo, a barra das partes afina e a escala "0 … total" embaixo dela sai, para a legenda caber.
 
@@ -201,7 +201,18 @@ Por cima do canvas ficam só os pontos de `tocar-no-mapa` (botões de verdade), 
 
 A foto da tela também sai de `<canvas>` (com `drawImage` e o corte calculado pelo tocador), não de `<img>` nem de fundo de CSS, pelo mesmo motivo do mapa: o Samsung Internet com tema escuro repinta cores por conta própria, e só canvas sai garantido. O canvas usa a densidade de pixels da tela até 2 e se redesenha quando o palco muda de tamanho (o palco muda de altura durante a tela). A camada da foto fica entre o mapa e o selo "simulação" e "Fonte"; a linha do crédito deixa livre, à direita, a largura deles. A legenda e o botão do crédito são HTML sobre uma faixa escura: cor escura só em fundo, letra e sublinhado claros, sem sombra. A foto entra e sai com um esmaecimento de 300 ms (na hora, com redução de movimento).
 
-Leitor de tela: o canvas da foto tem `role="img"` e a legenda como nome. Enquanto a foto cobre o palco, o mapa sai da leitura (a descrição dele pode entregar a resposta ou falar do que não está à vista); quando a foto sai, o mapa volta a ser descrito. A foto que entra depois da resposta é anunciada ("Foto: " e a legenda) numa região de status, sem tirar o foco do retorno.
+Leitor de tela: o canvas da foto tem `role="img"` e a legenda como nome. Enquanto a foto cobre o palco, o mapa sai da leitura (a descrição dele pode entregar a resposta ou falar do que não está à vista); quando a foto sai, o mapa volta a ser descrito. A foto que a pessoa pede depois da resposta é anunciada ("Foto: " e a legenda) numa região de status, sem tirar o foco do botão.
+
+## Os botões do palco
+
+Depois da resposta, o palco pode ganhar até dois botões no alto, à direita, por cima do mapa, da foto e do gráfico. Eles aparecem quando o movimento do mapa depois da resposta termina (a rota que se desenha, o número que sobe; sem movimento, logo na resposta) e são anunciados numa região de status ("No alto do mapa: ..."). Não há campo novo: o tocador decide pela tela.
+
+| Botão | Quando aparece | O que faz |
+|---|---|---|
+| "↻ Rever a rota" ("↻ Rever no mapa" sem rota que se desenha) | `palpite` e `animacao` com `mapa.depois`; e tela com foto `"antes"` cujo mapa tem rota que se desenha ou `numero`, porque esse movimento aconteceu escondido debaixo da foto | o mapa volta ao começo da tela e o movimento toca de novo, quantas vezes a pessoa quiser (enquanto toca, o botão fica sem efeito). Com a foto ou o gráfico à vista, eles saem antes. Não conta erro, não muda placar, progresso nem o botão de baixo |
+| "Ver a foto" / "Ver o gráfico" e "Ver o mapa" | tela com foto (`"antes"` ou `"depois"`) ou com gráfico `"depois"`, e só com a imagem carregada. Com `"depois"`, só com a resposta certa à vista | troca o que cobre o palco: a foto ou o gráfico entram esmaecendo (a linha se desenha de novo, a barra cresce de novo) e o botão passa a "Ver o mapa"; tocar de novo volta ao mapa |
+
+"Ver a foto" e "Ver o gráfico" levam borda e letra azuis e pulsam três vezes ao aparecer, para a pessoa notar que há o que ver; "Ver o mapa" e "Rever" são como o botão "Fonte". Os botões entram com a tela, invisíveis, para os nomes do mapa já serem colocados fora do lugar deles (os rótulos não mudam de lugar quando eles aparecem), e o título do gráfico deixa livre a largura deles. Tela sem foto, sem gráfico `"depois"` e sem movimento depois da resposta não tem botão no palco.
 
 ## A arte da Lia
 
@@ -229,4 +240,4 @@ Vista de perto (altura do mapa até 17° de latitude, como as telas do Golfo) us
 
 ## Versão dos arquivos
 
-Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) está em `?v=2026-12-20a` e as páginas de `animacoes/` em `?v=2026-12-18b`.
+Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) está em `?v=2026-12-20c` e as páginas de `animacoes/` em `?v=2026-12-18b`.
