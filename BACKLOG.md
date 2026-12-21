@@ -55,7 +55,38 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-_(nenhum item: o que vem a seguir são as unidades 1 a 3 da trilha do petróleo, que entram aqui quando os roteiros estiverem na main)_
+### A-109 · Trilha do petróleo: unidade 1 completa, escrita pelo Fable (O que sobe quando o petróleo sobe)
+- **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2
+- Decisão do dono em 2026-12-21, depois de três voltas de revisão dos roteiros do Codex: à pergunta "Quem escreve as perguntas das unidades 1 a 3?", respondeu "Fable escreve". O Codex fica com a pesquisa e os fatos; o Fable escreve as telas em cima deles. Só mexe em `atlas/lab/`.
+- [ ] Unidade jogável no laboratório: três lições de 6 a 9 telas, a parte "E no Brasil?" de 4 a 6, a abertura da cena de 3 a 5 e a cena de 6 a 10 telas, que termina com a pessoa respondendo a pergunta da unidade.
+- [ ] Perguntas pelas regras do pedido P-0045: uma linha, opções curtas e do mesmo tipo, ligadas ao que está na tela, palpite antes do fato, nada de "subiu ou caiu", um número por tela.
+- [ ] Todo número de tela com fonte e ano à vista; cada fonte usada foi aberta no navegador, sem baixar arquivo; simulação com selo e premissa.
+- [ ] Palavra nova apresentada antes de ser cobrada; a cadeia de causa da unidade aparece inteira, um elo por vez.
+- [ ] Validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
+- [ ] Funciona em 375 px e 1280 px, sem erro no console.
+- [ ] O PR lista cada pergunta com as opções e a certa, para o dono ler no celular.
+
+### A-110 · Trilha do petróleo: unidade 2 completa, escrita pelo Fable (Sobra e falta)
+- **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2 · **Depende de:** A-109 na `main`
+- Decisão do dono em 2026-12-21, depois de três voltas de revisão dos roteiros do Codex: à pergunta "Quem escreve as perguntas das unidades 1 a 3?", respondeu "Fable escreve". O Codex fica com a pesquisa e os fatos; o Fable escreve as telas em cima deles. Só mexe em `atlas/lab/`.
+- [ ] Unidade jogável no laboratório: três lições de 6 a 9 telas, a parte "E no Brasil?" de 4 a 6, a abertura da cena de 3 a 5 e a cena de 6 a 10 telas, que termina com a pessoa respondendo a pergunta da unidade.
+- [ ] Perguntas pelas regras do pedido P-0045: uma linha, opções curtas e do mesmo tipo, ligadas ao que está na tela, palpite antes do fato, nada de "subiu ou caiu", um número por tela.
+- [ ] Todo número de tela com fonte e ano à vista; cada fonte usada foi aberta no navegador, sem baixar arquivo; simulação com selo e premissa.
+- [ ] Palavra nova apresentada antes de ser cobrada; a cadeia de causa da unidade aparece inteira, um elo por vez.
+- [ ] Validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
+- [ ] Funciona em 375 px e 1280 px, sem erro no console.
+- [ ] O PR lista cada pergunta com as opções e a certa, para o dono ler no celular.
+
+### A-111 · Trilha do petróleo: unidade 3 completa, escrita pelo Fable (Quem tem e quem precisa)
+- **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2 · **Depende de:** A-110 na `main`
+- Decisão do dono em 2026-12-21, depois de três voltas de revisão dos roteiros do Codex: à pergunta "Quem escreve as perguntas das unidades 1 a 3?", respondeu "Fable escreve". O Codex fica com a pesquisa e os fatos; o Fable escreve as telas em cima deles. Só mexe em `atlas/lab/`.
+- [ ] Unidade jogável no laboratório: três lições de 6 a 9 telas, a parte "E no Brasil?" de 4 a 6, a abertura da cena de 3 a 5 e a cena de 6 a 10 telas, que termina com a pessoa respondendo a pergunta da unidade.
+- [ ] Perguntas pelas regras do pedido P-0045: uma linha, opções curtas e do mesmo tipo, ligadas ao que está na tela, palpite antes do fato, nada de "subiu ou caiu", um número por tela.
+- [ ] Todo número de tela com fonte e ano à vista; cada fonte usada foi aberta no navegador, sem baixar arquivo; simulação com selo e premissa.
+- [ ] Palavra nova apresentada antes de ser cobrada; a cadeia de causa da unidade aparece inteira, um elo por vez.
+- [ ] Validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
+- [ ] Funciona em 375 px e 1280 px, sem erro no console.
+- [ ] O PR lista cada pergunta com as opções e a certa, para o dono ler no celular.
 
 ## Bloqueadas
 
