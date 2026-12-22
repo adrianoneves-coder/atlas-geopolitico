@@ -35,10 +35,30 @@
   },
   {
    "n": 4,
+   "elo": "Quanto sai de cada derivado muda com o que as pessoas procuram: em 1859 era querosene para lampião; em 2020, na pandemia, as refinarias fizeram menos querosene de avião.",
+   "fatos": [
+    "luz-drake",
+    "querosene-pandemia-2020"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 5,
+   "elo": "Bruto não é tudo igual, e cada refinaria é feita para um tipo. Por isso até quem produz muito bruto pode comprar bruto de fora, como os Estados Unidos em 2015.",
+   "fatos": [
+    "oleo-e-processo",
+    "projeto-refinaria"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 6,
    "elo": "Ter petróleo bruto não é ter derivado pronto: o Brasil produziu 3,8 milhões de barris por dia em 2025 e comprou de fora 23% do diesel.",
    "fatos": [
     "bruto-br-2025",
-    "brasil-diesel-2025"
+    "refino-br-2025",
+    "brasil-diesel-2025",
+    "brasil-refino-diesel-demanda"
    ],
    "simulacao": null
   }
@@ -52,7 +72,7 @@
     1,
     2,
     3,
-    4
+    6
    ],
    "disciplina": "economia",
    "telas": [
@@ -412,6 +432,1562 @@
      }
     }
    ]
+  },
+  {
+   "id": "l2",
+   "titulo": "Um barril, vários produtos",
+   "objetivo": "Por que a refinaria não faz só o derivado que quer, e quem decide a mistura.",
+   "elos": [
+    3,
+    4
+   ],
+   "disciplina": "história",
+   "telas": [
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "1859: abrem o primeiro poço de petróleo dos Estados Unidos. O que queriam tirar dele?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "US",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque.",
+      "mostra": "Os Estados Unidos acesos. Sem foto: não há imagem de 1859 na pasta."
+     },
+     "opcoes": [
+      "Gasolina para carro",
+      "Asfalto para rua",
+      "Querosene para lampião"
+     ],
+     "certa": 2,
+     "se_errar": null,
+     "descoberta": "Queriam querosene, para acender lampião. O automóvel ainda não tinha sido inventado.",
+     "fatos": [
+      "luz-drake"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "aconteceu",
+     "quem": "lia",
+     "quando": "1859, Pensilvânia (EUA)",
+     "manchete": "Drake faz querosene do petróleo para iluminar. A gasolina que sai junto, ele joga fora.",
+     "fala": "Por que ele jogava a gasolina fora?",
+     "acao": "Escolha a explicação.",
+     "mapa": {
+      "lugar": "US",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque.",
+      "mostra": "Os Estados Unidos acesos."
+     },
+     "opcoes": [
+      "Não tinha uso para ela",
+      "Era pouca demais",
+      "Era proibido vender"
+     ],
+     "certa": 0,
+     "se_errar": "Em 1859 não existia automóvel. Quem ia querer gasolina?",
+     "descoberta": "Do bruto sai tudo junto, querendo ou não. Sem uso em 1859, a gasolina ia fora: o automóvel só veio décadas depois.",
+     "fatos": [
+      "luz-drake"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "A barra mostra 100 barris hoje, nos Estados Unidos. Quantos viram querosene de avião?",
+     "acao": "Escolha uma resposta.",
+     "grafico": {
+      "tipo": "partes",
+      "quando": "antes",
+      "titulo": "O que sai de 100 barris de petróleo bruto",
+      "unidade": "barris de cada derivado, nos EUA, em 2025",
+      "nota": "O resto é a diferença até 100. No refino o volume cresce: somados, os produtos passam de 100 barris.",
+      "total": 100,
+      "partes": [
+       {
+        "nome": "gasolina",
+        "valor": 45.9
+       },
+       {
+        "nome": "grupo do diesel",
+        "valor": 30
+       },
+       {
+        "nome": "querosene de avião",
+        "valor": 11
+       },
+       {
+        "nome": "o resto, até 100",
+        "diferenca": true
+       }
+      ],
+      "fonte": {
+       "nome": "EIA (EUA)",
+       "detalhe": "U.S. Energy Information Administration, tabela U.S. Refinery Yield, dado anual",
+       "ano": 2025,
+       "url": "https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm",
+       "lido_em": "2026-12-20"
+      }
+     },
+     "opcoes": [
+      "46 em 100",
+      "30 em 100",
+      "11 em 100"
+     ],
+     "certa": 2,
+     "se_errar": "Procure o querosene de avião na legenda da barra.",
+     "descoberta": "11 de cada 100 barris viram querosene de avião. A gasolina, que ia fora em 1859, virou a maior fatia depois do automóvel.",
+     "fatos": [
+      "rendimento-eua",
+      "luz-drake"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "Em 2019, de cada 100 barris saíam uns 10 de querosene de avião. E em 2020, ano da pandemia?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "US",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque.",
+      "mostra": "Os Estados Unidos acesos. Depois do palpite, a linha do querosene de avião, ano a ano, entra por cima do mapa."
+     },
+     "opcoes": [
+      "3 barris",
+      "7 barris",
+      "Os mesmos 10"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "grafico": {
+      "tipo": "linha",
+      "titulo": "Querosene de avião a cada 100 barris",
+      "unidade": "barris, nas refinarias dos EUA",
+      "serie": [
+       {
+        "ano": 2015,
+        "valor": 9.6
+       },
+       {
+        "ano": 2016,
+        "valor": 9.8
+       },
+       {
+        "ano": 2017,
+        "valor": 9.9
+       },
+       {
+        "ano": 2018,
+        "valor": 10.3
+       },
+       {
+        "ano": 2019,
+        "valor": 10.5
+       },
+       {
+        "ano": 2020,
+        "valor": 6.9
+       },
+       {
+        "ano": 2021,
+        "valor": 8.4
+       },
+       {
+        "ano": 2022,
+        "valor": 9.9
+       },
+       {
+        "ano": 2023,
+        "valor": 10.5
+       },
+       {
+        "ano": 2024,
+        "valor": 11
+       },
+       {
+        "ano": 2025,
+        "valor": 11
+       }
+      ],
+      "fonte": {
+       "nome": "EIA (EUA)",
+       "detalhe": "U.S. Energy Information Administration, série U.S. Refinery Yield of Kerosene-Type Jet Fuel, dado anual",
+       "ano": "2015 a 2025",
+       "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MKJRYUS3&f=A",
+       "lido_em": "2026-12-22"
+      },
+      "quando": "depois",
+      "destaques": [
+       {
+        "ano": 2020,
+        "rotulo": "pandemia"
+       }
+      ]
+     },
+     "descoberta": "Saíram 7 em 2020. É o ponto mais baixo da linha.",
+     "fatos": [],
+     "simulacao": null
+    },
+    {
+     "tipo": "tocar-no-mapa",
+     "quem": "rumo",
+     "fala": "Depois de 2020, a fatia voltou a crescer. Toque no ano em que ela voltou ao nível de 2019.",
+     "acao": "Toque num ponto da linha.",
+     "grafico": {
+      "tipo": "linha",
+      "titulo": "Querosene de avião a cada 100 barris",
+      "unidade": "barris, nas refinarias dos EUA",
+      "serie": [
+       {
+        "ano": 2015,
+        "valor": 9.6
+       },
+       {
+        "ano": 2016,
+        "valor": 9.8
+       },
+       {
+        "ano": 2017,
+        "valor": 9.9
+       },
+       {
+        "ano": 2018,
+        "valor": 10.3
+       },
+       {
+        "ano": 2019,
+        "valor": 10.5
+       },
+       {
+        "ano": 2020,
+        "valor": 6.9
+       },
+       {
+        "ano": 2021,
+        "valor": 8.4
+       },
+       {
+        "ano": 2022,
+        "valor": 9.9
+       },
+       {
+        "ano": 2023,
+        "valor": 10.5
+       },
+       {
+        "ano": 2024,
+        "valor": 11
+       },
+       {
+        "ano": 2025,
+        "valor": 11
+       }
+      ],
+      "fonte": {
+       "nome": "EIA (EUA)",
+       "detalhe": "U.S. Energy Information Administration, série U.S. Refinery Yield of Kerosene-Type Jet Fuel, dado anual",
+       "ano": "2015 a 2025",
+       "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MKJRYUS3&f=A",
+       "lido_em": "2026-12-22"
+      },
+      "quando": "antes",
+      "destaques": [
+       {
+        "ano": 2019,
+        "rotulo": "antes da queda"
+       },
+       {
+        "ano": 2023,
+        "rotulo": "de volta"
+       }
+      ],
+      "alvo": 2023,
+      "candidatos": [
+       2021,
+       2023,
+       2025
+      ]
+     },
+     "opcoes": null,
+     "certa": null,
+     "se_errar": "Compare a altura de cada ponto com a do ano logo antes da queda.",
+     "descoberta": "Levou três anos: só em 2023 a fatia do querosene de avião voltou ao nível de antes da pandemia.",
+     "fatos": [],
+     "simulacao": null
+    },
+    {
+     "tipo": "ordenar",
+     "quem": "lia",
+     "fala": "Monte o que aconteceu em 2020, da causa ao efeito.",
+     "acao": "Toque na ordem certa.",
+     "mapa": {
+      "lugar": "US",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque.",
+      "mostra": "Os Estados Unidos acesos."
+     },
+     "opcoes": [
+      "Refinarias fazem menos querosene",
+      "Chega a pandemia",
+      "Cai o uso de querosene"
+     ],
+     "certa": [
+      1,
+      2,
+      0
+     ],
+     "se_errar": "A refinaria não muda sozinha: ela reage a quem compra.",
+     "descoberta": "Primeiro caiu a procura; depois, a fatia que a refinaria faz. Em 2020, o uso de querosene de avião despencou nos Estados Unidos.",
+     "fatos": [
+      "querosene-pandemia-2020"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "Nos Estados Unidos sai mais gasolina. E no Brasil, em 2024?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Brasil",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do Brasil, em destaque.",
+      "mostra": "O Brasil aceso. Depois do palpite, a barra de diesel e gasolina entra por cima do mapa."
+     },
+     "opcoes": [
+      "Mais gasolina",
+      "Mais diesel",
+      "Quase igual"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "grafico": {
+      "tipo": "partes",
+      "quando": "depois",
+      "titulo": "Diesel e gasolina produzidos no Brasil",
+      "unidade": "milhões de metros cúbicos, em 2024",
+      "nota": "Diesel com o biodiesel misturado; gasolina com a de aviação.",
+      "partes": [
+       {
+        "nome": "diesel",
+        "valor": 58
+       },
+       {
+        "nome": "gasolina",
+        "valor": 31.9
+       }
+      ],
+      "fonte": {
+       "nome": "EPE, BEN 2025",
+       "detalhe": "Balanço Energético Nacional 2025, tabelas 2.19 (óleo diesel total) e 2.23 (gasolina), linha Produção",
+       "ano": 2024,
+       "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=54",
+       "lido_em": "2026-12-22"
+      }
+     },
+     "descoberta": "Mais diesel: 58 milhões de metros cúbicos, contra 32 de gasolina. A conta do diesel inclui o biodiesel misturado.",
+     "fatos": [
+      "ben-diesel-producao",
+      "ben-gasolina-producao"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "conclusao",
+     "quem": "rumo",
+     "fala": "Feche a lição: o que decide quanto sai de cada derivado?",
+     "acao": "Escolha a peça de cada lacuna.",
+     "mapa": {
+      "lugar": "US",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque.",
+      "mostra": "Os Estados Unidos acesos."
+     },
+     "frase": "Do mesmo bruto sai ___. Quanto se faz de cada derivado depende ___.",
+     "opcoes": [
+      [
+       "tudo junto",
+       "só o que se quer"
+      ],
+      [
+       "do preço do barril",
+       "do tipo de poço",
+       "do que se procura"
+      ]
+     ],
+     "certa": [
+      0,
+      2
+     ],
+     "se_errar": "Pense na gasolina de 1859, que saía sem ninguém querer, e no querosene de avião de 2020.",
+     "descoberta": "Do bruto sai tudo junto, e a mistura acompanha a procura: lampião em 1859, avião hoje.",
+     "fatos": [
+      "luz-drake",
+      "querosene-pandemia-2020"
+     ],
+     "simulacao": null,
+     "resumo": true
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "titulo": "Nem todo bruto é igual",
+   "objetivo": "Por que um país que tem petróleo bruto ainda compra bruto de fora.",
+   "elos": [
+    5
+   ],
+   "disciplina": "geografia",
+   "telas": [
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "Há petróleo bruto leve e pesado: o pesado é mais denso. Qual dá mais trabalho para virar gasolina?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "Depois do palpite, a foto da refinaria sai e o mapa mostra o Brasil aceso.",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "descricao": "Mapa do Brasil, em destaque."
+     },
+     "opcoes": [
+      "O leve",
+      "O pesado",
+      "Dá no mesmo"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "descoberta": "O pesado. Do leve, gasolina e diesel saem com menos etapas; o pesado pede etapas a mais, e mais caras.",
+     "fatos": [
+      "oleo-e-processo"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "refinaria-cubatao",
+      "quando": "antes"
+     }
+    },
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "Por isso cada refinaria é montada para um tipo de bruto. As dos Estados Unidos, na maioria, para qual?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "US",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque.",
+      "mostra": "Os Estados Unidos acesos."
+     },
+     "opcoes": [
+      "Bruto mais pesado",
+      "Bruto mais leve"
+     ],
+     "certa": 0,
+     "se_errar": null,
+     "descoberta": "Para o mais pesado: do médio ao pesado. Dá para adaptar uma refinaria, mas ela nasce feita para um tipo.",
+     "fatos": [
+      "projeto-refinaria"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "Em 2015, a maior parte do bruto dos Estados Unidos era leve. O que as refinarias de lá compravam fora?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "US",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque.",
+      "mostra": "Os Estados Unidos acesos."
+     },
+     "opcoes": [
+      "Bruto mais leve",
+      "Nenhum bruto",
+      "Bruto mais pesado"
+     ],
+     "certa": 2,
+     "se_errar": "As refinarias de lá foram feitas para o bruto médio e o pesado. E o de casa era leve.",
+     "descoberta": "Bruto mais pesado: em 2015, era 90% do bruto que os Estados Unidos compravam de fora. Quem tem bruto também compra bruto.",
+     "fatos": [
+      "projeto-refinaria"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "O Brasil também compra bruto de fora. Em 2024, de que país veio mais?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Brasil",
+      "foco": [
+       "BR",
+       "SA"
+      ],
+      "caixa": [
+       -85,
+       -55,
+       150,
+       65
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "oceano Índico",
+        "em": [
+         75,
+         -20
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "África",
+        "em": [
+         20,
+         5
+        ],
+        "tipo": "regiao"
+       }
+      ],
+      "mostra": "O Brasil aceso. Depois do palpite, a Arábia Saudita acende, a rota se desenha até o Brasil e aparece o número.",
+      "depois": {
+       "acender": [
+        "SA"
+       ],
+       "rota": {
+        "pontos": [
+         "SA",
+         [
+          50.5,
+          26.8
+         ],
+         [
+          56.6,
+          26.4
+         ],
+         [
+          60,
+          20
+         ],
+         [
+          55,
+          -5
+         ],
+         [
+          52,
+          -28
+         ],
+         [
+          20,
+          -38
+         ],
+         [
+          -25,
+          -25
+         ],
+         "BR"
+        ],
+        "estilo": "cheia",
+        "animar": true
+       },
+       "numero": {
+        "lugar": "SA",
+        "valor": 23.6,
+        "sufixo": " milhões de barris",
+        "fato": "br-origem"
+       }
+      },
+      "descricao": "Mapa do Brasil, em destaque, com o oceano Atlântico, a África e o oceano Índico."
+     },
+     "opcoes": [
+      "Estados Unidos",
+      "Arábia Saudita",
+      "Venezuela"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "descoberta": "Da Arábia Saudita: 23,6 milhões de barris em 2024. Produzir muito bruto não impede um país de comprar bruto.",
+     "fatos": [
+      "br-origem"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "ordenar",
+     "quem": "lia",
+     "fala": "Siga esse bruto saudita até virar diesel no Brasil. Ponha o caminho em ordem.",
+     "acao": "Toque na ordem do caminho.",
+     "mapa": {
+      "lugar": "Brasil",
+      "foco": [
+       "BR",
+       "SA"
+      ],
+      "acender": [
+       "BR",
+       "SA"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "oceano Índico",
+        "em": [
+         75,
+         -20
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "África",
+        "em": [
+         20,
+         5
+        ],
+        "tipo": "regiao"
+       }
+      ],
+      "mostra": "Brasil e Arábia Saudita acesos, com a rota entre os dois já desenhada.",
+      "rota": {
+       "pontos": [
+        "SA",
+        [
+         50.5,
+         26.8
+        ],
+        [
+         56.6,
+         26.4
+        ],
+        [
+         60,
+         20
+        ],
+        [
+         55,
+         -5
+        ],
+        [
+         52,
+         -28
+        ],
+        [
+         20,
+         -38
+        ],
+        [
+         -25,
+         -25
+        ],
+        "BR"
+       ],
+       "estilo": "cheia"
+      },
+      "descricao": "Mapa com o Brasil e a Arábia Saudita em destaque e uma rota de navio entre os dois, contornando a África."
+     },
+     "opcoes": [
+      "Navio",
+      "Refinaria no Brasil",
+      "Posto",
+      "Poço na Arábia Saudita"
+     ],
+     "certa": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "se_errar": "O bruto viaja cru. Ele só passa pela refinaria depois de descer do navio.",
+     "descoberta": "O bruto importado é refinado aqui. O diesel pronto da lição 1 fazia o contrário: refinaria antes, navio depois.",
+     "fatos": [
+      "br-origem"
+     ],
+     "simulacao": {
+      "premissa": "Caminho simplificado do petróleo bruto que o Brasil compra de fora e recebe por mar. Não descreve uma carga específica."
+     }
+    },
+    {
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "Olhe a barra. Para cada barril de bruto que comprou em 2024, o Brasil vendeu quantos?",
+     "acao": "Escolha uma resposta.",
+     "grafico": {
+      "tipo": "partes",
+      "quando": "antes",
+      "titulo": "Bruto que o Brasil vendeu e comprou",
+      "unidade": "milhões de barris, em 2024",
+      "nota": "A barra soma as duas partes só para comparar os tamanhos.",
+      "partes": [
+       {
+        "nome": "vendeu para fora",
+        "valor": 637.3
+       },
+       {
+        "nome": "comprou de fora",
+        "valor": 103.2
+       }
+      ],
+      "fonte": {
+       "nome": "ANP, Anuário 2025",
+       "detalhe": "Anuário Estatístico 2025, seção 2, item 2.16 (importação e exportação de petróleo)",
+       "ano": 2024,
+       "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=16",
+       "lido_em": "2026-12-22"
+      }
+     },
+     "opcoes": [
+      "Menos de 1",
+      "Uns 2",
+      "Uns 6"
+     ],
+     "certa": 2,
+     "se_errar": "Compare os dois pedaços da barra: quantas vezes o menor cabe no maior?",
+     "descoberta": "O Brasil vendeu uns seis barris de bruto para cada um que comprou. Vender muito não impediu de comprar.",
+     "fatos": [
+      "brasil-exporta-bruto",
+      "brasil-importa-bruto"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "conclusao",
+     "quem": "lia",
+     "fala": "Feche a lição: por que quem tem bruto ainda compra bruto?",
+     "acao": "Escolha a peça de cada lacuna.",
+     "mapa": {
+      "lugar": "US",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque.",
+      "mostra": "Os Estados Unidos acesos."
+     },
+     "frase": "Os Estados Unidos tiravam bruto ___, mas as refinarias de lá pediam bruto ___. Por isso compravam de fora.",
+     "opcoes": [
+      [
+       "leve",
+       "pesado"
+      ],
+      [
+       "mais leve",
+       "mais pesado"
+      ]
+     ],
+     "certa": [
+      0,
+      1
+     ],
+     "se_errar": "Lembre: refinarias feitas para o bruto médio e o pesado, num país que tirava bruto leve.",
+     "descoberta": "Cada refinaria é feita para um tipo de bruto. Por isso um país pode tirar muito bruto e ainda comprar bruto de fora.",
+     "fatos": [
+      "oleo-e-processo",
+      "projeto-refinaria"
+     ],
+     "simulacao": null,
+     "resumo": true
+    }
+   ]
+  },
+  {
+   "id": "brasil",
+   "titulo": "E no Brasil?",
+   "objetivo": "O Brasil tira muito bruto do chão. Por que ainda compra diesel de fora?",
+   "elos": [
+    6
+   ],
+   "disciplina": "economia",
+   "telas": [
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "Em 2025, o Brasil tirou 3,8 milhões de barris de bruto por dia. Quanto de derivados as refinarias fizeram?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Brasil",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do Brasil, em destaque, com a produção de petróleo bruto de 2025: 3,8 milhões de barris por dia.",
+      "mostra": "Brasil aceso, com a produção de bruto de 2025 ao lado. Depois do palpite, o número troca para a produção de derivados.",
+      "numero": {
+       "lugar": "BR",
+       "valor": 3.8,
+       "sufixo": " milhões de barris/dia",
+       "fato": "bruto-br-2025"
+      },
+      "depois": {
+       "numero": {
+        "lugar": "BR",
+        "valor": 2.2,
+        "sufixo": " milhões de barris/dia",
+        "fato": "refino-br-2025"
+       }
+      }
+     },
+     "opcoes": [
+      "2,2 milhões",
+      "3,8 milhões",
+      "5 milhões"
+     ],
+     "certa": 0,
+     "se_errar": null,
+     "descoberta": "As refinarias fizeram 2,2 milhões de barris de derivados por dia em 2025: bem menos do que o bruto que saiu do chão.",
+     "fatos": [
+      "bruto-br-2025",
+      "refino-br-2025"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "O bruto que sobra vai para fora. Em 2024, quase metade foi para um só país. Qual?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "O Brasil aceso. Depois do palpite, a China acende, a rota se desenha e aparece a parte dela.",
+      "foco": [
+       "BR",
+       "CN"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "oceano Índico",
+        "em": [
+         75,
+         -20
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "África",
+        "em": [
+         20,
+         5
+        ],
+        "tipo": "regiao"
+       }
+      ],
+      "depois": {
+       "acender": [
+        "CN"
+       ],
+       "rota": {
+        "pontos": [
+         "BR",
+         [
+          -30,
+          -25
+         ],
+         [
+          18,
+          -38
+         ],
+         [
+          55,
+          -28
+         ],
+         [
+          80,
+          -5
+         ],
+         [
+          97,
+          5
+         ],
+         [
+          104,
+          1
+         ],
+         [
+          113,
+          14
+         ],
+         "CN"
+        ],
+        "estilo": "cheia",
+        "animar": true
+       },
+       "numero": {
+        "lugar": "CN",
+        "valor": 44,
+        "sufixo": "%",
+        "fato": "brasil-petroleo-china"
+       }
+      },
+      "descricao": "Mapa do Brasil, em destaque, com o oceano Atlântico, a África e o oceano Índico."
+     },
+     "opcoes": [
+      "Estados Unidos",
+      "Índia",
+      "China"
+     ],
+     "certa": 2,
+     "se_errar": null,
+     "descoberta": "Para a China: 44% do bruto que o Brasil vendeu em 2024. Os Estados Unidos vieram em segundo.",
+     "fatos": [
+      "brasil-petroleo-china"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "aconteceu",
+     "quem": "lia",
+     "quando": "23 de março de 2026",
+     "manchete": "Rota de petróleo fechada no Oriente Médio: governo cria sala para vigiar o diesel.",
+     "fala": "Por que um problema tão longe ameaça o diesel daqui?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Brasil",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do Brasil, em destaque.",
+      "mostra": "Depois da resposta, a foto dos caminhões sai e o mapa mostra o Brasil aceso."
+     },
+     "opcoes": [
+      "Falta bruto no Brasil",
+      "Parte do diesel vem de fora",
+      "O diesel vem todo de fora"
+     ],
+     "certa": 1,
+     "se_errar": "Bruto o Brasil tem de sobra. O que vem de fora é parte do derivado.",
+     "descoberta": "Parte do diesel que o Brasil usa vem de fora, já pronto. Por isso uma rota fechada lá longe preocupa as estradas daqui.",
+     "fatos": [
+      "brasil-monitora-diesel-2026",
+      "brasil-diesel-2025"
+     ],
+     "simulacao": null,
+     "resumo": true,
+     "imagem": {
+      "id": "rodovia-br135",
+      "quando": "antes"
+     }
+    },
+    {
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "Um posto vende 1.000 litros de diesel. Pela média de 2025, quantos vieram de fora?",
+     "acao": "Escolha uma resposta.",
+     "grafico": {
+      "tipo": "partes",
+      "quando": "antes",
+      "titulo": "De onde veio o diesel usado no Brasil",
+      "unidade": "de cada 100 litros, em 2025",
+      "nota": "A parte feita no Brasil é a diferença até 100.",
+      "total": 100,
+      "partes": [
+       {
+        "nome": "veio de fora",
+        "valor": 23
+       },
+       {
+        "nome": "feito no Brasil",
+        "diferenca": true
+       }
+      ],
+      "fonte": {
+       "nome": "MME (Brasil)",
+       "detalhe": "Ministério de Minas e Energia, Nota Informativa nº 13/2026/DCDP/SNPGB, item 3.2",
+       "ano": 2025,
+       "url": "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/abastecimento-de-combustiveis/sala-de-monitoramento-do-abastecimento-marco-de-2026/documentos/nota-informativa-no-132026-dcdp-snpgb.pdf#page=1",
+       "lido_em": "2026-12-22"
+      }
+     },
+     "opcoes": [
+      "23 litros",
+      "230 litros",
+      "770 litros"
+     ],
+     "certa": 1,
+     "se_errar": "A barra é de 100 litros. O posto vendeu dez vezes isso.",
+     "descoberta": "Uns 230 litros de cada 1.000: quase um quarto do diesel do país veio de fora, já pronto.",
+     "fatos": [
+      "brasil-diesel-2025"
+     ],
+     "simulacao": {
+      "premissa": "Conta com a média do país em 2025. A parte que vem de fora muda de um lugar para outro e de um mês para outro, e o diesel do posto ainda leva biodiesel misturado."
+     }
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "O Brasil quer depender menos do diesel de fora. O que resolve?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "Depois da resposta, a foto da refinaria sai e o mapa mostra o Brasil aceso.",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "descricao": "Mapa do Brasil, em destaque."
+     },
+     "opcoes": [
+      "Tirar mais bruto",
+      "Vender menos bruto",
+      "Refinar mais aqui"
+     ],
+     "certa": 2,
+     "se_errar": "Bruto não falta: o Brasil vende bruto. O que não cobre o consumo é o diesel feito aqui.",
+     "descoberta": "Refinar mais aqui. O Brasil importa diesel para cobrir a parte do consumo que as refinarias do país não atendem.",
+     "fatos": [
+      "brasil-refino-diesel-demanda"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "refinaria-cubatao",
+      "quando": "antes"
+     }
+    },
+    {
+     "tipo": "conclusao",
+     "quem": "rumo",
+     "fala": "Complete: o que sobra e o que falta no Brasil?",
+     "acao": "Escolha a peça de cada lacuna.",
+     "mapa": {
+      "lugar": "Brasil",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do Brasil, em destaque.",
+      "mostra": "O Brasil aceso."
+     },
+     "frase": "Sobra ___: o Brasil tira mais do que refina. Falta parte do ___: o refino daqui não cobre o consumo.",
+     "opcoes": [
+      [
+       "diesel",
+       "bruto"
+      ],
+      [
+       "bruto",
+       "diesel"
+      ]
+     ],
+     "certa": [
+      1,
+      1
+     ],
+     "se_errar": "Sobra o que sai do poço. Falta parte do que sai da refinaria.",
+     "descoberta": "Sobra bruto, que o Brasil vende. Falta parte do diesel, que o refino daqui não cobre e vem pronto de fora.",
+     "fatos": [
+      "bruto-br-2025",
+      "refino-br-2025",
+      "brasil-diesel-2025",
+      "brasil-refino-diesel-demanda"
+     ],
+     "simulacao": null,
+     "resumo": true
+    }
+   ]
   }
- ]
+ ],
+ "cena": {
+  "objetivo": "Ajudar a Lia a decidir qual navio encosta primeiro no cais.",
+  "aberturas": {
+   "A": [
+    {
+     "tipo": "fala",
+     "quem": "lia",
+     "fala": "Manhã cheia no porto. Um navio veio buscar bruto do Brasil. Outro espera para descarregar diesel.",
+     "acao": "Leia e toque para seguir.",
+     "mapa": {
+      "lugar": "Brasil",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do Brasil, em destaque.",
+      "mostra": "O Brasil aceso, com o oceano Atlântico ao lado."
+     },
+     "descoberta": "O problema da cena: dois navios e um cais só.",
+     "fatos": [],
+     "simulacao": {
+      "premissa": "Cena imaginada no porto onde a Lia trabalha: os navios e os caminhões são inventados. Os números vêm das fontes das lições."
+     }
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "Pra que diesel de fora? Põe o nosso petróleo bruto direto nos caminhões e pronto!",
+     "acao": "O Rumo tem razão?",
+     "mapa": {
+      "lugar": "Brasil",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do Brasil, em destaque.",
+      "mostra": "O Brasil aceso."
+     },
+     "opcoes": [
+      "Tem razão",
+      "Não tem razão"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "descoberta": "Petróleo bruto não move caminhão. Antes ele precisa virar derivado numa refinaria.",
+     "fatos": [
+      "separar-bruto"
+     ],
+     "simulacao": {
+      "premissa": "Cena imaginada no porto onde a Lia trabalha: os navios e os caminhões são inventados. Os números vêm das fontes das lições."
+     }
+    },
+    {
+     "tipo": "fala",
+     "quem": "lia",
+     "fala": "Pois é, Rumo. E eu tenho um cais só, com os caminhões já em fila. Me ajude: qual navio encosta primeiro?",
+     "acao": "Leia e toque para seguir.",
+     "mapa": {
+      "lugar": "Brasil",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do Brasil, em destaque.",
+      "mostra": "A foto dos caminhões cobre o mapa a tela toda."
+     },
+     "descoberta": "A decisão da Lia: qual navio encosta primeiro no cais.",
+     "fatos": [],
+     "simulacao": {
+      "premissa": "Cena imaginada no porto onde a Lia trabalha: os navios e os caminhões são inventados. Os números vêm das fontes das lições."
+     },
+     "imagem": {
+      "id": "rodovia-br135",
+      "quando": "antes"
+     }
+    }
+   ],
+   "B": []
+  },
+  "telas": [
+   {
+    "tipo": "escolha",
+    "quem": "rumo",
+    "fala": "Então manda esse bruto pra refinaria e pede só diesel! De 100 barris, quantos viram diesel?",
+    "acao": "Escolha uma resposta.",
+    "grafico": {
+     "tipo": "partes",
+     "quando": "antes",
+     "titulo": "O que sai de 100 barris de petróleo bruto",
+     "unidade": "barris de cada derivado, nos EUA, em 2025",
+     "nota": "O resto é a diferença até 100. No refino o volume cresce: somados, os produtos passam de 100 barris.",
+     "total": 100,
+     "partes": [
+      {
+       "nome": "gasolina",
+       "valor": 45.9
+      },
+      {
+       "nome": "grupo do diesel",
+       "valor": 30
+      },
+      {
+       "nome": "querosene de avião",
+       "valor": 11
+      },
+      {
+       "nome": "o resto, até 100",
+       "diferenca": true
+      }
+     ],
+     "fonte": {
+      "nome": "EIA (EUA)",
+      "detalhe": "U.S. Energy Information Administration, tabela U.S. Refinery Yield, dado anual",
+      "ano": 2025,
+      "url": "https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm",
+      "lido_em": "2026-12-20"
+     }
+    },
+    "opcoes": [
+     "30 barris",
+     "70 barris",
+     "Os 100"
+    ],
+    "certa": 0,
+    "se_errar": "Olhe a barra: procure a fatia do grupo do diesel.",
+    "descoberta": "Só 30 de cada 100. Gasolina, querosene de avião e outros derivados saem junto: não existe barril só de diesel.",
+    "fatos": [
+     "rendimento-eua"
+    ],
+    "simulacao": {
+     "premissa": "Conta com a proporção média das refinarias dos Estados Unidos em 2025, a mesma da lição 1. Outro bruto, em outra refinaria, dá outra mistura."
+    }
+   },
+   {
+    "tipo": "escolha",
+    "quem": "lia",
+    "fala": "Os caminhões estão parados agora. Qual navio encosta primeiro no cais?",
+    "acao": "Decida pela Lia.",
+    "mapa": {
+     "lugar": "Brasil",
+     "foco": [
+      "BR"
+     ],
+     "acender": [
+      "BR"
+     ],
+     "nomes": [
+      {
+       "texto": "oceano Atlântico",
+       "em": [
+        -22,
+        -12
+       ],
+       "tipo": "mar"
+      }
+     ],
+     "descricao": "Mapa do Brasil, em destaque.",
+     "mostra": "O Brasil aceso."
+    },
+    "opcoes": [
+     "O que chegou primeiro",
+     "O que veio buscar bruto",
+     "O que traz diesel"
+    ],
+    "certa": 2,
+    "se_errar": "Caminhão precisa de combustível pronto. Qual dos dois navios traz isso?",
+    "descoberta": "O que traz diesel: é derivado, pronto para o tanque. O bruto ainda teria de passar por uma refinaria.",
+    "fatos": [
+     "separar-bruto"
+    ],
+    "simulacao": {
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: os navios e os caminhões são inventados. Os números vêm das fontes das lições."
+    },
+    "resumo": true
+   },
+   {
+    "tipo": "fala",
+    "quem": "rumo",
+    "fala": "Diesel no cais! Ei, e aquele terceiro navio lá na fila? A placa diz: bruto vindo de fora, para uma refinaria daqui.",
+    "acao": "Leia e toque para seguir.",
+    "mapa": {
+     "lugar": "Brasil",
+     "foco": [
+      "BR"
+     ],
+     "acender": [
+      "BR"
+     ],
+     "nomes": [
+      {
+       "texto": "oceano Atlântico",
+       "em": [
+        -22,
+        -12
+       ],
+       "tipo": "mar"
+      }
+     ],
+     "descricao": "Mapa do Brasil, em destaque.",
+     "mostra": "O Brasil aceso."
+    },
+    "descoberta": "Um terceiro navio: bruto de fora chegando a um país que vende bruto.",
+    "fatos": [],
+    "simulacao": {
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: os navios e os caminhões são inventados. Os números vêm das fontes das lições."
+    }
+   },
+   {
+    "tipo": "escolha",
+    "quem": "lia",
+    "fala": "Boa pergunta. O que explica uma refinaria daqui comprar bruto de fora?",
+    "acao": "Decida pela Lia.",
+    "mapa": {
+     "lugar": "Brasil",
+     "foco": [
+      "BR"
+     ],
+     "acender": [
+      "BR"
+     ],
+     "nomes": [
+      {
+       "texto": "oceano Atlântico",
+       "em": [
+        -22,
+        -12
+       ],
+       "tipo": "mar"
+      }
+     ],
+     "descricao": "Mapa do Brasil, em destaque.",
+     "mostra": "O Brasil aceso."
+    },
+    "opcoes": [
+     "Falta bruto no Brasil",
+     "A refinaria pede outro tipo",
+     "Esse bruto já vem pronto"
+    ],
+    "certa": 1,
+    "se_errar": "Lembre da lição 3: bruto não é tudo igual, e cada refinaria é feita para um tipo.",
+    "descoberta": "A refinaria pode pedir outro tipo de bruto. Ter muito bruto de um tipo não dispensa comprar de outro.",
+    "fatos": [
+     "projeto-refinaria",
+     "oleo-e-processo"
+    ],
+    "simulacao": {
+     "premissa": "Navio e refinaria imaginados, para aplicar a ideia da lição 3. As fontes não dizem o motivo de cada compra de bruto do Brasil."
+    }
+   },
+   {
+    "tipo": "escolha",
+    "quem": "lia",
+    "fala": "Agora outro caso: um país com muito bruto e nenhuma refinaria. O que ele compra de fora?",
+    "acao": "Escolha uma resposta.",
+    "mapa": {
+     "lugar": "Brasil",
+     "mostra": "O mundo, sem nenhum país aceso: o país do caso é imaginado.",
+     "caixa": [
+      -170,
+      -55,
+      180,
+      75
+     ],
+     "descricao": "Mapa do mundo, sem nenhum país em destaque."
+    },
+    "opcoes": [
+     "Gasolina e diesel",
+     "Petróleo bruto",
+     "Nada"
+    ],
+    "certa": 0,
+    "se_errar": "Bruto ele tem. Falta quem transforme o bruto em combustível.",
+    "descoberta": "Sem refinaria, o país vende bruto e compra de volta os derivados. Bruto no chão não é combustível no tanque.",
+    "fatos": [],
+    "simulacao": {
+     "premissa": "País imaginado, para aplicar a ideia em outro caso. Não descreve nenhum país real."
+    },
+    "resumo": true
+   },
+   {
+    "tipo": "conclusao",
+    "quem": "rumo",
+    "fala": "Agora responda você: o barril da notícia é o que você põe no tanque?",
+    "acao": "Escolha a peça de cada lacuna.",
+    "mapa": {
+     "lugar": "Brasil",
+     "mostra": "Depois da resposta, a foto do posto sai e o mapa mostra o Brasil aceso.",
+     "foco": [
+      "BR"
+     ],
+     "acender": [
+      "BR"
+     ],
+     "descricao": "Mapa do Brasil, em destaque."
+    },
+    "frase": "___. O barril da notícia é ___. E ter muito bruto ___ ter derivado.",
+    "opcoes": [
+     [
+      "Não",
+      "Sim"
+     ],
+     [
+      "derivado",
+      "bruto"
+     ],
+     [
+      "não garante",
+      "garante"
+     ]
+    ],
+    "certa": [
+     0,
+     1,
+     0
+    ],
+    "se_errar": "Do poço sai o bruto; da refinaria, os derivados. E o Brasil mostra que dá para ter muito de um e faltar do outro.",
+    "descoberta": "O barril da notícia é bruto; no tanque vai derivado. Por que o preço do bruto sobe e desce é a próxima unidade: sobra e falta.",
+    "fatos": [
+     "produtos-tanque",
+     "separar-bruto",
+     "brasil-diesel-2025"
+    ],
+    "simulacao": null,
+    "resumo": true,
+    "imagem": {
+     "id": "posto-bananal",
+     "quando": "antes",
+     "foco": [
+      0.5,
+      0.7
+     ],
+     "zoom": 1.45
+    }
+   }
+  ]
+ }
 }

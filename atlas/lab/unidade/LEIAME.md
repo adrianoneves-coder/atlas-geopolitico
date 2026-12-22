@@ -4,7 +4,7 @@ O tocador (`atlas/lab/unidade/`) lê uma unidade de `unidades/<id>.json` e toca 
 
 Conferir antes de entregar: `node atlas/lab/unidade/validar-unidade.mjs atlas/lab/unidade/unidades/<id>.json` (termina com "OK: nenhum erro").
 
-Unidades de hoje: `ormuz-amostra` (a amostra antiga), `ormuz-fotos` (sete telas soltas com fotos), `amostra-graficos` (cinco telas com o gráfico de linha e o de partes, com números da EIA) e `ormuz-brasil`, a unidade do roteiro aprovado (`codex/entregas/C-41-quadros.json`). Por ora, `ormuz-brasil` tem só a lição 1 ("A saída do Golfo"), com as 8 telas na ordem do roteiro e sem mudança de texto, mais a `imagem` nas telas 1, 3 e 6; a cena está vazia (só o `objetivo`) e não aparece na lista. Duas amostras de roteiro (A-107): `petroleo-u1-fable` (lição 1 da unidade 1 da trilha do petróleo, 7 telas) e `perguntas-refeitas` (parte `refeitas`: as telas 4, 5 e 6 de `ormuz-fotos` com as mesmas fotos e fatos e perguntas novas; `ormuz-fotos` fica como estava, para comparar).
+Unidades de hoje: `ormuz-amostra` (a amostra antiga), `ormuz-fotos` (sete telas soltas com fotos), `amostra-graficos` (cinco telas com o gráfico de linha e o de partes, com números da EIA) e `ormuz-brasil`, a unidade do roteiro aprovado (`codex/entregas/C-41-quadros.json`). Por ora, `ormuz-brasil` tem só a lição 1 ("A saída do Golfo"), com as 8 telas na ordem do roteiro e sem mudança de texto, mais a `imagem` nas telas 1, 3 e 6; a cena está vazia (só o `objetivo`) e não aparece na lista. `petroleo-u1-fable` é a unidade 1 da trilha do petróleo, completa (A-109): lições `l1`, `l2` e `l3`, a parte `brasil` ("E no Brasil?") e a cena com a abertura A (`cena-A`). Uma amostra de roteiro (A-107): `perguntas-refeitas` (parte `refeitas`: as telas 4, 5 e 6 de `ormuz-fotos` com as mesmas fotos e fatos e perguntas novas; `ormuz-fotos` fica como estava, para comparar).
 
 ## Estrutura
 
@@ -240,4 +240,4 @@ Vista de perto (altura do mapa até 17° de latitude, como as telas do Golfo) us
 
 ## Versão dos arquivos
 
-Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) está em `?v=2026-12-20c` e as páginas de `animacoes/` em `?v=2026-12-18b`.
+Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) está em `?v=2026-12-21a` e as páginas de `animacoes/` em `?v=2026-12-18b`.

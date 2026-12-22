@@ -1,5 +1,5 @@
 {
-  "_nota": "Fatos que o laboratório usa e que ainda não estão em codex/entregas/ na main. gerar-dados.mjs lê este arquivo depois dos do Codex. Os cinco de hoje foram levantados pelo Codex na C-49 (ainda em revisão) e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Quando o arquivo de fatos da C-49 entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro.",
+  "_nota": "Fatos que o laboratório usa e que ainda não estão nos arquivos que gerar-dados.mjs lê (C-34 e C-41). gerar-dados.mjs lê este arquivo por último. Os cinco primeiros foram levantados pelo Codex na C-49 e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Os de 2026-12-22 entraram na A-109 (unidade 1 completa), cada um com a fonte aberta no navegador: seis da C-49 (luz-drake, oleo-e-processo, projeto-refinaria, br-origem, ben-diesel-producao e ben-gasolina-producao), dois da C-43 (brasil-exporta-bruto e brasil-importa-bruto) e dois levantados na própria A-109 (querosene-pandemia-2020 e refino-br-2025), que ainda pedem a reconferência do Codex. Quando um arquivo do Codex com o mesmo fato entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro.",
   "fatos": [
     {
       "id": "barril-litros",
@@ -80,6 +80,166 @@
         "trecho": "A produção nacional de petróleo em 2025 foi de 3,8 milhões de barris/dia"
       },
       "obs": "Comunicado da ANP de 30/06/2026. Produção de petróleo, sem somar gás."
+    },
+    {
+      "id": "luz-drake",
+      "frase": "Em 1859, na Pensilvânia, Edwin Drake abriu o primeiro poço de petróleo dos Estados Unidos e fez do óleo querosene para iluminar. A gasolina, que saía junto, ele jogava fora. Só com o automóvel, inventado em 1892, ela passou a ter valor.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1859",
+      "fonte": {
+        "nome": "EIA — History of gasoline",
+        "url": "https://www.eia.gov/energyexplained/gasoline/history-of-gasoline.php",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-22",
+        "como_li": "página aberta",
+        "trecho": "Edwin Drake dug the first U.S. crude oil well in Pennsylvania in 1859 and distilled the oil to produce kerosene for lighting. […] Drake had no use for them, so he discarded them. It wasn't until 1892, when the automobile was invented, that gasoline was recognized as a valuable fuel."
+      },
+      "obs": "Episódio de história. O extrato da unidade 1 (nota de leitura) cita The Prize, Daniel Yergin (1991), pp. 10 e 26. É o primeiro poço dos Estados Unidos, não do mundo."
+    },
+    {
+      "id": "querosene-pandemia-2020",
+      "frase": "Nos Estados Unidos, em 2020, o consumo de querosene de aviação teve a maior queda entre os derivados e chegou ao menor nível desde 1983. A EIA aponta a resposta à pandemia como a principal causa da queda no consumo de combustíveis de transporte.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2020",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 5 ago. 2021",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=49016",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-22",
+        "como_li": "página aberta",
+        "trecho": "Responses to the COVID-19 pandemic were the main drivers of the decline in petroleum consumption, particularly for transportation fuels. […] Jet fuel consumption decreased […] (the largest decrease of any petroleum product last year) to its lowest level since 1983."
+      },
+      "obs": "Fato levantado na A-109, fora da C-49, para o lugar de voos-pandemia (IEA), cuja página não abriu no navegador (verificação anti-robô). A porcentagem de queda que a página traz não é usada em tela. Falta a reconferência do Codex."
+    },
+    {
+      "id": "oleo-e-processo",
+      "frase": "Do petróleo bruto leve, a refinaria tira gasolina, diesel e querosene de aviação com a destilação simples. O bruto pesado pede etapas a mais, e mais caras, para dar esses produtos.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2024",
+      "fonte": {
+        "nome": "EIA — Refining crude oil: inputs and outputs",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-22",
+        "como_li": "página aberta",
+        "trecho": "Refineries can produce high-value products such as gasoline, diesel fuel, and jet fuel from light crude oil with simple distillation. […] Heavy crude oils require additional, more expensive processing to produce high-value products."
+      },
+      "obs": "Explicação de processo; a página foi atualizada em 20/06/2024. Leve e pesado são classes de densidade do petróleo bruto."
+    },
+    {
+      "id": "projeto-refinaria",
+      "frase": "Em 2015, mais de 70% do petróleo bruto produzido nos 48 estados contíguos dos Estados Unidos era leve, e 90% do bruto importado era mais pesado. A maioria das refinarias do país foi projetada para bruto médio a pesado.",
+      "valor": 90,
+      "unidade": "% do bruto importado pelos EUA que era mais pesado",
+      "ano": "2015",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 6 mai. 2016",
+        "url": "https://www.eia.gov/Todayinenergy/detail.php?id=26132",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-22",
+        "como_li": "página aberta",
+        "trecho": "In 2015, more than 70% of the crude oil produced in the Lower 48 states was light oil […]. At the same time, 90% of imported crude oil was heavier […]. Most U.S. refineries are designed to run medium to heavy crude oil. However, technical options are available for shifts in input streams to process additional light crude oil."
+      },
+      "obs": "O extrato da unidade 1 (nota de leitura) cita The New Map, Daniel Yergin (2020), pp. 59–60: a refinaria é projetada para certos tipos de bruto. A página diz que há como adaptar as refinarias para processar mais bruto leve."
+    },
+    {
+      "id": "br-origem",
+      "frase": "Em 2024, a Arábia Saudita foi o país de onde o Brasil mais importou petróleo bruto: 23,6 milhões de barris, 22,9% do total. Em seguida vieram os Estados Unidos.",
+      "valor": 23.6,
+      "unidade": "milhões de barris",
+      "ano": "2024",
+      "fonte": {
+        "nome": "ANP, Anuário Estatístico 2025, seção 2, item 2.16",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=16",
+        "tipo": "oficial",
+        "lido_em": "2026-12-22",
+        "como_li": "PDF aberto no navegador",
+        "trecho": "Considerando a importação por países, a Arábia Saudita e os Estados Unidos foram dos quais o Brasil mais importou. Da Arábia Saudita foi importado um volume de 23,6 milhões de barris, o equivalente a 22,9% do total"
+      },
+      "obs": "Origem das compras de petróleo bruto, não de diesel."
+    },
+    {
+      "id": "brasil-exporta-bruto",
+      "frase": "O Brasil exportou 637,3 milhões de barris de petróleo bruto em 2024.",
+      "valor": 637.3,
+      "unidade": "milhões de barris",
+      "ano": "2024",
+      "fonte": {
+        "nome": "ANP, Anuário Estatístico 2025, seção 2, item 2.16",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17",
+        "tipo": "oficial",
+        "lido_em": "2026-12-22",
+        "como_li": "PDF aberto no navegador",
+        "trecho": "Em 2024, as exportações brasileiras de petróleo aumentaram 9,5% em relação a 2023, alcançando 637,3 milhões de barris."
+      },
+      "obs": "Mesmo fato de codex/entregas/C-43-fatos.json, que o gerador do laboratório não lê. Volume do ano, sem descontar as importações."
+    },
+    {
+      "id": "brasil-importa-bruto",
+      "frase": "O Brasil importou 103,2 milhões de barris de petróleo bruto em 2024.",
+      "valor": 103.2,
+      "unidade": "milhões de barris",
+      "ano": "2024",
+      "fonte": {
+        "nome": "ANP, Anuário Estatístico 2025, seção 2, item 2.16",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=16",
+        "tipo": "oficial",
+        "lido_em": "2026-12-22",
+        "como_li": "PDF aberto no navegador",
+        "trecho": "Em 2024, o Brasil importou menos petróleo […] totalizando um volume importado de 103,2 milhões de barris de petróleo."
+      },
+      "obs": "Mesmo fato de codex/entregas/C-43-fatos.json, que o gerador do laboratório não lê. Petróleo bruto, separado dos derivados."
+    },
+    {
+      "id": "refino-br-2025",
+      "frase": "Em 2025, a produção brasileira de derivados de petróleo foi de 2,2 milhões de barris por dia, cerca de 86,4% da capacidade instalada de refino.",
+      "valor": 2.2,
+      "unidade": "milhões de barris por dia",
+      "ano": "2025",
+      "fonte": {
+        "nome": "ANP — Dados consolidados de 2025",
+        "url": "https://www.gov.br/anp/pt-br/canais_atendimento/imprensa/noticias-comunicados/anp-divulga-dados-consolidados-do-setor-regulado-em-2025",
+        "tipo": "oficial",
+        "lido_em": "2026-12-22",
+        "como_li": "página aberta",
+        "trecho": "A produção nacional de derivados diminuiu 1,4% em 2025 e atingiu 2,2 milhões de barris/dia, em torno de 86,4% da capacidade instalada de refino."
+      },
+      "obs": "Fato levantado na A-109, fora da C-49, na mesma página de bruto-br-2025 (mesma fonte e mesmo ano, para a comparação não misturar anos). Falta a reconferência do Codex."
+    },
+    {
+      "id": "ben-diesel-producao",
+      "frase": "Em 2024, a produção de óleo diesel no Brasil, incluindo o biodiesel, foi de 57.985 mil metros cúbicos.",
+      "valor": 57985,
+      "unidade": "mil m³",
+      "ano": "2024",
+      "fonte": {
+        "nome": "EPE — BEN 2025, tabela 2.19",
+        "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=54",
+        "tipo": "oficial",
+        "lido_em": "2026-12-22",
+        "como_li": "PDF aberto no navegador",
+        "trecho": "Tabela 2.19 – Óleo Diesel Total […] PRODUÇÃO […] 57.985 […] Inclui biodiesel"
+      },
+      "obs": "Óleo diesel total, com o biodiesel misturado. Mil metros cúbicos equivalem a um milhão de litros."
+    },
+    {
+      "id": "ben-gasolina-producao",
+      "frase": "Em 2024, a produção de gasolina no Brasil, incluindo a de aviação, foi de 31.949 mil metros cúbicos.",
+      "valor": 31949,
+      "unidade": "mil m³",
+      "ano": "2024",
+      "fonte": {
+        "nome": "EPE — BEN 2025, tabela 2.23",
+        "url": "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=58",
+        "tipo": "oficial",
+        "lido_em": "2026-12-22",
+        "como_li": "PDF aberto no navegador",
+        "trecho": "Tabela 2.23 – Gasolina […] PRODUÇÃO […] 31.949 […] Inclui gasolina de aviação"
+      },
+      "obs": "Lido na tabela 2.23, que inclui a gasolina de aviação. O arquivo da C-49 traz 31.902 mil m³ (só gasolina automotiva), do anexo X, que a A-109 não abriu."
     }
   ]
 }
