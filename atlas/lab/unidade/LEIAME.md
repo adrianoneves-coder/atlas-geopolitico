@@ -1,6 +1,6 @@
 # Tocador de unidades: o formato do arquivo
 
-O tocador (`atlas/lab/unidade/`) lê uma unidade de `unidades/<id>.json` e toca no celular. Trocar o conteúdo não exige mexer em código. Abrir: `unidade/?u=<id>`; direto numa parte: `&parte=l1`, `&parte=cena-A`, `&parte=cena-B` ou `&parte=cena`. Sem `u`, abre a amostra (`ormuz-amostra`).
+O tocador (`atlas/lab/unidade/`) lê uma unidade de `unidades/<id>.json` e toca no celular. Trocar o conteúdo não exige mexer em código. Abrir: `unidade/?u=<id>`; direto numa parte: `&parte=l1`, `&parte=cena-A`, `&parte=cena-B` ou `&parte=cena`. Sem `u`, abre a amostra (`ormuz-amostra`). Com `&de=trilha`, o tocador veio da trilha (ver [`../trilha/LEIAME.md`](../trilha/LEIAME.md)): sair e terminar levam de volta a ela.
 
 Conferir antes de entregar: `node atlas/lab/unidade/validar-unidade.mjs atlas/lab/unidade/unidades/<id>.json` (termina com "OK: nenhum erro").
 
@@ -48,6 +48,7 @@ Toda parte (lição, `cena-A`, `cena-B`, `cena`) começa por uma tela de abertur
 | `manchete` | só em `aconteceu`: o fato numa frase curta, até 90 caracteres. Se apoia no primeiro fato de `fatos`: não diga nada além do que ele sustenta, com os mesmos números e anos |
 | `imagem` | opcional: `{ "id": "ormuz-terra", "quando": "antes" \| "depois", "foco": [0.5, 0.5], "zoom": 1 }`. Uma foto real de `img/creditos.json` por cima do mapa, com legenda e crédito (abaixo, "A foto da tela") |
 | `grafico` | opcional: um gráfico de linha (ano e valor) ou de partes (um todo dividido), com unidade e fonte, no lugar do mapa (`"antes"`) ou por cima dele depois da resposta (`"depois"`). Abaixo, "O gráfico da tela". Tela com `grafico` não leva `imagem` |
+| `palco` | opcional, só na cena (`cena.aberturas` e `cena.telas`): troca o mapa por um cenário com os personagens de corpo inteiro e peças que se movem. Abaixo, "O palco de arte da cena" |
 
 Toda tela precisa de `mapa.lugar` (menos a de gráfico `"antes"`, em que o mapa não aparece), `descoberta` e pelo menos um fato, uma simulação com premissa ou um gráfico com fonte.
 
@@ -62,6 +63,8 @@ Toda tela precisa de `mapa.lugar` (menos a de gráfico `"antes"`, em que o mapa 
 | `animacao` | nada além do mapa. O botão de baixo dispara `mapa.depois` | não |
 | `comparar` | `mapa.estados` com dois estados; só libera "Continuar" depois de ver os dois | não |
 | `fala` | nada. Só na cena, nunca duas seguidas | não |
+
+O fim de toda parte comemora: quem fala faz a pose `comemora`, com um pulo maior (a da Lia usa a mesma expressão do acerto, `satisfeita`), ao acertar a última tela que se responde (de qualquer tipo, palpite inclusive, e também quando ela é uma revisão); a tela de fim traz o Rumo comemorando. Ao chegar à tela de fim, o tocador guarda no aparelho os acertos de primeira (formato em `../trilha/LEIAME.md`), com ou sem `&de=trilha`.
 
 Tela que conta erro e foi errada não mostra a resposta: mostra `se_errar` e volta no fim da parte. Se for errada de novo na revisão, o tocador mostra a resposta certa e segue (não há terceira vez). O placar conta só os acertos de primeira.
 
@@ -160,6 +163,58 @@ Os números aparecem com as casas decimais do arquivo (`30.0` ao lado de `45.9` 
 
 O validador confere `grafico`: os tipos e os limites acima, a fonte com nome, ano e endereço `https://`, os anos da série em ordem, os destaques e candidatos com anos da série, a parte por diferença com `total`, a soma das partes até o total e as combinações com o tipo da tela.
 
+## O palco de arte da cena
+
+`palco` põe, no espaço do mapa, um cenário com a Lia e o Rumo de corpo inteiro e peças (navio, caminhão). O que existe está no catálogo `arte/palco.json`. O campo `mapa` continua obrigatório: a tela volta a ele se nenhum cenário abrir. Tela sem `palco` toca com o mapa, como sempre.
+
+```json
+"palco": {
+  "cenario": "cais-vazio",
+  "personagens": [{ "quem": "lia", "pose": "sinalizando" }, { "quem": "rumo", "x": 67 }],
+  "pecas": [
+    { "peca": "navio-tanque-a", "para": { "x": 82, "y": 48 } },
+    { "peca": "navio-tanque-b", "de": { "x": 20, "y": 48 }, "para": { "x": 20, "y": 53 }, "quando": "certo", "duracao": 2500 },
+    { "peca": "caminhao-tanque", "de": "esquerda", "para": { "x": 14, "y": 64 } }
+  ]
+}
+```
+
+| Campo | O que é |
+|---|---|
+| `cenario` | um cenário do catálogo: `porto`, `cais-vazio`, `refinaria`, `patio-caminhoes` |
+| `personagens` | opcional: quem está em cena, uma vez cada. `quem` (`lia` ou `rumo`); `x` (opcional, 0 a 100: o meio do personagem; padrão 40 para a Lia e 67 para o Rumo, que se olham); `pose` (opcional, uma pose do catálogo; sem ela, a pose vem do momento da tela). Os pés ficam no chão do cenário |
+| `pecas` | opcional: objetos do catálogo (`navio-tanque-a`, `navio-tanque-b`, `caminhao-tanque`). A mesma peça pode aparecer mais de uma vez |
+| `pecas[].para` | obrigatório: o lugar final, `{ "x", "y" }` de 0 a 100 (o meio e a base da peça), ou `"esquerda"` / `"direita"` (sai do palco; precisa de `de` com `x` e `y`) |
+| `pecas[].de` | opcional: de onde a peça parte, no mesmo formato. Sem `de`, a peça já está no lugar |
+| `pecas[].quando` | `"inicio"` (padrão: anda quando a tela começa) ou `"certo"` (espera em `de` e anda quando a resposta certa aparece; no `palpite` e na `animacao`, quando a pessoa responde ou toca o botão). `"certo"` não vale em `fala` |
+| `pecas[].duracao` | milissegundos, de 200 a 10000 (padrão 2500) |
+| `pecas[].espelhar` | `true` vira a peça para o outro lado |
+| `descricao` | opcional: o texto alternativo do palco. Sem ela, o tocador diz o cenário, quem está em cena e as peças que apareceram. Não pode entregar a resposta |
+
+**Posições.** São % do palco. A borda do cais fica em 54 e o chão em 78 (`borda` e `chao` do catálogo): o cenário é cortado em volta da borda, e palco baixo perde céu e chão, não o cais. Navio no mar fica com `y` entre 45 e 53; caminhão no chão, a partir de 60. Quanto maior o `y`, mais à frente a peça é desenhada (os personagens estão em 78). `x` é o meio da peça: para ela caber inteira, fica entre metade da `largura` e 100 menos metade (navio de 20 a 80, caminhão de 14 a 86).
+
+**Palco baixo.** Os pés ficam sempre acima da faixa do selo "simulação" e do botão "Fonte" (46 px no pé do palco): o chão é o menor entre 78% da altura e a altura menos 54 px (os 46 mais 8 de folga para o passo à frente e o recuo). Abaixo de uns 245 px de altura vale o segundo, e a cena inteira (cenário, peças e personagens) sobe a diferença. O quadro do personagem também não passa do chão dividido por 1,08, para a cabeça não sair pelo alto nem no pulo, e as peças encolhem na mesma proporção.
+
+**Movimento.** O personagem entra deslizando de fora na primeira vez em que aparece, e fica respirando de leve. Quem está no palco continua nele de uma tela para a outra; quem não é citado na tela seguinte sai na hora. Quem fala (`quem` da tela) dá um passo à frente e o outro recua. No acerto, quem perguntou pula; no erro, recua; na última resposta da parte e na tela de fim, os dois comemoram. O aviso da revisão e a tela de fim mantêm o palco da última tela. Com redução de movimento, tudo aparece no lugar final.
+
+**Poses.** `momentos`, no catálogo, diz a pose de quem fala em `pensando` (tela com pergunta), `certo`, `errado` e `comemora`; o que não estiver lá usa a pose `base`. A `pose` da tela vence no começo dela, e a reação à resposta vence depois.
+
+**Arte que falta.** `faltam`, no catálogo, lista os arquivos que ainda não estão na pasta. O tocador nem os pede ao servidor (um arquivo não achado sairia em vermelho no console): cenário em falta usa o `reserva` dele (`cais-vazio` usa `porto`), pose em falta usa a pose-base (o pulo e o recuo acontecem do mesmo jeito) e peça em falta não aparece. Sem cenário nenhum, a tela toca com o mapa. Arquivo fora da lista que não abre tem o mesmo efeito e deixa um aviso no console.
+
+**Quando a arte chegar** (pode ser em lotes):
+
+1. Pôr os arquivos em `arte/`, com os nomes do catálogo.
+2. Tirar esses nomes de `faltam`, em `arte/palco.json`. Os que ainda não chegaram continuam na lista.
+3. Conferir `borda`, `chao`, `pe` e `largura` das entradas novas com o relatório de quem fez a arte.
+4. Trocar o `?v=` das duas páginas (abaixo, "Versão dos arquivos").
+5. Rodar o validador numa unidade: ele avisa se um arquivo está na pasta e em `faltam`, ou em nenhum dos dois.
+
+**Catálogo.** Cenário: `nome` (entra no texto alternativo), `arquivo`, `celular` (o recorte para palco de até 480 px), `borda` e `chao` (% da altura), `escala` (altura do quadro do personagem em % da altura do cenário) e `reserva`. O validador confere o catálogo inteiro: medidas, poses de `momentos` e de `base`, arquivo repetido. Personagem: `nome`, `x`, `base`, `poses` (`arquivo` e `pe`, a altura dos pés na imagem em %) e `momentos`. Peça: `nome`, `arquivo`, `largura` (% da largura do palco) e `pe` (a base do objeto na imagem em %, para descontar margem transparente).
+
+**Onde não vale.** Em lição, em `tocar-no-mapa` e `comparar` (a pessoa responde no mapa) e com gráfico `"antes"`: erro no validador, e o tocador ignora o palco. Com `imagem` ou com gráfico `"depois"`, a foto e o gráfico cobrem o palco como cobrem o mapa, e o botão de volta diz "Ver a cena".
+
+**Como é desenhado.** Com `<img>` movidas por `transform` do CSS (`palco.js`): não há laço de animação em JavaScript, e o navegador para o movimento sozinho quando a aba não está à vista. Nada de SVG, pelo mesmo motivo do mapa.
+
 ## Campos de máquina do mapa
 
 Sem nenhum deles, a tela toca como rascunho: o mapa enquadra `mapa.lugar` (se o tocador conhecer; senão, o mundo), marca o lugar e mostra uma caixa cinza "Aqui o mapa mostra: ..." com o texto de `mapa.mostra`.
@@ -240,4 +295,6 @@ Vista de perto (altura do mapa até 17° de latitude, como as telas do Golfo) us
 
 ## Versão dos arquivos
 
-Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) está em `?v=2026-12-22a` e as páginas de `animacoes/` em `?v=2026-12-18b`.
+Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) e a trilha (`trilha/index.html`) estão em `?v=2026-12-23d`, sempre a mesma nas duas, e as páginas de `animacoes/` em `?v=2026-12-18b`.
+
+O valor é a data do dia com uma letra (`2026-12-23d`). O tocador e a trilha leem o `v` do endereço do próprio script e o repetem ao buscar os arquivos de dados (`unidades/<id>.json`, `fatos.json`, `lugares.json`, `img/creditos.json`, `arte/palco.json` e `trilha.json`). Por isso **mudança só de conteúdo também pede versão nova**: sem ela, o celular pode mostrar o texto velho. Basta trocar nas duas páginas; não há versão escrita dentro do JavaScript.

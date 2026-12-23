@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>Trilha do petróleo · Laboratório do Atlas</title>
+  <link rel="icon" href="../../img/icone-32.png">
+  <link rel="stylesheet" href="../unidade/unidade.css?v=2026-12-23d">
+  <link rel="stylesheet" href="trilha.css?v=2026-12-23d">
+</head>
+<body>
+  <div class="app">
+    <header class="topo">
+      <a class="topo-titulo" href="../">Laboratório</a>
+      <span class="versao">versão 2026-12-23d</span>
+    </header>
+    <main id="painel" class="painel" aria-busy="true">
+      <div id="conteudo" class="conteudo"><p class="carregando">Carregando a trilha…</p></div>
+      <div id="base" class="base" hidden></div>
+    </main>
+  </div>
+
+  <dialog id="recomecar" class="folha confirmar" aria-labelledby="recomecar-titulo" aria-describedby="recomecar-texto">
+    <h2 id="recomecar-titulo">Recomeçar do zero?</h2>
+    <p id="recomecar-texto">O progresso desta trilha será apagado deste aparelho. Não dá para desfazer.</p>
+    <div class="rodape">
+      <button id="recomecar-nao" class="primario" type="button">Continuar de onde parei</button>
+      <button id="recomecar-sim" class="secundario" type="button">Apagar e recomeçar</button>
+    </div>
+  </dialog>
+
+  <noscript><p class="carregando">A trilha precisa de JavaScript.</p></noscript>
+  <script src="../unidade/nucleo.js?v=2026-12-23d"></script>
+  <script src="progresso.js?v=2026-12-23d"></script>
+  <script src="trilha.js?v=2026-12-23d"></script>
+</body>
+</html>
