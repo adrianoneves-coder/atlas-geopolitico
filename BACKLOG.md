@@ -79,16 +79,6 @@ _(máximo de 3 itens)_
 - [ ] O PR lista cada pergunta com as opções e a certa, para o dono ler no celular.
 - Vale aqui o retorno do dono de 2026-12-22 sobre a unidade 1 (ver A-112): "petróleo bruto" por extenso, nada de pergunta que se responde lendo a barra, palpite como base, foto sem repetir e do assunto da tela.
 
-### A-114 · Jogo: cena com cenário de arte, personagens no palco e movimento
-- **Porte:** M · **Modelo:** Opus 5.5 (sessão própria, a pedido do dono); revisão Sonnet 5.5 · **Meta:** Jogo 2 · **Depende de:** A-113 na `main`
-- Retorno do dono em 2026-12-22: "as cenas precisam ficar mais animadas e interessantes". A cena de hoje mostra um mapa parado; o cais e os navios só existem no texto. Este item faz o palco com a arte que já existe (`porto.webp`, `lia-corpo.png`, `rumo-corpo.png`, os bustos) e deixa pronto o encaixe da arte da C-52 (cenários, navios, poses, quadros), sem depender dela. Só mexe em `atlas/lab/`.
-- [ ] Tela de cena pode ter um palco de arte no lugar do mapa: cenário ao fundo, a Lia e o Rumo de corpo inteiro no chão do cenário, na escala do relatório da C-48, tudo em canvas ou imagem.
-- [ ] Movimento em código: o personagem entra, quem fala se destaca, a expressão muda com acerto e erro, e uma peça (um navio, quando a arte existir) pode atravessar o palco a pedido da tela.
-- [ ] Campos novos da unidade descritos no `LEIAME.md` e conferidos pelo validador; tela sem esses campos toca como hoje.
-- [ ] A cena da unidade 1 usa o palco de arte.
-- [ ] Respeita "reduzir movimento" do aparelho; nada de SVG novo; sem dependência nova.
-- [ ] Validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada; funciona em 375 px e 1280 px, sem erro no console.
-
 ## Bloqueadas
 
 _(nenhum item)_
@@ -224,6 +214,23 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-114 · Jogo: cena com cenário de arte, personagens no palco e movimento
+- **Porte:** M · **Modelo:** Opus 5.5 (sessão própria, a pedido do dono); revisão Sonnet 5.5 · **Meta:** Jogo 2 · **Depende de:** A-113 na `main`
+- **Feito por:** Opus (`dev-m`), duas voltas; revisão Sonnet (`revisor` com o modelo trocado), seis pontos corrigidos; conferência no navegador pela Fable 5.2 (orquestradora). PR 150 mesclado em 2026-12-23 (só mexe em `atlas/lab/`).
+- Retorno do dono em 2026-12-22: "as cenas precisam ficar mais animadas e interessantes". A cena de hoje mostra um mapa parado; o cais e os navios só existem no texto. Este item faz o palco com a arte que já existe (`porto.webp`, `lia-corpo.png`, `rumo-corpo.png`, os bustos) e deixa pronto o encaixe da arte da C-52 (cenários, navios, poses, quadros), sem depender dela. Só mexe em `atlas/lab/`.
+- [x] Tela de cena pode ter um palco de arte no lugar do mapa: cenário ao fundo, a Lia e o Rumo de corpo inteiro no chão do cenário, na escala do relatório da C-48, tudo em canvas ou imagem.
+- [x] Movimento em código: o personagem entra, quem fala se destaca, a expressão muda com acerto e erro, e uma peça (um navio, quando a arte existir) pode atravessar o palco a pedido da tela.
+- [x] Campos novos da unidade descritos no `LEIAME.md` e conferidos pelo validador; tela sem esses campos toca como hoje.
+- [x] A cena da unidade 1 usa o palco de arte.
+- [x] Respeita "reduzir movimento" do aparelho; nada de SVG novo; sem dependência nova.
+- [x] Validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada; funciona em 375 px e 1280 px, sem erro no console.
+- Entregue: campo `palco` nas telas de cena (cenário, personagens de corpo inteiro e peças que se movem), desenhado com imagens e movido por CSS (`palco.js`); catálogo de cenários, poses e peças em `arte/palco.json`, com a lista `faltam` dos arquivos da C-52 que ainda não chegaram (arquivo da lista não é pedido; quando chegar, tirar o nome da lista e trocar a versão); validador confere o campo e o catálogo; a cena da unidade 1 usa o palco nas oito telas. Versão `2026-12-23d`.
+- Conferido pela orquestradora: a cena da unidade 1 inteira em 375 × 812, 375 × 667 e 1280 px, com um erro de propósito (a tela volta no fim); os pés dos personagens ficam acima do selo "simulação" e do botão "Fonte"; a lição 3 jogada inteira com o mapa de sempre; sem rolagem lateral, nenhum arquivo com erro de carga, console sem erro.
+- Em aberto: navio, caminhão, cais vazio e as poses novas dependem da C-52 (hoje aparece o porto com as poses-base, e o acerto e o erro só aparecem como pulo e recuo); as posições das peças e as medidas das poses novas são estimativas até a arte chegar; conferir com a C-52 qual casco é o do navio do diesel; as poses novas podem somar cerca de 3 MB.
+- Não testado: a suavidade do movimento (o painel de teste desenhava um quadro por segundo; conferido só o estado final de cada tela); Samsung Internet com tema escuro; leitor de tela real.
+- **Como testar:** `lab/unidade/?u=petroleo-u1-fable&parte=cena-A` no celular, errando uma pergunta de propósito.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/150
 
 ### A-113 · Jogo: tela inicial da trilha, com progresso
 - **Porte:** M · **Modelo:** Opus 5.5 (sessão própria, a pedido do dono); revisão Sonnet 5.5 · **Meta:** Jogo 2
