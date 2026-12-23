@@ -955,7 +955,7 @@
     },
     {
       "id": "reacao-lenta",
-      "frase": "No curto prazo, nem a procura nem a oferta de petróleo respondem muito a mudanças de preço. Com tempo, preço mais alto tende a trazer mais oferta e a incentivar economia e troca de combustível, mas esses ajustes não são rápidos.",
+      "frase": "Para um diretor do banco central dos Estados Unidos, em 2004, nem a procura nem a oferta de petróleo respondem muito a mudanças de preço no curto prazo. Com tempo, preço mais alto tende a trazer mais oferta e a incentivar economia e troca de combustível, mas esses ajustes não são rápidos.",
       "valor": null,
       "unidade": null,
       "ano": "2004",
@@ -997,7 +997,7 @@
     },
     {
       "id": "texas-1933",
-      "frase": "Em maio de 1933, com parte dos produtores do Texas tirando petróleo acima dos limites legais, o barril chegou a 4 centavos de dólar.",
+      "frase": "Em maio de 1933, no Texas, a maioria dos produtores se sacrificava para cumprir o limite legal de produção, mas outros tiravam petróleo acima dele. O barril chegou a 4 centavos de dólar.",
       "valor": 4,
       "unidade": "centavos de dólar por barril",
       "ano": "1933",
@@ -1328,7 +1328,7 @@
         "url": "https://www.eia.gov/todayinenergy/detail.php?id=390",
         "lido_em": "2026-12-23"
       },
-      "obs": "A mesma página diz que o efeito de uma interrupção assim pode ir além do volume perdido, e que ela veio numa época de capacidade ociosa relativamente confortável e de estoques altos.",
+      "obs": "A página diz que o efeito de uma interrupção assim pode ir além do volume perdido. Em março de 2011, falava em capacidade ociosa relativamente confortável e estoques altos; o balanço da EIA de janeiro de 2012 diz o contrário: pouca capacidade ociosa e um mercado já apertado. Os 2% da Líbia não explicam sozinhos a alta do preço.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -1342,7 +1342,7 @@
         "url": "https://www.eia.gov/todayinenergy/detail.php?id=4550",
         "lido_em": "2026-12-23"
       },
-      "obs": "Na série diária da EIA, o Brent passou de 102,20 dólares em 18 de fevereiro de 2011 para 116,89 em 2 de março. A página fala em alta enquanto o mercado lidava com a perda: não separa o efeito da Líbia de outros motivos.",
+      "obs": "Na série diária da EIA, o Brent passou de 102,20 dólares em 18 de fevereiro de 2011 para 116,89 em 2 de março. Segundo a mesma página, a perda veio com pouca capacidade ociosa e um mercado já apertado, e a procura de países emergentes também puxou o preço em 2011: a falta da Líbia não explica sozinha os 15 dólares.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -1402,17 +1402,17 @@
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
-      "id": "queda-2014-fmi",
-      "frase": "Para dois economistas do FMI, oferta e procura contribuíram para a queda do preço do petróleo em 2014, com papel maior da oferta. Entre os fatores, citam a intenção anunciada da Arábia Saudita de não compensar a oferta crescente e a decisão da OPEP, em novembro, de manter o teto de produção de 30 milhões de barris por dia.",
-      "valor": null,
-      "unidade": null,
-      "ano": "2014",
+      "id": "brent-fim-2011",
+      "frase": "No último pregão de 2011, em 30 de dezembro, o Brent à vista foi cotado a 108,09 dólares por barril.",
+      "valor": 108.09,
+      "unidade": "dólares por barril",
+      "ano": "2011",
       "fonte": {
-        "nome": "FMI — blog, 22 dez. 2014",
-        "url": "https://www.imf.org/en/Blogs/Articles/2014/12/22/seven-questions-about-the-recent-oil-price-slump",
+        "nome": "EIA — Europe Brent Spot Price FOB, diário",
+        "url": "https://www.eia.gov/dnav/pet/hist/rbrteD.htm",
         "lido_em": "2026-12-23"
       },
-      "obs": "Texto \"Seven Questions About The Recent Oil Price Slump\", assinado por Rabah Arezki e Olivier Blanchard no blog do Fundo Monetário Internacional.",
+      "obs": "Em 18 de fevereiro de 2011, antes da alta ligada à interrupção na Líbia, a mesma série marcava 102,20 dólares.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "_nota": "Fatos que o laboratório usa e que ainda não estão nos arquivos que gerar-dados.mjs lê (C-34 e C-41). gerar-dados.mjs lê este arquivo por último. Os cinco primeiros foram levantados pelo Codex na C-49 e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Os de 2026-12-22 entraram na A-109 (unidade 1 completa), cada um com a fonte aberta no navegador: seis da C-49 (luz-drake, oleo-e-processo, projeto-refinaria, br-origem, ben-diesel-producao e ben-gasolina-producao), dois da C-43 (brasil-exporta-bruto e brasil-importa-bruto) e dois levantados na própria A-109 (querosene-pandemia-2020, no lugar de voos-pandemia, da IEA, cuja página não abriu no navegador, e refino-br-2025, da mesma página de bruto-br-2025), reconferidos na fonte pelo Codex em 2026-12-23, conforme informado pela orquestradora. O de 2026-12-23 (refinarias-ajuste-2020) entrou na A-112: a página foi aberta no navegador pela orquestradora, que passou o resumo e o trecho; quem escreveu o registro não abriu a página. Na frase de luz-drake saiu, a pedido da revisão da A-112, o ano de invenção do automóvel que a página da EIA dá. Quando um arquivo do Codex com o mesmo fato entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro. Os da A-110 (unidade 2, em 2026-12-23) ficam juntos no fim do arquivo: dez com o identificador da C-50 (brent-anual, reacao-lenta, guardar-oleo, texas-1933, preco-1986, sobra-2015, royalties-base, pagamentos-br, dolar-br e producao-br), com a frase reescrita para a folha da fonte, e 24 levantados na própria A-110 (preco-faz-o-ajuste e os que vão de brent-referencia a queda-2014-fmi). O campo como_li de cada um diz se a página foi aberta na A-110 (com a ferramenta de leitura de páginas, sem navegador), se é PDF que espera a conferência da orquestradora e, nesse caso, qual é a segunda fonte em página comum. Na segunda volta, a ficha reacao-lenta trocou a EIA pelo Federal Reserve (o texto da EIA virou a ficha preco-faz-o-ajuste), a ficha reacao-1986, que dependia de PDF, saiu e deu lugar a duas-quedas-bm, e a ficha barril-negativo-2020 foi reescrita depois da releitura da página. As fichas da C-50 que dependem só da IEA (procura-2020, base-2019, procura-abril e folga-novembro) não entraram: a página não abriu (erro 403). Na mesma passada, a nota de origem das fichas brasil-exporta-bruto e brasil-importa-bruto saiu da observação, que o jogador lê, e foi para o como_li.",
+  "_nota": "Fatos que o laboratório usa e que ainda não estão nos arquivos que gerar-dados.mjs lê (C-34 e C-41). gerar-dados.mjs lê este arquivo por último. Os cinco primeiros foram levantados pelo Codex na C-49 e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Os de 2026-12-22 entraram na A-109 (unidade 1 completa), cada um com a fonte aberta no navegador: seis da C-49 (luz-drake, oleo-e-processo, projeto-refinaria, br-origem, ben-diesel-producao e ben-gasolina-producao), dois da C-43 (brasil-exporta-bruto e brasil-importa-bruto) e dois levantados na própria A-109 (querosene-pandemia-2020, no lugar de voos-pandemia, da IEA, cuja página não abriu no navegador, e refino-br-2025, da mesma página de bruto-br-2025), reconferidos na fonte pelo Codex em 2026-12-23, conforme informado pela orquestradora. O de 2026-12-23 (refinarias-ajuste-2020) entrou na A-112: a página foi aberta no navegador pela orquestradora, que passou o resumo e o trecho; quem escreveu o registro não abriu a página. Na frase de luz-drake saiu, a pedido da revisão da A-112, o ano de invenção do automóvel que a página da EIA dá. Quando um arquivo do Codex com o mesmo fato entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro. Os da A-110 (unidade 2, em 2026-12-23) ficam juntos no fim do arquivo: dez com o identificador da C-50 (brent-anual, reacao-lenta, guardar-oleo, texas-1933, preco-1986, sobra-2015, royalties-base, pagamentos-br, dolar-br e producao-br), com a frase reescrita para a folha da fonte, e 24 levantados na própria A-110 (preco-faz-o-ajuste e os que vão de brent-referencia a brent-fim-2011). O campo como_li de cada um diz se a página foi aberta na A-110 (com a ferramenta de leitura de páginas, sem navegador), se é PDF que espera a conferência da orquestradora e, nesse caso, qual é a segunda fonte em página comum. Na segunda volta, a ficha reacao-lenta trocou a EIA pelo Federal Reserve (o texto da EIA virou a ficha preco-faz-o-ajuste), a ficha reacao-1986, que dependia de PDF, saiu e deu lugar a duas-quedas-bm, e a ficha barril-negativo-2020 foi reescrita depois da releitura da página. Na terceira volta entrou brent-fim-2011 e saiu queda-2014-fmi, do blog do FMI: a página que o site entrega à leitura automática é um resumo, não o texto dos autores. As fichas da C-50 que dependem só da IEA (procura-2020, base-2019, procura-abril e folga-novembro) não entraram: a página não abriu (erro 403). Na mesma passada, a nota de origem das fichas brasil-exporta-bruto e brasil-importa-bruto saiu da observação, que o jogador lê, e foi para o como_li.",
   "fatos": [
     {
       "id": "barril-litros",
@@ -275,7 +275,7 @@
     },
     {
       "id": "reacao-lenta",
-      "frase": "No curto prazo, nem a procura nem a oferta de petróleo respondem muito a mudanças de preço. Com tempo, preço mais alto tende a trazer mais oferta e a incentivar economia e troca de combustível, mas esses ajustes não são rápidos.",
+      "frase": "Para um diretor do banco central dos Estados Unidos, em 2004, nem a procura nem a oferta de petróleo respondem muito a mudanças de preço no curto prazo. Com tempo, preço mais alto tende a trazer mais oferta e a incentivar economia e troca de combustível, mas esses ajustes não são rápidos.",
       "valor": null,
       "unidade": null,
       "ano": "2004",
@@ -323,7 +323,7 @@
     },
     {
       "id": "texas-1933",
-      "frase": "Em maio de 1933, com parte dos produtores do Texas tirando petróleo acima dos limites legais, o barril chegou a 4 centavos de dólar.",
+      "frase": "Em maio de 1933, no Texas, a maioria dos produtores se sacrificava para cumprir o limite legal de produção, mas outros tiravam petróleo acima dele. O barril chegou a 4 centavos de dólar.",
       "valor": 4,
       "unidade": "centavos de dólar por barril",
       "ano": "1933",
@@ -703,7 +703,7 @@
         "como_li": "página aberta com a ferramenta de leitura de páginas (WebFetch) em 2026-12-23, na A-110",
         "trecho": "oil and gas production in that country have fallen by an estimated 60 to 90 percent. […] Libya accounts for only about 2 percent of global supply […] the market impact of such a supply disruption can go beyond volumetric loss. […] The current disruption is occurring against a context of relatively comfortable spare capacity. […] Oil inventory levels are generally high by historical standards."
       },
-      "obs": "A mesma página diz que o efeito de uma interrupção assim pode ir além do volume perdido, e que ela veio numa época de capacidade ociosa relativamente confortável e de estoques altos."
+      "obs": "A página diz que o efeito de uma interrupção assim pode ir além do volume perdido. Em março de 2011, falava em capacidade ociosa relativamente confortável e estoques altos; o balanço da EIA de janeiro de 2012 diz o contrário: pouca capacidade ociosa e um mercado já apertado. Os 2% da Líbia não explicam sozinhos a alta do preço."
     },
     {
       "id": "libia-2011-preco",
@@ -717,9 +717,9 @@
         "tipo": "governo estrangeiro",
         "lido_em": "2026-12-23",
         "como_li": "página aberta com a ferramenta de leitura de páginas (WebFetch) em 2026-12-23, na A-110. Os dois preços diários da observação vêm da série diária do Brent da EIA (https://www.eia.gov/dnav/pet/hist/rbrteD.htm), aberta do mesmo jeito: \"2011 Feb-14 to Feb-18 | 103.12 | 102.48 | 102.78 | 103.45 | 102.20\" e \"2011 Feb-28 to Mar- 4 | 112.27 | 113.34 | 116.89 | 114.42 | 115.71\"",
-        "trecho": "The spot price of Brent increased $15 per barrel from February 18 to March 2 as the market coped with the loss of 1.5 million barrels per day (bbl/d) of exports from Libya."
+        "trecho": "The spot price of Brent increased $15 per barrel from February 18 to March 2 as the market coped with the loss of 1.5 million barrels per day (bbl/d) of exports from Libya. With low spare production capacity, this sudden supply loss challenged the ability of the Organization of the Petroleum Exporting Countries (OPEC) producers to provide incremental supplies to an already tight market. Demand growth in emerging markets, notably China and the Middle East, drove crude oil prices higher in 2011 as well."
       },
-      "obs": "Na série diária da EIA, o Brent passou de 102,20 dólares em 18 de fevereiro de 2011 para 116,89 em 2 de março. A página fala em alta enquanto o mercado lidava com a perda: não separa o efeito da Líbia de outros motivos."
+      "obs": "Na série diária da EIA, o Brent passou de 102,20 dólares em 18 de fevereiro de 2011 para 116,89 em 2 de março. Segundo a mesma página, a perda veio com pouca capacidade ociosa e um mercado já apertado, e a procura de países emergentes também puxou o preço em 2011: a falta da Líbia não explica sozinha os 15 dólares."
     },
     {
       "id": "libia-2011-resposta",
@@ -786,20 +786,20 @@
       "obs": "Balanço de 2014, publicado em 28 de abril de 2015. A produção dos Estados Unidos é uma de quatro causas citadas: ajudou a derrubar o preço, não o derrubou sozinha."
     },
     {
-      "id": "queda-2014-fmi",
-      "frase": "Para dois economistas do FMI, oferta e procura contribuíram para a queda do preço do petróleo em 2014, com papel maior da oferta. Entre os fatores, citam a intenção anunciada da Arábia Saudita de não compensar a oferta crescente e a decisão da OPEP, em novembro, de manter o teto de produção de 30 milhões de barris por dia.",
-      "valor": null,
-      "unidade": null,
-      "ano": "2014",
+      "id": "brent-fim-2011",
+      "frase": "No último pregão de 2011, em 30 de dezembro, o Brent à vista foi cotado a 108,09 dólares por barril.",
+      "valor": 108.09,
+      "unidade": "dólares por barril",
+      "ano": "2011",
       "fonte": {
-        "nome": "FMI — blog, 22 dez. 2014",
-        "url": "https://www.imf.org/en/Blogs/Articles/2014/12/22/seven-questions-about-the-recent-oil-price-slump",
-        "tipo": "organismo internacional",
+        "nome": "EIA — Europe Brent Spot Price FOB, diário",
+        "url": "https://www.eia.gov/dnav/pet/hist/rbrteD.htm",
+        "tipo": "governo estrangeiro",
         "lido_em": "2026-12-23",
-        "como_li": "página aberta com a ferramenta de leitura de páginas (WebFetch) em 2026-12-23, na A-110. A ferramenta devolve a página em pedaços: as frases do trecho são pedaços literais, não o parágrafo inteiro",
-        "trecho": "Both supply and demand factors contributed to the decline; supply factors appear to have played a dominant role. […] Saudi Arabia's announced intention not to counter rising supply […] OPEC's November decision to maintain a collective production ceiling of 30 million barrels a day. […] The shift by the swing producer changed expectations about future supply, pushing prices closer to competitive equilibrium (historical analogue: 1986 fall from $27 to $14 per barrel)."
+        "como_li": "página aberta com a ferramenta de leitura de páginas (WebFetch) em 2026-12-23, na A-110, na terceira volta; o revisor tinha visto o mesmo número na série",
+        "trecho": "2011 Dec-19 to Dec-23 | 104.55 | 107.80 | 108.00 | 108.98 | 109.28 […] 2011 Dec-26 to Dec-30 | | | 107.54 | 106.89 | 108.09"
       },
-      "obs": "Texto \"Seven Questions About The Recent Oil Price Slump\", assinado por Rabah Arezki e Olivier Blanchard no blog do Fundo Monetário Internacional."
+      "obs": "Em 18 de fevereiro de 2011, antes da alta ligada à interrupção na Líbia, a mesma série marcava 102,20 dólares."
     }
   ]
 }

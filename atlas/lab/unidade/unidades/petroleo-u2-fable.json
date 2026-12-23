@@ -75,9 +75,9 @@
     "capacidade-ociosa",
     "amortecedores-fed",
     "libia-2011-resposta",
+    "brent-fim-2011",
     "opep-mantem-2014",
     "saudita-mercado-2014",
-    "queda-2014-fmi",
     "corte-2020"
    ],
    "simulacao": null
@@ -151,7 +151,7 @@
       "descricao": "Mapa do mar do Norte, entre o Reino Unido e a Noruega."
      },
      "opcoes": [
-      "Uns 110 dólares",
+      "Uns 150 dólares",
       "Uns 90 dólares",
       "Uns 50 dólares"
      ],
@@ -292,14 +292,15 @@
      "opcoes": [
       "Governos limitaram o uso",
       "Quem usa muda devagar",
-      "Faltou petróleo para vender"
+      "O preço baixo durou pouco"
      ],
      "certa": 1,
      "se_errar": "Pense na sua semana: gasolina mais barata muda quantas vezes você sai de carro?",
      "descoberta": "No curto prazo, quem usa petróleo responde pouco ao preço, e os ajustes não são rápidos. O quanto os compradores querem levar se chama procura.",
      "fatos": [
       "reacao-lenta",
-      "consumo-2015"
+      "consumo-2015",
+      "brent-anual"
      ],
      "simulacao": null
     },
@@ -326,7 +327,7 @@
      ],
      "certa": 1,
      "se_errar": null,
-     "descoberta": "Só no segundo trimestre de 2015, quase um ano depois. Em outubro de 2014, com o preço já caindo, o país ainda chegava a 9 milhões de barris por dia. O que os produtores põem à venda é a oferta.",
+     "descoberta": "Só no segundo trimestre de 2015, quase um ano depois. Em outubro de 2014, com o preço já caindo, a produção de lá ainda subia. O que os produtores põem à venda é a oferta.",
      "fatos": [
       "eua-demora-2015",
       "pico-junho-2014",
@@ -338,7 +339,7 @@
     {
      "tipo": "aconteceu",
      "quem": "rumo",
-     "fala": "Quatro centavos por barril! Com o preço desabando, o que parte dos donos de poço fazia?",
+     "fala": "Quatro centavos por barril! O Texas já limitava a produção. O que parte dos donos de poço fazia?",
      "acao": "Escolha uma resposta.",
      "mapa": {
       "lugar": "US",
@@ -364,27 +365,26 @@
      "quando": "Maio de 1933, Texas (EUA)",
      "manchete": "O barril de petróleo chega a 4 centavos de dólar no Texas.",
      "opcoes": [
-      "Continuava tirando petróleo",
-      "Fechava os poços",
-      "Vendia os poços"
+      "Tirava mais que o limite",
+      "Parava de tirar petróleo",
+      "Pedia um limite menor"
      ],
      "certa": 0,
-     "se_errar": "Se você fecha o seu poço e o vizinho não, o que muda?",
-     "descoberta": "Enquanto o barril chegava a 4 centavos, parte dos produtores do Texas seguia tirando petróleo acima do limite legal. Quem produz também demora a reagir ao preço.",
+     "se_errar": "Com o barril tão barato, como alguém tentaria ganhar o mesmo dinheiro?",
+     "descoberta": "Enquanto o barril chegava a 4 centavos, a maioria dos produtores do Texas cumpria o limite legal, mas parte seguia tirando petróleo acima dele.",
      "fatos": [
-      "texas-1933",
-      "reacao-lenta"
+      "texas-1933"
      ],
      "simulacao": null
     },
     {
      "tipo": "escolha",
      "quem": "lia",
-     "fala": "Você vende petróleo, e sobraram uns barris. Quem compra quase não liga para o preço. Para vender a sobra, quanto você baixa?",
-     "acao": "Decida.",
+     "fala": "O mundo tem uma sobra pequena de petróleo, e o barril fica só um pouquinho mais barato. O que acontece com a sobra?",
+     "acao": "Escolha uma resposta.",
      "mapa": {
       "lugar": "Brasil",
-      "mostra": "O mundo, sem nenhum país aceso: o vendedor do caso é imaginado.",
+      "mostra": "O mundo, sem nenhum país aceso: o caso é imaginado.",
       "caixa": [
        -170,
        -55,
@@ -394,26 +394,26 @@
       "descricao": "Mapa do mundo, sem nenhum país em destaque."
      },
      "opcoes": [
-      "Baixo só um pouquinho",
-      "Não baixo: espero",
-      "Baixo muito"
+      "Some em poucos dias",
+      "Vira falta",
+      "Continua quase igual"
      ],
      "certa": 2,
-     "se_errar": "Lembre de 2015: o preço caiu quase pela metade, e o mundo levou quanto a mais?",
-     "descoberta": "Como o uso e a produção respondem pouco ao preço no curto prazo, pode ser preciso uma grande mudança de preço para uma sobra pequena achar comprador.",
+     "se_errar": "Quem passaria a usar mais petróleo por causa desse desconto?",
+     "descoberta": "Um desconto pequeno quase não muda o uso de petróleo, e a sobra continua. Por isso, pode ser preciso uma grande mudança de preço para uma sobra pequena achar comprador.",
      "fatos": [
       "preco-faz-o-ajuste",
       "reacao-lenta"
      ],
      "simulacao": {
-      "premissa": "Vendedor imaginado, para aplicar a ideia. A base é a explicação da EIA: depois de um choque, pode ser preciso uma grande mudança de preço para a oferta e a procura se acertarem. Não diz de quanto é a queda em cada caso."
+      "premissa": "Sobra e desconto imaginados, para aplicar a ideia ao mercado do mundo. A base é a explicação da EIA: depois de um choque, pode ser preciso uma grande mudança de preço para a oferta e a procura se acertarem. Não diz de quanto é a queda em cada caso."
      },
      "resumo": true
     },
     {
      "tipo": "aconteceu",
      "quem": "rumo",
-     "fala": "Agora o contrário de 2015: faltou um pouco de petróleo, com o barril a 102 dólares. Em doze dias, o que ele fez?",
+     "fala": "Faltou um pouco de petróleo no mundo, com o barril a 102 dólares. Em doze dias, o que o barril fez?",
      "acao": "Escolha uma resposta.",
      "mapa": {
       "lugar": "LY",
@@ -444,8 +444,8 @@
       "Ficou onde estava"
      ],
      "certa": 1,
-     "se_errar": "Em 2015, uma sobra desse tamanho fez o quê com o preço?",
-     "descoberta": "Em 2011, a Líbia, que fazia 2 de cada 100 barris do mundo, perdeu a maior parte da produção, e o barril subiu 15 dólares em doze dias: de 102 para 117. Uma falta pequena também sacode o preço.",
+     "se_errar": "Quem ficou sem o petróleo da Líbia podia parar de usar petróleo?",
+     "descoberta": "Em 2011, a Líbia, que fazia 2 de cada 100 barris do mundo, perdeu a maior parte da produção, e o barril subiu 15 dólares em doze dias. Uma falta pequena já sacode o preço.",
      "fatos": [
       "libia-2011-falta",
       "libia-2011-preco"
@@ -456,7 +456,7 @@
     {
      "tipo": "escolha",
      "quem": "lia",
-     "fala": "Falta gasolina em dois países. Num deles, os carros também rodam com etanol. Onde o preço da gasolina dispara mais?",
+     "fala": "Falta gasolina em dois países. Só num deles os carros rodam com etanol ou gasolina. Onde o preço da gasolina dispara mais?",
      "acao": "Escolha uma resposta.",
      "mapa": {
       "lugar": "Brasil",
@@ -570,7 +570,7 @@
     {
      "tipo": "aconteceu",
      "quem": "lia",
-     "fala": "Parte de quem tinha comprado petróleo para receber em maio pagava para se livrar da compra. O que faltava a essa gente?",
+     "fala": "Havia gente pagando para não receber o petróleo que tinha comprado. O que faltava a essa gente?",
      "acao": "Escolha uma resposta.",
      "mapa": {
       "lugar": "US",
@@ -602,7 +602,7 @@
      ],
      "certa": 1,
      "se_errar": "O petróleo comprado ia ser entregue. Para onde ele iria?",
-     "descoberta": "Em 20 de abril de 2020, no mercado de contratos, parte de quem tinha comprado petróleo para receber em maio pagou para sair do negócio. Um dos motivos: espaço livre para guardar estava escasso e caro.",
+     "descoberta": "Em 20 de abril de 2020, parte de quem tinha comprado petróleo para receber em maio pagou para sair do negócio. Um dos motivos: espaço livre para guardar estava escasso e caro.",
      "fatos": [
       "barril-negativo-2020",
       "wti-20-abril-2020"
@@ -613,7 +613,7 @@
     {
      "tipo": "escolha",
      "quem": "rumo",
-     "fala": "Naquele dia, o barril valia menos que zero. Quem tinha mais a ganhar?",
+     "fala": "Abril de 2020, Estados Unidos: o barril vale menos que zero. Quem tinha mais a ganhar?",
      "acao": "Escolha uma resposta.",
      "mapa": {
       "lugar": "US",
@@ -642,7 +642,7 @@
       "Quem tinha tanque vazio"
      ],
      "certa": 2,
-     "se_errar": "Quando uma coisa falta, quem tem dela pode cobrar caro. O que faltava naquele dia?",
+     "se_errar": "Quem conseguia aceitar o petróleo que os outros recusavam?",
      "descoberta": "Quem tinha tanque livre podia cobrar caro pelo espaço. Quando sobra petróleo, lugar para guardar vira coisa valiosa.",
      "fatos": [
       "barril-negativo-2020",
@@ -653,11 +653,11 @@
     {
      "tipo": "tocar-no-mapa",
      "quem": "lia",
-     "fala": "Agora a falta. Em 2026, uma guerra fecha na prática a saída do Golfo Pérsico para o oceano. Qual destes pontos é ela?",
+     "fala": "Em 2026, uma guerra fecha na prática a saída por mar do petróleo do Kuwait. Qual destes pontos é ela?",
      "acao": "Toque num dos pontos do mapa.",
      "mapa": {
       "lugar": "Ormuz",
-      "mostra": "Três passagens sem nome em volta da península Arábica. A certa é Ormuz; a resposta revela o nome.",
+      "mostra": "Três passagens sem nome em volta da península Arábica, com o Kuwait e o Iraque nomeados e o golfo sem nome. A certa é Ormuz; a resposta revela o nome.",
       "foco": [
        "Suez",
        "Bab el-Mandeb",
@@ -671,14 +671,8 @@
        "Bab el-Mandeb"
       ],
       "nomes": [
-       {
-        "texto": "Golfo Pérsico",
-        "em": [
-         50.3,
-         27.6
-        ],
-        "tipo": "mar"
-       },
+       "KW",
+       "IQ",
        {
         "texto": "mar Vermelho",
         "em": [
@@ -708,15 +702,16 @@
        "IR",
        "YE"
       ],
-      "descricao": "Três pontos sem nome em volta da península Arábica. O Golfo Pérsico, o mar Vermelho e o mar Arábico aparecem com nome."
+      "descricao": "Três pontos sem nome em volta da península Arábica. O Kuwait, o Iraque, o mar Vermelho e o mar Arábico aparecem com nome."
      },
      "opcoes": null,
      "certa": null,
-     "se_errar": "Esse ponto não toca o Golfo Pérsico. Procure onde o golfo se abre para o mar Arábico.",
+     "se_errar": "Siga a costa do Kuwait até o oceano aberto.",
      "descoberta": "É o estreito de Ormuz, a saída do Golfo Pérsico por mar. Depois de 28 de fevereiro de 2026, a maior parte dos navios deixou de passar por ele.",
      "fatos": [
       "ormuz-fechado-eia-2026",
-      "ormuz-saida-do-golfo"
+      "ormuz-saida-do-golfo",
+      "ormuz-dependencia"
      ],
      "simulacao": null
     },
@@ -803,7 +798,7 @@
       "O consumo despenca na hora"
      ],
      "certa": 0,
-     "se_errar": "Lembre de 2015 e de 2020: para onde foi o petróleo que sobrou?",
+     "se_errar": "O que pode chegar ao posto hoje sem sair do poço hoje?",
      "descoberta": "Quando falta petróleo, o estoque cobre parte do uso por um tempo. Em 2011, com a produção da Líbia interrompida, países consumidores liberaram petróleo de suas reservas.",
      "fatos": [
       "amortecedores-fed",
@@ -842,7 +837,7 @@
      ],
      "certa": 1,
      "se_errar": "Tanque enchendo quer dizer o quê: sobra ou falta?",
-     "descoberta": "Estoque crescendo indica produção acima do consumo, e aí o preço tende a cair. O estoque também serve de sinal: mostra se o mercado está com sobra ou com falta.",
+     "descoberta": "Estoque crescendo pode indicar produção acima do consumo, e aí o preço tende a cair. O estoque serve de sinal: mostra se o mercado está com sobra ou com falta.",
      "fatos": [
       "guardar-oleo"
      ],
@@ -866,7 +861,7 @@
     {
      "tipo": "aconteceu",
      "quem": "lia",
-     "fala": "Lembra do barril a 4 centavos no Texas? Para o preço se recuperar, o que o governo fez?",
+     "fala": "O barril tinha chegado a 4 centavos no Texas. Para o preço se recuperar, o que o governo do país fez?",
      "acao": "Escolha uma resposta.",
      "mapa": {
       "lugar": "US",
@@ -890,7 +885,7 @@
       ]
      },
      "quando": "Setembro de 1933, Estados Unidos",
-     "manchete": "Meses depois do barril a 4 centavos, o governo dos Estados Unidos decide agir.",
+     "manchete": "Depois do barril a 4 centavos, o governo dos Estados Unidos age.",
      "opcoes": [
       "Fixou um preço mínimo",
       "Comprou a sobra",
@@ -898,7 +893,7 @@
      ],
      "certa": 2,
      "se_errar": "Lembre da lição 1: o que parte dos donos de poço não parava de fazer?",
-     "descoberta": "Em setembro de 1933, o governo dos Estados Unidos fixou cotas: um teto de produção. Não tabelou o preço: disse que ele se acertaria com a oferta em linha com a procura. No começo, o cumprimento foi fraco.",
+     "descoberta": "Em setembro de 1933, o governo dos Estados Unidos fixou cotas: um teto de produção. Não tabelou o preço: disse que ele se acertaria com a oferta em linha com a procura.",
      "fatos": [
       "texas-cotas-1933",
       "texas-1933"
@@ -943,7 +938,7 @@
     {
      "tipo": "aconteceu",
      "quem": "lia",
-     "fala": "Lembra da falta de petróleo da Líbia? Meses depois, a alta perdeu força. O que a Arábia Saudita tinha feito?",
+     "fala": "Antes da falta de petróleo da Líbia, o barril custava 102 dólares. E no fim de 2011?",
      "acao": "Escolha uma resposta.",
      "mapa": {
       "lugar": "SA",
@@ -968,19 +963,20 @@
       ],
       "descricao": "Mapa com a Líbia e a Arábia Saudita em destaque."
      },
-     "quando": "2011, depois da interrupção na Líbia",
-     "manchete": "No segundo semestre de 2011, a alta do barril perde força.",
+     "quando": "Segundo semestre de 2011",
+     "manchete": "Arábia Saudita produz mais, e a Líbia volta a produzir.",
      "opcoes": [
-      "Aumentado a produção",
-      "Cortado a produção",
-      "Guardado petróleo nos tanques"
+      "Ainda acima de 102",
+      "De volta a 102",
+      "Bem abaixo de 102"
      ],
      "certa": 0,
-     "se_errar": "Faltava petróleo no mercado. O que faria a falta diminuir?",
-     "descoberta": "A Arábia Saudita aumentou a produção, a Líbia voltou a produzir, e as duas coisas ajudaram a conter a alta em 2011. Quem tem capacidade ociosa consegue cobrir parte de uma falta.",
+     "se_errar": "Conter uma alta é o mesmo que desfazer a alta?",
+     "descoberta": "No fim de 2011, o barril custava uns 108 dólares: a produção a mais ajudou a conter a alta, mas o preço não voltou ao de antes. Quem tem capacidade ociosa consegue cobrir parte de uma falta.",
      "fatos": [
       "libia-2011-resposta",
-      "amortecedores-fed",
+      "brent-fim-2011",
+      "libia-2011-preco",
       "capacidade-ociosa"
      ],
      "simulacao": null,
@@ -1081,7 +1077,7 @@
     {
      "tipo": "aconteceu",
      "quem": "rumo",
-     "fala": "Em quedas anteriores, a Arábia Saudita cortava a produção para segurar o preço. Desta vez, não cortou como antes. Para o mercado, por quê?",
+     "fala": "Cortar a produção poderia segurar o preço. Para o mercado, por que a Arábia Saudita não quis?",
      "acao": "Escolha uma resposta.",
      "mapa": {
       "lugar": "AT",
@@ -1105,7 +1101,7 @@
       "descricao": "Mapa da Áustria, em destaque, com Viena indicada."
      },
      "quando": "27 de novembro de 2014, Viena",
-     "manchete": "Com o preço em queda rápida, a OPEP decide manter a produção.",
+     "manchete": "Com o preço em queda rápida, a OPEP mantém a produção.",
      "opcoes": [
       "Esperava faltar petróleo",
       "Perderia vendas para outros",
@@ -1116,7 +1112,6 @@
      "descoberta": "O mercado entendeu que a Arábia Saudita ia defender suas vendas, em vez de segurar o preço, conta a agência de energia dos Estados Unidos. E o barril caiu mais.",
      "fatos": [
       "opep-mantem-2014",
-      "queda-2014-fmi",
       "saudita-mercado-2014"
      ],
      "simulacao": null
@@ -1124,11 +1119,11 @@
     {
      "tipo": "ordenar",
      "quem": "lia",
-     "fala": "Em 1986, nos Estados Unidos, o barril caiu pela metade em seis meses. Foi parecido com 2014. Monte a história, do começo ao fim.",
+     "fala": "Em 1986, nos EUA, o barril caiu pela metade em seis meses. Em 2014, a história foi parecida. Monte a de 2014, do começo ao fim.",
      "acao": "Toque na ordem certa.",
      "mapa": {
       "lugar": "Brasil",
-      "mostra": "O mundo, sem nenhum país aceso. Com a resposta certa, a linha do preço médio do barril, de 2010 a 2016, entra pelo botão do palco.",
+      "mostra": "O mundo, sem nenhum país aceso.",
       "caixa": [
        -170,
        -55,
@@ -1140,7 +1135,7 @@
      "opcoes": [
       "Preço despenca",
       "Barril caro por anos",
-      "OPEP deixa de defender preço",
+      "Sobra petróleo",
       "Produção cresce fora da OPEP"
      ],
      "certa": [
@@ -1150,66 +1145,14 @@
       0
      ],
      "se_errar": "O que faz alguém gastar para abrir um poço?",
-     "grafico": {
-      "tipo": "linha",
-      "quando": "depois",
-      "titulo": "Preço médio do barril no ano",
-      "unidade": "dólares por barril de petróleo Brent",
-      "nota": "Dólares de cada ano, sem correção pela inflação.",
-      "serie": [
-       {
-        "ano": 2010,
-        "valor": 79.61
-       },
-       {
-        "ano": 2011,
-        "valor": 111.26
-       },
-       {
-        "ano": 2012,
-        "valor": 111.63
-       },
-       {
-        "ano": 2013,
-        "valor": 108.56
-       },
-       {
-        "ano": 2014,
-        "valor": 98.97
-       },
-       {
-        "ano": 2015,
-        "valor": 52.32
-       },
-       {
-        "ano": 2016,
-        "valor": 43.64
-       }
-      ],
-      "destaques": [
-       {
-        "ano": 2012,
-        "rotulo": "barril caro"
-       },
-       {
-        "ano": 2016,
-        "rotulo": "depois da queda"
-       }
-      ],
-      "fonte": {
-       "nome": "EIA (EUA)",
-       "detalhe": "U.S. Energy Information Administration, série Europe Brent Spot Price FOB, média de cada ano",
-       "ano": "2010 a 2016",
-       "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=A",
-       "lido_em": "2026-12-23"
-      }
-     },
-     "descoberta": "Em 1986 e em 2014, a queda veio depois de anos de barril caro e de produção nova fora da OPEP, e a OPEP trocou a defesa do preço pela das vendas. Em 2014, o salto dos Estados Unidos ajudou a derrubar o preço.",
+     "descoberta": "Em 1986 e em 2014, a queda veio depois de anos de barril caro e de produção nova fora da OPEP. Nas duas, a OPEP passou a defender as vendas, e não o preço.",
      "fatos": [
       "duas-quedas-bm",
       "preco-1986",
       "causas-2014-eia",
-      "eua-salto-2014"
+      "pico-junho-2014",
+      "eua-salto-2014",
+      "brent-anual"
      ],
      "simulacao": null,
      "resumo": true
@@ -1217,11 +1160,11 @@
     {
      "tipo": "escolha",
      "quem": "rumo",
-     "fala": "Dia 12 de abril de 2020: a OPEP e parceiros combinam um corte enorme. Dia 20: barril abaixo de zero. Por que o acordo não segurou o preço?",
+     "fala": "Dia 12 de abril de 2020: a OPEP e parceiros combinam um corte enorme. No dia 20, quanto desse corte já valia?",
      "acao": "Escolha uma resposta.",
      "mapa": {
       "lugar": "US",
-      "mostra": "Os Estados Unidos acesos, com Cushing indicada: foi lá o barril abaixo de zero.",
+      "mostra": "Os Estados Unidos acesos, com Cushing indicada: foi lá o barril abaixo de zero do dia 20.",
       "foco": [
        "US"
       ],
@@ -1241,13 +1184,13 @@
       ]
      },
      "opcoes": [
-      "Valia só para um país",
-      "Foi desfeito na mesma semana",
-      "Só começaria em maio"
+      "Metade",
+      "Tudo",
+      "Nada ainda"
      ],
      "certa": 2,
-     "se_errar": "Combinar um corte e cortar são a mesma coisa?",
-     "descoberta": "O acordo previa reduzir a produção em quase 10 milhões de barris por dia, mas só a partir de 1º de maio. Combinar um corte não muda a produção no mesmo dia.",
+     "se_errar": "Combinado de hoje vira corte no mesmo dia?",
+     "descoberta": "O acordo previa reduzir a produção em quase 10 milhões de barris por dia, mas só a partir de 1º de maio. No dia 20 de abril, o do barril abaixo de zero nos Estados Unidos, nada do corte valia.",
      "fatos": [
       "corte-2020",
       "wti-20-abril-2020"
@@ -1276,12 +1219,11 @@
       "Tanques do mundo esvaziando"
      ],
      "certa": 1,
-     "se_errar": "Pense em 2011: o que ajudou a cobrir a falta da Líbia?",
-     "descoberta": "Com muita capacidade ociosa, o mercado teme menos a falta; com pouca, o preço oscila mais. E ela varia: em 2004, podia estar abaixo de 1 milhão de barris por dia; em 2011, era considerada confortável.",
+     "se_errar": "Pense no dia da falta: de onde poderia vir petróleo a mais?",
+     "descoberta": "Com muita capacidade ociosa, o mercado teme menos a falta; com pouca, o preço oscila mais. E ela varia: em 2004, um diretor do banco central dos EUA citou o temor de que fosse menos de 1 milhão de barris por dia.",
      "fatos": [
       "capacidade-ociosa",
-      "amortecedores-fed",
-      "libia-2011-falta"
+      "amortecedores-fed"
      ],
      "simulacao": {
       "premissa": "Comprador imaginado, para aplicar a ideia a um caso novo. A base é a explicação da EIA sobre a capacidade ociosa e o medo de falta. Não diz quanta capacidade ociosa existe hoje."
@@ -1423,7 +1365,7 @@
     {
      "tipo": "aconteceu",
      "quem": "lia",
-     "fala": "Nesses dois anos, o barril caiu mais da metade em dólar. E em reais, de quanto foi a queda?",
+     "fala": "De 2014 a 2016, o barril caiu mais da metade em dólar. E em reais, de quanto foi a queda?",
      "acao": "Escolha uma resposta.",
      "mapa": {
       "lugar": "Brasil",
@@ -1503,7 +1445,7 @@
     {
      "tipo": "escolha",
      "quem": "rumo",
-     "fala": "O Brasil vende mais petróleo bruto do que compra. Mesmo assim, que preço pesa no diesel deste posto?",
+     "fala": "O Brasil vende mais petróleo bruto do que compra. Que preço pesa no diesel deste posto?",
      "acao": "Escolha uma resposta.",
      "mapa": {
       "lugar": "Brasil",
@@ -1533,7 +1475,7 @@
      ],
      "certa": 2,
      "se_errar": "Lembre da unidade 1: o diesel que o Brasil usa é todo feito aqui?",
-     "descoberta": "A cotação do petróleo lá fora e o dólar influenciam o custo dos combustíveis no Brasil, mesmo com o país exportando petróleo, explicou o governo em 2021. Em 2025, quase um quarto do diesel veio de fora.",
+     "descoberta": "No Brasil, a cotação do petróleo lá fora e o dólar influenciam o custo dos combustíveis, mesmo com o país exportando petróleo. Em 2025, quase um quarto do diesel veio de fora.",
      "fatos": [
       "brasil-preco-cotacao-cambio",
       "diesel-cotacao-cambio-2026",
@@ -1656,7 +1598,7 @@
      "descoberta": "O problema da cena: o Rumo quer encher os tanques do porto no dia em que o petróleo despenca.",
      "fatos": [],
      "simulacao": {
-      "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios, os clientes e as manchetes são inventados. As ideias vêm das fontes das lições."
+      "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios e as manchetes são inventados. As ideias vêm das fontes das lições."
      }
     },
     {
@@ -1772,7 +1714,7 @@
      "descoberta": "A decisão da Lia: o que fazer com os tanques quando a manchete muda.",
      "fatos": [],
      "simulacao": {
-      "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios, os clientes e as manchetes são inventados. As ideias vêm das fontes das lições."
+      "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios e as manchetes são inventados. As ideias vêm das fontes das lições."
      }
     }
    ],
@@ -1843,14 +1785,14 @@
      "Lugar para o próximo navio"
     ],
     "certa": 2,
-    "se_errar": "O navio que vem aí traz petróleo. Onde ele vai descarregar?",
-    "descoberta": "Tanque cheio até a boca não recebe o próximo navio. Em abril de 2020, nos Estados Unidos, quem precisasse de espaço livre teria de pagar caro por ele.",
+    "se_errar": "Pense no que ainda vai acontecer no porto esta semana.",
+    "descoberta": "Tanque cheio até a boca não recebe o próximo navio. Em abril de 2020, nos Estados Unidos, quem precisasse de espaço livre provavelmente teria de pagar mais caro por ele.",
     "fatos": [
      "barril-negativo-2020",
      "guardar-oleo"
     ],
     "simulacao": {
-     "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios, os clientes e as manchetes são inventados. As ideias vêm das fontes das lições."
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios e as manchetes são inventados. As ideias vêm das fontes das lições."
     },
     "resumo": true
    },
@@ -1896,13 +1838,13 @@
     "descoberta": "A manchete virou: de “despenca” para “dispara”.",
     "fatos": [],
     "simulacao": {
-     "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios, os clientes e as manchetes são inventados. As ideias vêm das fontes das lições."
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios e as manchetes são inventados. As ideias vêm das fontes das lições."
     }
    },
    {
     "tipo": "escolha",
     "quem": "lia",
-    "fala": "Ninguém sabe quando a rota reabre, e meus clientes precisam de petróleo bruto. O que eu faço com o estoque?",
+    "fala": "Ninguém sabe quando a rota reabre, e as refinarias daqui precisam de petróleo bruto. O que eu faço com o estoque?",
     "acao": "Decida pela Lia.",
     "mapa": {
      "lugar": "Brasil",
@@ -1951,24 +1893,24 @@
     },
     "opcoes": [
      "Entrego um pouco por dia",
-     "Vendo tudo hoje",
-     "Tranco tudo no tanque"
+     "Vendo hoje, com preço alto",
+     "Espero o preço subir mais"
     ],
     "certa": 0,
     "se_errar": "Para que serve um estoque quando o navio não vem?",
-    "descoberta": "O estoque serve para cobrir o uso enquanto o navio não vem. Entregando aos poucos, os tanques da Lia abastecem os clientes por mais tempo.",
+    "descoberta": "O estoque serve para cobrir o uso enquanto o navio não vem. Entregando aos poucos, os tanques da Lia abastecem as refinarias por mais tempo.",
     "fatos": [
      "amortecedores-fed",
      "guardar-oleo"
     ],
     "simulacao": {
-     "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios, os clientes e as manchetes são inventados. As ideias vêm das fontes das lições."
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios e as manchetes são inventados. As ideias vêm das fontes das lições."
     }
    },
    {
     "tipo": "escolha",
     "quem": "lia",
-    "fala": "O Rumo quer cancelar as entregas: diz que, com o barril caro, ninguém compra. Quanto meus clientes vão usar este mês?",
+    "fala": "O Rumo diz que, com o barril caro, ninguém mais compra. O que faria o uso cair de verdade?",
     "acao": "Responda à Lia.",
     "mapa": {
      "lugar": "Brasil",
@@ -2014,19 +1956,19 @@
      ]
     },
     "opcoes": [
-     "Quase o mesmo de sempre",
-     "A metade",
-     "Quase nada"
+     "Tempo para trocar máquinas",
+     "Um mês de preço alto",
+     "Mais uma alta pequena"
     ],
     "certa": 0,
-    "se_errar": "Pense nos caminhões e nas fábricas: dá para trocar de combustível em um mês?",
-    "descoberta": "No curto prazo, quem usa petróleo quase não muda, nem com o barril caro: é muito difícil trocar de combustível ou gastar menos de uma hora para outra.",
+    "se_errar": "O que precisa mudar num caminhão para ele gastar menos?",
+    "descoberta": "Com tempo, preço alto leva a economizar e a trocar de combustível, mas esses ajustes não são rápidos. De um mês para o outro, quem usa petróleo quase não muda.",
     "fatos": [
-     "preco-faz-o-ajuste",
-     "reacao-lenta"
+     "reacao-lenta",
+     "preco-faz-o-ajuste"
     ],
     "simulacao": {
-     "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios, os clientes e as manchetes são inventados. As ideias vêm das fontes das lições."
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios e as manchetes são inventados. As ideias vêm das fontes das lições."
     }
    },
    {
@@ -2079,13 +2021,13 @@
     "descoberta": "O plano novo do Rumo: abrir um poço enquanto o barril está caro.",
     "fatos": [],
     "simulacao": {
-     "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios, os clientes e as manchetes são inventados. As ideias vêm das fontes das lições."
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios e as manchetes são inventados. As ideias vêm das fontes das lições."
     }
    },
    {
     "tipo": "escolha",
     "quem": "lia",
-    "fala": "Poço novo leva anos para ficar pronto, Rumo. Qual é o risco do seu plano?",
+    "fala": "Poço novo leva anos, Rumo, e muita gente teve a mesma ideia. O que o seu encontra quando ficar pronto?",
     "acao": "Responda pelo Rumo.",
     "mapa": {
      "lugar": "Brasil",
@@ -2131,12 +2073,12 @@
      ]
     },
     "opcoes": [
-     "Ficar pronto cedo demais",
-     "Ficar pronto quando já sobra",
-     "Não achar comprador hoje"
+     "Uma falta ainda maior",
+     "Petróleo sobrando",
+     "O mesmo preço de hoje"
     ],
     "certa": 1,
-    "se_errar": "Você não é o único que vê o barril caro. O que os outros fazem?",
+    "se_errar": "Se todos abrem poço, o que acontece com a oferta?",
     "descoberta": "Barril caro por anos atrai produção nova, e ela demora a chegar. Em 1986 e em 2014, a queda do preço veio depois de anos de barril caro e de oferta nova.",
     "fatos": [
      "duas-quedas-bm",
@@ -2144,7 +2086,7 @@
      "preco-faz-o-ajuste"
     ],
     "simulacao": {
-     "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios, os clientes e as manchetes são inventados. As ideias vêm das fontes das lições."
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios e as manchetes são inventados. As ideias vêm das fontes das lições."
     },
     "resumo": true
    },
@@ -2199,13 +2141,13 @@
     "descoberta": "O Rumo percebeu: o sobe e desce do preço não para.",
     "fatos": [],
     "simulacao": {
-     "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios, os clientes e as manchetes são inventados. As ideias vêm das fontes das lições."
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: os tanques, os navios e as manchetes são inventados. As ideias vêm das fontes das lições."
     }
    },
    {
     "tipo": "escolha",
     "quem": "lia",
-    "fala": "Por isso deixo folga e reserva. Agora responda: por que o preço despenca e dispara, se o uso quase não muda?",
+    "fala": "Meus tanques têm folga e reserva. Agora responda: por que o preço despenca e dispara, se o uso quase não muda?",
     "acao": "Escolha a resposta da unidade.",
     "mapa": {
      "lugar": "Brasil",
@@ -2263,11 +2205,11 @@
      "O petróleo está acabando",
      "Os produtores combinam o preço",
      "Uso e produção mudam devagar",
-     "O mundo usa menos petróleo"
+     "O dólar muda todo dia"
     ],
     "certa": 2,
     "se_errar": "Sobra pequena em 2015, falta pequena em 2011. Por que o preço teve de se mexer tanto?",
-    "descoberta": "O uso e a produção de petróleo mudam devagar; por isso, uma sobra ou uma falta pequena já sacode o preço. Onde está esse petróleo, e quem depende dele, é a próxima unidade: quem tem e quem precisa.",
+    "descoberta": "O uso e a produção de petróleo mudam devagar; por isso, uma sobra ou uma falta pequena já sacode o preço. Onde está esse petróleo e quem depende dele é a próxima unidade: quem tem e quem precisa.",
     "fatos": [
      "reacao-lenta",
      "preco-faz-o-ajuste",
