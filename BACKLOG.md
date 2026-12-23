@@ -55,18 +55,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-112 · Trilha do petróleo: ajustes da unidade 1 pelo retorno do dono
-- **Porte:** M · **Modelo:** Fable 5.2 nas perguntas (decisão do dono de 2026-12-21: "Fable escreve"); revisão Opus 5.5 · **Meta:** Jogo 2
-- Retorno do dono em 2026-12-22, depois de jogar a unidade 1 no celular: "Cara concordo que as fotos tão repetindo muito, algumas perguntas estão ruim... não curti essa de responder olhando as barras, a ideia de palpites é interessante... além disso, fica muito bruto bruto... petróleo bruto nao é melhor ? Sentir uma melhoria, mas acho que vamos demandar pro gpt mais animações ou imagens, principalmente dos personagens... as cenas precisam ficar mais animadas e interessantes". Mandou capturas de quatro telas, sem comentar cada uma: lição 1 tela 4, lição 3 tela 1, lição 2 tela 8 e lição 3 tela 7. Só mexe em `atlas/lab/`. Não roda junto com a A-110, porque as duas mexem na página do laboratório e na versão dos arquivos.
-- [ ] "Petróleo bruto" por extenso em toda a unidade 1 (falas, opções, títulos, descobertas e cartões do laboratório); "bruto" sozinho não aparece como substantivo.
-- [ ] Nenhuma tela pede para ler ou fazer conta em cima da barra (hoje: lição 1 tela 4, lição 2 tela 3, lição 3 tela 6, "E no Brasil?" tela 4 e cena tela 1): viram palpite com o gráfico como revelação, ou outra pergunta.
-- [ ] Nenhuma foto repetida dentro da unidade, usando só as fotos que já estão em `img/`; a imagem da tela é do assunto da tela. A lista das fotos que faltam fica no PR.
-- [ ] Os pontos em aberto da A-109 corrigidos: a tela 3 da lição 3 (respondida pela tela 2) e "metros cúbicos" na lição 2.
-- [ ] Os números das telas continuam os mesmos fatos, com fonte e ano; validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
-- [ ] Funciona em 375 px e 1280 px, sem erro no console; o PR lista as perguntas que mudaram, antes e depois.
-- [ ] As cinco telas "Feche a lição" de completar a frase saem: cada parte fecha com uma situação nova para aplicar a ideia. Resposta do dono no questionário de 2026-12-22 (sessão "Melhorias e novo jogo"), à pergunta "As telas 'Feche a lição', de completar a frase, ficam como?": "Trocar por um caso novo". A cena continua terminando com a pessoa respondendo a pergunta da unidade.
-- Ordem decidida pelo dono no mesmo questionário, à pergunta "A unidade 2 começa quando?": "Corrigir a unidade 1 antes". A unidade 2 (A-110) espera este item e o dono aprovar o padrão.
-
 ### A-110 · Trilha do petróleo: unidade 2 completa, escrita pelo Fable (Sobra e falta)
 - **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2 · **Depende de:** A-112 na `main` (decisão do dono em 2026-12-22: "Corrigir a unidade 1 antes"; em 2026-12-23 ele dispensou esperar o aceite dele nessa madrugada: "n espere o meu okay para avanaçar")
 - Decisão do dono em 2026-12-21, depois de três voltas de revisão dos roteiros do Codex: à pergunta "Quem escreve as perguntas das unidades 1 a 3?", respondeu "Fable escreve". O Codex fica com a pesquisa e os fatos; o Fable escreve as telas em cima deles. Só mexe em `atlas/lab/`.
@@ -80,7 +68,7 @@ _(máximo de 3 itens)_
 - Vale aqui o retorno do dono de 2026-12-22 sobre a unidade 1 (ver A-112): "petróleo bruto" por extenso, nada de pergunta que se responde lendo a barra, palpite como base, foto sem repetir e do assunto da tela.
 
 ### A-111 · Trilha do petróleo: unidade 3 completa, escrita pelo Fable (Quem tem e quem precisa)
-- **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2 · **Depende de:** A-110 na `main`
+- **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2 · **Depende de:** A-112 na `main` (em 2026-12-23 o dono pediu para avançar na madrugada sem esperar o aceite; escrita em paralelo com a A-110, por agente do Fable dentro da sessão da orquestradora, porque o aplicativo não abre sessão nova sem o dono pedir)
 - Decisão do dono em 2026-12-21, depois de três voltas de revisão dos roteiros do Codex: à pergunta "Quem escreve as perguntas das unidades 1 a 3?", respondeu "Fable escreve". O Codex fica com a pesquisa e os fatos; o Fable escreve as telas em cima deles. Só mexe em `atlas/lab/`.
 - [ ] Unidade jogável no laboratório: três lições de 6 a 9 telas, a parte "E no Brasil?" de 4 a 6, a abertura da cena de 3 a 5 e a cena de 6 a 10 telas, que termina com a pessoa respondendo a pergunta da unidade.
 - [ ] Perguntas pelas regras do pedido P-0045: uma linha, opções curtas e do mesmo tipo, ligadas ao que está na tela, palpite antes do fato, nada de "subiu ou caiu", um número por tela.
@@ -247,6 +235,25 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-112 · Trilha do petróleo: ajustes da unidade 1 pelo retorno do dono
+- **Porte:** M · **Modelo:** Fable 5.2 nas perguntas (decisão do dono de 2026-12-21: "Fable escreve"); revisão Opus 5.5 · **Meta:** Jogo 2
+- **Feito por:** Fable 5.2 (`dev-m` com o modelo trocado), três voltas; revisão Opus 5.5 (`revisor`), duas leituras (a primeira devolveu 27 pontos; a segunda deu "pronto com ajustes pequenos", todos feitos); os achados de fato do Codex sobre a versão anterior (P-0049) entraram; conferência no navegador pela Fable 5.2 (orquestradora). PR 149 mesclado em 2026-12-23 (só mexe em `atlas/lab/`).
+- Retorno do dono em 2026-12-22, depois de jogar a unidade 1 no celular: "Cara concordo que as fotos tão repetindo muito, algumas perguntas estão ruim... não curti essa de responder olhando as barras, a ideia de palpites é interessante... além disso, fica muito bruto bruto... petróleo bruto nao é melhor ? Sentir uma melhoria, mas acho que vamos demandar pro gpt mais animações ou imagens, principalmente dos personagens... as cenas precisam ficar mais animadas e interessantes". Mandou capturas de quatro telas, sem comentar cada uma: lição 1 tela 4, lição 3 tela 1, lição 2 tela 8 e lição 3 tela 7. Só mexe em `atlas/lab/`. Não roda junto com a A-110, porque as duas mexem na página do laboratório e na versão dos arquivos.
+- [x] "Petróleo bruto" por extenso em toda a unidade 1 (falas, opções, títulos, descobertas e cartões do laboratório); "bruto" sozinho não aparece como substantivo.
+- [x] Nenhuma tela pede para ler ou fazer conta em cima da barra (hoje: lição 1 tela 4, lição 2 tela 3, lição 3 tela 6, "E no Brasil?" tela 4 e cena tela 1): viram palpite com o gráfico como revelação, ou outra pergunta.
+- [x] Nenhuma foto repetida dentro da unidade, usando só as fotos que já estão em `img/`; a imagem da tela é do assunto da tela. A lista das fotos que faltam fica no PR.
+- [x] Os pontos em aberto da A-109 corrigidos: a tela 3 da lição 3 (respondida pela tela 2) e "metros cúbicos" na lição 2.
+- [x] Os números das telas continuam os mesmos fatos, com fonte e ano; validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
+- [x] Funciona em 375 px e 1280 px, sem erro no console; o PR lista as perguntas que mudaram, antes e depois.
+- [x] As cinco telas "Feche a lição" de completar a frase saem: cada parte fecha com uma situação nova para aplicar a ideia. Resposta do dono no questionário de 2026-12-22 (sessão "Melhorias e novo jogo"), à pergunta "As telas 'Feche a lição', de completar a frase, ficam como?": "Trocar por um caso novo". A cena continua terminando com a pessoa respondendo a pergunta da unidade.
+- Ordem decidida pelo dono no mesmo questionário, à pergunta "A unidade 2 começa quando?": "Corrigir a unidade 1 antes". A unidade 2 (A-110) espera este item e o dono aprovar o padrão.
+- Entregue: lição 1 com 8 telas, lição 2 com 8, lição 3 "Nem todo petróleo é igual" com 7, "E no Brasil?" com 6 e a cena com abertura de 3 e 5 telas; fechos por caso novo (uma notícia, um aparelho inventado, uma decisão, um país imaginado); seis gráficos, todos só depois da resposta; cinco fotos, uma vez cada; fato novo `refinarias-ajuste-2020` (EIA, 28/8/2020), aberto no navegador pela orquestradora em 2026-12-23. Versão `2026-12-22a`.
+- Conferido pela orquestradora: as cinco partes jogadas em 375 px, com um erro de propósito em cada (a dica aparece e a tela volta no fim); primeira tela da lição 3 e a página do laboratório em 1280 px; sem rolagem lateral e sem erro no console; resumos do fim de cada parte lidos (frases que se sustentam sozinhas).
+- Em aberto: cinco telas ficam com o mapa-múndi sem destaque por falta de foto do assunto (lista no PR); a comparação de diesel e gasolina no Brasil (lição 2, tela 7) só diz "mais diesel", porque as bases diferem (o Codex indicou os números das refinarias no anexo do BEN; a página 308 mostra 48.918 de diesel, a da gasolina não foi aberta); quando a pessoa erra a primeira tela do caso da lição 3, ela volta depois da segunda.
+- Não testado: Samsung Internet com tema escuro. Falta o dono jogar e dizer se o padrão serve.
+- **Como testar:** `lab/unidade/?u=petroleo-u1-fable&parte=l1`, `parte=l2`, `parte=l3`, `parte=brasil` e `parte=cena-A`.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/149
 
 ### A-109 · Trilha do petróleo: unidade 1 completa, escrita pelo Fable (O que sobe quando o petróleo sobe)
 - **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2
