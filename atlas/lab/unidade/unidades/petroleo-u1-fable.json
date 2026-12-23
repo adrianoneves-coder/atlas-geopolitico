@@ -1667,6 +1667,37 @@
       "descricao": "Mapa do Brasil, em destaque.",
       "mostra": "O Brasil aceso, com o oceano Atlântico ao lado."
      },
+     "palco": {
+      "cenario": "cais-vazio",
+      "personagens": [
+       {
+        "quem": "lia"
+       },
+       {
+        "quem": "rumo"
+       }
+      ],
+      "pecas": [
+       {
+        "peca": "navio-tanque-a",
+        "para": {
+         "x": 82,
+         "y": 48
+        },
+        "de": "direita",
+        "duracao": 2500
+       },
+       {
+        "peca": "navio-tanque-b",
+        "para": {
+         "x": 20,
+         "y": 48
+        },
+        "de": "esquerda",
+        "duracao": 4500
+       }
+      ]
+     },
      "descoberta": "O problema da cena: dois navios e um cais só.",
      "fatos": [],
      "simulacao": {
@@ -1698,6 +1729,52 @@
        }
       ],
       "descricao": "Mapa do Brasil, em destaque."
+     },
+     "palco": {
+      "cenario": "cais-vazio",
+      "personagens": [
+       {
+        "quem": "lia"
+       },
+       {
+        "quem": "rumo",
+        "pose": "apontando"
+       }
+      ],
+      "pecas": [
+       {
+        "peca": "navio-tanque-a",
+        "para": {
+         "x": 82,
+         "y": 48
+        }
+       },
+       {
+        "peca": "navio-tanque-b",
+        "para": {
+         "x": 20,
+         "y": 48
+        }
+       },
+       {
+        "peca": "caminhao-tanque",
+        "para": {
+         "x": 14,
+         "y": 64
+        },
+        "de": "esquerda",
+        "duracao": 1800
+       },
+       {
+        "peca": "caminhao-tanque",
+        "para": {
+         "x": 88,
+         "y": 64
+        },
+        "de": "direita",
+        "duracao": 1800
+       }
+      ]
      },
      "opcoes": [
       "Um terço",
@@ -1740,6 +1817,48 @@
       "descricao": "Mapa do Brasil, em destaque.",
       "mostra": "O Brasil aceso."
      },
+     "palco": {
+      "cenario": "cais-vazio",
+      "personagens": [
+       {
+        "quem": "lia",
+        "pose": "preocupada"
+       },
+       {
+        "quem": "rumo"
+       }
+      ],
+      "pecas": [
+       {
+        "peca": "navio-tanque-a",
+        "para": {
+         "x": 82,
+         "y": 48
+        }
+       },
+       {
+        "peca": "navio-tanque-b",
+        "para": {
+         "x": 20,
+         "y": 48
+        }
+       },
+       {
+        "peca": "caminhao-tanque",
+        "para": {
+         "x": 14,
+         "y": 64
+        }
+       },
+       {
+        "peca": "caminhao-tanque",
+        "para": {
+         "x": 88,
+         "y": 64
+        }
+       }
+      ]
+     },
      "descoberta": "A decisão da Lia: qual navio encosta primeiro no cais.",
      "fatos": [],
      "simulacao": {
@@ -1775,6 +1894,47 @@
       }
      ],
      "descricao": "Mapa do Brasil, em destaque."
+    },
+    "palco": {
+     "cenario": "cais-vazio",
+     "personagens": [
+      {
+       "quem": "lia"
+      },
+      {
+       "quem": "rumo"
+      }
+     ],
+     "pecas": [
+      {
+       "peca": "navio-tanque-a",
+       "para": {
+        "x": 82,
+        "y": 48
+       }
+      },
+      {
+       "peca": "navio-tanque-b",
+       "para": {
+        "x": 20,
+        "y": 48
+       }
+      },
+      {
+       "peca": "caminhao-tanque",
+       "para": {
+        "x": 14,
+        "y": 64
+       }
+      },
+      {
+       "peca": "caminhao-tanque",
+       "para": {
+        "x": 88,
+        "y": 64
+       }
+      }
+     ]
     },
     "opcoes": [
      "Dá: a refinaria escolhe",
@@ -1819,6 +1979,54 @@
      "descricao": "Mapa do Brasil, em destaque.",
      "mostra": "O Brasil aceso."
     },
+    "palco": {
+     "cenario": "cais-vazio",
+     "personagens": [
+      {
+       "quem": "lia",
+       "pose": "sinalizando"
+      },
+      {
+       "quem": "rumo"
+      }
+     ],
+     "pecas": [
+      {
+       "peca": "navio-tanque-a",
+       "para": {
+        "x": 82,
+        "y": 48
+       }
+      },
+      {
+       "peca": "navio-tanque-b",
+       "para": {
+        "x": 20,
+        "y": 53
+       },
+       "de": {
+        "x": 20,
+        "y": 48
+       },
+       "quando": "certo",
+       "duracao": 2500
+      },
+      {
+       "peca": "caminhao-tanque",
+       "para": {
+        "x": 14,
+        "y": 64
+       }
+      },
+      {
+       "peca": "caminhao-tanque",
+       "para": {
+        "x": 88,
+        "y": 64
+       }
+      }
+     ]
+    },
     "opcoes": [
      "O que traz diesel",
      "O que chegou primeiro",
@@ -1861,6 +2069,49 @@
      "descricao": "Mapa do Brasil, em destaque.",
      "mostra": "O Brasil aceso."
     },
+    "palco": {
+     "cenario": "cais-vazio",
+     "personagens": [
+      {
+       "quem": "lia",
+       "pose": "anotando"
+      },
+      {
+       "quem": "rumo",
+       "pose": "apontando"
+      }
+     ],
+     "pecas": [
+      {
+       "peca": "navio-tanque-a",
+       "para": {
+        "x": 82,
+        "y": 48
+       }
+      },
+      {
+       "peca": "navio-tanque-b",
+       "para": {
+        "x": 20,
+        "y": 53
+       }
+      },
+      {
+       "peca": "caminhao-tanque",
+       "para": {
+        "x": 14,
+        "y": 64
+       }
+      },
+      {
+       "peca": "caminhao-tanque",
+       "para": {
+        "x": 88,
+        "y": 64
+       }
+      }
+     ]
+    },
     "descoberta": "Um terceiro navio: petróleo bruto de fora chegando a um país que vende petróleo bruto.",
     "fatos": [],
     "simulacao": {
@@ -1892,6 +2143,47 @@
       }
      ],
      "descricao": "Mapa do Brasil, em destaque."
+    },
+    "palco": {
+     "cenario": "cais-vazio",
+     "personagens": [
+      {
+       "quem": "lia"
+      },
+      {
+       "quem": "rumo"
+      }
+     ],
+     "pecas": [
+      {
+       "peca": "navio-tanque-a",
+       "para": {
+        "x": 82,
+        "y": 48
+       }
+      },
+      {
+       "peca": "navio-tanque-b",
+       "para": {
+        "x": 20,
+        "y": 53
+       }
+      },
+      {
+       "peca": "caminhao-tanque",
+       "para": {
+        "x": 14,
+        "y": 64
+       }
+      },
+      {
+       "peca": "caminhao-tanque",
+       "para": {
+        "x": 88,
+        "y": 64
+       }
+      }
+     ]
     },
     "opcoes": [
      "De que poço ele saiu",
@@ -1925,6 +2217,47 @@
       "BR"
      ],
      "descricao": "Mapa do Brasil, em destaque."
+    },
+    "palco": {
+     "cenario": "cais-vazio",
+     "personagens": [
+      {
+       "quem": "lia"
+      },
+      {
+       "quem": "rumo"
+      }
+     ],
+     "pecas": [
+      {
+       "peca": "navio-tanque-a",
+       "para": {
+        "x": 82,
+        "y": 48
+       }
+      },
+      {
+       "peca": "navio-tanque-b",
+       "para": {
+        "x": 20,
+        "y": 53
+       }
+      },
+      {
+       "peca": "caminhao-tanque",
+       "para": {
+        "x": 14,
+        "y": 64
+       }
+      },
+      {
+       "peca": "caminhao-tanque",
+       "para": {
+        "x": 88,
+        "y": 64
+       }
+      }
+     ]
     },
     "opcoes": [
      "Sim: petróleo é combustível",

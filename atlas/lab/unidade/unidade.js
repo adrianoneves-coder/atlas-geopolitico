@@ -22,10 +22,14 @@
  * "antes" fica a tela toda (o mapa nem aparece), "depois" entra, como a foto, quando a pessoa pede, depois da resposta
  * certa. Na tela "tocar-no-mapa" com gráfico de linha, a pessoa toca num ponto da série (ver "gráficos", abaixo).
  *
+ * Palco de arte: tela de cena com "palco" mostra um cenário com os personagens de corpo inteiro e peças que se movem no
+ * lugar do mapa (palco.js; catálogo em arte/palco.json). A foto e o gráfico cobrem o palco como cobrem o mapa. Sem a
+ * arte do cenário, a tela toca com o mapa.
+ *
  * Botões do palco: depois da resposta, no alto do mapa, "Rever a rota" (o movimento do mapa toca de novo) e a troca
  * entre o mapa e a foto ou o gráfico (ver "botões do palco", abaixo, e LEIAME.md).
  *
- * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), grafico.js (LabGrafico), som.js (LabSom) e topojson-client (window.topojson). Sem o
+ * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), grafico.js (LabGrafico), palco.js (LabPalco), som.js (LabSom) e topojson-client (window.topojson). Sem o
  * mapa (contorno que não carrega, script que falha), o tocador segue sem países, com um aviso discreto.
  */
 (function () {
@@ -93,7 +97,11 @@
       .map(f => [f.id, f]));
     if (!ehObjeto(u) || !ehObjeto(u.unidade)) { erroDeCarga(`O arquivo da unidade "${uId}" não está no formato esperado (falta o bloco "unidade").`); return; }
     unidade = u;
+    // o catálogo do palco só é buscado quando a cena usa o palco; sem ele, a cena toca com o mapa
+    const usaPalco = N.partes(u).some(p => p.tipo === 'cena' && p.telas.some(t => ehObjeto(t) && t.palco != null));
+    const catalogo = usaPalco && window.LabPalco ? await pedir('arte/palco.json').catch(() => null) : null;
     dados = {
+      palco: catalogo,
       fatos: Object.fromEntries(lista(ehObjeto(fatos) && fatos.fatos).filter(ehObjeto).map(f => [f.id, f])),
       lugares: ehObjeto(lugares) && ehObjeto(lugares.lugares) ? lugares.lugares : {},
       paises: ehObjeto(lugares) && ehObjeto(lugares.paises) ? lugares.paises : {},
@@ -114,6 +122,7 @@
       $('mapa').append(aviso);
     }
     prepararBase();
+    prepararPalco();   // antes da foto e do gráfico, que ficam por cima dele
     prepararFoto();
     prepararGrafico();
     prepararControles();
@@ -247,7 +256,9 @@
     mapa.enquadrar(MUNDO, true);
     descreverMapa('Mapa do mundo.');
   }
-  function limparMapaExtras() {
+  // "manterPalco": a tela seguinte pode usar o mesmo palco, e quem já está em cena continua nele
+  function limparMapaExtras(manterPalco) {
+    if (!manterPalco) tirarPalco();
     tirarFoto();
     tirarGrafico();
     tirarControles();
@@ -301,6 +312,8 @@
     // as fotos da parte começam a carregar já, para estarem prontas quando a tela delas chegar
     for (const t of p.telas) { const im = N.imagemDaTela(t); if (im && creditos[im.id]) carregarFoto(im.id); }
     // e as expressões da Lia, se ela fala na parte: a troca de pose na resposta não pisca
+    // e a arte do palco
+    for (const t of p.telas) { const pc = palcoDaTela(t); if (pc) camadaPalco.carregar(pc); }
     if (p.telas.some(t => ehObjeto(t) && t.quem === 'lia')) for (const e of new Set(Object.values(EXPRESSAO_LIA))) carregarLia(e);
     aberturaDaParte();
   }
@@ -370,7 +383,7 @@
     const it = sessao.atual;
     limparPainel();
     mapa.tirarPontos();
-    limparMapaExtras();
+    limparMapaExtras(true);
     if (!it) { fimDaParte(); return; }
     if (sessao.ehPrimeiraRevisao && !avisouRevisao) { avisoDeRevisao(); return; }
     const tela = ehObjeto(it.tela) ? it.tela : {};
@@ -380,6 +393,7 @@
     const tocaDeVerdade = !!TIPOS[tela.tipo] && N.jogavel(tela);
     const graficoInfo = tocaDeVerdade ? graficoDaTela(tela) : null;
     ui.grafico = graficoInfo;
+    ui.palco = tocaDeVerdade ? palcoDaTela(tela) : null;
     const fotoInfo = tocaDeVerdade && !graficoInfo ? fotoDaTela(tela) : null;
     const fotoAntes = !!fotoInfo && fotoInfo.quando === 'antes';
     alturaDoMapa(MAPA_BAIXO.includes(tela.tipo) && N.jogavel(tela) && !fotoAntes && !graficoInfo ? 'baixo' : 'alto');
@@ -388,6 +402,7 @@
     const c = $('conteudo');
     const bloco = el('div', 'fala-bloco');
     const pose = PERGUNTAM.includes(tela.tipo) && N.jogavel(tela) ? 'pensando' : 'neutro';
+    if (ui.palco) mostrarPalco(tela, pose); else tirarPalco();
     ui.personagem = personagem(tela.quem, pose);
     if (ui.personagem) bloco.append(ui.personagem);
     const balao = el('div', 'balao');
@@ -428,7 +443,7 @@
     avisouRevisao = true;
     ui = null;
     alturaDoMapa('alto');
-    mapaNeutro();
+    if (!seguirNoPalco('rumo', 'pensando')) mapaNeutro();
     const c = $('conteudo');
     const bloco = el('div', 'fala-bloco');
     bloco.append(personagem('rumo', 'pensando'));
@@ -446,7 +461,7 @@
     ui = null;
     progresso(1);
     alturaDoMapa('alto');
-    mapaNeutro();
+    if (seguirNoPalco(null, 'comemora')) camadaPalco.reagir('comemora'); else mapaNeutro();
     window.LabSom.tocar('fim');
     if (window.LabProgresso) window.LabProgresso.gravar(uId, parte.id, { acertos: sessao.acertosDePrimeira, total: sessao.totalValendo });
     const c = $('conteudo');
@@ -518,6 +533,7 @@
   }
   // troca de pose com um movimento curto: pulo no acerto, balanço no erro (o CSS tira com redução de movimento)
   function trocarPose(pose, movimento) {
+    if (ui && ui.palco) camadaPalco.reagir(pose);   // no palco, quem falou reage junto com o busto do balão
     const p = ui && ui.personagem;
     if (!p) return;
     if (p.classList.contains('lia')) {
@@ -662,6 +678,7 @@
     // "depois" só com a resposta certa à vista: quem errou e ainda vai rever a tela não vê a foto
     fotoNaResposta();
     graficoNaResposta(certo || r.mostrarCerta);
+    if (ui.palco && (certo || r.mostrarCerta)) camadaPalco.responder();
     controlesNaResposta(certo || r.mostrarCerta);
     if (certo) {
       festejarAcerto();
@@ -755,6 +772,14 @@
   }
 
   function mapaDaTela(tela, extras) {
+    if (ui.palco) {
+      // o palco de arte está por cima: o mapa fica como estava, fora da vista e da leitura
+      pedidoMapa++;
+      ui.lugar = null;
+      ui.base = camadaDe({});
+      ui.caixa = MUNDO;
+      return Promise.resolve();
+    }
     if (ui.grafico && ui.grafico.quando === 'antes') {
       // o gráfico ocupa o palco a tela toda: por baixo, o mundo sem nada (e fora da leitura, ver comecarGrafico)
       ui.lugar = null;
@@ -796,6 +821,7 @@
   }
   // o que aparece depois do palpite ou do toque da animação
   function mostrarDepois(tela) {
+    if (ui.palco) return camadaPalco.responder();
     const d = ehObjeto(tela.mapa) ? tela.mapa.depois : null;
     if (!ehObjeto(d)) return Promise.resolve();
     const base = { ...ui.base, rotas: ui.base.rotas.map(r => ({ ...r, animar: false })) };
@@ -1244,7 +1270,7 @@
     camadaFoto.el.hidden = true;
     camadaFoto.el.className = 'mapa-foto';
     camadaFoto.aviso.textContent = '';
-    $('mapa').removeAttribute('aria-hidden');
+    lerFundo(true);
   }
 
   // começo da tela: guarda a foto; "antes" cobre o palco já
@@ -1266,7 +1292,7 @@
     void c.el.offsetWidth;
     c.el.className = esmaecer ? 'mapa-foto apagada' : 'mapa-foto';
     c.el.hidden = false;
-    $('mapa').setAttribute('aria-hidden', 'true');
+    lerFundo(false);
     quandoCarregar(fo.im, () => {
       if (foto !== fo || fo.estado !== 'cobrindo') return;
       if (fo.im.estado !== 'ok') { descobrir(fo); return; }   // a imagem não veio: a tela segue só com o mapa
@@ -1285,7 +1311,7 @@
       const p = $('rodape').querySelector('.primario');
       if (p) p.focus({ preventScroll: true });
     }
-    $('mapa').removeAttribute('aria-hidden');
+    lerFundo(true);
     c.el.classList.add('apagada');
     fo.timers.push(setTimeout(() => {
       if (foto !== fo || fo.estado !== 'fora') return;   // a pessoa trouxe a foto de volta no meio da saída
@@ -1335,6 +1361,53 @@
     $('folha-fechar').focus({ preventScroll: true });
   }
 
+  /* ============================================================ palco de arte (cena)
+   * A tela de cena com "palco" (formato em LEIAME.md; desenho e movimento em palco.js) troca o mapa pelo palco, no
+   * mesmo espaço. O palco passa de uma tela para a outra: quem já entrou em cena não entra de novo. No aviso da revisão
+   * e no fim da parte, o palco da última tela continua à vista. */
+  let camadaPalco = null;      // LabPalco.criar(...), só quando a unidade usa o palco
+
+  function prepararPalco() {
+    if (!dados.palco) return;
+    camadaPalco = window.LabPalco.criar(document.querySelector('.palco-mapa'), { catalogo: dados.palco, antesDe: $('mapa-controles'), reduzir: reduzirMovimento });
+  }
+  const palcoDaTela = tela => (camadaPalco && parte && parte.tipo === 'cena' ? N.palcoDaTela(tela, dados.palco) : null);
+  // quem o leitor de tela lê no alto da tela: o palco ou o mapa, e nenhum dos dois com a foto ou o gráfico por cima
+  function lerFundo(aVista) {
+    const noPalco = !!camadaPalco && camadaPalco.visivel();
+    const ler = (e, sim) => { if (sim) e.removeAttribute('aria-hidden'); else e.setAttribute('aria-hidden', 'true'); };
+    ler($('mapa'), aVista && !noPalco);
+    if (camadaPalco) ler(camadaPalco.el, aVista);
+    document.querySelector('.palco-mapa').setAttribute('aria-label', noPalco ? 'Cena' : 'Mapa');
+  }
+  function mostrarPalco(tela, momento) {
+    const minha = geracao, da = ui;
+    camadaPalco.mostrar(da.palco, {
+      quem: tela.quem, momento,
+      // nem o cenário nem o de reserva abriram: a tela segue com o mapa
+      aoFalhar: () => {
+        if (minha !== geracao) return;
+        da.palco = null;
+        lerFundo(!coberturaAVista());
+        mapaDaTela(tela);
+        if (controles) rotularTroca(controles);
+      },
+    });
+    lerFundo(true);
+  }
+  const coberturaAVista = () => (!!foto && foto.estado === 'cobrindo') || (!!grafico && grafico.estado === 'cobrindo');
+  function tirarPalco() {
+    if (!camadaPalco || !camadaPalco.visivel()) return;
+    camadaPalco.esconder();
+    lerFundo(true);
+  }
+  // o palco da última tela continua (true), ou não havia palco (false)
+  function seguirNoPalco(quem, momento) {
+    if (!camadaPalco || !camadaPalco.visivel()) return false;
+    camadaPalco.manter({ quem, momento });
+    return true;
+  }
+
   /* ============================================================ gráficos
    * O gráfico da tela ("grafico", formato em LEIAME.md; desenho em grafico.js) cobre o palco do mapa.
    *   "antes": aparece com a tela e fica até ela acabar; o mapa por baixo é o mundo vazio e sai da leitura. Na tela
@@ -1367,7 +1440,7 @@
     if (!camadaGrafico) return;
     camadaGrafico.esconder();
     avisoGrafico.textContent = '';
-    $('mapa').removeAttribute('aria-hidden');
+    lerFundo(true);
   }
   // a linha da fonte do gráfico deixa livre, à direita, o lugar do selo "simulação" e de "Fonte"
   function reservaDasFichas() {
@@ -1387,7 +1460,7 @@
       if (p) p.focus({ preventScroll: true });
     }
     camadaGrafico.mostrar(gr.info, opcoes);
-    $('mapa').setAttribute('aria-hidden', 'true');
+    lerFundo(false);
   }
   // a pessoa respondeu: "antes" mostra os destaques que esperavam a resposta certa; "depois" fica esperando a pessoa
   // pedir (o botão "Ver o gráfico" aparece com os outros do palco, em controlesNaResposta)
@@ -1409,7 +1482,7 @@
     gr.estado = 'fora';
     camadaGrafico.esconder({ esmaecer: true });
     avisoGrafico.textContent = '';
-    $('mapa').removeAttribute('aria-hidden');
+    lerFundo(true);
   }
 
   // tocar-no-mapa com gráfico de linha: os pontos tocáveis são os anos de "candidatos"; a resposta é um ano
@@ -1483,7 +1556,7 @@
   }
   // o que o mapa faz depois da resposta e dá para rever, ou null
   function movimentoDaTela(tela, fotoInfo, graficoInfo) {
-    if (!mapaOk || (graficoInfo && graficoInfo.quando === 'antes')) return null;
+    if (!mapaOk || ui.palco || (graficoInfo && graficoInfo.quando === 'antes')) return null;
     const m = ehObjeto(tela.mapa) ? tela.mapa : null;
     if (!m || !N.temCamposDeMaquina(m)) return null;
     const anima = c => rotasDe(c).some(r => r.animar);
@@ -1533,7 +1606,7 @@
   function rotularTroca(c) {
     if (!c.trocar) return;
     const naFrente = coberto(c);
-    c.trocar.textContent = naFrente ? 'Ver o mapa' : c.cobre === 'foto' ? 'Ver a foto' : 'Ver o gráfico';
+    c.trocar.textContent = naFrente ? (ui && ui.palco ? 'Ver a cena' : 'Ver o mapa') : c.cobre === 'foto' ? 'Ver a foto' : 'Ver o gráfico';
     c.trocar.classList.toggle('chama', !naFrente);
   }
   function aparecer(b) {
