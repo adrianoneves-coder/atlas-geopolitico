@@ -55,6 +55,17 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
+### A-112 · Trilha do petróleo: ajustes da unidade 1 pelo retorno do dono
+- **Porte:** M · **Modelo:** Fable 5.2 nas perguntas (decisão do dono de 2026-12-21: "Fable escreve"); revisão Opus 5.5 · **Meta:** Jogo 2
+- Retorno do dono em 2026-12-22, depois de jogar a unidade 1 no celular: "Cara concordo que as fotos tão repetindo muito, algumas perguntas estão ruim... não curti essa de responder olhando as barras, a ideia de palpites é interessante... além disso, fica muito bruto bruto... petróleo bruto nao é melhor ? Sentir uma melhoria, mas acho que vamos demandar pro gpt mais animações ou imagens, principalmente dos personagens... as cenas precisam ficar mais animadas e interessantes". Mandou capturas de quatro telas, sem comentar cada uma: lição 1 tela 4, lição 3 tela 1, lição 2 tela 8 e lição 3 tela 7. Só mexe em `atlas/lab/`. Não roda junto com a A-110, porque as duas mexem na página do laboratório e na versão dos arquivos.
+- [ ] "Petróleo bruto" por extenso em toda a unidade 1 (falas, opções, títulos, descobertas e cartões do laboratório); "bruto" sozinho não aparece como substantivo.
+- [ ] Nenhuma tela pede para ler ou fazer conta em cima da barra (hoje: lição 1 tela 4, lição 2 tela 3, lição 3 tela 6, "E no Brasil?" tela 4 e cena tela 1): viram palpite com o gráfico como revelação, ou outra pergunta.
+- [ ] Nenhuma foto repetida dentro da unidade, usando só as fotos que já estão em `img/`; a imagem da tela é do assunto da tela. A lista das fotos que faltam fica no PR.
+- [ ] Os pontos em aberto da A-109 corrigidos: a tela 3 da lição 3 (respondida pela tela 2) e "metros cúbicos" na lição 2.
+- [ ] Os números das telas continuam os mesmos fatos, com fonte e ano; validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
+- [ ] Funciona em 375 px e 1280 px, sem erro no console; o PR lista as perguntas que mudaram, antes e depois.
+- Em aberto, à espera do dono: se as telas "Feche a lição" de completar a frase estão entre as perguntas ruins (duas das quatro capturas são delas). Sem resposta, elas ficam.
+
 ### A-110 · Trilha do petróleo: unidade 2 completa, escrita pelo Fable (Sobra e falta)
 - **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2 · **Depende de:** A-109 na `main`
 - Decisão do dono em 2026-12-21, depois de três voltas de revisão dos roteiros do Codex: à pergunta "Quem escreve as perguntas das unidades 1 a 3?", respondeu "Fable escreve". O Codex fica com a pesquisa e os fatos; o Fable escreve as telas em cima deles. Só mexe em `atlas/lab/`.
@@ -65,6 +76,7 @@ _(máximo de 3 itens)_
 - [ ] Validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
 - [ ] Funciona em 375 px e 1280 px, sem erro no console.
 - [ ] O PR lista cada pergunta com as opções e a certa, para o dono ler no celular.
+- Vale aqui o retorno do dono de 2026-12-22 sobre a unidade 1 (ver A-112): "petróleo bruto" por extenso, nada de pergunta que se responde lendo a barra, palpite como base, foto sem repetir e do assunto da tela.
 
 ### A-111 · Trilha do petróleo: unidade 3 completa, escrita pelo Fable (Quem tem e quem precisa)
 - **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2 · **Depende de:** A-110 na `main`
@@ -76,6 +88,7 @@ _(máximo de 3 itens)_
 - [ ] Validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
 - [ ] Funciona em 375 px e 1280 px, sem erro no console.
 - [ ] O PR lista cada pergunta com as opções e a certa, para o dono ler no celular.
+- Vale aqui o retorno do dono de 2026-12-22 sobre a unidade 1 (ver A-112): "petróleo bruto" por extenso, nada de pergunta que se responde lendo a barra, palpite como base, foto sem repetir e do assunto da tela.
 
 ## Bloqueadas
 
@@ -129,6 +142,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 ## Ideias
 
+- **Jogo: mais arte dos personagens e cenas com movimento** (dono, 2026-12-22, depois de jogar a unidade 1: "acho que vamos demandar pro gpt mais animações ou imagens, principalmente dos personagens... as cenas precisam ficar mais animadas e interessantes"). São dois trabalhos. (a) Arte pelo chat do Codex: mais poses do Rumo (hoje só `rumo-palpite`), a Lia em ação e os cenários das cenas (cais, navios, refinaria); vira tarefa `C-52` quando o dono disser quais poses e cenários vêm primeiro. (b) Movimento em código no tocador, em canvas: entrada do personagem, expressão que muda com acerto e erro, navio que se move no cais; vira item `A-xx` de porte M. Fotos reais novas dependem do PR 134 (C-39), que o dono quer rever.
 - **Trilha do petróleo: Ormuz como unidade 4** (decisão do dono em 2026-12-20: "ormuz fica para unidade 4, tem coisas ali que vamos precisar ajustar, mas eu curti muito as animações"). O que já existe: o roteiro de 54 telas (C-41) e a lição 1 publicada (A-98, PR 135). O que falta e vem da A-98: a abertura da cena, o número grande da tela 4 e o gráfico da tela 7, que o tocador ainda não desenha. O que ajustar o dono ainda não disse; perguntar quando as unidades 1 a 3 estiverem jogáveis. O roteiro terá de ser revisto para a pessoa chegar sabendo o que as unidades 1 a 3 ensinam.
 - **Laboratório: levar um movimento dos protótipos para o tocador** (C-42, 2026-12-17). O Codex e a orquestradora sugerem começar pela fila de navios: o tocador aceitaria, numa rota, a posição da passagem e um estado aberto ou fechado, e mostraria a fila ao fechar. O dono testou no Android em 2026-12-18: gostou das animações no computador, mas no Samsung Internet elas saíam com as cores erradas por serem SVG, o que a A-103 trocou por canvas. Falta ele confirmar no aparelho e dizer quais movimentos quer no tocador. Porte M.
 - **Laboratório: nome de mar não pode cair em terra** (visto na A-100, 2026-12-16). Na tela do estreito fechado, a rota ocupa a água e a colocação empurra "Golfo Pérsico" para cima do litoral da Arábia Saudita. Com o contorno detalhado isso aparece mais. Rótulo do tipo `mar` deveria ficar centrado no ponto ou sumir, em vez de ser deslocado. Porte P.
