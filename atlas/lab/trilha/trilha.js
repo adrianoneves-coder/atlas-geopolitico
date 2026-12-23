@@ -6,12 +6,14 @@
  * LabNucleo.partesDaTrilha, a mesma regra que o tocador usa para saber qual é a próxima. Cada parada abre o tocador com
  * &de=trilha no endereço, que faz o tocador voltar para cá. Formato e regras em LEIAME.md.
  *
+ * O modo de revisão (../unidade/revisao.js) põe o botão "Anotar" no topo e o bloco dele no fim da página.
+ *
  * O traço do caminho e os botões redondos são canvas: o Samsung Internet com tema escuro repinta SVG.
  */
 (function () {
   'use strict';
 
-  const N = window.LabNucleo, P = window.LabProgresso;
+  const N = window.LabNucleo, P = window.LabProgresso, R = window.LabRevisao;
   const $ = id => document.getElementById(id);
   // a versão vem do endereço deste script: os JSON levam a mesma, para o celular não segurar conteúdo velho
   const V = new URL(document.currentScript.src).searchParams.get('v') || '';
@@ -63,6 +65,7 @@
     }
     prepararRecomecar();
     desenhar();
+    if (R) R.contexto({ lugar: 'trilha' });
     irParaAtual();
     // de volta pelo "voltar" do navegador, a página pode vir guardada como estava: o progresso é lido de novo
     addEventListener('pageshow', ev => { if (ev.persisted) { desenhar(); irParaAtual(); } });
@@ -147,6 +150,7 @@
       b.addEventListener('click', () => $('recomecar').showModal());
       c.append(b);
     }
+    if (R) c.append(R.blocoDaTrilha());
 
     const base = $('base');
     base.replaceChildren();
@@ -163,7 +167,8 @@
     $('painel').removeAttribute('aria-busy');
     tracarTudo();
     if (focado) {
-      const de = noContinuar ? document.querySelector('.continuar') : [...document.querySelectorAll('a.parada-alvo')].find(a => a.getAttribute('href') === alvoFocado);
+      // o bloco do modo de revisão é sempre o mesmo elemento: quem estava nele continua lá
+      const de = focado.isConnected ? focado : noContinuar ? document.querySelector('.continuar') : [...document.querySelectorAll('a.parada-alvo')].find(a => a.getAttribute('href') === alvoFocado);
       if (de) de.focus({ preventScroll: true });
     }
   }
