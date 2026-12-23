@@ -23,8 +23,9 @@
    tipo de tela em que cada "quando" vale; a fonte do gráfico vale como a
    fonte da tela, e com gráfico "antes" o mapa é opcional);
    "palco" (só na cena: cenário, personagens, poses e peças do catálogo
-   arte/palco.json, posições de 0 a 100). Arte do catálogo que a unidade usa
-   e que ainda não está em arte/ é aviso, não erro.
+   arte/palco.json, posições de 0 a 100). O próprio catálogo é conferido
+   (medidas, poses dos momentos, arquivo repetido); arquivo que não está em
+   arte/ nem na lista "faltam", ou que está nos dois, é aviso.
    Termina com "OK: nenhum erro" ou lista os erros e sai com código 1.
    Avisos não derrubam. Sem dependências: só Node 18+.
    ========================================================================== */
@@ -62,11 +63,23 @@ for (const f of Array.isArray(creditosJson.imagens) ? creditosJson.imagens : [])
   imagens[f.id] = { ...f, arquivoExiste: existe };
 }
 
-// catálogo do palco das cenas; sem ele, todo "palco" é acusado
+// catálogo do palco das cenas: com erro nele, para aqui (as telas dependem dele)
 const PASTA_ARTE = path.join(AQUI, 'arte');
 let palco = null;
 try { palco = await lerJson(path.join(PASTA_ARTE, 'palco.json')); }
-catch (e) { console.log(`AVISO não consegui ler arte/palco.json (${e.message})`); }
+catch (e) { console.log(`ERRO  não consegui ler arte/palco.json: ${e.message}`); process.exit(1); }
+const catalogo = N.problemasDoCatalogo(palco);
+if (catalogo.erros.length) {
+  for (const e of catalogo.erros) console.log(`ERRO  arte/palco.json: ${e}`);
+  console.log(`${catalogo.erros.length} erro(s) no catálogo do palco.`);
+  process.exit(1);
+}
+const naPasta = new Set(await fs.readdir(PASTA_ARTE));
+for (const a of catalogo.arquivos) {
+  const falta = (palco.faltam || []).includes(a);
+  if (falta && naPasta.has(a)) console.log(`AVISO arte/palco.json: ${a} já está em arte/: tire de "faltam" para o tocador usar`);
+  if (!falta && !naPasta.has(a)) console.log(`AVISO arte/palco.json: ${a} não está em arte/ nem em "faltam": o tocador vai pedir e não vai achar`);
+}
 
 const dados = {
   fatos: Object.fromEntries((fatosJson.fatos || []).map(f => [f.id, f])),
@@ -77,20 +90,6 @@ const dados = {
 };
 
 const { erros, avisos } = N.validarUnidade(unidade, dados);
-// arte que a unidade cita e que ainda não chegou: o tocador segue sem a peça, com a pose-base ou com o cenário de reserva
-const citada = new Set();
-for (const t of N.partes(unidade).filter(p => p.tipo === 'cena').flatMap(p => p.telas)) {
-  const p = N.palcoDaTela(t, palco);
-  if (!p) continue;
-  const c = palco.cenarios[p.cenario];
-  citada.add(c.arquivo).add(c.celular);
-  for (const q of p.pecas) citada.add(palco.pecas[q.peca].arquivo);
-  for (const a of p.personagens) {
-    const f = palco.personagens[a.quem];
-    for (const pose of [f.base, a.pose, ...Object.values(f.momentos || {})]) if (pose) citada.add(f.poses[pose].arquivo);
-  }
-}
-for (const a of citada) await fs.access(path.join(PASTA_ARTE, a)).catch(() => avisos.push(`arte do palco que ainda não está na pasta: arte/${a}`));
 for (const a of avisos) console.log(`AVISO ${a}`);
 for (const e of erros) console.log(`ERRO  ${e}`);
 const partes = N.partes(unidade);

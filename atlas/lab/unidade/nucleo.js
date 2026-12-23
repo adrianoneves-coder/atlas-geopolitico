@@ -15,6 +15,7 @@
  *   problemasDoGrafico(tela)     -> { erros, avisos } do campo "grafico" (formato e combinação com o tipo da tela)
  *   graficoDaTela(tela)          -> o gráfico normalizado (linha ou partes), ou null (sem gráfico ou com erro)
  *   graficoTocavel(tela)         -> true para "tocar-no-mapa" que se responde num ponto do gráfico de linha
+ *   problemasDoCatalogo(cat)     -> { erros, arquivos } de arte/palco.json: o que está errado nele e os arquivos que ele usa
  *   problemasDoPalco(tela, cat)  -> { erros, avisos } do campo "palco" (cat = arte/palco.json, o catálogo de cenários, poses e peças)
  *   palcoDaTela(tela, cat)       -> o palco normalizado { cenario, personagens, pecas, descricao }, ou null (sem palco ou com erro)
  *   resolverNome(v, dados)       -> um item de "mapa.nomes": { id, texto, lat, lng, tipo: 'pais' | 'lugar' | 'mar' | 'regiao' } ou null
@@ -350,6 +351,53 @@
   const ehPosicao = v => ehObjeto(v) && ehPct(v.x) && ehPct(v.y) && Object.keys(v).length === 2;
   const temPosicaoDePalco = v => ehPosicao(v) || FORA.includes(v);
   const tem = (o, k) => ehObjeto(o) && typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+  // o catálogo inteiro, sem lançar exceção com nada que venha no arquivo
+  function problemasDoCatalogo(cat) {
+    const erros = [], arquivos = new Map();   // arquivo -> onde aparece
+    if (!ehObjeto(cat)) return { erros: ['não é um objeto JSON'], arquivos: [] };
+    const arq = (nome, onde, fim) => {
+      if (!ehTexto(nome) || !new RegExp(`^[a-z0-9-]+\\.${fim}$`).test(nome)) { erros.push(`${onde}: tem de ser um arquivo .${fim} (veio ${JSON.stringify(nome)})`); return; }
+      if (arquivos.has(nome)) erros.push(`${onde}: arquivo repetido, já usado em ${arquivos.get(nome)}: ${nome}`);
+      else arquivos.set(nome, onde);
+    };
+    const pct = (o, campo, onde) => { if (!(ehPct(o[campo]) && o[campo] > 0)) erros.push(`${onde}: "${campo}" tem de ser um número maior que 0, até 100 (veio ${JSON.stringify(o[campo])})`); };
+    const cada = (grupo, onde, f) => {
+      if (!ehObjeto(grupo) || !Object.keys(grupo).length) { erros.push(`${onde}: falta, ou está vazio`); return; }
+      for (const [k, v] of Object.entries(grupo)) {
+        if (!ehObjeto(v)) erros.push(`${onde}.${k}: tem de ser um objeto`);
+        else f(v, `${onde}.${k}`, k);
+      }
+    };
+    const nome = (o, onde) => { if (!ehTexto(o.nome)) erros.push(`${onde}: falta o "nome"`); };
+    cada(cat.cenarios, 'cenarios', (c, o, k) => {
+      nome(c, o);
+      arq(c.arquivo, `${o}.arquivo`, 'webp'); arq(c.celular, `${o}.celular`, 'webp');
+      for (const campo of ['borda', 'chao', 'escala']) pct(c, campo, o);
+      if (c.reserva != null && (!tem(cat.cenarios, c.reserva) || c.reserva === k)) erros.push(`${o}: "reserva" tem de ser outro cenário do catálogo (veio ${JSON.stringify(c.reserva)})`);
+    });
+    cada(cat.personagens, 'personagens', (p, o) => {
+      nome(p, o);
+      if (!ehPct(p.x)) erros.push(`${o}: "x" tem de ser um número de 0 a 100 (veio ${JSON.stringify(p.x)})`);
+      cada(p.poses, `${o}.poses`, (pose, op) => { arq(pose.arquivo, `${op}.arquivo`, 'png'); pct(pose, 'pe', op); });
+      if (!tem(p.poses, p.base)) erros.push(`${o}: "base" aponta para pose que não existe: ${JSON.stringify(p.base)}`);
+      if (p.momentos != null && !ehObjeto(p.momentos)) erros.push(`${o}.momentos: tem de ser um objeto`);
+      for (const [m, pose] of Object.entries(ehObjeto(p.momentos) ? p.momentos : {})) {
+        if (!['neutro', 'pensando', 'certo', 'errado', 'comemora'].includes(m)) erros.push(`${o}.momentos: momento que o tocador não usa: ${m}`);
+        if (!tem(p.poses, pose)) erros.push(`${o}.momentos.${m}: aponta para pose que não existe: ${JSON.stringify(pose)}`);
+      }
+    });
+    cada(cat.pecas, 'pecas', (p, o) => {
+      nome(p, o); arq(p.arquivo, `${o}.arquivo`, 'png'); pct(p, 'largura', o); pct(p, 'pe', o);
+    });
+    if (cat.faltam != null && !ehLista(cat.faltam)) erros.push('faltam: tem de ser uma lista de arquivos');
+    const vistos = new Set();
+    for (const f of ehLista(cat.faltam) ? cat.faltam : []) {
+      if (!arquivos.has(f)) erros.push(`faltam: arquivo que o catálogo não usa: ${JSON.stringify(f)}`);
+      if (vistos.has(f)) erros.push(`faltam: arquivo repetido: ${JSON.stringify(f)}`);
+      vistos.add(f);
+    }
+    return { erros, arquivos: [...arquivos.keys()] };
+  }
   function problemasDoPalco(t, cat) {
     const erros = [], avisos = [], p = t.palco;
     const sobra = (o, campos, onde) => { const x = Object.keys(o).filter(k => !campos.includes(k)); if (x.length) avisos.push(`${onde}campo que o palco não usa: ${x.join(', ')} (use ${campos.map(c => `"${c}"`).join(', ')})`); };
@@ -816,7 +864,7 @@
     TIPOS, VALEM_PONTO, DISCIPLINAS, MAX_FALA, MAX_OBJETIVO, MAX_QUANDO, MAX_MANCHETE, LACUNA, CAMPOS_MAQUINA, IMAGEM_ANTES, IMAGEM_DEPOIS,
     TIPOS_GRAFICO, GRAFICO_ANTES, GRAFICO_DEPOIS,
     normalizar, resolverLugar, resolverNome, ehPontoDeDesenho, temCamposDeMaquina, jogavel, valePonto, imagemDaTela, conferirResposta,
-    problemasDoGrafico, graficoDaTela, graficoTocavel, problemasDoPalco, palcoDaTela,
+    problemasDoGrafico, graficoDaTela, graficoTocavel, problemasDoCatalogo, problemasDoPalco, palcoDaTela,
     partes, partesDaTrilha, acharParte, criarSessao, validarUnidade,
   });
 })(typeof window !== 'undefined' ? window : globalThis);

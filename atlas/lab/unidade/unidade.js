@@ -778,6 +778,7 @@
       ui.lugar = null;
       ui.base = camadaDe({});
       ui.caixa = MUNDO;
+      descreverMapa('');
       return Promise.resolve();
     }
     if (ui.grafico && ui.grafico.quando === 'antes') {
@@ -1080,8 +1081,8 @@
 
     'animacao'(tela) {
       mapaDaTela(tela);
-      $('conteudo').append(instrucao(tela, 'Toque no botão de baixo e olhe o mapa.'));
-      const rotulo = typeof tela.botao === 'string' && tela.botao.trim() ? tela.botao : 'Ver no mapa';
+      $('conteudo').append(instrucao(tela, `Toque no botão de baixo e olhe ${ui.palco ? 'a cena' : 'o mapa'}.`));
+      const rotulo = typeof tela.botao === 'string' && tela.botao.trim() ? tela.botao : ui.palco ? 'Ver na cena' : 'Ver no mapa';
       const b = principal(rotulo, () => {
         b.disabled = true;
         ui.respondida = true;
@@ -1369,6 +1370,8 @@
 
   function prepararPalco() {
     if (!dados.palco) return;
+    const { erros } = N.problemasDoCatalogo(dados.palco);
+    if (erros.length) { console.warn(`Palco: arte/palco.json com erro, a cena toca com o mapa. ${erros[0]}`); return; }
     camadaPalco = window.LabPalco.criar(document.querySelector('.palco-mapa'), { catalogo: dados.palco, antesDe: $('mapa-controles'), reduzir: reduzirMovimento });
   }
   const palcoDaTela = tela => (camadaPalco && parte && parte.tipo === 'cena' ? N.palcoDaTela(tela, dados.palco) : null);
@@ -1619,7 +1622,7 @@
     if (!c) return;
     Promise.resolve(fimDoMapa).catch(() => {}).then(() => {
       if (controles !== c) return;
-      const anunciar = nomes => { if (nomes.length && avisoControles) avisoControles.textContent = `No alto do mapa: ${nomes.join(' e ')}.`; };
+      const anunciar = nomes => { if (nomes.length && avisoControles) avisoControles.textContent = `No alto ${ui && ui.palco ? 'da cena' : 'do mapa'}: ${nomes.join(' e ')}.`; };
       const nomes = [];
       if (c.rever) { aparecer(c.rever); nomes.push(c.rotuloRever); }
       const podeTrocar = c.cobre === 'foto' ? !!foto && (foto.quando === 'antes' || certaAVista) : c.cobre === 'grafico' && !!grafico && certaAVista;

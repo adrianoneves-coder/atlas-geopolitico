@@ -1,16 +1,24 @@
 {
   "_nota": "Catálogo do palco das cenas (campo \"palco\", formato em ../LEIAME.md). Arquivos desta pasta. Medidas em porcentagem. A borda, o chão, a escala e a largura das entradas da C-52 são provisórias: conferir com o relatório dela quando a arte chegar.",
-  "entregas": [
-    {
-      "tarefa": "C-52",
-      "sonda": "cais-vazio-celular.webp",
-      "arquivos": [
-        "cais-vazio.webp", "cais-vazio-celular.webp", "refinaria.webp", "refinaria-celular.webp", "patio-caminhoes.webp", "patio-caminhoes-celular.webp",
-        "navio-tanque-a.png", "navio-tanque-b.png", "caminhao-tanque.png",
-        "lia-corpo-apontando.png", "lia-corpo-anotando.png", "lia-corpo-sinalizando.png", "lia-corpo-preocupada.png", "lia-corpo-comemorando.png",
-        "rumo-corpo-apontando.png", "rumo-corpo-surpreso.png", "rumo-corpo-comemorando.png", "rumo-corpo-pensando.png"
-      ]
-    }
+  "faltam": [
+    "cais-vazio.webp",
+    "cais-vazio-celular.webp",
+    "refinaria.webp",
+    "refinaria-celular.webp",
+    "patio-caminhoes.webp",
+    "patio-caminhoes-celular.webp",
+    "navio-tanque-a.png",
+    "navio-tanque-b.png",
+    "caminhao-tanque.png",
+    "lia-corpo-apontando.png",
+    "lia-corpo-anotando.png",
+    "lia-corpo-sinalizando.png",
+    "lia-corpo-preocupada.png",
+    "lia-corpo-comemorando.png",
+    "rumo-corpo-apontando.png",
+    "rumo-corpo-surpreso.png",
+    "rumo-corpo-comemorando.png",
+    "rumo-corpo-pensando.png"
   ],
   "cenarios": {
     "porto": { "nome": "um porto de dia, com tanques e um navio ao fundo", "arquivo": "porto.webp", "celular": "porto-celular.webp", "borda": 54, "chao": 78, "escala": 57.35 },

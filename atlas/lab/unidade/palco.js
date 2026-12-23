@@ -10,10 +10,12 @@
  * numa camada do tamanho do palco, deslocada em % dela: 1% da camada é 1% do palco, em qualquer tamanho, sem medir nada.
  *
  * Posições em % do palco. A borda do cais e o chão ficam sempre na mesma altura do palco: o cenário é cortado em volta
- * da borda (object-position), então palco baixo perde céu e chão, não o cais. Palco baixo também encolhe todo mundo.
+ * da borda, então palco baixo perde céu e chão, não o cais. Quando o palco é tão baixo que os pés cairiam embaixo do
+ * selo "simulação" e do botão "Fonte", a cena inteira sobe (ver medidas) e todo mundo encolhe.
  *
  * API: window.LabPalco
- *   medidas(w, h, cenario, proporcao) -> { quadro, escala }: altura do quadro dos personagens em px e a escala das peças
+ *   medidas(w, h, cenario, proporcao) -> { quadro, escala, sobe, fundo }: em px, a altura do quadro dos personagens, quanto
+ *                                      a cena sobe e a posição vertical do cenário; "escala" é a das peças
  *   lugar(pos, outra, largura)        -> { x, y } em % (resolve "esquerda" e "direita", fora do palco)
  *   criar(caixa, opcoes)              -> a camada, com:
  *     carregar(info)                  pede antes a arte de uma tela
@@ -34,14 +36,26 @@
   const ACOMODA = 'cubic-bezier(.2, 1.2, .4, 1)';   // passa um pouco do lugar e volta
   const DESLIZA = 'cubic-bezier(.3, 0, .2, 1)';
   const ESTREITO = 480;        // até esta largura de palco (px), o recorte de celular do cenário
-  const ALTURA_MAXIMA = 0.74;  // o quadro do personagem não passa disto da altura do palco (sobra para o pulo)
+  // a faixa das fichas (selo, "Fonte") no pé do palco: botão de 44 px a 2 px da borda (unidade.css)
+  const FICHAS = 46;
+  // o que o pé desce além da linha do chão: 3 px do passo à frente, até 3,5 px do giro do recuo e 1 px de arredondamento
+  const FOLGA = 8;
+  // do pé ao ponto mais alto, em quadros: 0,927 (o corpo da Lia) mais 0,09 (o pulo da comemoração), vezes 1,06 (quem fala)
+  const ALCANCE = 1.08;
 
-  // o quadro do personagem tem "escala"% da altura do cenário como ele aparece (cenário largo encosta nos lados)
+  // O quadro do personagem tem "escala"% da altura do cenário como ele aparece (cenário largo encosta nos lados).
+  // Chão (px): o menor entre "chao"% da altura e altura - FICHAS - FOLGA; a diferença é quanto a cena inteira sobe. O
+  // quadro cabe entre o alto do palco e o chão, com o pulo. Cenário, peças e personagens sobem e encolhem juntos.
   function medidas(w, h, cenario, proporcao) {
-    if (!(w > 0) || !(h > 0)) return { quadro: 0, escala: 1 };
-    const natural = Math.max(w / (proporcao || 4 / 3), h) * cenario.escala / 100;
-    const quadro = Math.min(natural, h * ALTURA_MAXIMA);
-    return { quadro, escala: quadro / natural };
+    if (!(w > 0) || !(h > 0)) return { quadro: 0, escala: 1, sobe: 0, fundo: 0 };
+    const altura = Math.max(w / (proporcao || 4 / 3), h);   // do cenário inteiro, com o que fica cortado
+    const natural = altura * cenario.escala / 100;
+    const chao = Math.min(h * cenario.chao / 100, h - FICHAS - FOLGA);
+    const sobe = h * cenario.chao / 100 - chao;
+    const quadro = Math.max(0, Math.min(natural, chao / ALCANCE));
+    // a borda do cenário fica em "borda"% do palco, menos o que a cena sobe, sem descobrir o fundo
+    const fundo = Math.max(h - altura, Math.min(0, (h - altura) * cenario.borda / 100 - sobe));
+    return { quadro, escala: quadro / natural, sobe, fundo };
   }
   // "esquerda" e "direita" ficam fora do palco, na altura da outra ponta do movimento
   function lugar(pos, outra, largura) {
@@ -67,12 +81,12 @@
         img.src = pasta + arquivo;
       });
     }
-    // arte de uma entrega que ainda não chegou: só a "sonda" é pedida; sem ela, os outros arquivos nem são tentados
+    // arte que ainda não chegou ("faltam", no catálogo) nem é pedida: um 404 sairia em vermelho no console
+    const faltam = new Set(cat.faltam || []);
     function pedir(arquivo) {
       if (pedidos.has(arquivo)) return pedidos.get(arquivo);
-      const entrega = (cat.entregas || []).find(e => e.arquivos.includes(arquivo) && e.sonda !== arquivo);
-      const p = (entrega ? pedir(entrega.sonda).then(s => (s ? buscar(arquivo) : null)) : buscar(arquivo)).then(img => {
-        if (!img) avisar(`Palco: a arte ${pasta}${arquivo} ainda não existe ou não abriu${entrega ? ` (entrega ${entrega.tarefa})` : ''}. A tela segue sem ela.`);
+      const p = faltam.has(arquivo) ? Promise.resolve(null) : buscar(arquivo).then(img => {
+        if (!img) avisar(`Palco: a arte ${pasta}${arquivo} não abriu. A tela segue sem ela.`);
         return img;
       });
       pedidos.set(arquivo, p);
@@ -108,7 +122,8 @@
     el.hidden = true;
     el.setAttribute('role', 'img');
     const fundo = imagem('palco-fundo');
-    el.append(fundo);
+    const mundo = novo('div', 'palco-mundo');   // tudo o que fica no cenário; sobe inteiro em palco baixo
+    el.append(fundo, mundo);
     caixa.insertBefore(el, opcoes.antesDe || null);
 
     let pedido = 0;              // cada mostrar() ou esconder() invalida o que o anterior ainda ia fazer
@@ -124,6 +139,8 @@
       const m = medidas(r.width, r.height, cat.cenarios[cenario.id], cenario.img.naturalWidth / cenario.img.naturalHeight);
       el.style.setProperty('--palco-quadro', `${m.quadro.toFixed(1)}px`);
       el.style.setProperty('--palco-escala', m.escala.toFixed(4));
+      mundo.style.transform = `translateY(${(-m.sobe).toFixed(1)}px)`;
+      fundo.style.objectPosition = `50% ${m.fundo.toFixed(1)}px`;
     }
     if (typeof ResizeObserver === 'function') new ResizeObserver(medir).observe(el);
     else if (raiz.addEventListener) raiz.addEventListener('resize', medir);
@@ -144,7 +161,7 @@
       a.gesto.append(a.img);
       a.corpo.append(a.gesto);
       a.el.append(a.corpo);
-      el.append(a.el);
+      mundo.append(a.el);
       atores.set(quem, a);
       return a;
     }
@@ -192,7 +209,7 @@
         q.img.style.setProperty('--largura', `${ficha.largura}%`);
         q.img.style.setProperty('--pe', `${-ficha.pe}%`);
         q.el.append(q.img);
-        el.append(q.el);
+        mundo.append(q.el);
         pecas.set(p.chave, q);
         pedir(ficha.arquivo).then(img => {
           if (!img || pecas.get(p.chave) !== q) return;
@@ -255,7 +272,6 @@
         if (!f) { esconder(); if (aoFalhar) aoFalhar(); return undefined; }
         cenario = f;
         if (fundo.getAttribute('src') !== f.img.src) fundo.src = f.img.src;
-        fundo.style.objectPosition = `50% ${cat.cenarios[f.id].borda}%`;
         el.classList.add('pronta');
         medir();
         const ficam = new Set(info.personagens.map(p => p.quem)), chaves = new Set(info.pecas.map(p => p.chave));

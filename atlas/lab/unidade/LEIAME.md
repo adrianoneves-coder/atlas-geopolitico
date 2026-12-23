@@ -191,15 +191,25 @@ O validador confere `grafico`: os tipos e os limites acima, a fonte com nome, an
 | `pecas[].espelhar` | `true` vira a peça para o outro lado |
 | `descricao` | opcional: o texto alternativo do palco. Sem ela, o tocador diz o cenário, quem está em cena e as peças que apareceram. Não pode entregar a resposta |
 
-**Posições.** São % do palco. A borda do cais fica sempre em 54 e o chão em 78 (`borda` e `chao` do catálogo), em qualquer tamanho: o cenário é cortado em volta da borda, e palco baixo perde céu e chão, não o cais. Navio no mar fica com `y` entre 45 e 53; caminhão no chão, a partir de 60. Quanto maior o `y`, mais à frente a peça é desenhada (os personagens estão em 78). Em palco baixo, personagens e peças encolhem juntos. O selo "simulação" e "Fonte" continuam no canto de baixo, abaixo dos pés, até o palco ficar com menos de uns 210 px de altura.
+**Posições.** São % do palco. A borda do cais fica em 54 e o chão em 78 (`borda` e `chao` do catálogo): o cenário é cortado em volta da borda, e palco baixo perde céu e chão, não o cais. Navio no mar fica com `y` entre 45 e 53; caminhão no chão, a partir de 60. Quanto maior o `y`, mais à frente a peça é desenhada (os personagens estão em 78). `x` é o meio da peça: para ela caber inteira, fica entre metade da `largura` e 100 menos metade (navio de 20 a 80, caminhão de 14 a 86).
+
+**Palco baixo.** Os pés ficam sempre acima da faixa do selo "simulação" e do botão "Fonte" (46 px no pé do palco): o chão é o menor entre 78% da altura e a altura menos 54 px (os 46 mais 8 de folga para o passo à frente e o recuo). Abaixo de uns 245 px de altura vale o segundo, e a cena inteira (cenário, peças e personagens) sobe a diferença. O quadro do personagem também não passa do chão dividido por 1,08, para a cabeça não sair pelo alto nem no pulo, e as peças encolhem na mesma proporção.
 
 **Movimento.** O personagem entra deslizando de fora na primeira vez em que aparece, e fica respirando de leve. Quem está no palco continua nele de uma tela para a outra; quem não é citado na tela seguinte sai na hora. Quem fala (`quem` da tela) dá um passo à frente e o outro recua. No acerto, quem perguntou pula; no erro, recua; na última resposta da parte e na tela de fim, os dois comemoram. O aviso da revisão e a tela de fim mantêm o palco da última tela. Com redução de movimento, tudo aparece no lugar final.
 
 **Poses.** `momentos`, no catálogo, diz a pose de quem fala em `pensando` (tela com pergunta), `certo`, `errado` e `comemora`; o que não estiver lá usa a pose `base`. A `pose` da tela vence no começo dela, e a reação à resposta vence depois.
 
-**Arte que falta.** Cenário sem arquivo usa o `reserva` dele (`cais-vazio` usa `porto`), e sem nenhum a tela toca com o mapa. Pose sem arquivo usa a pose-base. Peça sem arquivo não aparece. Cada falta vira um aviso no console e no validador, não um erro. `entregas`, no catálogo, lista a arte de uma tarefa que ainda não chegou: o tocador pede primeiro só a `sonda` e, se ela não existir, nem tenta os outros (o navegador escreve em vermelho no console todo arquivo que não acha, e isso o tocador não controla: assim é uma linha só). Quando os arquivos chegarem, aparecem sozinhos; depois de a entrega estar completa, o bloco dela em `entregas` pode sair.
+**Arte que falta.** `faltam`, no catálogo, lista os arquivos que ainda não estão na pasta. O tocador nem os pede ao servidor (um arquivo não achado sairia em vermelho no console): cenário em falta usa o `reserva` dele (`cais-vazio` usa `porto`), pose em falta usa a pose-base (o pulo e o recuo acontecem do mesmo jeito) e peça em falta não aparece. Sem cenário nenhum, a tela toca com o mapa. Arquivo fora da lista que não abre tem o mesmo efeito e deixa um aviso no console.
 
-**Catálogo.** Cenário: `nome` (entra no texto alternativo), `arquivo`, `celular` (o recorte para palco de até 480 px), `borda` e `chao` (% da altura), `escala` (altura do quadro do personagem em % da altura do cenário) e `reserva`. Personagem: `nome`, `x`, `base`, `poses` (`arquivo` e `pe`, a altura dos pés na imagem em %) e `momentos`. Peça: `nome`, `arquivo`, `largura` (% da largura do palco) e `pe` (a base do objeto na imagem em %, para descontar margem transparente).
+**Quando a arte chegar** (pode ser em lotes):
+
+1. Pôr os arquivos em `arte/`, com os nomes do catálogo.
+2. Tirar esses nomes de `faltam`, em `arte/palco.json`. Os que ainda não chegaram continuam na lista.
+3. Conferir `borda`, `chao`, `pe` e `largura` das entradas novas com o relatório de quem fez a arte.
+4. Trocar o `?v=` das duas páginas (abaixo, "Versão dos arquivos").
+5. Rodar o validador numa unidade: ele avisa se um arquivo está na pasta e em `faltam`, ou em nenhum dos dois.
+
+**Catálogo.** Cenário: `nome` (entra no texto alternativo), `arquivo`, `celular` (o recorte para palco de até 480 px), `borda` e `chao` (% da altura), `escala` (altura do quadro do personagem em % da altura do cenário) e `reserva`. O validador confere o catálogo inteiro: medidas, poses de `momentos` e de `base`, arquivo repetido. Personagem: `nome`, `x`, `base`, `poses` (`arquivo` e `pe`, a altura dos pés na imagem em %) e `momentos`. Peça: `nome`, `arquivo`, `largura` (% da largura do palco) e `pe` (a base do objeto na imagem em %, para descontar margem transparente).
 
 **Onde não vale.** Em lição, em `tocar-no-mapa` e `comparar` (a pessoa responde no mapa) e com gráfico `"antes"`: erro no validador, e o tocador ignora o palco. Com `imagem` ou com gráfico `"depois"`, a foto e o gráfico cobrem o palco como cobrem o mapa, e o botão de volta diz "Ver a cena".
 
