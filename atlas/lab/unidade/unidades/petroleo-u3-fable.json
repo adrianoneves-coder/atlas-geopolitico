@@ -986,7 +986,7 @@
      "tipo": "tocar-no-mapa",
      "quem": "lia",
      "fala": "Notícia: “País que compra quase tudo do Oriente Médio procura outro vendedor.” Toque em quem pode vender muito a ele já neste ano.",
-     "acao": "Toque num dos pontos: Iraque, Venezuela ou Brasil.",
+     "acao": "Iraque, Venezuela ou Brasil.",
      "mapa": {
       "lugar": "Brasil",
       "mostra": "Da América do Sul ao Oriente Médio, com três pontos numerados e sem nome: um no Iraque, debaixo do nome “Oriente Médio”, um na Venezuela e um no Brasil. Nenhum país aceso: a notícia e o país comprador são inventados.",
@@ -2049,7 +2049,7 @@
      "tipo": "tocar-no-mapa",
      "quem": "lia",
      "fala": "A China fica com quase metade do petróleo bruto que o Brasil vende para fora. Se ela comprar menos, toque em quem mais precisa comprar.",
-     "acao": "Toque num dos pontos: Arábia Saudita, Canadá ou Japão.",
+     "acao": "Arábia Saudita, Canadá ou Japão.",
      "mapa": {
       "lugar": "Brasil",
       "mostra": "O mundo, com o Brasil e a China acesos e a rota entre os dois tracejada. Três pontos numerados e sem nome: um na Arábia Saudita, um no Canadá e um no Japão.",
