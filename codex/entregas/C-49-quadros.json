@@ -1,0 +1,1518 @@
+{
+  "unidade": {
+    "id": "petroleo-1-bruto-e-derivado",
+    "pergunta": "O barril da notícia é o que você põe no tanque?",
+    "resposta_esperada": "Não. A notícia fala do preço do bruto. A gasolina e o diesel são derivados obtidos pelo refino.",
+    "abertura": {
+      "fala": "“O petróleo subiu.” Vamos seguir o óleo do poço até o posto.",
+      "mapa": {
+        "lugar": "Brasil",
+        "mostra": "Mapa de abertura.",
+        "foco": [
+          "BR"
+        ],
+        "nomes": [
+          "BR"
+        ],
+        "acender": [
+          "BR"
+        ]
+      }
+    }
+  },
+  "cadeia": [
+    {
+      "n": 1,
+      "elo": "O barril mede volume. A manchete fala do preço dessa medida de petróleo bruto.",
+      "fatos": [
+        "barril-litros",
+        "conversao-volume",
+        "brent-fevereiro-2026",
+        "brent-marco-2026"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 2,
+      "elo": "O óleo sai do poço e vai para a refinaria, onde o calor ajuda a separar suas partes.",
+      "fatos": [
+        "luz-drake",
+        "separar-bruto"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 3,
+      "elo": "O refino dá vários derivados. Gasolina, diesel e querosene têm usos diferentes.",
+      "fatos": [
+        "produtos-tanque",
+        "luz-drake"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 4,
+      "elo": "A parcela que vira querosene pode mudar. Na pandemia, caiu a procura por combustível de aviação.",
+      "fatos": [
+        "voos-pandemia",
+        "rendimento-eua"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 5,
+      "elo": "Por isso, vender bruto e precisar comprar diesel de fora são coisas compatíveis. O Brasil fez as duas em 2024.",
+      "fatos": [
+        "brasil-exporta-bruto",
+        "brasil-diesel-importacao-consumo",
+        "brasil-refino-diesel-demanda",
+        "ben-diesel-consumo",
+        "ben-diesel-producao"
+      ],
+      "simulacao": null
+    }
+  ],
+  "licoes": [
+    {
+      "id": "l1",
+      "titulo": "O que subiu?",
+      "objetivo": "Descubra o que a notícia mede e onde o óleo começa a mudar.",
+      "elos": [
+        1,
+        2
+      ],
+      "disciplina": "economia",
+      "duracao_segundos": 84,
+      "telas": [
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Quantos litros cabem num barril de petróleo?",
+          "acao": "Dê seu palpite.",
+          "opcoes": [
+            "50 litros",
+            "159 litros",
+            "500 litros"
+          ],
+          "certa": 1,
+          "se_errar": null,
+          "descoberta": "Um barril mede volume, como o litro. São cerca de 159 litros.",
+          "fatos": [
+            "barril-litros",
+            "conversao-volume"
+          ],
+          "simulacao": {
+            "premissa": "Escolha entre recipientes de 50, 159 e 500 litros. A capacidade do barril vem da fonte."
+          },
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Brasil atual. Medida do barril revelada após o palpite.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "depois": {
+              "acender": [
+                "BR"
+              ]
+            }
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "O óleo que sai do poço é o petróleo bruto. Compare o preço de um barril de um tipo desse óleo em 2026.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "O preço subiu. A medida continuou igual.",
+          "fatos": [
+            "brent-fevereiro-2026",
+            "brent-marco-2026"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Mapa mundial atual. Comparação de preços de 2026.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "estados": [
+              {
+                "rotulo": "27 de fevereiro",
+                "texto": "Cerca de 71 dólares por barril.",
+                "acender": []
+              },
+              {
+                "rotulo": "6 de março",
+                "texto": "Cerca de 96 dólares por barril.",
+                "acender": []
+              }
+            ],
+            "caixa": [
+              -173,
+              -54,
+              174,
+              75
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Em março, qual era o preço aproximado do barril?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "71 dólares",
+            "159 dólares",
+            "96 dólares"
+          ],
+          "certa": 2,
+          "se_errar": "Separe os litros do preço na segunda data.",
+          "descoberta": "O preço mudou. A quantidade de litros por barril continuou igual.",
+          "fatos": [
+            "brent-fevereiro-2026",
+            "brent-marco-2026",
+            "barril-litros",
+            "conversao-volume"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Dois preços nas abas anteriores. Destacar março no calendário.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "caixa": [
+              -173,
+              -54,
+              174,
+              75
+            ]
+          }
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "rumo",
+          "fala": "Qual óleo ainda precisava passar por uma transformação?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "O do poço",
+            "O da lamparina"
+          ],
+          "certa": 0,
+          "se_errar": "Siga o caminho a partir do poço.",
+          "descoberta": "O poço forneceu o petróleo bruto. Só depois veio o óleo para iluminar.",
+          "fatos": [
+            "luz-drake"
+          ],
+          "simulacao": null,
+          "quando": "1859",
+          "manchete": "Na Pensilvânia, Drake encontrou óleo no poço e fez combustível para lamparinas.",
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Mapa dos Estados Unidos com rótulo na Pensilvânia. Episódio de 1859.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US",
+              {
+                "texto": "Pensilvânia",
+                "em": [
+                  -77,
+                  41
+                ],
+                "tipo": "regiao"
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "animacao",
+          "quem": "rumo",
+          "fala": "A refinaria é onde o óleo é separado e transformado. Esse processo é o refino. O calor ajuda a separar as partes.",
+          "acao": "Toque para revelar.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "O Brasil tinha 17 refinarias em 2024. A maior ficava em São Paulo. As partes do óleo fervem a temperaturas diferentes.",
+          "fatos": [
+            "separar-bruto",
+            "br-refinarias"
+          ],
+          "simulacao": null,
+          "botao": "Localizar a maior",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Brasil, 2024. Rótulo do estado após o toque.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "depois": {
+              "acender": [
+                "BR"
+              ],
+              "nomes": [
+                {
+                  "texto": "São Paulo",
+                  "em": [
+                    -48,
+                    -22
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "tipo": "ordenar",
+          "quem": "rumo",
+          "fala": "Como o óleo chega à torre que separa suas partes?",
+          "acao": "Toque na ordem certa.",
+          "opcoes": [
+            "Aquecer na torre",
+            "Extrair no poço",
+            "Levar à refinaria"
+          ],
+          "certa": [
+            1,
+            2,
+            0
+          ],
+          "se_errar": "Comece onde Drake encontrou o óleo.",
+          "descoberta": "O óleo chega à refinaria antes da separação pelo calor.",
+          "fatos": [
+            "separar-bruto",
+            "luz-drake"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Desenho atual de poço e torre no Brasil.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "conclusao",
+          "quem": "rumo",
+          "fala": "O que os jornais mediram em dólares por barril?",
+          "acao": "Complete a frase.",
+          "opcoes": [
+            [
+              "preço",
+              "volume"
+            ],
+            [
+              "petróleo bruto",
+              "óleo de iluminação"
+            ]
+          ],
+          "certa": [
+            0,
+            0
+          ],
+          "se_errar": "Qual era o produto nas duas datas?",
+          "descoberta": "A notícia acompanha o preço do óleo antes do refino.",
+          "fatos": [
+            "brent-fevereiro-2026",
+            "brent-marco-2026",
+            "barril-litros",
+            "conversao-volume"
+          ],
+          "simulacao": null,
+          "frase": "Subiu o ___ do barril de ___.",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Mapa mundial atual. Comparação de preços de 2026.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "caixa": [
+              -173,
+              -54,
+              174,
+              75
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "titulo": "A luz e o motor",
+      "objetivo": "Siga produtos diferentes até o mesmo poço.",
+      "elos": [
+        3
+      ],
+      "disciplina": "história",
+      "duracao_segundos": 72,
+      "telas": [
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Na torre, o que faz o óleo começar a ferver?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Resfriar o óleo",
+            "Aquecer o óleo",
+            "Agitar o óleo"
+          ],
+          "certa": 1,
+          "se_errar": "Pense nas temperaturas de separação.",
+          "descoberta": "O calor separa partes do óleo que fervem em temperaturas diferentes.",
+          "fatos": [
+            "separar-bruto"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Desenho atual de uma torre de refino.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Cada produto feito do bruto é um derivado. Veja dois combustíveis que saem do refino.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Da mesma refinaria podem sair os dois combustíveis.",
+          "fatos": [
+            "produtos-tanque",
+            "gasolina-carro",
+            "diesel-caminhao"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Carro e caminhão atuais, um por aba.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "estados": [
+              {
+                "rotulo": "Gasolina",
+                "texto": "Combustível de muitos carros.",
+                "acender": []
+              },
+              {
+                "rotulo": "Diesel",
+                "texto": "Combustível de muitos caminhões.",
+                "acender": []
+              }
+            ],
+            "caixa": [
+              -173,
+              -54,
+              174,
+              75
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "O caminhão parou na bomba. Qual combustível escolher?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Gasolina",
+            "Diesel"
+          ],
+          "certa": 1,
+          "se_errar": "Qual aba mostrava o caminhão?",
+          "descoberta": "O caminhão do exemplo usa diesel, um dos derivados do petróleo.",
+          "fatos": [
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Desenho atual de caminhão junto à bomba.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "O querosene é um derivado que já serviu para iluminar casas. Veja como ele também move aviões.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "O querosene teve usos diferentes ao longo do tempo.",
+          "fatos": [
+            "luz-drake",
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Desenhos datados separadamente, lamparina de 1859 e jato atual.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ],
+            "estados": [
+              {
+                "rotulo": "Em 1859",
+                "texto": "Na Pensilvânia, querosene para iluminar.",
+                "acender": [
+                  "US"
+                ]
+              },
+              {
+                "rotulo": "Hoje",
+                "texto": "Uma versão própria para aviões a jato.",
+                "acender": [
+                  "US"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Em 1859, o que Drake descartou ao fazer querosene?",
+          "acao": "Dê seu palpite.",
+          "opcoes": [
+            "Diesel",
+            "Querosene de aviação",
+            "Gasolina"
+          ],
+          "certa": 2,
+          "se_errar": null,
+          "descoberta": "Drake queria querosene e descartou a gasolina. O refino rende mais de um produto.",
+          "fatos": [
+            "luz-drake",
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Pensilvânia, 1859. Desenho de lamparina e recipiente separado.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ],
+            "depois": {
+              "acender": [
+                "US"
+              ]
+            }
+          }
+        },
+        {
+          "tipo": "conclusao",
+          "quem": "rumo",
+          "fala": "Qual combustível vai para cada veículo da fila?",
+          "acao": "Complete a frase.",
+          "opcoes": [
+            [
+              "Gasolina",
+              "Diesel",
+              "Querosene de aviação"
+            ],
+            [
+              "Gasolina",
+              "Diesel",
+              "Querosene de aviação"
+            ],
+            [
+              "Gasolina",
+              "Diesel",
+              "Querosene de aviação"
+            ]
+          ],
+          "certa": [
+            0,
+            1,
+            2
+          ],
+          "se_errar": "Siga a fila do carro até o jato.",
+          "descoberta": "Um só ponto de partida pode abastecer veículos bem diferentes.",
+          "fatos": [
+            "produtos-tanque",
+            "luz-drake",
+            "gasolina-carro",
+            "diesel-caminhao"
+          ],
+          "simulacao": null,
+          "frase": "___ para o carro, ___ para o caminhão e ___ para o jato.",
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Desenho atual de carro, caminhão e jato.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "titulo": "O que cabe na conta",
+      "objetivo": "Compare o que entra na refinaria com os produtos que saem.",
+      "elos": [
+        4
+      ],
+      "disciplina": "economia",
+      "duracao_segundos": 84,
+      "telas": [
+        {
+          "tipo": "aconteceu",
+          "quem": "rumo",
+          "fala": "Com menos voos, qual combustível os jatos deixaram de gastar?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Gasolina",
+            "Querosene de aviação",
+            "Diesel"
+          ],
+          "certa": 1,
+          "se_errar": "Pense no tanque de um jato.",
+          "descoberta": "A procura por combustível de aviação também caiu. A porcentagem mede o movimento de passageiros.",
+          "fatos": [
+            "voos-pandemia",
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Mapa mundial em 2020. Ícone de avião, sem foto.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ],
+            "caixa": [
+              -173,
+              -54,
+              174,
+              75
+            ]
+          },
+          "quando": "2020",
+          "manchete": "Na pandemia, o movimento de passageiros em voos caiu 66% ante o ano anterior."
+        },
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Nos Estados Unidos, qual produto rendeu mais por barril?",
+          "acao": "Dê seu palpite.",
+          "opcoes": [
+            "Gasolina",
+            "Diesel e outros combustíveis",
+            "Querosene de aviação"
+          ],
+          "certa": 0,
+          "se_errar": null,
+          "descoberta": "A gasolina ocupou quase metade da escala. O grupo do diesel inclui outros combustíveis.",
+          "fatos": [
+            "rendimento-eua",
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Barra após o palpite. Refinarias americanas em 2025.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ],
+            "depois": {
+              "acender": [
+                "US"
+              ]
+            }
+          },
+          "grafico": {
+            "tipo": "partes",
+            "titulo": "O que sai de 100 barris",
+            "unidade": "barris por 100 de entrada",
+            "ano": 2025,
+            "fato": "rendimento-eua",
+            "quando": "depois",
+            "partes": [
+              {
+                "nome": "Gasolina",
+                "valor": 45.9
+              },
+              {
+                "nome": "Diesel e outros combustíveis",
+                "valor": 30
+              },
+              {
+                "nome": "Querosene de aviação",
+                "valor": 11
+              },
+              {
+                "nome": "Até completar a escala",
+                "diferenca": true
+              }
+            ],
+            "nota": "A faixa listrada completa a escala de entrada. O volume total de saída pode ultrapassar essa marca.",
+            "total": 100,
+            "fonte": {
+              "nome": "EIA",
+              "ano": 2025,
+              "url": "https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm",
+              "lido_em": "2026-12-20",
+              "detalhe": "U.S. Refinery Yield"
+            }
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Quais produtos entram na faixa de 30 barris?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Só diesel",
+            "Diesel e outros combustíveis",
+            "Só óleo de aquecimento"
+          ],
+          "certa": 1,
+          "se_errar": "Leia também a legenda do grupo.",
+          "descoberta": "Somar o diesel a outros combustíveis impede saber quantos barris foram só de diesel.",
+          "fatos": [
+            "rendimento-eua",
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "A mesma barra americana de 2025, agora antes da escolha.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ]
+          },
+          "grafico": {
+            "tipo": "partes",
+            "titulo": "O que sai de 100 barris",
+            "unidade": "barris por 100 de entrada",
+            "ano": 2025,
+            "fato": "rendimento-eua",
+            "quando": "antes",
+            "partes": [
+              {
+                "nome": "Gasolina",
+                "valor": 45.9
+              },
+              {
+                "nome": "Diesel e outros combustíveis",
+                "valor": 30
+              },
+              {
+                "nome": "Querosene de aviação",
+                "valor": 11
+              },
+              {
+                "nome": "Até completar a escala",
+                "diferenca": true
+              }
+            ],
+            "nota": "A faixa listrada completa a escala de entrada. O volume total de saída pode ultrapassar essa marca.",
+            "total": 100,
+            "fonte": {
+              "nome": "EIA",
+              "ano": 2025,
+              "url": "https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm",
+              "lido_em": "2026-12-20",
+              "detalhe": "U.S. Refinery Yield"
+            }
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Compare o querosene de aviação por 100 barris de entrada nos Estados Unidos.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Para a mesma medida de entrada, saiu mais querosene em 2025. A tabela mostra a diferença, sem isolar a causa.",
+          "fatos": [
+            "rendimento-eua"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Estados Unidos, 2020 e 2025. Abas lado a lado.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ],
+            "estados": [
+              {
+                "rotulo": "2020",
+                "texto": "Cerca de 7 barris.",
+                "acender": [
+                  "US"
+                ]
+              },
+              {
+                "rotulo": "2025",
+                "texto": "11 barris.",
+                "acender": [
+                  "US"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Qual ano rendeu menos querosene pela mesma entrada?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "2020",
+            "2025"
+          ],
+          "certa": 0,
+          "se_errar": "Qual aba mostrou menos barris?",
+          "descoberta": "A parcela variou. A comparação sozinha não revela a causa.",
+          "fatos": [
+            "rendimento-eua"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Estados Unidos, 2020 e 2025. Dois recipientes graduados.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ]
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "O óleo mais pesado dá mais trabalho. Compare a separação com o que vem depois.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Em 2016, a maioria das refinarias americanas era projetada para óleo de peso intermediário ou pesado.",
+          "fatos": [
+            "projeto-refinaria",
+            "oleo-e-processo",
+            "separar-bruto"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Refinaria americana. Torre e etapas adicionais em abas separadas.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ],
+            "estados": [
+              {
+                "rotulo": "Na torre",
+                "texto": "O calor separa as partes do óleo.",
+                "acender": [
+                  "US"
+                ]
+              },
+              {
+                "rotulo": "Óleo pesado",
+                "texto": "Obter produtos como gasolina exige etapas extras.",
+                "acender": [
+                  "US"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Chegou óleo pesado. O que falta depois da torre?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Guardar o óleo",
+            "Processar mais o óleo",
+            "Transportar o óleo"
+          ],
+          "certa": 1,
+          "se_errar": "Pense no que ainda falta para obter gasolina.",
+          "descoberta": "A refinaria é projetada para processar certos tipos de bruto. Trocar o óleo pode exigir etapas extras.",
+          "fatos": [
+            "projeto-refinaria",
+            "oleo-e-processo"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Desenho atual de torre de separação e equipamento adicional.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "brasil",
+      "titulo": "E no Brasil?",
+      "objetivo": "Descubra como sai petróleo do país enquanto chega combustível.",
+      "elos": [
+        5
+      ],
+      "disciplina": "geografia",
+      "duracao_segundos": 72,
+      "telas": [
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "O Brasil extraiu óleo. Qual conta mede o combustível dos jatos?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Barris de gasolina",
+            "Barris de diesel",
+            "Barris de querosene"
+          ],
+          "certa": 2,
+          "se_errar": "Escolha o produto dos aviões.",
+          "descoberta": "Em 2025, o Brasil extraiu quase quatro milhões de barris de petróleo por dia. Só parte vira combustível de aviação.",
+          "fatos": [
+            "bruto-br-2025",
+            "rendimento-eua",
+            "produtos-tanque"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Brasil em 2025. Poço e pista de pouso.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Em 2024, quem mais comprou petróleo bruto do Brasil?",
+          "acao": "Dê seu palpite.",
+          "opcoes": [
+            "Arábia Saudita",
+            "China",
+            "Estados Unidos"
+          ],
+          "certa": 1,
+          "se_errar": null,
+          "descoberta": "A China foi o principal destino. No sentido inverso, a Arábia Saudita foi quem mais vendeu bruto ao Brasil.",
+          "fatos": [
+            "br-origem",
+            "brasil-petroleo-china",
+            "brasil-exporta-bruto",
+            "brasil-importa-bruto"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Mapa de 2024. Revelar o destino depois do palpite.",
+            "foco": [
+              "BR",
+              "CN",
+              "US",
+              "SA"
+            ],
+            "nomes": [
+              "BR",
+              "CN",
+              "US",
+              "SA"
+            ],
+            "acender": [
+              "BR"
+            ],
+            "depois": {
+              "acender": [
+                "CN"
+              ]
+            }
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Nas abas do Brasil em 2024, veja qual combustível sobrou depois do uso no país.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Compare cada combustível com o seu próprio uso.",
+          "fatos": [
+            "ben-gasolina-producao",
+            "ben-gasolina-consumo",
+            "ben-querosene-producao",
+            "ben-querosene-consumo"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Brasil em 2024. Saldo de cada combustível nas abas.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "estados": [
+              {
+                "rotulo": "Gasolina de carro",
+                "texto": "O uso passou da produção.",
+                "acender": [
+                  "BR"
+                ]
+              },
+              {
+                "rotulo": "Querosene de aviação",
+                "texto": "O uso ficou abaixo da produção.",
+                "acender": [
+                  "BR"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Qual combustível teve produção menor que o uso?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Querosene de aviação",
+            "Gasolina de carro"
+          ],
+          "certa": 1,
+          "se_errar": "Em qual aba o uso passou da produção?",
+          "descoberta": "O consumo de gasolina superou a produção. Já o querosene ficou acima do uso.",
+          "fatos": [
+            "ben-gasolina-producao",
+            "ben-gasolina-consumo",
+            "ben-querosene-producao",
+            "ben-querosene-consumo"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Mapa do Brasil em 2024. Valores em milhões de litros.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Compare o diesel produzido e usado no Brasil em 2024. A conta inclui biodiesel, combustível misturado ao diesel de petróleo.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "A diferença mostra quanto faltou produzir. O total comprado fora vem de outra conta.",
+          "fatos": [
+            "ben-diesel-producao",
+            "ben-diesel-consumo",
+            "brasil-diesel-importacao-consumo",
+            "brasil-refino-diesel-demanda"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Brasil em 2024. Um volume de diesel por aba.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "estados": [
+              {
+                "rotulo": "Produção",
+                "texto": "Cerca de 58 bilhões de litros.",
+                "acender": [
+                  "BR"
+                ]
+              },
+              {
+                "rotulo": "Consumo total",
+                "texto": "Quase 69 bilhões de litros.",
+                "acender": [
+                  "BR"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Quanto do diesel usado no Brasil veio de fora?",
+          "acao": "Dê seu palpite.",
+          "opcoes": [
+            "Quase um quinto",
+            "Quase metade",
+            "Quase tudo"
+          ],
+          "certa": 0,
+          "se_errar": null,
+          "descoberta": "Em 2024, as compras externas equivaleram a cerca de 19% do uso. O Brasil vendeu bruto e comprou diesel no mesmo ano.",
+          "fatos": [
+            "brasil-diesel-importacao-consumo",
+            "brasil-refino-diesel-demanda",
+            "brasil-exporta-bruto"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Brasil, 2024. Vendas de óleo e compras de combustível.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "depois": {
+              "acender": [
+                "BR"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "cena": {
+    "objetivo": "Ajude Lia a abastecer um aeroporto enquanto a refinaria está parada.",
+    "aberturas": {
+      "A": [
+        {
+          "tipo": "fala",
+          "quem": "lia",
+          "fala": "Imagine uma tempestade. A refinaria parou, o porto está aberto e os jatos ficaram sem combustível. Só tenho petróleo bruto no cais.",
+          "acao": "Continue a conversa.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Lia precisa manter os jatos abastecidos enquanto a refinaria está parada.",
+          "fatos": [
+            "produtos-tanque"
+          ],
+          "simulacao": {
+            "premissa": "No exercício, uma tempestade fecha a refinaria de um país. O porto ainda pode receber óleo ou combustível. Há óleo guardado, mas falta querosene para os jatos."
+          },
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Desenho atual do cais com Lia e a pista ao fundo.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Eu mandaria o bruto. Qual carga libera os voos agora?",
+          "acao": "Dê seu palpite.",
+          "opcoes": [
+            "Petróleo bruto",
+            "Querosene de aviação",
+            "Diesel"
+          ],
+          "certa": 1,
+          "se_errar": null,
+          "descoberta": "O querosene pode seguir direto para o aeroporto. O petróleo do cais ainda precisa de refino.",
+          "fatos": [
+            "produtos-tanque"
+          ],
+          "simulacao": {
+            "premissa": "No exercício, uma tempestade fecha a refinaria de um país. O porto ainda pode receber óleo ou combustível. Há óleo guardado, mas falta querosene para os jatos."
+          },
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Rumo aponta para o tanque de óleo no cais atual.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "lia",
+          "fala": "Qual etapa a tempestade interrompeu entre poço e pista?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Extrair o óleo",
+            "Refinar o óleo",
+            "Receber navios"
+          ],
+          "certa": 1,
+          "se_errar": "Veja qual instalação parou.",
+          "descoberta": "O aeroporto precisa de algo que a refinaria parada não consegue entregar.",
+          "fatos": [
+            "separar-bruto",
+            "produtos-tanque"
+          ],
+          "simulacao": {
+            "premissa": "No exercício, uma tempestade fecha a refinaria de um país. O porto ainda pode receber óleo ou combustível. Há óleo guardado, mas falta querosene para os jatos."
+          },
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Desenho atual da refinaria parada vista do cais.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ]
+          }
+        }
+      ],
+      "B": []
+    },
+    "telas": [
+      {
+        "tipo": "escolha",
+        "quem": "lia",
+        "fala": "Para onde mando o bruto quando a tempestade passar?",
+        "acao": "Escolha uma resposta.",
+        "opcoes": [
+          "Para a pista",
+          "Para a refinaria",
+          "Para o posto"
+        ],
+        "certa": 1,
+        "se_errar": "Qual lugar transforma petróleo em combustível?",
+        "descoberta": "O bruto guardado pode abastecer a refinaria assim que ela reabrir.",
+        "fatos": [
+          "produtos-tanque",
+          "separar-bruto"
+        ],
+        "simulacao": {
+          "premissa": "No exercício, uma tempestade fecha a refinaria de um país. O porto ainda pode receber óleo ou combustível. Há óleo guardado, mas falta querosene para os jatos."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Cais, pista e refinaria no exercício.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            "BR"
+          ]
+        }
+      },
+      {
+        "tipo": "escolha",
+        "quem": "rumo",
+        "fala": "Sobrou óleo pesado. Qual etapa vem depois da separação?",
+        "acao": "Escolha uma resposta.",
+        "opcoes": [
+          "Processar mais o óleo",
+          "Abastecer os jatos",
+          "Encher as bombas"
+        ],
+        "certa": 0,
+        "se_errar": "Relembre a segunda aba sobre óleo pesado.",
+        "descoberta": "O óleo pesado exige mais etapas para dar produtos como gasolina.",
+        "fatos": [
+          "projeto-refinaria",
+          "oleo-e-processo",
+          "separar-bruto"
+        ],
+        "simulacao": {
+          "premissa": "No exercício, uma tempestade fecha a refinaria de um país. O porto ainda pode receber óleo ou combustível. Há óleo guardado, mas falta querosene para os jatos."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Rumo observa duas amostras no cais atual.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            "BR"
+          ]
+        }
+      },
+      {
+        "tipo": "escolha",
+        "quem": "lia",
+        "fala": "Na barra, qual produto ocupa a menor faixa colorida?",
+        "acao": "Escolha uma resposta.",
+        "opcoes": [
+          "Gasolina",
+          "Diesel e outros combustíveis",
+          "Querosene de aviação"
+        ],
+        "certa": 2,
+        "se_errar": "Compare as três faixas sem listras.",
+        "descoberta": "A faixa verde é o querosene. Só uma parte da entrada voltou como combustível de aviação.",
+        "fatos": [
+          "rendimento-eua"
+        ],
+        "simulacao": {
+          "premissa": "No exercício, uma tempestade fecha a refinaria de um país. O porto ainda pode receber óleo ou combustível. Há óleo guardado, mas falta querosene para os jatos."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Barra americana de 2025 na prancheta de Lia.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            "BR"
+          ]
+        },
+        "grafico": {
+          "tipo": "partes",
+          "titulo": "O que sai de 100 barris",
+          "unidade": "barris por 100 de entrada",
+          "ano": 2025,
+          "fato": "rendimento-eua",
+          "quando": "antes",
+          "partes": [
+            {
+              "nome": "Gasolina",
+              "valor": 45.9
+            },
+            {
+              "nome": "Diesel e outros combustíveis",
+              "valor": 30
+            },
+            {
+              "nome": "Querosene de aviação",
+              "valor": 11
+            },
+            {
+              "nome": "Até completar a escala",
+              "diferenca": true
+            }
+          ],
+          "nota": "A faixa listrada completa a escala de entrada. O volume total de saída pode ultrapassar essa marca.",
+          "total": 100,
+          "fonte": {
+            "nome": "EIA",
+            "ano": 2025,
+            "url": "https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm",
+            "lido_em": "2026-12-20",
+            "detalhe": "U.S. Refinery Yield"
+          }
+        }
+      },
+      {
+        "tipo": "escolha",
+        "quem": "rumo",
+        "fala": "Para prever os voos daqui, qual produção conta?",
+        "acao": "Escolha uma resposta.",
+        "opcoes": [
+          "A americana da pandemia",
+          "A da refinaria local",
+          "A americana mais recente"
+        ],
+        "certa": 1,
+        "se_errar": "A média da barra veio de qual país?",
+        "descoberta": "Até nos Estados Unidos a parcela mudou de um ano para outro. Lia precisa da previsão local.",
+        "fatos": [
+          "rendimento-eua",
+          "projeto-refinaria",
+          "oleo-e-processo"
+        ],
+        "simulacao": {
+          "premissa": "No exercício, uma tempestade fecha a refinaria de um país. O porto ainda pode receber óleo ou combustível. Há óleo guardado, mas falta querosene para os jatos."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Prancheta atual com a referência americana de 2025.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            "BR"
+          ]
+        }
+      },
+      {
+        "tipo": "conclusao",
+        "quem": "lia",
+        "fala": "Como fica o pedido de Lia até a refinaria reabrir?",
+        "acao": "Complete a frase.",
+        "opcoes": [
+          [
+            "querosene de aviação",
+            "petróleo bruto",
+            "gasolina"
+          ],
+          [
+            "a produção de querosene",
+            "o total de bruto"
+          ]
+        ],
+        "certa": [
+          0,
+          0
+        ],
+        "se_errar": "Separe a urgência de hoje do plano para amanhã.",
+        "descoberta": "Lia separa a compra de emergência da previsão do que poderá produzir depois.",
+        "fatos": [
+          "produtos-tanque"
+        ],
+        "simulacao": {
+          "premissa": "No exercício, uma tempestade fecha a refinaria de um país. O porto ainda pode receber óleo ou combustível. Há óleo guardado, mas falta querosene para os jatos."
+        },
+        "frase": "Hoje, pedir ___. Na reabertura, conferir ___.",
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Lia sorri ao receber a prancheta no cais atual.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            "BR"
+          ]
+        }
+      },
+      {
+        "tipo": "escolha",
+        "quem": "rumo",
+        "fala": "Qual barril da notícia ficou parado no cais?",
+        "acao": "Escolha uma resposta.",
+        "opcoes": [
+          "O de gasolina",
+          "O de petróleo bruto",
+          "O de querosene"
+        ],
+        "certa": 1,
+        "se_errar": "Qual era o óleo guardado quando a tempestade chegou?",
+        "descoberta": "A notícia acompanha o bruto. Para abastecer o avião, Lia precisou de um derivado.",
+        "fatos": [
+          "produtos-tanque"
+        ],
+        "simulacao": {
+          "premissa": "No exercício, uma tempestade fecha a refinaria de um país. O porto ainda pode receber óleo ou combustível. Há óleo guardado, mas falta querosene para os jatos."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Rumo revê o pedido no cais atual.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            "BR"
+          ]
+        }
+      },
+      {
+        "tipo": "escolha",
+        "quem": "lia",
+        "fala": "Agora falta combustível para caminhões. Qual preço acompanha esse gasto?",
+        "acao": "Escolha uma resposta.",
+        "opcoes": [
+          "O do diesel",
+          "O da gasolina",
+          "O do bruto"
+        ],
+        "certa": 0,
+        "se_errar": "Volte à bomba do caminhão.",
+        "descoberta": "O caminhão do exemplo usa diesel. A seguir, por que o preço do barril dispara ou despenca?",
+        "fatos": [
+          "produtos-tanque",
+          "diesel-caminhao"
+        ],
+        "simulacao": {
+          "premissa": "Em outro país, uma notícia fictícia só informa uma queda no preço do bruto."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Caminhão junto à bomba do posto em outro país.",
+          "foco": [
+            "BR"
+          ],
+          "nomes": [
+            "BR"
+          ],
+          "caixa": [
+            -173,
+            -54,
+            174,
+            75
+          ]
+        }
+      }
+    ]
+  }
+}
