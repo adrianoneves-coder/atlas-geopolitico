@@ -1,0 +1,823 @@
+{
+  "lido_em": "2026-12-18",
+  "lugares": [
+    {
+      "lugar": "suez",
+      "candidatas": [
+        {
+          "lugar": "suez",
+          "titulo": "ISS-46 Suez Canal, Egypt.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:ISS-46_Suez_Canal,_Egypt.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/6/6d/ISS-46_Suez_Canal%2C_Egypt.jpg",
+          "credito": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center (NASA/Tim Kopra, ISS046-E-051924)",
+          "licenca": "Domínio público (NASA)",
+          "licenca_url": "https://eol.jsc.nasa.gov/FAQ/",
+          "classe": "livre",
+          "data_foto": "2016-03-01",
+          "motivo_data": null,
+          "largura": 4928,
+          "altura": 3280,
+          "bytes": 6509223,
+          "tamanho_fonte": "Dados estruturados da ficha (data size); HEAD 429.",
+          "mostra": "Foto orbital de embarcações passando pelo Canal de Suez.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos; original não visualizado nesta tarefa.",
+          "nota": 3,
+          "motivo_nota": "Aproxima a infraestrutura em uso.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página individual aberta.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "bab-el-mandeb",
+      "candidatas": [
+        {
+          "lugar": "bab-el-mandeb",
+          "titulo": "Dust Blowing over the Red Sea",
+          "pagina": "https://science.nasa.gov/earth/earth-observatory/dust-blowing-over-the-red-sea-11621/",
+          "arquivo": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/11000/11621/aqua_red_sea_25jun03_250m.jpg",
+          "credito": "Image courtesy Jesse Allen, based on data from the MODIS Rapid Response Team at NASA GSFC",
+          "licenca": "Domínio público (NASA)",
+          "licenca_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "classe": "livre",
+          "data_foto": "2003-06-25",
+          "motivo_data": null,
+          "largura": 4894,
+          "altura": 4834,
+          "bytes": 3814862,
+          "tamanho_fonte": "Content-Length HEAD 200, imagem de alta resolução da matéria NASA.",
+          "mostra": "Mar Vermelho e Bab el-Mandeb ao sul, com poeira sobre o mar.",
+          "rotulos": "Sem texto ou rótulo geográfico visível.",
+          "motivo_rotulos": null,
+          "nota": 2,
+          "motivo_nota": "Permite relacionar a passagem ao mar.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página NASA aberta e original visualizado no navegador. A ficha do Commons https://commons.wikimedia.org/wiki/File:Bab-el-Mandeb_And_Red_Sea_NASA_photo.webp identifica Bab el-Mandeb no mesmo quadro; usamos o original de NASA.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "ormuz",
+      "candidatas": [
+        {
+          "lugar": "ormuz",
+          "titulo": "Strait of Hormuz (MODIS 2020-12-04).jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Strait_of_Hormuz_(MODIS_2020-12-04).jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Strait_of_Hormuz_%28MODIS_2020-12-04%29.jpg",
+          "credito": "MODIS Land Rapid Response Team, NASA GSFC",
+          "licenca": "Domínio público (NASA)",
+          "licenca_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "classe": "livre",
+          "data_foto": "2020-12-02",
+          "motivo_data": null,
+          "largura": 2235,
+          "altura": 1741,
+          "bytes": 361052,
+          "tamanho_fonte": "Content-Length da resposta HEAD 200",
+          "mostra": "Cor natural do estreito; Irã ao norte e península de Musandam ao sul.",
+          "rotulos": "Sem rótulos geográficos ou texto embutido visíveis no navegador.",
+          "motivo_rotulos": null,
+          "nota": 3,
+          "motivo_nota": "A abertura entre as duas margens fica legível.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página individual aberta; data de aquisição difere do nome do arquivo. Original visualizado no navegador.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "malaca",
+      "candidatas": [
+        {
+          "lugar": "malaca",
+          "titulo": "Strait of Malacca (36759635615).jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Strait_of_Malacca_(36759635615).jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/8/80/Strait_of_Malacca_%2836759635615%29.jpg",
+          "credito": "dronepicr",
+          "licenca": "CC BY 2.0",
+          "licenca_url": "https://creativecommons.org/licenses/by/2.0",
+          "classe": "livre com condição",
+          "data_foto": "2017-07-20",
+          "motivo_data": null,
+          "largura": 3372,
+          "altura": 1894,
+          "bytes": 3163340,
+          "tamanho_fonte": "Content-Length da resposta HEAD 200",
+          "mostra": "Vista aérea de Singapura e do estreito, como identificados na ficha.",
+          "rotulos": "Sem rótulos geográficos ou texto embutido visíveis no navegador.",
+          "motivo_rotulos": null,
+          "nota": 3,
+          "motivo_nota": "A perspectiva aérea aproxima a passagem e o litoral.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução. Original visualizado no navegador.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "bosforo",
+      "candidatas": [
+        {
+          "lugar": "bosforo",
+          "titulo": "Istanbul and Bosporus big.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Istanbul_and_Bosporus_big.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Istanbul_and_Bosporus_big.jpg",
+          "credito": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center (ISS008-E-21752)",
+          "licenca": "Domínio público (ficha do Commons)",
+          "licenca_url": "https://commons.wikimedia.org/wiki/File:Istanbul_and_Bosporus_big.jpg",
+          "classe": "livre",
+          "data_foto": "2004-04-16",
+          "motivo_data": null,
+          "largura": 1000,
+          "altura": 1163,
+          "bytes": 1721060,
+          "tamanho_fonte": "Content-Length da resposta HEAD 200",
+          "mostra": "Foto orbital de Istambul com as águas do estreito, o mar de Mármara e o Corno de Ouro.",
+          "rotulos": "Sem rótulos geográficos ou texto embutido visíveis no navegador.",
+          "motivo_rotulos": null,
+          "nota": 3,
+          "motivo_nota": "Urbanização e continuidade da passagem aparecem juntas.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução. Original visualizado no navegador.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "gibraltar",
+      "candidatas": [
+        {
+          "lugar": "gibraltar",
+          "titulo": "STS059-238-074 Strait of Gibraltar.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:STS059-238-074_Strait_of_Gibraltar.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/e/e8/STS059-238-074_Strait_of_Gibraltar.jpg",
+          "credito": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center (STS059-238-074)",
+          "licenca": "Domínio público (ficha do Commons)",
+          "licenca_url": "https://commons.wikimedia.org/wiki/File:STS059-238-074_Strait_of_Gibraltar.jpg",
+          "classe": "livre",
+          "data_foto": "1994-04-14",
+          "motivo_data": null,
+          "largura": 5275,
+          "altura": 5222,
+          "bytes": 13910854,
+          "tamanho_fonte": "Tamanho exato dos metadados imageinfo da ficha; HEAD retornou 429.",
+          "mostra": "Foto orbital oblíqua das montanhas costeiras do norte do Marrocos e do sul da Espanha.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos embutidos; verificação visual do original pendente.",
+          "nota": 3,
+          "motivo_nota": "Duas margens bem contextualizadas.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "panama",
+      "candidatas": [
+        {
+          "lugar": "panama",
+          "titulo": "Panama Canal Gatun Locks.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Panama_Canal_Gatun_Locks.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Panama_Canal_Gatun_Locks.jpg",
+          "credito": "Stan Shebs",
+          "licenca": "CC BY-SA 3.0",
+          "licenca_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "classe": "livre com condição",
+          "data_foto": "2000-01-02",
+          "motivo_data": null,
+          "largura": 1600,
+          "altura": 1067,
+          "bytes": 181062,
+          "tamanho_fonte": "Content-Length da resposta HEAD 200",
+          "mostra": "Fotografia das eclusas de Gatún no Canal do Panamá.",
+          "rotulos": "Sem rótulos geográficos ou texto embutido visíveis no navegador.",
+          "motivo_rotulos": null,
+          "nota": 3,
+          "motivo_nota": "Mostra a infraestrutura que permite a travessia.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução. Original visualizado no navegador.",
+          "motivo_bytes": null
+        },
+        {
+          "lugar": "panama",
+          "titulo": "Panama Canal, Agua Clara locks, Control tower (Torre de control).jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Panama_Canal,_Agua_Clara_locks,_Control_tower_(Torre_de_control).jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/0/07/Panama_Canal%2C_Agua_Clara_locks%2C_Control_tower_%28Torre_de_control%29.jpg",
+          "credito": "Dr. Thomas Liptak",
+          "licenca": "CC BY-SA 4.0",
+          "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "classe": "livre com condição",
+          "data_foto": "2025-03-19",
+          "motivo_data": null,
+          "largura": 5184,
+          "altura": 2916,
+          "bytes": 1605347,
+          "tamanho_fonte": "Tamanho exato dos metadados imageinfo da ficha; HEAD retornou 429.",
+          "mostra": "Torre de controle nas eclusas de Agua Clara.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos embutidos; verificação visual do original pendente.",
+          "nota": 2,
+          "motivo_nota": "Aproxima a operação do canal.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "boa-esperanca",
+      "candidatas": [
+        {
+          "lugar": "boa-esperanca",
+          "titulo": "Cape of Good Hope (Zaian 2008).JPG",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Cape_of_Good_Hope_(Zaian_2008).JPG",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/8/84/Cape_of_Good_Hope_%28Zaian_2008%29.JPG",
+          "credito": "Zaian (talk) at en.wikipedia",
+          "licenca": "Domínio público (ficha do Commons)",
+          "licenca_url": "https://commons.wikimedia.org/wiki/File:Cape_of_Good_Hope_(Zaian_2008).JPG",
+          "classe": "livre",
+          "data_foto": "2008-04-16",
+          "motivo_data": null,
+          "largura": 2592,
+          "altura": 1944,
+          "bytes": 2284078,
+          "tamanho_fonte": "Tamanho exato dos metadados imageinfo da ficha; HEAD retornou 429.",
+          "mostra": "Vista do cabo a partir de Cape Point.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos embutidos; verificação visual do original pendente.",
+          "nota": 3,
+          "motivo_nota": "Ângulo terrestre dá escala ao promontório.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "golfo-persico",
+      "candidatas": [
+        {
+          "lugar": "golfo-persico",
+          "titulo": "PersianGulf vue satellite du golfe persique.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:PersianGulf_vue_satellite_du_golfe_persique.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/b/be/PersianGulf_vue_satellite_du_golfe_persique.jpg",
+          "credito": "NASA image by Jeff Schmaltz, MODIS Rapid Response Team, Goddard Space Flight Center",
+          "licenca": "Domínio público (ficha do Commons)",
+          "licenca_url": "https://commons.wikimedia.org/wiki/File:PersianGulf_vue_satellite_du_golfe_persique.jpg",
+          "classe": "livre",
+          "data_foto": "2007-11-28",
+          "motivo_data": null,
+          "largura": 4000,
+          "altura": 5200,
+          "bytes": 3215987,
+          "tamanho_fonte": "Tamanho exato dos metadados imageinfo da ficha; HEAD retornou 429.",
+          "mostra": "Vista de satélite do Golfo Pérsico.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos embutidos; verificação visual do original pendente.",
+          "nota": 2,
+          "motivo_nota": "Mostra o golfo na escala da região.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "golfo-oma",
+      "candidatas": [
+        {
+          "lugar": "golfo-oma",
+          "titulo": "Complex Beauty in the Gulf of Oman",
+          "pagina": "https://science.nasa.gov/image-detail/oman-pace-20240317-lrg/",
+          "arquivo": "https://science.nasa.gov/wp-content/uploads/2023/06/oman-pace-20240317-lrg.jpg",
+          "credito": "NASA PACE / Joseph Knuble",
+          "licenca": "Domínio público (NASA)",
+          "licenca_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "classe": "livre",
+          "data_foto": null,
+          "motivo_data": "Divergência da data de aquisição entre página individual e artigo NASA.",
+          "largura": 1166,
+          "altura": 1222,
+          "bytes": 1506889,
+          "tamanho_fonte": "Content-Length da resposta HEAD 200",
+          "mostra": "Vista orbital das águas do golfo com bandas de fitoplâncton e as costas ao redor.",
+          "rotulos": "Sem rótulos geográficos ou texto embutido visíveis no navegador.",
+          "motivo_rotulos": null,
+          "nota": 2,
+          "motivo_nota": "Vista colorida da superfície e das margens; cores realçadas.",
+          "lido_em": "2026-12-18",
+          "observacao": "A matéria https://science.nasa.gov/earth/earth-observatory/complex-beauty-in-the-gulf-of-oman-152765/ informa aquisição em 17/03/2024; a página da imagem informa 17/05/2024, divergência registrada. Original visualizado no navegador.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "mar-arabico",
+      "candidatas": [
+        {
+          "lugar": "mar-arabico",
+          "titulo": "Arabian Sea - n22e70.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Arabian_Sea_-_n22e70.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Arabian_Sea_-_n22e70.jpg",
+          "credito": "Arjun Sinh Jadeja",
+          "licenca": "CC BY-SA 4.0",
+          "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "classe": "livre com condição",
+          "data_foto": "2005-08-28",
+          "motivo_data": null,
+          "largura": 683,
+          "altura": 446,
+          "bytes": 303861,
+          "tamanho_fonte": "Tamanho exato dos metadados imageinfo da ficha; HEAD retornou 429.",
+          "mostra": "Vista do mar Arábico.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos embutidos; verificação visual do original pendente.",
+          "nota": 2,
+          "motivo_nota": "Vista de perto da água; ficha pouco detalhada.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "yanbu",
+      "candidatas": [
+        {
+          "lugar": "yanbu",
+          "titulo": "Fm nasa yanbu saudi arabia - rotated.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Fm_nasa_yanbu_saudi_arabia_-_rotated.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Fm_nasa_yanbu_saudi_arabia_-_rotated.jpg",
+          "credito": "Earth Sciences and Image Analysis, NASA-Johnson Space Center",
+          "licenca": "Domínio público (ficha do Commons)",
+          "licenca_url": "https://commons.wikimedia.org/wiki/File:Fm_nasa_yanbu_saudi_arabia_-_rotated.jpg",
+          "classe": "livre",
+          "data_foto": null,
+          "motivo_data": "A ficha informa a data do envio, não da captura.",
+          "largura": 423,
+          "altura": 639,
+          "bytes": 164790,
+          "tamanho_fonte": "Tamanho exato dos metadados imageinfo da ficha; HEAD retornou 429.",
+          "mostra": "Fotografia da NASA de Yanbu al Bahr.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos embutidos; verificação visual do original pendente.",
+          "nota": 2,
+          "motivo_nota": "Vista orbital da cidade referida na missão; terminal não confirmado.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "fujairah",
+      "candidatas": [
+        {
+          "lugar": "fujairah",
+          "titulo": "Ciudad de Fuyaira, protegida por el relieve montañoso de la cordillera Hajar (cropped).jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Ciudad_de_Fuyaira,_protegida_por_el_relieve_monta%C3%B1oso_de_la_cordillera_Hajar_(cropped).jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Ciudad_de_Fuyaira%2C_protegida_por_el_relieve_monta%C3%B1oso_de_la_cordillera_Hajar_%28cropped%29.jpg",
+          "credito": "Ulises Icardi",
+          "licenca": "CC BY-SA 4.0",
+          "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "classe": "livre com condição",
+          "data_foto": "2018-12-06",
+          "motivo_data": null,
+          "largura": 3634,
+          "altura": 1827,
+          "bytes": 1516326,
+          "tamanho_fonte": "Tamanho exato dos metadados imageinfo da ficha; HEAD retornou 429.",
+          "mostra": "Cidade de Fujairah junto ao relevo montanhoso de Hajar.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos embutidos; verificação visual do original pendente.",
+          "nota": 2,
+          "motivo_nota": "Aproxima a cidade; não comprova o terminal do oleoduto.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "singapura",
+      "candidatas": [
+        {
+          "lugar": "singapura",
+          "titulo": "1 singapore city skyline dusk panorama 2011.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:1_singapore_city_skyline_dusk_panorama_2011.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/3/3e/1_singapore_city_skyline_dusk_panorama_2011.jpg",
+          "credito": "chenisyuan",
+          "licenca": "CC BY-SA 4.0",
+          "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "classe": "livre com condição",
+          "data_foto": "2011-06-03",
+          "motivo_data": null,
+          "largura": 4254,
+          "altura": 2830,
+          "bytes": 8985356,
+          "tamanho_fonte": "Tamanho exato dos metadados imageinfo da ficha; HEAD retornou 429.",
+          "mostra": "Paisagem de Boat Quay em Singapura; arranha-céus à direita pertencem ao distrito financeiro.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos embutidos; verificação visual do original pendente.",
+          "nota": 2,
+          "motivo_nota": "Vista de perto da cidade, embora não seja o porto.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução.",
+          "motivo_bytes": null
+        },
+        {
+          "lugar": "singapura",
+          "titulo": "Singapore and Malaysia at Night",
+          "pagina": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=80842&mission=ISS070&roll=E",
+          "arquivo": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/154000/154170/iss070e080842_lrg.jpg",
+          "credito": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center (ISS070-E-80842)",
+          "licenca": "Domínio público (NASA)",
+          "licenca_url": "https://eol.jsc.nasa.gov/FAQ/",
+          "classe": "livre",
+          "data_foto": "2024-01-26",
+          "motivo_data": null,
+          "largura": 3601,
+          "altura": 3001,
+          "bytes": 5743069,
+          "tamanho_fonte": "Content-Length HEAD 200, versão da NASA Earth Observatory",
+          "mostra": "Luzes da cidade e do complexo portuário a oeste da capital, na fotografia de Singapura e Malásia.",
+          "rotulos": "Sem rótulos geográficos ou texto embutido visíveis no navegador.",
+          "motivo_rotulos": null,
+          "nota": 3,
+          "motivo_nota": "Iluminação evidencia a logística portuária.",
+          "lido_em": "2026-12-18",
+          "observacao": "Ficha NASA e artigo Earth Observatory abertos; versão recortada de alta resolução. Link de descarga do artigo https://science.nasa.gov/earth/earth-observatory/singapore-and-malaysia-at-night-154170/. Original visualizado no navegador.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "canal-phillips",
+      "candidatas": [],
+      "motivo_sem_candidata": "Nenhuma fotografia específica identificada que a ficha atribua ao canal Phillips. A foto da área de Singapura não isola essa passagem."
+    },
+    {
+      "lugar": "sunda",
+      "candidatas": [
+        {
+          "lugar": "sunda",
+          "titulo": "Straat van soenda.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Straat_van_soenda.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/7/76/Straat_van_soenda.jpg",
+          "credito": "Hullie",
+          "licenca": "CC BY-SA 3.0",
+          "licenca_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "classe": "livre com condição",
+          "data_foto": "1999",
+          "motivo_data": null,
+          "largura": 1321,
+          "altura": 736,
+          "bytes": 134706,
+          "tamanho_fonte": "Tamanho exato dos metadados imageinfo da ficha; HEAD retornou 429.",
+          "mostra": "Estreito de Sunda entre Java e Sumatra.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos embutidos; verificação visual do original pendente.",
+          "nota": 2,
+          "motivo_nota": "Localiza o trecho indonésio.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "lombok",
+      "candidatas": [
+        {
+          "lugar": "lombok",
+          "titulo": "Clouds, cloudscape over Lombok Strait, Bali Sea, Gili Islands, West Nusa Tenggara, Indonesia.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Clouds,_cloudscape_over_Lombok_Strait,_Bali_Sea,_Gili_Islands,_West_Nusa_Tenggara,_Indonesia.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Clouds%2C_cloudscape_over_Lombok_Strait%2C_Bali_Sea%2C_Gili_Islands%2C_West_Nusa_Tenggara%2C_Indonesia.jpg",
+          "credito": "© Vyacheslav Argenberg / http://www.vascoplanet.com/",
+          "licenca": "CC BY 4.0",
+          "licenca_url": "https://creativecommons.org/licenses/by/4.0",
+          "classe": "livre com condição",
+          "data_foto": "2010-10-20",
+          "motivo_data": null,
+          "largura": 4032,
+          "altura": 2688,
+          "bytes": 5608943,
+          "tamanho_fonte": "Tamanho exato dos metadados imageinfo da ficha; HEAD retornou 429.",
+          "mostra": "Nuvens tropicais sobre o estreito de Lombok e as ilhas Gili.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos embutidos; verificação visual do original pendente.",
+          "nota": 2,
+          "motivo_nota": "Vista local do ambiente da passagem.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "mar-sul-china",
+      "candidatas": [
+        {
+          "lugar": "mar-sul-china",
+          "titulo": "Mar de China Meridional - BM WMS 2004.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Mar_de_China_Meridional_-_BM_WMS_2004.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Mar_de_China_Meridional_-_BM_WMS_2004.jpg",
+          "credito": "Satellite pictures, from NASA World Wind Globe, version 1.4; Serg!o",
+          "licenca": "Domínio público (ficha do Commons)",
+          "licenca_url": "https://commons.wikimedia.org/wiki/File:Mar_de_China_Meridional_-_BM_WMS_2004.jpg",
+          "classe": "livre",
+          "data_foto": null,
+          "motivo_data": "A ficha informa a data da composição; as datas de aquisição das imagens não constam.",
+          "largura": 1060,
+          "altura": 989,
+          "bytes": 257484,
+          "tamanho_fonte": "Content-Length da resposta HEAD 200",
+          "mostra": "Vista de satélite do mar do Sul da China.",
+          "rotulos": "Sem rótulos geográficos ou texto embutido visíveis no navegador.",
+          "motivo_rotulos": null,
+          "nota": 2,
+          "motivo_nota": "Ajuda a ver a extensão e as margens; escala regional.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução. Original visualizado no navegador.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "costa-china",
+      "candidatas": [],
+      "motivo_sem_candidata": "Destino amplo sem porto definido; não foi localizada foto de costa com correspondência inequívoca."
+    },
+    {
+      "lugar": "mar-vermelho",
+      "candidatas": [
+        {
+          "lugar": "mar-vermelho",
+          "titulo": "Dust Blowing over the Red Sea",
+          "pagina": "https://science.nasa.gov/earth/earth-observatory/dust-blowing-over-the-red-sea-11621/",
+          "arquivo": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/11000/11621/aqua_red_sea_25jun03_250m.jpg",
+          "credito": "Image courtesy Jesse Allen, based on data from the MODIS Rapid Response Team at NASA GSFC",
+          "licenca": "Domínio público (NASA)",
+          "licenca_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "classe": "livre",
+          "data_foto": "2003-06-25",
+          "motivo_data": null,
+          "largura": 4894,
+          "altura": 4834,
+          "bytes": 3814862,
+          "tamanho_fonte": "Content-Length HEAD 200, imagem de alta resolução da matéria NASA.",
+          "mostra": "Mar Vermelho e Bab el-Mandeb ao sul, com poeira sobre o mar.",
+          "rotulos": "Sem texto ou rótulo geográfico visível.",
+          "motivo_rotulos": null,
+          "nota": 2,
+          "motivo_nota": "Mostra o mar alongado e a abertura sul na mesma vista.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página NASA aberta e original visualizado no navegador. A ficha do Commons https://commons.wikimedia.org/wiki/File:Bab-el-Mandeb_And_Red_Sea_NASA_photo.webp identifica Bab el-Mandeb no mesmo quadro; usamos o original de NASA.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "mediterraneo",
+      "candidatas": [
+        {
+          "lugar": "mediterraneo",
+          "titulo": "ISS062-E-44814 Mediterranean Sunlight.jpeg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:ISS062-E-44814_Mediterranean_Sunlight.jpeg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/2/29/ISS062-E-44814_Mediterranean_Sunlight.jpeg",
+          "credito": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center (ISS062-E-44814)",
+          "licenca": "Domínio público (NASA)",
+          "licenca_url": "https://eol.jsc.nasa.gov/FAQ/",
+          "classe": "livre",
+          "data_foto": "2020-02-21",
+          "motivo_data": null,
+          "largura": 3712,
+          "altura": 5568,
+          "bytes": 4466050,
+          "tamanho_fonte": "Dados estruturados da ficha (data size); HEAD 429.",
+          "mostra": "Reflexo solar no Mediterrâneo destaca Córsega e Sardenha.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos; original não visualizado nesta tarefa.",
+          "nota": 3,
+          "motivo_nota": "Costa recortada e estreito entre ilhas ajudam a visualizar a passagem.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página individual aberta.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "golfo-aden",
+      "candidatas": [
+        {
+          "lugar": "golfo-aden",
+          "titulo": "STS-5 crew: eddies in the Gulf of Aden",
+          "pagina": "https://www.nasa.gov/history/40-years-ago-sts-5-columbias-first-satellite-deploy-mission/",
+          "arquivo": "https://www.nasa.gov/wp-content/uploads/2022/11/sts_5_23_gulf_of_aden_eddies_s05-42-1453.jpg",
+          "credito": "NASA, STS-5 crew (STS-5-42-1453)",
+          "licenca": "Domínio público (NASA)",
+          "licenca_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "classe": "livre",
+          "data_foto": "1982-11",
+          "motivo_data": null,
+          "largura": 985,
+          "altura": 985,
+          "bytes": 126960,
+          "tamanho_fonte": "Content-Length da resposta HEAD 200; dimensões do título da imagem aberta.",
+          "mostra": "Foto orbital da tripulação STS-5 de vórtices no golfo de Áden, entre Iêmen e Somália.",
+          "rotulos": "Sem texto ou rótulo geográfico visível.",
+          "motivo_rotulos": null,
+          "nota": 3,
+          "motivo_nota": "Horizonte e margens em perspectiva oblíqua dão sensação de viagem.",
+          "lido_em": "2026-12-18",
+          "observacao": "Artigo histórico da NASA aberto, identifica o golfo e a missão de novembro de 1982. Dia da captura não indicado. Original visualizado no navegador.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "indico",
+      "candidatas": [
+        {
+          "lugar": "indico",
+          "titulo": "Clouds, cloudscape over Lombok Strait, Bali Sea, Gili Islands, West Nusa Tenggara, Indonesia.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Clouds,_cloudscape_over_Lombok_Strait,_Bali_Sea,_Gili_Islands,_West_Nusa_Tenggara,_Indonesia.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Clouds%2C_cloudscape_over_Lombok_Strait%2C_Bali_Sea%2C_Gili_Islands%2C_West_Nusa_Tenggara%2C_Indonesia.jpg",
+          "credito": "© Vyacheslav Argenberg / http://www.vascoplanet.com/",
+          "licenca": "CC BY 4.0",
+          "licenca_url": "https://creativecommons.org/licenses/by/4.0",
+          "classe": "livre com condição",
+          "data_foto": "2010-10-20",
+          "motivo_data": null,
+          "largura": 4032,
+          "altura": 2688,
+          "bytes": 5608943,
+          "tamanho_fonte": "Tamanho exato dos metadados imageinfo da ficha; HEAD retornou 429.",
+          "mostra": "Nuvens tropicais sobre o estreito de Lombok e as ilhas Gili.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos embutidos; verificação visual do original pendente.",
+          "nota": 1,
+          "motivo_nota": "A ficha descreve a região como divisão aproximada entre Índico e Pacífico; imagem parcial de aproximação.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "atlantico",
+      "candidatas": [
+        {
+          "lugar": "atlantico",
+          "titulo": "STS059-238-074 Strait of Gibraltar.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:STS059-238-074_Strait_of_Gibraltar.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/e/e8/STS059-238-074_Strait_of_Gibraltar.jpg",
+          "credito": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center (STS059-238-074)",
+          "licenca": "Domínio público (ficha do Commons)",
+          "licenca_url": "https://commons.wikimedia.org/wiki/File:STS059-238-074_Strait_of_Gibraltar.jpg",
+          "classe": "livre",
+          "data_foto": "1994-04-14",
+          "motivo_data": null,
+          "largura": 5275,
+          "altura": 5222,
+          "bytes": 13910854,
+          "tamanho_fonte": "Tamanho exato dos metadados imageinfo da ficha; HEAD retornou 429.",
+          "mostra": "Foto orbital oblíqua das montanhas costeiras do norte do Marrocos e do sul da Espanha.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos embutidos; verificação visual do original pendente.",
+          "nota": 1,
+          "motivo_nota": "A passagem é a interface do Atlântico com o Mediterrâneo; não representa todo o oceano.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "asia",
+      "candidatas": [],
+      "motivo_sem_candidata": "Continente inteiro citado como direção/destino; imagens ortográficas encontradas sem aproximação útil. Veja Singapura e Malaca."
+    },
+    {
+      "lugar": "leste-asia",
+      "candidatas": [
+        {
+          "lugar": "leste-asia",
+          "titulo": "Taipei Night Skyline from Hongludi 20240113.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Taipei_Night_Skyline_from_Hongludi_20240113.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/6/69/Taipei_Night_Skyline_from_Hongludi_20240113.jpg",
+          "credito": "xiangyang17",
+          "licenca": "CC BY-SA 2.0",
+          "licenca_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "classe": "livre com condição",
+          "data_foto": "2024-01-13",
+          "motivo_data": null,
+          "largura": 6016,
+          "altura": 4016,
+          "bytes": 16161626,
+          "tamanho_fonte": "Tamanho exato dos metadados imageinfo da ficha; HEAD retornou 429.",
+          "mostra": "Vista noturna de Taipé a partir de Hongludi.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos embutidos; verificação visual do original pendente.",
+          "nota": 1,
+          "motivo_nota": "Exemplo urbano da região, sem representar o conjunto do leste asiático.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "europa",
+      "candidatas": [],
+      "motivo_sem_candidata": "Destino continental sem porto definido; mapas e globos não cumprem a sensação de proximidade. Veja a imagem do Mediterrâneo."
+    },
+    {
+      "lugar": "africa",
+      "candidatas": [
+        {
+          "lugar": "africa",
+          "titulo": "Africa satellite orthographic.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Africa_satellite_orthographic.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/2/21/Africa_satellite_orthographic.jpg",
+          "credito": "NASA",
+          "licenca": "Domínio público (ficha do Commons)",
+          "licenca_url": "https://commons.wikimedia.org/wiki/File:Africa_satellite_orthographic.jpg",
+          "classe": "livre",
+          "data_foto": null,
+          "motivo_data": "A ficha não informa data de captura inequívoca.",
+          "largura": 1624,
+          "altura": 1824,
+          "bytes": 547913,
+          "tamanho_fonte": "Content-Length da resposta HEAD 200",
+          "mostra": "Composição de fotografia de satélite da África em projeção ortográfica.",
+          "rotulos": "Sem rótulos geográficos ou texto embutido visíveis no navegador.",
+          "motivo_rotulos": null,
+          "nota": 1,
+          "motivo_nota": "Contexto do continente, sem aproximação do cais.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução. Original visualizado no navegador.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    },
+    {
+      "lugar": "sul-africa",
+      "candidatas": [
+        {
+          "lugar": "sul-africa",
+          "titulo": "Composite satellite image of South Africa ,Eswatini and Lesotho.jpg",
+          "pagina": "https://commons.wikimedia.org/wiki/File:Composite_satellite_image_of_South_Africa_,Eswatini_and_Lesotho.jpg",
+          "arquivo": "https://upload.wikimedia.org/wikipedia/commons/4/41/Composite_satellite_image_of_South_Africa_%2CEswatini_and_Lesotho.jpg",
+          "credito": "Jacques Descloitres, MODIS Rapid Response Team,NASA/GSFC",
+          "licenca": "Domínio público (ficha do Commons)",
+          "licenca_url": "https://commons.wikimedia.org/wiki/File:Composite_satellite_image_of_South_Africa_,Eswatini_and_Lesotho.jpg",
+          "classe": "livre",
+          "data_foto": "2002-11",
+          "motivo_data": null,
+          "largura": 6533,
+          "altura": 5760,
+          "bytes": 5527603,
+          "tamanho_fonte": "Tamanho exato dos metadados imageinfo da ficha; HEAD retornou 429.",
+          "mostra": "Composição de satélite da África do Sul, Eswatini e Lesoto.",
+          "rotulos": null,
+          "motivo_rotulos": "A ficha não indica rótulos embutidos; verificação visual do original pendente.",
+          "nota": 1,
+          "motivo_nota": "Contextualiza a região, mas em escala ampla.",
+          "lido_em": "2026-12-18",
+          "observacao": "Página da ficha e metadados imageinfo do Commons lidos nesta execução.",
+          "motivo_bytes": null
+        }
+      ],
+      "motivo_sem_candidata": null
+    }
+  ]
+}
