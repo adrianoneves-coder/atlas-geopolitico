@@ -17,6 +17,7 @@
  *   graficoTocavel(tela)         -> true para "tocar-no-mapa" que se responde num ponto do gráfico de linha
  *   resolverNome(v, dados)       -> um item de "mapa.nomes": { id, texto, lat, lng, tipo: 'pais' | 'lugar' | 'mar' | 'regiao' } ou null
  *   partes(unidade)              -> [{ id, tipo: 'licao' | 'cena', titulo, subtitulo, objetivo, telas }]
+ *   partesDaTrilha(unidade)      -> as partes que a trilha toca, na ordem: as lições e uma cena só (a primeira abertura)
  *   acharParte(unidade, id)      -> a parte pedida no endereço (l1, cena-A, cena-B, cena) ou null
  *   criarSessao(telas)           -> a fila de uma parte, com o erro voltando no fim (ver abaixo)
  *   conferirResposta(tela, resp) -> true | false
@@ -367,6 +368,12 @@
     if (!comAbertura.length && telas.length) out.push({ id: 'cena', tipo: 'cena', titulo: 'Cena', subtitulo: 'com Rumo e Lia', objetivo: objetivoDaCena, telas });
     return out;
   }
+  // a trilha (atlas/lab/trilha/) e o tocador vindo dela usam esta lista: aberturas A e B são alternativas da mesma
+  // cena, e a pessoa joga uma só, chamada apenas de "Cena"
+  function partesDaTrilha(u) {
+    const todas = partes(u), cena = todas.find(p => p.tipo === 'cena');
+    return todas.filter(p => p.tipo !== 'cena').concat(cena ? [{ ...cena, titulo: 'Cena', subtitulo: 'com Rumo e Lia' }] : []);
+  }
   function acharParte(u, id) {
     if (!ehTexto(id)) return null;
     const lista = partes(u);
@@ -385,6 +392,7 @@
    * Cada tela entra uma vez. Tela que vale ponto e foi errada volta para o fim da fila (marcada como revisão), e
    * volta de novo enquanto for errada. Palpite não conta como erro. "Acertos de primeira" contam só a primeira
    * passada de cada tela que vale ponto. */
+  const seResponde = t => ehObjeto(t) && (t.tipo === 'palpite' || VALEM_PONTO.includes(t.tipo)) && jogavel(t);
   function criarSessao(telas) {
     const fila = (ehLista(telas) ? telas : []).map((tela, i) => ({ tela, i, revisao: false }));
     const totalValendo = fila.filter(it => valePonto(it.tela)).length;
@@ -411,6 +419,8 @@
       },
       avancar() { if (pos < fila.length) pos++; return fila[pos] || null; },
       get fim() { return pos >= fila.length; },
+      // true quando não resta, depois da tela atual, outra que se responda: acertar esta fecha a parte
+      get ehUltimaResposta() { return pos < fila.length && !fila.slice(pos + 1).some(it => seResponde(it.tela)); },
       progresso() { return fila.length ? Math.min(1, pos / fila.length) : 1; },
     };
   }
@@ -726,6 +736,6 @@
     TIPOS_GRAFICO, GRAFICO_ANTES, GRAFICO_DEPOIS,
     normalizar, resolverLugar, resolverNome, ehPontoDeDesenho, temCamposDeMaquina, jogavel, valePonto, imagemDaTela, conferirResposta,
     problemasDoGrafico, graficoDaTela, graficoTocavel,
-    partes, acharParte, criarSessao, validarUnidade,
+    partes, partesDaTrilha, acharParte, criarSessao, validarUnidade,
   });
 })(typeof window !== 'undefined' ? window : globalThis);

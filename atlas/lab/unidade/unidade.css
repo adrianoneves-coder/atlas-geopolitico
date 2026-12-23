@@ -434,8 +434,10 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 .personagem { flex: 0 0 auto; width: 68px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .personagem img { width: 68px; height: 68px; display: block; }
 .personagem.pula { animation: pula 420ms ease-out; }
+.personagem.vibra { animation: vibra 900ms ease-out; }
 .personagem.balanca { animation: balanca 420ms ease-in-out; }
 @keyframes pula { 0%, 100% { transform: none; } 40% { transform: translateY(-12px) scale(1.06); } 70% { transform: translateY(2px); } }
+@keyframes vibra { 0%, 45%, 100% { transform: none; } 20% { transform: translateY(-16px) rotate(-6deg) scale(1.1); } 68% { transform: translateY(-12px) rotate(6deg) scale(1.08); } }
 @keyframes balanca { 0%, 100% { transform: none; } 25% { transform: rotate(-8deg); } 50% { transform: rotate(7deg); } 75% { transform: rotate(-4deg); } }
 .personagem-nome { font-size: 14px; font-weight: 700; color: var(--text-2); }
 .personagem.lia {

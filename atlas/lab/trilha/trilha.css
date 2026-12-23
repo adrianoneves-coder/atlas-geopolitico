@@ -1,0 +1,89 @@
+/* Laboratório · Trilha. Usa as cores, o topo, o painel, a base e os botões de ../unidade/unidade.css; aqui só o que é
+   da trilha. Cor escura só em fundo e em canvas (o Samsung Internet com tema escuro repinta letra, borda e sombra). */
+.versao { flex: 0 0 auto; color: var(--muted); font-size: 11px; white-space: nowrap; padding-right: 8px; }
+.topo-titulo { min-height: var(--alvo); display: flex; align-items: center; }
+
+/* ------------------------------------------------------------ cabeçalho */
+.trilha-cabeca { display: flex; align-items: center; gap: 14px; }
+.trilha-texto { flex: 1 1 auto; min-width: 0; }
+.trilha-titulo { font-size: 28px; line-height: 1.15; font-weight: 800; }
+.trilha-fala { margin-top: 8px; font-size: 16px; line-height: 1.4; }
+
+/* ------------------------------------------------------------ unidade */
+.unidade { margin-top: 20px; }
+.unidade-cabeca {
+  padding: 12px 14px;
+  background: var(--interno);
+  border-radius: var(--raio);
+  border-left: 5px solid var(--accent);
+}
+.unidade-linha { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.unidade-conta.completa { color: var(--ui-certo); }
+.unidade-titulo { font-size: 20px; line-height: 1.3; }
+.unidade-pergunta { margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--text-2); }
+.unidade.em-breve .unidade-cabeca { background: transparent; border: 2px dashed var(--contorno); }
+.unidade.em-breve .unidade-titulo { color: var(--text-2); }
+.unidade-selo { padding: 0 10px; border-radius: 999px; background: var(--interno); color: var(--text-2); }
+.tentar { margin-top: 12px; }
+
+/* ------------------------------------------------------------ caminho */
+.caminho { position: relative; margin-top: 10px; }
+.traco { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.paradas { list-style: none; padding: 0; position: relative; }
+.parada { padding-left: var(--desvio, 0px); }
+.parada-alvo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 100px;
+  padding: 10px 8px;
+  border-radius: var(--raio);
+  color: var(--text);
+  text-decoration: none;
+}
+.no { flex: 0 0 auto; position: relative; width: 64px; height: 64px; }
+.no canvas { width: 64px; height: 64px; display: block; position: relative; }
+a.parada-alvo:hover .parada-titulo { text-decoration: underline; text-underline-offset: 3px; }
+a.parada-alvo:active .no { transform: translateY(2px); }
+.parada-texto { min-width: 0; display: flex; flex-direction: column; }
+.parada-sub { font-size: 14px; color: var(--muted); }
+.parada-titulo { font-size: 17px; line-height: 1.3; font-weight: 700; }
+.parada-placar { font-size: 14px; font-weight: 600; color: var(--ui-certo); }
+.parada-agora { font-size: 14px; font-weight: 700; color: var(--accent); }
+.parada.fechada .parada-titulo { color: var(--muted); font-weight: 600; }
+/* a parada da vez pulsa: um anel que cresce e some por trás do botão */
+.parada.atual .no::before {
+  content: "";
+  position: absolute;
+  left: 4px; top: 2px;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  animation: anel 1.8s ease-out infinite;
+}
+@keyframes anel { 0% { transform: scale(1); opacity: 0.55; } 80%, 100% { transform: scale(1.5); opacity: 0; } }
+.parada.feita .no canvas { animation: marca 420ms cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes marca { from { transform: scale(0.6); } to { transform: none; } }
+
+/* ------------------------------------------------------------ base e recomeçar */
+.continuar { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60px; font-size: 19px; line-height: 1.25; text-align: center; text-decoration: none; }
+.continuar:hover { background: var(--accent-pressionado); }
+.continuar-nome { font-size: 14px; font-weight: 600; }
+.aviso { margin-top: 20px; font-size: 15px; color: var(--muted); }
+.recomecar {
+  display: block;
+  min-height: var(--alvo);
+  margin: 20px auto 8px;
+  padding: 0 16px;
+  background: transparent;
+  border: 0;
+  font-size: 15px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.recomecar:hover { color: var(--text); }
+.confirmar { color: var(--text); margin: auto auto 0; max-width: none; }
+.confirmar::backdrop { background: rgba(0, 0, 0, 0.6); }
+.confirmar p { font-size: 16px; color: var(--text-2); }

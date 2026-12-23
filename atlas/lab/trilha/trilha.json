@@ -1,0 +1,10 @@
+{
+  "id": "petroleo",
+  "titulo": "Petróleo",
+  "unidades": [
+    { "id": "petroleo-u1-fable", "titulo": "Bruto e derivado", "pronta": true },
+    { "id": "petroleo-u2-fable", "titulo": "Sobra e falta", "pronta": false },
+    { "id": "petroleo-u3-fable", "titulo": "Quem tem e quem precisa", "pronta": false },
+    { "id": "ormuz-brasil", "titulo": "O estreito de Ormuz", "pronta": false }
+  ]
+}
