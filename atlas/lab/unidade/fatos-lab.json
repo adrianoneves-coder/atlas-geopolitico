@@ -706,20 +706,21 @@
       "nota_interna": "A ferramenta devolveu os anos de 2000 a 2025; entre eles, 2005 é o mais alto. Os anos anteriores a 2000 foram lidos na primeira volta (1973: 3.244; 1977: 6.615)."
     },
     {
-      "id": "br-exportador-2006",
-      "frase": "Segundo a EIA, o Brasil é exportador líquido de petróleo bruto desde 2006: vende para fora mais do que compra.",
-      "valor": null,
-      "unidade": null,
-      "ano": "2006",
+      "id": "br-comercio-2000-2025",
+      "frase": "Pela série da ANP, em 2000 o Brasil importou 23,1 milhões de metros cúbicos de petróleo e exportou 1,1 milhão: cerca de 21 vezes mais. As exportações passaram as importações pela primeira vez na série em 2006 (21,4 contra 20,9 milhões de metros cúbicos), ficaram abaixo delas de novo em 2007 e em 2013 e, desde 2014, são maiores todo ano. Em 2025, o país exportou 111,6 milhões de metros cúbicos e importou 14,3 milhões.",
+      "valor": 21,
+      "unidade": "vezes: o volume de petróleo importado em 2000 dividido pelo exportado",
+      "ano": "2000-2025",
       "fonte": {
-        "nome": "EIA — Country Analysis Brief: Brazil (4 dez. 2023)",
-        "url": "https://www.eia.gov/international/content/analysis/countries_long/Brazil/",
-        "tipo": "governo estrangeiro",
+        "nome": "ANP — Importações e exportações de petróleo, 2000-2026 (dados abertos)",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/ie/petroleo/importacoes-exportacoes-petroleo-2000-2025.csv",
+        "tipo": "oficial",
         "lido_em": "2026-12-23",
-        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
-        "trecho": "Brazil has been a crude oil net exporter since 2006."
+        "como_li": "arquivo CSV lido em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador e sem baixar, em cinco pedidos; a ferramenta devolveu as 624 linhas de 2000 a 2025 (um volume de exportação e um de importação por mês) e a soma de cada ano foi feita por script. A unidade (metros cúbicos) está no nome do arquivo na página de dados abertos da ANP, lida do mesmo jeito: https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/importacoes-e-exportacoes",
+        "trecho": "ANO;MÊS;PRODUTO;OPERAÇÃO COMERCIAL;IMPORTADO / EXPORTADO;DISPÊNDIO / RECEITA […] 2000;DEZ;PETRÓLEO;EXPORTAÇÃO;419950,4202;59930153 […] 2000;AGO;PETRÓLEO;IMPORTAÇÃO;2753271,691;519766652 […] 2025;MAI;PETRÓLEO;EXPORTAÇÃO;10769605,5 […] 2025;AGO;PETRÓLEO;IMPORTAÇÃO;1600634,996 […] Na página: \"Importações e exportações de petróleo (metros cúbicos) 2000-2026 (atualizado em 27/11/2026)\""
       },
-      "obs": "A EIA é a agência de estatísticas de energia do governo dos Estados Unidos. A página não diz quanto o Brasil comprava a mais antes de 2006."
+      "obs": "Conta feita na série mensal da ANP, a agência do petróleo do Brasil, somando os doze meses de cada ano, em milhões de metros cúbicos (exportou e importou): 2000, 1,08 e 23,10 (23,10 dividido por 1,08 dá 21,3); 2005, 15,93 e 21,97; 2006, 21,36 e 20,91; 2007, 24,45 e 25,38; 2008, 25,14 e 23,72; 2012, 31,88 e 18,12; 2013, 22,10 e 23,50; 2014, 30,11 e 22,92; 2025, 111,58 e 14,29. As importações foram maiores de 2000 a 2005, em 2007 e em 2013. O saldo de 2025, de 97,29 milhões de metros cúbicos, dá 1,68 milhão de barris por dia (um barril tem 0,159 metro cúbico; ano de 365 dias), o mesmo 1,7 milhão do comunicado da ANP sobre 2025. A proporção em barris é a mesma que em metros cúbicos.",
+      "nota_interna": "Fato calculado na terceira volta da A-111, no lugar de br-exportador-2006 (frase da EIA \"Brazil has been a crude oil net exporter since 2006\", https://www.eia.gov/international/content/analysis/countries_long/Brazil/), que a série da ANP contradiz em 2007 e em 2013. A soma bate com a tabela da revisão por outro modelo, que leu o mesmo arquivo com curl. O arquivo traz 2026 incompleto (sem novembro e dezembro), que não entrou. O metadado do conjunto é um PDF e não foi aberto: a fonte primária dos volumes (provavelmente a estatística de comércio exterior do governo) não está registrada aqui."
     },
     {
       "id": "india-2023",

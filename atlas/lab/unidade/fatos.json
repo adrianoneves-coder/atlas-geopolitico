@@ -1318,17 +1318,17 @@
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
-      "id": "br-exportador-2006",
-      "frase": "Segundo a EIA, o Brasil é exportador líquido de petróleo bruto desde 2006: vende para fora mais do que compra.",
-      "valor": null,
-      "unidade": null,
-      "ano": "2006",
+      "id": "br-comercio-2000-2025",
+      "frase": "Pela série da ANP, em 2000 o Brasil importou 23,1 milhões de metros cúbicos de petróleo e exportou 1,1 milhão: cerca de 21 vezes mais. As exportações passaram as importações pela primeira vez na série em 2006 (21,4 contra 20,9 milhões de metros cúbicos), ficaram abaixo delas de novo em 2007 e em 2013 e, desde 2014, são maiores todo ano. Em 2025, o país exportou 111,6 milhões de metros cúbicos e importou 14,3 milhões.",
+      "valor": 21,
+      "unidade": "vezes: o volume de petróleo importado em 2000 dividido pelo exportado",
+      "ano": "2000-2025",
       "fonte": {
-        "nome": "EIA — Country Analysis Brief: Brazil (4 dez. 2023)",
-        "url": "https://www.eia.gov/international/content/analysis/countries_long/Brazil/",
+        "nome": "ANP — Importações e exportações de petróleo, 2000-2026 (dados abertos)",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/ie/petroleo/importacoes-exportacoes-petroleo-2000-2025.csv",
         "lido_em": "2026-12-23"
       },
-      "obs": "A EIA é a agência de estatísticas de energia do governo dos Estados Unidos. A página não diz quanto o Brasil comprava a mais antes de 2006.",
+      "obs": "Conta feita na série mensal da ANP, a agência do petróleo do Brasil, somando os doze meses de cada ano, em milhões de metros cúbicos (exportou e importou): 2000, 1,08 e 23,10 (23,10 dividido por 1,08 dá 21,3); 2005, 15,93 e 21,97; 2006, 21,36 e 20,91; 2007, 24,45 e 25,38; 2008, 25,14 e 23,72; 2012, 31,88 e 18,12; 2013, 22,10 e 23,50; 2014, 30,11 e 22,92; 2025, 111,58 e 14,29. As importações foram maiores de 2000 a 2005, em 2007 e em 2013. O saldo de 2025, de 97,29 milhões de metros cúbicos, dá 1,68 milhão de barris por dia (um barril tem 0,159 metro cúbico; ano de 365 dias), o mesmo 1,7 milhão do comunicado da ANP sobre 2025. A proporção em barris é a mesma que em metros cúbicos.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
