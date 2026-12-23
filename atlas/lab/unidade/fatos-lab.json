@@ -1,5 +1,5 @@
 {
-  "_nota": "Fatos que o laboratório usa e que ainda não estão nos arquivos que gerar-dados.mjs lê (C-34 e C-41). gerar-dados.mjs lê este arquivo por último. Os cinco primeiros foram levantados pelo Codex na C-49 e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Os de 2026-12-22 entraram na A-109 (unidade 1 completa), cada um com a fonte aberta no navegador: seis da C-49 (luz-drake, oleo-e-processo, projeto-refinaria, br-origem, ben-diesel-producao e ben-gasolina-producao), dois da C-43 (brasil-exporta-bruto e brasil-importa-bruto) e dois levantados na própria A-109 (querosene-pandemia-2020, no lugar de voos-pandemia, da IEA, cuja página não abriu no navegador, e refino-br-2025, da mesma página de bruto-br-2025), reconferidos na fonte pelo Codex em 2026-12-23, conforme informado pela orquestradora. O de 2026-12-23 (refinarias-ajuste-2020) entrou na A-112: a página foi aberta no navegador pela orquestradora, que passou o resumo e o trecho; quem escreveu o registro não abriu a página. Na frase de luz-drake saiu, a pedido da revisão da A-112, o ano de invenção do automóvel que a página da EIA dá. Quando um arquivo do Codex com o mesmo fato entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro.",
+  "_nota": "Fatos que o laboratório usa e que ainda não estão nos arquivos que gerar-dados.mjs lê (C-34 e C-41). gerar-dados.mjs lê este arquivo por último. Os cinco primeiros foram levantados pelo Codex na C-49 e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Os de 2026-12-22 entraram na A-109 (unidade 1 completa), cada um com a fonte aberta no navegador: seis da C-49 (luz-drake, oleo-e-processo, projeto-refinaria, br-origem, ben-diesel-producao e ben-gasolina-producao), dois da C-43 (brasil-exporta-bruto e brasil-importa-bruto) e dois levantados na própria A-109 (querosene-pandemia-2020, no lugar de voos-pandemia, da IEA, cuja página não abriu no navegador, e refino-br-2025, da mesma página de bruto-br-2025), reconferidos na fonte pelo Codex em 2026-12-23, conforme informado pela orquestradora. O de 2026-12-23 (refinarias-ajuste-2020) entrou na A-112: a página foi aberta no navegador pela orquestradora, que passou o resumo e o trecho; quem escreveu o registro não abriu a página. Na frase de luz-drake saiu, a pedido da revisão da A-112, o ano de invenção do automóvel que a página da EIA dá. Quando um arquivo do Codex com o mesmo fato entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro. Os de 2026-12-23 marcados com como_li \"ferramenta de leitura de páginas (WebFetch)\" entraram na A-111 (unidade 3): nove com o identificador da C-51 (reserva-viavel, reservas-dez, lider-producao, china-compra, eua-extracao, eua-compras, xisto-eua, sob-o-sal e br-pre-sal), com a frase reescrita e a fonte lida de novo, e os outros levantados na própria A-111. Nas observações de projeto-refinaria e de luz-drake, fatos da unidade 1, a menção ao extrato virou \"Ver também\", porque a observação aparece na folha \"Fonte\". Foram lidos sem navegador; o campo nota_interna, que o gerador não copia, diz o que ficou por conferir.",
   "fatos": [
     {
       "id": "barril-litros",
@@ -95,7 +95,8 @@
         "como_li": "página aberta",
         "trecho": "Edwin Drake dug the first U.S. crude oil well in Pennsylvania in 1859 and distilled the oil to produce kerosene for lighting. […] Drake had no use for them, so he discarded them. It wasn't until 1892, when the automobile was invented, that gasoline was recognized as a valuable fuel."
       },
-      "obs": "Episódio de história. O extrato da unidade 1 (nota de leitura) cita The Prize, Daniel Yergin (1991), pp. 10 e 26. É o primeiro poço dos Estados Unidos, não do mundo."
+      "obs": "Episódio de história. Ver também: The Prize, de Daniel Yergin (1991), pp. 10 e 26. É o primeiro poço dos Estados Unidos, não do mundo.",
+      "nota_interna": "A-111: saiu da observação, que aparece na folha \"Fonte\", a frase \"O extrato da unidade 1 (nota de leitura) cita The Prize, Daniel Yergin (1991), pp. 10 e 26.\""
     },
     {
       "id": "querosene-pandemia-2020",
@@ -159,7 +160,8 @@
         "como_li": "página aberta",
         "trecho": "In 2015, more than 70% of the crude oil produced in the Lower 48 states was light oil […]. At the same time, 90% of imported crude oil was heavier […]. Most U.S. refineries are designed to run medium to heavy crude oil. However, technical options are available for shifts in input streams to process additional light crude oil."
       },
-      "obs": "O extrato da unidade 1 (nota de leitura) cita The New Map, Daniel Yergin (2020), pp. 59–60: a refinaria é projetada para certos tipos de petróleo bruto. A página diz que há como adaptar as refinarias para processar mais petróleo bruto leve."
+      "obs": "Ver também: The New Map, de Daniel Yergin (2020), pp. 59–60, sobre a refinaria ser projetada para certos tipos de petróleo bruto. A página diz que há como adaptar as refinarias para processar mais petróleo bruto leve.",
+      "nota_interna": "A-111: saiu da observação, que aparece na folha \"Fonte\", a frase \"O extrato da unidade 1 (nota de leitura) cita The New Map, Daniel Yergin (2020), pp. 59–60: a refinaria é projetada para certos tipos de petróleo bruto.\""
     },
     {
       "id": "br-origem",
@@ -256,6 +258,534 @@
         "trecho": "Tabela 2.23 – Gasolina […] PRODUÇÃO […] 31.949 […] Inclui gasolina de aviação"
       },
       "obs": "Lido na tabela 2.23, que inclui a gasolina de aviação. O arquivo da C-49 traz 31.902 mil m³ (só gasolina automotiva), do anexo X, que a A-109 não abriu."
+    },
+    {
+      "id": "reserva-viavel",
+      "frase": "Reserva provada é o volume de petróleo que os dados de geologia e de engenharia mostram, com segurança razoável, que dá para tirar nas condições econômicas e de operação do momento. Segundo a EIA, a estimativa muda de um ano para o outro com as mudanças de preço e de custo, as descobertas novas, a produção e as técnicas novas.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2024",
+      "fonte": {
+        "nome": "EIA — U.S. Crude Oil and Natural Gas Proved Reserves, Year-end 2024",
+        "url": "https://www.eia.gov/naturalgas/crudeoilreserves/",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "Proved reserves are estimated volumes of hydrocarbon resources that analysis of geologic and engineering data demonstrates with reasonable certainty are recoverable under existing economic and operating conditions. […] Reserves estimates change from year to year because of: Price and cost changes; New discoveries; Thorough appraisals of existing fields; Existing reserves production; New and improved techniques and technologies"
+      },
+      "obs": "Definição usada pela EIA, a agência de estatísticas de energia do governo dos Estados Unidos, no relatório das reservas do país no fim de 2024. Sem volume.",
+      "nota_interna": "Mesmo id da C-51. A frase ganhou a lista de motivos de mudança da estimativa, da mesma página."
+    },
+    {
+      "id": "reservas-dez",
+      "frase": "Em 2025, os dez países com mais reservas provadas de petróleo eram, em ordem: Venezuela (cerca de 303 bilhões de barris), Arábia Saudita, Irã, Canadá, Iraque, Emirados Árabes Unidos, Rússia, Kuwait, Líbia e Estados Unidos.",
+      "valor": 303,
+      "unidade": "bilhões de barris na Venezuela",
+      "ano": "2025",
+      "fonte": {
+        "nome": "ANP — Anuário Estatístico 2026, tabela 1.1 (dados abertos)",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/anuario-estatistico-2026/secao-1/anuario-2026-dados_abertos-tabela1-1.csv",
+        "tipo": "oficial",
+        "lido_em": "2026-12-23",
+        "como_li": "arquivo CSV lido em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador e sem baixar; na segunda volta, a ferramenta devolveu o cabeçalho e as 64 linhas de 2025",
+        "trecho": "BLOCO;REGIÃO GEOGRÁFICA;PAÍS;RESERVAS PROVADAS DE PETRÓLEO;ANO […] Venezuela 303,433 · Arábia Saudita 267,17 · Irã 208,6 · Canadá 201,277 · Iraque 145,02 · Emirados Árabes Unidos 113 · Rússia 107,799 · Coveite 101,5 · Líbia 48,36 · Estados Unidos 44,733 […] Brasil 17,846"
+      },
+      "obs": "Na tabela, em bilhões de barris: Venezuela 303,433; Arábia Saudita 267,17; Irã 208,6; Canadá 201,277; Iraque 145,02; Emirados Árabes Unidos 113; Rússia 107,799; Kuwait 101,5; Líbia 48,36; Estados Unidos 44,733. Conta mostrada: os cinco países em volta do Golfo Pérsico (Arábia Saudita, Irã, Iraque, Emirados Árabes Unidos e Kuwait) somam 835,29, e os dez somam 1.540,892. O Brasil vem depois dos dez, com 17,846. A tabela escreve Coveite para o Kuwait e não traz o total do mundo.",
+      "nota_interna": "Mesmo id da C-51, que traz valor 303,433; aqui o valor é o número arredondado que vai no mapa. A unidade (bilhões de barris) e a origem dos dados (Eni, World Energy Review 2026) estão nos metadados da tabela, em PDF, que a A-111 não abriu: https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/anuario-estatistico-2026/secao-1/anuario-abertos-metadados-tabela1-1.pdf. O CSV não traz unidade nem fonte; a unidade bate com os 303 bilhões de barris que a EIA dá para a Venezuela em 2023."
+    },
+    {
+      "id": "lider-producao",
+      "frase": "Em 2025, os Estados Unidos foram o país que mais produziu petróleo bruto no mundo: 13,6 milhões de barris por dia, à frente da Rússia e da Arábia Saudita. Estão em primeiro lugar desde 2018, quando passaram a Rússia.",
+      "valor": 13.6,
+      "unidade": "milhões de barris por dia em 2025",
+      "ano": "2018-2025",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 9 jul. 2026",
+        "url": "https://www.eia.gov/TodayinEnergy/detail.php?id=67844",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "The United States remained the world’s largest crude oil producer in 2025 […] averaged a record-high 13.6 million barrels per day […] extending a streak that began in 2018 when the United States overtook Russia to become the world’s leading producer."
+      },
+      "obs": "A conta inclui o condensado, um líquido leve que sai junto com o petróleo nos campos. A EIA é a agência de estatísticas de energia do governo dos Estados Unidos.",
+      "nota_interna": "Mesmo id da C-51."
+    },
+    {
+      "id": "china-compra",
+      "frase": "Em 2025, a China, o país que mais importa petróleo bruto no mundo, comprou de fora 11,6 milhões de barris por dia, o maior volume anual do país. Segundo a EIA, ela ampliava os estoques estratégicos numa época em que o preço do petróleo bruto era o menor desde 2020. No segundo trimestre de 2026, comprou menos, depois que o preço subiu com a interrupção dos fluxos pelo estreito de Ormuz.",
+      "valor": 11.6,
+      "unidade": "milhões de barris por dia",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 31 jul. 2026",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=67905",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "China imported an annual record of 11.6 million b/d of crude oil in 2025, […] expanding its strategic oil stocks at a time when crude oil prices were the lowest since 2020. […] China, the world’s largest importer of crude oil, imported less crude oil in the second quarter of 2026 (2Q26) […] following higher crude oil prices that resulted from disrupted flows through the Strait of Hormuz."
+      },
+      "obs": "Volume comprado de fora; não é o consumo nem a produção do país. A ligação entre o recorde, os estoques e o preço é a que a EIA, a agência de estatísticas de energia do governo dos Estados Unidos, faz.",
+      "nota_interna": "Mesmo id da C-51. Relido na segunda volta da A-111. A revisão leu na mesma página 8,1 milhões de barris por dia no segundo trimestre de 2026; a ferramenta não devolveu esse número nesta leitura, e ele não entrou na frase."
+    },
+    {
+      "id": "eua-extracao",
+      "frase": "A produção de petróleo bruto dos Estados Unidos foi de 9.208 mil barris por dia em 1973 e de 5.822 mil em 2000.",
+      "valor": 5822,
+      "unidade": "mil barris por dia em 2000",
+      "ano": "1973-2000",
+      "fonte": {
+        "nome": "EIA — U.S. Field Production of Crude Oil (série anual)",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRFPUS2",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "tabela lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; os valores são os que a ferramenta devolveu",
+        "trecho": "1973: 9,208 […] 2000: 5,822"
+      },
+      "obs": "Série anual da EIA, média de cada ano, divulgada em 30 de novembro de 2026.",
+      "nota_interna": "Mesmo id da C-51."
+    },
+    {
+      "id": "eua-compras",
+      "frase": "Os Estados Unidos importaram 3.244 mil barris de petróleo bruto por dia em 1973 e 9.071 mil em 2000.",
+      "valor": 9071,
+      "unidade": "mil barris por dia em 2000",
+      "ano": "1973-2000",
+      "fonte": {
+        "nome": "EIA — U.S. Imports of Crude Oil (série anual)",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRIMUS2",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "tabela lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; os valores são os que a ferramenta devolveu",
+        "trecho": "1973: 3,244 […] 2000: 9,071"
+      },
+      "obs": "Série anual da EIA, média de cada ano, divulgada em 30 de novembro de 2026.",
+      "nota_interna": "Mesmo id da C-51."
+    },
+    {
+      "id": "xisto-eua",
+      "frase": "A produção de petróleo bruto dos Estados Unidos cresceu muito nos dez anos até 2018, puxada principalmente pelo petróleo de formações de rocha compacta, tirado com perfuração horizontal e fraturamento da rocha. Em 2018, chegou a 10,96 milhões de barris por dia e passou o recorde anterior, de 1970.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2018",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 9 abr. 2019",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=38992",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "U.S. crude oil production has increased significantly over the past 10 years, driven mainly by production from tight rock formations using horizontal drilling and hydraulic fracturing. […] Annual U.S. crude oil production reached a record level of 10.96 million barrels per day (b/d) in 2018"
+      },
+      "obs": "O xisto é um exemplo dessas rochas; daí o nome “petróleo de xisto”. A EIA aponta essa como a principal causa do aumento, não a única.",
+      "nota_interna": "Mesmo id da C-51. A nota de leitura cita The New Map, Daniel Yergin (2020), pp. 18–19 e 67; o livro não foi aberto."
+    },
+    {
+      "id": "sob-o-sal",
+      "frase": "Desde 2006, foram descobertas no mar do Brasil grandes reservas de petróleo debaixo de uma camada de sal, entre elas os campos de Tupi, Búzios e Sapinhoá, na Bacia de Santos.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2006",
+      "fonte": {
+        "nome": "EIA — Country Analysis Brief: Brazil (4 dez. 2023)",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/Brazil/",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "Since 2006, vast offshore oil reserves have been discovered deep beneath a layer of salt […] These oil deposits include the pre-salt fields of Tupi, Buzios, and Sapinhoá in the Santos Basin"
+      },
+      "obs": "Localização das descobertas, sem volume.",
+      "nota_interna": "Mesmo id da C-51."
+    },
+    {
+      "id": "br-pre-sal",
+      "frase": "Em 2025, a produção de petróleo do pré-sal teve média de 3 milhões de barris por dia, cerca de 80% da produção do Brasil, que foi de 3,8 milhões de barris por dia.",
+      "valor": 80,
+      "unidade": "% da produção brasileira de petróleo",
+      "ano": "2025",
+      "fonte": {
+        "nome": "ANP — Dados consolidados de 2025",
+        "url": "https://www.gov.br/anp/pt-br/canais_atendimento/imprensa/noticias-comunicados/anp-divulga-dados-consolidados-do-setor-regulado-em-2025",
+        "tipo": "oficial",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "A produção de petróleo do pré-sal teve média de 3 milhões de barris/dia no ano, cerca de 80% da produção brasileira."
+      },
+      "obs": "Comunicado da ANP, a agência do petróleo do Brasil, de 30 de junho de 2026.",
+      "nota_interna": "Mesmo id da C-51."
+    },
+    {
+      "id": "mar-tres-quartos-2025",
+      "frase": "No primeiro semestre de 2025, o mundo produziu cerca de 104,4 milhões de barris por dia de petróleo e outros líquidos. Cerca de 76% disso (79,8 milhões de barris por dia) viajou por mar.",
+      "valor": 76,
+      "unidade": "% do petróleo e dos outros líquidos do mundo que viajaram por mar",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA — World Oil Transit Chokepoints (3 mar. 2026)",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "total world petroleum and other liquids supply was about 104.4 million barrels per day (b/d) […] We estimate that about 76% of that amount (79.8 million b/d) traveled via seaborne trade."
+      },
+      "obs": "Estimativa da EIA. A conta junta o petróleo bruto, os derivados e outros combustíveis líquidos."
+    },
+    {
+      "id": "venezuela-reserva-2023",
+      "frase": "Em 2023, a Venezuela tinha as maiores reservas provadas de petróleo bruto do mundo: cerca de 303 bilhões de barris, uns 17% do total mundial. A maior parte é de petróleo extrapesado, da Faixa do Orinoco.",
+      "valor": 303,
+      "unidade": "bilhões de barris",
+      "ano": "2023",
+      "fonte": {
+        "nome": "EIA — Country Analysis Brief: Venezuela (8 fev. 2024)",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/Venezuela/",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "Venezuela had the world’s largest proven crude oil reserves in 2023 with approximately 303 billion barrels […] accounting for approximately 17% of global reserves […] Most of Venezuela’s proven oil reserves are extra-heavy crude oil from the Orinoco Belt."
+      },
+      "obs": "A EIA é a agência de estatísticas de energia do governo dos Estados Unidos."
+    },
+    {
+      "id": "venezuela-producao-2023",
+      "frase": "Em 2023, a Venezuela produziu 742 mil barris de petróleo bruto por dia, 70% a menos do que em 2013. Segundo a EIA, vários fatores prejudicaram o setor de energia do país, sobretudo a má gestão do governo, as sanções internacionais e a crise econômica; eles levaram à falta de investimento e de manutenção e à piora da infraestrutura.",
+      "valor": 742,
+      "unidade": "mil barris por dia",
+      "ano": "2023",
+      "fonte": {
+        "nome": "EIA — Country Analysis Brief: Venezuela (8 fev. 2024)",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/Venezuela/",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "Several factors have severely hampered Venezuela’s energy sector, most notably government mismanagement, international sanctions, and the country’s economic crisis. These factors led to a lack of investment and maintenance in the energy sector and a deteriorating infrastructure. As such, Venezuela’s total energy production decreased by an annual average rate of 8.2% from 2011 to 2021. […] In 2023, Venezuela produced 742,000 b/d of crude oil, a 70% cumulative decline from production levels in 2013."
+      },
+      "obs": "A EIA é a agência de estatísticas de energia do governo dos Estados Unidos. A explicação para a queda é a que ela dá.",
+      "nota_interna": "Relido na segunda volta da A-111. Da primeira frase do trecho, a ferramenta devolveu literal só até \"government mismanagement\"; o fim (\"international sanctions, and the country’s economic crisis\") é o que a revisão por outro modelo leu na página e o que o resumo da ferramenta já dizia. Conferir a frase inteira no navegador."
+    },
+    {
+      "id": "china-produz-2024",
+      "frase": "Em 2024, a China produziu mais de 4,2 milhões de barris por dia de petróleo bruto e condensado e importou 11,1 milhões de barris de petróleo bruto por dia. Naquele ano, as refinarias do país processaram 14,2 milhões de barris por dia, e a China foi o segundo país que mais consumiu petróleo e outros líquidos no mundo.",
+      "valor": 4.2,
+      "unidade": "milhões de barris por dia",
+      "ano": "2024",
+      "fonte": {
+        "nome": "EIA — Country Analysis Brief: China (19 mai. 2025)",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/China/",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "crude oil and condensates […] rose by 51,000 b/d to over 4.2 million b/d […] decreased by 1.5% in 2024 to 11.1 million barrels per day (b/d) […] domestic refineries processed only 14.2 million b/d in 2024 […] China consumed the second most petroleum and other liquids in the world in 2024."
+      },
+      "obs": "Condensado é um líquido leve que sai junto com o petróleo nos campos."
+    },
+    {
+      "id": "china-origem-2024",
+      "frase": "Em 2024, a Rússia (20%) e a Arábia Saudita (14%) foram os dois países de onde a China mais importou petróleo bruto.",
+      "valor": 20,
+      "unidade": "% do petróleo bruto importado pela China que veio da Rússia",
+      "ano": "2024",
+      "fonte": {
+        "nome": "EIA — Country Analysis Brief: China (19 mai. 2025)",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/China/",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "Russia (20%) and Saudi Arabia (14%) were the two top sources for China’s crude oil imports in 2024."
+      },
+      "obs": "Parte de cada país no volume de petróleo bruto que a China comprou de fora. Conta mostrada: 100% menos os 20% da Rússia dá 80% para todos os outros países juntos."
+    },
+    {
+      "id": "eua-importa-2025",
+      "frase": "Em 2025, os Estados Unidos importaram 6.168 mil barris de petróleo bruto por dia, cerca de 6,2 milhões.",
+      "valor": 6.2,
+      "unidade": "milhões de barris por dia",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA — U.S. Imports of Crude Oil (série anual)",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRIMUS2",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "tabela lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; os valores são os que a ferramenta devolveu",
+        "trecho": "2005: 10,126 […] 2024: 6,588 […] 2025: 6,168"
+      },
+      "obs": "Série anual da EIA, média de cada ano, divulgada em 30 de novembro de 2026. Em 2005, eram 10.126 mil barris por dia. Conta mostrada: 6.168 dividido pelos 13.662 mil barris por dia que o país produziu em 2025, pela série de produção da mesma agência, dá 0,45, quase a metade."
+    },
+    {
+      "id": "eua-exporta-2025",
+      "frase": "Em 2025, os Estados Unidos exportaram 3.961 mil barris de petróleo bruto por dia, cerca de 4 milhões. Em 2010, eram 42 mil.",
+      "valor": 4,
+      "unidade": "milhões de barris por dia",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA — U.S. Exports of Crude Oil (série anual)",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCREXUS2",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "tabela lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; os valores são os que a ferramenta devolveu",
+        "trecho": "2010: 42 […] 2015: 465 […] 2025: 3,961"
+      },
+      "obs": "Série anual da EIA, média de cada ano, divulgada em 30 de novembro de 2026."
+    },
+    {
+      "id": "eua-origem-2025",
+      "frase": "Em 2025, o Canadá forneceu 63,4% do petróleo bruto importado pelos Estados Unidos. Naquele ano, o Canadá exportou 4,3 milhões de barris de petróleo bruto por dia, e 90,1% desse volume foi para os Estados Unidos.",
+      "valor": 63.4,
+      "unidade": "% do petróleo bruto importado pelos Estados Unidos que veio do Canadá",
+      "ano": "2025",
+      "fonte": {
+        "nome": "Canada Energy Regulator — Market Snapshot, 27 mai. 2026",
+        "url": "https://www.cer-rec.gc.ca/en/data-analysis/energy-markets/market-snapshots/2026/market-snapshot-overview-of-2025-canada-us-energy-trade.html",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "In 2025, Canada exported 4.3 million barrels per day (MMb/d) of crude oil. Of this, 90.1%, or 3.9 Mb/d, went to the U.S. […] In 2025, Canada provided 63.4% of the crude oil and close to 100% of the natural gas imported by the U.S."
+      },
+      "obs": "O Canada Energy Regulator é o órgão do governo do Canadá que regula a energia. Uma página da EIA, a agência de energia dos Estados Unidos, dá 60% para 2022.",
+      "nota_interna": "A página da EIA (https://www.eia.gov/energyexplained/oil-and-petroleum-products/imports-and-exports.php, lida em 2026-12-23) dá Canadá 60%, México 10% e Arábia Saudita 7% em 2022."
+    },
+    {
+      "id": "eua-compras-1977",
+      "frase": "Os Estados Unidos importaram 3.244 mil barris de petróleo bruto por dia em 1973 e 6.615 mil em 1977, cerca de 6,6 milhões.",
+      "valor": 6.6,
+      "unidade": "milhões de barris por dia em 1977",
+      "ano": "1973-1977",
+      "fonte": {
+        "nome": "EIA — U.S. Imports of Crude Oil (série anual)",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRIMUS2",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "tabela lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; os valores são os que a ferramenta devolveu",
+        "trecho": "1973: 3,244 […] 1977: 6,615"
+      },
+      "obs": "Série anual da EIA, média de cada ano. Conta mostrada: 6.615 dividido por 3.244 dá 2,04, pouco mais que o dobro."
+    },
+    {
+      "id": "eua-producao-1970-2008",
+      "frase": "A produção de petróleo bruto dos Estados Unidos foi de 9.637 mil barris por dia em 1970 e de 5.000 mil em 2008, o ano mais baixo da série entre 1970 e 2025. Em 2025, foi de 13.662 mil.",
+      "valor": 5,
+      "unidade": "milhões de barris por dia em 2008",
+      "ano": "1970-2025",
+      "fonte": {
+        "nome": "EIA — U.S. Field Production of Crude Oil (série anual)",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRFPUS2",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "tabela lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; os valores são os que a ferramenta devolveu",
+        "trecho": "1970: 9,637 […] 2008: 5,000 […] 2018: 10,972 […] 2025: 13,662"
+      },
+      "obs": "Série anual da EIA, média de cada ano, divulgada em 30 de novembro de 2026. O texto da EIA de julho de 2026 arredonda a média de 2025 para 13,6 milhões de barris por dia."
+    },
+    {
+      "id": "eua-reserva-2008-2019",
+      "frase": "As reservas provadas de petróleo bruto dos Estados Unidos eram de 19.121 milhões de barris no fim de 2008 e de 44.191 milhões no fim de 2019, cerca de 44,2 bilhões.",
+      "valor": 44.2,
+      "unidade": "bilhões de barris no fim de 2019",
+      "ano": "2008-2019",
+      "fonte": {
+        "nome": "EIA — U.S. Crude Oil Proved Reserves (série anual)",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RCRR01NUS_1&f=A",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "tabela lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; os valores são os que a ferramenta devolveu",
+        "trecho": "2008: 19,121 […] 2019: 44,191 […] 2021: 41,151"
+      },
+      "obs": "Série da EIA só de petróleo bruto, publicada até 2021 (41.151 milhões de barris). Os relatórios mais novos somam o condensado e não se comparam direto com ela."
+    },
+    {
+      "id": "japao-2022",
+      "frase": "Em 2022, o Japão dependeu de importações para 97% do petróleo que usou. Do petróleo bruto que importou naquele ano, 93% veio do Oriente Médio.",
+      "valor": 93,
+      "unidade": "% do petróleo bruto importado pelo Japão que veio do Oriente Médio",
+      "ano": "2022",
+      "fonte": {
+        "nome": "EIA — Country Analysis Brief: Japan (7 jul. 2023)",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/Japan/",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "relied on imports to meet 97% of its demand in 2022 […] The vast majority of Japan’s crude oil in 2022 came from the Middle East, accounting for 93% of imports."
+      },
+      "obs": "O ano mais recente da página é 2022."
+    },
+    {
+      "id": "saudita-exporta-2023",
+      "frase": "Em 2023, a Arábia Saudita foi o país que mais exportou petróleo bruto no mundo: 7,0 milhões de barris por dia. A Ásia recebeu 75% desse volume; China, Japão, Coreia do Sul e Índia foram os maiores compradores.",
+      "valor": 75,
+      "unidade": "% do petróleo bruto exportado pela Arábia Saudita que foi para a Ásia",
+      "ano": "2023",
+      "fonte": {
+        "nome": "EIA — Country Analysis Brief: Saudi Arabia (4 out. 2024)",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/Saudi_Arabia/",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "the world’s top crude oil exporter […] in 2023 […] Saudi Arabia exported 7.0 million b/d of crude oil in 2023 […] receiving 75% of Saudi Arabia’s total annual crude oil exports in 2023 […] China, Japan, South Korea, and India were its top crude oil importers."
+      },
+      "obs": "A EIA é a agência de estatísticas de energia do governo dos Estados Unidos."
+    },
+    {
+      "id": "embargo-1973",
+      "frase": "Durante a guerra árabe-israelense de 1973, os países árabes da Organização dos Países Exportadores de Petróleo (OPEP) impuseram um embargo de petróleo aos Estados Unidos, suspenso em março de 1974. O preço do barril primeiro dobrou e depois quadruplicou.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1973-1974",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — Oil Embargo, 1973–1974",
+        "url": "https://history.state.gov/milestones/1969-1976/oil-embargo",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "During the 1973 Arab-Israeli War, Arab members of the Organization of Petroleum Exporting Countries (OPEC) imposed an embargo against the United States […] The price of oil per barrel first doubled, then quadrupled […] The 1973 Oil Embargo acutely strained a U.S. economy that had grown increasingly dependent on foreign oil. […] to lift the embargo in March 1974"
+      },
+      "obs": "Episódio de história. O texto diz que o embargo pesou numa economia que tinha ficado cada vez mais dependente de petróleo estrangeiro. Embargo é o corte da venda."
+    },
+    {
+      "id": "pre-sal-2018",
+      "frase": "Em 2018, a produção dos campos do pré-sal passou pela primeira vez a dos outros campos do Brasil.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2018",
+      "fonte": {
+        "nome": "EIA — Country Analysis Brief: Brazil (4 dez. 2023)",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/Brazil/",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "Oil production from Brazil’s pre-salt fields exceeded that of the country’s other fields for the first time in 2018."
+      },
+      "obs": "A mesma página diz que as descobertas do pré-sal começaram em 2006."
+    },
+    {
+      "id": "eua-reserva-virada-2008",
+      "frase": "Segundo a EIA, a queda das reservas provadas de petróleo bruto dos Estados Unidos se inverteu em 2008, quando novidades na perfuração direcional e no fraturamento da rocha foram aplicadas a formações de rocha compacta com petróleo. A alta seguiu até 2015, quando o preço do petróleo e do gás caiu muito.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2008-2015",
+      "fonte": {
+        "nome": "EIA — U.S. Crude Oil and Natural Gas Proved Reserves, Year-end 2019 (11 jan. 2021)",
+        "url": "https://www.eia.gov/naturalgas/crudeoilreserves/archive/2019/",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "In 2008, the downward trend for crude oil reversed when innovations in directional drilling and hydraulic fracturing […] The upward trends continued until 2015, when the industry experienced a significant price drop for both oil and gas"
+      },
+      "obs": "Relatório anual da EIA, a agência de estatísticas de energia do governo dos Estados Unidos, sobre as reservas do país no fim de 2019.",
+      "nota_interna": "A ferramenta devolveu só o começo literal das duas frases. O resto veio resumido por ela: as técnicas foram aplicadas a formações de petróleo de rocha compacta, como o xisto de Bakken, e em 2015 as reservas foram revistas para baixo porque o preço menor deixou de sustentar os projetos. Conferir a frase inteira no navegador."
+    },
+    {
+      "id": "reservas-concentracao-2025",
+      "frase": "Na tabela de reservas provadas de petróleo do Anuário 2026 da ANP, as 64 linhas de 2025 somam 1.802,5 bilhões de barris. Os dez países com mais reserva ficam com 1.540,9 bilhões, ou 85% desse total, e todos os outros, com 15%. Os cinco países da lista que ficam em volta do Golfo Pérsico somam 46% do total. O Brasil é o 15º, com cerca de 1%, e a Índia, o 22º, com menos de 1%.",
+      "valor": 85.5,
+      "unidade": "% das reservas listadas na tabela que estão nos dez primeiros países",
+      "ano": "2025",
+      "fonte": {
+        "nome": "ANP — Anuário Estatístico 2026, tabela 1.1 (dados abertos)",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/anuario-estatistico-2026/secao-1/anuario-2026-dados_abertos-tabela1-1.csv",
+        "tipo": "oficial",
+        "lido_em": "2026-12-23",
+        "como_li": "arquivo CSV lido em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador e sem baixar; a ferramenta devolveu as 64 linhas de 2025 (58 países e seis linhas \"Outros\", uma por região) e a soma foi refeita por script",
+        "trecho": "BLOCO;REGIÃO GEOGRÁFICA;PAÍS;RESERVAS PROVADAS DE PETRÓLEO;ANO […] OPEP;Américas Central e do Sul;Venezuela;303,433;2025 […] NÃO-OPEP;América do Norte;Estados Unidos;44,733;2025 […] NÃO-OPEP;Américas Central e do Sul;Brasil;17,846;2025 […] NÃO-OPEP;Ásia-Pacífico;Índia;4,915;2025"
+      },
+      "obs": "Conta feita na tabela, em bilhões de barris. Soma das 64 linhas de 2025: 1.802,480. Dez primeiros: 1.540,892 (85,5%). Cinco em volta do Golfo Pérsico (Arábia Saudita, Irã, Iraque, Emirados Árabes Unidos e Kuwait): 835,290 (46,3%). Os outros cinco dos dez (Venezuela, Canadá, Rússia, Líbia e Estados Unidos): 705,602 (39,1%). Todos os outros: 261,588 (14,5%). Do quinto ao nono lugar (Iraque, Emirados Árabes Unidos, Rússia, Kuwait e Líbia): 515,679. Brasil: 17,846 (1,0%). Índia: 4,915 (0,3%). A tabela não traz linha de total do mundo: o total aqui é a soma do que ela lista.",
+      "nota_interna": "Fato calculado na A-111 (segunda volta). A soma e as partes batem com a conta da revisão (1.540,9 de 1.802,5). A unidade (bilhões de barris) está nos metadados em PDF, que não foram abertos; ver a nota de reservas-dez."
+    },
+    {
+      "id": "eua-compras-2008",
+      "frase": "Em 2008, os Estados Unidos importaram 9.783 mil barris de petróleo bruto por dia, cerca de 9,8 milhões. O ano mais alto da série foi 2005, com 10.126 mil; em 2025, foram 6.168 mil.",
+      "valor": 9.8,
+      "unidade": "milhões de barris por dia em 2008",
+      "ano": "2005-2025",
+      "fonte": {
+        "nome": "EIA — U.S. Imports of Crude Oil (série anual)",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRIMUS2",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "tabela lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; os valores são os que a ferramenta devolveu",
+        "trecho": "2005: 10,126 […] 2008: 9,783 […] 2025: 6,168"
+      },
+      "obs": "Série anual da EIA, média de cada ano, divulgada em 30 de novembro de 2026. Conta mostrada: 9.783 dividido pelos 3.244 mil de 1973 dá 3,02, o triplo.",
+      "nota_interna": "A ferramenta devolveu os anos de 2000 a 2025; entre eles, 2005 é o mais alto. Os anos anteriores a 2000 foram lidos na primeira volta (1973: 3.244; 1977: 6.615)."
+    },
+    {
+      "id": "br-comercio-2000-2025",
+      "frase": "Pela série da ANP, em 2000 o Brasil importou 23,1 milhões de metros cúbicos de petróleo e exportou 1,1 milhão: cerca de 21 vezes mais. As exportações passaram as importações pela primeira vez na série em 2006 (21,4 contra 20,9 milhões de metros cúbicos), ficaram abaixo delas de novo em 2007 e em 2013 e, desde 2014, são maiores todo ano. Em 2025, o país exportou 111,6 milhões de metros cúbicos e importou 14,3 milhões.",
+      "valor": 21,
+      "unidade": "vezes: o volume de petróleo importado em 2000 dividido pelo exportado",
+      "ano": "2000-2025",
+      "fonte": {
+        "nome": "ANP — Importações e exportações de petróleo, 2000-2026 (dados abertos)",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/ie/petroleo/importacoes-exportacoes-petroleo-2000-2025.csv",
+        "tipo": "oficial",
+        "lido_em": "2026-12-23",
+        "como_li": "arquivo CSV lido em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador e sem baixar, em cinco pedidos; a ferramenta devolveu as 624 linhas de 2000 a 2025 (um volume de exportação e um de importação por mês) e a soma de cada ano foi feita por script. A unidade (metros cúbicos) está no nome do arquivo na página de dados abertos da ANP, lida do mesmo jeito: https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/importacoes-e-exportacoes",
+        "trecho": "ANO;MÊS;PRODUTO;OPERAÇÃO COMERCIAL;IMPORTADO / EXPORTADO;DISPÊNDIO / RECEITA […] 2000;DEZ;PETRÓLEO;EXPORTAÇÃO;419950,4202;59930153 […] 2000;AGO;PETRÓLEO;IMPORTAÇÃO;2753271,691;519766652 […] 2025;MAI;PETRÓLEO;EXPORTAÇÃO;10769605,5 […] 2025;AGO;PETRÓLEO;IMPORTAÇÃO;1600634,996 […] Na página: \"Importações e exportações de petróleo (metros cúbicos) 2000-2026 (atualizado em 27/11/2026)\""
+      },
+      "obs": "Conta feita na série mensal da ANP, a agência do petróleo do Brasil, somando os doze meses de cada ano, em milhões de metros cúbicos (exportou e importou): 2000, 1,08 e 23,10 (23,10 dividido por 1,08 dá 21,3); 2005, 15,93 e 21,97; 2006, 21,36 e 20,91; 2007, 24,45 e 25,38; 2008, 25,14 e 23,72; 2012, 31,88 e 18,12; 2013, 22,10 e 23,50; 2014, 30,11 e 22,92; 2025, 111,58 e 14,29. As importações foram maiores de 2000 a 2005, em 2007 e em 2013. O saldo de 2025, de 97,29 milhões de metros cúbicos, dá 1,68 milhão de barris por dia (um barril tem 0,159 metro cúbico; ano de 365 dias), o mesmo 1,7 milhão do comunicado da ANP sobre 2025. A proporção em barris é a mesma que em metros cúbicos.",
+      "nota_interna": "Fato calculado na terceira volta da A-111, no lugar de br-exportador-2006 (frase da EIA \"Brazil has been a crude oil net exporter since 2006\", https://www.eia.gov/international/content/analysis/countries_long/Brazil/), que a série da ANP contradiz em 2007 e em 2013. A soma bate com a tabela da revisão por outro modelo, que leu o mesmo arquivo com curl. O arquivo traz 2026 incompleto (sem novembro e dezembro), que não entrou. O metadado do conjunto é um PDF e não foi aberto: a fonte primária dos volumes (provavelmente a estatística de comércio exterior do governo) não está registrada aqui."
+    },
+    {
+      "id": "india-2023",
+      "frase": "Em 2023, a Índia foi o terceiro país que mais consumiu petróleo e outros líquidos no mundo, atrás dos Estados Unidos e da China. Naquele ano, produziu 604 mil barris por dia de petróleo bruto e condensado e importou 4,5 milhões. A Rússia foi a maior origem, com cerca de 39%; os países do Oriente Médio somaram cerca de 45%.",
+      "valor": 4.5,
+      "unidade": "milhões de barris por dia importados",
+      "ano": "2023",
+      "fonte": {
+        "nome": "EIA — Country Analysis Brief: India (6 fev. 2025)",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/India/",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "In 2023, India was the third-highest consumer of petroleum and other liquids, behind the United States and China. […] crude oil and condensate production dropped to 604,000 b/d that year, the lowest since 1993. […] India imported 4.5 million b/d of crude oil and condensate in 2023 […] Russia was the primary source of India’s crude oil and condensate imports in 2023, accounting for about 39% of the total […] countries in the Middle East, which accounted for about 45% of total imports in 2023"
+      },
+      "obs": "Condensado é um líquido leve que sai junto com o petróleo nos campos. A EIA é a agência de estatísticas de energia do governo dos Estados Unidos."
+    },
+    {
+      "id": "pre-sal-o-que-e",
+      "frase": "O pré-sal são as rochas que ficam abaixo de uma camada de sal de até 2.000 metros de espessura, no mar, numa faixa entre o Espírito Santo e Santa Catarina. O petróleo delas está de 3 a 5 quilômetros abaixo do fundo do mar.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "SGB — Petróleo do Pré-Sal",
+        "url": "https://www.sgb.gov.br/petroleo-do-pre-sal",
+        "tipo": "oficial",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "as rochas sedimentares que existem abaixo da uma camada de sal […] com até 2.000 m de espessura […] está 3 a 5 km abaixo do fundo do mar […] entre Espírito Santo e Santa Catarina"
+      },
+      "obs": "Explicação do Serviço Geológico do Brasil, sem ano de observação. A página é de 18 de agosto de 2014."
+    },
+    {
+      "id": "pre-sal-descoberta-2006",
+      "frase": "Segundo a Petrobras, as rochas do pré-sal se formaram há mais de 100 milhões de anos, e a descoberta da camada do pré-sal foi feita em 2006. A produção no pré-sal começou em 2008, no campo de Jubarte, na Bacia de Campos. O pré-sal fica nas bacias de Santos e de Campos.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2006-2008",
+      "fonte": {
+        "nome": "Petrobras — Pré-sal",
+        "url": "https://petrobras.com.br/pre-sal",
+        "tipo": "empresa",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "O pré-sal são rochas sedimentares que foram formadas há mais de 100 milhões de anos […] a descoberta da camada do pré-sal só foi feita em 2006 […] Início da Produção no pré-sal no campo de Jubarte, localizado na Bacia de Campos. […] a Bacia de Santos e a Bacia de Campos"
+      },
+      "obs": "Página da Petrobras, a empresa que fez a descoberta. A EIA, agência de energia do governo dos Estados Unidos, também dá 2006 como o começo das descobertas.",
+      "nota_interna": "O ano de 2008 para Jubarte veio do resumo que a ferramenta fez da linha do tempo da página; o trecho literal não traz o ano junto."
+    },
+    {
+      "id": "br-saldo-2025",
+      "frase": "Em 2025, as exportações líquidas de petróleo do Brasil (as exportações menos as importações) foram de 1,7 milhão de barris por dia.",
+      "valor": 1.7,
+      "unidade": "milhão de barris por dia",
+      "ano": "2025",
+      "fonte": {
+        "nome": "ANP — Dados consolidados de 2025",
+        "url": "https://www.gov.br/anp/pt-br/canais_atendimento/imprensa/noticias-comunicados/anp-divulga-dados-consolidados-do-setor-regulado-em-2025",
+        "tipo": "oficial",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "As exportações líquidas (exportações menos importações) de petróleo alcançaram o volume de 1,7 milhão de barris/dia."
+      },
+      "obs": "Comunicado da ANP, a agência do petróleo do Brasil, de 30 de junho de 2026. Conta mostrada: 1,7 dividido pelos 3,8 milhões de barris por dia da produção do mesmo ano dá 0,45, quase a metade."
     }
   ]
 }
