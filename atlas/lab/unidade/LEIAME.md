@@ -1,6 +1,6 @@
 # Tocador de unidades: o formato do arquivo
 
-O tocador (`atlas/lab/unidade/`) lê uma unidade de `unidades/<id>.json` e toca no celular. Trocar o conteúdo não exige mexer em código. Abrir: `unidade/?u=<id>`; direto numa parte: `&parte=l1`, `&parte=cena-A`, `&parte=cena-B` ou `&parte=cena`. Sem `u`, abre a amostra (`ormuz-amostra`).
+O tocador (`atlas/lab/unidade/`) lê uma unidade de `unidades/<id>.json` e toca no celular. Trocar o conteúdo não exige mexer em código. Abrir: `unidade/?u=<id>`; direto numa parte: `&parte=l1`, `&parte=cena-A`, `&parte=cena-B` ou `&parte=cena`. Sem `u`, abre a amostra (`ormuz-amostra`). Com `&de=trilha`, o tocador veio da trilha (ver [`../trilha/LEIAME.md`](../trilha/LEIAME.md)): sair e terminar levam de volta a ela.
 
 Conferir antes de entregar: `node atlas/lab/unidade/validar-unidade.mjs atlas/lab/unidade/unidades/<id>.json` (termina com "OK: nenhum erro").
 
@@ -62,6 +62,8 @@ Toda tela precisa de `mapa.lugar` (menos a de gráfico `"antes"`, em que o mapa 
 | `animacao` | nada além do mapa. O botão de baixo dispara `mapa.depois` | não |
 | `comparar` | `mapa.estados` com dois estados; só libera "Continuar" depois de ver os dois | não |
 | `fala` | nada. Só na cena, nunca duas seguidas | não |
+
+O fim de toda parte comemora: quem fala faz a pose `comemora`, com um pulo maior (a da Lia usa a mesma expressão do acerto, `satisfeita`), ao acertar a última tela que se responde (de qualquer tipo, palpite inclusive, e também quando ela é uma revisão); a tela de fim traz o Rumo comemorando. Ao chegar à tela de fim, o tocador guarda no aparelho os acertos de primeira (formato em `../trilha/LEIAME.md`), com ou sem `&de=trilha`.
 
 Tela que conta erro e foi errada não mostra a resposta: mostra `se_errar` e volta no fim da parte. Se for errada de novo na revisão, o tocador mostra a resposta certa e segue (não há terceira vez). O placar conta só os acertos de primeira.
 
@@ -240,4 +242,6 @@ Vista de perto (altura do mapa até 17° de latitude, como as telas do Golfo) us
 
 ## Versão dos arquivos
 
-Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) está em `?v=2026-12-22a` e as páginas de `animacoes/` em `?v=2026-12-18b`.
+Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) e a trilha (`trilha/index.html`) estão em `?v=2026-12-23c`, sempre a mesma nas duas, e as páginas de `animacoes/` em `?v=2026-12-18b`.
+
+O valor é a data do dia com uma letra (`2026-12-23c`). O tocador e a trilha leem o `v` do endereço do próprio script e o repetem ao buscar os arquivos de dados (`unidades/<id>.json`, `fatos.json`, `lugares.json`, `img/creditos.json` e `trilha.json`). Por isso **mudança só de conteúdo também pede versão nova**: sem ela, o celular pode mostrar o texto velho. Basta trocar nas duas páginas; não há versão escrita dentro do JavaScript.

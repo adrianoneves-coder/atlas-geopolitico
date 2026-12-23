@@ -8,7 +8,8 @@
  * fim de cada parte traz o resumo.
  *
  * Endereço: ?u=<id da unidade> (sem u, a amostra) e &parte=l1 | cena-A | cena-B | cena para abrir direto numa parte.
- * Não guarda progresso.
+ * Ao terminar uma parte, guarda o resultado no aparelho (../trilha/progresso.js). Com &de=trilha (quem veio da trilha,
+ * atlas/lab/trilha/), sair e terminar levam de volta à trilha; sem isso, à tela inicial da unidade.
  *
  * Altura do mapa: telas que se respondem no painel (escolha, aconteceu, palpite, ordenar, conclusão) e a abertura deixam o mapa mais baixo
  * (.app[data-mapa="baixo"], no CSS); as outras, mais alto. O mapa se reenquadra quando a altura muda.
@@ -33,6 +34,10 @@
   const N = window.LabNucleo;
   const $ = id => document.getElementById(id);
   const AMOSTRA = 'ormuz-amostra';
+  // a versão vem do endereço deste script (?v=): os JSON levam a mesma, para o celular não segurar conteúdo velho
+  const V = new URL(document.currentScript.src).searchParams.get('v') || '';
+  const DA_TRILHA = new URLSearchParams(location.search).get('de') === 'trilha';
+  const TRILHA = '../trilha/';
   const POSE = p => `../../jogo/img/guia-${p}-128.png`;
   // a Lia tem expressões próprias; cada pose do tocador usa uma delas (arte em arte/, ver LEIAME.md)
   const LIA = e => `arte/lia-${e}-128.png`;
@@ -71,7 +76,8 @@
     const q = new URLSearchParams(location.search);
     uId = q.get('u') || AMOSTRA;
     if (!/^[a-z0-9-]+$/.test(uId)) { erroDeCarga(`O nome da unidade "${uId}" não é válido.`); return; }
-    const pedir = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(new Error(`${u} (${r.status})`)));
+    const abrir = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(new Error(`${u} (${r.status})`)));
+    const pedir = u => abrir(V ? `${u}?v=${encodeURIComponent(V)}` : u);
     let u, fatos, lugares;
     // as fichas das fotos são opcionais: sem elas, as telas tocam só com o mapa
     const pedidoCreditos = pedir('img/creditos.json').catch(() => null);
@@ -93,7 +99,7 @@
       paises: ehObjeto(lugares) && ehObjeto(lugares.paises) ? lugares.paises : {},
     };
     // o contorno dos países é opcional: sem ele (ou sem o script do mapa), segue sem mapa
-    const topo = await pedir('../../vendor/countries-110m.json').catch(() => null);
+    const topo = await abrir('../../vendor/countries-110m.json').catch(() => null);
     try {
       if (!topo || !window.LabMapa || !window.topojson) throw new Error('sem contorno');
       // os rótulos do mapa não cobrem o que é HTML por cima dele: selo, "Fonte", botões do comparar, rascunho
@@ -112,7 +118,8 @@
     prepararGrafico();
     prepararControles();
     addEventListener('popstate', rotear);
-    $('sair').addEventListener('click', () => ir(null));
+    $('sair').addEventListener('click', sair);
+    if (DA_TRILHA) { $('voltar-lab').href = TRILHA; $('voltar-lab').textContent = 'Trilha'; }
     prepararFolha();
     rotear();
     if (mapaOk) depoisDaPrimeiraTela(carregarDetalhe);
@@ -137,8 +144,8 @@
   function erroDeCarga(msg) {
     const c = $('conteudo');
     c.replaceChildren(el('h1', 'titulo-erro', 'Não deu para abrir'), el('p', null, msg));
-    const a = el('a', 'link', 'Abrir a unidade de amostra');
-    a.href = `?u=${AMOSTRA}`;
+    const a = el('a', 'link', DA_TRILHA ? 'Voltar à trilha' : 'Abrir a unidade de amostra');
+    a.href = DA_TRILHA ? TRILHA : `?u=${AMOSTRA}`;
     c.append(a);
   }
   // o rodapé fica fixo por cima do painel; o painel ganha embaixo a altura real dele, para a rolagem alcançar tudo
@@ -160,16 +167,27 @@
     const p = new URLSearchParams();
     p.set('u', uId);
     if (parteId) p.set('parte', parteId);
+    if (DA_TRILHA) p.set('de', 'trilha');
     return `?${p}`;
   }
+  // vindo da trilha, a parte seguinte toma o lugar desta no histórico: o "voltar" do celular leva sempre à trilha
   function ir(parteId) {
-    history.pushState(null, '', endereco(parteId));
+    history[DA_TRILHA ? 'replaceState' : 'pushState'](null, '', endereco(parteId));
     rotear(true);
   }
+  // de volta à trilha: se ela é a página anterior, volta no histórico em vez de empilhar mais uma cópia dela
+  function voltarATrilha() {
+    const trilha = new URL(TRILHA, location.href).href;
+    const anterior = document.referrer.replace(/(index\.html)?([?#].*)?$/, '');
+    if (anterior === trilha && history.length > 1) history.back();
+    else location.replace(trilha);
+  }
+  function sair() { if (DA_TRILHA) voltarATrilha(); else ir(null); }
   function rotear(focar) {
     fecharFolha(false);
     const id = new URLSearchParams(location.search).get('parte');
-    const p = id ? N.acharParte(unidade, id) : null;
+    // vindo da trilha, a parte leva o nome que tem lá (a cena é só "Cena")
+    const p = id ? (DA_TRILHA && N.partesDaTrilha(unidade).find(x => x.id === id)) || N.acharParte(unidade, id) : null;
     if (p) abrirParte(p);
     else inicio(focar === true || (focar && focar.type === 'popstate'));
   }
@@ -430,6 +448,7 @@
     alturaDoMapa('alto');
     mapaNeutro();
     window.LabSom.tocar('fim');
+    if (window.LabProgresso) window.LabProgresso.gravar(uId, parte.id, { acertos: sessao.acertosDePrimeira, total: sessao.totalValendo });
     const c = $('conteudo');
     const bloco = el('div', 'fim-bloco');
     const rumo = personagem('rumo', 'comemora');
@@ -453,15 +472,16 @@
       for (const r of resumo) ul.append(el('li', null, r));
       c.append(ul);
     }
-    const partes = N.partes(unidade);
+    const partes = DA_TRILHA ? N.partesDaTrilha(unidade) : N.partes(unidade);
     const i = partes.findIndex(p => p.id === parte.id);
     const proxima = i >= 0 ? partes[i + 1] : null;
+    const textoDeVoltar = DA_TRILHA ? 'Voltar à trilha' : 'Voltar ao começo da unidade';
     if (proxima) {
       principal(`Próxima: ${proxima.titulo}`, () => ir(proxima.id));
-      const voltar = botao('secundario', 'Voltar ao começo da unidade');
-      voltar.addEventListener('click', () => ir(null));
+      const voltar = botao('secundario', textoDeVoltar);
+      voltar.addEventListener('click', sair);
       $('rodape').append(voltar);
-    } else principal('Voltar ao começo da unidade', () => ir(null));
+    } else principal(textoDeVoltar, sair);
     encaixar();
     h.focus({ preventScroll: true });
   }
@@ -510,10 +530,15 @@
       p.dataset.pose = pose;
     } else return;
     if (movimento) {
-      p.classList.remove('pula', 'balanca');
+      p.classList.remove('pula', 'balanca', 'vibra');
       void p.offsetWidth;
       p.classList.add(movimento);
     }
+  }
+  // acerto: a última resposta da parte comemora, qualquer que seja o tipo da tela (e a conclusão, sempre)
+  function festejarAcerto() {
+    if (sessao.ehUltimaResposta || ui.tela.tipo === 'conclusao') trocarPose('comemora', 'vibra');
+    else trocarPose('certo', 'pula');
   }
   function caixaCinza(texto) { return el('div', 'caixa-cinza', texto); }
 
@@ -639,7 +664,7 @@
     graficoNaResposta(certo || r.mostrarCerta);
     controlesNaResposta(certo || r.mostrarCerta);
     if (certo) {
-      trocarPose(t.tipo === 'conclusao' ? 'comemora' : 'certo', 'pula');
+      festejarAcerto();
       window.LabSom.tocar('certo');
       retorno('certo', 'Isso!', t.descoberta);
     } else {
@@ -871,7 +896,7 @@
         marcarOpcao(bs[tela.certa], 'certo', 'a resposta');
         if (!acertou) { bs[ui.resposta].classList.add('palpite'); bs[ui.resposta].append(soLeitor(' (seu palpite)')); }
         esconderOutras(bs, [ui.resposta, tela.certa]);
-        trocarPose(acertou ? 'certo' : 'neutro', acertou ? 'pula' : null);
+        if (acertou) festejarAcerto(); else trocarPose('neutro');
         window.LabSom.tocar(acertou ? 'certo' : 'revela');
         retorno('info', acertou ? 'Bom palpite!' : `A resposta: ${tela.opcoes[tela.certa]}`, tela.descoberta, acertou ? null : 'Palpite não conta como erro.');
         const fimDoMapa = mostrarDepois(tela);
