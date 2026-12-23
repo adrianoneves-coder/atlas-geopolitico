@@ -796,7 +796,7 @@
         "url": "https://www.eia.gov/energyexplained/gasoline/history-of-gasoline.php",
         "lido_em": "2026-12-22"
       },
-      "obs": "Episódio de história. O extrato da unidade 1 (nota de leitura) cita The Prize, Daniel Yergin (1991), pp. 10 e 26. É o primeiro poço dos Estados Unidos, não do mundo.",
+      "obs": "Episódio de história. Ver também: The Prize, de Daniel Yergin (1991), pp. 10 e 26. É o primeiro poço dos Estados Unidos, não do mundo.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -852,7 +852,7 @@
         "url": "https://www.eia.gov/Todayinenergy/detail.php?id=26132",
         "lido_em": "2026-12-22"
       },
-      "obs": "Livro de apoio: The New Map, de Daniel Yergin (2020), pp. 59–60, sobre a refinaria ser projetada para certos tipos de petróleo bruto. A página diz que há como adaptar as refinarias para processar mais petróleo bruto leve.",
+      "obs": "Ver também: The New Map, de Daniel Yergin (2020), pp. 59–60, sobre a refinaria ser projetada para certos tipos de petróleo bruto. A página diz que há como adaptar as refinarias para processar mais petróleo bruto leve.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -983,7 +983,7 @@
     },
     {
       "id": "china-compra",
-      "frase": "Em 2025, a China, o país que mais importa petróleo bruto no mundo, comprou de fora 11,6 milhões de barris por dia, o maior volume anual do país.",
+      "frase": "Em 2025, a China, o país que mais importa petróleo bruto no mundo, comprou de fora 11,6 milhões de barris por dia, o maior volume anual do país. Segundo a EIA, ela ampliava os estoques estratégicos numa época em que o preço do petróleo bruto era o menor desde 2020. No segundo trimestre de 2026, comprou menos, depois que o preço subiu com a interrupção dos fluxos pelo estreito de Ormuz.",
       "valor": 11.6,
       "unidade": "milhões de barris por dia",
       "ano": "2025",
@@ -992,7 +992,7 @@
         "url": "https://www.eia.gov/todayinenergy/detail.php?id=67905",
         "lido_em": "2026-12-23"
       },
-      "obs": "Volume comprado de fora; não é o consumo nem a produção do país.",
+      "obs": "Volume comprado de fora; não é o consumo nem a produção do país. A ligação entre o recorde, os estoques e o preço é a que a EIA, a agência de estatísticas de energia do governo dos Estados Unidos, faz.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -1095,7 +1095,7 @@
     },
     {
       "id": "venezuela-producao-2023",
-      "frase": "Em 2023, a Venezuela produziu 742 mil barris de petróleo bruto por dia, 70% a menos do que em 2013. Segundo a EIA, faltaram investimento e manutenção no setor de energia do país, e sanções internacionais limitaram a participação de empresas estrangeiras.",
+      "frase": "Em 2023, a Venezuela produziu 742 mil barris de petróleo bruto por dia, 70% a menos do que em 2013. Segundo a EIA, vários fatores prejudicaram o setor de energia do país, sobretudo a má gestão do governo, as sanções internacionais e a crise econômica; eles levaram à falta de investimento e de manutenção e à piora da infraestrutura.",
       "valor": 742,
       "unidade": "mil barris por dia",
       "ano": "2023",
@@ -1109,7 +1109,7 @@
     },
     {
       "id": "china-produz-2024",
-      "frase": "Em 2024, a China produziu mais de 4,2 milhões de barris por dia de petróleo bruto e condensado e importou 11,1 milhões de barris de petróleo bruto por dia. Foi o segundo país que mais consumiu petróleo e outros líquidos no mundo.",
+      "frase": "Em 2024, a China produziu mais de 4,2 milhões de barris por dia de petróleo bruto e condensado e importou 11,1 milhões de barris de petróleo bruto por dia. Naquele ano, as refinarias do país processaram 14,2 milhões de barris por dia, e a China foi o segundo país que mais consumiu petróleo e outros líquidos no mundo.",
       "valor": 4.2,
       "unidade": "milhões de barris por dia",
       "ano": "2024",
@@ -1132,7 +1132,7 @@
         "url": "https://www.eia.gov/international/content/analysis/countries_long/China/",
         "lido_em": "2026-12-23"
       },
-      "obs": "Parte de cada país no volume de petróleo bruto que a China comprou de fora.",
+      "obs": "Parte de cada país no volume de petróleo bruto que a China comprou de fora. Conta mostrada: 100% menos os 20% da Rússia dá 80% para todos os outros países juntos.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -1146,7 +1146,7 @@
         "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRIMUS2",
         "lido_em": "2026-12-23"
       },
-      "obs": "Série anual da EIA, média de cada ano, divulgada em 30 de novembro de 2026. Em 2005, eram 10.126 mil barris por dia.",
+      "obs": "Série anual da EIA, média de cada ano, divulgada em 30 de novembro de 2026. Em 2005, eram 10.126 mil barris por dia. Conta mostrada: 6.168 dividido pelos 13.662 mil barris por dia que o país produziu em 2025, pela série de produção da mesma agência, dá 0,45, quase a metade.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -1287,6 +1287,62 @@
         "lido_em": "2026-12-23"
       },
       "obs": "Relatório anual da EIA, a agência de estatísticas de energia do governo dos Estados Unidos, sobre as reservas do país no fim de 2019.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "reservas-concentracao-2025",
+      "frase": "Na tabela de reservas provadas de petróleo do Anuário 2026 da ANP, as 64 linhas de 2025 somam 1.802,5 bilhões de barris. Os dez países com mais reserva ficam com 1.540,9 bilhões, ou 85% desse total, e todos os outros, com 15%. Os cinco países da lista que ficam em volta do Golfo Pérsico somam 46% do total. O Brasil é o 15º, com cerca de 1%, e a Índia, o 22º, com menos de 1%.",
+      "valor": 85.5,
+      "unidade": "% das reservas listadas na tabela que estão nos dez primeiros países",
+      "ano": "2025",
+      "fonte": {
+        "nome": "ANP — Anuário Estatístico 2026, tabela 1.1 (dados abertos)",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/anuario-estatistico-2026/secao-1/anuario-2026-dados_abertos-tabela1-1.csv",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Conta feita na tabela, em bilhões de barris. Soma das 64 linhas de 2025: 1.802,480. Dez primeiros: 1.540,892 (85,5%). Cinco em volta do Golfo Pérsico (Arábia Saudita, Irã, Iraque, Emirados Árabes Unidos e Kuwait): 835,290 (46,3%). Os outros cinco dos dez (Venezuela, Canadá, Rússia, Líbia e Estados Unidos): 705,602 (39,1%). Todos os outros: 261,588 (14,5%). Do quinto ao nono lugar (Iraque, Emirados Árabes Unidos, Rússia, Kuwait e Líbia): 515,679. Brasil: 17,846 (1,0%). Índia: 4,915 (0,3%). A tabela não traz linha de total do mundo: o total aqui é a soma do que ela lista.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "eua-compras-2008",
+      "frase": "Em 2008, os Estados Unidos importaram 9.783 mil barris de petróleo bruto por dia, cerca de 9,8 milhões. O ano mais alto da série foi 2005, com 10.126 mil; em 2025, foram 6.168 mil.",
+      "valor": 9.8,
+      "unidade": "milhões de barris por dia em 2008",
+      "ano": "2005-2025",
+      "fonte": {
+        "nome": "EIA — U.S. Imports of Crude Oil (série anual)",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRIMUS2",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Série anual da EIA, média de cada ano, divulgada em 30 de novembro de 2026. Conta mostrada: 9.783 dividido pelos 3.244 mil de 1973 dá 3,02, o triplo.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "br-exportador-2006",
+      "frase": "Segundo a EIA, o Brasil é exportador líquido de petróleo bruto desde 2006: vende para fora mais do que compra.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2006",
+      "fonte": {
+        "nome": "EIA — Country Analysis Brief: Brazil (4 dez. 2023)",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/Brazil/",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "A EIA é a agência de estatísticas de energia do governo dos Estados Unidos. A página não diz quanto o Brasil comprava a mais antes de 2006.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "india-2023",
+      "frase": "Em 2023, a Índia foi o terceiro país que mais consumiu petróleo e outros líquidos no mundo, atrás dos Estados Unidos e da China. Naquele ano, produziu 604 mil barris por dia de petróleo bruto e condensado e importou 4,5 milhões. A Rússia foi a maior origem, com cerca de 39%; os países do Oriente Médio somaram cerca de 45%.",
+      "valor": 4.5,
+      "unidade": "milhões de barris por dia importados",
+      "ano": "2023",
+      "fonte": {
+        "nome": "EIA — Country Analysis Brief: India (6 fev. 2025)",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/India/",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Condensado é um líquido leve que sai junto com o petróleo nos campos. A EIA é a agência de estatísticas de energia do governo dos Estados Unidos.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {

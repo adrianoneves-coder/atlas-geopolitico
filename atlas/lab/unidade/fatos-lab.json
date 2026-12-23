@@ -1,5 +1,5 @@
 {
-  "_nota": "Fatos que o laboratório usa e que ainda não estão nos arquivos que gerar-dados.mjs lê (C-34 e C-41). gerar-dados.mjs lê este arquivo por último. Os cinco primeiros foram levantados pelo Codex na C-49 e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Os de 2026-12-22 entraram na A-109 (unidade 1 completa), cada um com a fonte aberta no navegador: seis da C-49 (luz-drake, oleo-e-processo, projeto-refinaria, br-origem, ben-diesel-producao e ben-gasolina-producao), dois da C-43 (brasil-exporta-bruto e brasil-importa-bruto) e dois levantados na própria A-109 (querosene-pandemia-2020, no lugar de voos-pandemia, da IEA, cuja página não abriu no navegador, e refino-br-2025, da mesma página de bruto-br-2025), reconferidos na fonte pelo Codex em 2026-12-23, conforme informado pela orquestradora. O de 2026-12-23 (refinarias-ajuste-2020) entrou na A-112: a página foi aberta no navegador pela orquestradora, que passou o resumo e o trecho; quem escreveu o registro não abriu a página. Na frase de luz-drake saiu, a pedido da revisão da A-112, o ano de invenção do automóvel que a página da EIA dá. Quando um arquivo do Codex com o mesmo fato entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro. Os de 2026-12-23 marcados com como_li \"ferramenta de leitura de páginas (WebFetch)\" entraram na A-111 (unidade 3): nove com o identificador da C-51 (reserva-viavel, reservas-dez, lider-producao, china-compra, eua-extracao, eua-compras, xisto-eua, sob-o-sal e br-pre-sal), com a frase reescrita e a fonte lida de novo, e os outros levantados na própria A-111. Na observação de projeto-refinaria saiu a menção ao extrato, porque a observação aparece na folha \"Fonte\". Foram lidos sem navegador; o campo nota_interna, que o gerador não copia, diz o que ficou por conferir.",
+  "_nota": "Fatos que o laboratório usa e que ainda não estão nos arquivos que gerar-dados.mjs lê (C-34 e C-41). gerar-dados.mjs lê este arquivo por último. Os cinco primeiros foram levantados pelo Codex na C-49 e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Os de 2026-12-22 entraram na A-109 (unidade 1 completa), cada um com a fonte aberta no navegador: seis da C-49 (luz-drake, oleo-e-processo, projeto-refinaria, br-origem, ben-diesel-producao e ben-gasolina-producao), dois da C-43 (brasil-exporta-bruto e brasil-importa-bruto) e dois levantados na própria A-109 (querosene-pandemia-2020, no lugar de voos-pandemia, da IEA, cuja página não abriu no navegador, e refino-br-2025, da mesma página de bruto-br-2025), reconferidos na fonte pelo Codex em 2026-12-23, conforme informado pela orquestradora. O de 2026-12-23 (refinarias-ajuste-2020) entrou na A-112: a página foi aberta no navegador pela orquestradora, que passou o resumo e o trecho; quem escreveu o registro não abriu a página. Na frase de luz-drake saiu, a pedido da revisão da A-112, o ano de invenção do automóvel que a página da EIA dá. Quando um arquivo do Codex com o mesmo fato entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro. Os de 2026-12-23 marcados com como_li \"ferramenta de leitura de páginas (WebFetch)\" entraram na A-111 (unidade 3): nove com o identificador da C-51 (reserva-viavel, reservas-dez, lider-producao, china-compra, eua-extracao, eua-compras, xisto-eua, sob-o-sal e br-pre-sal), com a frase reescrita e a fonte lida de novo, e os outros levantados na própria A-111. Nas observações de projeto-refinaria e de luz-drake, fatos da unidade 1, a menção ao extrato virou \"Ver também\", porque a observação aparece na folha \"Fonte\". Foram lidos sem navegador; o campo nota_interna, que o gerador não copia, diz o que ficou por conferir.",
   "fatos": [
     {
       "id": "barril-litros",
@@ -95,7 +95,8 @@
         "como_li": "página aberta",
         "trecho": "Edwin Drake dug the first U.S. crude oil well in Pennsylvania in 1859 and distilled the oil to produce kerosene for lighting. […] Drake had no use for them, so he discarded them. It wasn't until 1892, when the automobile was invented, that gasoline was recognized as a valuable fuel."
       },
-      "obs": "Episódio de história. O extrato da unidade 1 (nota de leitura) cita The Prize, Daniel Yergin (1991), pp. 10 e 26. É o primeiro poço dos Estados Unidos, não do mundo."
+      "obs": "Episódio de história. Ver também: The Prize, de Daniel Yergin (1991), pp. 10 e 26. É o primeiro poço dos Estados Unidos, não do mundo.",
+      "nota_interna": "A-111: saiu da observação, que aparece na folha \"Fonte\", a frase \"O extrato da unidade 1 (nota de leitura) cita The Prize, Daniel Yergin (1991), pp. 10 e 26.\""
     },
     {
       "id": "querosene-pandemia-2020",
@@ -159,7 +160,7 @@
         "como_li": "página aberta",
         "trecho": "In 2015, more than 70% of the crude oil produced in the Lower 48 states was light oil […]. At the same time, 90% of imported crude oil was heavier […]. Most U.S. refineries are designed to run medium to heavy crude oil. However, technical options are available for shifts in input streams to process additional light crude oil."
       },
-      "obs": "Livro de apoio: The New Map, de Daniel Yergin (2020), pp. 59–60, sobre a refinaria ser projetada para certos tipos de petróleo bruto. A página diz que há como adaptar as refinarias para processar mais petróleo bruto leve.",
+      "obs": "Ver também: The New Map, de Daniel Yergin (2020), pp. 59–60, sobre a refinaria ser projetada para certos tipos de petróleo bruto. A página diz que há como adaptar as refinarias para processar mais petróleo bruto leve.",
       "nota_interna": "A-111: saiu da observação, que aparece na folha \"Fonte\", a frase \"O extrato da unidade 1 (nota de leitura) cita The New Map, Daniel Yergin (2020), pp. 59–60: a refinaria é projetada para certos tipos de petróleo bruto.\""
     },
     {
@@ -286,7 +287,7 @@
         "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/anuario-estatistico-2026/secao-1/anuario-2026-dados_abertos-tabela1-1.csv",
         "tipo": "oficial",
         "lido_em": "2026-12-23",
-        "como_li": "arquivo CSV lido em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador e sem baixar; a ferramenta devolveu o cabeçalho e as 15 maiores linhas de 2025",
+        "como_li": "arquivo CSV lido em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador e sem baixar; na segunda volta, a ferramenta devolveu o cabeçalho e as 64 linhas de 2025",
         "trecho": "BLOCO;REGIÃO GEOGRÁFICA;PAÍS;RESERVAS PROVADAS DE PETRÓLEO;ANO […] Venezuela 303,433 · Arábia Saudita 267,17 · Irã 208,6 · Canadá 201,277 · Iraque 145,02 · Emirados Árabes Unidos 113 · Rússia 107,799 · Coveite 101,5 · Líbia 48,36 · Estados Unidos 44,733 […] Brasil 17,846"
       },
       "obs": "Na tabela, em bilhões de barris: Venezuela 303,433; Arábia Saudita 267,17; Irã 208,6; Canadá 201,277; Iraque 145,02; Emirados Árabes Unidos 113; Rússia 107,799; Kuwait 101,5; Líbia 48,36; Estados Unidos 44,733. Conta mostrada: os cinco países em volta do Golfo Pérsico (Arábia Saudita, Irã, Iraque, Emirados Árabes Unidos e Kuwait) somam 835,29, e os dez somam 1.540,892. O Brasil vem depois dos dez, com 17,846. A tabela escreve Coveite para o Kuwait e não traz o total do mundo.",
@@ -311,7 +312,7 @@
     },
     {
       "id": "china-compra",
-      "frase": "Em 2025, a China, o país que mais importa petróleo bruto no mundo, comprou de fora 11,6 milhões de barris por dia, o maior volume anual do país.",
+      "frase": "Em 2025, a China, o país que mais importa petróleo bruto no mundo, comprou de fora 11,6 milhões de barris por dia, o maior volume anual do país. Segundo a EIA, ela ampliava os estoques estratégicos numa época em que o preço do petróleo bruto era o menor desde 2020. No segundo trimestre de 2026, comprou menos, depois que o preço subiu com a interrupção dos fluxos pelo estreito de Ormuz.",
       "valor": 11.6,
       "unidade": "milhões de barris por dia",
       "ano": "2025",
@@ -321,10 +322,10 @@
         "tipo": "governo estrangeiro",
         "lido_em": "2026-12-23",
         "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
-        "trecho": "China imported an annual record of 11.6 million b/d of crude oil in 2025 […] China, the world’s largest importer of crude oil"
+        "trecho": "China imported an annual record of 11.6 million b/d of crude oil in 2025, […] expanding its strategic oil stocks at a time when crude oil prices were the lowest since 2020. […] China, the world’s largest importer of crude oil, imported less crude oil in the second quarter of 2026 (2Q26) […] following higher crude oil prices that resulted from disrupted flows through the Strait of Hormuz."
       },
-      "obs": "Volume comprado de fora; não é o consumo nem a produção do país.",
-      "nota_interna": "Mesmo id da C-51."
+      "obs": "Volume comprado de fora; não é o consumo nem a produção do país. A ligação entre o recorde, os estoques e o preço é a que a EIA, a agência de estatísticas de energia do governo dos Estados Unidos, faz.",
+      "nota_interna": "Mesmo id da C-51. Relido na segunda volta da A-111. A revisão leu na mesma página 8,1 milhões de barris por dia no segundo trimestre de 2026; a ferramenta não devolveu esse número nesta leitura, e ele não entrou na frase."
     },
     {
       "id": "eua-extracao",
@@ -445,7 +446,7 @@
     },
     {
       "id": "venezuela-producao-2023",
-      "frase": "Em 2023, a Venezuela produziu 742 mil barris de petróleo bruto por dia, 70% a menos do que em 2013. Segundo a EIA, faltaram investimento e manutenção no setor de energia do país, e sanções internacionais limitaram a participação de empresas estrangeiras.",
+      "frase": "Em 2023, a Venezuela produziu 742 mil barris de petróleo bruto por dia, 70% a menos do que em 2013. Segundo a EIA, vários fatores prejudicaram o setor de energia do país, sobretudo a má gestão do governo, as sanções internacionais e a crise econômica; eles levaram à falta de investimento e de manutenção e à piora da infraestrutura.",
       "valor": 742,
       "unidade": "mil barris por dia",
       "ano": "2023",
@@ -455,14 +456,14 @@
         "tipo": "governo estrangeiro",
         "lido_em": "2026-12-23",
         "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
-        "trecho": "In 2023, Venezuela produced 742,000 b/d of crude oil, a 70% cumulative decline from production levels in 2013. […] These factors led to a lack of investment and maintenance in the energy sector and a deteriorating infrastructure. […] their involvement has been limited by international sanctions."
+        "trecho": "Several factors have severely hampered Venezuela’s energy sector, most notably government mismanagement, international sanctions, and the country’s economic crisis. These factors led to a lack of investment and maintenance in the energy sector and a deteriorating infrastructure. As such, Venezuela’s total energy production decreased by an annual average rate of 8.2% from 2011 to 2021. […] In 2023, Venezuela produced 742,000 b/d of crude oil, a 70% cumulative decline from production levels in 2013."
       },
       "obs": "A EIA é a agência de estatísticas de energia do governo dos Estados Unidos. A explicação para a queda é a que ela dá.",
-      "nota_interna": "A frase anterior a \"These factors\" não coube inteira no trecho que a ferramenta devolveu; pelo resumo dela, os fatores citados são gestão do governo, sanções e crise econômica. A tela só usa o que está no trecho literal."
+      "nota_interna": "Relido na segunda volta da A-111. Da primeira frase do trecho, a ferramenta devolveu literal só até \"government mismanagement\"; o fim (\"international sanctions, and the country’s economic crisis\") é o que a revisão por outro modelo leu na página e o que o resumo da ferramenta já dizia. Conferir a frase inteira no navegador."
     },
     {
       "id": "china-produz-2024",
-      "frase": "Em 2024, a China produziu mais de 4,2 milhões de barris por dia de petróleo bruto e condensado e importou 11,1 milhões de barris de petróleo bruto por dia. Foi o segundo país que mais consumiu petróleo e outros líquidos no mundo.",
+      "frase": "Em 2024, a China produziu mais de 4,2 milhões de barris por dia de petróleo bruto e condensado e importou 11,1 milhões de barris de petróleo bruto por dia. Naquele ano, as refinarias do país processaram 14,2 milhões de barris por dia, e a China foi o segundo país que mais consumiu petróleo e outros líquidos no mundo.",
       "valor": 4.2,
       "unidade": "milhões de barris por dia",
       "ano": "2024",
@@ -472,7 +473,7 @@
         "tipo": "governo estrangeiro",
         "lido_em": "2026-12-23",
         "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
-        "trecho": "crude oil and condensates […] rose by 51,000 b/d to over 4.2 million b/d […] decreased by 1.5% in 2024 to 11.1 million barrels per day (b/d) […] China consumed the second most petroleum and other liquids in the world in 2024."
+        "trecho": "crude oil and condensates […] rose by 51,000 b/d to over 4.2 million b/d […] decreased by 1.5% in 2024 to 11.1 million barrels per day (b/d) […] domestic refineries processed only 14.2 million b/d in 2024 […] China consumed the second most petroleum and other liquids in the world in 2024."
       },
       "obs": "Condensado é um líquido leve que sai junto com o petróleo nos campos."
     },
@@ -490,7 +491,7 @@
         "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
         "trecho": "Russia (20%) and Saudi Arabia (14%) were the two top sources for China’s crude oil imports in 2024."
       },
-      "obs": "Parte de cada país no volume de petróleo bruto que a China comprou de fora."
+      "obs": "Parte de cada país no volume de petróleo bruto que a China comprou de fora. Conta mostrada: 100% menos os 20% da Rússia dá 80% para todos os outros países juntos."
     },
     {
       "id": "eua-importa-2025",
@@ -506,7 +507,7 @@
         "como_li": "tabela lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; os valores são os que a ferramenta devolveu",
         "trecho": "2005: 10,126 […] 2024: 6,588 […] 2025: 6,168"
       },
-      "obs": "Série anual da EIA, média de cada ano, divulgada em 30 de novembro de 2026. Em 2005, eram 10.126 mil barris por dia."
+      "obs": "Série anual da EIA, média de cada ano, divulgada em 30 de novembro de 2026. Em 2005, eram 10.126 mil barris por dia. Conta mostrada: 6.168 dividido pelos 13.662 mil barris por dia que o país produziu em 2025, pela série de produção da mesma agência, dá 0,45, quase a metade."
     },
     {
       "id": "eua-exporta-2025",
@@ -669,6 +670,72 @@
       },
       "obs": "Relatório anual da EIA, a agência de estatísticas de energia do governo dos Estados Unidos, sobre as reservas do país no fim de 2019.",
       "nota_interna": "A ferramenta devolveu só o começo literal das duas frases. O resto veio resumido por ela: as técnicas foram aplicadas a formações de petróleo de rocha compacta, como o xisto de Bakken, e em 2015 as reservas foram revistas para baixo porque o preço menor deixou de sustentar os projetos. Conferir a frase inteira no navegador."
+    },
+    {
+      "id": "reservas-concentracao-2025",
+      "frase": "Na tabela de reservas provadas de petróleo do Anuário 2026 da ANP, as 64 linhas de 2025 somam 1.802,5 bilhões de barris. Os dez países com mais reserva ficam com 1.540,9 bilhões, ou 85% desse total, e todos os outros, com 15%. Os cinco países da lista que ficam em volta do Golfo Pérsico somam 46% do total. O Brasil é o 15º, com cerca de 1%, e a Índia, o 22º, com menos de 1%.",
+      "valor": 85.5,
+      "unidade": "% das reservas listadas na tabela que estão nos dez primeiros países",
+      "ano": "2025",
+      "fonte": {
+        "nome": "ANP — Anuário Estatístico 2026, tabela 1.1 (dados abertos)",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/anuario-estatistico-2026/secao-1/anuario-2026-dados_abertos-tabela1-1.csv",
+        "tipo": "oficial",
+        "lido_em": "2026-12-23",
+        "como_li": "arquivo CSV lido em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador e sem baixar; a ferramenta devolveu as 64 linhas de 2025 (58 países e seis linhas \"Outros\", uma por região) e a soma foi refeita por script",
+        "trecho": "BLOCO;REGIÃO GEOGRÁFICA;PAÍS;RESERVAS PROVADAS DE PETRÓLEO;ANO […] OPEP;Américas Central e do Sul;Venezuela;303,433;2025 […] NÃO-OPEP;América do Norte;Estados Unidos;44,733;2025 […] NÃO-OPEP;Américas Central e do Sul;Brasil;17,846;2025 […] NÃO-OPEP;Ásia-Pacífico;Índia;4,915;2025"
+      },
+      "obs": "Conta feita na tabela, em bilhões de barris. Soma das 64 linhas de 2025: 1.802,480. Dez primeiros: 1.540,892 (85,5%). Cinco em volta do Golfo Pérsico (Arábia Saudita, Irã, Iraque, Emirados Árabes Unidos e Kuwait): 835,290 (46,3%). Os outros cinco dos dez (Venezuela, Canadá, Rússia, Líbia e Estados Unidos): 705,602 (39,1%). Todos os outros: 261,588 (14,5%). Do quinto ao nono lugar (Iraque, Emirados Árabes Unidos, Rússia, Kuwait e Líbia): 515,679. Brasil: 17,846 (1,0%). Índia: 4,915 (0,3%). A tabela não traz linha de total do mundo: o total aqui é a soma do que ela lista.",
+      "nota_interna": "Fato calculado na A-111 (segunda volta). A soma e as partes batem com a conta da revisão (1.540,9 de 1.802,5). A unidade (bilhões de barris) está nos metadados em PDF, que não foram abertos; ver a nota de reservas-dez."
+    },
+    {
+      "id": "eua-compras-2008",
+      "frase": "Em 2008, os Estados Unidos importaram 9.783 mil barris de petróleo bruto por dia, cerca de 9,8 milhões. O ano mais alto da série foi 2005, com 10.126 mil; em 2025, foram 6.168 mil.",
+      "valor": 9.8,
+      "unidade": "milhões de barris por dia em 2008",
+      "ano": "2005-2025",
+      "fonte": {
+        "nome": "EIA — U.S. Imports of Crude Oil (série anual)",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRIMUS2",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "tabela lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; os valores são os que a ferramenta devolveu",
+        "trecho": "2005: 10,126 […] 2008: 9,783 […] 2025: 6,168"
+      },
+      "obs": "Série anual da EIA, média de cada ano, divulgada em 30 de novembro de 2026. Conta mostrada: 9.783 dividido pelos 3.244 mil de 1973 dá 3,02, o triplo.",
+      "nota_interna": "A ferramenta devolveu os anos de 2000 a 2025; entre eles, 2005 é o mais alto. Os anos anteriores a 2000 foram lidos na primeira volta (1973: 3.244; 1977: 6.615)."
+    },
+    {
+      "id": "br-exportador-2006",
+      "frase": "Segundo a EIA, o Brasil é exportador líquido de petróleo bruto desde 2006: vende para fora mais do que compra.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2006",
+      "fonte": {
+        "nome": "EIA — Country Analysis Brief: Brazil (4 dez. 2023)",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/Brazil/",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "Brazil has been a crude oil net exporter since 2006."
+      },
+      "obs": "A EIA é a agência de estatísticas de energia do governo dos Estados Unidos. A página não diz quanto o Brasil comprava a mais antes de 2006."
+    },
+    {
+      "id": "india-2023",
+      "frase": "Em 2023, a Índia foi o terceiro país que mais consumiu petróleo e outros líquidos no mundo, atrás dos Estados Unidos e da China. Naquele ano, produziu 604 mil barris por dia de petróleo bruto e condensado e importou 4,5 milhões. A Rússia foi a maior origem, com cerca de 39%; os países do Oriente Médio somaram cerca de 45%.",
+      "valor": 4.5,
+      "unidade": "milhões de barris por dia importados",
+      "ano": "2023",
+      "fonte": {
+        "nome": "EIA — Country Analysis Brief: India (6 fev. 2025)",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/India/",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página lida em 2026-12-23 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "In 2023, India was the third-highest consumer of petroleum and other liquids, behind the United States and China. […] crude oil and condensate production dropped to 604,000 b/d that year, the lowest since 1993. […] India imported 4.5 million b/d of crude oil and condensate in 2023 […] Russia was the primary source of India’s crude oil and condensate imports in 2023, accounting for about 39% of the total […] countries in the Middle East, which accounted for about 45% of total imports in 2023"
+      },
+      "obs": "Condensado é um líquido leve que sai junto com o petróleo nos campos. A EIA é a agência de estatísticas de energia do governo dos Estados Unidos."
     },
     {
       "id": "pre-sal-o-que-e",
