@@ -60,6 +60,7 @@ Dá para rodar ao mesmo tempo as tarefas de pesquisa e redação (C-01 a C-06 e 
 | C-49 | [Trilha do petróleo: roteiro da unidade 1 (O que sobe quando "o petróleo sobe")](C-49-trilha-unidade-1-bruto-e-derivado.md) | Roteiro, pesquisa de fonte e redação (meta Jogo, etapa 2; trilha do petróleo) | — |
 | C-50 | [Trilha do petróleo: roteiro da unidade 2 (Sobra e falta)](C-50-trilha-unidade-2-sobra-e-falta.md) | Roteiro, pesquisa de fonte e redação (meta Jogo, etapa 2; trilha do petróleo) | — |
 | C-51 | [Trilha do petróleo: roteiro da unidade 3 (Quem tem e quem precisa)](C-51-trilha-unidade-3-quem-tem-e-quem-precisa.md) | Roteiro, pesquisa de fonte e redação (meta Jogo, etapa 2; trilha do petróleo) | — |
+| C-52 | [Jogo: arte das cenas (cenários, poses do Rumo, a Lia em ação e quadros para animar)](C-52-arte-das-cenas.md) | Desenho e geração de imagem (meta Jogo, etapa 2) | — |
 | C-08 | [Forma de governo e eleições no perfil](C-08-governo-no-perfil.md) | Implementação e dados (muda o aplicativo; fora do plano 1.3 a 2.0, fica depois das tarefas dele) | Guardada: plano 1.3 a 2.0 parado pelo dono em 2026-12-14. Não pegar. |
 
 Na coluna "Depende de", `A-NN mesclada` é um item do loop do Claude: vale quando o pull request `A-NN · ...` aparece em `gh pr list --state merged`.
