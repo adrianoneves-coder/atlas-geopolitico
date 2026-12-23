@@ -1,0 +1,1604 @@
+{
+  "unidade": {
+    "id": "petroleo-3-quem-tem-e-quem-precisa",
+    "pergunta": "Por que o petróleo viaja tanto?",
+    "resposta_esperada": "O óleo se concentra em poucos lugares e muitos compradores ficam longe dos poços.",
+    "abertura": {
+      "fala": "“Estados Unidos lideram a extração de petróleo.” “China é quem mais compra de fora.” Como esses mapas se ligam?",
+      "mapa": {
+        "lugar": "Estados Unidos",
+        "foco": [
+          "US",
+          "CN"
+        ],
+        "acender": [
+          "US",
+          "CN"
+        ],
+        "nomes": [],
+        "mostra": "Os dois países das manchetes, em 2025."
+      }
+    }
+  },
+  "cadeia": [
+    {
+      "n": 1,
+      "elo": "O petróleo que se pode extrair se concentra em alguns lugares.",
+      "fatos": [
+        "reserva-viavel",
+        "reservas-dez",
+        "golfo-reservas"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 2,
+      "elo": "Ter mais no chão e tirar mais por dia são coisas diferentes.",
+      "fatos": [
+        "reservas-dez",
+        "lider-producao"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 3,
+      "elo": "Novas técnicas mudam quanto sai dos poços. Mesmo quem produz pode comprar fora.",
+      "fatos": [
+        "eua-extracao",
+        "eua-compras",
+        "xisto-eua"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 4,
+      "elo": "As vendas ligam os poços aos compradores, muitas vezes em outro continente.",
+      "fatos": [
+        "china-compra",
+        "vendas-mundo",
+        "compras-mundo",
+        "ormuz-destino-asia"
+      ],
+      "simulacao": null
+    },
+    {
+      "n": 5,
+      "elo": "O pré-sal ajudou o Brasil a produzir mais. Em 2024 o país vendeu mais bruto do que comprou. A China foi o maior destino.",
+      "fatos": [
+        "br-extracao-antiga",
+        "br-pre-sal",
+        "br-compras-antigas",
+        "br-vendas-antigas",
+        "brasil-exporta-bruto",
+        "brasil-importa-bruto",
+        "brasil-petroleo-china"
+      ],
+      "simulacao": null
+    }
+  ],
+  "licoes": [
+    {
+      "id": "l1",
+      "titulo": "O campeão muda com a pergunta",
+      "objetivo": "Separe o que ainda está no chão do que já sai dos poços.",
+      "elos": [
+        1,
+        2
+      ],
+      "disciplina": "geografia",
+      "duracao_segundos": 84,
+      "telas": [
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Qual destes países tem mais petróleo no subsolo?",
+          "acao": "Dê seu palpite.",
+          "opcoes": [
+            "Estados Unidos",
+            "Arábia Saudita",
+            "Venezuela"
+          ],
+          "certa": 2,
+          "se_errar": null,
+          "descoberta": "A Venezuela lidera. Reserva é o óleo conhecido que dá para extrair com a técnica e os preços de hoje.",
+          "fatos": [
+            "lider-producao",
+            "reservas-dez",
+            "reserva-viavel"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Os três países com nome. A Venezuela acende após o palpite, dados de 2025.",
+            "foco": [
+              "US",
+              "VE",
+              "SA"
+            ],
+            "nomes": [
+              "US",
+              "VE",
+              "SA"
+            ],
+            "depois": {
+              "acender": [
+                "VE"
+              ]
+            }
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Produção é quanto sai dos poços por dia ou por ano. Alterne os mapas de 2025.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "A liderança muda quando o mapa passa do que está no chão para o que já sai.",
+          "fatos": [
+            "reserva-viavel",
+            "reservas-dez",
+            "lider-producao"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Venezuela",
+            "mostra": "Mesmos países e mesma escala nas duas abas de 2025.",
+            "foco": [
+              "VE",
+              "US",
+              "SA"
+            ],
+            "nomes": [
+              "VE",
+              "US",
+              "SA"
+            ],
+            "estados": [
+              {
+                "rotulo": "Reserva",
+                "texto": "Quem tem mais no chão.",
+                "acender": [
+                  "VE"
+                ]
+              },
+              {
+                "rotulo": "Produção",
+                "texto": "Quem tira mais por dia.",
+                "acender": [
+                  "US"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "tocar-no-mapa",
+          "quem": "rumo",
+          "fala": "Onde os poços entregaram mais petróleo por dia?",
+          "acao": "Toque no país.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": "Procure o país que acendeu na segunda aba.",
+          "descoberta": "Os Estados Unidos produziram quase 14 milhões de barris por dia. Essa quantidade pode entrar na oferta.",
+          "fatos": [
+            "lider-producao",
+            "reservas-dez"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Venezuela",
+            "mostra": "Os três pontos repetem as posições das abas de 2025.",
+            "foco": [
+              "VE",
+              "US",
+              "SA"
+            ],
+            "nomes": [],
+            "candidatos": [
+              "VE",
+              "US",
+              "SA"
+            ],
+            "alvo": "US"
+          }
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "rumo",
+          "fala": "Em qual mapa a liderança passa para os Estados Unidos?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Reserva de petróleo",
+            "Produção de petróleo",
+            "Estoque de petróleo"
+          ],
+          "certa": 1,
+          "se_errar": "O cartão fala de quanto saiu. Falta olhar o que ficou no chão.",
+          "descoberta": "A Venezuela tinha a maior reserva. Os Estados Unidos tiravam mais óleo por dia.",
+          "fatos": [
+            "reservas-dez",
+            "lider-producao"
+          ],
+          "simulacao": null,
+          "quando": "2025",
+          "manchete": "A Venezuela liderou em petróleo disponível no subsolo.",
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Venezuela acesa no mapa das Américas, em 2025.",
+            "foco": [
+              "VE",
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ],
+            "acender": [
+              "VE"
+            ]
+          }
+        },
+        {
+          "tipo": "animacao",
+          "quem": "rumo",
+          "fala": "O Golfo Pérsico é este braço de mar. Toque para ver cinco países com grandes reservas ao redor dele.",
+          "acao": "Toque para revelar.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Em 2025, só esses vizinhos reuniam mais da metade das reservas mundiais de petróleo bruto.",
+          "fatos": [
+            "golfo-reservas",
+            "saida-golfo"
+          ],
+          "simulacao": null,
+          "botao": "Ver os vizinhos",
+          "mapa": {
+            "lugar": "Arábia Saudita",
+            "mostra": "Golfo Pérsico em 2025. Acender os cinco vizinhos ao toque.",
+            "foco": [
+              "SA",
+              "IR",
+              "IQ",
+              "KW",
+              "AE"
+            ],
+            "nomes": [
+              {
+                "texto": "Golfo Pérsico",
+                "em": [
+                  51,
+                  26
+                ],
+                "tipo": "mar"
+              }
+            ],
+            "depois": {
+              "acender": [
+                "SA",
+                "IR",
+                "IQ",
+                "KW",
+                "AE"
+              ]
+            }
+          }
+        },
+        {
+          "tipo": "tocar-no-mapa",
+          "quem": "rumo",
+          "fala": "Qual destes países fica no Golfo Pérsico?",
+          "acao": "Toque no país.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": "Procure o ponto do lado do Golfo Pérsico.",
+          "descoberta": "A Arábia Saudita fica no Golfo. O Canadá e a Venezuela também têm grandes reservas, em outro continente.",
+          "fatos": [
+            "golfo-reservas",
+            "saida-golfo",
+            "reservas-dez"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Canadá",
+            "mostra": "Mapa de 2025, com o Golfo indicado e dois pontos nas Américas.",
+            "foco": [
+              "CA",
+              "SA",
+              "VE"
+            ],
+            "nomes": [],
+            "candidatos": [
+              "CA",
+              "SA",
+              "VE"
+            ],
+            "alvo": "SA"
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Qual mapa acompanha os barris novos que entram na oferta?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "O das reservas",
+            "O da produção",
+            "O dos estoques"
+          ],
+          "certa": 1,
+          "se_errar": "Em que mapa contam os barris por dia?",
+          "descoberta": "A oferta pode vir dos poços ou dos estoques. O petróleo ainda na rocha precisa ser extraído.",
+          "fatos": [
+            "reservas-dez",
+            "lider-producao"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Venezuela",
+            "mostra": "Venezuela e Estados Unidos em 2025. Os dois países acesos.",
+            "foco": [
+              "VE",
+              "US"
+            ],
+            "nomes": [
+              "VE",
+              "US"
+            ],
+            "acender": [
+              "VE",
+              "US"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "titulo": "O gigante também compra",
+      "objetivo": "Veja de onde veio o óleo que os Estados Unidos compraram.",
+      "elos": [
+        3
+      ],
+      "disciplina": "história",
+      "duracao_segundos": 96,
+      "telas": [
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Importador é quem compra de outro país. Exportador é quem vende para fora. Veja os Estados Unidos em 1973.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Os Estados Unidos eram produtores e importadores ao mesmo tempo.",
+          "fatos": [
+            "eua-extracao",
+            "eua-compras",
+            "origem-canada",
+            "origem-saudita"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Estados Unidos e dois fornecedores de 1973. Cada aba ilumina uma origem.",
+            "foco": [
+              "US",
+              "CA",
+              "SA"
+            ],
+            "nomes": [
+              "US",
+              "CA",
+              "SA"
+            ],
+            "estados": [
+              {
+                "rotulo": "Dos poços",
+                "texto": "Produção de cerca de nove milhões de barris por dia.",
+                "acender": [
+                  "US"
+                ]
+              },
+              {
+                "rotulo": "De fora",
+                "texto": "Cerca de três milhões por dia. Acendem dois fornecedores entre vários.",
+                "acender": [
+                  "CA",
+                  "SA"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "aconteceu",
+          "quem": "rumo",
+          "fala": "Qual fonte entregava mais barris aos Estados Unidos em 1973?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Os poços americanos",
+            "As compras externas"
+          ],
+          "certa": 0,
+          "se_errar": "Compare a origem das duas parcelas.",
+          "descoberta": "O óleo dos poços americanos superava o que vinha de fora. Veja como essa conta mudou.",
+          "fatos": [
+            "eua-extracao",
+            "eua-compras"
+          ],
+          "simulacao": null,
+          "quando": "1973",
+          "manchete": "Os Estados Unidos compravam cerca de três milhões de barris por dia de fora.",
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Estados Unidos acesos entre dois países fornecedores, em 1973.",
+            "foco": [
+              "US",
+              "CA",
+              "SA"
+            ],
+            "nomes": [
+              "US",
+              "CA",
+              "SA"
+            ],
+            "acender": [
+              "US"
+            ]
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Em 2000, veja qual fonte entregava mais petróleo aos Estados Unidos.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Agora as compras externas superavam o que saía dos poços americanos.",
+          "fatos": [
+            "eua-extracao",
+            "eua-compras",
+            "origem-canada",
+            "origem-saudita"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Mesmo enquadramento de 1973, agora com os dados de 2000.",
+            "foco": [
+              "US",
+              "CA",
+              "SA"
+            ],
+            "nomes": [
+              "US",
+              "CA",
+              "SA"
+            ],
+            "estados": [
+              {
+                "rotulo": "Dos poços",
+                "texto": "Quase seis milhões de barris por dia.",
+                "acender": [
+                  "US"
+                ]
+              },
+              {
+                "rotulo": "De fora",
+                "texto": "Cerca de nove milhões por dia. Acendem dois fornecedores entre vários.",
+                "acender": [
+                  "CA",
+                  "SA"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Quando veio mais óleo de fora que dos poços locais?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "1973",
+            "2000",
+            "Nos dois anos"
+          ],
+          "certa": 1,
+          "se_errar": "Em qual ano a segunda aba trouxe o maior volume?",
+          "descoberta": "No mesmo país, a relação entre compras e produção se inverteu.",
+          "fatos": [
+            "eua-compras",
+            "eua-extracao"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Estados Unidos em destaque. Mesmas duas fontes em 1973 e 2000.",
+            "foco": [
+              "US",
+              "CA",
+              "SA"
+            ],
+            "nomes": [
+              "US",
+              "CA",
+              "SA"
+            ],
+            "acender": [
+              "US"
+            ]
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Entre Canadá e Arábia Saudita, acenda quem mais vendeu aos Estados Unidos em cada ano.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "A comparação vale só para esses dois fornecedores de bruto.",
+          "fatos": [
+            "origem-canada",
+            "origem-saudita"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Mapas de 1973 e 2000 com a mesma escala. Um fornecedor por vez.",
+            "foco": [
+              "US",
+              "CA",
+              "SA"
+            ],
+            "nomes": [
+              "US",
+              "CA",
+              "SA"
+            ],
+            "estados": [
+              {
+                "rotulo": "1973",
+                "texto": "O vizinho do norte entregou mais.",
+                "acender": [
+                  "CA"
+                ]
+              },
+              {
+                "rotulo": "2000",
+                "texto": "O fornecedor do Golfo passou à frente.",
+                "acender": [
+                  "SA"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "tocar-no-mapa",
+          "quem": "rumo",
+          "fala": "Quem passou à frente na segunda data?",
+          "acao": "Toque no país.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": "Procure o ponto perto do Golfo.",
+          "descoberta": "A Arábia Saudita vendeu mais que o Canadá aos Estados Unidos em 2000.",
+          "fatos": [
+            "origem-canada",
+            "origem-saudita"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Canadá",
+            "mostra": "Três pontos nas posições das abas. Comparação de 2000.",
+            "foco": [
+              "CA",
+              "US",
+              "SA"
+            ],
+            "nomes": [],
+            "candidatos": [
+              "CA",
+              "US",
+              "SA"
+            ],
+            "alvo": "SA"
+          }
+        },
+        {
+          "tipo": "animacao",
+          "quem": "rumo",
+          "fala": "Nos Estados Unidos, parte do óleo fica presa em rocha compacta, como o xisto. Toque para ver como ele sai.",
+          "acao": "Toque para revelar.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Perfurar de lado e abrir fissuras ajuda o óleo a sair. Isso contribuiu para a volta dos Estados Unidos à liderança em 2018.",
+          "fatos": [
+            "xisto-eua",
+            "lider-producao"
+          ],
+          "simulacao": null,
+          "botao": "Abrir caminho na rocha",
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Estados Unidos em 2018. Mostrar o país após o toque.",
+            "foco": [
+              "US"
+            ],
+            "nomes": [
+              "US"
+            ],
+            "depois": {
+              "acender": [
+                "US"
+              ]
+            }
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Qual mapa registra os novos barris saindo do xisto americano?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "O da produção",
+            "O das compras",
+            "O das vendas externas"
+          ],
+          "certa": 0,
+          "se_errar": "Acompanhe o óleo até a saída do poço.",
+          "descoberta": "A extração cresceu. Para saber se o país também comprava, precisamos do mapa das trocas.",
+          "fatos": [
+            "xisto-eua",
+            "lider-producao"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Estados Unidos destacados em 2018.",
+            "foco": [
+              "US",
+              "CA",
+              "SA"
+            ],
+            "nomes": [
+              "US",
+              "CA",
+              "SA"
+            ],
+            "acender": [
+              "US"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "titulo": "Dois lados da mesma viagem",
+      "objetivo": "Encontre no mapa quem vende e quem precisa comprar.",
+      "elos": [
+        4
+      ],
+      "disciplina": "geografia",
+      "duracao_segundos": 84,
+      "telas": [
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Quem comprou mais petróleo bruto de fora em 2025?",
+          "acao": "Dê seu palpite.",
+          "opcoes": [
+            "Índia",
+            "Estados Unidos",
+            "China"
+          ],
+          "certa": 2,
+          "se_errar": null,
+          "descoberta": "A China comprou quase 12 milhões de barris por dia no exterior.",
+          "fatos": [
+            "china-compra",
+            "compras-mundo"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "China",
+            "mostra": "A China acende após o palpite, em 2025.",
+            "foco": [
+              "CN",
+              "US",
+              "IN"
+            ],
+            "nomes": [
+              "CN",
+              "US",
+              "IN"
+            ],
+            "depois": {
+              "acender": [
+                "CN"
+              ]
+            }
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Alterne entre os países que mais extraem e os que mais gastam com petróleo de fora em 2025.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Os dois títulos da notícia ficam em países diferentes.",
+          "fatos": [
+            "compras-mundo",
+            "lider-producao"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "China",
+            "mostra": "Estados Unidos, China e Índia em 2025. Um líder por aba.",
+            "foco": [
+              "CN",
+              "US",
+              "IN"
+            ],
+            "nomes": [
+              "CN",
+              "US",
+              "IN"
+            ],
+            "estados": [
+              {
+                "rotulo": "Mais produção",
+                "texto": "Líder em barris extraídos por dia.",
+                "acender": [
+                  "US"
+                ]
+              },
+              {
+                "rotulo": "Mais compras",
+                "texto": "Líder em gastos declarados com petróleo de fora.",
+                "acender": [
+                  "CN"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "tocar-no-mapa",
+          "quem": "rumo",
+          "fala": "Qual ponto recebeu o título de maior importador?",
+          "acao": "Toque no país.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": "Procure o país da segunda aba.",
+          "descoberta": "A China liderou nas compras externas por valor e por volume.",
+          "fatos": [
+            "compras-mundo",
+            "china-compra"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Três compradores nas mesmas posições de 2025.",
+            "foco": [
+              "US",
+              "CN",
+              "IN"
+            ],
+            "nomes": [],
+            "candidatos": [
+              "US",
+              "CN",
+              "IN"
+            ],
+            "alvo": "CN"
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Compare os países que mais receberam e gastaram dinheiro no comércio de petróleo bruto em 2025, entre os que divulgaram dados.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Um país ficou aceso nos dois mapas.",
+          "fatos": [
+            "vendas-mundo",
+            "compras-mundo"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Arábia Saudita",
+            "mostra": "Três primeiros países em valor declarado em cada mapa de 2025.",
+            "foco": [
+              "SA",
+              "US",
+              "CA",
+              "CN",
+              "IN"
+            ],
+            "nomes": [
+              "SA",
+              "US",
+              "CA",
+              "CN",
+              "IN"
+            ],
+            "estados": [
+              {
+                "rotulo": "Vendas",
+                "texto": "Arábia Saudita, Canadá e Estados Unidos.",
+                "acender": [
+                  "SA",
+                  "CA",
+                  "US"
+                ]
+              },
+              {
+                "rotulo": "Compras",
+                "texto": "China, Estados Unidos e Índia.",
+                "acender": [
+                  "US",
+                  "IN",
+                  "CN"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "tocar-no-mapa",
+          "quem": "rumo",
+          "fala": "Quem ficou aceso tanto nas compras quanto nas vendas?",
+          "acao": "Toque no país.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": "Compare os nomes das abas.",
+          "descoberta": "Os Estados Unidos compraram e venderam petróleo bruto no mesmo ano.",
+          "fatos": [
+            "vendas-mundo",
+            "compras-mundo"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Estados Unidos",
+            "mostra": "Três países nas posições dos mapas de 2025.",
+            "foco": [
+              "US",
+              "SA",
+              "CN"
+            ],
+            "nomes": [],
+            "candidatos": [
+              "US",
+              "SA",
+              "CN"
+            ],
+            "alvo": "US"
+          }
+        },
+        {
+          "tipo": "animacao",
+          "quem": "rumo",
+          "fala": "Ormuz é a passagem na saída do Golfo Pérsico. Toque para ver alguns destinos do petróleo que saiu por ali.",
+          "acao": "Toque para revelar.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "No primeiro semestre de 2025, cerca de 89% do bruto e do óleo leve que vem com o gás foram para a Ásia.",
+          "fatos": [
+            "saida-golfo",
+            "ormuz-destino-asia"
+          ],
+          "simulacao": null,
+          "botao": "Ver destinos",
+          "mapa": {
+            "lugar": "Arábia Saudita",
+            "mostra": "Ormuz marcado. China, Índia e Japão acendem, entre os destinos de 2025.",
+            "foco": [
+              "SA",
+              "CN",
+              "IN",
+              "JP"
+            ],
+            "nomes": [
+              {
+                "texto": "Ásia",
+                "em": [
+                  93,
+                  46
+                ],
+                "tipo": "regiao"
+              }
+            ],
+            "marcar": [
+              "Ormuz"
+            ],
+            "depois": {
+              "acender": [
+                "CN",
+                "IN",
+                "JP"
+              ]
+            }
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Qual região recebeu quase todo esse petróleo de Ormuz?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Ásia",
+            "América do Norte",
+            "América do Sul"
+          ],
+          "certa": 0,
+          "se_errar": "Veja a região dos destinos destacados.",
+          "descoberta": "O petróleo cruza o mar porque muitos compradores ficam longe dos poços.",
+          "fatos": [
+            "saida-golfo",
+            "ormuz-destino-asia"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Arábia Saudita",
+            "mostra": "Ormuz e compradores na Ásia no primeiro semestre de 2025.",
+            "foco": [
+              "SA",
+              "CN",
+              "IN",
+              "JP"
+            ],
+            "nomes": [
+              {
+                "texto": "Ásia",
+                "em": [
+                  93,
+                  46
+                ],
+                "tipo": "regiao"
+              }
+            ],
+            "acender": [
+              "CN",
+              "IN",
+              "JP"
+            ],
+            "marcar": [
+              "Ormuz"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "brasil",
+      "titulo": "E no Brasil?",
+      "objetivo": "Compare as compras e vendas brasileiras antes e depois das descobertas no mar.",
+      "elos": [
+        5
+      ],
+      "disciplina": "história",
+      "duracao_segundos": 72,
+      "telas": [
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Abra a conta do Brasil em 2000. Compare os barris de petróleo bruto comprados e vendidos no ano.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "O Brasil já produzia pouco mais de um milhão de barris por dia e ainda comprava de fora.",
+          "fatos": [
+            "br-compras-antigas",
+            "br-vendas-antigas",
+            "br-extracao-antiga"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Brasil em 2000. Uma aba por sentido do comércio.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "estados": [
+              {
+                "rotulo": "Entrou",
+                "texto": "Compramos cerca de 145 milhões de barris.",
+                "acender": [
+                  "BR"
+                ]
+              },
+              {
+                "rotulo": "Saiu",
+                "texto": "Vendemos cerca de 7 milhões de barris.",
+                "acender": [
+                  "BR"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "rumo",
+          "fala": "Em 2000, qual lado pesava mais na conta brasileira?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Compras de bruto",
+            "Vendas de bruto"
+          ],
+          "certa": 0,
+          "se_errar": "Qual aba tinha mais barris?",
+          "descoberta": "Naquele ano entrou mais petróleo do que saiu.",
+          "fatos": [
+            "br-compras-antigas",
+            "br-vendas-antigas"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Brasil em 2000.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "acender": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "animacao",
+          "quem": "rumo",
+          "fala": "O pré-sal fica sob uma camada de sal no fundo do mar. Toque para localizar a região da descoberta de Tupi.",
+          "acao": "Toque para revelar.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "A descoberta veio em 2006. O anúncio de Tupi, na Bacia de Santos, veio no ano seguinte.",
+          "fatos": [
+            "sob-o-sal",
+            "anuncio-tupi"
+          ],
+          "simulacao": null,
+          "botao": "Ver a bacia",
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Litoral brasileiro. Bacia indicada ao toque.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              "BR"
+            ],
+            "depois": {
+              "acender": [
+                "BR"
+              ],
+              "nomes": [
+                {
+                  "texto": "Bacia de Santos",
+                  "em": [
+                    -43,
+                    -26
+                  ],
+                  "tipo": "regiao"
+                }
+              ]
+            },
+            "caixa": [
+              -56,
+              -36,
+              -32,
+              -12
+            ]
+          }
+        },
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Quanto do petróleo brasileiro veio do pré-sal em 2025?",
+          "acao": "Dê seu palpite.",
+          "opcoes": [
+            "Cerca de um quinto",
+            "Cerca de metade",
+            "Quatro em cada cinco"
+          ],
+          "certa": 2,
+          "se_errar": null,
+          "descoberta": "Cerca de 80% vieram do pré-sal.",
+          "fatos": [
+            "br-pre-sal",
+            "sob-o-sal"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Brasil em 2025. Bacia de Santos em destaque.",
+            "foco": [
+              "BR"
+            ],
+            "nomes": [
+              {
+                "texto": "Bacia de Santos",
+                "em": [
+                  -43,
+                  -26
+                ],
+                "tipo": "regiao"
+              }
+            ],
+            "depois": {
+              "acender": [
+                "BR"
+              ]
+            },
+            "caixa": [
+              -56,
+              -36,
+              -32,
+              -12
+            ]
+          }
+        },
+        {
+          "tipo": "comparar",
+          "quem": "rumo",
+          "fala": "Volte a 2024 e compare os barris de bruto que entraram e saíram do Brasil.",
+          "acao": "Alterne as duas abas.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "O Brasil já vendia mais do que comprava. A China era o principal destino.",
+          "fatos": [
+            "brasil-exporta-bruto",
+            "brasil-importa-bruto",
+            "brasil-petroleo-china"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Brasil e dois destinos em 2024. A China acende na segunda aba.",
+            "foco": [
+              "BR",
+              "CN",
+              "US"
+            ],
+            "nomes": [
+              "BR",
+              "CN",
+              "US"
+            ],
+            "estados": [
+              {
+                "rotulo": "Entrou",
+                "texto": "Compramos cerca de 103 milhões de barris.",
+                "acender": [
+                  "BR"
+                ]
+              },
+              {
+                "rotulo": "Saiu",
+                "texto": "Vendemos cerca de 637 milhões de barris. O maior destino acende.",
+                "acender": [
+                  "CN"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "tocar-no-mapa",
+          "quem": "rumo",
+          "fala": "Qual destino recebeu a maior fatia do bruto brasileiro?",
+          "acao": "Toque no país.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": "Procure o maior comprador da segunda aba.",
+          "descoberta": "A China recebeu 44% do petróleo que o Brasil vendeu ao exterior em 2024.",
+          "fatos": [
+            "brasil-petroleo-china",
+            "brasil-exporta-bruto"
+          ],
+          "simulacao": null,
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Pontos de Brasil, Estados Unidos e China em 2024.",
+            "foco": [
+              "BR",
+              "US",
+              "CN"
+            ],
+            "nomes": [],
+            "candidatos": [
+              "BR",
+              "US",
+              "CN"
+            ],
+            "alvo": "CN"
+          }
+        }
+      ]
+    }
+  ],
+  "cena": {
+    "objetivo": "Ajude Lia a recuperar o destino que sumiu do mapa do porto.",
+    "aberturas": {
+      "A": [
+        {
+          "tipo": "fala",
+          "quem": "lia",
+          "fala": "Sumiu o nome do maior destino do nosso petróleo no painel do porto. Preciso refazer a viagem de 2024.",
+          "acao": "Continue a conversa.",
+          "opcoes": null,
+          "certa": null,
+          "se_errar": null,
+          "descoberta": "Lia tem o mapa brasileiro, mas perdeu a legenda da chegada.",
+          "fatos": [
+            "brasil-petroleo-china",
+            "brasil-exporta-bruto",
+            "brasil-importa-bruto"
+          ],
+          "simulacao": {
+            "premissa": "Lia restaura um mapa das vendas brasileiras de bruto de 2024. O destino principal perdeu o nome. Rumo confunde produtor e comprador."
+          },
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Painel do porto com o mapa de 2024.",
+            "foco": [
+              "BR",
+              "CN",
+              "US"
+            ],
+            "nomes": [
+              "BR",
+              "CN",
+              "US"
+            ],
+            "acender": [
+              "BR"
+            ]
+          }
+        },
+        {
+          "tipo": "palpite",
+          "quem": "rumo",
+          "fala": "Aposto no maior produtor. Onde terminou a principal viagem?",
+          "acao": "Dê seu palpite.",
+          "opcoes": [
+            "China",
+            "Estados Unidos",
+            "Índia"
+          ],
+          "certa": 0,
+          "se_errar": null,
+          "descoberta": "Os Estados Unidos vieram em segundo. O mapa da produção enganou o Rumo.",
+          "fatos": [
+            "brasil-petroleo-china",
+            "brasil-exporta-bruto",
+            "brasil-importa-bruto",
+            "lider-producao"
+          ],
+          "simulacao": {
+            "premissa": "Lia restaura um mapa das vendas brasileiras de bruto de 2024. O destino principal perdeu o nome. Rumo confunde produtor e comprador."
+          },
+          "mapa": {
+            "lugar": "China",
+            "mostra": "Painel do porto com o mapa de 2024.",
+            "foco": [
+              "CN",
+              "US",
+              "IN"
+            ],
+            "nomes": [
+              "CN",
+              "US",
+              "IN"
+            ],
+            "depois": {
+              "acender": [
+                "CN"
+              ]
+            }
+          }
+        },
+        {
+          "tipo": "escolha",
+          "quem": "lia",
+          "fala": "Qual mapa devo abrir para recuperar o destino?",
+          "acao": "Escolha uma resposta.",
+          "opcoes": [
+            "Reservas brasileiras",
+            "Vendas brasileiras",
+            "Produção brasileira"
+          ],
+          "certa": 1,
+          "se_errar": "Qual aba mostrava o que saiu do país?",
+          "descoberta": "O mapa das vendas mostra para onde o petróleo foi.",
+          "fatos": [
+            "brasil-petroleo-china",
+            "brasil-exporta-bruto",
+            "brasil-importa-bruto"
+          ],
+          "simulacao": {
+            "premissa": "Lia restaura um mapa das vendas brasileiras de bruto de 2024. O destino principal perdeu o nome. Rumo confunde produtor e comprador."
+          },
+          "mapa": {
+            "lugar": "Brasil",
+            "mostra": "Painel do porto com o mapa de 2024.",
+            "foco": [
+              "BR",
+              "CN",
+              "US"
+            ],
+            "nomes": [
+              "BR",
+              "CN",
+              "US"
+            ],
+            "acender": [
+              "BR"
+            ]
+          }
+        }
+      ],
+      "B": []
+    },
+    "telas": [
+      {
+        "tipo": "tocar-no-mapa",
+        "quem": "lia",
+        "fala": "Onde começa a viagem que sai do porto de Lia?",
+        "acao": "Toque no país.",
+        "opcoes": null,
+        "certa": null,
+        "se_errar": "Procure a posição do Brasil no mapa anterior.",
+        "descoberta": "O Brasil é o exportador dessa carga.",
+        "fatos": [
+          "brasil-petroleo-china",
+          "brasil-exporta-bruto",
+          "brasil-importa-bruto"
+        ],
+        "simulacao": {
+          "premissa": "Lia restaura um mapa das vendas brasileiras de bruto de 2024. O destino principal perdeu o nome. Rumo confunde produtor e comprador."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Painel do porto com o mapa de 2024.",
+          "foco": [
+            "BR",
+            "CN",
+            "US"
+          ],
+          "nomes": [],
+          "candidatos": [
+            "BR",
+            "CN",
+            "US"
+          ],
+          "alvo": "BR"
+        }
+      },
+      {
+        "tipo": "tocar-no-mapa",
+        "quem": "rumo",
+        "fala": "Qual ponto ficou sem nome no painel de Lia?",
+        "acao": "Toque no país.",
+        "opcoes": null,
+        "certa": null,
+        "se_errar": "Procure o ponto do principal comprador na Ásia.",
+        "descoberta": "A China foi o maior destino. Falta indicar o sentido da viagem.",
+        "fatos": [
+          "brasil-petroleo-china"
+        ],
+        "simulacao": {
+          "premissa": "Lia restaura um mapa das vendas brasileiras de bruto de 2024. O destino principal perdeu o nome. Rumo confunde produtor e comprador."
+        },
+        "mapa": {
+          "lugar": "China",
+          "mostra": "China, Índia e Estados Unidos nas posições da lição sobre compradores.",
+          "foco": [
+            "US",
+            "CN",
+            "IN"
+          ],
+          "nomes": [],
+          "candidatos": [
+            "US",
+            "CN",
+            "IN"
+          ],
+          "alvo": "CN"
+        }
+      },
+      {
+        "tipo": "escolha",
+        "quem": "lia",
+        "fala": "Qual papel cabe ao país aceso nesta viagem?",
+        "acao": "Escolha uma resposta.",
+        "opcoes": [
+          "Importador",
+          "Exportador",
+          "País de passagem"
+        ],
+        "certa": 0,
+        "se_errar": "O país aceso está na chegada.",
+        "descoberta": "A China recebeu o petróleo que o Brasil vendeu.",
+        "fatos": [
+          "brasil-petroleo-china",
+          "brasil-exporta-bruto",
+          "brasil-importa-bruto"
+        ],
+        "simulacao": {
+          "premissa": "Lia restaura um mapa das vendas brasileiras de bruto de 2024. O destino principal perdeu o nome. Rumo confunde produtor e comprador."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Mapa de 2024 com China acesa.",
+          "foco": [
+            "BR",
+            "CN",
+            "US"
+          ],
+          "nomes": [
+            "BR",
+            "CN",
+            "US"
+          ],
+          "acender": [
+            "CN"
+          ]
+        }
+      },
+      {
+        "tipo": "ordenar",
+        "quem": "lia",
+        "fala": "Como ordenar a viagem no painel do porto?",
+        "acao": "Toque na ordem certa.",
+        "opcoes": [
+          "Descarregar na China",
+          "Carregar no Brasil",
+          "Cruzar o mar"
+        ],
+        "certa": [
+          1,
+          2,
+          0
+        ],
+        "se_errar": "Comece pelo exportador.",
+        "descoberta": "Lia recuperou a ligação entre o país que vende e o que compra.",
+        "fatos": [
+          "brasil-petroleo-china",
+          "brasil-exporta-bruto",
+          "brasil-importa-bruto"
+        ],
+        "simulacao": {
+          "premissa": "Lia restaura um mapa das vendas brasileiras de bruto de 2024. O destino principal perdeu o nome. Rumo confunde produtor e comprador. A viagem imaginada é por mar."
+        },
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Painel do porto com o mapa de 2024.",
+          "foco": [
+            "BR",
+            "CN",
+            "US"
+          ],
+          "nomes": [
+            "BR",
+            "CN",
+            "US"
+          ],
+          "acender": [
+            "BR",
+            "CN"
+          ]
+        }
+      },
+      {
+        "tipo": "conclusao",
+        "quem": "rumo",
+        "fala": "Por que o petróleo viaja tanto?",
+        "acao": "Complete a frase.",
+        "opcoes": [
+          [
+            "território brasileiro",
+            "território chinês"
+          ],
+          [
+            "território chinês",
+            "território brasileiro"
+          ]
+        ],
+        "certa": [
+          0,
+          0
+        ],
+        "se_errar": "Pense em onde sai o óleo e onde ele é recebido.",
+        "descoberta": "O petróleo se concentra em poucos lugares. Quem precisa dele muitas vezes está longe.",
+        "fatos": [
+          "brasil-petroleo-china",
+          "brasil-exporta-bruto",
+          "brasil-importa-bruto",
+          "china-compra"
+        ],
+        "simulacao": {
+          "premissa": "Lia restaura um mapa das vendas brasileiras de bruto de 2024. O destino principal perdeu o nome. Rumo confunde produtor e comprador."
+        },
+        "frase": "Nesta viagem, o petróleo sai de poços em ___ e chega a compradores em ___.",
+        "mapa": {
+          "lugar": "Brasil",
+          "mostra": "Painel do porto com o mapa de 2024.",
+          "foco": [
+            "BR",
+            "CN",
+            "US"
+          ],
+          "nomes": [
+            "BR",
+            "CN",
+            "US"
+          ],
+          "acender": [
+            "BR",
+            "CN"
+          ]
+        }
+      },
+      {
+        "tipo": "tocar-no-mapa",
+        "quem": "lia",
+        "fala": "Agora a viagem sai do Golfo Pérsico. Onde começa?",
+        "acao": "Toque no país.",
+        "opcoes": null,
+        "certa": null,
+        "se_errar": "Procure o fornecedor ao lado da passagem marcada.",
+        "descoberta": "A Arábia Saudita fica no Golfo. Na próxima unidade, o que acontece quando Ormuz quase para?",
+        "fatos": [
+          "saida-golfo",
+          "ormuz-destino-asia",
+          "golfo-reservas"
+        ],
+        "simulacao": {
+          "premissa": "Agora Lia liga um fornecedor do Golfo Pérsico a compradores da Ásia. O ponto de partida deve ficar no Golfo."
+        },
+        "mapa": {
+          "lugar": "Arábia Saudita",
+          "mostra": "Novo mapa com Ormuz na saída do Golfo Pérsico.",
+          "foco": [
+            "SA",
+            "US",
+            "BR",
+            "Ormuz"
+          ],
+          "nomes": [],
+          "marcar": [
+            "Ormuz"
+          ],
+          "candidatos": [
+            "SA",
+            "US",
+            "BR"
+          ],
+          "alvo": "SA"
+        }
+      }
+    ]
+  }
+}

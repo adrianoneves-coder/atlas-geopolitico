@@ -1,0 +1,428 @@
+{
+  "gerado_em": "2026-12-20",
+  "fatos": [
+    {
+      "id": "reserva-viavel",
+      "missao": "petroleo-3",
+      "frase": "Na definição usada em 2024, uma reserva provada é o volume conhecido que se espera extrair com segurança razoável nas condições técnicas e econômicas atuais.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2024",
+      "fonte": {
+        "nome": "EIA — Proved Reserves, 2024",
+        "url": "https://www.eia.gov/naturalgas/crudeoilreserves/",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "recoverable under existing economic and operating conditions"
+      },
+      "obs": "Definição, sem volume. The Prize, Daniel Yergin, 1991, p. 802 do extrato."
+    },
+    {
+      "id": "reservas-dez",
+      "missao": "petroleo-3",
+      "frase": "Em 2025, a Venezuela liderou em reservas provadas de petróleo, com cerca de 303 bilhões de barris. Os Estados Unidos ficaram em décimo lugar.",
+      "valor": 303.433,
+      "unidade": "bilhões de barris na Venezuela",
+      "ano": "2025",
+      "fonte": {
+        "nome": "ANP — Anuário 2026, tabela 1.1",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/anuario-estatistico-2026/secao-1/anuario-2026-dados_abertos-tabela1-1.csv",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Venezuela;303,433;2025"
+      },
+      "obs": "Dados de 31/12 da Eni, World Energy Review 2026. Países em ordem decrescente, sem agregados. A ANP chama o Kuwait de Coveite.",
+      "paises": [
+        {
+          "nome": "Venezuela",
+          "bilhoes": 303.433
+        },
+        {
+          "nome": "Arábia Saudita",
+          "bilhoes": 267.17
+        },
+        {
+          "nome": "Irã",
+          "bilhoes": 208.6
+        },
+        {
+          "nome": "Canadá",
+          "bilhoes": 201.277
+        },
+        {
+          "nome": "Iraque",
+          "bilhoes": 145.02
+        },
+        {
+          "nome": "Emirados Árabes Unidos",
+          "bilhoes": 113
+        },
+        {
+          "nome": "Rússia",
+          "bilhoes": 107.799
+        },
+        {
+          "nome": "Kuwait",
+          "bilhoes": 101.5
+        },
+        {
+          "nome": "Líbia",
+          "bilhoes": 48.36
+        },
+        {
+          "nome": "Estados Unidos",
+          "bilhoes": 44.733
+        }
+      ]
+    },
+    {
+      "id": "golfo-reservas",
+      "missao": "petroleo-3",
+      "frase": "Em 2025, Irã, Iraque, Kuwait, Arábia Saudita e Emirados Árabes Unidos somavam mais da metade das reservas mundiais provadas de bruto.",
+      "valor": 837.3,
+      "unidade": "bilhões de barris nos cinco países",
+      "ano": "2025",
+      "fonte": {
+        "nome": "OPEP — Annual Statistical Bulletin 2026, reservas dos membros",
+        "url": "https://publications.opec.org/asb/chapter/show/154/2827/2830",
+        "tipo": "organismo internacional",
+        "termos_url": "https://www.opec.org/terms-and-conditions.html",
+        "uso_comercial": "proibido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "IR Iran"
+      },
+      "obs": "Soma em bilhões de barris de petróleo bruto. Irã 208,60, Iraque 140, Kuwait 101,50, Arábia Saudita 267,20 e Emirados 120. Mundo 1.572,46. Escopo diferente da tabela da ANP. Total em https://publications.opec.org/asb/chapter/show/154/2827/2832 (20/12/2026)."
+    },
+    {
+      "id": "lider-producao",
+      "missao": "petroleo-3",
+      "frase": "Em 2018 os Estados Unidos retomaram a liderança mundial em produção de bruto. Em 2025, produziram 13,6 milhões de barris por dia, à frente de Rússia e Arábia Saudita.",
+      "valor": 13.6,
+      "unidade": "milhões de barris/dia em 2025",
+      "ano": "2018-2025",
+      "fonte": {
+        "nome": "EIA — produção mundial de bruto",
+        "url": "https://www.eia.gov/TodayinEnergy/detail.php?id=67844",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "extending a streak that began in 2018"
+      },
+      "obs": "Inclui condensado de campo. The New Map, Daniel Yergin (2020), p. 67 do extrato."
+    },
+    {
+      "id": "china-compra",
+      "missao": "petroleo-3",
+      "frase": "Em 2025 a China, maior compradora externa de bruto, importou 11,6 milhões de barris por dia.",
+      "valor": 11.6,
+      "unidade": "milhões de barris/dia",
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA — compras chinesas de bruto",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=67905",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "China imported an annual record of 11.6 million b/d of crude oil in 2025"
+      },
+      "obs": "Volume comprado fora. Não corresponde ao consumo nem à produção local."
+    },
+    {
+      "id": "vendas-mundo",
+      "missao": "petroleo-3",
+      "frase": "Em 2025, Arábia Saudita, Canadá e Estados Unidos lideraram em valor declarado de exportação de petróleo bruto entre os países com dados no WITS.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2025",
+      "fonte": {
+        "nome": "Banco Mundial — WITS, UN Comtrade, exportações",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/ALL/year/2025/tradeflow/Exports/partner/WLD/product/270900",
+        "tipo": "organismo internacional",
+        "termos_url": "https://wits.worldbank.org/WITS/wits/registration/TermsAndCondtions.aspx",
+        "uso_comercial": "proibido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "Saudi Arabia"
+      },
+      "obs": "Ordem por valor em dólares, não por volume. HS 270900. Inclui óleos brutos de minerais betuminosos. Cobertura dos declarantes, sem preencher ausências."
+    },
+    {
+      "id": "compras-mundo",
+      "missao": "petroleo-3",
+      "frase": "Em 2025, China, Estados Unidos e Índia lideraram em valor declarado de importação de petróleo bruto entre países com dados no WITS.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2025",
+      "fonte": {
+        "nome": "Banco Mundial — WITS, UN Comtrade, importações",
+        "url": "https://wits.worldbank.org/trade/comtrade/en/country/ALL/year/2025/tradeflow/Imports/partner/WLD/product/270900",
+        "tipo": "organismo internacional",
+        "termos_url": "https://wits.worldbank.org/WITS/wits/registration/TermsAndCondtions.aspx",
+        "uso_comercial": "proibido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "China"
+      },
+      "obs": "HS 270900. Ordem em dólares entre países declarantes, excluído o agregado União Europeia. Não mede barris."
+    },
+    {
+      "id": "eua-extracao",
+      "missao": "petroleo-3",
+      "frase": "Nos Estados Unidos, a produção de bruto foi de 9.208 mil barris por dia em 1973 e 5.822 mil em 2000.",
+      "valor": 5822,
+      "unidade": "mil barris/dia em 2000",
+      "ano": "1973-2000",
+      "fonte": {
+        "nome": "EIA — U.S. Field Production of Crude Oil",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRFPUS2",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "9,208",
+        "trechos": [
+          "5,822"
+        ]
+      },
+      "obs": "Série anual. Década de 1970, coluna 3 e década de 2000, coluna 0."
+    },
+    {
+      "id": "eua-compras",
+      "missao": "petroleo-3",
+      "frase": "Os Estados Unidos importaram 3.244 mil barris de bruto por dia em 1973 e 9.071 mil em 2000.",
+      "valor": 9071,
+      "unidade": "mil barris/dia em 2000",
+      "ano": "1973-2000",
+      "fonte": {
+        "nome": "EIA — U.S. Imports of Crude Oil",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRIMUS2",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "3,244",
+        "trechos": [
+          "9,071"
+        ]
+      },
+      "obs": "Compras brutas no exterior. Médias anuais."
+    },
+    {
+      "id": "origem-canada",
+      "missao": "petroleo-3",
+      "frase": "O Canadá forneceu aos Estados Unidos 1.001 mil barris de bruto por dia em 1973 e 1.348 mil em 2000.",
+      "valor": 1348,
+      "unidade": "mil barris/dia em 2000",
+      "ano": "1973-2000",
+      "fonte": {
+        "nome": "EIA — U.S. Imports from Canada of Crude Oil",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRIMUSCA2",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "1,001",
+        "trechos": [
+          "1,348"
+        ]
+      },
+      "obs": "Médias anuais. Compara dois fornecedores, sem afirmar liderança mundial."
+    },
+    {
+      "id": "origem-saudita",
+      "missao": "petroleo-3",
+      "frase": "A Arábia Saudita forneceu aos Estados Unidos 462 mil barris de bruto por dia em 1973 e 1.523 mil em 2000.",
+      "valor": 1523,
+      "unidade": "mil barris/dia em 2000",
+      "ano": "1973-2000",
+      "fonte": {
+        "nome": "EIA — U.S. Imports from Saudi Arabia of Crude Oil",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRIMUSSA2",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "462",
+        "trechos": [
+          "1,523"
+        ]
+      },
+      "obs": "Mesma série e unidade do Canadá, outro fornecedor."
+    },
+    {
+      "id": "xisto-eua",
+      "missao": "petroleo-3",
+      "frase": "Em 2018, o avanço americano veio em grande parte do óleo preso em rochas compactas. Perfurar de lado e abrir fissuras ajudou a extraí-lo.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2018",
+      "fonte": {
+        "nome": "EIA — produção americana de 2018",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=38992",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "horizontal drilling and hydraulic fracturing"
+      },
+      "obs": "The New Map, Daniel Yergin (2020), pp. 18–19 e 67 do extrato. Xisto é um exemplo dessas rochas. Explicação do processo, sem atribuir todo o aumento a uma técnica.",
+      "livro": {
+        "titulo": "The New Map",
+        "autor": "Daniel Yergin",
+        "edicao_ano": 2020,
+        "pagina": "18–19",
+        "ideia": "Perfurar de lado e abrir fissuras ajuda o óleo a sair."
+      }
+    },
+    {
+      "id": "br-extracao-antiga",
+      "missao": "petroleo-3",
+      "frase": "Em 2000 o Brasil produziu 450.626 mil barris de petróleo, cerca de 1,23 milhão por dia.",
+      "valor": 1.231,
+      "unidade": "milhão de barris/dia",
+      "ano": "2000",
+      "fonte": {
+        "nome": "ANP — Anuário 2010, tabela 2.9",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2010/versao-para-impressao.pdf#page=82",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "450.626"
+      },
+      "obs": "Brasil, produção anual em mil barris dividida por 366 dias e por mil."
+    },
+    {
+      "id": "br-compras-antigas",
+      "missao": "petroleo-3",
+      "frase": "Em 2000, o Brasil importou 145.301 mil barris de petróleo.",
+      "valor": 145301,
+      "unidade": "mil barris no ano",
+      "ano": "2000",
+      "fonte": {
+        "nome": "ANP — Anuário 2010, tabela 2.46",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2010/versao-para-impressao.pdf#page=120",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "145.301"
+      },
+      "obs": "Total importado, inclui condensado."
+    },
+    {
+      "id": "br-vendas-antigas",
+      "missao": "petroleo-3",
+      "frase": "Em 2000, o Brasil exportou 6.819 mil barris de petróleo.",
+      "valor": 6819,
+      "unidade": "mil barris no ano",
+      "ano": "2000",
+      "fonte": {
+        "nome": "ANP — Anuário 2010, tabela 2.47",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2010/versao-para-impressao.pdf#page=122",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "6.819"
+      },
+      "obs": "Total exportado, primeira coluna anual."
+    },
+    {
+      "id": "anuncio-tupi",
+      "missao": "petroleo-3",
+      "frase": "Em 8 de novembro de 2007, a Petrobras anunciou Tupi, na Bacia de Santos. A estimativa na época era de 5 a 8 bilhões de barris de petróleo e gás natural.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2007",
+      "fonte": {
+        "nome": "ANP — Nota Técnica 21/2007, p. 4",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/movimentacao-estocagem-e-comercializacao-de-gas-natural/estudos-e-notas-tecnicas/mceppgn/nota-tecnica-21-2007.pdf#page=4",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "estimado em cerca de 5 a 8 bilhões de barris de petróleo e gás natural"
+      },
+      "obs": "Intervalo anunciado, não volume produzido nem reserva provada de petróleo isolado. O anúncio veio após a descoberta."
+    },
+    {
+      "id": "sob-o-sal",
+      "missao": "petroleo-3",
+      "frase": "Desde 2006, descobriram-se no mar brasileiro grandes reservas sob a camada de sal, entre elas Tupi, na Bacia de Santos.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2006",
+      "fonte": {
+        "nome": "EIA — Brasil, petróleo no mar",
+        "url": "https://www.eia.gov/international/content/analysis/countries_long/Brazil/",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "vast offshore oil reserves have been discovered deep beneath a layer of salt"
+      },
+      "obs": "The New Map, Daniel Yergin (2020), pp. 50–51 do extrato. Localização geológica, sem volume."
+    },
+    {
+      "id": "br-pre-sal",
+      "missao": "petroleo-3",
+      "frase": "Em 2025, o Brasil produziu 3,8 milhões de barris de petróleo por dia. O pré-sal respondeu por cerca de 80% desse total.",
+      "valor": 80,
+      "unidade": "% aproximado da produção nacional de petróleo",
+      "ano": "2025",
+      "fonte": {
+        "nome": "ANP — dados consolidados de 2025",
+        "url": "https://www.gov.br/anp/pt-br/canais_atendimento/imprensa/noticias-comunicados/anp-divulga-dados-consolidados-do-setor-regulado-em-2025",
+        "tipo": "oficial",
+        "termos_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "A produção de petróleo do pré-sal teve média de 3 milhões de barris/dia no ano, cerca de 80% da produção brasileira."
+      },
+      "obs": "O Anuário 2026, tabela 2.14, traz 1.101.488,72 de 1.376.065,40 mil barris, com condensado. Só petróleo."
+    },
+    {
+      "id": "saida-golfo",
+      "missao": "petroleo-3",
+      "frase": "Em 2025, Ormuz ligava o Golfo Pérsico ao Golfo de Omã. Arábia Saudita, Kuwait, Iraque e Emirados Árabes Unidos produziam petróleo na região do Golfo Pérsico.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2025",
+      "fonte": {
+        "nome": "EIA — World Oil Transit Chokepoints",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "tipo": "governo estrangeiro",
+        "termos_url": "https://www.eia.gov/about/copyrights_reuse.php",
+        "uso_comercial": "permitido",
+        "lido_em": "2026-12-20",
+        "como_li": "página aberta",
+        "trecho": "connects the Persian Gulf with the Gulf of Oman"
+      },
+      "obs": "Referência geográfica para o mapa do primeiro semestre. Sem volume."
+    }
+  ],
+  "rotas": []
+}
