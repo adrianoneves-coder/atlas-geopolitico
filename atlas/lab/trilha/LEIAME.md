@@ -64,6 +64,12 @@ A trilha abre `../unidade/?u=<id>&parte=<parte>&de=trilha`. Com `de=trilha`:
 
 Sem `de=trilha`, o tocador funciona como antes, com a tela inicial da unidade.
 
+## Modo de revisão
+
+No fim da página, "Ligar o modo de revisão" (o mesmo que abrir com `?rev=1`; `?rev=0` desliga). Ligado, a trilha e o tocador ganham o botão "Anotar" no topo, e o fim da trilha mostra as anotações guardadas, com "Apagar" em cada uma (e "Editar" nas gerais), "Anotar algo geral", "Copiar retorno", "Apagar todas" (com confirmação) e "Desligar o modo de revisão".
+
+O bloco e as anotações são de `../unidade/revisao.js`: a trilha só informa a tela (`contexto({ lugar: 'trilha' })`) e põe o bloco (`blocoDaTrilha()`) no fim da página. Ficam na chave `atlas-lab-revisao`, separada do progresso: "Recomeçar do zero" não apaga anotação. O formato está no [LEIAME do tocador](../unidade/LEIAME.md#modo-de-revisão).
+
 ## Desenho
 
 O traço do caminho e os botões redondos são `<canvas>`, porque o Samsung Internet com tema escuro repinta SVG. O pulso da parada da vez e a entrada das marcas somem com "reduzir movimento".

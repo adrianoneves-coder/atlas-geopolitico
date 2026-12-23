@@ -293,8 +293,41 @@ Vista de perto (altura do mapa até 17° de latitude, como as telas do Golfo) us
 
 `fatos.json` e `lugares.json` são gerados por `node atlas/lab/unidade/gerar-dados.mjs` (copia `codex/entregas/C-34-fatos.json`, `C-41-fatos.json` quando existir e, por último, `fatos-lab.json`, desta pasta). Não editar à mão: fato ou lugar novo entra na fonte e o script roda de novo. `fatos-lab.json` guarda os fatos que o laboratório usa e que ainda não estão em `codex/entregas/` na `main`, no formato dos arquivos do Codex (fonte, endereço, data da leitura e o trecho lido); quando o arquivo do Codex com o mesmo fato entrar no gerador, o fato sai de `fatos-lab.json`, porque `id` repetido faz o gerador parar.
 
+## Modo de revisão
+
+Serve para anotar o retorno em cada tela, jogando, e copiar tudo para colar num chat. Fica em `revisao.js` (`window.LabRevisao`), carregado pelo tocador e pela trilha. Nada sai do aparelho.
+
+- **Ligar:** `?rev=1` no endereço do tocador ou da trilha, ou o botão no fim da trilha. **Desligar:** `?rev=0` ou o botão da trilha. A escolha fica guardada e o `rev` sai do endereço. Desligar não apaga as anotações.
+- **Desligado**, o tocador fica igual: nenhum botão. Se o navegador não deixa guardar, o modo não liga e nada aparece.
+- **Ligado**, o topo ganha "Anotar" (com um "1" ao lado quando a tela já tem anotação). A folha diz de que tela se trata e guarda um tipo ("Pergunta ruim", "Texto", "Imagem ou cena", "Mapa ou gráfico", "Defeito" ou "Gostei"), um texto de até 500 caracteres, ou os dois. É uma anotação por tela: abrir de novo edita. A tela que volta depois do erro é a mesma tela. A chave da anotação leva um resumo do texto da tela: se a unidade for reescrita, a anotação antiga continua na lista da trilha, mas não aparece na tela que passou a ocupar aquela posição.
+- **"Copiar retorno"** monta o texto com a versão dos arquivos, as anotações gerais e as de cada tela. Se a cópia falhar, o texto aparece para copiar à mão.
+
+O que fica guardado, na chave `atlas-lab-revisao` do `localStorage`:
+
+```json
+{
+  "versao": 1,
+  "ligado": true,
+  "notas": [
+    { "id": "geral/mb1x2k9f3a", "tipo": "Imagem ou cena", "texto": "as cenas estão paradas", "onde": null },
+    {
+      "id": "tela/petroleo-u2-fable/l1/3/1k2j9x", "tipo": "Pergunta ruim", "texto": "dá para responder sem ler",
+      "onde": {
+        "lugar": "tela", "unidade": "petroleo-u2-fable", "trecho": "...",
+        "parte": { "id": "l1", "tipo": "licao", "titulo": "Um ano na vida do barril", "subtitulo": "Lição 1 · economia" },
+        "numero": 3, "total": 8, "tipo": "escolha", "volta": false
+      }
+    }
+  ]
+}
+```
+
+As notas ficam na ordem em que foram criadas. Conteúdo estragado ou de outra `versao` conta como vazio; ao mudar o formato, subir `VERSAO` em `revisao.js`.
+
+O tocador informa a tela aberta com `LabRevisao.contexto({...})`, no formato de `onde`, a cada mudança. `lugar` é `inicio` (tela inicial da unidade), `abertura`, `tela`, `revisao` (o aviso antes de rever os erros) ou `fim`; a trilha informa `trilha`. `numero` é a posição da tela na parte, não na fila da sessão; `volta` diz se ela voltou por causa de um erro; `trecho` é o começo da fala, cortado em 90 caracteres. Tela nova no tocador precisa informar o contexto também, senão o botão anota a anterior.
+
 ## Versão dos arquivos
 
-Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) e a trilha (`trilha/index.html`) estão em `?v=2026-12-23f`, sempre a mesma nas duas, e as páginas de `animacoes/` em `?v=2026-12-18b`.
+Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) e a trilha (`trilha/index.html`) estão em `?v=2026-12-23g`, sempre a mesma nas duas, e as páginas de `animacoes/` em `?v=2026-12-18b`.
 
-O valor é a data do dia com uma letra (`2026-12-23f`). O tocador e a trilha leem o `v` do endereço do próprio script e o repetem ao buscar os arquivos de dados (`unidades/<id>.json`, `fatos.json`, `lugares.json`, `img/creditos.json`, `arte/palco.json` e `trilha.json`). Por isso **mudança só de conteúdo também pede versão nova**: sem ela, o celular pode mostrar o texto velho. Basta trocar nas duas páginas; não há versão escrita dentro do JavaScript.
+O valor é a data do dia com uma letra (`2026-12-23g`). O tocador e a trilha leem o `v` do endereço do próprio script e o repetem ao buscar os arquivos de dados (`unidades/<id>.json`, `fatos.json`, `lugares.json`, `img/creditos.json`, `arte/palco.json` e `trilha.json`). Por isso **mudança só de conteúdo também pede versão nova**: sem ela, o celular pode mostrar o texto velho. Basta trocar nas duas páginas; não há versão escrita dentro do JavaScript.

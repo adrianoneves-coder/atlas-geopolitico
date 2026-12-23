@@ -801,3 +801,103 @@ h2.rotulo { margin: 18px 0 8px; }
 .fato-obs summary { min-height: var(--alvo); display: flex; align-items: center; font-size: 14px; color: var(--text-2); cursor: pointer; }
 .fato-obs p { font-size: 14px; color: var(--muted); }
 #folha-fechar { margin-top: 8px; }
+
+/* ------------------------------------------------------------ modo de revisão (revisao.js), no tocador e na trilha
+   Nada disto aparece com o modo desligado, a não ser o botão de ligar, no fim da trilha. */
+/* em 375 px a tela inicial da unidade tem no topo o link, a versão, "Anotar" e o som: menos espaço entre eles */
+.topo.com-revisao { gap: 4px; }
+.topo.com-revisao .topo-titulo { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rev-anotar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--alvo);
+  padding: 0 8px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--raio-controle);
+  color: var(--warning);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rev-anotar:hover { background: var(--interno); }
+.rev-marca {
+  min-width: 18px;
+  padding: 0 5px;
+  border: 1px solid var(--warning);
+  border-radius: 999px;
+  background: var(--interno);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+.rev-folha { color: var(--text); margin: auto auto 0; max-width: none; max-height: 90vh; max-height: 90dvh; }
+.rev-folha::backdrop { background: rgba(0, 0, 0, 0.6); }
+.rev-folha > p { font-size: 16px; color: var(--text-2); }
+.rev-folha > .rev-trecho { font-size: 15px; line-height: 1.4; }
+.rev-tipos { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 12px 0 0; padding: 0; border: 0; }
+.rev-tipos legend, .rev-rotulo { padding: 0; font-size: 15px; font-weight: 700; color: var(--text-2); }
+.rev-tipos legend { margin-bottom: 6px; }
+.rev-rotulo { display: block; margin: 12px 0 6px; }
+/* o rádio de verdade fica invisível por cima da pastilha; a escolhida ganha a marca escrita, além da cor */
+.rev-tipo { position: relative; display: block; }
+.rev-tipo input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rev-tipo span {
+  display: flex;
+  align-items: center;
+  min-height: var(--alvo);
+  padding: 0 14px;
+  border: 2px solid var(--contorno);
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 15px;
+}
+.rev-tipo input:hover + span { border-color: var(--accent); }
+.rev-tipo input:checked + span { background: var(--interno); border-color: var(--accent); font-weight: 700; }
+.rev-tipo input:checked + span::before { content: "✓"; margin-right: 6px; color: var(--accent); }
+.rev-tipo input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 2px; }
+.rev-campo {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--interno);
+  color: var(--text);
+  border: 1px solid var(--contorno);
+  border-radius: var(--raio-controle);
+  font: inherit;
+  line-height: 1.4;
+  resize: vertical;
+}
+.rev-aviso { font-size: 15px; color: var(--text); }
+.rev-aviso:not(:empty) { margin-top: 8px; }
+.rev-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.rev-discreto {
+  display: block;
+  min-height: var(--alvo);
+  margin: 4px auto 0;
+  padding: 0 16px;
+  background: transparent;
+  border: 0;
+  font-size: 15px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rev-discreto:hover { color: var(--text); }
+.rev-guardadas { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--hair); }
+.rev-conta { font-size: 14px; color: var(--muted); }
+.rev-copiar { margin-top: 8px; }
+.rev-copiar .rev-campo { margin-top: 8px; font-size: 14px; }
+.rev-copiar .secundario:disabled { color: var(--muted); border-color: var(--border); }
+.rev-bloco { margin: 24px 0 8px; padding: 12px 14px; border: 1px solid var(--contorno); border-radius: var(--raio); }
+.rev-bloco h2 { font-size: 18px; }
+.rev-lista { list-style: none; margin: 8px 0 0; padding: 0; }
+.rev-lista li { padding: 10px 0 0; border-top: 1px solid var(--hair); }
+.rev-onde { font-size: 14px; color: var(--muted); }
+.rev-nota { font-size: 16px; white-space: pre-line; }
+.rev-nota-acoes { display: flex; gap: 20px; }
+.rev-nota-acoes .rev-discreto { min-width: var(--alvo); margin: 0; padding: 0; text-align: left; }
+.rev-geral { margin-top: 12px; }

@@ -29,6 +29,9 @@
  * Botões do palco: depois da resposta, no alto do mapa, "Rever a rota" (o movimento do mapa toca de novo) e a troca
  * entre o mapa e a foto ou o gráfico (ver "botões do palco", abaixo, e LEIAME.md).
  *
+ * Modo de revisão: a cada mudança de tela, o tocador diz a revisao.js que tela está aberta (naRevisao); o botão "Anotar"
+ * e as anotações são de lá. Com o modo desligado, nada muda aqui.
+ *
  * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), grafico.js (LabGrafico), palco.js (LabPalco), som.js (LabSom) e topojson-client (window.topojson). Sem o
  * mapa (contorno que não carrega, script que falha), o tocador segue sem países, com um aviso discreto.
  */
@@ -62,6 +65,12 @@
   const dataBr = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso.split('-').reverse().join('/') : (iso || '');
   const ehObjeto = v => v !== null && typeof v === 'object' && !Array.isArray(v);
   const lista = v => Array.isArray(v) ? v : [];
+
+  // o modo de revisão é opcional: sem o script dele, o tocador segue igual
+  function naRevisao(lugar, extras) {
+    if (!window.LabRevisao) return;
+    window.LabRevisao.contexto({ lugar, unidade: uId, parte: parte && { id: parte.id, tipo: parte.tipo, titulo: parte.titulo, subtitulo: parte.subtitulo }, ...extras });
+  }
 
   let dados = null, unidade = null, mapa = null, mapaOk = false, uId = AMOSTRA;
   let parte = null, sessao = null, avisouRevisao = false, maxProgresso = 0;
@@ -273,6 +282,7 @@
     geracao++;
     parte = null; sessao = null; ui = null;
     topo('inicio');
+    naRevisao('inicio', { trecho: unidade.unidade.pergunta });
     alturaDoMapa('alto');
     limparPainel();
     mapaNeutro();
@@ -322,6 +332,7 @@
   // Não está na fila da sessão: não conta no progresso nem no placar, não volta na revisão e não toca som.
   function aberturaDaParte() {
     const minha = ++geracao;
+    naRevisao('abertura', { trecho: parte.objetivo });
     progresso(0);
     limparPainel();
     mapa.tirarPontos();
@@ -387,6 +398,8 @@
     if (!it) { fimDaParte(); return; }
     if (sessao.ehPrimeiraRevisao && !avisouRevisao) { avisoDeRevisao(); return; }
     const tela = ehObjeto(it.tela) ? it.tela : {};
+    // o número é o da tela na parte, não o da fila: a tela errada volta no fim com o mesmo número
+    naRevisao('tela', { numero: parte.telas.indexOf(it.tela) + 1, total: parte.telas.length, tipo: tela.tipo, volta: it.revisao, trecho: textoDaTela(tela) });
     ui = { tela, geracao: minha, respondida: false, resposta: null, personagem: null, revisao: it.revisao };
     // foto e gráfico só em tela que toca de verdade (tipo conhecido e completo); com gráfico, a foto fica de fora.
     // "antes" e qualquer gráfico pedem o palco alto (o gráfico precisa de altura para ser lido)
@@ -439,8 +452,12 @@
     if (foco) foco.focus({ preventScroll: true });
   }
 
+  // o texto principal da tela: a fala ou, sem ela, o que a tela tiver
+  const textoDaTela = tela => [tela.fala, tela.manchete, tela.frase, tela.acao].find(t => typeof t === 'string' && t.trim()) || '';
+
   function avisoDeRevisao() {
     avisouRevisao = true;
+    naRevisao('revisao', { trecho: 'Vamos rever o que escapou.' });
     ui = null;
     alturaDoMapa('alto');
     if (!seguirNoPalco('rumo', 'pensando')) mapaNeutro();
@@ -459,6 +476,7 @@
 
   function fimDaParte() {
     ui = null;
+    naRevisao('fim');
     progresso(1);
     alturaDoMapa('alto');
     if (seguirNoPalco(null, 'comemora')) camadaPalco.reagir('comemora'); else mapaNeutro();
