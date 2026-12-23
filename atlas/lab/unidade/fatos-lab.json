@@ -1,5 +1,5 @@
 {
-  "_nota": "Fatos que o laboratório usa e que ainda não estão nos arquivos que gerar-dados.mjs lê (C-34 e C-41). gerar-dados.mjs lê este arquivo por último. Os cinco primeiros foram levantados pelo Codex na C-49 e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Os de 2026-12-22 entraram na A-109 (unidade 1 completa), cada um com a fonte aberta no navegador: seis da C-49 (luz-drake, oleo-e-processo, projeto-refinaria, br-origem, ben-diesel-producao e ben-gasolina-producao), dois da C-43 (brasil-exporta-bruto e brasil-importa-bruto) e dois levantados na própria A-109 (querosene-pandemia-2020 e refino-br-2025), que ainda pedem a reconferência do Codex. Quando um arquivo do Codex com o mesmo fato entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro.",
+  "_nota": "Fatos que o laboratório usa e que ainda não estão nos arquivos que gerar-dados.mjs lê (C-34 e C-41). gerar-dados.mjs lê este arquivo por último. Os cinco primeiros foram levantados pelo Codex na C-49 e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Os de 2026-12-22 entraram na A-109 (unidade 1 completa), cada um com a fonte aberta no navegador: seis da C-49 (luz-drake, oleo-e-processo, projeto-refinaria, br-origem, ben-diesel-producao e ben-gasolina-producao), dois da C-43 (brasil-exporta-bruto e brasil-importa-bruto) e dois levantados na própria A-109 (querosene-pandemia-2020, no lugar de voos-pandemia, da IEA, cuja página não abriu no navegador, e refino-br-2025, da mesma página de bruto-br-2025), reconferidos na fonte pelo Codex em 2026-12-23, conforme informado pela orquestradora. O de 2026-12-23 (refinarias-ajuste-2020) entrou na A-112: a página foi aberta no navegador pela orquestradora, que passou o resumo e o trecho; quem escreveu o registro não abriu a página. Na frase de luz-drake saiu, a pedido da revisão da A-112, o ano de invenção do automóvel que a página da EIA dá. Quando um arquivo do Codex com o mesmo fato entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro.",
   "fatos": [
     {
       "id": "barril-litros",
@@ -83,7 +83,7 @@
     },
     {
       "id": "luz-drake",
-      "frase": "Em 1859, na Pensilvânia, Edwin Drake abriu o primeiro poço de petróleo dos Estados Unidos e fez do óleo querosene para iluminar. A gasolina, que saía junto, ele jogava fora. Só com o automóvel, inventado em 1892, ela passou a ter valor.",
+      "frase": "Em 1859, na Pensilvânia, Edwin Drake abriu o primeiro poço de petróleo dos Estados Unidos e fez do óleo querosene para iluminar. A gasolina, que saía junto, ele jogava fora. Só com o automóvel ela passou a ter valor.",
       "valor": null,
       "unidade": null,
       "ano": "1859",
@@ -111,11 +111,27 @@
         "como_li": "página aberta",
         "trecho": "Responses to the COVID-19 pandemic were the main drivers of the decline in petroleum consumption, particularly for transportation fuels. […] Jet fuel consumption decreased […] (the largest decrease of any petroleum product last year) to its lowest level since 1983."
       },
-      "obs": "Fato levantado na A-109, fora da C-49, para o lugar de voos-pandemia (IEA), cuja página não abriu no navegador (verificação anti-robô). A porcentagem de queda que a página traz não é usada em tela. Falta a reconferência do Codex."
+      "obs": "A página traz também a porcentagem da queda, que não é usada em tela."
+    },
+    {
+      "id": "refinarias-ajuste-2020",
+      "frase": "Em 2020, com a pandemia, a procura por gasolina e por querosene de aviação caiu nos Estados Unidos. Em resposta, as refinarias do país mudaram a operação e fizeram proporcionalmente menos gasolina e menos querosene de aviação, e mais destilados (o grupo do diesel).",
+      "valor": null,
+      "unidade": null,
+      "ano": "2020",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 28 ago. 2020",
+        "url": "https://www.eia.gov/Todayinenergy/detail.php?id=44936",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-23",
+        "como_li": "página aberta no navegador pela orquestradora",
+        "trecho": "refineries changed operations in ways that resulted in less production of motor gasoline and jet fuel"
+      },
+      "obs": "Texto publicado em 28 de agosto de 2020. Diz também que, em abril de 2020, a fatia do querosene de aviação nas refinarias caiu para 5%, a mais baixa da série mensal desde 1993; esse número não é usado em tela."
     },
     {
       "id": "oleo-e-processo",
-      "frase": "Do petróleo bruto leve, a refinaria tira gasolina, diesel e querosene de aviação com a destilação simples. O bruto pesado pede etapas a mais, e mais caras, para dar esses produtos.",
+      "frase": "Do petróleo bruto leve, a refinaria tira gasolina, diesel e querosene de aviação com a destilação simples. O petróleo bruto pesado pede etapas a mais, e mais caras, para dar esses produtos.",
       "valor": null,
       "unidade": null,
       "ano": "2024",
@@ -131,7 +147,7 @@
     },
     {
       "id": "projeto-refinaria",
-      "frase": "Em 2015, mais de 70% do petróleo bruto produzido nos 48 estados contíguos dos Estados Unidos era leve, e 90% do bruto importado era mais pesado. A maioria das refinarias do país foi projetada para bruto médio a pesado.",
+      "frase": "Em 2015, mais de 70% do petróleo bruto produzido nos 48 estados contíguos dos Estados Unidos era leve, e 90% do petróleo bruto importado era mais pesado. A maioria das refinarias do país foi projetada para petróleo bruto médio a pesado.",
       "valor": 90,
       "unidade": "% do bruto importado pelos EUA que era mais pesado",
       "ano": "2015",
@@ -143,7 +159,7 @@
         "como_li": "página aberta",
         "trecho": "In 2015, more than 70% of the crude oil produced in the Lower 48 states was light oil […]. At the same time, 90% of imported crude oil was heavier […]. Most U.S. refineries are designed to run medium to heavy crude oil. However, technical options are available for shifts in input streams to process additional light crude oil."
       },
-      "obs": "O extrato da unidade 1 (nota de leitura) cita The New Map, Daniel Yergin (2020), pp. 59–60: a refinaria é projetada para certos tipos de bruto. A página diz que há como adaptar as refinarias para processar mais bruto leve."
+      "obs": "O extrato da unidade 1 (nota de leitura) cita The New Map, Daniel Yergin (2020), pp. 59–60: a refinaria é projetada para certos tipos de petróleo bruto. A página diz que há como adaptar as refinarias para processar mais petróleo bruto leve."
     },
     {
       "id": "br-origem",
@@ -207,7 +223,7 @@
         "como_li": "página aberta",
         "trecho": "A produção nacional de derivados diminuiu 1,4% em 2025 e atingiu 2,2 milhões de barris/dia, em torno de 86,4% da capacidade instalada de refino."
       },
-      "obs": "Fato levantado na A-109, fora da C-49, na mesma página de bruto-br-2025 (mesma fonte e mesmo ano, para a comparação não misturar anos). Falta a reconferência do Codex."
+      "obs": "Mesma página e mesmo ano do dado da produção de petróleo, para a comparação não misturar anos."
     },
     {
       "id": "ben-diesel-producao",

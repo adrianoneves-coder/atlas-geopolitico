@@ -15,7 +15,7 @@
   "id": "petroleo",
   "titulo": "Petróleo",
   "unidades": [
-    { "id": "petroleo-u1-fable", "titulo": "Bruto e derivado", "pronta": true },
+    { "id": "petroleo-u1-fable", "titulo": "Petróleo bruto e derivado", "pronta": true },
     { "id": "petroleo-u2-fable", "titulo": "Sobra e falta", "pronta": false }
   ]
 }
