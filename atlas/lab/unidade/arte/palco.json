@@ -1,0 +1,63 @@
+{
+  "_nota": "Catálogo do palco das cenas (campo \"palco\", formato em ../LEIAME.md). Arquivos desta pasta. Medidas em porcentagem. A borda, o chão, a escala e a largura das entradas da C-52 são provisórias: conferir com o relatório dela quando a arte chegar.",
+  "faltam": [
+    "cais-vazio.webp",
+    "cais-vazio-celular.webp",
+    "refinaria.webp",
+    "refinaria-celular.webp",
+    "patio-caminhoes.webp",
+    "patio-caminhoes-celular.webp",
+    "navio-tanque-a.png",
+    "navio-tanque-b.png",
+    "caminhao-tanque.png",
+    "lia-corpo-apontando.png",
+    "lia-corpo-anotando.png",
+    "lia-corpo-sinalizando.png",
+    "lia-corpo-preocupada.png",
+    "lia-corpo-comemorando.png",
+    "rumo-corpo-apontando.png",
+    "rumo-corpo-surpreso.png",
+    "rumo-corpo-comemorando.png",
+    "rumo-corpo-pensando.png"
+  ],
+  "cenarios": {
+    "porto": { "nome": "um porto de dia, com tanques e um navio ao fundo", "arquivo": "porto.webp", "celular": "porto-celular.webp", "borda": 54, "chao": 78, "escala": 57.35 },
+    "cais-vazio": { "nome": "o cais do porto, com o mar livre à frente", "arquivo": "cais-vazio.webp", "celular": "cais-vazio-celular.webp", "borda": 54, "chao": 78, "escala": 57.35, "reserva": "porto" },
+    "refinaria": { "nome": "uma refinaria de dia, com torres, tubos e tanques", "arquivo": "refinaria.webp", "celular": "refinaria-celular.webp", "borda": 54, "chao": 78, "escala": 57.35 },
+    "patio-caminhoes": { "nome": "o pátio de caminhões do porto", "arquivo": "patio-caminhoes.webp", "celular": "patio-caminhoes-celular.webp", "borda": 54, "chao": 78, "escala": 57.35, "reserva": "porto" }
+  },
+  "personagens": {
+    "lia": {
+      "nome": "Lia",
+      "x": 40,
+      "base": "parada",
+      "poses": {
+        "parada": { "arquivo": "lia-corpo.png", "pe": 98.2 },
+        "apontando": { "arquivo": "lia-corpo-apontando.png", "pe": 98.2 },
+        "anotando": { "arquivo": "lia-corpo-anotando.png", "pe": 98.2 },
+        "sinalizando": { "arquivo": "lia-corpo-sinalizando.png", "pe": 98.2 },
+        "preocupada": { "arquivo": "lia-corpo-preocupada.png", "pe": 98.2 },
+        "comemorando": { "arquivo": "lia-corpo-comemorando.png", "pe": 98.2 }
+      },
+      "momentos": { "certo": "comemorando", "errado": "preocupada", "comemora": "comemorando" }
+    },
+    "rumo": {
+      "nome": "Rumo",
+      "x": 67,
+      "base": "parado",
+      "poses": {
+        "parado": { "arquivo": "rumo-corpo.png", "pe": 97 },
+        "apontando": { "arquivo": "rumo-corpo-apontando.png", "pe": 97 },
+        "surpreso": { "arquivo": "rumo-corpo-surpreso.png", "pe": 97 },
+        "comemorando": { "arquivo": "rumo-corpo-comemorando.png", "pe": 97 },
+        "pensando": { "arquivo": "rumo-corpo-pensando.png", "pe": 97 }
+      },
+      "momentos": { "pensando": "pensando", "certo": "comemorando", "errado": "surpreso", "comemora": "comemorando" }
+    }
+  },
+  "pecas": {
+    "navio-tanque-a": { "nome": "um navio-tanque", "arquivo": "navio-tanque-a.png", "largura": 40, "pe": 100 },
+    "navio-tanque-b": { "nome": "outro navio-tanque", "arquivo": "navio-tanque-b.png", "largura": 40, "pe": 100 },
+    "caminhao-tanque": { "nome": "um caminhão-tanque", "arquivo": "caminhao-tanque.png", "largura": 28, "pe": 100 }
+  }
+}

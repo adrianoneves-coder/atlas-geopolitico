@@ -21,7 +21,11 @@
    anos da série em ordem, até 3 destaques, alvo e candidatos só em
    tocar-no-mapa "antes", até 6 partes, parte por diferença com total, e o
    tipo de tela em que cada "quando" vale; a fonte do gráfico vale como a
-   fonte da tela, e com gráfico "antes" o mapa é opcional).
+   fonte da tela, e com gráfico "antes" o mapa é opcional);
+   "palco" (só na cena: cenário, personagens, poses e peças do catálogo
+   arte/palco.json, posições de 0 a 100). O próprio catálogo é conferido
+   (medidas, poses dos momentos, arquivo repetido); arquivo que não está em
+   arte/ nem na lista "faltam", ou que está nos dois, é aviso.
    Termina com "OK: nenhum erro" ou lista os erros e sai com código 1.
    Avisos não derrubam. Sem dependências: só Node 18+.
    ========================================================================== */
@@ -59,11 +63,30 @@ for (const f of Array.isArray(creditosJson.imagens) ? creditosJson.imagens : [])
   imagens[f.id] = { ...f, arquivoExiste: existe };
 }
 
+// catálogo do palco das cenas: com erro nele, para aqui (as telas dependem dele)
+const PASTA_ARTE = path.join(AQUI, 'arte');
+let palco = null;
+try { palco = await lerJson(path.join(PASTA_ARTE, 'palco.json')); }
+catch (e) { console.log(`ERRO  não consegui ler arte/palco.json: ${e.message}`); process.exit(1); }
+const catalogo = N.problemasDoCatalogo(palco);
+if (catalogo.erros.length) {
+  for (const e of catalogo.erros) console.log(`ERRO  arte/palco.json: ${e}`);
+  console.log(`${catalogo.erros.length} erro(s) no catálogo do palco.`);
+  process.exit(1);
+}
+const naPasta = new Set(await fs.readdir(PASTA_ARTE));
+for (const a of catalogo.arquivos) {
+  const falta = (palco.faltam || []).includes(a);
+  if (falta && naPasta.has(a)) console.log(`AVISO arte/palco.json: ${a} já está em arte/: tire de "faltam" para o tocador usar`);
+  if (!falta && !naPasta.has(a)) console.log(`AVISO arte/palco.json: ${a} não está em arte/ nem em "faltam": o tocador vai pedir e não vai achar`);
+}
+
 const dados = {
   fatos: Object.fromEntries((fatosJson.fatos || []).map(f => [f.id, f])),
   lugares: lugaresJson.lugares || {},
   paises: lugaresJson.paises || {},
   imagens,
+  palco,
 };
 
 const { erros, avisos } = N.validarUnidade(unidade, dados);
