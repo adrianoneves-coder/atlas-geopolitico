@@ -55,17 +55,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-115 · Jogo: modo de revisão, para anotar o retorno em cada tela
-- **Porte:** M · **Modelo:** Opus 5.5; revisão Sonnet 5.5 · **Meta:** Jogo 2
-- Pedido do dono em 2026-12-23: "tenho alguns feedbacks, como posso estruturar melhor pra vc e mostrar quais telas n curti e oq temis que ajustar ?"; à proposta de um botão de anotar em cada tela, respondeu "Cria o botão". Hoje o jogo não mostra qual tela está aberta, e o retorno depende de captura de tela.
-- [ ] O modo de revisão se liga pelo endereço (`?rev=1`) e por um botão na tela inicial da trilha, e fica guardado no aparelho. Desligado, o jogo fica igual ao de hoje.
-- [ ] Com o modo ligado, toda tela do tocador (abertura, telas, revisão do erro e fim da parte) e a tela inicial da trilha têm o botão "Anotar". A folha mostra de que tela se trata, deixa escolher o tipo (pergunta, texto, imagem ou cena, mapa ou gráfico, defeito, gostei) e escrever uma linha.
-- [ ] A anotação fica guardada no aparelho, sobrevive a fechar o navegador e pode ser editada ou apagada. Dá para anotar algo geral, sem tela.
-- [ ] "Copiar retorno" junta todas as anotações num texto pronto para colar no chat, com unidade, parte, número e tipo da tela e o começo do texto dela. Se a cópia falhar, o texto aparece para copiar à mão. Há como apagar tudo, com confirmação.
-- [ ] Nada de SVG novo, sem dependência nova, interface em português do Brasil; nada sai do aparelho.
-- [ ] As unidades tocam como antes; validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
-- [ ] Funciona em 375 px e 1280 px, com teclado, sem erro no console.
-
 ## Bloqueadas
 
 _(nenhum item)_
@@ -205,6 +194,24 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-115 · Jogo: modo de revisão, para anotar o retorno em cada tela
+- **Porte:** M · **Modelo:** Opus 5.5; revisão Sonnet 5.5 · **Meta:** Jogo 2
+- **Feito por:** Opus 5.5 (`dev-m`); revisão Sonnet 5.5 (`revisor` com o modelo trocado), sem defeito, duas melhorias aplicadas pela orquestradora; conferência no navegador pela Fable 5.2 (orquestradora). PR 153 mesclado em 2026-12-23 (só mexe em `atlas/lab/`).
+- Pedido do dono em 2026-12-23: "tenho alguns feedbacks, como posso estruturar melhor pra vc e mostrar quais telas n curti e oq temis que ajustar ?"; à proposta de um botão de anotar em cada tela, respondeu "Cria o botão". Hoje o jogo não mostra qual tela está aberta, e o retorno depende de captura de tela.
+- [x] O modo de revisão se liga pelo endereço (`?rev=1`) e por um botão na tela inicial da trilha, e fica guardado no aparelho. Desligado, o jogo fica igual ao de hoje.
+- [x] Com o modo ligado, toda tela do tocador (abertura, telas, revisão do erro e fim da parte) e a tela inicial da trilha têm o botão "Anotar". A folha mostra de que tela se trata, deixa escolher o tipo (pergunta, texto, imagem ou cena, mapa ou gráfico, defeito, gostei) e escrever uma linha.
+- [x] A anotação fica guardada no aparelho, sobrevive a fechar o navegador e pode ser editada ou apagada. Dá para anotar algo geral, sem tela.
+- [x] "Copiar retorno" junta todas as anotações num texto pronto para colar no chat, com unidade, parte, número e tipo da tela e o começo do texto dela. Se a cópia falhar, o texto aparece para copiar à mão. Há como apagar tudo, com confirmação.
+- [x] Nada de SVG novo, sem dependência nova, interface em português do Brasil; nada sai do aparelho.
+- [x] As unidades tocam como antes; validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
+- [x] Funciona em 375 px e 1280 px, com teclado, sem erro no console.
+- Entregue: `atlas/lab/unidade/revisao.js` (botão "Anotar", folha de anotação, armazenamento no aparelho na chave `atlas-lab-revisao`, texto de saída); o tocador e a trilha informam a tela aberta; bloco "Modo de revisão" no fim da trilha (lista, anotar algo geral, copiar, apagar todas, desligar); versão `2026-12-23g`.
+- Conferido pela orquestradora: em 375 px, modo desligado sem nenhum elemento novo no tocador; ligado pelo botão da trilha e por `?rev=1`, desligado por `?rev=0`; uma lição jogada inteira com erros (oito telas, aviso de revisão, três voltas do erro e fim com o nome certo); cena vinda da trilha; guardar, reabrir para editar, Esc com o foco de volta ao botão; teclas "2" e Enter com a folha aberta não respondem a pergunta por baixo; cópia que dá certo e cópia negada (texto selecionado no campo); "Apagar todas" com confirmação; em 1280 px, a folha centrada; sem rolagem lateral e sem erro no console.
+- Em aberto: Cancelar e Esc descartam o texto digitado sem avisar; com o armazenamento do navegador cheio, o modo some até liberar espaço; não dá para tirar o tipo depois de escolhido sem cancelar.
+- Não testado: celular de verdade; Samsung Internet com tema escuro; o teclado do Android por cima da folha; o botão "voltar" do celular com a folha aberta; leitor de tela.
+- **Como testar:** `lab/trilha/?rev=1` no celular: entrar numa lição, tocar em "Anotar", guardar, voltar à trilha e tocar em "Copiar retorno".
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/153
 
 ### A-110 · Trilha do petróleo: unidade 2 completa, escrita pelo Fable (Sobra e falta)
 - **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2 · **Depende de:** A-112 na `main` (decisão do dono em 2026-12-22: "Corrigir a unidade 1 antes"; em 2026-12-23 ele dispensou esperar o aceite dele nessa madrugada: "n espere o meu okay para avanaçar")
