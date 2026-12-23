@@ -1,0 +1,2685 @@
+{
+ "unidade": {
+  "id": "petroleo-u3-fable",
+  "pergunta": "Por que o petróleo viaja tanto?",
+  "resposta_esperada": "Porque o petróleo que dá para tirar do chão está em poucos países, e muitos dos que mais usam ficam longe deles. Ter reserva não é produzir, e até quem produz muito pode comprar de fora. O mapa de quem tem e de quem precisa muda com o tempo.",
+  "abertura": {
+   "fala": "A notícia diz: “Estados Unidos, maior produtor de petróleo”. E diz: “China, maior compradora”. Quem tem? Quem precisa?",
+   "mapa": {
+    "caixa": [
+     -170,
+     -55,
+     180,
+     75
+    ],
+    "acender": [
+     "US",
+     "CN"
+    ]
+   }
+  }
+ },
+ "cadeia": [
+  {
+   "n": 1,
+   "elo": "Reserva é o petróleo que se sabe onde está e que compensa tirar do chão. Ela está em poucos lugares: em 2025, cinco dos dez países com mais reserva ficavam em volta do Golfo Pérsico.",
+   "fatos": [
+    "reserva-viavel",
+    "reservas-dez"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 2,
+   "elo": "Ter reserva não é produzir. A Venezuela tinha a maior reserva do mundo em 2023 e tirou menos de 1 milhão de barris por dia; os Estados Unidos, décimos em reserva, foram os que mais produziram em 2025.",
+   "fatos": [
+    "venezuela-reserva-2023",
+    "venezuela-producao-2023",
+    "reservas-dez",
+    "lider-producao"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 3,
+   "elo": "Quem produz muito pode comprar muito. A China tira mais de 4 milhões de barris por dia e é quem mais compra de fora; os Estados Unidos, maior produtor, compraram 6 milhões de barris por dia em 2025.",
+   "fatos": [
+    "china-produz-2024",
+    "china-compra",
+    "eua-importa-2025",
+    "eua-origem-2025",
+    "projeto-refinaria"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 4,
+   "elo": "Por isso o petróleo viaja: no primeiro semestre de 2025, cerca de três quartos do petróleo e dos outros líquidos do mundo viajaram por mar. Em 2022, 93% do petróleo bruto que o Japão comprou veio do Oriente Médio.",
+   "fatos": [
+    "mar-tres-quartos-2025",
+    "japao-2022",
+    "saudita-exporta-2023"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 5,
+   "elo": "O mapa muda. A produção dos Estados Unidos caiu quase pela metade entre 1970 e 2008; com o petróleo tirado de rocha compacta, o país passou a ser o maior produtor em 2018.",
+   "fatos": [
+    "embargo-1973",
+    "eua-producao-1970-2008",
+    "eua-reserva-2008-2019",
+    "eua-reserva-virada-2008",
+    "xisto-eua",
+    "lider-producao"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 6,
+   "elo": "No Brasil, as descobertas do pré-sal começaram em 2006; em 2025, ele deu cerca de 80% do petróleo do país, que vendeu para fora 1,7 milhão de barris por dia a mais do que comprou. Em 2024, 44% do que vendeu foi para a China.",
+   "fatos": [
+    "pre-sal-descoberta-2006",
+    "sob-o-sal",
+    "pre-sal-2018",
+    "br-pre-sal",
+    "br-saldo-2025",
+    "brasil-petroleo-china"
+   ],
+   "simulacao": null
+  }
+ ],
+ "licoes": [
+  {
+   "id": "l1",
+   "titulo": "Quem tem",
+   "objetivo": "Onde está o petróleo do mundo, e por que ter no chão não é tirar do chão.",
+   "elos": [
+    1,
+    2
+   ],
+   "disciplina": "geografia",
+   "telas": [
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "Reserva é o petróleo que se sabe onde está e que compensa tirar do chão. Que país tinha a maior do mundo em 2025?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Venezuela",
+      "mostra": "O mundo, sem nenhum país aceso. Depois do palpite, a Venezuela acende e o número da reserva sobe ao lado dela.",
+      "caixa": [
+       -170,
+       -55,
+       180,
+       75
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "oceano Pacífico",
+        "em": [
+         -140,
+         10
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "depois": {
+       "acender": [
+        "VE"
+       ],
+       "numero": {
+        "lugar": "VE",
+        "valor": 303,
+        "sufixo": " bilhões de barris",
+        "fato": "reservas-dez"
+       }
+      },
+      "descricao": "Mapa do mundo, sem nenhum país em destaque."
+     },
+     "opcoes": [
+      "Arábia Saudita",
+      "Estados Unidos",
+      "Venezuela"
+     ],
+     "certa": 2,
+     "se_errar": null,
+     "descoberta": "A Venezuela: cerca de 303 bilhões de barris em 2025, pelo anuário da ANP, a agência do petróleo do Brasil. A Arábia Saudita vem em segundo.",
+     "fatos": [
+      "reservas-dez",
+      "reserva-viavel"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "Reserva só conta o petróleo que compensa tirar. O preço do barril dobra. O que pode acontecer com a reserva de um país?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Venezuela",
+      "mostra": "O mundo, com a Venezuela acesa: a maior reserva de 2025. O caso do preço é imaginado.",
+      "caixa": [
+       -170,
+       -55,
+       180,
+       75
+      ],
+      "acender": [
+       "VE"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "oceano Pacífico",
+        "em": [
+         -140,
+         10
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do mundo, com a Venezuela em destaque."
+     },
+     "opcoes": [
+      "Cresce: vale tirar mais",
+      "Fica igual: é geologia",
+      "Encolhe: vendem mais depressa"
+     ],
+     "certa": 0,
+     "se_errar": "Releia a primeira frase: que petróleo entra na conta?",
+     "descoberta": "A reserva pode crescer sem ninguém achar petróleo novo: com o barril mais caro, passa a compensar tirar o que antes ficava no chão. A conta da reserva muda com o preço e com o custo.",
+     "fatos": [
+      "reserva-viavel"
+     ],
+     "simulacao": {
+      "premissa": "Caso imaginado, para aplicar a definição de reserva. A EIA, agência de energia do governo dos Estados Unidos, põe as mudanças de preço e de custo entre os motivos que fazem a reserva estimada mudar de um ano para o outro. Não descreve um país nem um ano."
+     }
+    },
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "Este mar estreito é o Golfo Pérsico. Dos dez países com mais reserva em 2025, quantos ficam em volta dele?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Arábia Saudita",
+      "mostra": "O Oriente Médio, com o nome do Golfo Pérsico no mar e nenhum país aceso. Depois do palpite, acendem os cinco países da lista que ficam em volta dele.",
+      "caixa": [
+       30,
+       8,
+       68,
+       42
+      ],
+      "nomes": [
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         51.5,
+         26.8
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "depois": {
+       "acender": [
+        "SA",
+        "IR",
+        "IQ",
+        "AE",
+        "KW"
+       ]
+      },
+      "descricao": "Mapa do Oriente Médio, com o Golfo Pérsico no centro."
+     },
+     "opcoes": [
+      "Dois",
+      "Cinco",
+      "Oito"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "descoberta": "Cinco dos dez países com mais reserva de petróleo em 2025 ficam em volta do Golfo Pérsico: Arábia Saudita, Irã, Iraque, Emirados Árabes Unidos e Kuwait.",
+     "fatos": [
+      "reservas-dez"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "Em 2025, os Estados Unidos foram o país que mais tirou petróleo do chão. Na lista das dez maiores reservas, em que lugar aparecem?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "Os Estados Unidos acesos. Depois do palpite, a barra das dez maiores reservas entra pelo botão do palco.",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque."
+     },
+     "opcoes": [
+      "Em segundo",
+      "Em quinto",
+      "Em décimo"
+     ],
+     "certa": 2,
+     "se_errar": null,
+     "grafico": {
+      "tipo": "partes",
+      "quando": "depois",
+      "titulo": "As dez maiores reservas de petróleo",
+      "unidade": "bilhões de barris, em 2025",
+      "nota": "A primeira parte soma Arábia Saudita, Irã, Iraque, Emirados Árabes Unidos e Kuwait. A barra traz só os dez primeiros.",
+      "partes": [
+       {
+        "nome": "cinco do Golfo Pérsico",
+        "valor": 835.3
+       },
+       {
+        "nome": "Venezuela",
+        "valor": 303.4
+       },
+       {
+        "nome": "Canadá",
+        "valor": 201.3
+       },
+       {
+        "nome": "Rússia",
+        "valor": 107.8
+       },
+       {
+        "nome": "Líbia",
+        "valor": 48.4
+       },
+       {
+        "nome": "Estados Unidos",
+        "valor": 44.7
+       }
+      ],
+      "fonte": {
+       "nome": "ANP, Anuário 2026",
+       "detalhe": "Anuário Estatístico 2026, tabela 1.1 (dados abertos): reservas provadas de petróleo por país",
+       "ano": 2025,
+       "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/anuario-estatistico-2026/secao-1/anuario-2026-dados_abertos-tabela1-1.csv",
+       "lido_em": "2026-12-23"
+      }
+     },
+     "descoberta": "Em décimo. Segundo a EIA, agência de energia do governo dos Estados Unidos, foi o país que mais produziu petróleo bruto em 2025, e tinha só a décima maior reserva. O Brasil nem aparece entre os dez.",
+     "fatos": [
+      "lider-producao",
+      "reservas-dez"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "Em 2023, a Venezuela tinha a maior reserva do mundo. Quanto petróleo bruto ela tirou do chão por dia naquele ano?",
+     "acao": "Dê um palpite, em barris por dia.",
+     "mapa": {
+      "lugar": "Venezuela",
+      "mostra": "A Venezuela acesa, com o Brasil ao lado. Depois do palpite, o número da produção de 2023 sobe ao lado dela.",
+      "foco": [
+       "VE",
+       "BR"
+      ],
+      "acender": [
+       "VE"
+      ],
+      "nomes": [
+       "BR",
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "depois": {
+       "numero": {
+        "lugar": "VE",
+        "valor": 742,
+        "sufixo": " mil barris por dia",
+        "fato": "venezuela-producao-2023"
+       }
+      },
+      "descricao": "Mapa do norte da América do Sul, com a Venezuela em destaque."
+     },
+     "opcoes": [
+      "Uns 700 mil",
+      "Uns 5 milhões",
+      "Uns 13 milhões"
+     ],
+     "certa": 0,
+     "se_errar": null,
+     "descoberta": "Cerca de 740 mil barris por dia em 2023: menos de 1 milhão, vindo da maior reserva do mundo.",
+     "fatos": [
+      "venezuela-producao-2023",
+      "venezuela-reserva-2023"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "O petróleo está lá, no chão da Venezuela, e sai pouco. O que faltou para a reserva virar produção?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Venezuela",
+      "mostra": "A Venezuela acesa, com a produção de 2023 ao lado.",
+      "foco": [
+       "VE",
+       "BR"
+      ],
+      "acender": [
+       "VE"
+      ],
+      "nomes": [
+       "BR",
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "numero": {
+       "lugar": "VE",
+       "valor": 742,
+       "sufixo": " mil barris por dia",
+       "fato": "venezuela-producao-2023"
+      },
+      "descricao": "Mapa do norte da América do Sul, com a Venezuela em destaque e a produção de 2023: 742 mil barris por dia."
+     },
+     "opcoes": [
+      "Mais refinarias",
+      "Mais investimento",
+      "Mais navios"
+     ],
+     "certa": 1,
+     "se_errar": "Pense no que um campo de petróleo precisa para continuar produzindo, ano após ano.",
+     "descoberta": "Segundo a EIA, agência de energia do governo dos Estados Unidos, faltaram investimento e manutenção, e sanções limitaram a entrada de empresas de fora. A maior parte dessa reserva é de petróleo muito pesado.",
+     "fatos": [
+      "venezuela-producao-2023",
+      "venezuela-reserva-2023"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "Manchete 1: “Venezuela tem a maior reserva.” Manchete 2: “Estados Unidos são o maior produtor.” Como as duas podem estar certas?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Venezuela",
+      "mostra": "As Américas, com a Venezuela e os Estados Unidos acesos: um país de cada manchete.",
+      "caixa": [
+       -130,
+       -30,
+       -30,
+       60
+      ],
+      "acender": [
+       "VE",
+       "US"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa das Américas, com a Venezuela e os Estados Unidos em destaque."
+     },
+     "opcoes": [
+      "Uma delas está velha",
+      "Falam de petróleos diferentes",
+      "Medem coisas diferentes"
+     ],
+     "certa": 2,
+     "se_errar": "Repare nas palavras: “reserva” numa, “produtor” na outra.",
+     "descoberta": "Reserva é o petróleo guardado no chão; produção é o que sai dele por dia. Um país pode ser o primeiro numa lista e o décimo na outra.",
+     "fatos": [
+      "reservas-dez",
+      "lider-producao",
+      "reserva-viavel"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "Você cuida das compras de petróleo de um país e precisa de quem entregue já. Que lista você consulta?",
+     "acao": "Decida qual lista usar.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "O mundo, sem nenhum país aceso: o país do caso é imaginado.",
+      "caixa": [
+       -170,
+       -55,
+       180,
+       75
+      ],
+      "descricao": "Mapa do mundo, sem nenhum país em destaque."
+     },
+     "opcoes": [
+      "A dos maiores produtores",
+      "A das maiores reservas",
+      "A dos países mais próximos"
+     ],
+     "certa": 0,
+     "se_errar": "Pense na Venezuela: primeira numa lista. E quanto ela entregava por dia?",
+     "descoberta": "Quem entrega já é quem já tira petróleo do chão: vale a lista dos maiores produtores. A lista das reservas mostra o que pode sair um dia, se houver dinheiro, técnica e tempo.",
+     "fatos": [
+      "reserva-viavel",
+      "lider-producao"
+     ],
+     "simulacao": {
+      "premissa": "Decisão imaginada, para aplicar a diferença entre reserva e produção. Não descreve a compra de nenhum país."
+     },
+     "resumo": true
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "titulo": "Quem precisa",
+   "objetivo": "Quem compra o petróleo do mundo, e por que até quem produz muito compra de fora.",
+   "elos": [
+    3,
+    4
+   ],
+   "disciplina": "economia",
+   "telas": [
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "Este navio enche de petróleo bruto no Iraque, no Golfo Pérsico. No início de 2025, de 4 barris do mundo, quantos viajaram de navio?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Iraque",
+      "mostra": "Depois do palpite, a foto do navio sai e o mapa mostra o Iraque aceso, com o Golfo Pérsico ao lado.",
+      "foco": [
+       "IQ",
+       "Ormuz"
+      ],
+      "acender": [
+       "IQ"
+      ],
+      "nomes": [
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         51.5,
+         26.8
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do Iraque, em destaque, com o Golfo Pérsico ao lado."
+     },
+     "opcoes": [
+      "Um",
+      "Três",
+      "Todos os quatro"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "descoberta": "Três de cada quatro barris viajaram de navio: no primeiro semestre de 2025, cerca de 76% do petróleo e dos outros líquidos produzidos no mundo foram levados por mar.",
+     "fatos": [
+      "mar-tres-quartos-2025"
+     ],
+     "simulacao": null,
+     "imagem": {
+      "id": "petroleiro-iraque",
+      "quando": "antes"
+     },
+     "resumo": true
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "A China é o país que mais compra petróleo bruto de fora. E do próprio chão, quanto ela tirou por dia em 2024?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "China",
+      "mostra": "A China acesa. Depois do palpite, o número do que ela tira do chão sobe ao lado.",
+      "foco": [
+       "CN"
+      ],
+      "acender": [
+       "CN"
+      ],
+      "depois": {
+       "numero": {
+        "lugar": "CN",
+        "valor": 4.2,
+        "sufixo": " milhões de barris/dia",
+        "fato": "china-produz-2024"
+       }
+      },
+      "descricao": "Mapa da China, em destaque."
+     },
+     "opcoes": [
+      "Quase nada",
+      "Uns 2 milhões de barris",
+      "Uns 4 milhões de barris"
+     ],
+     "certa": 2,
+     "se_errar": null,
+     "descoberta": "Mais de 4 milhões de barris por dia, em 2024. A China tira muito petróleo do próprio chão e, mesmo assim, é quem mais compra de fora.",
+     "fatos": [
+      "china-produz-2024",
+      "china-compra"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "aconteceu",
+     "quem": "lia",
+     "quando": "2025",
+     "manchete": "China compra de fora 11,6 milhões de barris de petróleo bruto por dia, recorde do país.",
+     "fala": "E ela tira muito petróleo do próprio chão. O que explica comprar tanto?",
+     "acao": "Escolha a explicação.",
+     "mapa": {
+      "lugar": "China",
+      "mostra": "A China acesa, com o que ela tira do chão por dia ao lado.",
+      "foco": [
+       "CN"
+      ],
+      "acender": [
+       "CN"
+      ],
+      "numero": {
+       "lugar": "CN",
+       "valor": 4.2,
+       "sufixo": " milhões/dia tirados do chão",
+       "fato": "china-produz-2024"
+      },
+      "descricao": "Mapa da China, em destaque, com o petróleo que ela tirou do chão em 2024: 4,2 milhões de barris por dia."
+     },
+     "opcoes": [
+      "Usa mais do que tira",
+      "Tem poucas refinarias",
+      "Revende quase tudo"
+     ],
+     "certa": 0,
+     "se_errar": "Para onde vai o petróleo depois da refinaria? Pense no tamanho do país.",
+     "descoberta": "A China usa muito mais petróleo do que tira do próprio chão: em 2024, foi o segundo país que mais consumiu petróleo e derivados no mundo. Quem compra de fora importa; quem vende para fora exporta.",
+     "fatos": [
+      "china-compra",
+      "china-produz-2024"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "Os Estados Unidos foram o maior produtor de petróleo bruto em 2025. Quanto ainda compraram de fora, por dia?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "Os Estados Unidos acesos. Depois do palpite, o número do que compraram de fora sobe ao lado.",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "depois": {
+       "numero": {
+        "lugar": "US",
+        "valor": 6.2,
+        "sufixo": " milhões de barris/dia",
+        "fato": "eua-importa-2025"
+       }
+      },
+      "descricao": "Mapa dos Estados Unidos, em destaque."
+     },
+     "opcoes": [
+      "Nada",
+      "1 milhão de barris",
+      "6 milhões de barris"
+     ],
+     "certa": 2,
+     "se_errar": null,
+     "descoberta": "Cerca de 6 milhões de barris por dia em 2025. O maior produtor do mundo também é um grande comprador de petróleo bruto.",
+     "fatos": [
+      "eua-importa-2025",
+      "lider-producao"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "O maior produtor do mundo ainda compra muito petróleo bruto de fora. O que as refinarias de lá têm a ver com isso?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "Os Estados Unidos acesos, com o que compraram de fora em 2025 ao lado.",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "numero": {
+       "lugar": "US",
+       "valor": 6.2,
+       "sufixo": " milhões de barris/dia",
+       "fato": "eua-importa-2025"
+      },
+      "descricao": "Mapa dos Estados Unidos, em destaque, com o petróleo bruto comprado de fora em 2025: 6,2 milhões de barris por dia."
+     },
+     "opcoes": [
+      "Estão quase todas paradas",
+      "Pedem outro tipo de petróleo",
+      "São poucas para tanto petróleo"
+     ],
+     "certa": 1,
+     "se_errar": "Lembre da unidade 1: uma refinaria aceita qualquer petróleo bruto?",
+     "descoberta": "Uma das razões é o tipo do petróleo: em 2015, a maioria das refinarias dos Estados Unidos era feita para petróleo bruto médio e pesado, e o país tirava sobretudo petróleo leve.",
+     "fatos": [
+      "projeto-refinaria",
+      "eua-importa-2025"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "Os Estados Unidos compraram petróleo bruto de vários países em 2025. De qual veio a maior parte?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "A América do Norte, com os Estados Unidos acesos. Depois do palpite, o Canadá acende com a parte dele.",
+      "caixa": [
+       -170,
+       8,
+       -50,
+       75
+      ],
+      "acender": [
+       "US"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "depois": {
+       "acender": [
+        "CA"
+       ],
+       "numero": {
+        "lugar": "CA",
+        "valor": 63.4,
+        "sufixo": "%",
+        "fato": "eua-origem-2025"
+       }
+      },
+      "descricao": "Mapa da América do Norte, com os Estados Unidos em destaque."
+     },
+     "opcoes": [
+      "Canadá",
+      "Arábia Saudita",
+      "México"
+     ],
+     "certa": 0,
+     "se_errar": null,
+     "descoberta": "Do Canadá, o vizinho: 63% em 2025, pela conta do órgão de energia do governo canadense. Nem todo petróleo vem de longe, e o Canadá tem a quarta maior reserva do mundo na lista de 2025.",
+     "fatos": [
+      "eua-origem-2025",
+      "reservas-dez"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "O Japão precisa comprar de fora o petróleo que usa. Em 2022, quanto do petróleo bruto veio do Oriente Médio?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Japão",
+      "mostra": "A Ásia, com o Japão aceso numa ponta e o nome do Oriente Médio na outra. Depois do palpite, uma rota se desenha da Arábia Saudita ao Japão e o número aparece.",
+      "caixa": [
+       30,
+       -12,
+       150,
+       50
+      ],
+      "acender": [
+       "JP"
+      ],
+      "nomes": [
+       {
+        "texto": "Oriente Médio",
+        "em": [
+         44,
+         29
+        ],
+        "tipo": "regiao"
+       },
+       {
+        "texto": "oceano Índico",
+        "em": [
+         75,
+         -20
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "depois": {
+       "rota": {
+        "pontos": [
+         "SA",
+         [
+          50.5,
+          26.8
+         ],
+         [
+          56.6,
+          26.4
+         ],
+         [
+          60,
+          20
+         ],
+         [
+          75,
+          6
+         ],
+         [
+          95,
+          6
+         ],
+         [
+          104,
+          1.3
+         ],
+         [
+          112,
+          12
+         ],
+         [
+          125,
+          26
+         ],
+         "JP"
+        ],
+        "estilo": "cheia",
+        "animar": true
+       },
+       "numero": {
+        "lugar": "JP",
+        "valor": 93,
+        "sufixo": "%",
+        "fato": "japao-2022"
+       }
+      },
+      "descricao": "Mapa da Ásia, com o Japão em destaque e o Oriente Médio do outro lado."
+     },
+     "opcoes": [
+      "Um terço",
+      "A metade",
+      "Quase tudo"
+     ],
+     "certa": 2,
+     "se_errar": null,
+     "descoberta": "Quase tudo: em 2022, 93% do petróleo bruto que o Japão comprou veio do Oriente Médio, do outro lado da Ásia.",
+     "fatos": [
+      "japao-2022"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "tocar-no-mapa",
+     "quem": "rumo",
+     "fala": "Em 2023, a Arábia Saudita foi o país que mais vendeu petróleo bruto. Toque na região que ficou com a maior parte.",
+     "acao": "Toque num dos pontos do mapa.",
+     "mapa": {
+      "lugar": "Arábia Saudita",
+      "mostra": "O mundo, com a Arábia Saudita acesa e três pontos sem nome: um na América do Norte, um na Europa e um na Ásia, cada um debaixo do nome da região.",
+      "caixa": [
+       -130,
+       -8,
+       150,
+       72
+      ],
+      "acender": [
+       "SA"
+      ],
+      "nomes": [
+       {
+        "texto": "América do Norte",
+        "em": [
+         -100,
+         56
+        ],
+        "tipo": "regiao"
+       },
+       {
+        "texto": "Europa",
+        "em": [
+         22,
+         60
+        ],
+        "tipo": "regiao"
+       },
+       {
+        "texto": "Ásia",
+        "em": [
+         88,
+         52
+        ],
+        "tipo": "regiao"
+       }
+      ],
+      "alvo": "CN",
+      "candidatos": [
+       "US",
+       "DE",
+       "CN"
+      ],
+      "descricao": "Mapa do mundo, com a Arábia Saudita em destaque e três pontos para tocar: um na América do Norte, um na Europa e um na Ásia."
+     },
+     "se_errar": "Lembre de quem mais compra petróleo bruto no mundo, e de onde vem o do Japão.",
+     "descoberta": "A Ásia ficou com 75% do petróleo bruto que a Arábia Saudita vendeu em 2023, segundo a EIA, agência de energia do governo dos Estados Unidos. E o Brasil também é cliente: em 2024, foi da Arábia Saudita que o país mais comprou petróleo bruto.",
+     "fatos": [
+      "saudita-exporta-2023",
+      "br-origem"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "Notícia: “País passa a comprar petróleo de três regiões, e não de uma só.” O que ele ganha com a mudança?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Japão",
+      "mostra": "O mundo, sem nenhum país aceso: a notícia e o país do caso são inventados.",
+      "caixa": [
+       -170,
+       -55,
+       180,
+       75
+      ],
+      "descricao": "Mapa do mundo, sem nenhum país em destaque."
+     },
+     "opcoes": [
+      "Petróleo sempre mais barato",
+      "Saída se uma região falhar",
+      "Reserva maior no chão"
+     ],
+     "certa": 1,
+     "se_errar": "Pense no Japão de 2022: e se o Oriente Médio parasse de vender?",
+     "descoberta": "Quem compra de várias regiões tem para onde correr se uma delas falhar. Quem compra quase tudo de uma só, como o Japão em 2022, depende do que acontecer lá.",
+     "fatos": [
+      "japao-2022"
+     ],
+     "simulacao": {
+      "premissa": "Notícia e país inventados, para aplicar a ideia da lição. A base é o caso do Japão, que em 2022 comprou 93% do petróleo bruto do Oriente Médio. Não cita uma notícia real nem mede o risco."
+     },
+     "resumo": true
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "titulo": "O mapa muda",
+   "objetivo": "Como um país pode perder metade da produção e virar o maior produtor do mundo.",
+   "elos": [
+    5
+   ],
+   "disciplina": "história",
+   "telas": [
+    {
+     "tipo": "aconteceu",
+     "quem": "lia",
+     "quando": "1973, na guerra árabe-israelense",
+     "manchete": "Países árabes produtores cortam a venda de petróleo aos Estados Unidos.",
+     "fala": "Naquele ano, os Estados Unidos tiravam muito petróleo do próprio chão. Por que o corte doeu tanto lá?",
+     "acao": "Escolha a explicação.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "O Atlântico entre os Estados Unidos, acesos, e o Oriente Médio, com o nome da região.",
+      "caixa": [
+       -130,
+       5,
+       70,
+       62
+      ],
+      "acender": [
+       "US"
+      ],
+      "nomes": [
+       {
+        "texto": "Oriente Médio",
+        "em": [
+         44,
+         29
+        ],
+        "tipo": "regiao"
+       },
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa com os Estados Unidos em destaque e, do outro lado do Atlântico, o Oriente Médio."
+     },
+     "opcoes": [
+      "Não tinham refinarias",
+      "Já compravam muito de fora",
+      "Vendiam tudo o que tiravam"
+     ],
+     "certa": 1,
+     "se_errar": "Lembre da lição 2: produzir muito basta para não precisar comprar?",
+     "descoberta": "Em 1973, os Estados Unidos já compravam de fora mais de 3 milhões de barris de petróleo bruto por dia. Com o corte, o preço do barril dobrou e depois quadruplicou.",
+     "fatos": [
+      "embargo-1973",
+      "eua-compras",
+      "eua-extracao"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "O corte acabou em março de 1974. Passado o susto, quanto petróleo os Estados Unidos compravam de fora em 1977?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "Os Estados Unidos acesos. Depois do palpite, o número de 1977 sobe ao lado.",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "depois": {
+       "numero": {
+        "lugar": "US",
+        "valor": 6.6,
+        "sufixo": " milhões de barris/dia",
+        "fato": "eua-compras-1977"
+       }
+      },
+      "descricao": "Mapa dos Estados Unidos, em destaque."
+     },
+     "opcoes": [
+      "A metade de 1973",
+      "O mesmo de 1973",
+      "O dobro de 1973"
+     ],
+     "certa": 2,
+     "se_errar": null,
+     "descoberta": "O dobro: mais de 6 milhões de barris de petróleo bruto por dia em 1977. O susto passou e as compras de fora cresceram.",
+     "fatos": [
+      "eua-compras-1977",
+      "embargo-1973"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "Em 1970, os Estados Unidos tiravam quase 10 milhões de barris por dia. E em 2008, quase quarenta anos depois?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "Os Estados Unidos acesos. Depois do palpite, a linha da produção de 1970 a 2008 entra pelo botão do palco.",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque."
+     },
+     "opcoes": [
+      "5 milhões",
+      "10 milhões",
+      "15 milhões"
+     ],
+     "certa": 0,
+     "se_errar": null,
+     "grafico": {
+      "tipo": "linha",
+      "quando": "depois",
+      "titulo": "Petróleo bruto tirado nos Estados Unidos",
+      "unidade": "milhões de barris por dia",
+      "nota": "Média de cada ano, arredondada.",
+      "serie": [
+       {
+        "ano": 1970,
+        "valor": 9.6
+       },
+       {
+        "ano": 1971,
+        "valor": 9.5
+       },
+       {
+        "ano": 1972,
+        "valor": 9.4
+       },
+       {
+        "ano": 1973,
+        "valor": 9.2
+       },
+       {
+        "ano": 1974,
+        "valor": 8.8
+       },
+       {
+        "ano": 1975,
+        "valor": 8.4
+       },
+       {
+        "ano": 1976,
+        "valor": 8.1
+       },
+       {
+        "ano": 1977,
+        "valor": 8.2
+       },
+       {
+        "ano": 1978,
+        "valor": 8.7
+       },
+       {
+        "ano": 1979,
+        "valor": 8.6
+       },
+       {
+        "ano": 1980,
+        "valor": 8.6
+       },
+       {
+        "ano": 1981,
+        "valor": 8.6
+       },
+       {
+        "ano": 1982,
+        "valor": 8.6
+       },
+       {
+        "ano": 1983,
+        "valor": 8.7
+       },
+       {
+        "ano": 1984,
+        "valor": 8.9
+       },
+       {
+        "ano": 1985,
+        "valor": 9
+       },
+       {
+        "ano": 1986,
+        "valor": 8.7
+       },
+       {
+        "ano": 1987,
+        "valor": 8.3
+       },
+       {
+        "ano": 1988,
+        "valor": 8.1
+       },
+       {
+        "ano": 1989,
+        "valor": 7.6
+       },
+       {
+        "ano": 1990,
+        "valor": 7.4
+       },
+       {
+        "ano": 1991,
+        "valor": 7.4
+       },
+       {
+        "ano": 1992,
+        "valor": 7.2
+       },
+       {
+        "ano": 1993,
+        "valor": 6.8
+       },
+       {
+        "ano": 1994,
+        "valor": 6.7
+       },
+       {
+        "ano": 1995,
+        "valor": 6.6
+       },
+       {
+        "ano": 1996,
+        "valor": 6.5
+       },
+       {
+        "ano": 1997,
+        "valor": 6.5
+       },
+       {
+        "ano": 1998,
+        "valor": 6.3
+       },
+       {
+        "ano": 1999,
+        "valor": 5.9
+       },
+       {
+        "ano": 2000,
+        "valor": 5.8
+       },
+       {
+        "ano": 2001,
+        "valor": 5.8
+       },
+       {
+        "ano": 2002,
+        "valor": 5.7
+       },
+       {
+        "ano": 2003,
+        "valor": 5.6
+       },
+       {
+        "ano": 2004,
+        "valor": 5.4
+       },
+       {
+        "ano": 2005,
+        "valor": 5.2
+       },
+       {
+        "ano": 2006,
+        "valor": 5.1
+       },
+       {
+        "ano": 2007,
+        "valor": 5.1
+       },
+       {
+        "ano": 2008,
+        "valor": 5
+       }
+      ],
+      "destaques": [
+       {
+        "ano": 1970,
+        "rotulo": "o topo"
+       },
+       {
+        "ano": 2008,
+        "rotulo": "o fundo"
+       }
+      ],
+      "fonte": {
+       "nome": "EIA (EUA)",
+       "detalhe": "U.S. Energy Information Administration, série U.S. Field Production of Crude Oil, média de cada ano",
+       "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRFPUS2",
+       "lido_em": "2026-12-23",
+       "ano": "1970 a 2008"
+      }
+     },
+     "descoberta": "Cerca de 5 milhões de barris por dia em 2008: quase a metade de 1970.",
+     "fatos": [
+      "eua-producao-1970-2008"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "Em 2008, a reserva dos Estados Unidos era de 19 bilhões de barris. Depois de onze anos tirando petróleo, quanto era em 2019?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "Os Estados Unidos acesos. Depois do palpite, o número da reserva de 2019 sobe ao lado.",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "depois": {
+       "numero": {
+        "lugar": "US",
+        "valor": 44.2,
+        "sufixo": " bilhões de barris",
+        "fato": "eua-reserva-2008-2019"
+       }
+      },
+      "descricao": "Mapa dos Estados Unidos, em destaque."
+     },
+     "opcoes": [
+      "9 bilhões",
+      "19 bilhões",
+      "44 bilhões"
+     ],
+     "certa": 2,
+     "se_errar": null,
+     "descoberta": "Eram 44 bilhões de barris no fim de 2019: mais que o dobro, depois de onze anos tirando petróleo.",
+     "fatos": [
+      "eua-reserva-2008-2019"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "A reserva dos Estados Unidos cresceu enquanto o país tirava petróleo sem parar. Como isso é possível?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "Os Estados Unidos acesos, com a reserva de 2019 ao lado.",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "numero": {
+       "lugar": "US",
+       "valor": 44.2,
+       "sufixo": " bilhões de barris",
+       "fato": "eua-reserva-2008-2019"
+      },
+      "descricao": "Mapa dos Estados Unidos, em destaque, com a reserva de petróleo bruto do fim de 2019: 44,2 bilhões de barris."
+     },
+     "opcoes": [
+      "Técnica nova nos poços",
+      "Barril muito mais barato",
+      "Erro na conta de 2008"
+     ],
+     "certa": 0,
+     "se_errar": "Volte à lição 1: a reserva só conta o petróleo que dá para tirar.",
+     "descoberta": "A reserva só conta o petróleo que dá para tirar. Segundo a EIA, a queda da reserva se inverteu em 2008, quando a técnica de perfurar de lado e abrir fissuras na rocha chegou ao petróleo preso em rocha dura, o “xisto” das notícias.",
+     "fatos": [
+      "eua-reserva-virada-2008",
+      "xisto-eua",
+      "reserva-viavel",
+      "eua-reserva-2008-2019"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "Com o petróleo da rocha dura, a produção dos Estados Unidos voltou a subir. Em que ano o país virou o maior produtor do mundo?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "Os Estados Unidos acesos. Depois do palpite, a linha inteira da produção, de 1970 a 2025, entra pelo botão do palco.",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque."
+     },
+     "opcoes": [
+      "Em 2010",
+      "Em 2018",
+      "Em 2024"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "grafico": {
+      "tipo": "linha",
+      "quando": "depois",
+      "titulo": "Petróleo bruto tirado nos Estados Unidos",
+      "unidade": "milhões de barris por dia",
+      "nota": "Média de cada ano, arredondada.",
+      "serie": [
+       {
+        "ano": 1970,
+        "valor": 9.6
+       },
+       {
+        "ano": 1971,
+        "valor": 9.5
+       },
+       {
+        "ano": 1972,
+        "valor": 9.4
+       },
+       {
+        "ano": 1973,
+        "valor": 9.2
+       },
+       {
+        "ano": 1974,
+        "valor": 8.8
+       },
+       {
+        "ano": 1975,
+        "valor": 8.4
+       },
+       {
+        "ano": 1976,
+        "valor": 8.1
+       },
+       {
+        "ano": 1977,
+        "valor": 8.2
+       },
+       {
+        "ano": 1978,
+        "valor": 8.7
+       },
+       {
+        "ano": 1979,
+        "valor": 8.6
+       },
+       {
+        "ano": 1980,
+        "valor": 8.6
+       },
+       {
+        "ano": 1981,
+        "valor": 8.6
+       },
+       {
+        "ano": 1982,
+        "valor": 8.6
+       },
+       {
+        "ano": 1983,
+        "valor": 8.7
+       },
+       {
+        "ano": 1984,
+        "valor": 8.9
+       },
+       {
+        "ano": 1985,
+        "valor": 9
+       },
+       {
+        "ano": 1986,
+        "valor": 8.7
+       },
+       {
+        "ano": 1987,
+        "valor": 8.3
+       },
+       {
+        "ano": 1988,
+        "valor": 8.1
+       },
+       {
+        "ano": 1989,
+        "valor": 7.6
+       },
+       {
+        "ano": 1990,
+        "valor": 7.4
+       },
+       {
+        "ano": 1991,
+        "valor": 7.4
+       },
+       {
+        "ano": 1992,
+        "valor": 7.2
+       },
+       {
+        "ano": 1993,
+        "valor": 6.8
+       },
+       {
+        "ano": 1994,
+        "valor": 6.7
+       },
+       {
+        "ano": 1995,
+        "valor": 6.6
+       },
+       {
+        "ano": 1996,
+        "valor": 6.5
+       },
+       {
+        "ano": 1997,
+        "valor": 6.5
+       },
+       {
+        "ano": 1998,
+        "valor": 6.3
+       },
+       {
+        "ano": 1999,
+        "valor": 5.9
+       },
+       {
+        "ano": 2000,
+        "valor": 5.8
+       },
+       {
+        "ano": 2001,
+        "valor": 5.8
+       },
+       {
+        "ano": 2002,
+        "valor": 5.7
+       },
+       {
+        "ano": 2003,
+        "valor": 5.6
+       },
+       {
+        "ano": 2004,
+        "valor": 5.4
+       },
+       {
+        "ano": 2005,
+        "valor": 5.2
+       },
+       {
+        "ano": 2006,
+        "valor": 5.1
+       },
+       {
+        "ano": 2007,
+        "valor": 5.1
+       },
+       {
+        "ano": 2008,
+        "valor": 5
+       },
+       {
+        "ano": 2009,
+        "valor": 5.4
+       },
+       {
+        "ano": 2010,
+        "valor": 5.5
+       },
+       {
+        "ano": 2011,
+        "valor": 5.7
+       },
+       {
+        "ano": 2012,
+        "valor": 6.5
+       },
+       {
+        "ano": 2013,
+        "valor": 7.5
+       },
+       {
+        "ano": 2014,
+        "valor": 8.8
+       },
+       {
+        "ano": 2015,
+        "valor": 9.4
+       },
+       {
+        "ano": 2016,
+        "valor": 8.9
+       },
+       {
+        "ano": 2017,
+        "valor": 9.4
+       },
+       {
+        "ano": 2018,
+        "valor": 11
+       },
+       {
+        "ano": 2019,
+        "valor": 12.3
+       },
+       {
+        "ano": 2020,
+        "valor": 11.3
+       },
+       {
+        "ano": 2021,
+        "valor": 11.3
+       },
+       {
+        "ano": 2022,
+        "valor": 12
+       },
+       {
+        "ano": 2023,
+        "valor": 13
+       },
+       {
+        "ano": 2024,
+        "valor": 13.3
+       },
+       {
+        "ano": 2025,
+        "valor": 13.7
+       }
+      ],
+      "destaques": [
+       {
+        "ano": 1970,
+        "rotulo": "recorde antigo"
+       },
+       {
+        "ano": 2008,
+        "rotulo": "o fundo"
+       },
+       {
+        "ano": 2018,
+        "rotulo": "recorde novo"
+       }
+      ],
+      "fonte": {
+       "nome": "EIA (EUA)",
+       "detalhe": "U.S. Energy Information Administration, série U.S. Field Production of Crude Oil, média de cada ano",
+       "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=MCRFPUS2",
+       "lido_em": "2026-12-23",
+       "ano": "1970 a 2025"
+      }
+     },
+     "descoberta": "Em 2018, quando passou a Rússia, segundo a EIA, agência de energia do governo dos Estados Unidos. Naquele ano, a produção bateu o recorde de 1970. No Brasil, 2018 foi o ano em que o pré-sal passou os outros campos.",
+     "fatos": [
+      "lider-producao",
+      "xisto-eua",
+      "pre-sal-2018"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "ordenar",
+     "quem": "lia",
+     "fala": "Monte a virada dos Estados Unidos, do começo ao fim.",
+     "acao": "Toque na ordem certa.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "Os Estados Unidos acesos.",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque."
+     },
+     "opcoes": [
+      "Técnica nova solta o petróleo",
+      "País vira o maior produtor",
+      "Produção cai pela metade"
+     ],
+     "certa": [
+      2,
+      0,
+      1
+     ],
+     "se_errar": "Comece pelo que aconteceu entre 1970 e 2008.",
+     "descoberta": "A produção dos Estados Unidos caiu quase pela metade até 2008, uma técnica nova soltou o petróleo preso na rocha dura e, em 2018, o país virou o maior produtor do mundo.",
+     "fatos": [
+      "eua-producao-1970-2008",
+      "xisto-eua",
+      "lider-producao"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "Você acha um atlas de 2008. Nele, os Estados Unidos produzem cada vez menos petróleo e compram muito de fora. Em 2025, o que ainda vale?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "O mundo, com os Estados Unidos acesos, como numa página de atlas. O atlas do caso é inventado.",
+      "caixa": [
+       -170,
+       -55,
+       180,
+       75
+      ],
+      "acender": [
+       "US"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "oceano Pacífico",
+        "em": [
+         -140,
+         10
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do mundo, com os Estados Unidos em destaque."
+     },
+     "opcoes": [
+      "Que produzem cada vez menos",
+      "Nenhuma das duas coisas",
+      "Que compram muito de fora"
+     ],
+     "certa": 2,
+     "se_errar": "Lembre da lição 2: o que o maior produtor de 2025 ainda fazia?",
+     "descoberta": "Em 2025, os Estados Unidos eram o maior produtor do mundo e ainda compravam muito petróleo bruto de fora: do atlas de 2008, só metade ainda vale. E passaram a vender também: cerca de 4 milhões de barris por dia.",
+     "fatos": [
+      "eua-importa-2025",
+      "lider-producao",
+      "eua-exporta-2025",
+      "eua-producao-1970-2008"
+     ],
+     "simulacao": {
+      "premissa": "Atlas inventado, para aplicar a lição. O que ele diz de 2008 e o que a tela diz de 2025 vêm das séries da EIA, agência de energia do governo dos Estados Unidos."
+     },
+     "resumo": true
+    }
+   ]
+  },
+  {
+   "id": "brasil",
+   "titulo": "E no Brasil?",
+   "objetivo": "O Brasil nem está entre os dez com mais reserva. Como virou grande vendedor?",
+   "elos": [
+    6
+   ],
+   "disciplina": "geografia",
+   "telas": [
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "Pré-sal é o petróleo do fundo do mar, debaixo de uma camada de sal. Em 2025, de cada 10 barris do Brasil, quantos vieram dele?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "O Brasil aceso, com o oceano Atlântico ao lado. Depois do palpite, o nome da Bacia de Santos aparece no mar e o número sobe ao lado do país.",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "depois": {
+       "nomes": [
+        {
+         "texto": "Bacia de Santos",
+         "em": [
+          -42.5,
+          -26
+         ],
+         "tipo": "mar"
+        }
+       ],
+       "numero": {
+        "lugar": "BR",
+        "valor": 80,
+        "sufixo": "% do pré-sal",
+        "fato": "br-pre-sal"
+       }
+      },
+      "descricao": "Mapa do Brasil, em destaque, com o oceano Atlântico ao lado."
+     },
+     "opcoes": [
+      "Cinco",
+      "Oito",
+      "Todos os dez"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "descoberta": "Oito de cada dez: em 2025, o pré-sal deu cerca de 80% do petróleo do Brasil, segundo a ANP, a agência do petróleo do país.",
+     "fatos": [
+      "br-pre-sal",
+      "pre-sal-o-que-e",
+      "sob-o-sal"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "A descoberta do pré-sal é de 2006. Um ano antes, aquele petróleo já estava lá, debaixo do sal. Contava como reserva do Brasil?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "O Brasil aceso, com o nome da Bacia de Santos no mar.",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "Bacia de Santos",
+        "em": [
+         -42.5,
+         -26
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do Brasil, em destaque, com a Bacia de Santos no mar."
+     },
+     "opcoes": [
+      "Não: ninguém sabia dele",
+      "Sim: já estava no chão",
+      "Não: faltava refinaria aqui"
+     ],
+     "certa": 0,
+     "se_errar": "Volte à lição 1: que petróleo entra na conta da reserva?",
+     "descoberta": "Reserva é o petróleo que se sabe onde está. Antes de 2006, ninguém tinha achado o do pré-sal; e só em 2018 ele passou os outros campos do país. Achar, contar como reserva e produzir são três passos.",
+     "fatos": [
+      "pre-sal-descoberta-2006",
+      "pre-sal-2018",
+      "reserva-viavel",
+      "sob-o-sal"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "palpite",
+     "quem": "lia",
+     "fala": "Em 2025, o Brasil vendeu petróleo bruto para fora e também comprou. Por dia, quanto vendeu a mais do que comprou?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "O Brasil aceso. Depois do palpite, o número do que o país vendeu a mais do que comprou sobe ao lado.",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "depois": {
+       "numero": {
+        "lugar": "BR",
+        "valor": 1.7,
+        "sufixo": " milhão de barris/dia",
+        "fato": "br-saldo-2025"
+       }
+      },
+      "descricao": "Mapa do Brasil, em destaque."
+     },
+     "opcoes": [
+      "200 mil barris",
+      "700 mil barris",
+      "1,7 milhão de barris"
+     ],
+     "certa": 2,
+     "se_errar": null,
+     "descoberta": "1,7 milhão de barris por dia, já descontado o que o país comprou: quase metade de tudo o que o Brasil tirou do chão em 2025.",
+     "fatos": [
+      "br-saldo-2025",
+      "bruto-br-2025"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "O Brasil não está entre os dez países com mais reserva. Como consegue vender tanto petróleo bruto para fora?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "O Brasil aceso, com o que vendeu a mais do que comprou em 2025 ao lado.",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "numero": {
+       "lugar": "BR",
+       "valor": 1.7,
+       "sufixo": " milhão de barris/dia",
+       "fato": "br-saldo-2025"
+      },
+      "descricao": "Mapa do Brasil, em destaque, com o que o país vendeu a mais do que comprou em 2025: 1,7 milhão de barris por dia."
+     },
+     "opcoes": [
+      "Revende petróleo de fora",
+      "Tira mais do que refina",
+      "Quase não usa combustível"
+     ],
+     "certa": 1,
+     "se_errar": "Compare dois números de 2025 que a unidade 1 mostrou: o do petróleo bruto e o dos derivados.",
+     "descoberta": "O que conta para vender é o que sai do chão, não o tamanho da reserva. Em 2025, o Brasil tirou 3,8 milhões de barris por dia, bem mais do que as refinarias daqui transformaram em derivados.",
+     "fatos": [
+      "bruto-br-2025",
+      "refino-br-2025",
+      "reservas-dez"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "Quase metade do petróleo bruto que o Brasil vendeu em 2024 foi para a China, do outro lado do mundo. Por que tão longe?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "O Brasil e a China acesos, com a rota entre os dois já desenhada e a parte da China ao lado dela.",
+      "foco": [
+       "BR",
+       "CN"
+      ],
+      "acender": [
+       "BR",
+       "CN"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "oceano Índico",
+        "em": [
+         75,
+         -20
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "África",
+        "em": [
+         20,
+         5
+        ],
+        "tipo": "regiao"
+       }
+      ],
+      "rota": {
+       "pontos": [
+        "BR",
+        [
+         -30,
+         -25
+        ],
+        [
+         18,
+         -38
+        ],
+        [
+         55,
+         -28
+        ],
+        [
+         80,
+         -5
+        ],
+        [
+         97,
+         5
+        ],
+        [
+         104,
+         1
+        ],
+        [
+         113,
+         14
+        ],
+        "CN"
+       ],
+       "estilo": "cheia"
+      },
+      "numero": {
+       "lugar": "CN",
+       "valor": 44,
+       "sufixo": "%",
+       "fato": "brasil-petroleo-china"
+      },
+      "descricao": "Mapa com o Brasil e a China em destaque e uma rota de navio entre os dois, contornando a África."
+     },
+     "opcoes": [
+      "Lá está a maior compradora",
+      "Lá o barril vale mais",
+      "Lá não há petróleo"
+     ],
+     "certa": 0,
+     "se_errar": "Pense em quem precisa, não em quem está perto.",
+     "descoberta": "O petróleo vai para onde está quem precisa: a China é quem mais compra petróleo bruto no mundo, e ficou com 44% do que o Brasil vendeu em 2024.",
+     "fatos": [
+      "brasil-petroleo-china",
+      "china-compra"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "O Brasil manda quase metade do que vende para um país só. Quem vive o contrário: compra quase tudo de um lado só?",
+     "acao": "Escolha um país.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "O mundo, com o Brasil e a China acesos: o vendedor e o comprador que leva quase metade.",
+      "caixa": [
+       -170,
+       -55,
+       180,
+       75
+      ],
+      "acender": [
+       "BR",
+       "CN"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "oceano Pacífico",
+        "em": [
+         -140,
+         10
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do mundo, com o Brasil e a China em destaque."
+     },
+     "opcoes": [
+      "A China",
+      "A Venezuela",
+      "O Japão"
+     ],
+     "certa": 2,
+     "se_errar": "Na lição 2, um país comprava mais de 90% do petróleo bruto da mesma região.",
+     "descoberta": "O Japão vive o espelho do Brasil: em 2022, comprou 93% do petróleo bruto de uma região só, o Oriente Médio. Um depende de um lado só para comprar; o outro, para vender quase metade.",
+     "fatos": [
+      "japao-2022",
+      "brasil-petroleo-china"
+     ],
+     "simulacao": null,
+     "resumo": true
+    }
+   ]
+  }
+ ],
+ "cena": {
+  "objetivo": "Ajudar a Lia a decidir o que fazer com os navios depois de uma notícia do rádio.",
+  "aberturas": {
+   "A": [
+    {
+     "tipo": "fala",
+     "quem": "lia",
+     "fala": "Dia cheio no cais: este navio leva petróleo bruto do Brasil para a China. Ainda bem que o rádio só toca música.",
+     "acao": "Leia e toque para seguir.",
+     "mapa": {
+      "lugar": "Brasil",
+      "mostra": "Palco: o cais de manhã cedo, um petroleiro encostado, mangueiras ligadas. A Lia (neutra) confere a prancheta ao lado de um rádio de pilha; o Rumo pousa num poste. No mapa, o Brasil e a China acesos, com a rota entre os dois.",
+      "foco": [
+       "BR",
+       "CN"
+      ],
+      "acender": [
+       "BR",
+       "CN"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -22,
+         -12
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "oceano Índico",
+        "em": [
+         75,
+         -20
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "África",
+        "em": [
+         20,
+         5
+        ],
+        "tipo": "regiao"
+       }
+      ],
+      "rota": {
+       "pontos": [
+        "BR",
+        [
+         -30,
+         -25
+        ],
+        [
+         18,
+         -38
+        ],
+        [
+         55,
+         -28
+        ],
+        [
+         80,
+         -5
+        ],
+        [
+         97,
+         5
+        ],
+        [
+         104,
+         1
+        ],
+        [
+         113,
+         14
+        ],
+        "CN"
+       ],
+       "estilo": "cheia"
+      },
+      "descricao": "Mapa com o Brasil e a China em destaque e uma rota de navio entre os dois."
+     },
+     "descoberta": "O ponto de partida da cena: um navio de petróleo bruto do Brasil de saída para a China.",
+     "fatos": [],
+     "simulacao": {
+      "premissa": "Cena imaginada no porto onde a Lia trabalha: o navio, o rádio, a notícia e o país da notícia são inventados. Os números vêm das fontes das lições."
+     }
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "Esse petróleo vai para a China. De que país ela mais comprou petróleo bruto em 2024?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "China",
+      "mostra": "Palco: o Rumo abre as asas e aponta o navio com o bico; a Lia (investigando) passa o dedo na lista de destinos. No mapa, a China acesa; depois do palpite, a Rússia acende com a parte dela.",
+      "caixa": [
+       20,
+       5,
+       150,
+       75
+      ],
+      "acender": [
+       "CN"
+      ],
+      "depois": {
+       "acender": [
+        "RU"
+       ],
+       "numero": {
+        "lugar": "RU",
+        "valor": 20,
+        "sufixo": "%",
+        "fato": "china-origem-2024"
+       }
+      },
+      "descricao": "Mapa da Ásia, com a China em destaque."
+     },
+     "opcoes": [
+      "Rússia",
+      "Arábia Saudita",
+      "Brasil"
+     ],
+     "certa": 0,
+     "se_errar": null,
+     "descoberta": "Da Rússia: 20% em 2024. Nem o maior vendedor passa de um quinto: a China compra petróleo bruto de muitos países.",
+     "fatos": [
+      "china-origem-2024"
+     ],
+     "simulacao": {
+      "premissa": "Cena imaginada no porto onde a Lia trabalha: o navio, o rádio, a notícia e o país da notícia são inventados. Os números vêm das fontes das lições."
+     }
+    },
+    {
+     "tipo": "fala",
+     "quem": "lia",
+     "fala": "Espera, o rádio mudou: “Achada uma reserva gigante de petróleo num país vizinho da China.” E agora, Rumo? Cancelo os navios do mês?",
+     "acao": "Leia e toque para seguir.",
+     "mapa": {
+      "lugar": "China",
+      "mostra": "Palco: o rádio treme, com ondas de som saindo dele; a Lia (preocupada) aperta a prancheta contra o peito; os estivadores param para ouvir e o guindaste trava no ar. No mapa, só a China acesa: o país da notícia é inventado e não ganha nome.",
+      "caixa": [
+       20,
+       5,
+       150,
+       75
+      ],
+      "acender": [
+       "CN"
+      ],
+      "descricao": "Mapa da Ásia, com a China em destaque."
+     },
+     "descoberta": "O problema da Lia: uma notícia de reserva gigante ao lado do maior comprador, e a escala de navios do mês na mão dela.",
+     "fatos": [],
+     "simulacao": {
+      "premissa": "Cena imaginada no porto onde a Lia trabalha: o navio, o rádio, a notícia e o país da notícia são inventados. Os números vêm das fontes das lições."
+     }
+    }
+   ],
+   "B": []
+  },
+  "telas": [
+   {
+    "tipo": "escolha",
+    "quem": "rumo",
+    "fala": "Cancela tudo! Semana que vem esse país já vende no nosso lugar! Reserva achada hoje enche navio quando?",
+    "acao": "Responda ao Rumo.",
+    "mapa": {
+     "lugar": "Brasil",
+     "mostra": "Palco: o Rumo voa em círculos sobre o cais e derruba o boné de um estivador; a Lia (investigando) acompanha com os olhos, sem largar a prancheta. No mapa, o Brasil aceso com a Bacia de Santos no mar: o caso que a pessoa já conhece.",
+     "foco": [
+      "BR"
+     ],
+     "acender": [
+      "BR"
+     ],
+     "nomes": [
+      {
+       "texto": "oceano Atlântico",
+       "em": [
+        -22,
+        -12
+       ],
+       "tipo": "mar"
+      },
+      {
+       "texto": "Bacia de Santos",
+       "em": [
+        -42.5,
+        -26
+       ],
+       "tipo": "mar"
+      }
+     ],
+     "descricao": "Mapa do Brasil, em destaque, com a Bacia de Santos no mar."
+    },
+    "opcoes": [
+     "Na semana que vem",
+     "No mês que vem",
+     "Daqui a anos"
+    ],
+    "certa": 2,
+    "se_errar": "Lembre do pré-sal: as descobertas começaram em 2006. Quando ele passou os outros campos do Brasil?",
+    "descoberta": "Reserva achada hoje leva anos para encher navio: no Brasil, as descobertas do pré-sal começaram em 2006, e só em 2018 ele passou os outros campos.",
+    "fatos": [
+     "pre-sal-descoberta-2006",
+     "pre-sal-2018"
+    ],
+    "simulacao": {
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: o navio, o rádio, a notícia e o país da notícia são inventados. Os números vêm das fontes das lições."
+    },
+    "resumo": true
+   },
+   {
+    "tipo": "escolha",
+    "quem": "rumo",
+    "fala": "Tá, leva anos. Mas reserva gigante é produção gigante, certeza! Que país mostra que não é bem assim?",
+    "acao": "Escolha um país.",
+    "mapa": {
+     "lugar": "Brasil",
+     "mostra": "Palco: o Rumo pousa no ombro da Lia, bico empinado, seguro de si; atrás deles, o mapa pendurado na parede da sala do porto. A Lia (investigando) folheia a prancheta. No mapa, o mundo sem nenhum país aceso, para não entregar a resposta.",
+     "caixa": [
+      -170,
+      -55,
+      180,
+      75
+     ],
+     "nomes": [
+      {
+       "texto": "oceano Atlântico",
+       "em": [
+        -22,
+        -12
+       ],
+       "tipo": "mar"
+      },
+      {
+       "texto": "oceano Pacífico",
+       "em": [
+        -140,
+        10
+       ],
+       "tipo": "mar"
+      }
+     ],
+     "descricao": "Mapa do mundo, sem nenhum país em destaque."
+    },
+    "opcoes": [
+     "A Venezuela",
+     "O Canadá",
+     "A Arábia Saudita"
+    ],
+    "certa": 0,
+    "se_errar": "Procure o primeiro da lista das reservas: quanto ele tirava do chão por dia?",
+    "descoberta": "A Venezuela mostra: tinha a maior reserva do mundo em 2023 e tirou menos de 1 milhão de barris por dia. Reserva gigante não garante produção gigante.",
+    "fatos": [
+     "venezuela-reserva-2023",
+     "venezuela-producao-2023"
+    ],
+    "simulacao": {
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: o navio, o rádio, a notícia e o país da notícia são inventados. Os números vêm das fontes das lições."
+    }
+   },
+   {
+    "tipo": "fala",
+    "quem": "lia",
+    "fala": "Certo: leva anos, e pode render pouco. Mas e se render muito? A China fica ao lado deles. Ela ainda vai querer o petróleo daqui?",
+    "acao": "Leia e toque para seguir.",
+    "mapa": {
+     "lugar": "China",
+     "mostra": "Palco: a Lia (preocupada) anda de um lado para o outro no cais; ao fundo, o navio continua enchendo. O Rumo coça a cabeça com a asa. No mapa, o Brasil e a China acesos, com a rota entre os dois.",
+     "foco": [
+      "BR",
+      "CN"
+     ],
+     "acender": [
+      "BR",
+      "CN"
+     ],
+     "nomes": [
+      {
+       "texto": "oceano Atlântico",
+       "em": [
+        -22,
+        -12
+       ],
+       "tipo": "mar"
+      },
+      {
+       "texto": "oceano Índico",
+       "em": [
+        75,
+        -20
+       ],
+       "tipo": "mar"
+      },
+      {
+       "texto": "África",
+       "em": [
+        20,
+        5
+       ],
+       "tipo": "regiao"
+      }
+     ],
+     "rota": {
+      "pontos": [
+       "BR",
+       [
+        -30,
+        -25
+       ],
+       [
+        18,
+        -38
+       ],
+       [
+        55,
+        -28
+       ],
+       [
+        80,
+        -5
+       ],
+       [
+        97,
+        5
+       ],
+       [
+        104,
+        1
+       ],
+       [
+        113,
+        14
+       ],
+       "CN"
+      ],
+      "estilo": "tracejada"
+     },
+     "descricao": "Mapa com o Brasil e a China em destaque e uma rota de navio tracejada entre os dois."
+    },
+    "descoberta": "A dúvida da Lia: com petróleo novo ao lado, o maior comprador deixa de comprar de longe?",
+    "fatos": [],
+    "simulacao": {
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: o navio, o rádio, a notícia e o país da notícia são inventados. Os números vêm das fontes das lições."
+    }
+   },
+   {
+    "tipo": "escolha",
+    "quem": "rumo",
+    "fala": "Claro que não vai! Quem tem petróleo perto de casa não compra de longe. O que a própria China mostra?",
+    "acao": "Responda ao Rumo.",
+    "mapa": {
+     "lugar": "China",
+     "mostra": "Palco: o Rumo estufa o peito em cima de um rolo de corda; a Lia (investigando) aponta o mapa da parede com a caneta. No mapa, a China acesa com o que ela comprou de fora por dia em 2025.",
+     "caixa": [
+      20,
+      5,
+      150,
+      75
+     ],
+     "acender": [
+      "CN"
+     ],
+     "numero": {
+      "lugar": "CN",
+      "valor": 11.6,
+      "sufixo": " milhões/dia comprados de fora",
+      "fato": "china-compra"
+     },
+     "descricao": "Mapa da Ásia, com a China em destaque e o petróleo bruto que ela comprou de fora em 2025: 11,6 milhões de barris por dia."
+    },
+    "opcoes": [
+     "Que o vizinho basta",
+     "Que ela compra de muitos",
+     "Que ela só compra perto"
+    ],
+    "certa": 1,
+    "se_errar": "Lembre do palpite sobre a Rússia: que parte do petróleo da China vem do maior vendedor dela?",
+    "descoberta": "A China já tira mais de 4 milhões de barris por dia do próprio chão e, mesmo assim, compra de muitos países. Petróleo perto não dispensa o de longe quando se usa tanto.",
+    "fatos": [
+     "china-compra",
+     "china-produz-2024",
+     "china-origem-2024"
+    ],
+    "simulacao": {
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: o navio, o rádio, a notícia e o país da notícia são inventados. Os números vêm das fontes das lições."
+    }
+   },
+   {
+    "tipo": "escolha",
+    "quem": "lia",
+    "fala": "Então eu decido agora. O que faço com a escala de navios deste mês?",
+    "acao": "Decida pela Lia.",
+    "mapa": {
+     "lugar": "Brasil",
+     "mostra": "Palco: a Lia (investigando; satisfeita depois da resposta certa) risca a prancheta com firmeza e desliga o rádio; os estivadores voltam ao trabalho e o guindaste destrava; o Rumo solta o ar, aliviado. No mapa, o Brasil aceso.",
+     "foco": [
+      "BR"
+     ],
+     "acender": [
+      "BR"
+     ],
+     "nomes": [
+      {
+       "texto": "oceano Atlântico",
+       "em": [
+        -22,
+        -12
+       ],
+       "tipo": "mar"
+      }
+     ],
+     "descricao": "Mapa do Brasil, em destaque."
+    },
+    "opcoes": [
+     "Mantenho como está",
+     "Cancelo tudo hoje",
+     "Corto pela metade"
+    ],
+    "certa": 0,
+    "se_errar": "Quando a reserva da notícia enche o primeiro navio: neste mês?",
+    "descoberta": "A escala fica como está: a reserva da notícia leva anos para virar produção, pode render pouco, e o maior comprador do mundo compra de muitos países.",
+    "fatos": [
+     "pre-sal-2018",
+     "china-compra"
+    ],
+    "simulacao": {
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: o navio, o rádio, a notícia e o país da notícia são inventados. Os números vêm das fontes das lições."
+    },
+    "resumo": true
+   },
+   {
+    "tipo": "fala",
+    "quem": "rumo",
+    "fala": "Ufa! Mas olha o tamanho dessa viagem, Lia: do Brasil até a China! Não era mais simples cada país usar o seu petróleo?",
+    "acao": "Leia e toque para seguir.",
+    "mapa": {
+     "lugar": "Brasil",
+     "mostra": "Palco: o navio solta as amarras e se afasta do cais, apitando; o Rumo voa atrás dele até a ponta do píer; a Lia (neutra) acena com a prancheta. No mapa, a rota do Brasil à China se desenha aos poucos.",
+     "foco": [
+      "BR",
+      "CN"
+     ],
+     "acender": [
+      "BR",
+      "CN"
+     ],
+     "nomes": [
+      {
+       "texto": "oceano Atlântico",
+       "em": [
+        -22,
+        -12
+       ],
+       "tipo": "mar"
+      },
+      {
+       "texto": "oceano Índico",
+       "em": [
+        75,
+        -20
+       ],
+       "tipo": "mar"
+      },
+      {
+       "texto": "África",
+       "em": [
+        20,
+        5
+       ],
+       "tipo": "regiao"
+      }
+     ],
+     "rota": {
+      "pontos": [
+       "BR",
+       [
+        -30,
+        -25
+       ],
+       [
+        18,
+        -38
+       ],
+       [
+        55,
+        -28
+       ],
+       [
+        80,
+        -5
+       ],
+       [
+        97,
+        5
+       ],
+       [
+        104,
+        1
+       ],
+       [
+        113,
+        14
+       ],
+       "CN"
+      ],
+      "estilo": "cheia",
+      "animar": true
+     },
+     "descricao": "Mapa com o Brasil e a China em destaque e uma rota de navio que se desenha entre os dois, contornando a África."
+    },
+    "descoberta": "A última dúvida do Rumo: por que o petróleo não fica onde é tirado?",
+    "fatos": [],
+    "simulacao": {
+     "premissa": "Cena imaginada no porto onde a Lia trabalha: o navio, o rádio, a notícia e o país da notícia são inventados. Os números vêm das fontes das lições."
+    }
+   },
+   {
+    "tipo": "escolha",
+    "quem": "lia",
+    "fala": "Responda você ao Rumo: por que o petróleo viaja tanto?",
+    "acao": "Escolha a resposta da unidade.",
+    "mapa": {
+     "lugar": "Brasil",
+     "mostra": "Palco: o navio some no horizonte; a Lia (satisfeita depois da resposta certa) e o Rumo olham o mar lado a lado, o rádio de volta à música. No mapa, o mundo com os países das lições acesos; com a resposta certa, a foto de Ormuz entra pelo botão do palco, como gancho da próxima unidade.",
+     "caixa": [
+      -170,
+      -55,
+      180,
+      75
+     ],
+     "acender": [
+      "BR",
+      "CN",
+      "US",
+      "VE",
+      "SA",
+      "JP"
+     ],
+     "nomes": [
+      {
+       "texto": "oceano Atlântico",
+       "em": [
+        -22,
+        -12
+       ],
+       "tipo": "mar"
+      },
+      {
+       "texto": "oceano Pacífico",
+       "em": [
+        -140,
+        10
+       ],
+       "tipo": "mar"
+      }
+     ],
+     "descricao": "Mapa do mundo, com Brasil, China, Estados Unidos, Venezuela, Arábia Saudita e Japão em destaque."
+    },
+    "opcoes": [
+     "Quem produz não usa",
+     "Quem compra não produz",
+     "Poucos têm, muitos precisam"
+    ],
+    "certa": 2,
+    "se_errar": "Pense na China e nos Estados Unidos: produzem muito, usam muito e ainda compram.",
+    "descoberta": "O petróleo viaja tanto porque poucos países têm muito e muitos precisam, vários deles longe dali. Até quem produz muito compra de fora. Por onde esse petróleo passa é a próxima unidade: começa num estreito chamado Ormuz, a saída do Golfo Pérsico.",
+    "fatos": [
+     "reservas-dez",
+     "mar-tres-quartos-2025",
+     "china-compra",
+     "ormuz-saida-do-golfo"
+    ],
+    "simulacao": null,
+    "imagem": {
+     "id": "ormuz-terra",
+     "quando": "depois"
+    },
+    "resumo": true
+   }
+  ]
+ }
+}
