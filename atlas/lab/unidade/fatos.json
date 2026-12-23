@@ -787,7 +787,7 @@
     },
     {
       "id": "luz-drake",
-      "frase": "Em 1859, na Pensilvânia, Edwin Drake abriu o primeiro poço de petróleo dos Estados Unidos e fez do óleo querosene para iluminar. A gasolina, que saía junto, ele jogava fora. Só com o automóvel, inventado em 1892, ela passou a ter valor.",
+      "frase": "Em 1859, na Pensilvânia, Edwin Drake abriu o primeiro poço de petróleo dos Estados Unidos e fez do óleo querosene para iluminar. A gasolina, que saía junto, ele jogava fora. Só com o automóvel ela passou a ter valor.",
       "valor": null,
       "unidade": null,
       "ano": "1859",
@@ -810,12 +810,26 @@
         "url": "https://www.eia.gov/todayinenergy/detail.php?id=49016",
         "lido_em": "2026-12-22"
       },
-      "obs": "Fato levantado na A-109, fora da C-49, para o lugar de voos-pandemia (IEA), cuja página não abriu no navegador (verificação anti-robô). A porcentagem de queda que a página traz não é usada em tela. Falta a reconferência do Codex.",
+      "obs": "A página traz também a porcentagem da queda, que não é usada em tela.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "refinarias-ajuste-2020",
+      "frase": "Em 2020, com a pandemia, a procura por gasolina e por querosene de aviação caiu nos Estados Unidos. Em resposta, as refinarias do país mudaram a operação e fizeram proporcionalmente menos gasolina e menos querosene de aviação, e mais destilados (o grupo do diesel).",
+      "valor": null,
+      "unidade": null,
+      "ano": "2020",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 28 ago. 2020",
+        "url": "https://www.eia.gov/Todayinenergy/detail.php?id=44936",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Texto publicado em 28 de agosto de 2020. Diz também que, em abril de 2020, a fatia do querosene de aviação nas refinarias caiu para 5%, a mais baixa da série mensal desde 1993; esse número não é usado em tela.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
       "id": "oleo-e-processo",
-      "frase": "Do petróleo bruto leve, a refinaria tira gasolina, diesel e querosene de aviação com a destilação simples. O bruto pesado pede etapas a mais, e mais caras, para dar esses produtos.",
+      "frase": "Do petróleo bruto leve, a refinaria tira gasolina, diesel e querosene de aviação com a destilação simples. O petróleo bruto pesado pede etapas a mais, e mais caras, para dar esses produtos.",
       "valor": null,
       "unidade": null,
       "ano": "2024",
@@ -829,7 +843,7 @@
     },
     {
       "id": "projeto-refinaria",
-      "frase": "Em 2015, mais de 70% do petróleo bruto produzido nos 48 estados contíguos dos Estados Unidos era leve, e 90% do bruto importado era mais pesado. A maioria das refinarias do país foi projetada para bruto médio a pesado.",
+      "frase": "Em 2015, mais de 70% do petróleo bruto produzido nos 48 estados contíguos dos Estados Unidos era leve, e 90% do petróleo bruto importado era mais pesado. A maioria das refinarias do país foi projetada para petróleo bruto médio a pesado.",
       "valor": 90,
       "unidade": "% do bruto importado pelos EUA que era mais pesado",
       "ano": "2015",
@@ -838,7 +852,7 @@
         "url": "https://www.eia.gov/Todayinenergy/detail.php?id=26132",
         "lido_em": "2026-12-22"
       },
-      "obs": "O extrato da unidade 1 (nota de leitura) cita The New Map, Daniel Yergin (2020), pp. 59–60: a refinaria é projetada para certos tipos de bruto. A página diz que há como adaptar as refinarias para processar mais bruto leve.",
+      "obs": "O extrato da unidade 1 (nota de leitura) cita The New Map, Daniel Yergin (2020), pp. 59–60: a refinaria é projetada para certos tipos de petróleo bruto. A página diz que há como adaptar as refinarias para processar mais petróleo bruto leve.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -894,7 +908,7 @@
         "url": "https://www.gov.br/anp/pt-br/canais_atendimento/imprensa/noticias-comunicados/anp-divulga-dados-consolidados-do-setor-regulado-em-2025",
         "lido_em": "2026-12-22"
       },
-      "obs": "Fato levantado na A-109, fora da C-49, na mesma página de bruto-br-2025 (mesma fonte e mesmo ano, para a comparação não misturar anos). Falta a reconferência do Codex.",
+      "obs": "Mesma página e mesmo ano do dado da produção de petróleo, para a comparação não misturar anos.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
