@@ -186,7 +186,8 @@
   function rotear(focar) {
     fecharFolha(false);
     const id = new URLSearchParams(location.search).get('parte');
-    const p = id ? N.acharParte(unidade, id) : null;
+    // vindo da trilha, a parte leva o nome que tem lá (a cena é só "Cena")
+    const p = id ? (DA_TRILHA && N.partesDaTrilha(unidade).find(x => x.id === id)) || N.acharParte(unidade, id) : null;
     if (p) abrirParte(p);
     else inicio(focar === true || (focar && focar.type === 'popstate'));
   }

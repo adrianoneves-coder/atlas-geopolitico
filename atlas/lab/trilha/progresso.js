@@ -7,6 +7,7 @@
  * Conteúdo estragado ou de outra versão do formato conta como progresso vazio.
  *
  * API: window.LabProgresso
+ *   CHAVE                                       -> o nome da chave no localStorage
  *   disponivel                                  -> false quando o navegador não deixa guardar
  *   ler(unidade)                                -> { <parte>: { feita, acertos, total } } (só as partes feitas)
  *   gravar(unidade, parte, { acertos, total })  -> guarda a parte como feita; repetir a parte nunca piora o placar
@@ -62,5 +63,5 @@
     gravarTudo(tudo);
   }
 
-  window.LabProgresso = Object.freeze({ disponivel, ler, gravar, apagar });
+  window.LabProgresso = Object.freeze({ CHAVE, disponivel, ler, gravar, apagar });
 })();

@@ -27,7 +27,7 @@
 
 Passos: pôr o arquivo em `unidades/`, trocar `pronta` para `true` (ou acrescentar a linha) e trocar a versão `?v=` em `trilha/index.html` e em `unidade/index.html` (ver "Versão dos arquivos" no LEIAME do tocador).
 
-As partes não se escrevem aqui: vêm de `LabNucleo.partesDaTrilha`, que o tocador também usa para saber qual é a próxima. São as lições, na ordem de `licoes`, e depois uma cena só. Se a unidade tem aberturas A e B, a trilha toca a primeira que existir.
+As partes não se escrevem aqui: vêm de `LabNucleo.partesDaTrilha`, que o tocador também usa para saber qual é a próxima. São as lições, na ordem de `licoes`, e depois uma cena só. Se a unidade tem aberturas A e B, a trilha toca a primeira que existir, e a cena conta como feita por qualquer uma delas.
 
 ## Estados
 

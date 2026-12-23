@@ -67,7 +67,7 @@
     // de volta pelo "voltar" do navegador, a página pode vir guardada como estava: o progresso é lido de novo
     addEventListener('pageshow', ev => { if (ev.persisted) { desenhar(); irParaAtual(); } });
     // e progresso que mudou noutra aba
-    addEventListener('storage', () => desenhar());
+    addEventListener('storage', ev => { if (ev.key === null || ev.key === P.CHAVE) desenhar(); });
   }
   function tentarDeNovo() {
     const b = botao('secundario tentar', 'Tentar de novo');
@@ -76,6 +76,12 @@
   }
 
   /* ============================================================ estado das paradas */
+  // a cena conta por qualquer abertura: quem jogou a B pelo endereço direto já fez a cena que a trilha mostra
+  function resultadoDe(progresso, p) {
+    const ids = p.tipo === 'cena' ? [p.id, ...Object.keys(progresso).filter(id => /^cena(-|$)/.test(id))] : [p.id];
+    const id = ids.find(x => Object.prototype.hasOwnProperty.call(progresso, x));
+    return id ? progresso[id] : null;
+  }
   // Fila única com todas as partes: a primeira começa liberada e cada feita libera a seguinte, também de uma unidade
   // para outra. "atual" é a primeira liberada por fazer (a do botão "Continuar"). Sem armazenamento, tudo liberado.
   function calcular() {
@@ -83,7 +89,7 @@
     const blocos = unidades.map(u => {
       const progresso = P.ler(u.id);
       const paradas = u.partes.map(p => {
-        const r = Object.prototype.hasOwnProperty.call(progresso, p.id) ? progresso[p.id] : null;
+        const r = resultadoDe(progresso, p);
         const parada = { unidade: u, parte: p, resultado: r, estado: r ? 'feita' : anteriorFeita || !P.disponivel ? 'liberada' : 'fechada', atual: false };
         if (parada.estado === 'liberada' && !atual) { atual = parada; parada.atual = true; }
         anteriorFeita = !!r;
@@ -103,6 +109,10 @@
   function desenhar() {
     const { blocos, atual, feitas, total } = calcular();
     const c = $('conteudo');
+    // redesenhar troca os elementos: o foco do teclado volta para o mesmo controle
+    const focado = $('painel').contains(document.activeElement) ? document.activeElement : null;
+    const noContinuar = !!focado && focado.classList.contains('continuar');
+    const alvoFocado = focado ? focado.getAttribute('href') : null;
     c.replaceChildren(cabecalho(atual, feitas, total));
     let passo = 0;
     blocos.forEach(({ u, paradas }, i) => {
@@ -152,6 +162,10 @@
     $('painel').style.setProperty('--base-altura', `${Math.ceil(base.getBoundingClientRect().height)}px`);
     $('painel').removeAttribute('aria-busy');
     tracarTudo();
+    if (focado) {
+      const de = noContinuar ? document.querySelector('.continuar') : [...document.querySelectorAll('a.parada-alvo')].find(a => a.getAttribute('href') === alvoFocado);
+      if (de) de.focus({ preventScroll: true });
+    }
   }
 
   function cabecalho(atual, feitas, total) {

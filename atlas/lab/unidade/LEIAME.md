@@ -63,7 +63,7 @@ Toda tela precisa de `mapa.lugar` (menos a de gráfico `"antes"`, em que o mapa 
 | `comparar` | `mapa.estados` com dois estados; só libera "Continuar" depois de ver os dois | não |
 | `fala` | nada. Só na cena, nunca duas seguidas | não |
 
-O fim de toda parte comemora: quem fala faz a pose `comemora`, com um pulo maior, ao acertar a última tela que se responde (de qualquer tipo, palpite inclusive, e também quando ela é uma revisão); a tela de fim traz o Rumo comemorando. Ao chegar à tela de fim, o tocador guarda no aparelho os acertos de primeira (formato em `../trilha/LEIAME.md`), com ou sem `&de=trilha`.
+O fim de toda parte comemora: quem fala faz a pose `comemora`, com um pulo maior (a da Lia usa a mesma expressão do acerto, `satisfeita`), ao acertar a última tela que se responde (de qualquer tipo, palpite inclusive, e também quando ela é uma revisão); a tela de fim traz o Rumo comemorando. Ao chegar à tela de fim, o tocador guarda no aparelho os acertos de primeira (formato em `../trilha/LEIAME.md`), com ou sem `&de=trilha`.
 
 Tela que conta erro e foi errada não mostra a resposta: mostra `se_errar` e volta no fim da parte. Se for errada de novo na revisão, o tocador mostra a resposta certa e segue (não há terceira vez). O placar conta só os acertos de primeira.
 
