@@ -2,6 +2,47 @@
 
 O barril da notícia é o que você põe no tanque? Não. A notícia fala do preço do bruto. A gasolina e o diesel são derivados obtidos pelo refino.
 
+## Fatos prontos para uso
+
+Conferência de 23/12/2026 (UTC). Os links de cada ficha levam à fonte. O roteiro e os quadros ficam como referência para a nova redação.
+
+### Páginas e tabelas públicas
+
+- [barril-litros](https://sgb.gov.br/petroleo) — Um barril equivale a cerca de 159 litros.
+- [luz-drake](https://www.eia.gov/energyexplained/gasoline/history-of-gasoline.php) — Em 1859, Drake queria querosene para iluminação e descartou a gasolina.
+- [separar-bruto](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php) — O aquecimento separa frações do petróleo pelos pontos de ebulição.
+- [produtos-tanque](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil.php) — A refinaria produz gasolina, combustível de avião e destilados que incluem diesel.
+- [projeto-refinaria](https://www.eia.gov/Todayinenergy/detail.php?id=26132) — Em 2016, a EIA descreveu a maioria das refinarias dos EUA como projetada para óleo médio a pesado.
+- [rendimento-eua](https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm) — Em 2025, por 100 de entrada nos EUA, saíram 45,9 de gasolina, 30,0 de destilados e 11,0 de querosene de aviação.
+- [bruto-br-2025](https://www.gov.br/anp/pt-br/canais_atendimento/imprensa/noticias-comunicados/anp-divulga-dados-consolidados-do-setor-regulado-em-2025) — O Brasil produziu 3,8 milhões de barris de petróleo por dia em 2025.
+- [br-origem](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=16) — Em 2024, a Arábia Saudita liderou as vendas de petróleo ao Brasil com 23,6 milhões de barris.
+- [br-refinarias](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=12) — O Brasil tinha 17 refinarias em 2024, com a maior capacidade instalada na Replan.
+- [gasolina-carro](https://www.eia.gov/energyexplained/gasoline/use-of-gasoline.php) — Carros usam gasolina.
+- [diesel-caminhao](https://www.eia.gov/energyexplained/diesel-fuel/use-of-diesel.php) — Caminhões estão entre os veículos que usam diesel.
+- [oleo-e-processo](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php) — O petróleo pesado exige mais etapas para produzir gasolina e diesel.
+- [ben-gasolina-producao](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=309) — Em 2024, a produção de gasolina automotiva no Brasil foi de 31.902 mil metros cúbicos.
+- [ben-gasolina-consumo](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=309) — Em 2024, o consumo final de gasolina automotiva no Brasil foi de 32.267 mil metros cúbicos.
+- [ben-diesel-producao](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=54) — Em 2024, a produção de óleo diesel no Brasil, incluindo biodiesel, foi de 57.985 mil metros cúbicos.
+- [ben-diesel-consumo](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=54) — Em 2024, o consumo total de óleo diesel no Brasil, incluindo biodiesel, foi de 68.761 mil metros cúbicos.
+- [ben-querosene-producao](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=309) — Em 2024, a produção de querosene de aviação no Brasil foi de 5.861 mil metros cúbicos.
+- [ben-querosene-consumo](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=309) — Em 2024, o consumo final de querosene de aviação no Brasil foi de 4.096 mil metros cúbicos.
+
+### IEA pelo leitor web
+
+- [voos-pandemia](https://www.iea.org/reports/global-energy-review-2021/oil) — Em 2020, o tráfego aéreo de passageiros caiu 66% ante 2019.
+
+### Só consulta pelo leitor web
+
+- [transporte-mundo](https://www.iea.org/files/f304f2ba-e9a2-4e6d-b529-fb67cd13f646/EnergyEfficiency2024.pdf#page=66) — O petróleo forneceu quase 91% da energia mundial dos transportes em 2022.
+
+### Como ler as diferenças
+
+- Na [tabela da EIA](https://www.eia.gov/dnav/pet/pet_pnp_pct_dc_nus_pct_a.htm), a barra chega a 100 com uma diferença de 13,1. O ganho de volume soma 5,9. Os outros produtos representam cerca de 19,0 por 100 de entrada. O campo `grafico` registra as duas contas.
+- O [anexo X do BEN](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=309) separa 31.902 mil m³ de gasolina automotiva e 47 mil m³ de aviação. A [tabela 2.23](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=58) reúne as duas em 31.949 mil m³. Para comparar apenas refinarias em 2024, a linha “Refinarias de petróleo” traz [48.918 mil m³ de óleo diesel](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=308) e 30.014 mil m³ de gasolina automotiva. O roteiro preserva o diesel total com biodiesel da tabela 2.19.
+- A [EIA](https://www.eia.gov/energyexplained/gasoline/history-of-gasoline.php) e o [histórico da patente de Benz](https://group.mercedes-benz.com/company/tradition/company-history/1885-1886.html) divergem sobre o ano de invenção do automóvel. O episódio de Drake dispensa essa data.
+
+Fontes acima abertas em 23/12/2026. Li o texto público das duas fontes da IEA pelo leitor web, sem acessar conteúdo restrito. Nenhum fato desta lista depende só de trecho de busca.
+
 ## Cadeia
 
 1. O barril mede volume. A manchete fala do preço dessa medida de petróleo bruto. (barril-litros, conversao-volume, brent-fevereiro-2026, brent-marco-2026)
@@ -48,7 +89,7 @@ OK: nenhum erro
 Revisei os 18 trechos originais e abri as duas fontes adicionais. Os trechos reproduzem recortes literais, cada segmento em campo próprio. Nas tabelas, a coluna e a linha são indicadas na fonte ou na observação. A data da página do SGB não é o ano da medida do barril. O dado de produção de 2025 vem do comunicado da ANP.
 
 - O leitor web abriu o texto da página 66 do PDF público da IEA, sem login. Quase 91% é a parcela da energia dos transportes em 2022. Retirei esse dado da lição. Ano mundial mais recente **não confirmado** nos relatórios de eficiência consultados. O episódio de 2020 usa a queda no tráfego de passageiros, distinta da queda no combustível.
-- Em l3-2, a EIA informa rendimentos por 100 de entrada. O diesel aparece junto com outros combustíveis, incluindo [óleo de aquecimento](https://www.eia.gov/energyexplained/heating-oil/) (20/12/2026). Diesel isolado **não confirmado** na tabela. A diferença para os demais produtos fica só na observação do fato. O volume cresce no processo. Não usar pizza com 100 como soma das saídas.
+- Em l3-2, a EIA informa rendimentos por 100 de entrada. O diesel aparece junto com outros combustíveis, incluindo [óleo de aquecimento](https://www.eia.gov/energyexplained/heating-oil/) (20/12/2026). Diesel isolado **não confirmado** na tabela. A ficha separa a diferença da barra e o volume dos demais produtos. O volume cresce no processo. Não usar pizza com 100 como soma das saídas.
 - Em l3-4, a mesma entrada rendeu quantidades distintas de querosene em 2020 e 2025. A tabela não identifica a causa. Em l3-6 e l3-7, a ideia de *The New Map* (2020, pp. 59–60) orienta a decisão sobre uma refinaria sem as etapas adicionais. A EIA confirma o projeto das refinarias e o processamento adicional. O validador busca a ideia na própria tela. *The Prize* (1991, pp. 10 e 26) orienta o episódio de 1859, confirmado pela EIA. Não consultei os livros integrais. Sem divergência numérica para o mesmo recorte. A história brasileira do refino aguarda o livro do Brasil.
 - Em brasil-5 e brasil-6, só há diesel total com biodiesel, BEN 2025, tabela 2.19. Produção 57.985 e consumo total 68.761 milhões de litros. As importações brutas de 12.819 equivalem a 18,6% do consumo total. A diferença entre produção e consumo não mede as importações. Excluí o recorte do MME. Gasolina e querosene usam as colunas próprias de produção e consumo final do anexo X. Um milhar de metros cúbicos equivale a um milhão de litros.
 
@@ -76,7 +117,7 @@ Reuso | brasil-refino-diesel-demanda | [EPE/MME, PDE 2036, Caderno de Refino e I
 Reuso | brent-fevereiro-2026 | [EIA — Europe Brent Spot Price FOB](https://www.eia.gov/dnav/pet/hist/rbrteD.htm) | 2026
 Reuso | brent-marco-2026 | [EIA — Europe Brent Spot Price FOB](https://www.eia.gov/dnav/pet/hist/rbrteD.htm) | 2026
 Reuso | brasil-exporta-bruto | [ANP, Anuário Estatístico 2025, seção 2, item 2.16](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17) | 2024
-Reuso | brasil-importa-bruto | [ANP, Anuário Estatístico 2025, seção 2, item 2.16](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17) | 2024
+Reuso | brasil-importa-bruto | [ANP, Anuário Estatístico 2025, seção 2, item 2.16](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=16) | 2024
 Reuso | brasil-diesel-importacao-consumo | [EPE, BEN 2025, tabela 2.19](https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf#page=54) | 2024
 Reuso | conversao-volume | [ANP, Metodologia de cálculo do preço de referência de petróleo, julho de 2024](https://www.gov.br/anp/pt-br/assuntos/royalties-e-outras-participacoes/arq-royalties/prp/mc/2024/metodologia-calculo-petroleo-07.pdf#page=2) | 2024
 Novo | barril-litros | [SGB — Petróleo](https://sgb.gov.br/petroleo) | s/d
