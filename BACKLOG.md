@@ -79,17 +79,6 @@ _(máximo de 3 itens)_
 - [ ] O PR lista cada pergunta com as opções e a certa, para o dono ler no celular.
 - Vale aqui o retorno do dono de 2026-12-22 sobre a unidade 1 (ver A-112): "petróleo bruto" por extenso, nada de pergunta que se responde lendo a barra, palpite como base, foto sem repetir e do assunto da tela.
 
-### A-113 · Jogo: tela inicial da trilha, com progresso
-- **Porte:** M · **Modelo:** Opus 5.5 (sessão própria, a pedido do dono); revisão Sonnet 5.5 · **Meta:** Jogo 2
-- Pedido do dono em 2026-12-23: "bota pra f roda em loop o máximo coisa que vc consegui avançar, principalmente das aplicações [...] claro que devemos corrigir a unidade 1, primeiro, mas n espere o meu okay para avanaçar nessa madrugada, quero acorda com uma aplicação funcional". Imagem e animação nova ficam com o Codex; roteiro, material didático, movimento em código e negócio, com o Claude. Hoje cada parte de cada unidade é um endereço solto na página do laboratório; falta a tela que junta tudo e faz o jogo parecer um aplicativo. Só mexe em `atlas/lab/`.
-- [ ] Página nova `atlas/lab/trilha/`: a trilha do petróleo como um caminho de cima para baixo, unidade por unidade, com as partes de cada uma na ordem (lições, "E no Brasil?", cena). A lista sai de um arquivo de dados, sem código novo por unidade.
-- [ ] Progresso guardado no aparelho: parte feita, acertos de primeira, parte seguinte liberada; a primeira parte começa liberada. Há como recomeçar do zero.
-- [ ] Do fim de uma parte, a pessoa segue para a próxima ou volta à trilha, e a trilha mostra a parte como feita. Unidade que ainda não existe aparece como "em breve".
-- [ ] O fim de toda parte comemora (hoje a pose de comemoração só sai em tela de completar frase, que não existe mais).
-- [ ] Nada de SVG novo (canvas ou imagem), por causa do Samsung Internet; sem dependência nova; interface em português do Brasil.
-- [ ] As unidades que já existem tocam como antes pelo endereço direto; validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
-- [ ] Funciona em 375 px e 1280 px, com teclado, sem erro no console.
-
 ### A-114 · Jogo: cena com cenário de arte, personagens no palco e movimento
 - **Porte:** M · **Modelo:** Opus 5.5 (sessão própria, a pedido do dono); revisão Sonnet 5.5 · **Meta:** Jogo 2 · **Depende de:** A-113 na `main`
 - Retorno do dono em 2026-12-22: "as cenas precisam ficar mais animadas e interessantes". A cena de hoje mostra um mapa parado; o cais e os navios só existem no texto. Este item faz o palco com a arte que já existe (`porto.webp`, `lia-corpo.png`, `rumo-corpo.png`, os bustos) e deixa pronto o encaixe da arte da C-52 (cenários, navios, poses, quadros), sem depender dela. Só mexe em `atlas/lab/`.
@@ -235,6 +224,24 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-113 · Jogo: tela inicial da trilha, com progresso
+- **Porte:** M · **Modelo:** Opus 5.5 (sessão própria, a pedido do dono); revisão Sonnet 5.5 · **Meta:** Jogo 2
+- **Feito por:** Opus (sessão própria, a pedido do dono); revisão Sonnet (`revisor` com o modelo trocado), quatro pontos corrigidos; conferência no navegador pela Fable 5.2 (orquestradora). PR 146 mesclado em 2026-12-23 (só mexe em `atlas/lab/`).
+- Pedido do dono em 2026-12-23: "bota pra f roda em loop o máximo coisa que vc consegui avançar, principalmente das aplicações [...] claro que devemos corrigir a unidade 1, primeiro, mas n espere o meu okay para avanaçar nessa madrugada, quero acorda com uma aplicação funcional". Imagem e animação nova ficam com o Codex; roteiro, material didático, movimento em código e negócio, com o Claude. Hoje cada parte de cada unidade é um endereço solto na página do laboratório; falta a tela que junta tudo e faz o jogo parecer um aplicativo. Só mexe em `atlas/lab/`.
+- [x] Página nova `atlas/lab/trilha/`: a trilha do petróleo como um caminho de cima para baixo, unidade por unidade, com as partes de cada uma na ordem (lições, "E no Brasil?", cena). A lista sai de um arquivo de dados, sem código novo por unidade.
+- [x] Progresso guardado no aparelho: parte feita, acertos de primeira, parte seguinte liberada; a primeira parte começa liberada. Há como recomeçar do zero.
+- [x] Do fim de uma parte, a pessoa segue para a próxima ou volta à trilha, e a trilha mostra a parte como feita. Unidade que ainda não existe aparece como "em breve".
+- [x] O fim de toda parte comemora (hoje a pose de comemoração só sai em tela de completar frase, que não existe mais).
+- [x] Nada de SVG novo (canvas ou imagem), por causa do Samsung Internet; sem dependência nova; interface em português do Brasil.
+- [x] As unidades que já existem tocam como antes pelo endereço direto; validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
+- [x] Funciona em 375 px e 1280 px, com teclado, sem erro no console.
+- Entregue: `atlas/lab/trilha/` (a trilha do petróleo como caminho, com o Rumo no topo, paradas feitas, liberadas e fechadas, botão "Continuar" fixo e "Recomeçar do zero"); a lista de unidades em `trilha.json` (unidades 2, 3 e 4 como "Em breve"; pôr uma no ar é trocar `pronta` para `true`); progresso no aparelho (`localStorage`, chave `atlas-lab-trilha`); o tocador grava o resultado, volta à trilha pelo X e pelo fim da parte, e comemora no fim de toda parte; os JSON passam a ser buscados com o `?v=` da versão (`2026-12-23c`).
+- Conferido pela orquestradora: em 375 px, trilha zerada, lição 1 jogada inteira vinda da trilha (placar 4 de 4 gravado, lição marcada como feita, lição 2 liberada), "Voltar à trilha", X no meio da lição 2 voltando à trilha, apagar o progresso; em 1280 px, a trilha com uma lição feita; `ormuz-brasil` pelo endereço direto tocando como antes; sem rolagem lateral e sem erro no console.
+- Em aberto: o som volta ligado a cada lição (a escolha não é guardada); a Lia não tem expressão própria de comemoração; no fim da lição 2 o resumo fica parcialmente atrás dos botões em 375 px (dá para rolar); a tela é só código, sem arte (a arte é a C-53).
+- Não testado: Samsung Internet com tema escuro; leitor de tela real; "reduzir movimento" ligado.
+- **Como testar:** `lab/trilha/` no celular: Continuar, jogar a lição, voltar.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/146
 
 ### A-112 · Trilha do petróleo: ajustes da unidade 1 pelo retorno do dono
 - **Porte:** M · **Modelo:** Fable 5.2 nas perguntas (decisão do dono de 2026-12-21: "Fable escreve"); revisão Opus 5.5 · **Meta:** Jogo 2
