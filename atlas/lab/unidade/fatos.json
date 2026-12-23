@@ -955,7 +955,21 @@
     },
     {
       "id": "reacao-lenta",
-      "frase": "No curto prazo, o uso e a produção de petróleo respondem pouco ao preço: leva anos para abrir fontes novas ou variar a produção, e é muito difícil para quem consome trocar de combustível ou gastar menos. Por isso, depois de um choque, pode ser preciso uma grande mudança de preço para a oferta e a procura se acertarem.",
+      "frase": "No curto prazo, nem a procura nem a oferta de petróleo respondem muito a mudanças de preço. Com tempo, preço mais alto tende a trazer mais oferta e a incentivar economia e troca de combustível, mas esses ajustes não são rápidos.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2004",
+      "fonte": {
+        "nome": "Federal Reserve — discurso de Ben Bernanke, 21 out. 2004",
+        "url": "https://www.federalreserve.gov/Boarddocs/Speeches/2004/20041021/default.htm",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Discurso \"Oil and the Economy\", de um diretor do Federal Reserve, o banco central dos Estados Unidos. Explicação de mecanismo: o orador falava da alta de preço de 2004.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "preco-faz-o-ajuste",
+      "frase": "Leva anos para abrir fontes novas de petróleo ou variar a produção, e é muito difícil para quem consome trocar de combustível ou gastar menos no curto prazo, quando o preço sobe. Nessas condições, depois de um choque, pode ser preciso uma grande mudança de preço para a oferta e a procura se acertarem.",
       "valor": null,
       "unidade": null,
       "ano": "s/d",
@@ -964,7 +978,7 @@
         "url": "https://www.eia.gov/finance/markets/crudeoil/spot_prices.php",
         "lido_em": "2026-12-23"
       },
-      "obs": "Explicação de mecanismo, sem ano. Não diz de quanto é a mudança de preço em cada caso.",
+      "obs": "Explicação de mecanismo, sem ano. Não diz de quanto é a mudança de preço em cada caso. EIA é a agência de informação sobre energia do governo dos Estados Unidos.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -1010,20 +1024,6 @@
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
-      "id": "reacao-1986",
-      "frase": "No início dos anos 1980, preços altos incentivaram economia de combustível e produção nova. Antes da queda de 1986, a Arábia Saudita voltou a produzir mais, para recuperar sua fatia do mercado.",
-      "valor": null,
-      "unidade": null,
-      "ano": "1980-1986",
-      "fonte": {
-        "nome": "Banco Mundial — Commodity Markets Outlook, abr. 2015",
-        "url": "https://www.worldbank.org/content/dam/Worldbank/GEP/GEPcommodities/GEP2015b_commodity_Apr2015.pdf#page=18",
-        "lido_em": "2026-12-23"
-      },
-      "obs": "Análise de abril de 2015, que compara a queda de 2014 com a de 1985–86. A recessão do começo dos anos 1980 também pesou no consumo.",
-      "origem": "atlas/lab/unidade/fatos-lab.json"
-    },
-    {
       "id": "sobra-2015",
       "frase": "Em 2015, a EIA estimou que o estoque mundial de petróleo e outros combustíveis líquidos cresceu 1,72 milhão de barris por dia: cerca de 1,8 barril para cada 100 consumidos no mundo (93,82 milhões por dia).",
       "valor": 1.72,
@@ -1053,16 +1053,16 @@
     },
     {
       "id": "pagamentos-br",
-      "frase": "Os royalties de petróleo e gás natural distribuídos no Brasil somaram 18,53 bilhões de reais em 2014, 13,86 bilhões em 2015 e 11,83 bilhões em 2016.",
-      "valor": 11828770,
-      "unidade": "mil reais de royalties em 2016",
+      "frase": "Os royalties de petróleo e gás natural distribuídos no Brasil somaram 18,5 bilhões de reais em 2014, 13,9 bilhões em 2015 e 11,8 bilhões em 2016.",
+      "valor": 11.8,
+      "unidade": "bilhões de reais de royalties em 2016",
       "ano": "2014-2016",
       "fonte": {
         "nome": "ANP — Anuário Estatístico 2018, tabela 2.17",
         "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf#page=89",
         "lido_em": "2026-12-23"
       },
-      "obs": "Reais de cada ano, sem correção pela inflação. De 2014 a 2016, a queda foi de 36,2%. A participação especial, cobrada a mais dos campos de grande produção, não entra neste número.",
+      "obs": "Reais de cada ano, sem correção pela inflação. De 2014 a 2016, a queda foi de 36%. A participação especial, cobrada a mais dos campos de grande produção, não entra neste número.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -1076,7 +1076,7 @@
         "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.3694/dados?formato=json",
         "lido_em": "2026-12-23"
       },
-      "obs": "Cotação de venda, média do ano. De 2014 a 2016, o dólar ficou 48% mais caro em reais.",
+      "obs": "Cotação de venda, média do ano. De 2014 a 2016, o dólar ficou 48% mais caro em reais. Com as médias do Brent (98,97 dólares em 2014 e 43,64 em 2016), o barril valeu cerca de 233 reais em 2014 e 152 em 2016: 35% a menos em reais, contra 56% a menos em dólares. É uma conta com as médias de cada ano, não o preço usado no cálculo dos royalties.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -1123,7 +1123,7 @@
     },
     {
       "id": "excesso-2015",
-      "frase": "Em 2015, os estoques mundiais de petróleo cresceram 1,72 milhão de barris por dia, o ritmo mais alto desde pelo menos 1996. Para a EIA, o preço mais baixo de 2015 refletiu o excesso contínuo da oferta de petróleo bruto sobre a procura mundial.",
+      "frase": "Em 2015, os estoques mundiais de petróleo cresceram em todos os trimestres, 1,72 milhão de barris por dia na média do ano, o ritmo mais alto desde pelo menos 1996. Para a EIA, o preço mais baixo de 2015 refletiu o excesso contínuo da oferta de petróleo bruto sobre a procura mundial.",
       "valor": 1.72,
       "unidade": "milhão de barris por dia de aumento do estoque",
       "ano": "2015",
@@ -1193,7 +1193,7 @@
     },
     {
       "id": "barril-negativo-2020",
-      "frase": "Em 20 de abril de 2020, o contrato de petróleo WTI para entrega no mês seguinte, nos Estados Unidos, foi negociado abaixo de zero pela primeira vez desde o começo das negociações, em 1983. A EIA aponta a escassez e o alto custo do espaço livre para guardar petróleo. Em Cushing (Oklahoma), onde o petróleo desse contrato é entregue, os tanques estavam 76% cheios.",
+      "frase": "Em 20 de abril de 2020, o contrato de petróleo WTI para entrega em maio, nos Estados Unidos, foi negociado abaixo de zero pela primeira vez desde o começo das negociações, em 1983. Parte de quem tinha comprado esses contratos, e teria de receber o petróleo em Cushing (Oklahoma), vendeu a preço negativo: na prática, pagou para sair do compromisso. A EIA cita vários fatores, entre eles a falta de quem quisesse ficar com os contratos e a escassez e o alto custo do espaço livre para guardar petróleo. Os tanques de Cushing estavam 76% cheios.",
       "valor": 76,
       "unidade": "% dos tanques de Cushing ocupados",
       "ano": "2020",
@@ -1202,7 +1202,7 @@
         "url": "https://www.eia.gov/todayinenergy/detail.php?id=43495",
         "lido_em": "2026-12-23"
       },
-      "obs": "Preço negativo: quem tinha o contrato pagava para outro ficar com ele. WTI é o petróleo de referência dos Estados Unidos. Segundo a EIA, parte do espaço ainda vazio em Cushing podia já estar alugada ou reservada.",
+      "obs": "WTI é o petróleo de referência dos Estados Unidos. O preço ficou abaixo de zero em 20 de abril e em parte do pregão seguinte. Para a EIA, o fenômeno devia ficar no mercado de contratos, com poucos vendedores de petróleo físico pagando para vender. Segundo a mesma página, parte do espaço ainda vazio em Cushing podia já estar alugada ou reservada, e quem ficasse com os contratos provavelmente teria de pagar bem mais caro aos donos de tanques pelo espaço que restava.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -1244,7 +1244,7 @@
         "url": "https://www.eia.gov/finance/markets/crudeoil/supply-opec.php",
         "lido_em": "2026-12-23"
       },
-      "obs": "A OPEP é a Organização dos Países Exportadores de Petróleo. Segundo a mesma página, seus países produzem cerca de 35% do petróleo bruto do mundo.",
+      "obs": "A OPEP é a Organização dos Países Exportadores de Petróleo. Segundo a mesma página, seus países produzem cerca de 35% do petróleo bruto do mundo. A página descreve o que costuma acontecer: não diz de que tamanho é a capacidade ociosa hoje, e ela muda muito de uma época para outra.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -1315,6 +1315,104 @@
         "lido_em": "2026-12-23"
       },
       "obs": "Página atualizada em 21/12/2026. É a regra de hoje: a página não descreve a regra que valia de 2014 a 2016. O preço leva ainda um ajuste pela qualidade de cada petróleo.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "libia-2011-falta",
+      "frase": "Em março de 2011, a EIA estimava que a produção de petróleo e gás da Líbia tinha caído de 60% a 90%. A Líbia respondia por cerca de 2% da oferta mundial de petróleo.",
+      "valor": 2,
+      "unidade": "% da oferta mundial de petróleo",
+      "ano": "2011",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 7 mar. 2011",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=390",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "A mesma página diz que o efeito de uma interrupção assim pode ir além do volume perdido, e que ela veio numa época de capacidade ociosa relativamente confortável e de estoques altos.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "libia-2011-preco",
+      "frase": "De 18 de fevereiro a 2 de março de 2011, o Brent à vista subiu 15 dólares por barril, enquanto o mercado lidava com a perda de 1,5 milhão de barris por dia de exportações da Líbia.",
+      "valor": 15,
+      "unidade": "dólares por barril de alta",
+      "ano": "2011",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 12 jan. 2012",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=4550",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Na série diária da EIA, o Brent passou de 102,20 dólares em 18 de fevereiro de 2011 para 116,89 em 2 de março. A página fala em alta enquanto o mercado lidava com a perda: não separa o efeito da Líbia de outros motivos.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "libia-2011-resposta",
+      "frase": "Em 2011, em resposta à perda do petróleo da Líbia, os países da Agência Internacional de Energia liberaram petróleo de suas reservas estratégicas nos meses de verão do hemisfério norte. No segundo semestre, o aumento da produção da Arábia Saudita e a volta da produção líbia ajudaram a conter a alta do preço.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2011",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 12 jan. 2012",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=4550",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "A Agência Internacional de Energia reúne países consumidores de petróleo. Reserva estratégica é o estoque que um governo guarda para emergências. A página não dá o volume liberado. Mesmo assim, o Brent fechou 2011 com média acima de 100 dólares.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "amortecedores-fed",
+      "frase": "Em 2004, furacões criaram uma falta de petróleo. Para um diretor do banco central dos Estados Unidos, se houvesse estoque ou capacidade ociosa disponíveis, essa falta poderia ter sido coberta e o efeito no preço teria sido menor. Naquele ano, a capacidade ociosa disponível no curto prazo podia estar abaixo de 1 milhão de barris por dia.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2004",
+      "fonte": {
+        "nome": "Federal Reserve — discurso de Ben Bernanke, 21 out. 2004",
+        "url": "https://www.federalreserve.gov/Boarddocs/Speeches/2004/20041021/default.htm",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Discurso \"Oil and the Economy\". Capacidade ociosa é a produção pronta e parada, que pode ser ligada depressa. O número de 2004 é uma preocupação citada pelo orador, não uma medida.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "duas-quedas-bm",
+      "frase": "Para um economista do Banco Mundial, a queda do preço do petróleo de 1985–86 e a que começou em junho de 2014 vieram, as duas, depois de períodos de preço alto e de expansão rápida da oferta de petróleo de fora da OPEP. Nas duas, a OPEP mudou de objetivo: deixou de mirar um preço e passou a defender sua fatia do mercado.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1985-2015",
+      "fonte": {
+        "nome": "Banco Mundial — blog Let's Talk Development, 12 jul. 2015",
+        "url": "https://blogs.worldbank.org/en/developmenttalk/save-first-then-spend-history-s-lessons-influence-low-oil-prices-global-growth",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Texto assinado por Marc Stocker, no blog de economistas do Banco Mundial. A oferta nova veio do Alasca, do mar do Norte e do México nos anos 1980; do xisto dos Estados Unidos, das areias do Canadá e dos biocombustíveis na segunda vez.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "causas-2014-eia",
+      "frase": "Para a EIA, as causas principais da queda de 50% do preço do petróleo bruto no segundo semestre de 2014 foram a procura mundial mais fraca, combinada com oferta robusta: produção crescente dos Estados Unidos, menos interrupções em outros produtores e a OPEP mantendo a produção. Em outubro de 2014, os Estados Unidos chegaram a 9 milhões de barris por dia, 1 milhão a mais que em janeiro.",
+      "valor": 9,
+      "unidade": "milhões de barris por dia de petróleo bruto nos EUA em outubro",
+      "ano": "2014",
+      "fonte": {
+        "nome": "EIA — Year in Review: Crude Oil Prices 2014",
+        "url": "https://www.eia.gov/finance/review/annual/",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Balanço de 2014, publicado em 28 de abril de 2015. A produção dos Estados Unidos é uma de quatro causas citadas: ajudou a derrubar o preço, não o derrubou sozinha.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "queda-2014-fmi",
+      "frase": "Para dois economistas do FMI, oferta e procura contribuíram para a queda do preço do petróleo em 2014, com papel maior da oferta. Entre os fatores, citam a intenção anunciada da Arábia Saudita de não compensar a oferta crescente e a decisão da OPEP, em novembro, de manter o teto de produção de 30 milhões de barris por dia.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2014",
+      "fonte": {
+        "nome": "FMI — blog, 22 dez. 2014",
+        "url": "https://www.imf.org/en/Blogs/Articles/2014/12/22/seven-questions-about-the-recent-oil-price-slump",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Texto \"Seven Questions About The Recent Oil Price Slump\", assinado por Rabah Arezki e Olivier Blanchard no blog do Fundo Monetário Internacional.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     }
   ]
