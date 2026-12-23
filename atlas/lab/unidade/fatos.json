@@ -880,7 +880,7 @@
         "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=17",
         "lido_em": "2026-12-22"
       },
-      "obs": "Mesmo fato de codex/entregas/C-43-fatos.json, que o gerador do laboratório não lê. Volume do ano, sem descontar as importações.",
+      "obs": "Volume do ano, sem descontar as importações.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -894,7 +894,7 @@
         "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2025/secao-2/secao-2_revsci.pdf#page=16",
         "lido_em": "2026-12-22"
       },
-      "obs": "Mesmo fato de codex/entregas/C-43-fatos.json, que o gerador do laboratório não lê. Petróleo bruto, separado dos derivados.",
+      "obs": "Petróleo bruto, separado dos derivados.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     },
     {
@@ -937,6 +937,384 @@
         "lido_em": "2026-12-22"
       },
       "obs": "Lido na tabela 2.23, que inclui a gasolina de aviação. O arquivo da C-49 traz 31.902 mil m³ (só gasolina automotiva), do anexo X, que a A-109 não abriu.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "brent-anual",
+      "frase": "O barril de petróleo Brent custou, na média do ano, 98,97 dólares em 2014, 52,32 em 2015 e 43,64 em 2016. Em 2025, último ano fechado da série, custou 69,14.",
+      "valor": 69.14,
+      "unidade": "dólares por barril",
+      "ano": "2010-2025",
+      "fonte": {
+        "nome": "EIA — Europe Brent Spot Price FOB, anual",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=A",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Dólares de cada ano, sem correção pela inflação. De 2011 a 2013, a média passou de 100 dólares (111,26, 111,63 e 108,56). Em 2019 foi de 64,30 e em 2020, de 41,96.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "reacao-lenta",
+      "frase": "No curto prazo, o uso e a produção de petróleo respondem pouco ao preço: leva anos para abrir fontes novas ou variar a produção, e é muito difícil para quem consome trocar de combustível ou gastar menos. Por isso, depois de um choque, pode ser preciso uma grande mudança de preço para a oferta e a procura se acertarem.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "EIA — What drives crude oil prices: Spot prices",
+        "url": "https://www.eia.gov/finance/markets/crudeoil/spot_prices.php",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Explicação de mecanismo, sem ano. Não diz de quanto é a mudança de preço em cada caso.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "guardar-oleo",
+      "frase": "Quando a produção passa do consumo, petróleo e derivados podem ser guardados para uso futuro. Quando o consumo passa da produção, o estoque pode completar o que falta. Estoque crescendo pode indicar que a produção supera o consumo, e o preço tende a cair para os dois se acertarem. Para a EIA, o estoque é um sinal do equilíbrio entre oferta e procura e um amortecedor físico.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "EIA — What drives crude oil prices: Balance",
+        "url": "https://www.eia.gov/finance/markets/crudeoil/balance.php",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Explicação de mecanismo, sem ano. O estoque também responde ao que o mercado espera do preço no futuro. A página não diz quanto o preço muda conforme o nível do estoque.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "texas-1933",
+      "frase": "Em maio de 1933, com parte dos produtores do Texas tirando petróleo acima dos limites legais, o barril chegou a 4 centavos de dólar.",
+      "valor": 4,
+      "unidade": "centavos de dólar por barril",
+      "ano": "1933",
+      "fonte": {
+        "nome": "Arquivo do Texas — The Oil Wars, 8",
+        "url": "https://www.tsl.texas.gov/exhibits/railroad/oil/page8.html",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Exposição da Biblioteca e Arquivo do Estado do Texas. A página dá o mês, sem dizer o dia. Segundo ela, a produção de março de 1933 passou de 85 milhões de barris.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "preco-1986",
+      "frase": "Nos Estados Unidos, o barril de petróleo de referência (WTI) passou de 22,93 dólares, na média de janeiro de 1986, para 11,59 em julho de 1986.",
+      "valor": 11.59,
+      "unidade": "dólares por barril em julho",
+      "ano": "1986",
+      "fonte": {
+        "nome": "EIA — Cushing, OK WTI Spot Price FOB, mensal",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RWTC&f=M",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Médias de cada mês, em dólares da época. WTI é o petróleo de referência dos Estados Unidos; a série começa em 1986.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "reacao-1986",
+      "frase": "No início dos anos 1980, preços altos incentivaram economia de combustível e produção nova. Antes da queda de 1986, a Arábia Saudita voltou a produzir mais, para recuperar sua fatia do mercado.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1980-1986",
+      "fonte": {
+        "nome": "Banco Mundial — Commodity Markets Outlook, abr. 2015",
+        "url": "https://www.worldbank.org/content/dam/Worldbank/GEP/GEPcommodities/GEP2015b_commodity_Apr2015.pdf#page=18",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Análise de abril de 2015, que compara a queda de 2014 com a de 1985–86. A recessão do começo dos anos 1980 também pesou no consumo.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "sobra-2015",
+      "frase": "Em 2015, a EIA estimou que o estoque mundial de petróleo e outros combustíveis líquidos cresceu 1,72 milhão de barris por dia: cerca de 1,8 barril para cada 100 consumidos no mundo (93,82 milhões por dia).",
+      "valor": 1.72,
+      "unidade": "milhão de barris por dia de aumento do estoque",
+      "ano": "2015",
+      "fonte": {
+        "nome": "EIA — Short-Term Energy Outlook, dez. 2015, tabela 3a",
+        "url": "https://www.eia.gov/outlooks/steo/archives/dec15.pdf#page=31",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Estimativa de dezembro de 2015. A conta: 1,72 ÷ 93,82 ≈ 1,8%. A série soma petróleo bruto e outros combustíveis líquidos.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "royalties-base",
+      "frase": "Os royalties do petróleo são uma compensação financeira devida à União, aos estados, ao Distrito Federal e aos municípios. Incidem sobre o valor da produção de cada campo: a quantidade produzida vezes o preço de referência.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2026",
+      "fonte": {
+        "nome": "ANP — Royalties",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/royalties-e-outras-participacoes/royalties",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Página atualizada em 30/11/2026. A conta soma petróleo e gás natural.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "pagamentos-br",
+      "frase": "Os royalties de petróleo e gás natural distribuídos no Brasil somaram 18,53 bilhões de reais em 2014, 13,86 bilhões em 2015 e 11,83 bilhões em 2016.",
+      "valor": 11828770,
+      "unidade": "mil reais de royalties em 2016",
+      "ano": "2014-2016",
+      "fonte": {
+        "nome": "ANP — Anuário Estatístico 2018, tabela 2.17",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf#page=89",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Reais de cada ano, sem correção pela inflação. De 2014 a 2016, a queda foi de 36,2%. A participação especial, cobrada a mais dos campos de grande produção, não entra neste número.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "dolar-br",
+      "frase": "No Brasil, o dólar custou em média 2,35 reais em 2014, 3,34 em 2015 e 3,48 em 2016.",
+      "valor": 3.4833,
+      "unidade": "reais por dólar em 2016",
+      "ano": "2014-2016",
+      "fonte": {
+        "nome": "Banco Central do Brasil — SGS 3694, dólar de venda, média anual",
+        "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.3694/dados?formato=json",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Cotação de venda, média do ano. De 2014 a 2016, o dólar ficou 48% mais caro em reais.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "producao-br",
+      "frase": "O Brasil produziu 822,9 milhões de barris de petróleo em 2014, 889,7 milhões em 2015 e 918,7 milhões em 2016.",
+      "valor": 918731,
+      "unidade": "mil barris em 2016",
+      "ano": "2014-2016",
+      "fonte": {
+        "nome": "ANP — Anuário Estatístico 2018, tabela 2.9",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf#page=81",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Total do ano, com o condensado. De 2014 a 2016, o aumento foi de 11,6%.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "brent-referencia",
+      "frase": "O Brent, petróleo leve produzido no mar do Norte, é a referência de preço de petróleo bruto mais usada no mundo.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2014",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 28 out. 2014",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=18571",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Uma referência é um tipo de petróleo muito negociado, cujo preço serve de base para o de outros.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "consumo-2015",
+      "frase": "Na estimativa da EIA de dezembro de 2015, o mundo consumiu 92,45 milhões de barris por dia de petróleo e outros combustíveis líquidos em 2014 e 93,82 milhões em 2015: 1,5% a mais.",
+      "valor": 1.5,
+      "unidade": "% de aumento do consumo mundial",
+      "ano": "2014-2015",
+      "fonte": {
+        "nome": "EIA — Short-Term Energy Outlook, dez. 2015, tabela 3a",
+        "url": "https://www.eia.gov/outlooks/steo/archives/dec15.pdf#page=31",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "A conta: 93,82 ÷ 92,45 ≈ 1,015. Mesma tabela da estimativa do estoque de 2015.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "excesso-2015",
+      "frase": "Em 2015, os estoques mundiais de petróleo cresceram 1,72 milhão de barris por dia, o ritmo mais alto desde pelo menos 1996. Para a EIA, o preço mais baixo de 2015 refletiu o excesso contínuo da oferta de petróleo bruto sobre a procura mundial.",
+      "valor": 1.72,
+      "unidade": "milhão de barris por dia de aumento do estoque",
+      "ano": "2015",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 6 jan. 2016",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=24432",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "EIA é a agência de informação sobre energia do governo dos Estados Unidos.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "eua-demora-2015",
+      "frase": "Como resultado do preço mais baixo, a produção de petróleo bruto dos Estados Unidos começou a diminuir no segundo trimestre de 2015.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2015",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 6 jan. 2016",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=24432",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Mesmo com a queda ao longo do ano, a média de 2015 ainda ficou acima da de 2014.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "pico-junho-2014",
+      "frase": "Em 2014, o Brent teve o pico mensal em junho, a 112 dólares por barril, e caiu para 62 dólares em dezembro, com a produção mundial superando a procura.",
+      "valor": 112,
+      "unidade": "dólares por barril, média de junho",
+      "ano": "2014",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 6 jan. 2015",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=19451",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Médias de cada mês. A mesma página diz que a produção de petróleo bruto dos Estados Unidos cresceu 16% em 2014.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "eua-salto-2014",
+      "frase": "Em 2014, a produção de petróleo bruto dos Estados Unidos aumentou 1,2 milhão de barris por dia, para 8,7 milhões: o maior aumento em volume desde o começo dos registros, em 1900. A maior parte veio de petróleo tirado de rochas de xisto, com fraturamento hidráulico e perfuração horizontal.",
+      "valor": 1.2,
+      "unidade": "milhão de barris por dia de aumento",
+      "ano": "2014",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 30 mar. 2015",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=20572",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Na série anual da EIA (U.S. Field Production of Crude Oil), a produção do país foi de 5,0 milhões de barris por dia em 2008 e de 9,4 milhões em 2015. A mesma série, revista depois, traz 8,8 milhões para 2014.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "consumo-2020",
+      "frase": "Em 2020, o mundo consumiu 92,2 milhões de barris por dia de petróleo e outros combustíveis líquidos: 9% menos que em 2019, a maior queda da série da EIA, que começa em 1980.",
+      "valor": 9,
+      "unidade": "% de queda do consumo mundial",
+      "ano": "2020",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 29 jan. 2021",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=46596",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Estimativa de janeiro de 2021. EIA é a agência de informação sobre energia do governo dos Estados Unidos.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "barril-negativo-2020",
+      "frase": "Em 20 de abril de 2020, o contrato de petróleo WTI para entrega no mês seguinte, nos Estados Unidos, foi negociado abaixo de zero pela primeira vez desde o começo das negociações, em 1983. A EIA aponta a escassez e o alto custo do espaço livre para guardar petróleo. Em Cushing (Oklahoma), onde o petróleo desse contrato é entregue, os tanques estavam 76% cheios.",
+      "valor": 76,
+      "unidade": "% dos tanques de Cushing ocupados",
+      "ano": "2020",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 27 abr. 2020",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=43495",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Preço negativo: quem tinha o contrato pagava para outro ficar com ele. WTI é o petróleo de referência dos Estados Unidos. Segundo a EIA, parte do espaço ainda vazio em Cushing podia já estar alugada ou reservada.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "wti-20-abril-2020",
+      "frase": "Em 20 de abril de 2020, o preço à vista do WTI, o barril de referência dos Estados Unidos, ficou em 36,98 dólares negativos.",
+      "valor": -36.98,
+      "unidade": "dólares por barril",
+      "ano": "2020",
+      "fonte": {
+        "nome": "EIA — Cushing, OK WTI Spot Price FOB, diário",
+        "url": "https://www.eia.gov/dnav/pet/hist/RWTCD.htm",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "No dia seguinte, 21 de abril, o preço voltou a ficar acima de zero: 8,91 dólares.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "ormuz-fechado-eia-2026",
+      "frase": "Depois da ação militar de 28 de fevereiro de 2026 no Oriente Médio, o estreito de Ormuz ficou fechado na prática: a maior parte dos navios deixou de passar por ele, e o preço do petróleo subiu com mais força.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2026",
+      "fonte": {
+        "nome": "EIA — Today in Energy, 7 abr. 2026",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=67424",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Ormuz é a saída marítima do Golfo Pérsico. A página fala do primeiro trimestre de 2026.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "capacidade-ociosa",
+      "frase": "Capacidade ociosa é a produção de petróleo que pode entrar em operação em 30 dias e ser mantida por pelo menos 90. Os países da OPEP têm quase toda a capacidade ociosa do mundo, e a Arábia Saudita é, historicamente, quem mais tem. Com muita capacidade ociosa, o mercado teme menos a falta; com pouca, o preço oscila mais.",
+      "valor": null,
+      "unidade": null,
+      "ano": "s/d",
+      "fonte": {
+        "nome": "EIA — What drives crude oil prices: Supply OPEC",
+        "url": "https://www.eia.gov/finance/markets/crudeoil/supply-opec.php",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "A OPEP é a Organização dos Países Exportadores de Petróleo. Segundo a mesma página, seus países produzem cerca de 35% do petróleo bruto do mundo.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "texas-cotas-1933",
+      "frase": "Em setembro de 1933, o secretário do Interior dos Estados Unidos, Harold Ickes, fixou suas primeiras cotas de produção de petróleo, aplicadas no Texas pela comissão estadual. Ele não tabelou preços: disse que eles se acertariam sozinhos se a oferta ficasse em linha com a procura.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1933",
+      "fonte": {
+        "nome": "Arquivo do Texas — The Oil Wars, 9",
+        "url": "https://www.tsl.texas.gov/exhibits/railroad/oil/page9.html",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Exposição da Biblioteca e Arquivo do Estado do Texas. Segundo a mesma página, no começo o cumprimento das cotas foi fraco.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "opep-mantem-2014",
+      "frase": "Em 27 de novembro de 2014, reunida em Viena, a OPEP registrou preocupação com a queda rápida do preço do petróleo e decidiu manter o nível de produção de 30 milhões de barris por dia.",
+      "valor": 30,
+      "unidade": "milhões de barris por dia",
+      "ano": "2014",
+      "fonte": {
+        "nome": "OPEP — comunicado de 27 nov. 2014",
+        "url": "https://www.opec.org/pr-detail/84-27-nov-2014.html",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "A OPEP é a Organização dos Países Exportadores de Petróleo. Manter o nível combinado não quer dizer que cada país produziu o mesmo volume.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "saudita-mercado-2014",
+      "frase": "Em quedas de preço anteriores, a Arábia Saudita costumava reduzir a produção para o preço se estabilizar e voltar a subir. No segundo semestre de 2014, não reduziu como antes. Para a EIA, a percepção de que o país ia defender sua fatia do mercado, em vez de tentar estabilizar os preços, levou a novas quedas.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2014",
+      "fonte": {
+        "nome": "EIA — Year in Review: Crude Oil Prices 2014",
+        "url": "https://www.eia.gov/finance/review/annual/",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Balanço de 2014, publicado em 28 de abril de 2015.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "corte-2020",
+      "frase": "Em 12 de abril de 2020, a OPEP e países parceiros combinaram reduzir a produção de petróleo bruto em 9,7 milhões de barris por dia, a partir de 1º de maio de 2020, por dois meses.",
+      "valor": 9.7,
+      "unidade": "milhões de barris por dia de corte combinado",
+      "ano": "2020",
+      "fonte": {
+        "nome": "OPEP — comunicado de 12 abr. 2020",
+        "url": "https://www.opec.org/pr-detail/310-12-apr-2020.html",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "O corte é medido a partir de uma base combinada, e o comunicado previa cortes menores nos meses seguintes. Não mede o volume que de fato saiu do mercado.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "preco-referencia-anp",
+      "frase": "O preço de referência do petróleo, usado no cálculo dos royalties, é calculado todo mês pela ANP com base nas médias mensais das cotações do Brent e de derivados, e é divulgado em reais.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2026",
+      "fonte": {
+        "nome": "ANP — Preço de referência do petróleo",
+        "url": "https://www.gov.br/anp/pt-br/assuntos/royalties-e-outras-participacoes/preco-de-referencia-do-petroleo",
+        "lido_em": "2026-12-23"
+      },
+      "obs": "Página atualizada em 21/12/2026. É a regra de hoje: a página não descreve a regra que valia de 2014 a 2016. O preço leva ainda um ajuste pela qualidade de cada petróleo.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
     }
   ]
