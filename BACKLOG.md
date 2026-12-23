@@ -67,18 +67,6 @@ _(máximo de 3 itens)_
 - [ ] O PR lista cada pergunta com as opções e a certa, para o dono ler no celular.
 - Vale aqui o retorno do dono de 2026-12-22 sobre a unidade 1 (ver A-112): "petróleo bruto" por extenso, nada de pergunta que se responde lendo a barra, palpite como base, foto sem repetir e do assunto da tela.
 
-### A-111 · Trilha do petróleo: unidade 3 completa, escrita pelo Fable (Quem tem e quem precisa)
-- **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2 · **Depende de:** A-112 na `main` (em 2026-12-23 o dono pediu para avançar na madrugada sem esperar o aceite; escrita em paralelo com a A-110, por agente do Fable dentro da sessão da orquestradora, porque o aplicativo não abre sessão nova sem o dono pedir)
-- Decisão do dono em 2026-12-21, depois de três voltas de revisão dos roteiros do Codex: à pergunta "Quem escreve as perguntas das unidades 1 a 3?", respondeu "Fable escreve". O Codex fica com a pesquisa e os fatos; o Fable escreve as telas em cima deles. Só mexe em `atlas/lab/`.
-- [ ] Unidade jogável no laboratório: três lições de 6 a 9 telas, a parte "E no Brasil?" de 4 a 6, a abertura da cena de 3 a 5 e a cena de 6 a 10 telas, que termina com a pessoa respondendo a pergunta da unidade.
-- [ ] Perguntas pelas regras do pedido P-0045: uma linha, opções curtas e do mesmo tipo, ligadas ao que está na tela, palpite antes do fato, nada de "subiu ou caiu", um número por tela.
-- [ ] Todo número de tela com fonte e ano à vista; cada fonte usada foi aberta no navegador, sem baixar arquivo; simulação com selo e premissa.
-- [ ] Palavra nova apresentada antes de ser cobrada; a cadeia de causa da unidade aparece inteira, um elo por vez.
-- [ ] Validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
-- [ ] Funciona em 375 px e 1280 px, sem erro no console.
-- [ ] O PR lista cada pergunta com as opções e a certa, para o dono ler no celular.
-- Vale aqui o retorno do dono de 2026-12-22 sobre a unidade 1 (ver A-112): "petróleo bruto" por extenso, nada de pergunta que se responde lendo a barra, palpite como base, foto sem repetir e do assunto da tela.
-
 ## Bloqueadas
 
 _(nenhum item)_
@@ -214,6 +202,25 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-111 · Trilha do petróleo: unidade 3 completa, escrita pelo Fable (Quem tem e quem precisa)
+- **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2 · **Depende de:** A-112 na `main` (em 2026-12-23 o dono pediu para avançar na madrugada sem esperar o aceite; escrita em paralelo com a A-110, por agente do Fable dentro da sessão da orquestradora, porque o aplicativo não abre sessão nova sem o dono pedir)
+- **Feito por:** Fable 5.2 (`dev-m` com o modelo trocado), três voltas; revisão Opus (`revisor`), duas leituras completas com números conferidos nas fontes (a primeira reprovou 22 das 41 telas; a segunda aprovou 30 e pediu ajuste em 11, feitos na terceira volta); conferência no navegador pela Fable 5.2 (orquestradora). Sem segunda revisão do Codex: o dono não quer o Codex em revisão de código (2026-12-23, mudança de regra no PR 148). PR 151 mesclado em 2026-12-23 (só mexe em `atlas/lab/`).
+- Decisão do dono em 2026-12-21, depois de três voltas de revisão dos roteiros do Codex: à pergunta "Quem escreve as perguntas das unidades 1 a 3?", respondeu "Fable escreve". O Codex fica com a pesquisa e os fatos; o Fable escreve as telas em cima deles. Só mexe em `atlas/lab/`.
+- [x] Unidade jogável no laboratório: três lições de 6 a 9 telas, a parte "E no Brasil?" de 4 a 6, a abertura da cena de 3 a 5 e a cena de 6 a 10 telas, que termina com a pessoa respondendo a pergunta da unidade.
+- [x] Perguntas pelas regras do pedido P-0045: uma linha, opções curtas e do mesmo tipo, ligadas ao que está na tela, palpite antes do fato, nada de "subiu ou caiu", um número por tela.
+- [ ] Todo número de tela com fonte e ano à vista; cada fonte usada foi aberta no navegador, sem baixar arquivo; simulação com selo e premissa. **Em parte:** fonte e ano à vista e simulação com selo, sim; as fontes foram lidas duas vezes por leitura automática (quem escreveu e quem revisou), não no navegador pela orquestradora, e as de PDF não foram abertas.
+- [x] Palavra nova apresentada antes de ser cobrada; a cadeia de causa da unidade aparece inteira, um elo por vez.
+- [x] Validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
+- [x] Funciona em 375 px e 1280 px, sem erro no console.
+- [x] O PR lista cada pergunta com as opções e a certa, para o dono ler no celular.
+- Vale aqui o retorno do dono de 2026-12-22 sobre a unidade 1 (ver A-112): "petróleo bruto" por extenso, nada de pergunta que se responde lendo a barra, palpite como base, foto sem repetir e do assunto da tela.
+- Entregue: `petroleo-u3-fable`, 41 telas ("Quem tem" 8, "Quem precisa" 9, "O mapa muda" 8, "E no Brasil?" 6, cena 3 + 7), com a cena no palco de arte; 32 fatos novos em `fatos-lab.json`, entre eles a série de compras e vendas de petróleo bruto do Brasil de 2000 a 2025 (ANP), no lugar da frase "exportador desde 2006"; a unidade entrou na tela inicial da trilha (`pronta: true`). Versão `2026-12-23e`.
+- Conferido pela orquestradora: as cinco partes jogadas até o fim em 375 × 812, com um erro de propósito em cada (a tela volta no fim e o placar bate); lição 2 e cena em 1280 px; as quatro telas de tocar no mapa, o comparar e os dois ordenar; a tela inicial da trilha com as cinco partes; sem rolagem lateral, nenhum arquivo com erro de carga, console sem erro.
+- Em aberto: 25 dos 39 fatos em tela são da EIA (a especificação pedia no máximo metade) e nenhum vem de livro; só duas telas têm foto (faltam umas quinze); os navios e as poses novas da cena dependem da C-52; nove fichas têm o mesmo identificador de fichas do PR 141 (C-51) e precisam ser juntadas quando ele entrar; `img/creditos.json` não lista as telas desta unidade.
+- Não testado: fontes em PDF (os 44% da China nas vendas do Brasil e a origem do petróleo que o Brasil compra, fichas da unidade 1); os fatos que a segunda leitura não reconferiu (produção da China, produção, refino e pré-sal do Brasil, 23% do diesel, 63,4% do Canadá, 76% por mar, embargo de 1973, datas do pré-sal); a terceira volta de texto não teve nova leitura completa por outro modelo; a suavidade do movimento do palco; Samsung Internet com tema escuro e celular de verdade.
+- **Como testar:** `lab/trilha/` no celular e tocar nas partes da unidade 3, ou `lab/unidade/?u=petroleo-u3-fable&parte=l1` (`l2`, `l3`, `brasil`, `cena-A`), errando uma pergunta de propósito.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/151
 
 ### A-114 · Jogo: cena com cenário de arte, personagens no palco e movimento
 - **Porte:** M · **Modelo:** Opus 5.5 (sessão própria, a pedido do dono); revisão Sonnet 5.5 · **Meta:** Jogo 2 · **Depende de:** A-113 na `main`
