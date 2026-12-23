@@ -2,6 +2,50 @@
 
 Por que o preço despenca e dispara, se o consumo quase não muda? O consumo e a produção demoram a reagir. Uma pequena sobra pode derrubar o preço e uma pequena falta pode fazê-lo disparar. Óleo guardado e produção extra podem aliviar a falta.
 
+## Fatos prontos para uso
+
+Conferência de 23/12/2026 (UTC). Os links de cada ficha levam à fonte. O roteiro e os quadros ficam como referência para a nova redação.
+
+### Páginas, tabelas e PDF da ANP
+
+- [brent-anual](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=A) — O Brent médio passou de US$ 98,97 por barril em 2014 a US$ 52,32 em 2015 e US$ 43,64 em 2016.
+- [reacao-lenta](https://www.eia.gov/finance/markets/crudeoil/spot_prices.php) — Produção e consumo demoram a reagir a choques de preço.
+- [guardar-oleo](https://www.eia.gov/finance/markets/crudeoil/balance.php) — Estoques podem cobrir parte do consumo quando falta produção.
+- [texas-1933](https://www.tsl.texas.gov/exhibits/railroad/oil/page8.html) — Em maio de 1933, o barril chegou a quatro centavos de dólar no Texas.
+- [preco-1986](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RWTC&f=M) — O barril do WTI passou de US$ 22,93 em janeiro de 1986 a US$ 11,59 em julho.
+- [royalties-base](https://www.gov.br/anp/pt-br/assuntos/royalties-e-outras-participacoes/royalties) — A ANP calcula royalties sobre o valor da produção de petróleo e gás.
+- [pagamentos-br](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf#page=89) — De 2014 a 2016, a distribuição de royalties passou de R$ 18,53 bilhões a R$ 11,83 bilhões.
+- [perdas-2015](https://www.sec.gov/Archives/edgar/data/1119639/000129281416003911/pbrarmf4q15rs_6k.htm) — O prejuízo atribuído aos acionistas da Petrobras foi de R$ 34,84 bilhões em 2015.
+- [perdas-2016](https://www.sec.gov/Archives/edgar/data/1119639/000156459017005025/pbr-6k_20170331.htm) — O prejuízo atribuído aos acionistas da Petrobras caiu para R$ 14,82 bilhões em 2016.
+- [dolar-br](https://api.bcb.gov.br/dados/serie/bcdata.sgs.3694/dados?formato=json) — A média anual do dólar de venda subiu de R$ 2,35 em 2014 para R$ 3,48 em 2016.
+- [producao-br](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf#page=81) — O Brasil produziu 822.928 mil barris em 2014, 889.666 mil em 2015 e 918.731 mil em 2016.
+
+### Documentos públicos pelo leitor web
+
+- [pensilvania-1861](https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa3500/pa3551/data/pa3551data.pdf#page=17) — Na Pensilvânia, a oferta abundante já pressionava o preço para baixo em abril de 1861.
+- [reacao-1986](https://www.worldbank.org/content/dam/Worldbank/GEP/GEPcommodities/GEP2015b_commodity_Apr2015.pdf#page=18) — Antes da queda de 1986, a Arábia Saudita aumentou a produção para recuperar mercado.
+- [sobra-2014](https://www.worldbank.org/content/dam/Worldbank/GEP/GEPcommodities/GEP2015b_commodity_Apr2015.pdf#page=17) — Com a demanda fraca, a OPEP manteve a meta em novembro de 2014.
+- [sobra-2015](https://www.eia.gov/outlooks/steo/archives/dec15.pdf#page=31) — Em 2015, a EIA estimou um aumento dos estoques equivalente a 1,8% do consumo mundial de petróleo e outros líquidos.
+
+### Texto, anexos e resumos públicos da IEA pelo leitor web
+
+- [procura-2020](https://www.iea.org/reports/global-energy-review-2021/oil) — Em 2020, a demanda mundial recuou 8,5 milhões de barris por dia, ou 8,8%.
+- [base-2019](https://www.iea.org/reports/global-energy-review-2019/annexes) — A demanda mundial ficou em cerca de 97 milhões de barris por dia em 2019.
+- [procura-abril](https://www.iea.org/reports/oil-market-report-april-2020) — Em abril de 2020, a OPEP e parceiros acordaram um corte de 9,7 milhões de barris por dia.
+- [folga-novembro](https://www.iea.org/reports/oil-market-report-december-2026) — A OPEP e parceiros tinham folga efetiva de 0,55 milhão de barris por dia em novembro de 2026.
+
+### Só consulta, fora das telas
+
+- [emirados-grupo](https://www.eia.gov/international/analysis/country/ARE) — Os Emirados Árabes Unidos deixaram a OPEP em maio de 2026.
+
+### Conferência dos recortes
+
+- No Anuário 2018 da ANP, a [tabela 2.9](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf#page=81) inclui condensado. A [2.10](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf#page=82) separa os líquidos de gás natural. A [2.17](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf#page=89) registra royalties distribuídos e a [2.18](https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/anuario-estatistico/arquivos-anuario-estatistico-2018/anuario_2018.pdf#page=91) registra participação especial distribuída. Os links seguem a posição no PDF, uma página à frente da numeração impressa.
+- Na [tabela pública da IEA](https://www.iea.org/reports/oil-market-report-december-2026), a capacidade sustentável da Arábia Saudita está preenchida. A folga efetiva está em branco. O motivo específico continua **não confirmado**. Não atribuir zero ao país.
+- O leitor web abriu a edição integral de abril de 2015 do Banco Mundial e o texto da Biblioteca do Congresso. Os endereços avulsos deram erro de acesso direto. As quatro fichas da IEA usam apenas material público. Nenhuma ficha depende só de trecho de busca.
+
+Fontes desta conferência lidas em 23/12/2026.
+
 ## Cadeia
 
 1. A oferta indica quanto se põe à venda a certo preço. A procura indica quanto se quer comprar por esse preço. (reacao-lenta, guardar-oleo)
@@ -49,7 +93,7 @@ OK: nenhum erro
 
 ## Fontes e limites
 
-Abri as fontes do inventário. Os trechos são literais, com os segmentos registrados separadamente e espaços no lugar de separadores de células. Os seis pagamentos anuais agora ocupam uma ficha da ANP, com duas colunas. Isso abriu espaço para os novos dados. Os livros foram consultados pelos extratos. A Biblioteca do Congresso e o arquivo do Texas confirmam os episódios de *The Prize*. O livro brasileiro segue pendente para interpretar a queda no país.
+Abri as fontes do inventário. Os trechos são literais, com os segmentos registrados separadamente e espaços no lugar de separadores de células e indicação das colunas nas fichas. Os seis pagamentos anuais agora ocupam uma ficha da ANP, com duas colunas. Isso abriu espaço para os novos dados. Os livros foram consultados pelos extratos. A Biblioteca do Congresso e o arquivo do Texas confirmam os episódios de *The Prize*. O livro brasileiro segue pendente para interpretar a queda no país.
 
 ### Comparações e divergências
 
