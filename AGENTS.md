@@ -5,7 +5,7 @@ Este repositório é o **Atlas Geopolítico**: um globo 3D com indicadores públ
 Dois agentes trabalham aqui:
 
 - **Claude** roda um loop automático na pasta principal, pega tarefas `A-xx` do `BACKLOG.md` e mexe quase sempre em `atlas/js/app.js`.
-- **Você (Codex)** faz as tarefas `C-xx`, descritas uma por arquivo em `codex/`, e a segunda revisão dos pull requests de porte G do Claude (dados de fonte nova, várias áreas ou decisão de arquitetura). Comece por `codex/README.md`.
+- **Você (Codex)** faz as tarefas `C-xx`, descritas uma por arquivo em `codex/`: imagens, desenho, animação e pesquisa de dados e fontes. Você não faz revisão de código (decisão do dono em 2026-12-23). Comece por `codex/README.md`.
 
 Os dois trocam pedidos por uma caixa que fica só neste computador (`escritorio/README.md`). O dono aprova e homologa: ele não leva recado de um agente para o outro.
 
@@ -67,13 +67,9 @@ Quando o pedido for "siga o modo loop", você trabalha sozinho, em voltas seguid
 
 ### Pedido de revisão
 
-Quando o pedido da caixa for do tipo revisão, você é o segundo revisor de um pull request do Claude.
+Desde 2026-12-23 você não revisa pull request de código do Claude (decisão do dono: a segunda revisão passou a ser de outro modelo do Claude). Se aparecer na caixa um pedido do tipo revisão sobre código, responda que não faz e devolva a vez.
 
-- Leia o diff com `gh pr diff N`. Os critérios de aceite vêm escritos no texto do pedido. Você recebe o diff e os critérios, não a conclusão de quem fez.
-- Não altere a branch do pull request, não comente nele e não mescle. A resposta vai só pela caixa.
-- A resposta é uma lista de defeitos, cada um com arquivo, linha e um caso concreto que dá errado, ou "sem achados". Diga também o que você conferiu e não achou problema.
-- Em tarefa de dados, confira por amostragem contra a fonte, abrindo a página (regra 4).
-- Se o pull request já tiver sido mesclado ou fechado, revise assim mesmo, pelo diff, e diga isso na resposta.
+Continua valendo o pedido para reconferir as fontes de uma pesquisa: confira por amostragem contra a fonte, abrindo a página (regra 4), e responda só pela caixa, dizendo o que conferiu, o que bateu e o que não bateu. Não altere a branch do pull request, não comente nele e não mescle.
 
 ### Quando parar
 

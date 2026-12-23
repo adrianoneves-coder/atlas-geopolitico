@@ -85,10 +85,10 @@ Quem implementa e quem revisa depende do porte anotado no item do backlog:
 |---|---|---|---|
 | P | Mudança localizada, critérios objetivos | Sonnet 5.5 (`dev-p`) | Opus 5.5 (`revisor`, no modelo dele) |
 | M | Funcionalidade com várias partes de interface | Opus 5.5 (`dev-m`) | Sonnet 5.5 (`revisor`, com o modelo trocado) |
-| G | Dados de fonte nova, várias áreas ou decisão de arquitetura | Fable 5.2 (`dev-m`, com o modelo trocado) | Opus 5.5 (`revisor`, no modelo dele) e Codex |
+| G | Dados de fonte nova, várias áreas ou decisão de arquitetura | Fable 5.2 (`dev-m`, com o modelo trocado) | Opus 5.5 (`revisor`, no modelo dele) e Sonnet 5.5 (`revisor`, com o modelo trocado) |
 | — | Só localizar código ou levantar fontes | Haiku 5.5 | — |
 
-- Divisão decidida pelo dono em 2026-12-02 e ajustada em 2026-12-06: o Fable faz as tarefas grandes (G), o Opus as funcionalidades (M), o Sonnet só os ajustes pequenos (P) e o Codex a pesquisa de dados e fontes novas, além da segunda revisão dos PRs de porte G. Se o Fable estiver sem limite, a tarefa G espera ou o dono decide quem faz.
+- Divisão decidida pelo dono em 2026-12-02 e ajustada em 2026-12-06: o Fable faz as tarefas grandes (G), o Opus as funcionalidades (M), o Sonnet só os ajustes pequenos (P) e o Codex as imagens, o desenho, a animação e a pesquisa de dados e fontes novas. O Codex não faz revisão de código (decisão do dono em 2026-12-23). Se o Fable estiver sem limite, a tarefa G espera ou o dono decide quem faz.
 - Pesquisa de dado novo (país por país, fonte que o Atlas ainda não usa) vira tarefa `C-xx` do Codex; a integração na interface é um item `A-xx` com "Depende de C-NN".
 - O `revisor` roda em Opus por padrão, o que serve aos portes P (Sonnet implementa) e G (Fable implementa). No porte M ele é chamado com o modelo trocado para Sonnet, porque quem implementou foi o Opus e a revisão tem de ser de outro modelo.
 - No porte G, o `dev-m` é chamado com o modelo trocado para Fable 5.2.
@@ -97,7 +97,7 @@ Quem implementa e quem revisa depende do porte anotado no item do backlog:
 - Quem revisa recebe o diff e os critérios, não a conclusão de quem implementou.
 - Se a implementação falhar na verificação duas vezes, a tarefa sobe um nível (P vira M, M vira G) e o item registra os dois modelos.
 - Todo item novo do backlog nasce com `- **Porte:** X · **Modelo:** Y`. Item entregue registra `- **Feito por:**`.
-- Tarefa de porte G ganha uma segunda revisão, do Codex (decisão do dono em 2026-12-01). O PR é aberto (item 7) com a linha `- Revisão: Codex (pedida pela caixa, sem resposta ainda)` em "Quem fez". Logo depois, pedir pela caixa: `node escritorio/caixa.mjs novo --de claude --para codex --tipo revisão`, com o número do PR e o item em `--sobre` e os critérios de aceite do item copiados em `--texto`, porque o Codex não vai procurá-los no backlog. O PR vai para "Aguardando validação" sem esperar a resposta. Quando o Codex responder, corrigir na mesma branch o que proceder e trocar a linha pelo resultado com `gh pr edit`. Se o PR já tiver sido mesclado, o que proceder vai para "Ideias" como correção, e o dono é avisado. Portes P e M não pedem.
+- Tarefa de porte G ganha uma segunda revisão, de outro modelo do Claude: o `revisor` chamado de novo com o modelo trocado para Sonnet 5.5, recebendo o diff e os critérios de aceite, sem a primeira revisão. Decisão do dono em 2026-12-23 ("n gosto da ideia do codex fica fazendo coder review, deixa isso pra outros agentes nossos aqui"); até então a segunda revisão era do Codex (decisão de 2026-12-01). O que proceder é corrigido na mesma branch antes de o PR ir para "Aguardando validação", e "Quem fez" registra as duas revisões. Portes P e M não pedem.
 - Em paralelo: no máximo duas tarefas, só quando não tocam os mesmos arquivos, cada uma em worktree isolado. Como quase tudo passa por `atlas/js/app.js`, o padrão é uma por vez.
 
 ### Painel
