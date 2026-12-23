@@ -68,7 +68,7 @@ _(máximo de 3 itens)_
 - Ordem decidida pelo dono no mesmo questionário, à pergunta "A unidade 2 começa quando?": "Corrigir a unidade 1 antes". A unidade 2 (A-110) espera este item e o dono aprovar o padrão.
 
 ### A-110 · Trilha do petróleo: unidade 2 completa, escrita pelo Fable (Sobra e falta)
-- **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2 · **Depende de:** A-112 na `main` e do dono aprovar o padrão da unidade 1 (decisão dele em 2026-12-22: "Corrigir a unidade 1 antes")
+- **Porte:** G · **Modelo:** Fable 5.2 (sessão própria, a pedido do dono) · **Meta:** Jogo 2 · **Depende de:** A-112 na `main` (decisão do dono em 2026-12-22: "Corrigir a unidade 1 antes"; em 2026-12-23 ele dispensou esperar o aceite dele nessa madrugada: "n espere o meu okay para avanaçar")
 - Decisão do dono em 2026-12-21, depois de três voltas de revisão dos roteiros do Codex: à pergunta "Quem escreve as perguntas das unidades 1 a 3?", respondeu "Fable escreve". O Codex fica com a pesquisa e os fatos; o Fable escreve as telas em cima deles. Só mexe em `atlas/lab/`.
 - [ ] Unidade jogável no laboratório: três lições de 6 a 9 telas, a parte "E no Brasil?" de 4 a 6, a abertura da cena de 3 a 5 e a cena de 6 a 10 telas, que termina com a pessoa respondendo a pergunta da unidade.
 - [ ] Perguntas pelas regras do pedido P-0045: uma linha, opções curtas e do mesmo tipo, ligadas ao que está na tela, palpite antes do fato, nada de "subiu ou caiu", um número por tela.
@@ -90,6 +90,27 @@ _(máximo de 3 itens)_
 - [ ] Funciona em 375 px e 1280 px, sem erro no console.
 - [ ] O PR lista cada pergunta com as opções e a certa, para o dono ler no celular.
 - Vale aqui o retorno do dono de 2026-12-22 sobre a unidade 1 (ver A-112): "petróleo bruto" por extenso, nada de pergunta que se responde lendo a barra, palpite como base, foto sem repetir e do assunto da tela.
+
+### A-113 · Jogo: tela inicial da trilha, com progresso
+- **Porte:** M · **Modelo:** Opus 5.5 (sessão própria, a pedido do dono); revisão Sonnet 5.5 · **Meta:** Jogo 2
+- Pedido do dono em 2026-12-23: "bota pra f roda em loop o máximo coisa que vc consegui avançar, principalmente das aplicações [...] claro que devemos corrigir a unidade 1, primeiro, mas n espere o meu okay para avanaçar nessa madrugada, quero acorda com uma aplicação funcional". Imagem e animação nova ficam com o Codex; roteiro, material didático, movimento em código e negócio, com o Claude. Hoje cada parte de cada unidade é um endereço solto na página do laboratório; falta a tela que junta tudo e faz o jogo parecer um aplicativo. Só mexe em `atlas/lab/`.
+- [ ] Página nova `atlas/lab/trilha/`: a trilha do petróleo como um caminho de cima para baixo, unidade por unidade, com as partes de cada uma na ordem (lições, "E no Brasil?", cena). A lista sai de um arquivo de dados, sem código novo por unidade.
+- [ ] Progresso guardado no aparelho: parte feita, acertos de primeira, parte seguinte liberada; a primeira parte começa liberada. Há como recomeçar do zero.
+- [ ] Do fim de uma parte, a pessoa segue para a próxima ou volta à trilha, e a trilha mostra a parte como feita. Unidade que ainda não existe aparece como "em breve".
+- [ ] O fim de toda parte comemora (hoje a pose de comemoração só sai em tela de completar frase, que não existe mais).
+- [ ] Nada de SVG novo (canvas ou imagem), por causa do Samsung Internet; sem dependência nova; interface em português do Brasil.
+- [ ] As unidades que já existem tocam como antes pelo endereço direto; validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada.
+- [ ] Funciona em 375 px e 1280 px, com teclado, sem erro no console.
+
+### A-114 · Jogo: cena com cenário de arte, personagens no palco e movimento
+- **Porte:** M · **Modelo:** Opus 5.5 (sessão própria, a pedido do dono); revisão Sonnet 5.5 · **Meta:** Jogo 2 · **Depende de:** A-113 na `main`
+- Retorno do dono em 2026-12-22: "as cenas precisam ficar mais animadas e interessantes". A cena de hoje mostra um mapa parado; o cais e os navios só existem no texto. Este item faz o palco com a arte que já existe (`porto.webp`, `lia-corpo.png`, `rumo-corpo.png`, os bustos) e deixa pronto o encaixe da arte da C-52 (cenários, navios, poses, quadros), sem depender dela. Só mexe em `atlas/lab/`.
+- [ ] Tela de cena pode ter um palco de arte no lugar do mapa: cenário ao fundo, a Lia e o Rumo de corpo inteiro no chão do cenário, na escala do relatório da C-48, tudo em canvas ou imagem.
+- [ ] Movimento em código: o personagem entra, quem fala se destaca, a expressão muda com acerto e erro, e uma peça (um navio, quando a arte existir) pode atravessar o palco a pedido da tela.
+- [ ] Campos novos da unidade descritos no `LEIAME.md` e conferidos pelo validador; tela sem esses campos toca como hoje.
+- [ ] A cena da unidade 1 usa o palco de arte.
+- [ ] Respeita "reduzir movimento" do aparelho; nada de SVG novo; sem dependência nova.
+- [ ] Validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada; funciona em 375 px e 1280 px, sem erro no console.
 
 ## Bloqueadas
 
