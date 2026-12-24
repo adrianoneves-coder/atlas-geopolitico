@@ -55,17 +55,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-117 · Unidade 1: um recurso visual próprio em cada tela de lição
-- **Porte:** G · **Modelo:** Fable 5.2 (`dev-m` com o modelo trocado); revisão Opus 5.5 · **Meta:** Jogo 2
-- Retorno do dono em 2026-12-24, pelo modo de revisão (14 anotações da unidade 1): "repetindo imagem so da mapa, ruim demais", "precisamos de mais recursos visuais, coisas variadas que remetem o petroleo", "sem efeitos, sem nada legal passando". Das 29 telas de lição da unidade 1, 19 mostram só o mapa. O Codex está fora do fluxo, então o recurso novo é desenho animado em canvas, feito por código ("vinheta"), além das fotos e gráficos que já existem. Só mexe em `atlas/lab/`.
-- [ ] O tocador aceita, na tela de lição, uma vinheta no lugar do mapa: um desenho animado em canvas, escolhido de um catálogo (por exemplo: barril, torre de refinaria com os derivados saindo, lampião e torre de madeira de 1859, bomba de poço, navio-tanque, bomba de posto, avião, petróleo leve e pesado escorrendo). Formas chapadas, na paleta do jogo; nítido em tela de alta densidade.
-- [ ] Nas quatro partes de lição da unidade 1, nenhuma tela fica só com o mapa de fundo sem motivo: o mapa fica onde a pergunta é sobre lugar ou rota; as outras ganham vinheta, foto ou gráfico. Duas telas seguidas não repetem o mesmo recurso.
-- [ ] A tela de 1859 (lição 2, tela 1) e a que segue mostram a época: lampião a querosene e torre de madeira.
-- [ ] A vinheta não entrega a resposta da pergunta e tem texto alternativo; com "reduzir movimento" fica parada.
-- [ ] Nenhum texto de pergunta muda neste item (isso é a A-119); fontes e fatos continuam os mesmos.
-- [ ] Sem SVG, sem dependência nova, sem imagem gerada; validador, `check-data` e sintaxe passam; versão trocada; `LEIAME.md` atualizado; funciona em 375 px e 1280 px, sem erro no console.
-- **Como testar:** jogar as lições 1 a 3 e "E no Brasil?" da unidade 1 no celular.
-
 ### A-118 · Tocador: abertura da parte mais limpa
 - **Porte:** M · **Modelo:** Opus 5.5 (`dev-m`); revisão Sonnet 5.5 · **Meta:** Jogo 2 · **Depende de:** A-117 na `main`
 - Retorno do dono em 2026-12-24, na abertura da lição 1 da unidade 1: "N gostei dessa primeira tela, acho que ficou poluida, sem um desgin bonito". Hoje a abertura empilha o mapa-múndi, a pergunta da unidade, um cartão com o tipo da parte e o que vamos investigar, a fala do Rumo e o botão.
@@ -228,6 +217,23 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-117 · Unidade 1: um recurso visual próprio em cada tela de lição
+- **Porte:** G · **Modelo:** Fable 5.2 (`dev-m` com o modelo trocado); revisão Opus 5.5 · **Meta:** Jogo 2
+- **Feito por:** Fable 5.2 (`dev-m` com o modelo trocado); revisão Opus 5.5 (`revisor`), 7 pontos corrigidos antes do PR; conferência no navegador pela Fable 5.2 (orquestradora). Segunda revisão do Codex não pedida: o Codex está fora do fluxo. PR 156 mesclado em 2026-12-24 (só mexe em `atlas/lab/`).
+- Retorno do dono em 2026-12-24, pelo modo de revisão (14 anotações da unidade 1): "repetindo imagem so da mapa, ruim demais", "precisamos de mais recursos visuais, coisas variadas que remetem o petroleo", "sem efeitos, sem nada legal passando". Das 29 telas de lição da unidade 1, 19 mostravam só o mapa.
+- [x] O tocador aceita, na tela de lição, uma vinheta no lugar do mapa: desenho animado em canvas, escolhido de um catálogo de 13 (`barril`, `cem-barris`, `torre`, `caminhao-e-aviao`, `barris-em-fila`, `poco-1859`, `lampiao`, `cavalo-de-pau`, `aviao`, `tanques`, `navio-tanque`, `bomba-de-posto`, `leve-e-pesado`). Cada uma tem o estado de antes e o de depois da resposta certa. O validador recusa nome que não existe, parâmetro fora da faixa e tipo de tela que não aceita vinheta.
+- [x] Nas quatro partes de lição da unidade 1, 24 das 29 telas têm vinheta. O mapa ficou em 5 (lição 1 tela 5, lição 3 telas 2 e 3, Brasil telas 3 e 4), que perguntam sobre lugar ou rota. Duas telas seguidas não repetem a mesma vinheta.
+- [x] A tela de 1859 mostra o poço de madeira ao entardecer e, depois da resposta, o lampião aceso; a seguinte mostra o lampião a querosene na mesa.
+- [x] A vinheta não entrega a resposta (conferido tela por tela no estado de antes, pela revisão e pela orquestradora), tem texto alternativo e fica parada com "reduzir movimento" (este último conferido pelo implementador e pela leitura do código).
+- [x] Nenhum texto de pergunta mudou: comparação por script com a versão anterior, fora dos campos `mapa` e `vinheta`, dá arquivo idêntico.
+- [x] Sem SVG, sem dependência nova, sem imagem gerada; validador das 8 unidades, `check-data` e sintaxe passam; versão `2026-12-24a`; `LEIAME.md` atualizado.
+- Fatos dos desenhos: os números são os do texto da tela. A posição das saídas da torre (gasolina no alto; querosene e diesel no meio, na mesma altura) vem de duas páginas da EIA lidas em 2026-12-24, registradas no `LEIAME.md`; as páginas não dizem qual dos dois sai acima do outro, e o desenho não afirma isso. A vinheta de leve e pesado virou uma balança (só a densidade, que é o que os fatos da unidade dizem); cor e velocidade de escoamento saíram por falta de fonte.
+- Conferido pela orquestradora: as quatro partes jogadas inteiras em 375 × 812, tela por tela, antes e depois da resposta; lição 1 em 1280 × 800 com erro de propósito e a volta da tela no fim; lição 2 em 360 × 640; lição 1 da unidade 2 inteira, sem mudança; console sem erro em todas.
+- Em aberto: em celular de tela baixa (360 × 640) algumas telas pedem rolagem mesmo com o desenho no piso de 170 px (a pior é a de ordenar da lição 1 depois da resposta); `cavalo-de-pau` aparece em três telas e `aviao` em duas da mesma lição (nunca seguidas).
+- Não testado: celular de verdade e Samsung Internet com tema escuro; leitor de tela real; suavidade do movimento a olho; repintura ao trocar o zoom do navegador.
+- **Como testar:** `lab/unidade/?u=petroleo-u1-fable&parte=l1` no celular (e `parte=l2`, `l3`, `brasil`): cada tela tem uma ilustração que muda depois da resposta.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/156
 
 ### A-116 · Jogo: navios e caminhões desenhados em código e cenas com movimento contínuo
 - **Porte:** M · **Modelo:** Opus 5.5 (`dev-m`); revisão Sonnet 5.5 · **Meta:** Jogo 2
