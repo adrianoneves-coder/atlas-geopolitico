@@ -20,8 +20,10 @@
  *   palcoDaTela(tela, cat)       -> o palco normalizado { cenario, personagens, pecas, descricao }, ou null (sem palco ou com erro)
  *   problemasDaVinheta(tela, cat) -> { erros, avisos } do campo "vinheta" (cat = LabVinhetas.catalogo, de vinhetas.js)
  *   vinhetaDaTela(tela, cat)     -> a vinheta normalizada { nome, descricao, p: os parâmetros }, ou null (sem vinheta ou com erro)
+ *   problemasDaAbertura(ab, tipo, dados) -> { erros, avisos } do campo "abertura" da parte (tipo = 'licao' | 'cena')
+ *   aberturaDaParte(parte, dados) -> a ilustração da abertura { vinheta, palco }, um dos dois (o outro null), ou null
  *   resolverNome(v, dados)       -> um item de "mapa.nomes": { id, texto, lat, lng, tipo: 'pais' | 'lugar' | 'mar' | 'regiao' } ou null
- *   partes(unidade)              -> [{ id, tipo: 'licao' | 'cena', titulo, subtitulo, objetivo, telas }]
+ *   partes(unidade)              -> [{ id, tipo: 'licao' | 'cena', titulo, subtitulo, objetivo, abertura, telas }]
  *   partesDaTrilha(unidade)      -> as partes que a trilha toca, na ordem: as lições e uma cena só (a primeira abertura)
  *   acharParte(unidade, id)      -> a parte pedida no endereço (l1, cena-A, cena-B, cena) ou null
  *   criarSessao(telas)           -> a fila de uma parte, com o erro voltando no fim (ver abaixo)
@@ -348,6 +350,7 @@
    * "para" e "de" são { "x", "y" } de 0 a 100 (% do palco; y é a base da peça) ou "esquerda" / "direita" (fora do palco).
    * O catálogo (arte/palco.json) diz que cenários, poses e peças existem. Não vale nas telas que se respondem no mapa
    * nem com gráfico "antes", que cobriria o palco. */
+  const ABERTURA = 'abertura';   // o "tipo" com que a ilustração da abertura passa pelas mesmas regras das telas
   const PALCO_NAO = ['tocar-no-mapa', 'comparar'];
   const FORA = ['esquerda', 'direita'];
   const ehPct = v => ehNumero(v) && v >= 0 && v <= 100;
@@ -445,7 +448,7 @@
       }
       if (FORA.includes(q.para) && !ehPosicao(q.de)) erros.push(`${o}peça que sai do palco precisa de "de" com { "x", "y" }`);
       if (q.quando != null && !['inicio', 'certo'].includes(q.quando)) erros.push(`${o}"quando" é "inicio" ou "certo" (veio ${JSON.stringify(q.quando)})`);
-      if (q.quando === 'certo' && t.tipo === 'fala') erros.push(`${o}"quando": "certo" não vale em "fala" (não há resposta)`);
+      if (q.quando === 'certo' && (t.tipo === 'fala' || t.tipo === ABERTURA)) erros.push(`${o}"quando": "certo" não vale em "${t.tipo}" (não há resposta)`);
       if (q.duracao != null && !(ehNumero(q.duracao) && q.duracao >= 200 && q.duracao <= 10000)) erros.push(`${o}"duracao" é em milissegundos, de 200 a 10000 (veio ${JSON.stringify(q.duracao)})`);
       if (q.espelhar != null && typeof q.espelhar !== 'boolean') erros.push(`${o}"espelhar" é true ou false`);
       if (q.de == null && (q.quando != null || q.duracao != null)) avisos.push(`${o}"quando" e "duracao" só valem com "de"`);
@@ -482,7 +485,7 @@
     if (!ehObjeto(v)) { erros.push('tem de ser { "nome": "..." } (mais os parâmetros da vinheta)'); return { erros, avisos }; }
     if (!ehObjeto(cat)) { erros.push('não achei o catálogo das vinhetas (vinhetas.js)'); return { erros, avisos }; }
     if (!ehTexto(v.nome) || !tem(cat, v.nome)) { erros.push(`"nome" que não existe em vinhetas.js: ${JSON.stringify(v.nome)} (valem: ${Object.keys(cat).join(', ')})`); return { erros, avisos }; }
-    if (!VINHETA_VALE.includes(t.tipo)) erros.push(`vinheta não vale em "${t.tipo}" (vale em: ${VINHETA_VALE.join(', ')})`);
+    if (!VINHETA_VALE.includes(t.tipo) && t.tipo !== ABERTURA) erros.push(`vinheta não vale em "${t.tipo}" (vale em: ${VINHETA_VALE.join(', ')})`);
     if (t.palco != null) erros.push('tela com "palco" não leva "vinheta" (os dois ocupam o lugar do mapa)');
     if (ehObjeto(t.grafico) && (t.grafico.quando == null || t.grafico.quando === 'antes')) erros.push('com gráfico "antes", a vinheta não aparece: tire um dos dois');
     if (v.descricao != null && !ehTexto(v.descricao)) erros.push('"descricao" tem de ser texto');
@@ -521,6 +524,27 @@
     return { nome: v.nome, descricao: ehTexto(v.descricao) ? v.descricao.trim() : null, p };
   }
 
+  /* ------------------------------------------------------------ a abertura da parte
+   * "abertura": { "vinheta": { ... } } na lição ou na cena, ou { "palco": { ... } } só na cena: a ilustração da tela de
+   * abertura, com as regras dos campos de mesmo nome das telas. Não há resposta: a vinheta fica no estado de antes. */
+  function problemasDaAbertura(ab, tipo, dados) {
+    const erros = [], avisos = [], d = dados || {};
+    if (!ehObjeto(ab)) return { erros: ['tem de ser { "vinheta": { "nome": "..." } } ou, na cena, { "palco": { ... } }'], avisos };
+    const sobra = Object.keys(ab).filter(k => !['vinheta', 'palco'].includes(k));
+    if (sobra.length) avisos.push(`campo que a abertura não usa: ${sobra.join(', ')} (use "vinheta" ou "palco")`);
+    if ((ab.vinheta == null) === (ab.palco == null)) { erros.push('leva "vinheta" ou "palco", um dos dois'); return { erros, avisos }; }
+    if (ab.palco != null && tipo !== 'cena') { erros.push('o palco só vale na abertura da cena'); return { erros, avisos }; }
+    const tela = { tipo: ABERTURA, vinheta: ab.vinheta, palco: ab.palco };
+    const p = ab.vinheta != null ? problemasDaVinheta(tela, d.vinhetas) : problemasDoPalco(tela, d.palco);
+    return { erros: erros.concat(p.erros), avisos: avisos.concat(p.avisos) };
+  }
+  function aberturaDaParte(parte, dados) {
+    const ab = parte.abertura;
+    if (ab == null || problemasDaAbertura(ab, parte.tipo, dados).erros.length) return null;
+    const tela = { tipo: ABERTURA, vinheta: ab.vinheta, palco: ab.palco };
+    return { vinheta: vinhetaDaTela(tela, dados.vinhetas), palco: palcoDaTela(tela, dados.palco) };
+  }
+
   function conferirResposta(t, resp) {
     switch (t.tipo) {
       case 'escolha': case 'aconteceu': case 'palpite': return resp === t.certa;
@@ -539,7 +563,7 @@
       if (!ehObjeto(l) || !ehLista(l.telas) || !l.telas.length) return;
       const disc = ehTexto(l.disciplina) ? l.disciplina : null;
       out.push({ id: ehTexto(l.id) ? l.id : `l${i + 1}`, tipo: 'licao', titulo: ehTexto(l.titulo) ? l.titulo : `Lição ${i + 1}`,
-        subtitulo: [`Lição ${i + 1}`, disc].filter(Boolean).join(' · '), objetivo: ehTexto(l.objetivo) ? l.objetivo.trim() : null, telas: l.telas });
+        subtitulo: [`Lição ${i + 1}`, disc].filter(Boolean).join(' · '), objetivo: ehTexto(l.objetivo) ? l.objetivo.trim() : null, abertura: l.abertura, telas: l.telas });
     });
     const cena = u && ehObjeto(u.cena) ? u.cena : {};
     const objetivoDaCena = ehTexto(cena.objetivo) ? cena.objetivo.trim() : null;
@@ -548,9 +572,9 @@
     const comAbertura = Object.keys(aberturas).filter(k => ehLista(aberturas[k]) && aberturas[k].length).sort();
     for (const k of comAbertura) {
       out.push({ id: `cena-${k}`, tipo: 'cena', titulo: `Cena · abertura ${k}`,
-        subtitulo: NOME_ABERTURA[k] ? `com Rumo e Lia · ${NOME_ABERTURA[k]}` : 'com Rumo e Lia', objetivo: objetivoDaCena, telas: aberturas[k].concat(telas) });
+        subtitulo: NOME_ABERTURA[k] ? `com Rumo e Lia · ${NOME_ABERTURA[k]}` : 'com Rumo e Lia', objetivo: objetivoDaCena, abertura: cena.abertura, telas: aberturas[k].concat(telas) });
     }
-    if (!comAbertura.length && telas.length) out.push({ id: 'cena', tipo: 'cena', titulo: 'Cena', subtitulo: 'com Rumo e Lia', objetivo: objetivoDaCena, telas });
+    if (!comAbertura.length && telas.length) out.push({ id: 'cena', tipo: 'cena', titulo: 'Cena', subtitulo: 'com Rumo e Lia', objetivo: objetivoDaCena, abertura: cena.abertura, telas });
     return out;
   }
   // a trilha (atlas/lab/trilha/) e o tocador vindo dela usam esta lista: aberturas A e B são alternativas da mesma
@@ -567,7 +591,7 @@
     if (id === 'cena') {
       const telas = u && ehObjeto(u.cena) && ehLista(u.cena.telas) ? u.cena.telas : [];
       const objetivo = u && ehObjeto(u.cena) && ehTexto(u.cena.objetivo) ? u.cena.objetivo.trim() : null;
-      if (telas.length) return { id: 'cena', tipo: 'cena', titulo: 'Cena', subtitulo: 'sem abertura', objetivo, telas };
+      if (telas.length) return { id: 'cena', tipo: 'cena', titulo: 'Cena', subtitulo: 'sem abertura', objetivo, abertura: u.cena.abertura, telas };
       return lista.find(p => p.tipo === 'cena') || null;
     }
     return null;
@@ -875,7 +899,17 @@
       if (!ehTexto(v)) erro(onde, 'tem de ser texto');
       else if (v.length > MAX_OBJETIVO) erro(onde, `${v.length} caracteres (máximo ${MAX_OBJETIVO})`);
     }
-    // abertura de cada parte: { "fala": "...", "mapa": { ...campos de máquina... } }, tudo opcional
+    // "abertura" da parte: a ilustração da tela de abertura dela
+    // "primeiras": a primeira tela de cada caminho da parte (a cena tem um por abertura)
+    function conferirAbertura(ab, tipo, primeiras, onde) {
+      if (ab == null) return;
+      const pa = problemasDaAbertura(ab, tipo, dados);
+      for (const m of pa.erros) erro(onde, m);
+      for (const m of pa.avisos) aviso(onde, m);
+      const nomes = (ehLista(primeiras) ? primeiras : []).filter(t => ehObjeto(t) && ehObjeto(t.vinheta)).map(t => t.vinheta.nome);
+      if (ehObjeto(ab) && ehObjeto(ab.vinheta) && nomes.includes(ab.vinheta.nome)) aviso(onde, `a mesma vinheta ("${ab.vinheta.nome}") da primeira tela`);
+    }
+    // abertura da unidade, para todas as partes: { "fala": "...", "mapa": { ...campos de máquina... } }, tudo opcional
     if (ehObjeto(u.unidade) && u.unidade.abertura != null) {
       const ab = u.unidade.abertura, onde = 'unidade.abertura';
       if (!ehObjeto(ab)) erro(onde, 'tem de ser um objeto { "fala": "...", "mapa": { ... } }');
@@ -904,6 +938,7 @@
       else idsLicao.add(l.id);
       if (!ehTexto(l.titulo)) erro(onde, 'falta o "titulo"');
       conferirObjetivo(l.objetivo, `${onde}.objetivo`);
+      conferirAbertura(l.abertura, 'licao', ehLista(l.telas) ? [l.telas[0]] : [], `${onde}.abertura`);
       if (!DISCIPLINAS.includes(l.disciplina)) erro(onde, `"disciplina" é uma de ${DISCIPLINAS.join(', ')} (veio ${JSON.stringify(l.disciplina)})`);
       if (l.elos != null) {
         if (!ehLista(l.elos)) erro(onde, '"elos" tem de ser uma lista');
@@ -920,6 +955,8 @@
         const telas = u.cena.telas == null ? [] : u.cena.telas;
         if (!ehObjeto(ab)) erro('cena.aberturas', 'tem de ser um objeto { "A": [...], "B": [...] }');
         conferirObjetivo(u.cena.objetivo, 'cena.objetivo');
+        const caminhos = ehObjeto(ab) ? Object.values(ab).filter(l => ehLista(l) && l.length).map(l => l[0]) : [];
+        conferirAbertura(u.cena.abertura, 'cena', caminhos.length ? caminhos : ehLista(telas) ? [telas[0]] : [], 'cena.abertura');
         if (!ehLista(telas)) erro('cena.telas', 'tem de ser uma lista');
         if (ehObjeto(ab)) {
           for (const [k, lista] of Object.entries(ab)) {
@@ -944,6 +981,6 @@
     TIPOS_GRAFICO, GRAFICO_ANTES, GRAFICO_DEPOIS,
     normalizar, resolverLugar, resolverNome, ehPontoDeDesenho, temCamposDeMaquina, jogavel, valePonto, imagemDaTela, conferirResposta,
     problemasDoGrafico, graficoDaTela, graficoTocavel, problemasDoCatalogo, problemasDoPalco, palcoDaTela, problemasDaVinheta, vinhetaDaTela,
-    partes, partesDaTrilha, acharParte, criarSessao, validarUnidade,
+    problemasDaAbertura, aberturaDaParte, partes, partesDaTrilha, acharParte, criarSessao, validarUnidade,
   });
 })(typeof window !== 'undefined' ? window : globalThis);

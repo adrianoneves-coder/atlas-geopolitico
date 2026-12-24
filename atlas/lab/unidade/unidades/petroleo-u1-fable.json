@@ -70,6 +70,11 @@
    "id": "l1",
    "titulo": "O petróleo da notícia",
    "objetivo": "O que é o petróleo da notícia, e por que não é ele que você compra no posto.",
+   "abertura": {
+    "vinheta": {
+     "nome": "cavalo-de-pau"
+    }
+   },
    "elos": [
     1,
     2,
@@ -390,6 +395,11 @@
    "id": "l2",
    "titulo": "Um barril, vários produtos",
    "objetivo": "Por que a refinaria não faz só o derivado que quer, e quem decide a mistura.",
+   "abertura": {
+    "vinheta": {
+     "nome": "barril"
+    }
+   },
    "elos": [
     3,
     4
@@ -737,6 +747,11 @@
    "id": "l3",
    "titulo": "Nem todo petróleo é igual",
    "objetivo": "Por que um país que tem petróleo bruto ainda compra petróleo de fora.",
+   "abertura": {
+    "vinheta": {
+     "nome": "navio-tanque"
+    }
+   },
    "elos": [
     5
    ],
@@ -1100,6 +1115,11 @@
    "id": "brasil",
    "titulo": "E no Brasil?",
    "objetivo": "O Brasil tira muito petróleo do chão. Por que ainda compra diesel de fora?",
+   "abertura": {
+    "vinheta": {
+     "nome": "bomba-de-posto"
+    }
+   },
    "elos": [
     6
    ],
@@ -1397,6 +1417,19 @@
  ],
  "cena": {
   "objetivo": "Ajudar a Lia a decidir qual navio encosta primeiro no cais.",
+  "abertura": {
+   "palco": {
+    "cenario": "cais-vazio",
+    "personagens": [
+     {
+      "quem": "lia"
+     },
+     {
+      "quem": "rumo"
+     }
+    ]
+   }
+  },
   "aberturas": {
    "A": [
     {
