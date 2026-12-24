@@ -49,8 +49,9 @@ Toda parte (lição, `cena-A`, `cena-B`, `cena`) começa por uma tela de abertur
 | `imagem` | opcional: `{ "id": "ormuz-terra", "quando": "antes" \| "depois", "foco": [0.5, 0.5], "zoom": 1 }`. Uma foto real de `img/creditos.json` por cima do mapa, com legenda e crédito (abaixo, "A foto da tela") |
 | `grafico` | opcional: um gráfico de linha (ano e valor) ou de partes (um todo dividido), com unidade e fonte, no lugar do mapa (`"antes"`) ou por cima dele depois da resposta (`"depois"`). Abaixo, "O gráfico da tela". Tela com `grafico` não leva `imagem` |
 | `palco` | opcional, só na cena (`cena.aberturas` e `cena.telas`): troca o mapa por um cenário com os personagens de corpo inteiro e peças que se movem. Abaixo, "O palco de arte da cena" |
+| `vinheta` | opcional: `{ "nome": "barril", ... }`. Troca o mapa por um desenho animado sobre petróleo, feito por código e escolhido pelo nome. Abaixo, "A vinheta da tela". Tela com `vinheta` não precisa de `mapa` |
 
-Toda tela precisa de `mapa.lugar` (menos a de gráfico `"antes"`, em que o mapa não aparece), `descoberta` e pelo menos um fato, uma simulação com premissa ou um gráfico com fonte.
+Toda tela precisa de `mapa.lugar` (menos a de gráfico `"antes"` e a de `vinheta`, em que o mapa não aparece), `descoberta` e pelo menos um fato, uma simulação com premissa ou um gráfico com fonte.
 
 | Tipo | Precisa de | Conta erro? |
 |---|---|---|
@@ -217,6 +218,52 @@ O validador confere `grafico`: os tipos e os limites acima, a fonte com nome, an
 
 **Como é desenhado.** Com `<img>` e, nas peças desenhadas por código, canvas pintado uma vez por tamanho (`pecas.js`), movidos por `transform` do CSS (`palco.js`): não há laço de animação em JavaScript, e o navegador para o movimento sozinho quando a aba não está à vista. Nada de SVG, pelo mesmo motivo do mapa.
 
+## A vinheta da tela
+
+`vinheta` põe no palco, no lugar do mapa e a tela toda, um desenho animado feito por código (`vinhetas.js`): um barril que enche, a torre da refinaria, o poço de 1859. Serve à tela em que a pergunta não é sobre lugar, país nem rota, e em que o mapa só repetiria um país aceso. O mapa continua onde a pergunta é de lugar.
+
+```json
+"vinheta": { "nome": "barril", "cheio": 46, "rotulo": "gasolina", "depois": "diesel e outros derivados" }
+```
+
+| Campo | O que é |
+|---|---|
+| `nome` | obrigatório: uma vinheta do catálogo abaixo. Nome que não existe é erro no validador |
+| `descricao` | opcional: o texto alternativo de antes da resposta, no lugar do que o tocador monta sozinho. Não pode entregar a resposta |
+| os parâmetros | os da vinheta escolhida (tabela abaixo): rótulos curtos e números que já estão na tela |
+
+**Antes e depois da resposta.** A vinheta tem dois estados. O que entregaria a resposta só entra no desenho com a resposta certa à vista: em `palpite`, na revelação; nos tipos que contam erro, no acerto ou quando a tela mostra a certa. Quem errou e ainda vai rever a tela continua vendo o estado de antes. Na tabela, "depois" marca o que só aparece nessa hora; o resto está no desenho desde o começo. Ao escolher os parâmetros, conferir se o que aparece antes não responde a pergunta.
+
+| `nome` | O desenho | Parâmetros | Só depois da resposta |
+|---|---|---|---|
+| `barril` | um barril de aço com uma janela, enchendo por uma torneira | `cheio` (inteiro de 10 a 90: a parte do barril que enche, em %; sem ele, enche inteiro, de petróleo), `rotulo` (o nome da parte cheia, até 24 caracteres), `depois` (até 30) | com `cheio`, o resto do barril enche de outra cor e ganha o rótulo `depois` (antes, um "?"); sem `cheio`, a marca de altura com o rótulo `depois` (como "159 litros") |
+| `cem-barris` | cem barris numa estante, dez fileiras de dez | `acesos` (obrigatório, inteiro de 1 a 99), `rotulo` (até 30) | os `acesos` acendem, fileira por fileira, e o rótulo troca "100 barris" por `rotulo` |
+| `torre` | a torre de uma refinaria: o forno, o petróleo bruto entrando, uma saída em cima e até duas no meio, na mesma altura, uma de cada lado (ver "A ordem das saídas da torre") | `rotulos` (obrigatório, 1 a 3 textos de até 24: o primeiro é o da saída de cima; os outros dois, os das saídas do meio, sem ordem entre eles), `antes` (as posições, a partir de 0, das saídas que já aparecem com nome), `destaque` (a posição da saída realçada), `saidas_depois` (`true`: antes da resposta a torre aparece sem saída nenhuma, para a tela em que o número de saídas já entregaria a resposta; com ele, `antes` é ignorado) | o nome, as gotas e o pote enchendo de cada saída que não está em `antes` (antes, um "?"); o realce de `destaque`; com `saidas_depois`, as saídas inteiras |
+| `caminhao-e-aviao` | um caminhão-tanque na estrada e um avião subindo | `rotulos` (2 textos: o do caminhão e o do avião), `depois` (até 30) | um barril com uma seta para cada um e o rótulo `depois` |
+| `barris-em-fila` | um galpão com duas fileiras de barris, para comparar duas quantidades | `rotulos` (obrigatório, 2 textos), `barris` (obrigatório, 2 números de 0,2 a 6: quantos barris em cada fileira; fração vira um barril cortado), `legendas` (2 textos de até 30, ao lado de cada rótulo: a quantidade de verdade, quando o barril do desenho não vale um barril), `escala` (até 40, em letra miúda no pé do desenho: quanto vale cada barril, como "1 barril = 1 milhão de barris por dia"; usar sempre que houver `legendas`) | a fileira de baixo inteira e a legenda dela (antes, um barril tracejado com "?") |
+| `poco-1859` | um poço de 1859 ao entardecer: torre de madeira, casa de máquinas, viga que sobe e desce, barris de madeira | nenhum | um lampião aceso no poste e a janela da casa iluminada |
+| `lampiao` | um lampião a querosene aceso sobre a mesa, à noite, com a torre do poço na janela | nenhum | nada |
+| `cavalo-de-pau` | uma bomba de poço (cavalo de pau) subindo e descendo num campo, com outra ao fundo | nenhum | nada |
+| `navio-tanque` | um navio-tanque navegando | `rotulo` (a carga, até 24) | nada |
+| `aviao` | um avião de passageiros decolando | nenhum | nada |
+| `tanques` | os tanques de uma refinaria, com canos, vapor e uma tocha acesa | nenhum | nada |
+| `bomba-de-posto` | uma ou duas bombas de um posto de combustível | `rotulos` (1 ou 2 textos: um por bomba) | nada |
+| `leve-e-pesado` | uma balança de dois pratos com dois copos iguais, cheios até a mesma marca, pendendo para o segundo. Mostra só a densidade (o mesmo volume pesa mais); os dois líquidos têm a mesma cor, porque cor e jeito de escorrer não estão nos fatos da unidade | `rotulos` (2 textos: o do copo mais leve e o do mais pesado; sem eles, "leve" e "pesado") | nada |
+
+**Nenhum dado novo.** A vinheta só mostra número e nome que a tela já traz (na fala, nas opções ou na descoberta, com a fonte que a tela já tem). O validador confere a forma dos parâmetros, não o valor: quem escreve a tela confere os números contra os fatos dela, como faz com a fala. O desenho também afirma coisas (o que está em cima, o que é maior, o que pesa mais): o que ele afirma precisa de fonte como o texto, e o que não tem fonte fica fora ou igual dos dois lados. No texto alternativo de `barris-em-fila`, com `legendas` vale a legenda, não a conta dos barris desenhados.
+
+**A ordem das saídas da torre.** A torre mostra a gasolina saindo no alto e o querosene e o diesel no meio, na mesma altura, sem um acima do outro. Vem de duas páginas da EIA (agência de energia dos Estados Unidos), lidas em 2026-12-24: [Refining crude oil: the refining process](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php), que põe as frações mais leves, gasolina entre elas, no topo da torre de destilação, e os líquidos de peso médio, querosene e destilados entre eles, no meio; e [Today in Energy, nota 6970](https://www.eia.gov/todayinenergy/detail.php?id=6970), que lista querosene de aviação, querosene e destilados (diesel entre eles) juntos, como produtos da faixa do meio. Nenhuma das duas dá ordem entre querosene e diesel, e o desenho não dá. Por isso o primeiro texto de `rotulos` tem de ser o de um derivado da faixa de cima, e os outros dois, da faixa do meio: derivado de outra faixa não cabe nesta vinheta sem mudar o desenho, e a faixa dele precisa de fonte.
+
+**Onde vale.** Em `escolha`, `aconteceu`, `ordenar` e `palpite`, na lição ou na cena. Em `tocar-no-mapa`, `comparar` e `animacao` (a tela é do mapa), em `fala`, em `conclusao` (o painel dela muda de tamanho depois da resposta, e o palco da vinheta cederia altura pela medida errada), com `palco` e com gráfico `"antes"`: erro no validador. Com `imagem` ou com gráfico `"depois"`, a foto e o gráfico cobrem a vinheta como cobrem o mapa, e o botão de volta diz "Ver o desenho"; coberta, a vinheta fica parada, e o que acontece uma vez só (o barril enchendo) espera ela aparecer. Com `vinheta`, o campo `mapa` pode sair (se ficar, o validador avisa que ele não aparece). Duas telas seguidas não devem repetir a mesma vinheta (o validador avisa).
+
+**Altura.** Tela com vinheta usa o palco alto e cede até 170 px quando o conteúdo não cabe (o desenho encolhe inteiro); se a tela também tem gráfico, vale o piso de 240 px dele. Depois da resposta, se a explicação não couber, o palco cede de novo (o desenho só muda de tamanho); com o mapa isso não acontece, para ele não pular.
+
+**Como é desenhada.** Formas chapadas com contorno, nas cores de `pecas.js` e do cenário do porto. Tudo em canvas, nada de SVG: um canvas de fundo do tamanho do palco (céu, chão) e uma parte por canvas, pintada uma vez por tamanho na densidade da tela e movida por `transform` e `opacity` do CSS (classes `vin-...` em `unidade.css`). Não há laço de animação em JavaScript, e o navegador para o movimento sozinho com a aba escondida. A cena é desenhada numa caixa de 320 × 240 que cresce até caber no palco, encostada na faixa do selo "simulação" e do botão "Fonte"; o fundo pinta o resto. Os rótulos são HTML, com letra clara sobre fundo escuro; a letra deles não encolhe com o desenho, só passa de 13 para até 11 px em palco baixo. Por isso, a cada medida, a camada põe cada rótulo de volta dentro do palco, afasta o que encostar em outro ou num botão do palco ("Fonte", o selo, "Ver a foto") e, se houver rótulo acima do desenho, encolhe o desenho até 12% para ele caber. As partes são repintadas quando o palco muda de tamanho e quando a densidade da tela muda (zoom do navegador, janela que troca de monitor). Navio e caminhão são os de `pecas.js`. Ao trocar de tela, a vinheta anterior sai inteira.
+
+**Leitor de tela e movimento.** O canvas não é lido: a camada tem `role="img"` e um texto alternativo ("Desenho: ..."), que muda quando a vinheta passa ao estado de depois; o de antes não diz o que só aparece depois. O mapa, por baixo, fica fora da leitura. Com redução de movimento, o desenho fica parado no quadro completo, e o que entra depois da resposta entra sem transição.
+
+**Vinheta nova.** Entra em `CENAS`, em `vinhetas.js`: o que é, os parâmetros (`campos`, que o validador lê dali), o texto alternativo de antes e de depois e as partes, com `quando: "depois"` no que só pode aparecer com a resposta. Depois, uma linha na tabela acima.
+
 ## Campos de máquina do mapa
 
 Sem nenhum deles, a tela toca como rascunho: o mapa enquadra `mapa.lugar` (se o tocador conhecer; senão, o mundo), marca o lugar e mostra uma caixa cinza "Aqui o mapa mostra: ..." com o texto de `mapa.mostra`.
@@ -267,9 +314,9 @@ Depois da resposta, o palco pode ganhar até dois botões no alto, à direita, p
 | Botão | Quando aparece | O que faz |
 |---|---|---|
 | "↻ Rever a rota" ("↻ Rever no mapa" sem rota que se desenha) | `palpite` e `animacao` com `mapa.depois`; e tela com foto `"antes"` cujo mapa tem rota que se desenha ou `numero`, porque esse movimento aconteceu escondido debaixo da foto | o mapa volta ao começo da tela e o movimento toca de novo, quantas vezes a pessoa quiser (enquanto toca, o botão fica sem efeito). Com a foto ou o gráfico à vista, eles saem antes. Não conta erro, não muda placar, progresso nem o botão de baixo |
-| "Ver a foto" / "Ver o gráfico" e "Ver o mapa" | tela com foto (`"antes"` ou `"depois"`) ou com gráfico `"depois"`, e só com a imagem carregada. Com `"depois"`, só com a resposta certa à vista | troca o que cobre o palco: a foto ou o gráfico entram esmaecendo (a linha se desenha de novo, a barra cresce de novo) e o botão passa a "Ver o mapa"; tocar de novo volta ao mapa |
+| "Ver a foto" / "Ver o gráfico" e "Ver o mapa" | tela com foto (`"antes"` ou `"depois"`) ou com gráfico `"depois"`, e só com a imagem carregada. Com `"depois"`, só com a resposta certa à vista | troca o que cobre o palco: a foto ou o gráfico entram esmaecendo (a linha se desenha de novo, a barra cresce de novo) e o botão passa a "Ver o mapa" ("Ver a cena" no palco de arte, "Ver o desenho" na tela de vinheta); tocar de novo volta ao mapa |
 
-"Ver a foto" e "Ver o gráfico" levam borda e letra azuis e pulsam três vezes ao aparecer, para a pessoa notar que há o que ver; "Ver o mapa" e "Rever" são como o botão "Fonte". Os botões entram com a tela, invisíveis, para os nomes do mapa já serem colocados fora do lugar deles (os rótulos não mudam de lugar quando eles aparecem), e o título do gráfico deixa livre a largura deles. Tela sem foto, sem gráfico `"depois"` e sem movimento depois da resposta não tem botão no palco.
+"Ver a foto" e "Ver o gráfico" levam borda e letra azuis e pulsam três vezes ao aparecer, para a pessoa notar que há o que ver; "Ver o mapa" e "Rever" são como o botão "Fonte". Os botões entram com a tela, invisíveis, para os nomes do mapa já serem colocados fora do lugar deles (os rótulos não mudam de lugar quando eles aparecem), e o título do gráfico deixa livre a largura deles. Tela sem foto, sem gráfico `"depois"` e sem movimento depois da resposta não tem botão no palco. Na tela de vinheta não há "Rever", e o botão da troca espera o movimento da vinheta depois da resposta.
 
 ## A arte da Lia
 
@@ -330,6 +377,6 @@ O tocador informa a tela aberta com `LabRevisao.contexto({...})`, no formato de 
 
 ## Versão dos arquivos
 
-Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) e a trilha (`trilha/index.html`) estão em `?v=2026-12-23h`, sempre a mesma nas duas, e as páginas de `animacoes/` em `?v=2026-12-18b`.
+Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) e a trilha (`trilha/index.html`) estão em `?v=2026-12-24a`, sempre a mesma nas duas, e as páginas de `animacoes/` em `?v=2026-12-18b`.
 
-O valor é a data do dia com uma letra (`2026-12-23h`). O tocador e a trilha leem o `v` do endereço do próprio script e o repetem ao buscar os arquivos de dados (`unidades/<id>.json`, `fatos.json`, `lugares.json`, `img/creditos.json`, `arte/palco.json` e `trilha.json`). Por isso **mudança só de conteúdo também pede versão nova**: sem ela, o celular pode mostrar o texto velho. Basta trocar nas duas páginas; não há versão escrita dentro do JavaScript.
+O valor é a data do dia com uma letra (`2026-12-24a`). O tocador e a trilha leem o `v` do endereço do próprio script e o repetem ao buscar os arquivos de dados (`unidades/<id>.json`, `fatos.json`, `lugares.json`, `img/creditos.json`, `arte/palco.json` e `trilha.json`). Por isso **mudança só de conteúdo também pede versão nova**: sem ela, o celular pode mostrar o texto velho. Basta trocar nas duas páginas; não há versão escrita dentro do JavaScript.

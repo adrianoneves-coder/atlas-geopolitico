@@ -26,13 +26,17 @@
  * lugar do mapa (palco.js; catálogo em arte/palco.json). A foto e o gráfico cobrem o palco como cobrem o mapa. Sem a
  * arte do cenário, a tela toca com o mapa.
  *
+ * Vinheta: tela com "vinheta" mostra, no lugar do mapa, um desenho animado em canvas escolhido pelo nome (vinhetas.js).
+ * O que entregaria a resposta só entra no desenho com a resposta certa à vista. A foto e o gráfico cobrem a vinheta
+ * como cobrem o mapa. Sem vinhetas.js, a tela toca com o mapa que tiver (ou o mundo).
+ *
  * Botões do palco: depois da resposta, no alto do mapa, "Rever a rota" (o movimento do mapa toca de novo) e a troca
  * entre o mapa e a foto ou o gráfico (ver "botões do palco", abaixo, e LEIAME.md).
  *
  * Modo de revisão: a cada mudança de tela, o tocador diz a revisao.js que tela está aberta (naRevisao); o botão "Anotar"
  * e as anotações são de lá. Com o modo desligado, nada muda aqui.
  *
- * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), grafico.js (LabGrafico), palco.js (LabPalco), som.js (LabSom) e topojson-client (window.topojson). Sem o
+ * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), grafico.js (LabGrafico), palco.js (LabPalco), vinhetas.js (LabVinhetas), som.js (LabSom) e topojson-client (window.topojson). Sem o
  * mapa (contorno que não carrega, script que falha), o tocador segue sem países, com um aviso discreto.
  */
 (function () {
@@ -111,6 +115,7 @@
     const catalogo = usaPalco && window.LabPalco ? await pedir('arte/palco.json').catch(() => null) : null;
     dados = {
       palco: catalogo,
+      vinhetas: window.LabVinhetas ? window.LabVinhetas.catalogo : null,
       fatos: Object.fromEntries(lista(ehObjeto(fatos) && fatos.fatos).filter(ehObjeto).map(f => [f.id, f])),
       lugares: ehObjeto(lugares) && ehObjeto(lugares.lugares) ? lugares.lugares : {},
       paises: ehObjeto(lugares) && ehObjeto(lugares.paises) ? lugares.paises : {},
@@ -132,6 +137,7 @@
     }
     prepararBase();
     prepararPalco();   // antes da foto e do gráfico, que ficam por cima dele
+    prepararVinheta();
     prepararFoto();
     prepararGrafico();
     prepararControles();
@@ -232,10 +238,13 @@
   }
   // O mapa cede altura quando o conteúdo da tela não cabe no painel: a pessoa vê a fala e todas as opções sem
   // rolar. Roda depois de montar a tela (e quando a janela muda); não roda depois da resposta, para o mapa não pular.
+  // A exceção é a tela de vinheta ("soCeder"): o desenho só muda de tamanho, então o palco cede também depois da
+  // resposta, para a explicação não cobrir as opções; nunca volta a crescer.
   const MAPA_MINIMO = 120;
-  const GRAFICO_MINIMO = 240;   // com gráfico na tela, o palco não cede abaixo disto (o gráfico precisa de altura para ser lido)
+  const GRAFICO_MINIMO = 240;   // com gráfico na tela, o palco não cede abaixo disto (o desenho precisa de altura para ser lido)
+  const VINHETA_MINIMO = 170;   // a vinheta encolhe inteira e continua legível: cede mais, para as opções caberem em celular baixo
   let medirBase = () => {};
-  function encaixar() {
+  function encaixar(soCeder) {
     const palco = document.querySelector('.palco-mapa'), painel = $('painel');
     const antes = palco.getBoundingClientRect().height;   // a altura que está na tela agora (começo da transição)
     palco.style.transition = 'none';
@@ -243,8 +252,9 @@
     const daClasse = palco.getBoundingClientRect().height;
     medirBase();
     const sobra = painel.scrollHeight - painel.clientHeight;
-    const minimo = ui && ui.grafico ? GRAFICO_MINIMO : MAPA_MINIMO;
-    const alvo = sobra > 0 ? Math.max(minimo, Math.floor(daClasse - sobra)) : daClasse;
+    const minimo = ui && ui.grafico ? GRAFICO_MINIMO : ui && ui.vinheta ? VINHETA_MINIMO : MAPA_MINIMO;
+    let alvo = sobra > 0 ? Math.max(minimo, Math.floor(daClasse - sobra)) : daClasse;
+    if (soCeder) alvo = Math.min(alvo, Math.round(antes));
     palco.style.height = `${antes}px`;
     void palco.offsetHeight;
     palco.style.transition = '';
@@ -268,6 +278,7 @@
   // "manterPalco": a tela seguinte pode usar o mesmo palco, e quem já está em cena continua nele
   function limparMapaExtras(manterPalco) {
     if (!manterPalco) tirarPalco();
+    tirarVinheta();
     tirarFoto();
     tirarGrafico();
     tirarControles();
@@ -407,15 +418,17 @@
     const graficoInfo = tocaDeVerdade ? graficoDaTela(tela) : null;
     ui.grafico = graficoInfo;
     ui.palco = tocaDeVerdade ? palcoDaTela(tela) : null;
+    ui.vinheta = tocaDeVerdade && !ui.palco ? vinhetaDaTela(tela) : null;
     const fotoInfo = tocaDeVerdade && !graficoInfo ? fotoDaTela(tela) : null;
     const fotoAntes = !!fotoInfo && fotoInfo.quando === 'antes';
-    alturaDoMapa(MAPA_BAIXO.includes(tela.tipo) && N.jogavel(tela) && !fotoAntes && !graficoInfo ? 'baixo' : 'alto');
+    alturaDoMapa(MAPA_BAIXO.includes(tela.tipo) && N.jogavel(tela) && !fotoAntes && !graficoInfo && !ui.vinheta ? 'baixo' : 'alto');
 
     // fala e ação; selo de simulação e "Fonte" vão para o canto de baixo do mapa
     const c = $('conteudo');
     const bloco = el('div', 'fala-bloco');
     const pose = PERGUNTAM.includes(tela.tipo) && N.jogavel(tela) ? 'pensando' : 'neutro';
     if (ui.palco) mostrarPalco(tela, pose); else tirarPalco();
+    if (ui.vinheta) mostrarVinheta();
     ui.personagem = personagem(tela.quem, pose);
     if (ui.personagem) bloco.append(ui.personagem);
     const balao = el('div', 'balao');
@@ -697,7 +710,9 @@
     fotoNaResposta();
     graficoNaResposta(certo || r.mostrarCerta);
     if (ui.palco && (certo || r.mostrarCerta)) camadaPalco.responder();
-    controlesNaResposta(certo || r.mostrarCerta);
+    // a vinheta só passa ao "depois" com a resposta certa à vista; os botões do palco esperam o movimento dela
+    const fimDaVinheta = ui.vinheta && (certo || r.mostrarCerta) ? camadaVinheta.responder() : null;
+    controlesNaResposta(certo || r.mostrarCerta, fimDaVinheta);
     if (certo) {
       festejarAcerto();
       window.LabSom.tocar('certo');
@@ -711,6 +726,7 @@
       } else retorno('errado', 'Ainda não.', t.se_errar, 'Esta volta no fim para você tentar de novo.');
     }
     principal('Continuar', seguir);
+    if (ui.vinheta) encaixar(true);
   }
 
   /* ============================================================ mapa da tela */
@@ -799,6 +815,23 @@
       descreverMapa('');
       return Promise.resolve();
     }
+    if (ui.vinheta) {
+      // a vinheta está por cima, a tela toda: por baixo, o mapa fica como estava, fora da vista e da leitura
+      pedidoMapa++;
+      ui.lugar = null;
+      ui.base = camadaDe({});
+      ui.caixa = MUNDO;
+      descreverMapa('');
+      return Promise.resolve();
+    }
+    if (ehObjeto(tela.vinheta) && !ehObjeto(tela.mapa)) {
+      // tela de vinheta sem a vinheta (vinhetas.js não carregou) e sem mapa: o mundo, sem a caixa de rascunho
+      ui.lugar = null;
+      ui.base = camadaDe({});
+      ui.caixa = MUNDO;
+      descreverMapa('Mapa do mundo.');
+      return mostrarNoMapa(MUNDO, ui.base);
+    }
     if (ui.grafico && ui.grafico.quando === 'antes') {
       // o gráfico ocupa o palco a tela toda: por baixo, o mundo sem nada (e fora da leitura, ver comecarGrafico)
       ui.lugar = null;
@@ -841,6 +874,7 @@
   // o que aparece depois do palpite ou do toque da animação
   function mostrarDepois(tela) {
     if (ui.palco) return camadaPalco.responder();
+    if (ui.vinheta) return camadaVinheta.responder();
     const d = ehObjeto(tela.mapa) ? tela.mapa.depois : null;
     if (!ehObjeto(d)) return Promise.resolve();
     const base = { ...ui.base, rotas: ui.base.rotas.map(r => ({ ...r, animar: false })) };
@@ -949,6 +983,7 @@
         graficoNaResposta(true);
         controlesNaResposta(true, fimDoMapa);   // "Rever" e a troca aparecem quando o movimento do mapa termina
         principal('Continuar', seguir);
+        if (ui.vinheta) encaixar(true);
       }, true);
     },
 
@@ -1393,13 +1428,15 @@
     camadaPalco = window.LabPalco.criar(document.querySelector('.palco-mapa'), { catalogo: dados.palco, antesDe: $('mapa-controles'), reduzir: reduzirMovimento });
   }
   const palcoDaTela = tela => (camadaPalco && parte && parte.tipo === 'cena' ? N.palcoDaTela(tela, dados.palco) : null);
-  // quem o leitor de tela lê no alto da tela: o palco ou o mapa, e nenhum dos dois com a foto ou o gráfico por cima
+  // quem o leitor de tela lê no alto da tela: o palco, a vinheta ou o mapa, e nenhum deles com a foto ou o gráfico por cima
   function lerFundo(aVista) {
     const noPalco = !!camadaPalco && camadaPalco.visivel();
+    const naVinheta = !!camadaVinheta && camadaVinheta.visivel();
     const ler = (e, sim) => { if (sim) e.removeAttribute('aria-hidden'); else e.setAttribute('aria-hidden', 'true'); };
-    ler($('mapa'), aVista && !noPalco);
+    ler($('mapa'), aVista && !noPalco && !naVinheta);
     if (camadaPalco) ler(camadaPalco.el, aVista);
-    document.querySelector('.palco-mapa').setAttribute('aria-label', noPalco ? 'Cena' : 'Mapa');
+    if (camadaVinheta) ler(camadaVinheta.el, aVista);   // fora da vista, a vinheta também para de se mexer (unidade.css)
+    document.querySelector('.palco-mapa').setAttribute('aria-label', noPalco ? 'Cena' : naVinheta ? 'Desenho' : 'Mapa');
   }
   function mostrarPalco(tela, momento) {
     const minha = geracao, da = ui;
@@ -1427,6 +1464,30 @@
     if (!camadaPalco || !camadaPalco.visivel()) return false;
     camadaPalco.manter({ quem, momento });
     return true;
+  }
+
+  /* ============================================================ vinhetas
+   * A tela com "vinheta" (formato em LEIAME.md; desenho e movimento em vinhetas.js) troca o mapa por um desenho animado,
+   * no mesmo espaço, a tela toda. Cada tela monta a sua: ao trocar de tela, a anterior sai inteira (nós e esperas). */
+  let camadaVinheta = null;    // LabVinhetas.criar(...)
+
+  function prepararVinheta() {
+    if (!window.LabVinhetas) return;
+    camadaVinheta = window.LabVinhetas.criar(document.querySelector('.palco-mapa'), {
+      antesDe: $('mapa-controles'), reduzir: reduzirMovimento,
+      // os rótulos do desenho não cobrem o que é HTML por cima dele: selo, "Fonte" e os botões do alto
+      evitar: () => document.querySelectorAll('#mapa-fichas > *, #mapa-controles > *'),
+    });
+  }
+  const vinhetaDaTela = tela => (camadaVinheta ? N.vinhetaDaTela(tela, dados.vinhetas) : null);
+  function mostrarVinheta() {
+    if (!camadaVinheta.mostrar(ui.vinheta)) { ui.vinheta = null; return; }
+    lerFundo(!coberturaAVista());
+  }
+  function tirarVinheta() {
+    if (!camadaVinheta || !camadaVinheta.visivel()) return;
+    camadaVinheta.esconder();
+    lerFundo(!coberturaAVista());
   }
 
   /* ============================================================ gráficos
@@ -1577,7 +1638,7 @@
   }
   // o que o mapa faz depois da resposta e dá para rever, ou null
   function movimentoDaTela(tela, fotoInfo, graficoInfo) {
-    if (!mapaOk || ui.palco || (graficoInfo && graficoInfo.quando === 'antes')) return null;
+    if (!mapaOk || ui.palco || ui.vinheta || (graficoInfo && graficoInfo.quando === 'antes')) return null;
     const m = ehObjeto(tela.mapa) ? tela.mapa : null;
     if (!m || !N.temCamposDeMaquina(m)) return null;
     const anima = c => rotasDe(c).some(r => r.animar);
@@ -1627,7 +1688,7 @@
   function rotularTroca(c) {
     if (!c.trocar) return;
     const naFrente = coberto(c);
-    c.trocar.textContent = naFrente ? (ui && ui.palco ? 'Ver a cena' : 'Ver o mapa') : c.cobre === 'foto' ? 'Ver a foto' : 'Ver o gráfico';
+    c.trocar.textContent = naFrente ? (ui && ui.palco ? 'Ver a cena' : ui && ui.vinheta ? 'Ver o desenho' : 'Ver o mapa') : c.cobre === 'foto' ? 'Ver a foto' : 'Ver o gráfico';
     c.trocar.classList.toggle('chama', !naFrente);
   }
   function aparecer(b) {
@@ -1640,7 +1701,7 @@
     if (!c) return;
     Promise.resolve(fimDoMapa).catch(() => {}).then(() => {
       if (controles !== c) return;
-      const anunciar = nomes => { if (nomes.length && avisoControles) avisoControles.textContent = `No alto ${ui && ui.palco ? 'da cena' : 'do mapa'}: ${nomes.join(' e ')}.`; };
+      const anunciar = nomes => { if (nomes.length && avisoControles) avisoControles.textContent = `No alto ${ui && ui.palco ? 'da cena' : ui && ui.vinheta ? 'do desenho' : 'do mapa'}: ${nomes.join(' e ')}.`; };
       const nomes = [];
       if (c.rever) { aparecer(c.rever); nomes.push(c.rotuloRever); }
       const podeTrocar = c.cobre === 'foto' ? !!foto && (foto.quando === 'antes' || certaAVista) : c.cobre === 'grafico' && !!grafico && certaAVista;

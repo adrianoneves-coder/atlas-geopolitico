@@ -8,7 +8,8 @@
    Confere o formato descrito em LEIAME.md com as mesmas regras que o tocador
    usa (nucleo.js): tipos de tela e disciplina permitidos; falas de até 140
    caracteres; no máximo 4 opções; "fala" só na cena e nunca duas seguidas;
-   toda tela com mapa.lugar e descoberta; toda tela com um fato ou uma
+   toda tela com mapa.lugar (menos com gráfico "antes" ou vinheta) e
+   descoberta; toda tela com um fato ou uma
    simulação com premissa; todo fato existindo em fatos.json; todo lugar dos
    campos de máquina existindo em lugares.json ou sendo código de país;
    "aconteceu" com quando (até 40), manchete (até 90) e pelo menos um fato;
@@ -26,6 +27,9 @@
    arte/palco.json, posições de 0 a 100). O próprio catálogo é conferido
    (medidas, poses dos momentos, arquivo repetido); arquivo que não está em
    arte/ nem na lista "faltam", ou que está nos dois, é aviso.
+   "vinheta" (nome do catálogo de vinhetas.js, no tipo de tela em que vale,
+   sem palco nem gráfico "antes", e os parâmetros que aquela vinheta aceita:
+   nome que não existe é erro).
    Termina com "OK: nenhum erro" ou lista os erros e sai com código 1.
    Avisos não derrubam. Sem dependências: só Node 18+.
    ========================================================================== */
@@ -44,6 +48,7 @@ vm.runInNewContext(await fs.readFile(path.join(AQUI, 'nucleo.js'), 'utf8'), caix
 const N = caixa.LabNucleo;
 vm.runInNewContext(await fs.readFile(path.join(AQUI, 'pecas.js'), 'utf8'), caixa, { filename: 'pecas.js' });
 const DESENHOS = caixa.LabPecas.desenhos;
+vm.runInNewContext(await fs.readFile(path.join(AQUI, 'vinhetas.js'), 'utf8'), caixa, { filename: 'vinhetas.js' });
 
 let unidade;
 try { unidade = await lerJson(arquivo); }
@@ -92,6 +97,7 @@ const dados = {
   paises: lugaresJson.paises || {},
   imagens,
   palco,
+  vinhetas: caixa.LabVinhetas.catalogo,
 };
 
 const { erros, avisos } = N.validarUnidade(unidade, dados);
