@@ -55,16 +55,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-119 · Unidade 1: perguntas de número dosadas e cena reescrita
-- **Porte:** M · **Modelo:** Fable 5.2 (o dono decidiu em 2026-12-21: "Fable escreve"); revisão Opus 5.5 · **Meta:** Jogo 2
-- Retorno do dono em 2026-12-24. Marcou como pergunta ruim "Para cada barril comprado, vendeu quantos?" (lição 3, tela 4) e "Quanto de derivados as refinarias fizeram?" ("E no Brasil?", tela 1), e explicou: "n acho perguntas de chutar numero ruim, mas devemos dosar, pergunta de quantas barris sao produzidos repetidamente, acho ruim ainda mais que vc faz a mesma pergunta para os eua... por exemplo perguntamos quanto a gente importou da arabia, teve outra que perguntamos quanto exportamos pra china, essas perguntas ficaram boa". Gostou de "de que país comprou mais?" (lição 3, tela 2). Sobre a cena: "n gostei das cenas, recursos visuais pobres, roteiro ruim... Mas a ideia boa, execucao n foi legal".
-- [ ] As duas perguntas marcadas são reescritas; na unidade inteira, o molde "quantos barris" não se repete em telas próximas e a mesma pergunta não é refeita trocando o país. No máximo uma pergunta de número a cada três telas.
-- [ ] As perguntas novas seguem as regras de 2026-12-19: respondível com o que a pessoa já viu, palavra nova só depois de apresentada, cartão e pergunta falam da mesma coisa. Todo fato novo leva fonte e ano; nenhum dado inventado.
-- [ ] A cena é reescrita: uma situação só, com começo, problema e desfecho, em que cada tela muda algo no cais (um navio chega, encosta, sai; caminhões entram), usando as peças da A-116. Menos fala, mais decisão.
-- [ ] A cadeia de causa da unidade continua a mesma e a pergunta da unidade é respondida no fim.
-- [ ] Validador, `check-data` e sintaxe passam; versão trocada; funciona em 375 px e 1280 px.
-- **Como testar:** jogar a unidade 1 inteira no celular, com o modo de revisão ligado.
-
 ## Bloqueadas
 
 _(nenhum item)_
@@ -208,6 +198,21 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-119 · Unidade 1: perguntas de número dosadas e cena reescrita
+- **Porte:** M · **Modelo:** Fable 5.2 ("Fable escreve"); revisão Opus 5.5 · **Meta:** Jogo 2
+- **Feito por:** Fable 5.2 (`dev-m` com o modelo trocado); revisão Opus (`revisor`), três defeitos médios e cinco menores, todos corrigidos pela orquestradora no texto; conferência no navegador pela Fable 5.2 (orquestradora). PR 158 mesclado em 2026-12-24 (só mexe em `atlas/lab/`).
+- Retorno do dono em 2026-12-24: marcou como pergunta ruim "Para cada barril comprado, vendeu quantos?" e "Quanto de derivados as refinarias fizeram?"; "n acho perguntas de chutar numero ruim, mas devemos dosar"; sobre a cena, "recursos visuais pobres, roteiro ruim... Mas a ideia boa, execucao n foi legal".
+- [x] As duas perguntas marcadas viraram comparação (lição 3 tela 4: "o que foi maior: a compra ou a venda?"; "E no Brasil?" tela 1: "as refinarias fizeram tudo isso de derivados?"). Outras quatro telas mudaram para a dosagem valer: lição 1 tela 3 e lição 2 telas 3, 6 e 7. Perguntas com número nas opções: eram 8, ficaram 3 (lição 1 telas 1 e 5; lição 2 tela 4). O molde "quantos barris" aparece uma vez.
+- [x] Regras de 2026-12-19 conferidas tela por tela pela revisão, com cada número contra a ficha. Nenhum fato novo.
+- [x] Cena refeita como um dia no cais: seis telas (eram oito), uma de ação e cinco decisões, nenhuma só de fala; cada tela mexe um navio ou um caminhão.
+- [x] `unidade`, `cadeia`, aberturas e as telas não listadas idênticas à versão anterior, por script; a última tela da cena responde a pergunta da unidade.
+- [x] Validador das 8 unidades, `check-data` e sintaxe passam; versão `2026-12-24c`; cena inteira em 375 × 812 com um erro de propósito e primeiras telas em 1280 × 800; console sem mensagens.
+- Para o dono decidir: a regra "uma pergunta de número a cada três telas" vale contando só pergunta com número nas opções. Se comparação de quantidade ou o toque no ano do gráfico (lição 2 tela 6) contarem, a lição 1 (telas 1, 3, 5) e a lição 2 (telas 3, 4, 6, 7) passam do limite.
+- Em aberto: o cenário do cais tem um navio pintado no fundo, à vista a cena toda, e as poses "apontando" e "sinalizando" não existem; as duas coisas dependem de imagem gerada (C-52, parada). O objetivo da cena ("decidir qual navio encosta primeiro") ficou como estava, embora a cena agora seja o dia inteiro. A ficha `brasil-carga-rodovia-2017` deixou de ser usada nesta unidade. "E no Brasil?" tela 1 rola 9 px depois da resposta em 375 × 812; a tela 4 da mesma parte, não alterada, rola 40 px (relato de quem implementou).
+- Não testado: celular de verdade e Samsung Internet; leitor de tela; "reduzir movimento"; as lições em 1280 px; a entrada pela trilha; a lição 3 tela 4 só pela captura de quem implementou.
+- **Como testar:** jogar a unidade 1 inteira no celular, com o modo de revisão ligado (`lab/trilha/?rev=1`).
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/158
 
 ### A-118 · Tocador: abertura da parte mais limpa
 - **Porte:** M · **Modelo:** Opus 5.5 (`dev-m`); revisão Sonnet 5.5 · **Meta:** Jogo 2
