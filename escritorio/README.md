@@ -21,7 +21,7 @@ Tudo passa pelo script, de qualquer pasta do projeto:
 ```
 node escritorio/caixa.mjs listar --vez codex
 node escritorio/caixa.mjs ler P-0003
-node escritorio/caixa.mjs novo --de claude --para codex --tipo revisão --titulo "Revisar o PR 30" --sobre "PR 30 (A-15)" --texto "Revise o diff contra os critérios do item A-15. Pronto quando: lista de achados com arquivo e linha, ou 'sem achados'."
+node escritorio/caixa.mjs novo --de claude --para codex --tipo pesquisa --titulo "Reconferir as fontes da C-49" --sobre "C-49" --texto "Confira dez fatos contra a página da fonte. Pronto quando: lista do que bateu e do que não bateu, com o endereço."
 node escritorio/caixa.mjs responder P-0003 --de codex --texto "Dois achados: ..."
 node escritorio/caixa.mjs responder P-0003 --de claude --texto "Corrigidos no commit abc1234." --fechar
 ```

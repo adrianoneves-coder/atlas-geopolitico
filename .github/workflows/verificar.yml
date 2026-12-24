@@ -1,4 +1,4 @@
-# Confere cada pull request: sintaxe do JavaScript e verificador dos dados.
+# Confere cada pull request: sintaxe do JavaScript, testes, unidades do laboratório e verificador dos dados.
 name: Verificar
 
 on:
@@ -12,18 +12,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # todo arquivo do projeto, menos as bibliotecas de terceiros: arquivo novo entra sozinho
       - name: Sintaxe do JavaScript
         run: |
-          node --check atlas/js/app.js
-          node --check atlas/tools/build-data.mjs
-          node --check atlas/tools/check-data.mjs
-          node --check atlas/tools/produtos.mjs
-          node --check atlas/tools/conflitos.mjs
-          node --check tools/painel.mjs
-      - name: Jogo (sintaxe e testes)
+          git ls-files '*.js' '*.mjs' ':!:*/vendor/*' ':!:codex/*' > "$RUNNER_TEMP/js.txt"
+          while IFS= read -r f; do node --check "$f"; done < "$RUNNER_TEMP/js.txt"
+          echo "$(wc -l < "$RUNNER_TEMP/js.txt") arquivos conferidos"
+      - name: Testes
         run: |
-          shopt -s nullglob
-          for f in atlas/jogo/*.js; do echo "sintaxe: $f"; node --check "$f"; done
-          for t in atlas/tools/testar-jogo-*.mjs; do echo "teste: $t"; node "$t"; done
+          for t in atlas/tools/testar-*.mjs tools/testar-*.mjs; do echo "teste: $t"; node "$t"; done
+      - name: Unidades do laboratório
+        run: |
+          for u in atlas/lab/unidade/unidades/*.json; do echo "unidade: $u"; node atlas/lab/unidade/validar-unidade.mjs "$u"; done
       - name: Verificador dos dados
         run: node atlas/tools/check-data.mjs
