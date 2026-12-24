@@ -1,5 +1,5 @@
 {
-  "_nota": "Catálogo do palco das cenas (campo \"palco\", formato em ../LEIAME.md). Arquivos desta pasta. Medidas em porcentagem. A borda, o chão, a escala e a largura das entradas da C-52 são provisórias: conferir com o relatório dela quando a arte chegar.",
+  "_nota": "Catálogo do palco das cenas (campo \"palco\", formato em ../LEIAME.md). Arquivos desta pasta. Medidas em porcentagem. Peça com \"desenho\" é desenhada por código (../pecas.js); com \"arquivo\" e \"pe\", é uma imagem desta pasta. A borda, o chão, a escala e a largura das entradas da C-52 são provisórias: conferir com o relatório dela quando a arte chegar.",
   "faltam": [
     "cais-vazio.webp",
     "cais-vazio-celular.webp",
@@ -7,9 +7,6 @@
     "refinaria-celular.webp",
     "patio-caminhoes.webp",
     "patio-caminhoes-celular.webp",
-    "navio-tanque-a.png",
-    "navio-tanque-b.png",
-    "caminhao-tanque.png",
     "lia-corpo-apontando.png",
     "lia-corpo-anotando.png",
     "lia-corpo-sinalizando.png",
@@ -56,8 +53,8 @@
     }
   },
   "pecas": {
-    "navio-tanque-a": { "nome": "um navio-tanque", "arquivo": "navio-tanque-a.png", "largura": 40, "pe": 100 },
-    "navio-tanque-b": { "nome": "outro navio-tanque", "arquivo": "navio-tanque-b.png", "largura": 40, "pe": 100 },
-    "caminhao-tanque": { "nome": "um caminhão-tanque", "arquivo": "caminhao-tanque.png", "largura": 28, "pe": 100 }
+    "navio-tanque-a": { "nome": "um navio-tanque de casco vermelho", "desenho": "navio-tanque-a", "largura": 36, "movimento": "boia" },
+    "navio-tanque-b": { "nome": "um navio-tanque de casco azul", "desenho": "navio-tanque-b", "largura": 36, "movimento": "boia" },
+    "caminhao-tanque": { "nome": "um caminhão-tanque", "desenho": "caminhao-tanque", "largura": 28, "movimento": "roda" }
   }
 }

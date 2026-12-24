@@ -3,9 +3,10 @@
  *
  * Tela de cena com o campo "palco" (formato em LEIAME.md) troca o mapa por um cenário, com a Lia e o Rumo de corpo
  * inteiro e peças que se movem (navio, caminhão). O que existe, com arquivo, linha de chão e escala, está em
- * arte/palco.json; arte nova entra por lá, sem mexer aqui.
+ * arte/palco.json; arte nova entra por lá, sem mexer aqui. Peça com "desenho" no catálogo é feita por pecas.js.
  *
- * Desenho: <img> movidas por "transform" do CSS (transição e animação), não canvas. O navegador compõe esse movimento
+ * Desenho: <img> (cenário, personagens, peça com "arquivo") e canvas pintado uma vez por tamanho (peça com "desenho",
+ * pecas.js), movidos por "transform" do CSS (transição e animação). O navegador compõe esse movimento
  * fora do JavaScript, não há laço de animação nosso, e ele para sozinho com a aba escondida. Cada coisa do palco fica
  * numa camada do tamanho do palco, deslocada em % dela: 1% da camada é 1% do palco, em qualquer tamanho, sem medir nada.
  *
@@ -108,7 +109,7 @@
 
     function carregar(info) {
       primeiro(fundos(info.cenario));
-      for (const p of info.pecas) pedir(cat.pecas[p.peca].arquivo);
+      for (const p of info.pecas) if (cat.pecas[p.peca].arquivo) pedir(cat.pecas[p.peca].arquivo);
       for (const p of info.personagens) {
         const f = cat.personagens[p.quem];
         for (const pose of new Set([f.base, p.pose || f.base, ...Object.values(f.momentos || {})])) pedir(arquivoDaPose(p.quem, pose));
@@ -131,7 +132,7 @@
     let montado = Promise.resolve();
     let cenario = null;          // { id, arquivo, img } à vista
     const atores = new Map();    // quem -> { quem, el, corpo, gesto, img, x, pose, emCena }
-    const pecas = new Map();     // chave -> { info, el, img, ficha, emCena }
+    const pecas = new Map();     // chave -> { info, el, corpo, ficha, desenho, emCena, pos, giro, parada }
 
     function medir() {
       if (el.hidden || !cenario) return;
@@ -141,9 +142,20 @@
       el.style.setProperty('--palco-escala', m.escala.toFixed(4));
       mundo.style.transform = `translateY(${(-m.sobe).toFixed(1)}px)`;
       fundo.style.objectPosition = `50% ${m.fundo.toFixed(1)}px`;
+      medido = { largura: r.width, escala: m.escala };
+      for (const q of pecas.values()) pintar(q);
+    }
+    let medido = { largura: 0, escala: 1 };
+    const larguraDaPeca = q => medido.largura * q.ficha.largura / 100 * medido.escala;
+    // peça desenhada: do tamanho que ela tem agora, na densidade da tela
+    function pintar(q) {
+      const w = larguraDaPeca(q);
+      if (!q.desenho || !(w > 0)) return;
+      q.corpo.style.height = `${(w / q.desenho.proporcao).toFixed(2)}px`;
+      q.desenho.pintar(w, raiz.devicePixelRatio || 1);
     }
     if (typeof ResizeObserver === 'function') new ResizeObserver(medir).observe(el);
-    else if (raiz.addEventListener) raiz.addEventListener('resize', medir);
+    if (raiz.addEventListener) raiz.addEventListener('resize', medir);   // também quando só a densidade da tela muda
 
     // leva a camada "e" ao lugar; ms = 0 (ou redução de movimento) põe direto
     function levar(e, pos, ms, curva) {
@@ -202,37 +214,64 @@
     /* ------------------------------------------------------------ peças */
     function porPeca(p) {
       let q = pecas.get(p.chave);
-      if (!q) {
-        const ficha = cat.pecas[p.peca];
-        q = { info: p, el: novo('div', 'palco-camada'), img: imagem('palco-peca'), ficha, emCena: false };
-        q.el.hidden = true;
-        q.img.style.setProperty('--largura', `${ficha.largura}%`);
-        q.img.style.setProperty('--pe', `${-ficha.pe}%`);
-        q.el.append(q.img);
-        mundo.append(q.el);
-        pecas.set(p.chave, q);
-        pedir(ficha.arquivo).then(img => {
-          if (!img || pecas.get(p.chave) !== q) return;
-          q.img.src = img.src;
-          q.emCena = true;
-          q.el.hidden = false;
-          situar(q, true);
-        });
-        q.info = p;
+      if (q) { q.info = p; if (q.emCena) situar(q, false); return; }
+      const ficha = cat.pecas[p.peca];
+      q = { info: p, el: novo('div', 'palco-camada'), corpo: novo('div', 'palco-peca'), ficha, desenho: null, emCena: false, pos: null, giro: 0, parada: 0 };
+      q.el.hidden = true;
+      q.corpo.style.setProperty('--largura', `${ficha.largura}%`);
+      if (ficha.movimento) q.corpo.dataset.movimento = ficha.movimento;
+      q.el.append(q.corpo);
+      mundo.append(q.el);
+      pecas.set(p.chave, q);
+      const chegar = (pe, ...nos) => {
+        q.corpo.style.setProperty('--pe', `${-pe}%`);
+        q.corpo.append(...nos);
+        q.emCena = true;
+        q.el.hidden = false;
+        pintar(q);
+        situar(q, true);
+      };
+      if (ficha.desenho) {
+        q.desenho = raiz.LabPecas ? raiz.LabPecas.criar(ficha.desenho) : null;
+        if (q.desenho) chegar(q.desenho.pe, ...q.desenho.nos);
+        else avisar(`Palco: não há desenho "${ficha.desenho}" (pecas.js). A tela segue sem ele.`);
         return;
       }
-      q.info = p;
-      if (q.emCena) situar(q, false);
+      pedir(ficha.arquivo).then(img => {
+        if (!img || pecas.get(p.chave) !== q) return;
+        const figura = imagem('palco-figura');
+        figura.src = img.src;
+        chegar(ficha.pe, figura);
+      });
     }
     const ponto = (q, qual) => lugar(q.info[qual], q.info[qual === 'de' ? 'para' : 'de'], q.ficha.largura);
-    // começo da tela: a peça parte (ou espera a resposta) no "de"; sem "de", vai ao lugar, direto se acabou de entrar
+    const mesmo = (a, b) => !!a && a.x === b.x && a.y === b.y;
+    // leva a peça; a roda gira junto, com o mesmo tempo e a mesma curva, o que a peça andou dividido pelo raio
+    function mover(q, pos, ms) {
+      const anda = ms > 0 && !reduzir();
+      const passo = q.pos ? pos.x - q.pos.x : 0;
+      q.pos = pos;
+      levar(q.el, pos, ms, DESLIZA);
+      clearTimeout(q.parada);
+      q.corpo.classList.toggle('andando', anda);
+      if (anda) q.parada = setTimeout(() => q.corpo.classList.remove('andando'), ms);
+      if (!q.desenho || !q.desenho.rodas.length) return;
+      const raio = q.desenho.raio * larguraDaPeca(q);
+      if (anda && raio > 0) q.giro += passo / 100 * medido.largura / raio * (q.info.espelhar ? -1 : 1);
+      for (const r of q.desenho.rodas) {
+        r.style.transition = anda ? `transform ${ms}ms ${DESLIZA}` : 'none';
+        r.style.transform = `rotate(${q.giro.toFixed(3)}rad)`;
+      }
+    }
+    // começo da tela: a peça parte (ou espera a resposta) no "de"; sem "de", vai ao lugar, direto se acabou de entrar.
+    // Quem já está lá, ou ainda a caminho de lá, segue como estava: passar de tela depressa não apressa o navio
     function situar(q, entrou) {
       const p = q.info;
-      q.img.style.setProperty('--lado', p.espelhar ? '-1' : '1');
+      q.corpo.style.setProperty('--lado', p.espelhar ? '-1' : '1');
       q.el.style.zIndex = String(Math.round(ponto(q, 'para').y));
-      if (!p.de) { levar(q.el, ponto(q, 'para'), entrou ? 0 : PASSO, DESLIZA); return; }
-      levar(q.el, ponto(q, 'de'), 0);
-      if (p.quando === 'inicio' || q.solta) levar(q.el, ponto(q, 'para'), p.duracao || PECA, DESLIZA);
+      const comeco = ponto(q, p.de ? 'de' : 'para');
+      if (!mesmo(q.pos, comeco)) mover(q, comeco, p.de || entrou ? 0 : PASSO);
+      if (p.de && (p.quando === 'inicio' || q.solta)) mover(q, ponto(q, 'para'), p.duracao || PECA);
     }
     function responder() {
       const meu = pedido;
@@ -243,9 +282,10 @@
           if (q.info.quando !== 'certo' || !q.info.de) continue;
           q.solta = true;   // se a imagem ainda está a caminho, a peça já entra andando
           if (!q.emCena) continue;
-          levar(q.el, ponto(q, 'para'), q.info.duracao || PECA, DESLIZA);
+          mover(q, ponto(q, 'para'), q.info.duracao || PECA);
           fim = Math.max(fim, q.info.duracao || PECA);
         }
+        descrever();   // a peça que entrou passa a ser dita
         return fim && !reduzir() ? new Promise(r => setTimeout(r, fim)) : undefined;
       });
     }
@@ -257,7 +297,9 @@
       if (atual.info.descricao) { el.setAttribute('aria-label', `Cena: ${atual.info.descricao}`); return; }
       const gente = [...atores.values()].filter(a => a.emCena).map(a => cat.personagens[a.quem].nome);
       const coisas = new Map();
-      for (const q of pecas.values()) if (q.emCena) coisas.set(q.ficha.nome, true);
+      // peça que espera a resposta certa fora do palco não é dita antes: o texto não pode entregar a resposta
+      const espera = q => q.info.quando === 'certo' && typeof q.info.de === 'string' && !q.solta;
+      for (const q of pecas.values()) if (q.emCena && !espera(q)) coisas.set(q.ficha.nome, true);
       const e = l => (l.length > 1 ? `${l.slice(0, -1).join(', ')} e ${l[l.length - 1]}` : l[0]);
       el.setAttribute('aria-label', [`Cena: ${cat.cenarios[cenario.id].nome}.`, gente.length ? `Em cena: ${e(gente)}.` : '',
         coisas.size ? `Também aparece: ${e([...coisas.keys()])}.` : ''].filter(Boolean).join(' '));
@@ -287,7 +329,7 @@
           esperas.push(posar(a, p.pose || (p.quem === quem ? poseDoMomento(p.quem, momento) : cat.personagens[p.quem].base)));
         }
         for (const q of pecas.values()) q.solta = false;
-        for (const p of info.pecas) { porPeca(p); esperas.push(pedir(cat.pecas[p.peca].arquivo)); }
+        for (const p of info.pecas) { porPeca(p); if (cat.pecas[p.peca].arquivo) esperas.push(pedir(cat.pecas[p.peca].arquivo)); }
         destacar(quem);
         descrever();
         Promise.all(esperas).then(() => { if (meu === pedido) descrever(); });

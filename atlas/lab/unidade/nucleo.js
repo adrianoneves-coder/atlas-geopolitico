@@ -387,7 +387,15 @@
       }
     });
     cada(cat.pecas, 'pecas', (p, o) => {
-      nome(p, o); arq(p.arquivo, `${o}.arquivo`, 'png'); pct(p, 'largura', o); pct(p, 'pe', o);
+      nome(p, o); pct(p, 'largura', o);
+      // ou a arte é um arquivo (com o "pe" dele), ou é desenhada por código (pecas.js, que sabe onde fica a base)
+      if ((p.arquivo == null) === (p.desenho == null)) erros.push(`${o}: tem de ter "arquivo" ou "desenho", um dos dois`);
+      if (p.arquivo != null) { arq(p.arquivo, `${o}.arquivo`, 'png'); pct(p, 'pe', o); }
+      if (p.desenho != null) {
+        if (!ehTexto(p.desenho)) erros.push(`${o}: "desenho" tem de ser o nome de um desenho de pecas.js (veio ${JSON.stringify(p.desenho)})`);
+        if (p.pe != null) erros.push(`${o}: "pe" só vale com "arquivo" (no desenho, a base vem de pecas.js)`);
+      }
+      if (p.movimento != null && !['boia', 'roda'].includes(p.movimento)) erros.push(`${o}: "movimento" é "boia" ou "roda" (veio ${JSON.stringify(p.movimento)})`);
     });
     if (cat.faltam != null && !ehLista(cat.faltam)) erros.push('faltam: tem de ser uma lista de arquivos');
     const vistos = new Set();
