@@ -53,6 +53,18 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
+### A-120 · Coleta mensal: juros de Brasil, Estados Unidos e Suécia
+- **Porte:** M · **Modelo:** Opus 5.5; revisão Sonnet 5.5
+- **Feito por:** Opus 5.5 (`dev-m`), com dois ajustes da orquestradora (Fable 5.2) depois da revisão; revisão Sonnet 5.5 (`revisor`), nenhum defeito alto ou médio, dois pontos baixos corrigidos e um registrado no PR
+- Pedido do dono em 2026-12-24: "Sim, corrige a coleta de juros". Origem: o PR 154 (dados de 23/12) deixava Brasil, Estados Unidos e Suécia sem o cartão de juros.
+- **O que faz:** a coleta do "dado mais recente" volta a trazer os três. Brasil: a meta Selic é pedida do início da vigência até a leitura, porque a série do Banco Central traz datas futuras; a taxa efetiva virou complemento opcional. Estados Unidos: o comunicado de alta ou corte ("by 1/4 percentage point to ...") passa a ser lido. Suécia: a ata é reconhecida como "Meeting held on", e sem ata vale a data do comunicado, com a observação dizendo isso. Não muda nenhum número do Atlas.
+- Conferido contra as fontes em 2026-12-24, com o cache numa pasta temporária: Brasil 13,75% (decisão de 09/12/2026), Estados Unidos 4 a 4,25% (09/12/2026), Suécia 2% (reunião de 15/12/2026); 148 valores, contra 145 da versão anterior nas mesmas respostas.
+- Depois do merge: fechar o PR 154 sem mesclar e disparar a tarefa "Atualizar dados" no GitHub, que abre um pedido de dados novo com os três países.
+- Não testado: a coleta completa e a tarefa mensal do GitHub; a Suécia sem ata na página de verdade; o perfil no navegador (a interface não mudou). Polônia segue sem juros (anti-robô do NBP) e a dívida da China falhou em 24/12 (BIS fora do ar), sem relação com esta mudança.
+- **Como testar:** `node atlas/tools/testar-recentes.mjs` e `node atlas/tools/check-data.mjs`; depois do merge, conferir os três países no pedido de dados novo.
+- **Branch:** `loop/a-120-coleta-juros`
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/159
+
 ## Prontas
 
 ## Bloqueadas
@@ -111,7 +123,6 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 ## Ideias
 
 - **Trilha do petróleo: levar às unidades 2 e 3 o que mudar na unidade 1** (2026-12-24). Depois de o dono jogar a unidade 1 refeita (A-117, A-118, A-119) e dizer se serviu: recurso visual próprio em cada tela, perguntas de número dosadas e cena reescrita nas unidades 2 e 3.
-- **Correção: a coleta mensal perdeu os juros básicos de Brasil, Estados Unidos e Suécia** (PR 154, 2026-12-23). Se o PR entrar como está, os três perfis ficam sem o cartão de juros. No Brasil o dado existe (Copom de 09/12/2026 manteve 13,75%, conferido na página do Banco Central em 2026-12-24) e a coleta o descartou na checagem contra a série SGS 432, que hoje traz datas futuras; nos Estados Unidos e na Suécia o resumo do PR aponta "faixa-alvo não confirmada no comunicado" e "ata ainda não publicada". Corrigir `atlas/tools/recentes.mjs`, rodar a coleta de novo e só então o dono mescla o PR de dados. Mexe na coleta: PR espera a aprovação do dono. Porte M.
 - **Trilha do petróleo: fotos para as unidades 2 e 3** (A-110 e A-111, 2026-12-23). A unidade 2 tem foto em três telas e a 3 em duas; faltam umas quinze em cada (tanques de petróleo, reunião da OPEP, Líbia em 2011, campo do Texas nos anos 1930, campo na Venezuela, porto chinês, refinaria no Golfo do México, areias de Alberta, fila de posto em 1973, poço de xisto, plataforma do pré-sal). Pesquisa de imagem de uso livre é tarefa do Codex (como a C-39); a ligação nas telas é um item do Claude. Baixar imagem pede a autorização do dono.
 - **Trilha do petróleo: fontes das unidades 2 e 3** (A-110 e A-111, 2026-12-23). (1) A EIA responde por 25 de 43 fatos em tela na unidade 2 e 25 de 39 na 3; a especificação pedia no máximo metade e nenhum fato vem de livro: somar fontes (ANP, OPEP, IEA, Energy Institute, livros da pasta do dono). (2) Fontes em PDF ainda sem conferência no navegador: consumo mundial de 2015 e as fichas do diesel e do petróleo bruto do Brasil. (3) Juntar as fichas de mesmo identificador quando os PRs 139 (C-50) e 141 (C-51) entrarem: o gerador para com id repetido. (4) Na lição 3 da unidade 2, a tela diz que a Arábia Saudita "não quis" cortar em 2014; a EIA diz que cortou menos que antes. (5) Discurso de diretor do banco central dos Estados Unidos e blog do Banco Mundial entram como fonte, atribuídos ao autor: o dono diz se servem.
 - **Trilha do petróleo: ligar a arte nova** (A-113 e A-114, 2026-12-23). Quando a C-52 (navios, caminhão, cais vazio, poses) e a C-53 (arte da tela inicial) chegarem: tirar os nomes da lista `faltam` de `arte/palco.json`, conferir as posições das peças nas cenas das três unidades e trocar a versão. Também ficou pedida a expressão da Lia por tela, que precisa de código.
