@@ -55,16 +55,35 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-116 · Jogo: navios e caminhões desenhados em código e cenas com movimento contínuo
-- **Porte:** M · **Modelo:** Opus 5.5 (`dev-m`); revisão Sonnet 5.5 · **Meta:** Jogo 2
-- Pedido do dono em 2026-12-23: "codex por enquanto fora, vamos precisa trabalhar aqui, inclusive gerar animaçoes". As cenas das unidades 1, 2 e 3 já pedem navios e caminhão no palco (A-114), mas a arte da C-52 não chegou e as peças não aparecem: o que se vê é o porto com os dois personagens parados. Este item desenha as peças em canvas, por código, e dá movimento contínuo ao palco. Não usa imagem gerada. Só mexe em `atlas/lab/`.
-- [ ] As peças `navio-tanque-a`, `navio-tanque-b` e `caminhao-tanque` aparecem nas cenas, desenhadas em canvas por código, em formas chapadas nas cores do porto; os dois navios se distinguem de longe pela cor do casco. Quando o arquivo de arte de uma peça chegar, basta o catálogo apontar para ele: nenhuma unidade muda.
-- [ ] Movimento contínuo: o navio chega devagar, encosta e fica balançando de leve na água; o caminhão entra rodando e para; os personagens parados têm um balanço leve de respiração. Nada disso atrasa a resposta da pessoa.
-- [ ] Com "reduzir movimento" ligado no aparelho, as peças aparecem já no lugar e nada balança.
-- [ ] Nas cenas das três unidades, as peças não cobrem os personagens, o selo "simulação" nem o botão "Fonte", em 375 px e em 1280 px; nenhuma tela mostra peça que o texto não cita.
-- [ ] O texto alternativo do palco continua dizendo o cenário, quem está em cena e as peças; o modo de revisão (A-115) continua funcionando nas cenas.
-- [ ] Sem SVG, sem dependência nova; validador das unidades, `check-data` e sintaxe passam; versão dos arquivos do laboratório trocada; `LEIAME.md` do tocador e da arte atualizados.
-- **Como testar:** `lab/unidade/?u=petroleo-u1-fable&parte=cena-A` no celular: os navios e o caminhão aparecem e se movem.
+### A-117 · Unidade 1: um recurso visual próprio em cada tela de lição
+- **Porte:** G · **Modelo:** Fable 5.2 (`dev-m` com o modelo trocado); revisão Opus 5.5 · **Meta:** Jogo 2
+- Retorno do dono em 2026-12-24, pelo modo de revisão (14 anotações da unidade 1): "repetindo imagem so da mapa, ruim demais", "precisamos de mais recursos visuais, coisas variadas que remetem o petroleo", "sem efeitos, sem nada legal passando". Das 29 telas de lição da unidade 1, 19 mostram só o mapa. O Codex está fora do fluxo, então o recurso novo é desenho animado em canvas, feito por código ("vinheta"), além das fotos e gráficos que já existem. Só mexe em `atlas/lab/`.
+- [ ] O tocador aceita, na tela de lição, uma vinheta no lugar do mapa: um desenho animado em canvas, escolhido de um catálogo (por exemplo: barril, torre de refinaria com os derivados saindo, lampião e torre de madeira de 1859, bomba de poço, navio-tanque, bomba de posto, avião, petróleo leve e pesado escorrendo). Formas chapadas, na paleta do jogo; nítido em tela de alta densidade.
+- [ ] Nas quatro partes de lição da unidade 1, nenhuma tela fica só com o mapa de fundo sem motivo: o mapa fica onde a pergunta é sobre lugar ou rota; as outras ganham vinheta, foto ou gráfico. Duas telas seguidas não repetem o mesmo recurso.
+- [ ] A tela de 1859 (lição 2, tela 1) e a que segue mostram a época: lampião a querosene e torre de madeira.
+- [ ] A vinheta não entrega a resposta da pergunta e tem texto alternativo; com "reduzir movimento" fica parada.
+- [ ] Nenhum texto de pergunta muda neste item (isso é a A-119); fontes e fatos continuam os mesmos.
+- [ ] Sem SVG, sem dependência nova, sem imagem gerada; validador, `check-data` e sintaxe passam; versão trocada; `LEIAME.md` atualizado; funciona em 375 px e 1280 px, sem erro no console.
+- **Como testar:** jogar as lições 1 a 3 e "E no Brasil?" da unidade 1 no celular.
+
+### A-118 · Tocador: abertura da parte mais limpa
+- **Porte:** M · **Modelo:** Opus 5.5 (`dev-m`); revisão Sonnet 5.5 · **Meta:** Jogo 2 · **Depende de:** A-117 na `main`
+- Retorno do dono em 2026-12-24, na abertura da lição 1 da unidade 1: "N gostei dessa primeira tela, acho que ficou poluida, sem um desgin bonito". Hoje a abertura empilha o mapa-múndi, a pergunta da unidade, um cartão com o tipo da parte e o que vamos investigar, a fala do Rumo e o botão.
+- [ ] A abertura mostra uma coisa principal por vez: o título da parte e uma ilustração do assunto (vinheta da A-117 ou foto), com a pergunta da unidade em segundo plano e uma só fala curta. Sem o mapa-múndi vazio.
+- [ ] Vale para lição, "E no Brasil?" e cena, nas três unidades, sem mudar nenhum texto das unidades.
+- [ ] Cabe sem rolagem em 375 × 667; funciona em 1280 px; leitor de tela lê título, pergunta e fala nessa ordem.
+- [ ] Validador, `check-data` e sintaxe passam; versão trocada; `LEIAME.md` atualizado.
+- **Como testar:** abrir qualquer lição da unidade 1 pela trilha, no celular.
+
+### A-119 · Unidade 1: perguntas de número dosadas e cena reescrita
+- **Porte:** M · **Modelo:** Fable 5.2 (o dono decidiu em 2026-12-21: "Fable escreve"); revisão Opus 5.5 · **Meta:** Jogo 2 · **Depende de:** A-118 na `main`
+- Retorno do dono em 2026-12-24. Marcou como pergunta ruim "Para cada barril comprado, vendeu quantos?" (lição 3, tela 4) e "Quanto de derivados as refinarias fizeram?" ("E no Brasil?", tela 1), e explicou: "n acho perguntas de chutar numero ruim, mas devemos dosar, pergunta de quantas barris sao produzidos repetidamente, acho ruim ainda mais que vc faz a mesma pergunta para os eua... por exemplo perguntamos quanto a gente importou da arabia, teve outra que perguntamos quanto exportamos pra china, essas perguntas ficaram boa". Gostou de "de que país comprou mais?" (lição 3, tela 2). Sobre a cena: "n gostei das cenas, recursos visuais pobres, roteiro ruim... Mas a ideia boa, execucao n foi legal".
+- [ ] As duas perguntas marcadas são reescritas; na unidade inteira, o molde "quantos barris" não se repete em telas próximas e a mesma pergunta não é refeita trocando o país. No máximo uma pergunta de número a cada três telas.
+- [ ] As perguntas novas seguem as regras de 2026-12-19: respondível com o que a pessoa já viu, palavra nova só depois de apresentada, cartão e pergunta falam da mesma coisa. Todo fato novo leva fonte e ano; nenhum dado inventado.
+- [ ] A cena é reescrita: uma situação só, com começo, problema e desfecho, em que cada tela muda algo no cais (um navio chega, encosta, sai; caminhões entram), usando as peças da A-116. Menos fala, mais decisão.
+- [ ] A cadeia de causa da unidade continua a mesma e a pergunta da unidade é respondida no fim.
+- [ ] Validador, `check-data` e sintaxe passam; versão trocada; funciona em 375 px e 1280 px.
+- **Como testar:** jogar a unidade 1 inteira no celular, com o modo de revisão ligado.
 
 ## Bloqueadas
 
@@ -121,6 +140,8 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 ## Ideias
 
+- **Trilha do petróleo: levar às unidades 2 e 3 o que mudar na unidade 1** (2026-12-24). Depois de o dono jogar a unidade 1 refeita (A-117, A-118, A-119) e dizer se serviu: recurso visual próprio em cada tela, perguntas de número dosadas e cena reescrita nas unidades 2 e 3.
+- **Correção: a coleta mensal perdeu os juros básicos de Brasil, Estados Unidos e Suécia** (PR 154, 2026-12-23). Se o PR entrar como está, os três perfis ficam sem o cartão de juros. No Brasil o dado existe (Copom de 09/12/2026 manteve 13,75%, conferido na página do Banco Central em 2026-12-24) e a coleta o descartou na checagem contra a série SGS 432, que hoje traz datas futuras; nos Estados Unidos e na Suécia o resumo do PR aponta "faixa-alvo não confirmada no comunicado" e "ata ainda não publicada". Corrigir `atlas/tools/recentes.mjs`, rodar a coleta de novo e só então o dono mescla o PR de dados. Mexe na coleta: PR espera a aprovação do dono. Porte M.
 - **Trilha do petróleo: fotos para as unidades 2 e 3** (A-110 e A-111, 2026-12-23). A unidade 2 tem foto em três telas e a 3 em duas; faltam umas quinze em cada (tanques de petróleo, reunião da OPEP, Líbia em 2011, campo do Texas nos anos 1930, campo na Venezuela, porto chinês, refinaria no Golfo do México, areias de Alberta, fila de posto em 1973, poço de xisto, plataforma do pré-sal). Pesquisa de imagem de uso livre é tarefa do Codex (como a C-39); a ligação nas telas é um item do Claude. Baixar imagem pede a autorização do dono.
 - **Trilha do petróleo: fontes das unidades 2 e 3** (A-110 e A-111, 2026-12-23). (1) A EIA responde por 25 de 43 fatos em tela na unidade 2 e 25 de 39 na 3; a especificação pedia no máximo metade e nenhum fato vem de livro: somar fontes (ANP, OPEP, IEA, Energy Institute, livros da pasta do dono). (2) Fontes em PDF ainda sem conferência no navegador: consumo mundial de 2015 e as fichas do diesel e do petróleo bruto do Brasil. (3) Juntar as fichas de mesmo identificador quando os PRs 139 (C-50) e 141 (C-51) entrarem: o gerador para com id repetido. (4) Na lição 3 da unidade 2, a tela diz que a Arábia Saudita "não quis" cortar em 2014; a EIA diz que cortou menos que antes. (5) Discurso de diretor do banco central dos Estados Unidos e blog do Banco Mundial entram como fonte, atribuídos ao autor: o dono diz se servem.
 - **Trilha do petróleo: ligar a arte nova** (A-113 e A-114, 2026-12-23). Quando a C-52 (navios, caminhão, cais vazio, poses) e a C-53 (arte da tela inicial) chegarem: tirar os nomes da lista `faltam` de `arte/palco.json`, conferir as posições das peças nas cenas das três unidades e trocar a versão. Também ficou pedida a expressão da Lia por tela, que precisa de código.
@@ -207,6 +228,23 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-116 · Jogo: navios e caminhões desenhados em código e cenas com movimento contínuo
+- **Porte:** M · **Modelo:** Opus 5.5 (`dev-m`); revisão Sonnet 5.5 · **Meta:** Jogo 2
+- **Feito por:** Opus (`dev-m`); revisão Sonnet (`revisor` com o modelo trocado), um defeito e um ponto menor corrigidos pela orquestradora; conferência no navegador pela Fable 5.2 (orquestradora). PR 155 mesclado em 2026-12-24 (só mexe em `atlas/lab/`).
+- Pedido do dono em 2026-12-23: "codex por enquanto fora, vamos precisa trabalhar aqui, inclusive gerar animaçoes". As cenas das unidades 1, 2 e 3 pediam navios e caminhão no palco (A-114), mas a arte da C-52 não chegou e as peças não apareciam.
+- [x] As peças `navio-tanque-a`, `navio-tanque-b` e `caminhao-tanque` aparecem nas cenas, desenhadas em canvas por código; os dois navios se distinguem pela cor do casco (vermelho e azul). Quando o arquivo de arte chegar, o catálogo troca `desenho` por `arquivo` e nenhuma unidade muda.
+- [x] Movimento contínuo: o navio chega, encosta e balança; o caminhão entra rodando e para; os personagens respiram. O tempo e a ordem das telas não mudaram.
+- [x] Com "reduzir movimento", as peças aparecem já no lugar e nada balança (conferido pelo implementador num Chrome sem janela).
+- [x] As peças não cobrem os personagens, o selo "simulação" nem o botão "Fonte", em 375 px e em 1280 px. O critério dizia "nenhuma tela mostra peça que o texto não cita"; valeu a leitura "que a cena não cita": peça citada numa tela continua em cena nas seguintes. Nenhum texto das unidades mudou.
+- [x] O texto alternativo diz o cenário, quem está em cena e as peças, sem anunciar antes da resposta a peça que só entra com o acerto; o modo de revisão continua funcionando nas cenas.
+- [x] Sem SVG, sem dependência nova; validador das unidades, `check-data` e sintaxe passam; versão `2026-12-23h`; `LEIAME.md` do tocador e da arte atualizados.
+- Entregue: `pecas.js` (desenho das três peças em canvas), campos `desenho` e `movimento` no catálogo `arte/palco.json`, campo `espelhar` nas peças das unidades, posições dos navios e caminhões ajustadas nas três cenas.
+- Conferido pela orquestradora: cena da unidade 1 inteira em 375 px, com um erro de propósito e a volta no fim; cenas das unidades 2 e 3 inteiras em 375 px por script (texto alternativo antes e depois de cada resposta, peças fora do selo e do botão "Fonte"); cena da unidade 1 em 1280 px; console sem erro.
+- Em aberto: o cenário `cais-vazio` não existe e cai no porto, que tem um navio pintado ao fundo (o navio vermelho aparece na frente dele); poses novas dos personagens e cenários novos dependem de imagem gerada (C-52, parada). O dono disse em 2026-12-24 que não gostou das cenas ("recursos visuais pobres, roteiro ruim... Mas a ideia boa"): o roteiro é a A-119.
+- Não testado: celular de verdade e Samsung Internet com tema escuro; a suavidade do movimento a olho (só quadros parados e posições); leitor de tela real.
+- **Como testar:** `lab/unidade/?u=petroleo-u1-fable&parte=cena-A` no celular: os navios e o caminhão aparecem e se movem.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/155
 
 ### A-115 · Jogo: modo de revisão, para anotar o retorno em cada tela
 - **Porte:** M · **Modelo:** Opus 5.5; revisão Sonnet 5.5 · **Meta:** Jogo 2
