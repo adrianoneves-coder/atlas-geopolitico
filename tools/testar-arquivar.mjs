@@ -17,6 +17,12 @@ assert.deepEqual(s.movidos, ['A-3']);
 assert.ok(s.historico.indexOf('A-3') < s.historico.indexOf('A-2'));
 assert.equal(s.backlog.split(AVISO).length, 2);
 
+// o mesmo com o item novo acima do aviso, que não pode ir junto para o histórico
+const c = arquivar(r.backlog.replace('## Feito\n', '## Feito\n\n### A-4 · Quatro\n- d\n'), r.historico);
+assert.deepEqual(c.movidos, ['A-4']);
+assert.ok(!c.historico.includes(AVISO) && c.historico.includes('### A-4 · Quatro\n- d\n\n### A-2'));
+assert.equal(c.backlog.split(AVISO).length, 2);
+
 // id repetido para tudo; seção que falta também
 assert.throws(() => arquivar(B, r.historico), /id repetido: A-2, A-1/);
 assert.throws(() => arquivar('# sem seção\n', ''), /sem a seção/);

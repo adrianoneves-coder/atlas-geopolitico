@@ -21,9 +21,10 @@ export function arquivar(backlog, historico) {
   const corpo = ini.index + ini[0].length;
   const resto = b.slice(corpo).search(/^## /m);
   const fim = resto < 0 ? b.length : corpo + resto;
-  const secao = b.slice(corpo, fim), k = secao.search(/^### /m);
+  // o aviso sai da seção inteira: o item novo costuma entrar logo abaixo do título, acima dele
+  const secao = b.slice(corpo, fim).split('\n').filter(l => l.trim() !== AVISO).join('\n'), k = secao.search(/^### /m);
   if (k < 0) return { backlog, historico, movidos: [] };
-  const solto = secao.slice(0, k).replace(AVISO, '').trim();   // texto entre o título e o primeiro item fica no backlog
+  const solto = secao.slice(0, k).trim();   // texto entre o título e o primeiro item fica no backlog
   const itens = secao.slice(k).trim(), movidos = ids(itens);
   const jaTem = new Set(ids(h));
   const repetidos = movidos.filter((id, i) => jaTem.has(id) || movidos.indexOf(id) !== i);

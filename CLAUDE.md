@@ -47,7 +47,7 @@ Protótipo estático: sem backend, sem build, sem framework, sem dependências i
 - No jogo, o que for simulação leva o selo "simulação" e mostra as premissas.
 - `node atlas/tools/build-data.mjs` regenera `data.js` usando o cache. `--refresh` baixa tudo de novo: é lento, só quando a tarefa pedir.
 - Campo novo em `data.js` entra por `build-data.mjs`, com a fonte registrada em `meta.fontes`.
-- Atualização mensal: `atualizar-dados.yml` roda todo dia 23 e abre um PR da branch `dados/AAAA-MM-DD`. A orquestradora revisa por amostragem (números contra as fontes e o Atlas no navegador) e lê a lista do que **ficou sem dado**. Só o dono mescla esse PR.
+- Atualização mensal: `atualizar-dados.yml` roda todo dia 23 e abre um PR da branch `dados/AAAA-MM-DD`. A orquestradora revisa por amostragem (números contra as fontes e o Atlas no navegador, 1280 px e 375 px) e lê a lista do que **ficou sem dado**. Só o dono mescla esse PR.
 
 ## Convenções
 
@@ -75,11 +75,11 @@ Protótipo estático: sem backend, sem build, sem framework, sem dependências i
 - Nunca: deploy fora do Pages automático, apagar arquivo do usuário, instalar dependência, criar conta, gastar dinheiro, publicar conteúdo em outro lugar, mudar configuração do repositório ou da conta no GitHub.
 - Decisão de produto ambígua não se adivinha: marcar o item como "Bloqueada: <pergunta>" e seguir para o próximo.
 - Ideia que surgir no caminho vai para "Ideias" no backlog. Não se implementa por conta própria.
-- Só uma sessão, a orquestradora, escreve no `BACKLOG.md`, no `HISTORICO.md` e na Central. As outras entregam o PR e o relato.
+- Só uma sessão, a orquestradora, registra no `BACKLOG.md`, no `HISTORICO.md` e no painel. As outras entregam o PR e o relato, salvo quando o pedido que iniciou a sessão disser o contrário. O aviso próprio na faixa "Agora" cada sessão grava o seu.
 
 ## Aprovação pelo usuário
 
-- "aprova A-03": `gh pr merge <número> --merge --delete-branch --subject "Merge A-03: <nome>"`, depois `git pull` na `main`, mover o item para "Feito", rodar `node tools/arquivar-feitos.mjs` e `git push`.
+- "aprova A-03": `gh pr merge <número> --merge --delete-branch --subject "Merge A-03: <nome>"`, depois `git pull` na `main`, mover o item para "Feito", rodar `node tools/arquivar-feitos.mjs`, fazer um commit com o `BACKLOG.md` **e** o `HISTORICO.md` juntos e `git push`.
 - PR que o usuário mesclou pelo app do GitHub conta como aprovado: no começo de cada volta, conferir `gh pr list --state merged`, dar `git pull` e mover para "Feito" os itens que ainda estiverem em "Aguardando validação".
 - "rejeita A-03: <motivo>": anotar o motivo no item e corrigir na mesma branch, ou descartar a branch se ele pedir.
 - "pausa" / "continua": parar ou retomar o loop.

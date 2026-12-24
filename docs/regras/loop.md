@@ -15,7 +15,7 @@ O loop trabalha para a meta atual, escrita no topo do `BACKLOG.md`. Os itens da 
 5. Revisar com outro modelo e corrigir o que a revisão achar.
 6. Verificar (ver "Pronto significa", no `CLAUDE.md`).
 7. Fazer commit na branch, enviar a branch (`git push -u origin loop/<id>-<slug>`) e abrir o pull request para a `main` (ver "Pull request").
-8. Voltar para a `main` e mover o item para "Aguardando validação", com a branch, o link do PR, um resumo de uma linha, como testar e quem fez. Commit só do `BACKLOG.md`, seguido de `git push`. PR que só mexe em `atlas/lab/` segue a exceção de "Limites", no `CLAUDE.md`: mesclado, o item vai direto para "Feito". Item em "Feito" sai do backlog com `node tools/arquivar-feitos.mjs`, que o leva para o `HISTORICO.md`.
+8. Voltar para a `main` e mover o item para "Aguardando validação", com a branch, o link do PR, um resumo de uma linha, como testar e quem fez. Commit só do `BACKLOG.md`, seguido de `git push`. PR que só mexe em `atlas/lab/` segue a exceção de "Limites", no `CLAUDE.md`: mesclado, o item vai direto para "Feito". Item em "Feito" sai do backlog com `node tools/arquivar-feitos.mjs`, que o leva para o `HISTORICO.md`; nesse caso o commit leva os dois arquivos juntos, senão o item some da `main`.
 9. Atualizar a Central de Projetos (ver `docs/regras/painel.md`).
 10. Mandar uma notificação curta dizendo o que está pronto para validar.
 
@@ -41,7 +41,7 @@ Quem implementa e quem revisa depende do porte anotado no item do backlog:
 - O `revisor` roda em Opus por padrão, o que serve aos portes P (Sonnet implementa) e G (Fable implementa). No porte M ele é chamado com o modelo trocado para Sonnet, porque quem implementou foi o Opus e a revisão tem de ser de outro modelo.
 - No porte G, o `dev-m` é chamado com o modelo trocado para Fable 5.2.
 - Os agentes ficam em `.claude/agents/`. Se um deles não estiver disponível na sessão, usar a ferramenta de agentes com o modelo da tabela e o mesmo pedido.
-- O pedido para quem implementa leva: o texto do item, os critérios de aceite, os arquivos envolvidos e as convenções deste arquivo. Quem implementa não faz commit, não troca de branch e não mexe no `BACKLOG.md`.
+- O pedido para quem implementa leva: o texto do item, os critérios de aceite, os arquivos envolvidos e as convenções do `CLAUDE.md`. Quem implementa não faz commit, não troca de branch e não mexe no `BACKLOG.md`.
 - Quem revisa recebe o diff e os critérios, não a conclusão de quem implementou.
 - Se a implementação falhar na verificação duas vezes, a tarefa sobe um nível (P vira M, M vira G) e o item registra os dois modelos.
 - Todo item novo do backlog nasce com `- **Porte:** X · **Modelo:** Y`. Item entregue registra `- **Feito por:**`.

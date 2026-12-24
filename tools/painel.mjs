@@ -187,7 +187,7 @@ const limpa = s => (s || '').replace(/`/g, '').replace(/\s+/g, ' ').trim();
 const semMarca = s => limpa((s || '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*/g, ''));
 const corta = (s, n) => s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…';
 
-/* Corpo de um pull request -> o que o cartão de aprovação mostra. As seções são as que o CLAUDE.md e o AGENTS.md
+/* Corpo de um pull request -> o que o cartão de aprovação mostra. As seções são as que docs/regras/loop.md e o AGENTS.md
    pedem ("## O que faz", "## Como testar", "## Não testado", "## Quem fez"); a linha "**O que muda:**" abre o corpo.
    O que não existir no corpo volta como null. */
 function lerCorpo(corpo) {
