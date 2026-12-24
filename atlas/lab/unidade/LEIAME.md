@@ -19,13 +19,30 @@ Unidades de hoje: `ormuz-amostra` (a amostra antiga), `ormuz-fotos` (sete telas 
 
 - `disciplina`: `geografia`, `história` ou `economia`. O `id` da lição não começa com "cena".
 - A cena toca como "abertura A + `cena.telas`" e "abertura B + `cena.telas`". Abertura vazia não aparece na lista.
-- `objetivo` (opcional, na lição e na cena, até 90 caracteres): o que a parte investiga, em uma frase. Aparece na tela de abertura da parte.
+- `objetivo` (opcional, na lição e na cena, até 90 caracteres): o que a parte investiga, em uma frase. É a fala da tela de abertura, menos na primeira parte da unidade (abaixo).
+- `abertura` (opcional, na lição e na cena; na cena vale para todas as aberturas, A e B): a ilustração da tela de abertura da parte (abaixo). Não confundir com `unidade.abertura` (a fala e o mapa da unidade) nem com `cena.aberturas` (as telas).
 
 ## A tela de abertura de cada parte
 
-Toda parte (lição, `cena-A`, `cena-B`, `cena`) começa por uma tela de abertura, antes da primeira tela: a pergunta da unidade (`unidade.pergunta`) como título, o nome da parte e o `objetivo` (se houver), a fala do Rumo em `unidade.abertura.fala` (se houver, até 140 caracteres), o mapa de `unidade.abertura.mapa` e o botão "Começar". Sem `abertura.mapa` (ou sem campos de máquina nele), o mapa mostra o mundo.
+Toda parte (lição, `cena-A`, `cena-B`, `cena`) começa por uma tela de abertura, antes da primeira tela. De cima para baixo: a ilustração, o tipo da parte em letra pequena, o título da parte (grande), a pergunta da unidade (`unidade.pergunta`, em segundo plano), uma fala só do Rumo e o botão "Começar". O leitor de tela lê na mesma ordem: título, pergunta e fala; o foco começa no título, e a ilustração leva o texto alternativo dela.
 
-`unidade.abertura` é opcional, e tudo dentro dela também: sem ela e sem `objetivo`, a abertura mostra só a pergunta e o nome da parte. A abertura não conta na barra de progresso nem no placar, não volta na revisão do fim e não toca som. O mapa da abertura usa os campos de máquina de sempre (`foco`, `caixa`, `marcar`, `acender`, `fechado`, `rota`, `numero`, `nomes`); `alvo`, `candidatos`, `estados` e `depois` não são usados ali.
+**A ilustração** é o campo `abertura` da parte, com um dos dois:
+
+```json
+"abertura": { "vinheta": { "nome": "cavalo-de-pau" } }
+"abertura": { "palco": { "cenario": "porto", "personagens": [{ "quem": "lia" }, { "quem": "rumo" }] } }
+```
+
+- `vinheta`: uma do catálogo (abaixo, "A vinheta da tela"), com os mesmos parâmetros. Fica sempre no estado de antes da resposta.
+- `palco`: só na cena, no formato de "O palco de arte da cena". `"quando": "certo"` não vale (não há resposta). Ao tocar "Começar" o palco sai, e os personagens entram na primeira tela como sempre. Se o cenário não abrir, a abertura segue sem ilustração.
+
+Ao escolher: ligada ao assunto da parte, sem entregar a resposta de nenhuma pergunta dela, sem parâmetro que afirme número ou fato que a parte não diz, e de preferência diferente da primeira tela da parte (o validador avisa se for a mesma vinheta) e das outras partes da unidade.
+
+**A fala**: na primeira parte da unidade, `unidade.abertura.fala` (até 140 caracteres), que apresenta a unidade; nas outras, o `objetivo` da parte, com o rótulo "O que vamos investigar". Se faltar uma, vale a outra; sem as duas, não há fala.
+
+**Sem ilustração** (unidades antigas, ou campo com erro), aparece o mapa de `unidade.abertura.mapa`; sem campos de máquina nele, uma faixa lisa, nunca o mapa-múndi vazio. `unidade.abertura` é opcional, e tudo dentro dela também. O mapa da abertura usa os campos de máquina de sempre (`foco`, `caixa`, `marcar`, `acender`, `fechado`, `rota`, `numero`, `nomes`); `alvo`, `candidatos`, `estados` e `depois` não são usados ali.
+
+A ilustração ocupa até metade da altura da tela e cede altura quando o texto não cabe. A abertura não conta na barra de progresso nem no placar, não volta na revisão do fim e não toca som.
 
 ## A tela
 
@@ -254,7 +271,7 @@ O validador confere `grafico`: os tipos e os limites acima, a fonte com nome, an
 
 **A ordem das saídas da torre.** A torre mostra a gasolina saindo no alto e o querosene e o diesel no meio, na mesma altura, sem um acima do outro. Vem de duas páginas da EIA (agência de energia dos Estados Unidos), lidas em 2026-12-24: [Refining crude oil: the refining process](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php), que põe as frações mais leves, gasolina entre elas, no topo da torre de destilação, e os líquidos de peso médio, querosene e destilados entre eles, no meio; e [Today in Energy, nota 6970](https://www.eia.gov/todayinenergy/detail.php?id=6970), que lista querosene de aviação, querosene e destilados (diesel entre eles) juntos, como produtos da faixa do meio. Nenhuma das duas dá ordem entre querosene e diesel, e o desenho não dá. Por isso o primeiro texto de `rotulos` tem de ser o de um derivado da faixa de cima, e os outros dois, da faixa do meio: derivado de outra faixa não cabe nesta vinheta sem mudar o desenho, e a faixa dele precisa de fonte.
 
-**Onde vale.** Em `escolha`, `aconteceu`, `ordenar` e `palpite`, na lição ou na cena. Em `tocar-no-mapa`, `comparar` e `animacao` (a tela é do mapa), em `fala`, em `conclusao` (o painel dela muda de tamanho depois da resposta, e o palco da vinheta cederia altura pela medida errada), com `palco` e com gráfico `"antes"`: erro no validador. Com `imagem` ou com gráfico `"depois"`, a foto e o gráfico cobrem a vinheta como cobrem o mapa, e o botão de volta diz "Ver o desenho"; coberta, a vinheta fica parada, e o que acontece uma vez só (o barril enchendo) espera ela aparecer. Com `vinheta`, o campo `mapa` pode sair (se ficar, o validador avisa que ele não aparece). Duas telas seguidas não devem repetir a mesma vinheta (o validador avisa).
+**Onde vale.** Em `escolha`, `aconteceu`, `ordenar` e `palpite`, na lição ou na cena, e na abertura da parte (acima, "A tela de abertura de cada parte"). Em `tocar-no-mapa`, `comparar` e `animacao` (a tela é do mapa), em `fala`, em `conclusao` (o painel dela muda de tamanho depois da resposta, e o palco da vinheta cederia altura pela medida errada), com `palco` e com gráfico `"antes"`: erro no validador. Com `imagem` ou com gráfico `"depois"`, a foto e o gráfico cobrem a vinheta como cobrem o mapa, e o botão de volta diz "Ver o desenho"; coberta, a vinheta fica parada, e o que acontece uma vez só (o barril enchendo) espera ela aparecer. Com `vinheta`, o campo `mapa` pode sair (se ficar, o validador avisa que ele não aparece). Duas telas seguidas não devem repetir a mesma vinheta (o validador avisa).
 
 **Altura.** Tela com vinheta usa o palco alto e cede até 170 px quando o conteúdo não cabe (o desenho encolhe inteiro); se a tela também tem gráfico, vale o piso de 240 px dele. Depois da resposta, se a explicação não couber, o palco cede de novo (o desenho só muda de tamanho); com o mapa isso não acontece, para ele não pular.
 
@@ -293,7 +310,7 @@ Sem `foco` nem `caixa`, o tocador enquadra tudo o que a tela cita (pontos de des
 
 **Nomes e `tocar-no-mapa`.** Os candidatos ficam sem nome até a resposta: um candidato em `nomes` (em qualquer camada da tela) é erro no validador, e o tocador o tira de `nomes` mesmo assim. A pergunta não deve usar um nome que o mapa ainda não mostrou.
 
-**Altura do mapa.** Nas telas respondidas no painel (`escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`) e na abertura da parte, o mapa fica mais baixo, para as opções caberem no celular sem rolar; nas outras, mais alto. Se mesmo assim o conteúdo da tela não couber no painel, o mapa cede a altura que falta (até o mínimo de 120 px) antes da resposta; depois da resposta ele não muda mais, para não pular. O enquadramento (e a colocação dos rótulos) se refaz quando a altura muda. O selo "simulação" e o botão "Fonte" ficam no canto de baixo do mapa; no `comparar`, os dois botões de estado ficam no alto do mapa.
+**Altura do mapa.** Nas telas respondidas no painel (`escolha`, `aconteceu`, `palpite`, `ordenar`, `conclusao`) e no mapa da abertura da parte, o mapa fica mais baixo, para as opções caberem no celular sem rolar; nas outras, mais alto. Se mesmo assim o conteúdo da tela não couber no painel, o mapa cede a altura que falta (até o mínimo de 120 px) antes da resposta; depois da resposta ele não muda mais, para não pular. O enquadramento (e a colocação dos rótulos) se refaz quando a altura muda. O selo "simulação" e o botão "Fonte" ficam no canto de baixo do mapa; no `comparar`, os dois botões de estado ficam no alto do mapa.
 
 ## Como o mapa é desenhado
 
@@ -377,6 +394,6 @@ O tocador informa a tela aberta com `LabRevisao.contexto({...})`, no formato de 
 
 ## Versão dos arquivos
 
-Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) e a trilha (`trilha/index.html`) estão em `?v=2026-12-24a`, sempre a mesma nas duas, e as páginas de `animacoes/` em `?v=2026-12-18b`.
+Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) e a trilha (`trilha/index.html`) estão em `?v=2026-12-24b`, sempre a mesma nas duas, e as páginas de `animacoes/` em `?v=2026-12-18b`.
 
-O valor é a data do dia com uma letra (`2026-12-24a`). O tocador e a trilha leem o `v` do endereço do próprio script e o repetem ao buscar os arquivos de dados (`unidades/<id>.json`, `fatos.json`, `lugares.json`, `img/creditos.json`, `arte/palco.json` e `trilha.json`). Por isso **mudança só de conteúdo também pede versão nova**: sem ela, o celular pode mostrar o texto velho. Basta trocar nas duas páginas; não há versão escrita dentro do JavaScript.
+O valor é a data do dia com uma letra (`2026-12-24b`). O tocador e a trilha leem o `v` do endereço do próprio script e o repetem ao buscar os arquivos de dados (`unidades/<id>.json`, `fatos.json`, `lugares.json`, `img/creditos.json`, `arte/palco.json` e `trilha.json`). Por isso **mudança só de conteúdo também pede versão nova**: sem ela, o celular pode mostrar o texto velho. Basta trocar nas duas páginas; não há versão escrita dentro do JavaScript.

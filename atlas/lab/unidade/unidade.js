@@ -3,16 +3,16 @@
  *
  * Lê uma unidade de unidades/<id>.json (formato em LEIAME.md), os fatos de fatos.json, as posições de lugares.json e
  * o contorno dos países (o leve, de atlas/vendor/; o detalhado, de atlas/lab/vendor/, chega depois da primeira tela),
- * e toca a unidade: tela inicial com a pergunta e as partes; cada parte começa por uma tela de abertura (a pergunta,
- * o nome e o objetivo da parte, fora do progresso e do placar) e segue tela por tela, com o erro voltando no fim; o
+ * e toca a unidade: tela inicial com a pergunta e as partes; cada parte começa por uma tela de abertura (uma
+ * ilustração, o nome da parte, a pergunta da unidade e uma fala, fora do progresso e do placar) e segue tela por tela, com o erro voltando no fim; o
  * fim de cada parte traz o resumo.
  *
  * Endereço: ?u=<id da unidade> (sem u, a amostra) e &parte=l1 | cena-A | cena-B | cena para abrir direto numa parte.
  * Ao terminar uma parte, guarda o resultado no aparelho (../trilha/progresso.js). Com &de=trilha (quem veio da trilha,
  * atlas/lab/trilha/), sair e terminar levam de volta à trilha; sem isso, à tela inicial da unidade.
  *
- * Altura do mapa: telas que se respondem no painel (escolha, aconteceu, palpite, ordenar, conclusão) e a abertura deixam o mapa mais baixo
- * (.app[data-mapa="baixo"], no CSS); as outras, mais alto. O mapa se reenquadra quando a altura muda.
+ * Altura do mapa: telas que se respondem no painel (escolha, aconteceu, palpite, ordenar, conclusão) deixam o mapa mais baixo
+ * (.app[data-mapa="baixo"], no CSS); as outras, mais alto; a ilustração da abertura, mais alto ainda ("abertura"). O mapa se reenquadra quando a altura muda.
  *
  * Fotos: tela com "imagem" (id de img/creditos.json) mostra a foto num canvas por cima do mapa, com legenda e crédito;
  * "antes" cobre o mapa até a resposta, "depois" entra quando a pessoa pede, depois dela (ver "fotos", abaixo, e
@@ -111,7 +111,7 @@
     if (!ehObjeto(u) || !ehObjeto(u.unidade)) { erroDeCarga(`O arquivo da unidade "${uId}" não está no formato esperado (falta o bloco "unidade").`); return; }
     unidade = u;
     // o catálogo do palco só é buscado quando a cena usa o palco; sem ele, a cena toca com o mapa
-    const usaPalco = N.partes(u).some(p => p.tipo === 'cena' && p.telas.some(t => ehObjeto(t) && t.palco != null));
+    const usaPalco = N.partes(u).some(p => p.tipo === 'cena' && [p.abertura, ...p.telas].some(t => ehObjeto(t) && t.palco != null));
     const catalogo = usaPalco && window.LabPalco ? await pedir('arte/palco.json').catch(() => null) : null;
     dados = {
       palco: catalogo,
@@ -339,51 +339,71 @@
     aberturaDaParte();
   }
 
-  // a abertura da parte: a pergunta da unidade, o nome e o objetivo da parte, a fala do Rumo e o mapa da abertura.
+  // a abertura da parte: a ilustração dela no palco ("abertura" da parte: uma vinheta, sempre no estado de antes, ou o
+  // palco de arte da cena), o nome da parte, a pergunta da unidade e uma fala só do Rumo. Sem ilustração, o mapa de
+  // "unidade.abertura.mapa"; sem ele também, um fundo liso.
   // Não está na fila da sessão: não conta no progresso nem no placar, não volta na revisão e não toca som.
   function aberturaDaParte() {
     const minha = ++geracao;
-    naRevisao('abertura', { trecho: parte.objetivo });
+    const { fala, objetivo } = falaDaAbertura();
+    naRevisao('abertura', { trecho: fala });
     progresso(0);
     limparPainel();
-    mapa.tirarPontos();
-    limparMapaExtras();
-    alturaDoMapa('baixo');
+    mapaNeutro();   // por baixo da ilustração, o mundo: é dele que a câmera parte para a primeira tela
+    descreverMapa('');
     const ab = ehObjeto(unidade.unidade.abertura) ? unidade.unidade.abertura : {};
-    const m = ehObjeto(ab.mapa) ? ab.mapa : null;
+    const m = ehObjeto(ab.mapa) && N.temCamposDeMaquina(ab.mapa) ? ab.mapa : null;
     ui = { tela: { tipo: 'abertura', mapa: m || {} }, geracao: minha, respondida: false, resposta: null, personagem: null, revisao: false };
-    if (m && N.temCamposDeMaquina(m)) mapaDaTela(ui.tela);
-    else mapaNeutro();
+    const arte = N.aberturaDaParte(parte, dados);
+    ui.palco = arte && camadaPalco ? arte.palco : null;
+    ui.vinheta = arte && camadaVinheta ? arte.vinheta : null;
+    const semArte = () => {
+      alturaDoMapa(m ? 'baixo' : 'liso');
+      if (m) mapaDaTela(ui.tela);
+    };
+    if (ui.palco || ui.vinheta) {
+      alturaDoMapa('abertura');
+      if (ui.palco) mostrarPalco({ quem: 'rumo' }, 'neutro', () => { semArte(); encaixar(); });
+      else mostrarVinheta();
+    } else semArte();
 
     const c = $('conteudo');
     const cab = el('div', 'abertura');
-    cab.append(el('p', 'rotulo', 'A pergunta desta unidade'));
-    const h1 = el('h1', 'pergunta', typeof unidade.unidade.pergunta === 'string' ? unidade.unidade.pergunta : 'Unidade sem pergunta');
+    // na cena o título é só "Cena": "abertura A" é nome de trabalho, e o subtítulo já diz qual abertura é
+    const h1 = el('h1', 'abertura-titulo', parte.tipo === 'cena' ? 'Cena' : parte.titulo);
     h1.tabIndex = -1;
-    cab.append(h1);
-    const sobre = el('div', 'abertura-parte');
-    sobre.append(el('p', 'abertura-sub', parte.subtitulo), el('p', 'abertura-nome', parte.titulo));
-    if (parte.objetivo) {
-      const o = el('p', 'abertura-objetivo');
-      o.append(el('span', 'abertura-objetivo-rotulo', 'O que vamos investigar: '), parte.objetivo);
-      sobre.append(o);
+    cab.append(el('p', 'abertura-sub', parte.subtitulo), h1);
+    if (typeof unidade.unidade.pergunta === 'string') {
+      const p = el('p', 'abertura-pergunta');
+      p.append(el('span', 'abertura-rotulo', 'A pergunta desta unidade'), soLeitor(': '), unidade.unidade.pergunta);
+      cab.append(p);
     }
-    cab.append(sobre);
     c.append(cab);
-    if (typeof ab.fala === 'string' && ab.fala.trim()) {
+    if (fala) {
       const bloco = el('div', 'fala-bloco abertura-fala');
       ui.personagem = personagem('rumo', 'neutro');
       bloco.append(ui.personagem);
       const balao = el('div', 'balao');
       const p = el('p', 'fala');
-      p.append(soLeitor('Rumo: '), ab.fala);
+      p.append(soLeitor('Rumo: '));
+      if (objetivo) p.append(el('span', 'abertura-rotulo', 'O que vamos investigar'), soLeitor(': '));
+      p.append(fala);
       balao.append(p);
       bloco.append(balao);
       c.append(bloco);
     }
-    principal('Começar', () => mostrarTela());
+    // o palco sai antes da primeira tela da cena: os personagens entram nela como se a abertura não tivesse palco
+    principal('Começar', () => { tirarPalco(); mostrarTela(); });
     encaixar();
     h1.focus({ preventScroll: true });
+  }
+  // uma fala só: a primeira parte abre a unidade com a fala dela; as outras dizem o que a parte investiga. O que faltar
+  // cede o lugar ao outro
+  function falaDaAbertura() {
+    const ab = unidade.unidade.abertura;
+    const daUnidade = ehObjeto(ab) && typeof ab.fala === 'string' ? ab.fala.trim() : '';
+    const primeira = N.partes(unidade)[0].id === parte.id;
+    return daUnidade && (primeira || !parte.objetivo) ? { fala: daUnidade, objetivo: false } : { fala: parte.objetivo, objetivo: true };
   }
   function seguir() {
     sessao.avancar();
@@ -1438,15 +1458,16 @@
     if (camadaVinheta) ler(camadaVinheta.el, aVista);   // fora da vista, a vinheta também para de se mexer (unidade.css)
     document.querySelector('.palco-mapa').setAttribute('aria-label', noPalco ? 'Cena' : naVinheta ? 'Desenho' : 'Mapa');
   }
-  function mostrarPalco(tela, momento) {
+  // "semArte": o que fazer se nem o cenário nem o de reserva abrirem (sem ela, a tela segue com o mapa)
+  function mostrarPalco(tela, momento, semArte) {
     const minha = geracao, da = ui;
     camadaPalco.mostrar(da.palco, {
       quem: tela.quem, momento,
-      // nem o cenário nem o de reserva abriram: a tela segue com o mapa
       aoFalhar: () => {
         if (minha !== geracao) return;
         da.palco = null;
         lerFundo(!coberturaAVista());
+        if (semArte) { semArte(); return; }
         mapaDaTela(tela);
         if (controles) rotularTroca(controles);
       },

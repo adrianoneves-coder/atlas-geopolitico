@@ -117,6 +117,11 @@
    "id": "l1",
    "titulo": "Um ano na vida do barril",
    "objetivo": "O que faz o preço do barril mudar tanto de um ano para o outro.",
+   "abertura": {
+    "vinheta": {
+     "nome": "barril"
+    }
+   },
    "elos": [
     1,
     2,
@@ -491,6 +496,11 @@
    "id": "l2",
    "titulo": "O que sobra e o que falta",
    "objetivo": "O que acontece com o petróleo que sobra, e o que acontece quando ele falta.",
+   "abertura": {
+    "vinheta": {
+     "nome": "tanques"
+    }
+   },
    "elos": [
     4,
     5
@@ -852,6 +862,11 @@
    "id": "l3",
    "titulo": "Quem mexe na torneira?",
    "objetivo": "Quem consegue pôr mais ou menos petróleo à venda, e o que isso faz com o preço.",
+   "abertura": {
+    "vinheta": {
+     "nome": "cavalo-de-pau"
+    }
+   },
    "elos": [
     6,
     7
@@ -1235,6 +1250,11 @@
    "id": "brasil",
    "titulo": "E no Brasil?",
    "objetivo": "O que muda no Brasil quando o barril despenca ou dispara.",
+   "abertura": {
+    "vinheta": {
+     "nome": "bomba-de-posto"
+    }
+   },
    "elos": [
     8
    ],
@@ -1543,6 +1563,19 @@
  ],
  "cena": {
   "objetivo": "Ajudar a Lia a decidir o que fazer com os tanques do porto quando a manchete muda.",
+  "abertura": {
+   "palco": {
+    "cenario": "porto",
+    "personagens": [
+     {
+      "quem": "lia"
+     },
+     {
+      "quem": "rumo"
+     }
+    ]
+   }
+  },
   "aberturas": {
    "A": [
     {

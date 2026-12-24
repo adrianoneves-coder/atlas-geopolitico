@@ -142,6 +142,11 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   overflow: hidden;
 }
 .app[data-mapa="baixo"] .palco-mapa { height: 29vh; height: clamp(150px, 29dvh, 330px); }
+/* abertura da parte: a ilustração manda na tela (e cede altura se o texto não couber, como sempre). Sem ilustração nem
+   mapa, uma faixa lisa no lugar do mapa-múndi vazio */
+.app[data-mapa="abertura"] .palco-mapa { height: 50vh; height: clamp(190px, 50dvh, 480px); }
+.app[data-mapa="liso"] .palco-mapa { height: 96px; background: linear-gradient(var(--interno), var(--panel)) padding-box; border-color: transparent; }
+.app[data-mapa="liso"] #mapa { visibility: hidden; }
 #mapa { position: absolute; inset: 0; }
 .mapa-indisponivel { position: absolute; left: 8px; top: 8px; margin: 0; font-size: 14px; color: var(--muted); }
 /* fichas no canto de baixo do mapa: selo de simulação e "Fonte" */
@@ -828,19 +833,12 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 .aconteceu-fonte:hover { color: var(--text); }
 
 /* ------------------------------------------------------------ abertura da parte */
-.abertura .pergunta { font-size: 20px; }
-.abertura-parte {
-  margin-top: 10px;
-  padding: 8px 12px;
-  background: var(--interno);
-  border-radius: var(--raio-controle);
-  border-left: 4px solid var(--ui-certo);
-}
-.abertura-sub { font-size: 14px; color: var(--muted); }
-.abertura-nome { font-size: 17px; font-weight: 700; }
-.abertura-objetivo { margin-top: 2px; font-size: 15px; line-height: 1.4; color: var(--text); }
-.abertura-objetivo-rotulo { color: var(--text-2); font-weight: 700; }
-.abertura-fala { margin-top: 10px; }
+.abertura { padding: 4px 2px 0; }
+.abertura-sub { font-size: 14px; line-height: 1.4; color: var(--muted); }
+.abertura-titulo { font-size: 26px; line-height: 1.2; font-weight: 800; }
+.abertura-pergunta { margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--text-2); }
+.abertura-rotulo { display: block; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.abertura-fala { margin-top: 14px; }
 
 /* ------------------------------------------------------------ tela inicial e fim */
 .inicio-cabeca { display: flex; gap: 12px; align-items: flex-start; }

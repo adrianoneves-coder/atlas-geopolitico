@@ -100,6 +100,11 @@
    "id": "l1",
    "titulo": "Quem tem",
    "objetivo": "Onde fica o petróleo do mundo, e quanto dele sai do chão?",
+   "abertura": {
+    "vinheta": {
+     "nome": "cavalo-de-pau"
+    }
+   },
    "elos": [
     1,
     2
@@ -568,6 +573,11 @@
    "id": "l2",
    "titulo": "Quem precisa",
    "objetivo": "Quem compra o petróleo do mundo, e de quem?",
+   "abertura": {
+    "vinheta": {
+     "nome": "caminhao-e-aviao"
+    }
+   },
    "elos": [
     3,
     4
@@ -1056,6 +1066,11 @@
    "id": "l3",
    "titulo": "O mapa muda",
    "objetivo": "Como o mapa do petróleo mudou de 1973 para cá?",
+   "abertura": {
+    "vinheta": {
+     "nome": "tanques"
+    }
+   },
    "elos": [
     5
    ],
@@ -1832,6 +1847,11 @@
    "id": "brasil",
    "titulo": "E no Brasil?",
    "objetivo": "De onde sai o petróleo do Brasil, e para onde ele vai?",
+   "abertura": {
+    "vinheta": {
+     "nome": "navio-tanque"
+    }
+   },
    "elos": [
     6
    ],
@@ -2253,6 +2273,19 @@
  ],
  "cena": {
   "objetivo": "Ajudar a Lia a decidir o que fazer com os navios depois de uma notícia do rádio.",
+  "abertura": {
+   "palco": {
+    "cenario": "cais-vazio",
+    "personagens": [
+     {
+      "quem": "lia"
+     },
+     {
+      "quem": "rumo"
+     }
+    ]
+   }
+  },
   "aberturas": {
    "A": [
     {
