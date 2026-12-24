@@ -53,18 +53,6 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
-### A-120 · Coleta mensal: juros de Brasil, Estados Unidos e Suécia
-- **Porte:** M · **Modelo:** Opus 5.5; revisão Sonnet 5.5
-- **Feito por:** Opus 5.5 (`dev-m`), com dois ajustes da orquestradora (Fable 5.2) depois da revisão; revisão Sonnet 5.5 (`revisor`), nenhum defeito alto ou médio, dois pontos baixos corrigidos e um registrado no PR
-- Pedido do dono em 2026-12-24: "Sim, corrige a coleta de juros". Origem: o PR 154 (dados de 23/12) deixava Brasil, Estados Unidos e Suécia sem o cartão de juros.
-- **O que faz:** a coleta do "dado mais recente" volta a trazer os três. Brasil: a meta Selic é pedida do início da vigência até a leitura, porque a série do Banco Central traz datas futuras; a taxa efetiva virou complemento opcional. Estados Unidos: o comunicado de alta ou corte ("by 1/4 percentage point to ...") passa a ser lido. Suécia: a ata é reconhecida como "Meeting held on", e sem ata vale a data do comunicado, com a observação dizendo isso. Não muda nenhum número do Atlas.
-- Conferido contra as fontes em 2026-12-24, com o cache numa pasta temporária: Brasil 13,75% (decisão de 09/12/2026), Estados Unidos 4 a 4,25% (09/12/2026), Suécia 2% (reunião de 15/12/2026); 148 valores, contra 145 da versão anterior nas mesmas respostas.
-- Depois do merge: fechar o PR 154 sem mesclar e disparar a tarefa "Atualizar dados" no GitHub, que abre um pedido de dados novo com os três países.
-- Não testado: a coleta completa e a tarefa mensal do GitHub; a Suécia sem ata na página de verdade; o perfil no navegador (a interface não mudou). Polônia segue sem juros (anti-robô do NBP) e a dívida da China falhou em 24/12 (BIS fora do ar), sem relação com esta mudança.
-- **Como testar:** `node atlas/tools/testar-recentes.mjs` e `node atlas/tools/check-data.mjs`; depois do merge, conferir os três países no pedido de dados novo.
-- **Branch:** `loop/a-120-coleta-juros`
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/159
-
 ## Prontas
 
 ## Bloqueadas
@@ -209,6 +197,17 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-120 · Coleta mensal: juros de Brasil, Estados Unidos e Suécia
+- **Porte:** M · **Modelo:** Opus 5.5; revisão Sonnet 5.5
+- **Feito por:** Opus 5.5 (`dev-m`), com dois ajustes da orquestradora (Fable 5.2) depois da revisão; revisão Sonnet 5.5 (`revisor`), nenhum defeito alto ou médio, dois pontos baixos corrigidos e um registrado no PR. PR 159 mesclado em 2026-12-24 ("Aprova A-120")
+- Pedido do dono em 2026-12-24: "Sim, corrige a coleta de juros". Origem: o PR 154 (dados de 23/12) deixava Brasil, Estados Unidos e Suécia sem o cartão de juros.
+- **O que faz:** a coleta do "dado mais recente" volta a trazer os três. Brasil: a meta Selic é pedida do início da vigência até a leitura, porque a série do Banco Central traz datas futuras; a taxa efetiva virou complemento opcional. Estados Unidos: o comunicado de alta ou corte ("by 1/4 percentage point to ...") passa a ser lido. Suécia: a ata é reconhecida como "Meeting held on", e sem ata vale a data do comunicado, com a observação dizendo isso. Não muda nenhum número do Atlas.
+- Conferido contra as fontes em 2026-12-24, com o cache numa pasta temporária: Brasil 13,75% (decisão de 09/12/2026), Estados Unidos 4 a 4,25% (09/12/2026), Suécia 2% (reunião de 15/12/2026); 148 valores, contra 145 da versão anterior nas mesmas respostas.
+- Falta, e depende do ok do dono: fechar o PR 154 sem mesclar e disparar a tarefa "Atualizar dados" no GitHub, que abre um pedido de dados novo com os três países.
+- Não testado: a coleta completa e a tarefa mensal do GitHub; a Suécia sem ata na página de verdade; o perfil no navegador (a interface não mudou). Polônia segue sem juros (anti-robô do NBP) e a dívida da China falhou em 24/12 (BIS fora do ar), sem relação com esta mudança.
+- **Como testar:** `node atlas/tools/testar-recentes.mjs` e `node atlas/tools/check-data.mjs`; depois do merge, conferir os três países no pedido de dados novo.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/159
 
 ### A-119 · Unidade 1: perguntas de número dosadas e cena reescrita
 - **Porte:** M · **Modelo:** Fable 5.2 ("Fable escreve"); revisão Opus 5.5 · **Meta:** Jogo 2
