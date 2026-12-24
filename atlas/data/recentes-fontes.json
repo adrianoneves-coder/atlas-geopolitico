@@ -6,15 +6,15 @@
       "sigla": "BCB · Copom",
       "tipo": "oficial",
       "serie": "Meta Selic (SGS 432)",
-      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/20?formato=json",
+      "url": "https://www.bcb.gov.br/api/servico/sitebcb/historicotaxasjuros",
       "pagina": "https://www.bcb.gov.br/controleinflacao/historicotaxasjuros",
       "formato": "copom",
       "unidade": "% ao ano",
       "tipoPeriodo": "decisão",
       "frequencia": "por decisão do Copom",
-      "comoLer": "Cruzar a meta vigente com a última decisão já em vigor. Comparar meta e taxa efetiva na data comum mais recente da vigência.",
-      "lidaEm": "2026-12-05",
-      "decisoes": "https://www.bcb.gov.br/api/servico/sitebcb/historicotaxasjuros",
+      "comoLer": "Ler em url a última decisão já em vigor e confirmar a taxa na série 432 (meta), pedida do início da vigência até o dia da leitura, porque a série traz datas futuras. A taxa efetiva (efetiva) é opcional: entra na observação, na data comum mais recente da vigência.",
+      "lidaEm": "2026-12-24",
+      "meta": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json",
       "efetiva": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1178/dados/ultimos/20?formato=json",
       "defasagem": "A decisão é anunciada na reunião. A taxa efetiva mede operações já realizadas em um dia útil da vigência."
     },
@@ -247,9 +247,9 @@
         "tipoPeriodo": "decisão",
         "unidade": "% ao ano",
         "frequencia": "por decisão",
-        "comoLer": "Ler a taxa no último comunicado e a data da reunião no título da ata da mesma decisão.",
-        "defasagem": "Publicação conforme o calendário de decisões. A data de vigência pode ser posterior à reunião.",
-        "lidaEm": "2026-12-05"
+        "comoLer": "Ler a taxa no último comunicado e a data da reunião no título da ata da mesma decisão. Enquanto a ata não sai, usar a data do comunicado e dizer isso na observação.",
+        "defasagem": "Publicação conforme o calendário de decisões. A data de vigência pode ser posterior à reunião. A ata sai dias depois da decisão.",
+        "lidaEm": "2026-12-24"
       },
       "PL": {
         "orgao": "Narodowy Bank Polski",

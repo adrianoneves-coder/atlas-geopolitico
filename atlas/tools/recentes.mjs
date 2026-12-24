@@ -111,13 +111,13 @@ const PAGINA = { texto: true, validar: FORMATOS.html };
 function pedido(f) {
   if (f.formato === 'fred') return { texto: true, validar: FORMATOS.fred(f.coluna) };
   if (f.formato === 'bis-divida' || f.formato === 'danmarks') return { texto: true, validar: FORMATOS[f.formato] };
-  if (f.formato === 'copom') return { validar: FORMATOS.sgs };
+  if (f.formato === 'copom') return { validar: FORMATOS.decisoes };
   if (['sgs', 'sidra', 'eurostat', 'lpr'].includes(f.formato)) return { validar: FORMATOS[f.formato] };
   return PAGINA;
 }
 
-/* refresh: baixa de novo tudo o que for pedido. cache: pasta do cache (outra só nos testes). */
-export function rede({ refresh, cache = CACHE }) {
+/* refresh: baixa de novo tudo o que for pedido. cache: pasta do cache; dia: data da leitura (outros só nos testes). */
+export function rede({ refresh, cache = CACHE, dia = hoje }) {
   const consultas = new Map();
   const conta = { cache: 0, rede: 0, quedas: [] };
   async function gravar(destino, dados) {
@@ -125,9 +125,11 @@ export function rede({ refresh, cache = CACHE }) {
     await writeFile(temporario, JSON.stringify(dados, null, 2) + '\n');
     await rename(temporario, destino);
   }
-  // O nome do arquivo é o mesmo do coletor da C-11: sha256 do endereço (e do formulário, quando há POST).
-  async function carregar(url, texto, formulario, validar) {
-    const nome = createHash('sha256').update(formulario ? url + '\n' + formulario : url).digest('hex') + '.json';
+  /* O nome do arquivo é o mesmo do coletor da C-11: sha256 do endereço (e do formulário, quando há POST).
+     guardarComo: endereço que dá o nome no lugar do pedido, quando este leva a data da leitura. Assim a resposta
+     nova substitui a anterior, e a anterior continua valendo se a fonte cair. */
+  async function carregar(url, texto, formulario, validar, guardarComo) {
+    const nome = createHash('sha256').update(formulario ? guardarComo + '\n' + formulario : guardarComo).digest('hex') + '.json';
     const caminho = new URL(nome, cache);
     if (!refresh) {
       try { const salvo = JSON.parse(await readFile(caminho, 'utf8')); conta.cache++; return salvo; }
@@ -144,21 +146,21 @@ export function rede({ refresh, cache = CACHE }) {
       // só entra no cache o que tem o formato esperado: uma página de manutenção com status 200 não apaga a resposta boa
       const recusa = validar ? validar(corpo) : '';
       if (recusa) throw new Error('resposta fora do formato esperado: ' + recusa);
-      resposta = { url, lidoEm: hoje(), corpo };
+      resposta = { url, lidoEm: dia(), corpo };
     } catch (erro) {
       // fonte fora do ar ou fora do formato num --refresh: fica a última resposta boa do cache (com a data em que foi lida), como no resto do build
       try {
         const salvo = JSON.parse(await readFile(caminho, 'utf8'));
         if (!salvo.erro) { conta.quedas.push({ url, erro: erro.message, lidoEm: salvo.lidoEm }); return salvo; }
       } catch { /* sem resposta anterior */ }
-      resposta = { url, lidoEm: hoje(), erro: 'Falha na fonte (' + erro.message + ').' };
+      resposta = { url, lidoEm: dia(), erro: 'Falha na fonte (' + erro.message + ').' };
     }
     await gravar(caminho, resposta);
     return resposta;
   }
-  async function consultar(url, { texto = false, validar = null, formulario = '' } = {}) {
-    const chave = url + formulario;
-    if (!consultas.has(chave)) consultas.set(chave, carregar(url, texto, formulario, validar));
+  async function consultar(url, { texto = false, validar = null, formulario = '', guardarComo = url } = {}) {
+    const chave = guardarComo + formulario;
+    if (!consultas.has(chave)) consultas.set(chave, carregar(url, texto, formulario, validar, guardarComo));
     const resposta = await consultas.get(chave);
     if (resposta.erro) throw Object.assign(new Error(resposta.erro), { lidoEm: resposta.lidoEm });
     return resposta;
@@ -309,7 +311,9 @@ async function jurosExterior(consultar, fonte, html, lidoEm) {
       const url = comunicados.find(u => u.match(/monetary(\d{8})/)[1] <= lidoEm.replaceAll('-', ''));
       if (!url) throw new Error('Comunicado do FOMC ausente do calendário.');
       const nota = legivel((await consultar(url, PAGINA)).corpo);
-      const m = achar(nota, /target range for the federal funds rate (?:at|to) ([\d/-]+) to ([\d/-]+) percent/i, 'Faixa-alvo não confirmada no comunicado.');
+      // "at X to Y", "to X to Y" ou, com alta ou corte, "by 1/4 percentage point to X to Y". O voto vencido
+      // ("preferred to raise the target range...") não é a decisão.
+      const m = achar(nota, /(?<!\bpreferred to \w+ the )target range for the federal funds rate (?:at|(?:by (?:[\d/-]+ percentage points?|\d+ basis points) )?to) ([\d/-]+) to ([\d/-]+) percent/i, 'Faixa-alvo não confirmada no comunicado.');
       const data = url.match(/monetary(\d{4})(\d{2})(\d{2})/);
       return { periodo: data.slice(1).join('-'), valor: fracaoFed(m[2]), min: fracaoFed(m[1]), documento: url };
     }
@@ -339,8 +343,10 @@ async function jurosExterior(consultar, fonte, html, lidoEm) {
     case 'riksbank': {
       pagina = await primeiraPagina(html, fonte.url, a => /\/\d{4}\/monetary-policy-decision-[\w-]+\/$/.test(a.url) && /Monetary policy decision/i.test(a.titulo));
       const m = achar(pagina.texto, /Policy rate\s+([-\d.,]+)\s*%\s+Applies from/i, 'Taxa da decisão sueca não reconhecida.');
-      const dia = achar(pagina.texto, /Minutes of the Monetary Policy Meeting(?: on)? (\d+ \w+ \d{4})/i, 'A ata com o dia da reunião ainda não foi publicada.')[1];
-      return { periodo: dataISO(dia), valor: numero(m[1].replace(',', '.')), documento: pagina.documento };
+      const ata = pagina.texto.match(/Minutes of the Monetary Policy Meeting(?: held on| on)? (\d+ \w+ \d{4})/i);
+      // a ata sai dias depois da decisão: até lá vale a data do comunicado, e a observação diz isso
+      const dia = ata || achar(pagina.texto, /Press release (\d+ \w+ \d{4}): Policy rate/i, 'A página da decisão sueca não traz nem a ata nem o comunicado com data.');
+      return { periodo: dataISO(dia[1]), valor: numero(m[1].replace(',', '.')), documento: pagina.documento, ...(ata ? {} : { semAta: true }) };
     }
     case 'danmarks': {
       const x = achar(html, /<Cube time="([\d-]+)">\s*<Cube rate="([-\d,]+)"/, 'Mudança da taxa dinamarquesa não reconhecida.');
@@ -414,18 +420,32 @@ async function ler(consultar, fonte, { corpo, lidoEm }, geo) {
     return { valor: numero(serie[chave]), periodo, lidoEm };
   }
   if (fonte.formato === 'copom') {
-    const decisoes = await consultar(fonte.decisoes, { validar: FORMATOS.decisoes });
-    const efetiva = await consultar(fonte.efetiva, { validar: FORMATOS.sgs });
-    const corte = [lidoEm, decisoes.lidoEm, efetiva.lidoEm].sort()[0];
-    const reuniao = decisoes.corpo.conteudo.filter(r => r.DataInicioVigencia?.slice(0, 10) <= corte)
-      .sort((a, b) => b.DataInicioVigencia.localeCompare(a.DataInicioVigencia))[0];
-    if (!reuniao) throw new Error('Sem decisão em vigor na data da consulta.');
-    const inicio = reuniao.DataInicioVigencia.slice(0, 10);
-    const metas = observacoesSGS(corpo, corte).filter(r => r.dia >= inicio);
+    const emVigor = dia => {
+      const reuniao = corpo.conteudo.filter(r => r.DataInicioVigencia?.slice(0, 10) <= dia)
+        .sort((a, b) => b.DataInicioVigencia.localeCompare(a.DataInicioVigencia))[0];
+      if (!reuniao) throw new Error('Sem decisão em vigor na data da consulta.');
+      return { reuniao, inicio: reuniao.DataInicioVigencia.slice(0, 10) };
+    };
+    // A série 432 já traz a meta até a véspera da próxima reunião: pedir "os últimos 20" pode devolver só datas futuras.
+    // Por isso a janela, do início da vigência até a leitura da lista de decisões.
+    const janela = `&dataInicial=${dataBR(emVigor(lidoEm).inicio)}&dataFinal=${dataBR(lidoEm)}`;
+    const serie = await consultar(fonte.meta + janela, { validar: FORMATOS.sgs, guardarComo: fonte.meta });
+    /* se a série veio do cache de uma leitura anterior, vale a decisão que estava em vigor naquele dia. Conta também
+       o último dia que a série guardada traz: a janela acompanha a leitura da lista de decisões, que pode ser mais
+       antiga que o dia em que a série foi baixada. */
+    const limite = [lidoEm, serie.lidoEm].sort()[0];
+    const corte = [limite, observacoesSGS(serie.corpo, limite)[0]?.dia].filter(Boolean).sort()[0];
+    const { reuniao, inicio } = emVigor(corte);
+    const metas = observacoesSGS(serie.corpo, corte).filter(r => r.dia >= inicio);
     const valor = numero(reuniao.MetaSelic);
     if (metas[0]?.valor !== valor) throw new Error('A SGS 432 não confirmou a meta vigente do Copom.');
-    const diaria = observacoesSGS(efetiva.corpo, corte).find(r => metas.some(m => m.dia === r.dia && m.valor === valor));
-    return { valor, periodo: reuniao.DataReuniaoCopom.slice(0, 10), lidoEm: corte, ...(diaria ? { efetiva: diaria } : {}) };
+    // a taxa efetiva só completa a observação: se a consulta falhar, a meta sai sem ela
+    let diaria = null, aviso = '';
+    try {
+      const efetiva = await consultar(fonte.efetiva, { validar: FORMATOS.sgs });
+      diaria = observacoesSGS(efetiva.corpo, corte).find(r => metas.some(m => m.dia === r.dia && m.valor === valor));
+    } catch (erro) { aviso = 'taxa efetiva fora da observação. ' + erro.message; }   // vai para o log: a fonte pode ficar meses parada sem ninguém ver
+    return { valor, periodo: reuniao.DataReuniaoCopom.slice(0, 10), lidoEm: corte, ...(diaria ? { efetiva: diaria } : {}), ...(aviso ? { aviso } : {}) };
   }
   throw new Error('Formato desconhecido: ' + fonte.formato);
 }
@@ -445,6 +465,7 @@ function observacao(ref, chave, o) {
   if (ref === 'CN.juros') return 'LPR de um ano, a mesma taxa de referência que o BIS usa para a China no mapa.';
   if (ref === 'CN.desemp') return 'Só a área urbana: a pesquisa da China exclui o campo.';
   if (ref === 'CN.divida') return 'Crédito ao governo geral medido pelo BIS, não a dívida do governo geral que o mapa usa.';
+  if (ref === 'UE.juros.SE' && o.semAta) return 'A data é a do anúncio da decisão: a ata, que traz o dia da reunião, ainda não foi publicada.';
   if (ref === 'UE.juros.euro') return 'Taxa de depósito do BCE, que vale para toda a zona do euro.';
   return '';
 }
@@ -479,13 +500,14 @@ const arred = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
 
 /* Coleta tudo. temA2: códigos de país do Atlas (país fora dele é ignorado, como Malta). geradoEm: data da geração
    dos dados, de onde se conta a idade de cada período (padrão: hoje). Cada indicador guarda a própria data de leitura.
+   catalogo, cache e dia só mudam nos testes.
    Devolve { lidoEm (a leitura mais nova), lidoDesde (a mais antiga), porPais: { A2: { juros: {...}, ... } },
-   usadas (ref -> fonte do catálogo), ignorados, falhas, conta }. */
-export async function coletarRecentes({ refresh = false, temA2, geradoEm = hoje() } = {}) {
-  const cat = JSON.parse(await readFile(CATALOGO, 'utf8'));
-  await mkdir(CACHE, { recursive: true });
-  const { consultar, conta } = rede({ refresh });
-  const ignorados = new Set(), falhas = [], porPais = {};
+   usadas (ref -> fonte do catálogo), ignorados, falhas, avisos (valor que saiu, mas sem um complemento), conta }. */
+export async function coletarRecentes({ refresh = false, temA2, geradoEm = hoje(), catalogo = null, cache = CACHE, dia = hoje } = {}) {
+  const cat = catalogo || JSON.parse(await readFile(CATALOGO, 'utf8'));
+  await mkdir(cache, { recursive: true });
+  const { consultar, conta } = rede({ refresh, cache, dia });
+  const ignorados = new Set(), falhas = [], avisos = [], porPais = {};
   const usadas = new Map();   // ref -> fonte do catálogo (para a lista "Fontes")
   const todas = entradas(cat);
   const lidos = await Promise.all(todas.map(async ([a2, k, ref, f, geo]) => {
@@ -501,6 +523,7 @@ export async function coletarRecentes({ refresh = false, temA2, geradoEm = hoje(
   for (const x of lidos) {
     if (!x) continue;
     const [a2, k, ref, f, o] = x;
+    if (o.aviso) avisos.push(`${a2}.${k} (${f.sigla}): ${o.aviso}`);
     const marcaFonte = o.marcaFonte || '';
     const marca = [...new Set(marcaFonte)].filter(c => RECENTES_MARCAS.includes(c)).join('');
     const outras = [...new Set(marcaFonte)].filter(c => !RECENTES_MARCAS.includes(c)).join('');
@@ -524,5 +547,5 @@ export async function coletarRecentes({ refresh = false, temA2, geradoEm = hoje(
   // cada país na ordem do perfil: juros, inflação, desemprego, PIB, dívida
   for (const a2 of Object.keys(porPais)) porPais[a2] = Object.fromEntries(RECENTES_ORDEM.filter(k => porPais[a2][k]).map(k => [k, porPais[a2][k]]));
   const datas = Object.values(porPais).flatMap(p => Object.values(p).map(r => r.lidoEm)).sort();
-  return { lidoEm: datas.at(-1) || null, lidoDesde: datas[0] || null, porPais, usadas, ignorados: [...ignorados], falhas: falhas.sort(), conta };
+  return { lidoEm: datas.at(-1) || null, lidoDesde: datas[0] || null, porPais, usadas, ignorados: [...ignorados], falhas: falhas.sort(), avisos, conta };
 }

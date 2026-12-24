@@ -1126,6 +1126,7 @@ async function main() {
     log(`Mais recente (perfil): ${Object.keys(rec.porPais).length} países, lido ${rec.lidoDesde === rec.lidoEm ? `em ${rec.lidoEm}` : `entre ${rec.lidoDesde} e ${rec.lidoEm}`}; ${RECENTES_ORDEM.map(k => `${k} ${n(k)}`).join(', ')} (respostas: ${rec.conta.cache} do cache, ${rec.conta.rede} da rede)`);
     if (rec.ignorados.length) log(`  fora do Atlas, ignorados: ${rec.ignorados.join(' ')}`);
     for (const f of rec.falhas) log(`  sem valor: ${f}`);
+    for (const a of rec.avisos) log(`  aviso: ${a}`);
   }
   // Linhas da lista "Fontes": uma por grupo do catálogo, com os órgãos de onde veio algum número
   const GRUPO_REC = { BR: 'Brasil', US: 'EUA', CN: 'China', UE: 'União Europeia' };
