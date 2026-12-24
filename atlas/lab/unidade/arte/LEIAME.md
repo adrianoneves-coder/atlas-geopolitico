@@ -9,3 +9,5 @@ Personagens originais desenvolvidos para o Atlas, no traço escolhido em C-47. A
 - `porto-celular.webp`: recorte central de 750 × 680, feito por script.
 
 A [prancha](../../../../codex/entregas/C-48-prancha.md) mostra a escala proposta. O [relatório](../../../../codex/entregas/C-48-relatorio.md) fornece os detalhes e os pedidos de geração.
+
+Os dois navios e o caminhão das cenas não têm arquivo aqui: são desenhados por código em `../pecas.js`, e o catálogo `palco.json` os marca com `desenho` em vez de `arquivo`. Para usar uma imagem no lugar de um deles, ver "Peça desenhada por código" no [LEIAME do tocador](../LEIAME.md).
