@@ -172,9 +172,9 @@ O validador confere `grafico`: os tipos e os limites acima, a fonte com nome, an
   "cenario": "cais-vazio",
   "personagens": [{ "quem": "lia", "pose": "sinalizando" }, { "quem": "rumo", "x": 67 }],
   "pecas": [
-    { "peca": "navio-tanque-a", "para": { "x": 82, "y": 48 } },
-    { "peca": "navio-tanque-b", "de": { "x": 20, "y": 48 }, "para": { "x": 20, "y": 53 }, "quando": "certo", "duracao": 2500 },
-    { "peca": "caminhao-tanque", "de": "esquerda", "para": { "x": 14, "y": 64 } }
+    { "peca": "navio-tanque-a", "para": { "x": 82, "y": 46 }, "espelhar": true },
+    { "peca": "navio-tanque-b", "de": { "x": 18, "y": 46 }, "para": { "x": 18, "y": 51 }, "quando": "certo", "duracao": 2500 },
+    { "peca": "caminhao-tanque", "de": "esquerda", "para": { "x": 15, "y": 66 } }
   ]
 }
 ```
@@ -188,16 +188,18 @@ O validador confere `grafico`: os tipos e os limites acima, a fonte com nome, an
 | `pecas[].de` | opcional: de onde a peça parte, no mesmo formato. Sem `de`, a peça já está no lugar |
 | `pecas[].quando` | `"inicio"` (padrão: anda quando a tela começa) ou `"certo"` (espera em `de` e anda quando a resposta certa aparece; no `palpite` e na `animacao`, quando a pessoa responde ou toca o botão). `"certo"` não vale em `fala` |
 | `pecas[].duracao` | milissegundos, de 200 a 10000 (padrão 2500) |
-| `pecas[].espelhar` | `true` vira a peça para o outro lado |
+| `pecas[].espelhar` | `true` vira a peça para o outro lado. Navio e caminhão olham para a direita: quem vem da direita leva `true`, em todas as telas em que aparece |
 | `descricao` | opcional: o texto alternativo do palco. Sem ela, o tocador diz o cenário, quem está em cena e as peças que apareceram. Não pode entregar a resposta |
 
-**Posições.** São % do palco. A borda do cais fica em 54 e o chão em 78 (`borda` e `chao` do catálogo): o cenário é cortado em volta da borda, e palco baixo perde céu e chão, não o cais. Navio no mar fica com `y` entre 45 e 53; caminhão no chão, a partir de 60. Quanto maior o `y`, mais à frente a peça é desenhada (os personagens estão em 78). `x` é o meio da peça: para ela caber inteira, fica entre metade da `largura` e 100 menos metade (navio de 20 a 80, caminhão de 14 a 86).
+**Posições.** São % do palco. A borda do cais fica em 54 e o chão em 78 (`borda` e `chao` do catálogo): o cenário é cortado em volta da borda, e palco baixo perde céu e chão, não o cais. Navio no mar fica com `y` 46 (esperando) e 51 (encostado: mais que isso, passa por cima da faixa amarela do cais); caminhão no chão, em 66. Quanto maior o `y`, mais à frente a peça é desenhada (os personagens estão em 78). `x` é o meio da peça: para ela caber inteira, fica entre metade da `largura` e 100 menos metade (navio de 18 a 82, caminhão de 14 a 86). Nesses extremos as peças ficam ao lado da Lia e do Rumo, que passam na frente do que encostar neles.
 
 **Palco baixo.** Os pés ficam sempre acima da faixa do selo "simulação" e do botão "Fonte" (46 px no pé do palco): o chão é o menor entre 78% da altura e a altura menos 54 px (os 46 mais 8 de folga para o passo à frente e o recuo). Abaixo de uns 245 px de altura vale o segundo, e a cena inteira (cenário, peças e personagens) sobe a diferença. O quadro do personagem também não passa do chão dividido por 1,08, para a cabeça não sair pelo alto nem no pulo, e as peças encolhem na mesma proporção.
 
-**Movimento.** O personagem entra deslizando de fora na primeira vez em que aparece, e fica respirando de leve. Quem está no palco continua nele de uma tela para a outra; quem não é citado na tela seguinte sai na hora. Quem fala (`quem` da tela) dá um passo à frente e o outro recua. No acerto, quem perguntou pula; no erro, recua; na última resposta da parte e na tela de fim, os dois comemoram. O aviso da revisão e a tela de fim mantêm o palco da última tela. Com redução de movimento, tudo aparece no lugar final.
+**Movimento.** O personagem entra deslizando de fora na primeira vez em que aparece, e fica respirando, com um balanço leve. O navio balança na água, chegando ou parado; o caminhão treme e gira as rodas enquanto anda. Peça que ainda está a caminho quando a pessoa passa de tela continua no mesmo ritmo. Nada disso segura a resposta. Quem está no palco continua nele de uma tela para a outra; quem não é citado na tela seguinte sai na hora. Quem fala (`quem` da tela) dá um passo à frente e o outro recua. No acerto, quem perguntou pula; no erro, recua; na última resposta da parte e na tela de fim, os dois comemoram. O aviso da revisão e a tela de fim mantêm o palco da última tela. Com redução de movimento, tudo aparece no lugar final.
 
 **Poses.** `momentos`, no catálogo, diz a pose de quem fala em `pensando` (tela com pergunta), `certo`, `errado` e `comemora`; o que não estiver lá usa a pose `base`. A `pose` da tela vence no começo dela, e a reação à resposta vence depois.
+
+**Peça desenhada por código.** No catálogo, a peça tem `desenho` (o nome de um desenho de `pecas.js`) ou `arquivo` (um PNG de `arte/`, com o `pe` dele), nunca os dois. Hoje `navio-tanque-a` (casco vermelho), `navio-tanque-b` (casco azul) e `caminhao-tanque` são desenhos, em canvas, na densidade da tela; a base deles vem de `pecas.js`. `movimento` (opcional) vale para os dois casos: `"boia"` balança e `"roda"` treme enquanto anda (as rodas só giram no desenho, em que são partes separadas). Quando a imagem de uma peça chegar, trocar no catálogo `"desenho": "..."` por `"arquivo": "....png", "pe": 100` e conferir a `largura`; nenhuma unidade muda, desde que a imagem olhe para a direita.
 
 **Arte que falta.** `faltam`, no catálogo, lista os arquivos que ainda não estão na pasta. O tocador nem os pede ao servidor (um arquivo não achado sairia em vermelho no console): cenário em falta usa o `reserva` dele (`cais-vazio` usa `porto`), pose em falta usa a pose-base (o pulo e o recuo acontecem do mesmo jeito) e peça em falta não aparece. Sem cenário nenhum, a tela toca com o mapa. Arquivo fora da lista que não abre tem o mesmo efeito e deixa um aviso no console.
 
@@ -209,11 +211,11 @@ O validador confere `grafico`: os tipos e os limites acima, a fonte com nome, an
 4. Trocar o `?v=` das duas páginas (abaixo, "Versão dos arquivos").
 5. Rodar o validador numa unidade: ele avisa se um arquivo está na pasta e em `faltam`, ou em nenhum dos dois.
 
-**Catálogo.** Cenário: `nome` (entra no texto alternativo), `arquivo`, `celular` (o recorte para palco de até 480 px), `borda` e `chao` (% da altura), `escala` (altura do quadro do personagem em % da altura do cenário) e `reserva`. O validador confere o catálogo inteiro: medidas, poses de `momentos` e de `base`, arquivo repetido. Personagem: `nome`, `x`, `base`, `poses` (`arquivo` e `pe`, a altura dos pés na imagem em %) e `momentos`. Peça: `nome`, `arquivo`, `largura` (% da largura do palco) e `pe` (a base do objeto na imagem em %, para descontar margem transparente).
+**Catálogo.** Cenário: `nome` (entra no texto alternativo), `arquivo`, `celular` (o recorte para palco de até 480 px), `borda` e `chao` (% da altura), `escala` (altura do quadro do personagem em % da altura do cenário) e `reserva`. O validador confere o catálogo inteiro: medidas, poses de `momentos` e de `base`, arquivo repetido. Personagem: `nome`, `x`, `base`, `poses` (`arquivo` e `pe`, a altura dos pés na imagem em %) e `momentos`. Peça: `nome`, `arquivo`, `largura` (% da largura do palco), `movimento` (opcional) e `desenho`, ou `arquivo` com `pe` (a base do objeto na imagem em %, para descontar margem transparente). O validador recusa `desenho` que não existe em `pecas.js`.
 
 **Onde não vale.** Em lição, em `tocar-no-mapa` e `comparar` (a pessoa responde no mapa) e com gráfico `"antes"`: erro no validador, e o tocador ignora o palco. Com `imagem` ou com gráfico `"depois"`, a foto e o gráfico cobrem o palco como cobrem o mapa, e o botão de volta diz "Ver a cena".
 
-**Como é desenhado.** Com `<img>` movidas por `transform` do CSS (`palco.js`): não há laço de animação em JavaScript, e o navegador para o movimento sozinho quando a aba não está à vista. Nada de SVG, pelo mesmo motivo do mapa.
+**Como é desenhado.** Com `<img>` e, nas peças desenhadas por código, canvas pintado uma vez por tamanho (`pecas.js`), movidos por `transform` do CSS (`palco.js`): não há laço de animação em JavaScript, e o navegador para o movimento sozinho quando a aba não está à vista. Nada de SVG, pelo mesmo motivo do mapa.
 
 ## Campos de máquina do mapa
 
@@ -328,6 +330,6 @@ O tocador informa a tela aberta com `LabRevisao.contexto({...})`, no formato de 
 
 ## Versão dos arquivos
 
-Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) e a trilha (`trilha/index.html`) estão em `?v=2026-12-23g`, sempre a mesma nas duas, e as páginas de `animacoes/` em `?v=2026-12-18b`.
+Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) e a trilha (`trilha/index.html`) estão em `?v=2026-12-23h`, sempre a mesma nas duas, e as páginas de `animacoes/` em `?v=2026-12-18b`.
 
-O valor é a data do dia com uma letra (`2026-12-23g`). O tocador e a trilha leem o `v` do endereço do próprio script e o repetem ao buscar os arquivos de dados (`unidades/<id>.json`, `fatos.json`, `lugares.json`, `img/creditos.json`, `arte/palco.json` e `trilha.json`). Por isso **mudança só de conteúdo também pede versão nova**: sem ela, o celular pode mostrar o texto velho. Basta trocar nas duas páginas; não há versão escrita dentro do JavaScript.
+O valor é a data do dia com uma letra (`2026-12-23h`). O tocador e a trilha leem o `v` do endereço do próprio script e o repetem ao buscar os arquivos de dados (`unidades/<id>.json`, `fatos.json`, `lugares.json`, `img/creditos.json`, `arte/palco.json` e `trilha.json`). Por isso **mudança só de conteúdo também pede versão nova**: sem ela, o celular pode mostrar o texto velho. Basta trocar nas duas páginas; não há versão escrita dentro do JavaScript.

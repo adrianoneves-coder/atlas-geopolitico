@@ -42,6 +42,8 @@ const lerJson = async p => JSON.parse(await fs.readFile(p, 'utf8'));
 const caixa = {};
 vm.runInNewContext(await fs.readFile(path.join(AQUI, 'nucleo.js'), 'utf8'), caixa, { filename: 'nucleo.js' });
 const N = caixa.LabNucleo;
+vm.runInNewContext(await fs.readFile(path.join(AQUI, 'pecas.js'), 'utf8'), caixa, { filename: 'pecas.js' });
+const DESENHOS = caixa.LabPecas.desenhos;
 
 let unidade;
 try { unidade = await lerJson(arquivo); }
@@ -69,6 +71,9 @@ let palco = null;
 try { palco = await lerJson(path.join(PASTA_ARTE, 'palco.json')); }
 catch (e) { console.log(`ERRO  não consegui ler arte/palco.json: ${e.message}`); process.exit(1); }
 const catalogo = N.problemasDoCatalogo(palco);
+for (const [k, p] of Object.entries((palco && palco.pecas) || {})) {
+  if (p && typeof p.desenho === 'string' && !DESENHOS.includes(p.desenho)) catalogo.erros.push(`pecas.${k}: desenho que não existe em pecas.js: ${JSON.stringify(p.desenho)} (há ${DESENHOS.join(', ')})`);
+}
 if (catalogo.erros.length) {
   for (const e of catalogo.erros) console.log(`ERRO  arte/palco.json: ${e}`);
   console.log(`${catalogo.erros.length} erro(s) no catálogo do palco.`);

@@ -2274,11 +2274,11 @@
        {
         "peca": "navio-tanque-a",
         "para": {
-         "x": 76,
-         "y": 48
+         "x": 82,
+         "y": 46
         },
-        "de": "direita",
-        "duracao": 4000
+        "de": "esquerda",
+        "duracao": 7000
        }
       ]
      },
@@ -2382,8 +2382,8 @@
        {
         "peca": "navio-tanque-a",
         "para": {
-         "x": 76,
-         "y": 48
+         "x": 82,
+         "y": 46
         }
        }
       ]
@@ -2448,15 +2448,15 @@
        {
         "peca": "navio-tanque-a",
         "para": {
-         "x": 76,
-         "y": 48
+         "x": 82,
+         "y": 46
         }
        },
        {
         "peca": "navio-tanque-b",
         "para": {
-         "x": 22,
-         "y": 48
+         "x": 18,
+         "y": 46
         },
         "de": "esquerda",
         "duracao": 4500
@@ -2507,15 +2507,15 @@
       {
        "peca": "navio-tanque-a",
        "para": {
-        "x": 76,
-        "y": 48
+        "x": 82,
+        "y": 46
        }
       },
       {
        "peca": "navio-tanque-b",
        "para": {
-        "x": 22,
-        "y": 48
+        "x": 18,
+        "y": 46
        }
       }
      ]
@@ -2586,15 +2586,15 @@
       {
        "peca": "navio-tanque-a",
        "para": {
-        "x": 76,
-        "y": 48
+        "x": 82,
+        "y": 46
        }
       },
       {
        "peca": "navio-tanque-b",
        "para": {
-        "x": 22,
-        "y": 48
+        "x": 18,
+        "y": 46
        }
       }
      ]
@@ -2668,15 +2668,15 @@
       {
        "peca": "navio-tanque-a",
        "para": {
-        "x": 76,
-        "y": 48
+        "x": 82,
+        "y": 46
        }
       },
       {
        "peca": "navio-tanque-b",
        "para": {
-        "x": 22,
-        "y": 48
+        "x": 18,
+        "y": 46
        }
       }
      ]
@@ -2781,15 +2781,15 @@
       {
        "peca": "navio-tanque-a",
        "para": {
-        "x": 76,
-        "y": 48
+        "x": 82,
+        "y": 46
        }
       },
       {
        "peca": "navio-tanque-b",
        "para": {
-        "x": 22,
-        "y": 48
+        "x": 18,
+        "y": 46
        }
       }
      ]
@@ -2845,19 +2845,19 @@
       {
        "peca": "navio-tanque-a",
        "para": {
-        "x": 76,
-        "y": 48
+        "x": 82,
+        "y": 46
        }
       },
       {
        "peca": "navio-tanque-b",
        "para": {
-        "x": 22,
-        "y": 53
+        "x": 18,
+        "y": 51
        },
        "de": {
-        "x": 22,
-        "y": 48
+        "x": 18,
+        "y": 46
        },
        "quando": "certo",
        "duracao": 2500
@@ -2922,8 +2922,8 @@
       {
        "peca": "navio-tanque-a",
        "de": {
-        "x": 76,
-        "y": 48
+        "x": 82,
+        "y": 46
        },
        "para": "direita",
        "duracao": 6000
@@ -2931,8 +2931,8 @@
       {
        "peca": "navio-tanque-b",
        "para": {
-        "x": 22,
-        "y": 53
+        "x": 18,
+        "y": 51
        }
       }
      ]
@@ -3039,8 +3039,8 @@
       {
        "peca": "navio-tanque-b",
        "para": {
-        "x": 22,
-        "y": 53
+        "x": 18,
+        "y": 51
        }
       }
      ]

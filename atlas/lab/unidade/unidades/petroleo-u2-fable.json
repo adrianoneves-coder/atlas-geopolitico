@@ -1588,10 +1588,11 @@
         "peca": "navio-tanque-a",
         "de": "direita",
         "para": {
-         "x": 76,
-         "y": 48
+         "x": 82,
+         "y": 46
         },
-        "duracao": 6000
+        "duracao": 6000,
+        "espelhar": true
        }
       ]
      },
@@ -1643,9 +1644,10 @@
        {
         "peca": "navio-tanque-a",
         "para": {
-         "x": 76,
-         "y": 48
-        }
+         "x": 82,
+         "y": 46
+        },
+        "espelhar": true
        }
       ]
      },
@@ -1705,9 +1707,10 @@
        {
         "peca": "navio-tanque-a",
         "para": {
-         "x": 76,
-         "y": 48
-        }
+         "x": 82,
+         "y": 46
+        },
+        "espelhar": true
        }
       ]
      },
@@ -1763,16 +1766,17 @@
       {
        "peca": "navio-tanque-a",
        "para": {
-        "x": 76,
-        "y": 48
-       }
+        "x": 82,
+        "y": 46
+       },
+       "espelhar": true
       },
       {
        "peca": "navio-tanque-b",
        "de": "esquerda",
        "para": {
-        "x": 24,
-        "y": 48
+        "x": 18,
+        "y": 46
        },
        "quando": "certo",
        "duracao": 4000
@@ -1883,8 +1887,8 @@
        "peca": "caminhao-tanque",
        "de": "esquerda",
        "para": {
-        "x": 18,
-        "y": 64
+        "x": 15,
+        "y": 66
        },
        "quando": "certo",
        "duracao": 2500
@@ -1949,8 +1953,8 @@
       {
        "peca": "caminhao-tanque",
        "para": {
-        "x": 18,
-        "y": 64
+        "x": 15,
+        "y": 66
        }
       }
      ]
@@ -2012,8 +2016,8 @@
       {
        "peca": "caminhao-tanque",
        "para": {
-        "x": 18,
-        "y": 64
+        "x": 15,
+        "y": 66
        }
       }
      ]
@@ -2066,8 +2070,8 @@
       {
        "peca": "caminhao-tanque",
        "para": {
-        "x": 18,
-        "y": 64
+        "x": 15,
+        "y": 66
        }
       }
      ]
@@ -2132,8 +2136,8 @@
       {
        "peca": "caminhao-tanque",
        "para": {
-        "x": 18,
-        "y": 64
+        "x": 15,
+        "y": 66
        }
       }
      ]
@@ -2185,19 +2189,20 @@
       {
        "peca": "caminhao-tanque",
        "para": {
-        "x": 18,
-        "y": 64
+        "x": 15,
+        "y": 66
        }
       },
       {
        "peca": "navio-tanque-a",
        "de": "direita",
        "para": {
-        "x": 76,
-        "y": 48
+        "x": 82,
+        "y": 46
        },
        "quando": "certo",
-       "duracao": 5000
+       "duracao": 5000,
+       "espelhar": true
       }
      ]
     },

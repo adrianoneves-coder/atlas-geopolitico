@@ -282,16 +282,23 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 }
 .palco-camada[data-papel="ouve"] .palco-corpo { animation-delay: -1.7s; }
 /* com a foto ou o gráfico por cima, ninguém respira à toa */
-.palco-cena[aria-hidden="true"] .palco-corpo { animation-play-state: paused; }
+.palco-cena[aria-hidden="true"] :is(.palco-corpo, .palco-peca *) { animation-play-state: paused; }
 .palco-peca {
   position: absolute;
   left: 0;
   top: 0;
   width: calc(var(--largura) * var(--palco-escala, 1));
   max-width: none;
-  height: auto;
   transform: translate(-50%, var(--pe, -100%)) scaleX(var(--lado, 1));
 }
+.palco-figura { display: block; width: 100%; height: auto; }
+/* peça desenhada por código (pecas.js): uma parte por canvas. O navio balança dentro de um corte na linha d'água; a
+   espuma fica por cima, quase parada. A roda gira por transição, no compasso da peça (palco.js) */
+.palco-peca canvas { position: absolute; display: block; }
+.palco-corte { position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; }
+[data-movimento="boia"] :is(.palco-casco, .palco-figura) { transform-origin: 50% 92%; animation: palco-boia 5.2s ease-in-out infinite; }
+[data-movimento="boia"] .palco-espuma { animation: palco-espuma 4.1s ease-in-out infinite; }
+.palco-cena:not([aria-hidden="true"]) [data-movimento="roda"].andando :is(.palco-lataria, .palco-figura) { animation: palco-treme 180ms linear infinite; }
 /* quem fala dá um passo à frente; quem ouve recua um pouco */
 .palco-ator { transition: transform 320ms ease-out; }
 .palco-camada[data-papel="fala"] .palco-ator { transform: translateY(3px) scale(1.06); }
@@ -299,7 +306,16 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 .palco-gesto.pula { animation: palco-pula 520ms ease-out; }
 .palco-gesto.recua { animation: palco-recua 620ms ease-in-out; }
 .palco-gesto.comemora { animation: palco-comemora 800ms ease-in-out 2; }
-@keyframes palco-respira { 0%, 100% { transform: none; } 50% { transform: scale(0.996, 1.014); } }
+@keyframes palco-respira {
+  0%, 100% { transform: rotate(-0.5deg); }
+  50% { transform: rotate(0.5deg) scale(0.996, 1.014); }
+}
+@keyframes palco-boia {
+  0%, 100% { transform: translateY(-1.2%) rotate(-0.7deg); }
+  50% { transform: translateY(1.6%) rotate(0.7deg); }
+}
+@keyframes palco-espuma { 0%, 100% { transform: translateX(-1.2%); } 50% { transform: translateX(1.2%); } }
+@keyframes palco-treme { 0%, 100% { transform: none; } 50% { transform: translateY(-1.4%); } }
 @keyframes palco-pula {
   0%, 100% { transform: none; }
   15% { transform: scale(1.04, 0.95); }
