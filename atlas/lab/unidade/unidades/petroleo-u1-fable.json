@@ -145,7 +145,7 @@
     {
      "tipo": "palpite",
      "quem": "rumo",
-     "fala": "Refinarias dos Estados Unidos, 2025. De cada 100 barris de petróleo bruto, quantos viraram gasolina?",
+     "fala": "Refinarias dos Estados Unidos, 2025. De cada 100 barris de petróleo bruto, qual destes derivados mais saiu?",
      "acao": "Dê um palpite.",
      "vinheta": {
       "nome": "cem-barris",
@@ -153,13 +153,13 @@
       "rotulo": "gasolina: 46 de 100"
      },
      "opcoes": [
-      "Um quarto",
-      "Quase metade",
-      "Quase tudo"
+      "Diesel",
+      "Gasolina",
+      "Querosene de avião"
      ],
      "certa": 1,
      "se_errar": null,
-     "descoberta": "Foram 46 de cada 100: menos da metade.",
+     "descoberta": "A gasolina: 46 de cada 100 barris. Mesmo assim, menos da metade.",
      "fatos": [
       "rendimento-eua"
      ],
@@ -454,7 +454,7 @@
     {
      "tipo": "escolha",
      "quem": "rumo",
-     "fala": "Em 2025, nos Estados Unidos, qual derivado mais saiu de cada barril?",
+     "fala": "Drake jogava a gasolina fora, em 1859. E em 2025, nas refinarias dos Estados Unidos, o que ela é?",
      "acao": "Escolha uma resposta.",
      "vinheta": {
       "nome": "torre",
@@ -466,13 +466,13 @@
       "destaque": 0
      },
      "opcoes": [
-      "Querosene de avião",
-      "Diesel",
-      "Gasolina"
+      "Um resto sem uso",
+      "Um derivado que sai pouco",
+      "O derivado que mais sai"
      ],
      "certa": 2,
-     "se_errar": "Lembre da lição 1: de cada 100 barris, quase metade virou um só derivado.",
-     "descoberta": "A gasolina: 46 de cada 100 barris, em 2025. O que ia fora em 1859 virou a maior fatia, depois do automóvel.",
+     "se_errar": "Lembre da lição 1: qual derivado mais saiu de cada 100 barris?",
+     "descoberta": "O derivado que mais sai: 46 de cada 100 barris, em 2025. O que ia fora em 1859 virou a maior fatia, depois do automóvel.",
      "fatos": [
       "rendimento-eua",
       "luz-drake"
@@ -571,22 +571,13 @@
      "resumo": true
     },
     {
-     "tipo": "palpite",
+     "tipo": "tocar-no-mapa",
      "quem": "rumo",
-     "fala": "Depois de 2020, a fatia do querosene de avião subiu de novo nos Estados Unidos. Em quanto tempo chegou ao nível de 2019?",
-     "acao": "Dê um palpite.",
-     "vinheta": {
-      "nome": "aviao"
-     },
-     "opcoes": [
-      "Um ano",
-      "Três anos",
-      "Cinco anos"
-     ],
-     "certa": 1,
-     "se_errar": null,
+     "fala": "A linha é a fatia do querosene de avião nos Estados Unidos. Toque no primeiro ano em que ela voltou ao nível de 2019.",
+     "acao": "Toque num dos pontos do gráfico.",
      "grafico": {
       "tipo": "linha",
+      "quando": "antes",
       "titulo": "Querosene de avião a cada 100 barris",
       "unidade": "barris, nas refinarias dos EUA",
       "serie": [
@@ -635,34 +626,36 @@
         "valor": 11
        }
       ],
+      "destaques": [
+       {
+        "ano": 2019,
+        "rotulo": "antes da queda"
+       }
+      ],
+      "alvo": 2023,
+      "candidatos": [
+       2021,
+       2023,
+       2025
+      ],
       "fonte": {
        "nome": "EIA (EUA)",
        "detalhe": "U.S. Energy Information Administration, série U.S. Refinery Yield of Kerosene-Type Jet Fuel, dado anual",
        "ano": "2015 a 2025",
        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MKJRYUS3&f=A",
        "lido_em": "2026-12-22"
-      },
-      "quando": "depois",
-      "destaques": [
-       {
-        "ano": 2019,
-        "rotulo": "antes da queda"
-       },
-       {
-        "ano": 2023,
-        "rotulo": "de volta"
-       }
-      ]
+      }
      },
+     "se_errar": "Ache 2019, o ponto mais alto antes da queda. Qual dos três pontos volta primeiro a essa altura?",
      "descoberta": "Levou três anos: só em 2023 a fatia do querosene de avião voltou ao nível de antes da pandemia.",
      "fatos": [],
      "simulacao": null
     },
     {
-     "tipo": "palpite",
+     "tipo": "escolha",
      "quem": "lia",
-     "fala": "Nos Estados Unidos sai mais gasolina. E no Brasil, em 2024?",
-     "acao": "Dê um palpite.",
+     "fala": "No Brasil, em 2024, saiu bem mais diesel do que gasolina. Nos Estados Unidos, sai mais gasolina. O que isso mostra?",
+     "acao": "Escolha uma resposta.",
      "vinheta": {
       "nome": "bomba-de-posto",
       "rotulos": [
@@ -671,12 +664,12 @@
       ]
      },
      "opcoes": [
-      "Mais diesel",
-      "Mais gasolina",
-      "Quase igual"
+      "As refinarias daqui não fazem gasolina",
+      "A fatia de cada derivado não é igual em todo lugar",
+      "O barril daqui é maior"
      ],
-     "certa": 0,
-     "se_errar": null,
+     "certa": 1,
+     "se_errar": "Aqui também saiu gasolina, só que menos. E barril é medida: tem o mesmo tamanho em todo lugar.",
      "grafico": {
       "tipo": "partes",
       "quando": "depois",
@@ -701,10 +694,11 @@
        "lido_em": "2026-12-22"
       }
      },
-     "descoberta": "Mais diesel. A conta do diesel inclui o biodiesel misturado; a da gasolina, a gasolina de aviação.",
+     "descoberta": "A fatia de cada derivado não é fixa: nos Estados Unidos sai mais gasolina; no Brasil, mais diesel. Aqui, a conta do diesel inclui o biodiesel misturado; a da gasolina, a de aviação.",
      "fatos": [
       "ben-diesel-producao",
-      "ben-gasolina-producao"
+      "ben-gasolina-producao",
+      "rendimento-eua"
      ],
      "simulacao": null
     },
@@ -986,7 +980,7 @@
     {
      "tipo": "palpite",
      "quem": "lia",
-     "fala": "Em 2024, o Brasil comprou petróleo bruto de fora, e vendeu também. Para cada barril comprado, vendeu quantos?",
+     "fala": "Em 2024, o Brasil comprou petróleo bruto de fora e também vendeu para fora. O que foi maior: a compra ou a venda?",
      "acao": "Dê um palpite.",
      "vinheta": {
       "nome": "barris-em-fila",
@@ -1000,9 +994,9 @@
       ]
      },
      "opcoes": [
-      "Menos de 1",
-      "Uns 2",
-      "Uns 6"
+      "A compra, de longe",
+      "Quase iguais",
+      "A venda, de longe"
      ],
      "certa": 2,
      "se_errar": null,
@@ -1030,7 +1024,7 @@
        "lido_em": "2026-12-22"
       }
      },
-     "descoberta": "O Brasil vendeu uns seis barris de petróleo bruto para cada um que comprou. Petróleo não faltava.",
+     "descoberta": "A venda, de longe: uns seis barris de petróleo bruto vendidos para cada um comprado. Petróleo não faltava.",
      "fatos": [
       "brasil-exporta-bruto",
       "brasil-importa-bruto"
@@ -1128,7 +1122,7 @@
     {
      "tipo": "palpite",
      "quem": "lia",
-     "fala": "Em 2025, o Brasil tirou 3,8 milhões de barris de petróleo bruto por dia. Quanto de derivados as refinarias fizeram?",
+     "fala": "Em 2025, o Brasil tirou do chão 3,8 milhões de barris de petróleo bruto por dia. As refinarias daqui fizeram tudo isso de derivados?",
      "acao": "Dê um palpite.",
      "vinheta": {
       "nome": "barris-em-fila",
@@ -1147,9 +1141,9 @@
       "escala": "1 barril = 1 milhão de barris por dia"
      },
      "opcoes": [
-      "2,2 milhões por dia",
-      "3,8 milhões por dia",
-      "5 milhões por dia"
+      "Fizeram bem menos",
+      "Fizeram quase o mesmo",
+      "Fizeram bem mais"
      ],
      "certa": 0,
      "se_errar": null,
@@ -1433,12 +1427,14 @@
   "aberturas": {
    "A": [
     {
-     "tipo": "fala",
+     "tipo": "animacao",
      "quem": "lia",
-     "fala": "Manhã cheia no porto. O primeiro navio a chegar veio buscar petróleo bruto do Brasil. O segundo traz diesel de fora.",
-     "acao": "Leia e toque para seguir.",
+     "fala": "Manhã no cais. Dois navios vêm chegando, e os caminhões estão na entrada, de tanque vazio. Mande entrar.",
+     "acao": "Toque no botão e olhe o cais.",
+     "botao": "Chamar os caminhões",
      "mapa": {
       "lugar": "Brasil",
+      "mostra": "O Brasil aceso, com o oceano Atlântico ao lado.",
       "foco": [
        "BR"
       ],
@@ -1455,8 +1451,7 @@
         "tipo": "mar"
        }
       ],
-      "descricao": "Mapa do Brasil, em destaque.",
-      "mostra": "O Brasil aceso, com o oceano Atlântico ao lado."
+      "descricao": "Mapa do Brasil, em destaque."
      },
      "palco": {
       "cenario": "cais-vazio",
@@ -1471,13 +1466,13 @@
       "pecas": [
        {
         "peca": "navio-tanque-a",
+        "espelhar": true,
         "para": {
          "x": 82,
          "y": 46
         },
         "de": "direita",
-        "duracao": 2500,
-        "espelhar": true
+        "duracao": 6000
        },
        {
         "peca": "navio-tanque-b",
@@ -1486,21 +1481,41 @@
          "y": 46
         },
         "de": "esquerda",
-        "duracao": 4500
+        "duracao": 7000
+       },
+       {
+        "peca": "caminhao-tanque",
+        "para": {
+         "x": 86,
+         "y": 66
+        },
+        "de": "esquerda",
+        "quando": "certo",
+        "duracao": 2600
+       },
+       {
+        "peca": "caminhao-tanque",
+        "para": {
+         "x": 15,
+         "y": 66
+        },
+        "de": "esquerda",
+        "quando": "certo",
+        "duracao": 2000
        }
       ]
      },
-     "descoberta": "O problema da cena: dois navios e um cais só.",
+     "descoberta": "Os caminhões entraram de tanque vazio. E os dois navios querem o mesmo cais.",
      "fatos": [],
      "simulacao": {
-      "premissa": "Cena imaginada no porto onde a Lia trabalha: os navios e os caminhões são inventados. Os números vêm das fontes das lições."
+      "premissa": "Cena imaginada no cais onde a Lia trabalha: os navios, os caminhões e o que acontece com eles são inventados. As ideias vêm das lições."
      }
     },
     {
-     "tipo": "palpite",
+     "tipo": "escolha",
      "quem": "rumo",
-     "fala": "Olha a fila de caminhões! Conte peso e distância. Quanto do transporte de carga do Brasil é por estrada?",
-     "acao": "Dê um palpite.",
+     "fala": "Só cabe um no cais! À direita, o vermelho veio buscar petróleo bruto daqui. À esquerda, o azul traz diesel de fora. Chamo o vermelho?",
+     "acao": "Decida qual navio encosta.",
      "mapa": {
       "lugar": "Brasil",
       "mostra": "O Brasil aceso.",
@@ -1536,17 +1551,30 @@
       "pecas": [
        {
         "peca": "navio-tanque-a",
+        "espelhar": true,
         "para": {
          "x": 82,
          "y": 46
-        },
-        "espelhar": true
+        }
        },
        {
         "peca": "navio-tanque-b",
         "para": {
          "x": 18,
+         "y": 51
+        },
+        "de": {
+         "x": 18,
          "y": 46
+        },
+        "quando": "certo",
+        "duracao": 2500
+       },
+       {
+        "peca": "caminhao-tanque",
+        "para": {
+         "x": 86,
+         "y": 66
         }
        },
        {
@@ -1554,44 +1582,35 @@
         "para": {
          "x": 15,
          "y": 66
-        },
-        "de": "esquerda",
-        "duracao": 1800
-       },
-       {
-        "peca": "caminhao-tanque",
-        "para": {
-         "x": 86,
-         "y": 66
-        },
-        "de": "direita",
-        "duracao": 1800,
-        "espelhar": true
+        }
        }
       ]
      },
      "opcoes": [
-      "Um terço",
-      "Metade",
-      "Dois terços"
+      "O vermelho, do petróleo bruto",
+      "O azul, do diesel",
+      "Tanto faz: os dois servem"
      ],
-     "certa": 2,
-     "se_errar": null,
-     "descoberta": "Dois terços: em 2017, as rodovias fizeram 66% do transporte de carga, contando peso e distância.",
+     "certa": 1,
+     "se_errar": "Olhe os caminhões: o que falta no tanque deles?",
+     "descoberta": "O azul encosta primeiro: diesel é derivado, pronto para o tanque. O petróleo bruto que o vermelho veio buscar não move caminhão.",
      "fatos": [
-      "brasil-carga-rodovia-2017"
+      "produtos-tanque",
+      "separar-bruto"
      ],
      "simulacao": {
-      "premissa": "Cena imaginada no porto onde a Lia trabalha: os navios e os caminhões são inventados. O número do transporte de carga por rodovia é do fato desta tela."
-     }
+      "premissa": "Cena imaginada no cais onde a Lia trabalha: os navios, os caminhões e o que acontece com eles são inventados. As ideias vêm das lições."
+     },
+     "resumo": true
     },
     {
-     "tipo": "fala",
-     "quem": "lia",
-     "fala": "Dois terços, Rumo! E eu tenho um cais só, com esses caminhões de tanque vazio. Me ajude: qual navio encosta primeiro?",
-     "acao": "Leia e toque para seguir.",
+     "tipo": "escolha",
+     "quem": "rumo",
+     "fala": "Tanque cheio, lá vão eles! Mas pra que diesel de fora? Manda petróleo bruto daqui pra uma refinaria e pede só diesel. Dá?",
+     "acao": "Responda ao Rumo.",
      "mapa": {
       "lugar": "Brasil",
+      "mostra": "O Brasil aceso.",
       "foco": [
        "BR"
       ],
@@ -1608,15 +1627,13 @@
         "tipo": "mar"
        }
       ],
-      "descricao": "Mapa do Brasil, em destaque.",
-      "mostra": "O Brasil aceso."
+      "descricao": "Mapa do Brasil, em destaque."
      },
      "palco": {
       "cenario": "cais-vazio",
       "personagens": [
        {
-        "quem": "lia",
-        "pose": "preocupada"
+        "quem": "lia"
        },
        {
         "quem": "rumo"
@@ -1625,40 +1642,58 @@
       "pecas": [
        {
         "peca": "navio-tanque-a",
+        "espelhar": true,
         "para": {
          "x": 82,
          "y": 46
-        },
-        "espelhar": true
+        }
        },
        {
         "peca": "navio-tanque-b",
-        "para": {
+        "para": "esquerda",
+        "de": {
          "x": 18,
-         "y": 46
-        }
+         "y": 51
+        },
+        "duracao": 3500,
+        "espelhar": true
        },
        {
         "peca": "caminhao-tanque",
-        "para": {
-         "x": 15,
-         "y": 66
-        }
-       },
-       {
-        "peca": "caminhao-tanque",
-        "para": {
+        "para": "direita",
+        "de": {
          "x": 86,
          "y": 66
         },
-        "espelhar": true
+        "duracao": 2200
+       },
+       {
+        "peca": "caminhao-tanque",
+        "para": "direita",
+        "de": {
+         "x": 15,
+         "y": 66
+        },
+        "duracao": 3800
        }
       ]
      },
-     "descoberta": "A decisão da Lia: qual navio encosta primeiro no cais.",
-     "fatos": [],
+     "opcoes": [
+      "Dá: a refinaria escolhe",
+      "Não dá: sai tudo junto",
+      "Dá: basta refinar de novo"
+     ],
+     "certa": 1,
+     "se_errar": "Lembre do Drake, na lição 2: ele só queria o querosene.",
+     "descoberta": "Não dá para pedir só diesel: a refinaria pode mudar a fatia de cada derivado, mas a gasolina e os outros continuam saindo junto.",
+     "fatos": [
+      "luz-drake",
+      "separar-bruto",
+      "produtos-tanque",
+      "refinarias-ajuste-2020"
+     ],
      "simulacao": {
-      "premissa": "Cena imaginada no porto onde a Lia trabalha: os navios e os caminhões são inventados. Os números vêm das fontes das lições."
+      "premissa": "Cena imaginada no cais onde a Lia trabalha: os navios, os caminhões e o que acontece com eles são inventados. As ideias vêm das lições."
      }
     }
    ],
@@ -1667,8 +1702,78 @@
   "telas": [
    {
     "tipo": "escolha",
+    "quem": "lia",
+    "fala": "Vaga livre: o vermelho encosta e enche de petróleo bruto do Brasil, para uma refinaria de fora. O que ela precisa saber desse petróleo?",
+    "acao": "Escolha uma resposta.",
+    "mapa": {
+     "lugar": "Brasil",
+     "mostra": "O Brasil aceso.",
+     "foco": [
+      "BR"
+     ],
+     "acender": [
+      "BR"
+     ],
+     "nomes": [
+      {
+       "texto": "oceano Atlântico",
+       "em": [
+        -22,
+        -12
+       ],
+       "tipo": "mar"
+      }
+     ],
+     "descricao": "Mapa do Brasil, em destaque."
+    },
+    "palco": {
+     "cenario": "cais-vazio",
+     "personagens": [
+      {
+       "quem": "lia",
+       "pose": "sinalizando"
+      },
+      {
+       "quem": "rumo"
+      }
+     ],
+     "pecas": [
+      {
+       "peca": "navio-tanque-a",
+       "espelhar": true,
+       "para": {
+        "x": 18,
+        "y": 51
+       },
+       "de": {
+        "x": 82,
+        "y": 46
+       },
+       "duracao": 4500
+      }
+     ]
+    },
+    "opcoes": [
+     "De que poço ele saiu",
+     "Quantos barris o navio leva",
+     "De que tipo ele é"
+    ],
+    "certa": 2,
+    "se_errar": "Lembre do petróleo pesado da lição 3: o que podia dar errado com ele?",
+    "descoberta": "A refinaria precisa saber o tipo do petróleo bruto, leve ou pesado: ela é projetada para certos tipos.",
+    "fatos": [
+     "projeto-refinaria",
+     "oleo-e-processo"
+    ],
+    "simulacao": {
+     "premissa": "Navio e refinaria imaginados, para aplicar a ideia da lição 3. As fontes não dizem o motivo de cada venda de petróleo bruto do Brasil."
+    },
+    "resumo": true
+   },
+   {
+    "tipo": "escolha",
     "quem": "rumo",
-    "fala": "Fácil! Petróleo bruto a gente tem: manda pra refinaria e pede só diesel! Dá pra fazer assim?",
+    "fala": "Lá vai o vermelho, cheio de petróleo bruto do Brasil. E cedo chegou diesel de fora! Vender um e comprar o outro faz sentido?",
     "acao": "Responda ao Rumo.",
     "mapa": {
      "lugar": "Brasil",
@@ -1704,316 +1809,40 @@
      "pecas": [
       {
        "peca": "navio-tanque-a",
-       "para": {
-        "x": 82,
-        "y": 46
-       },
-       "espelhar": true
-      },
-      {
-       "peca": "navio-tanque-b",
-       "para": {
-        "x": 18,
-        "y": 46
-       }
-      },
-      {
-       "peca": "caminhao-tanque",
-       "para": {
-        "x": 15,
-        "y": 66
-       }
-      },
-      {
-       "peca": "caminhao-tanque",
-       "para": {
-        "x": 86,
-        "y": 66
-       },
-       "espelhar": true
-      }
-     ]
-    },
-    "opcoes": [
-     "Dá: a refinaria escolhe",
-     "Não dá: sai tudo junto",
-     "Dá: basta refinar de novo"
-    ],
-    "certa": 1,
-    "se_errar": "Lembre do Drake, na lição 2: ele só queria o querosene.",
-    "descoberta": "Não dá para pedir só diesel: do petróleo bruto, a gasolina e os outros derivados saem junto, querendo ou não.",
-    "fatos": [
-     "luz-drake",
-     "separar-bruto",
-     "produtos-tanque"
-    ],
-    "simulacao": {
-     "premissa": "Cena imaginada no porto onde a Lia trabalha: os navios e os caminhões são inventados. Os números vêm das fontes das lições."
-    }
-   },
-   {
-    "tipo": "escolha",
-    "quem": "lia",
-    "fala": "Caminhões de tanque vazio e um cais só. Qual navio encosta primeiro?",
-    "acao": "Decida pela Lia.",
-    "mapa": {
-     "lugar": "Brasil",
-     "foco": [
-      "BR"
-     ],
-     "acender": [
-      "BR"
-     ],
-     "nomes": [
-      {
-       "texto": "oceano Atlântico",
-       "em": [
-        -22,
-        -12
-       ],
-       "tipo": "mar"
-      }
-     ],
-     "descricao": "Mapa do Brasil, em destaque.",
-     "mostra": "O Brasil aceso."
-    },
-    "palco": {
-     "cenario": "cais-vazio",
-     "personagens": [
-      {
-       "quem": "lia",
-       "pose": "sinalizando"
-      },
-      {
-       "quem": "rumo"
-      }
-     ],
-     "pecas": [
-      {
-       "peca": "navio-tanque-a",
-       "para": {
-        "x": 82,
-        "y": 46
-       },
-       "espelhar": true
-      },
-      {
-       "peca": "navio-tanque-b",
-       "para": {
-        "x": 18,
-        "y": 51
-       },
+       "espelhar": true,
+       "para": "esquerda",
        "de": {
         "x": 18,
-        "y": 46
+        "y": 51
        },
-       "quando": "certo",
-       "duracao": 2500
-      },
-      {
-       "peca": "caminhao-tanque",
-       "para": {
-        "x": 15,
-        "y": 66
-       }
-      },
-      {
-       "peca": "caminhao-tanque",
-       "para": {
-        "x": 86,
-        "y": 66
-       },
-       "espelhar": true
+       "duracao": 6000
       }
      ]
     },
     "opcoes": [
-     "O que traz diesel",
-     "O que chegou primeiro",
-     "Tanto faz: os dois servem"
+     "Não: é tudo petróleo",
+     "Faz: petróleo bruto não é diesel pronto",
+     "Faz: o petróleo daqui não dá diesel"
     ],
-    "certa": 0,
-    "se_errar": "Olhe a fila de caminhões: o que falta a eles?",
-    "descoberta": "O navio que traz diesel encosta primeiro, mesmo tendo chegado depois: diesel é derivado, pronto para o tanque. O outro veio buscar petróleo bruto, que não move caminhão.",
+    "certa": 1,
+    "se_errar": "Pense nos caminhões desta manhã: o que encheu o tanque deles?",
+    "descoberta": "Faz sentido: ter petróleo bruto não é ter diesel pronto, e as refinarias daqui não atendem todo o consumo. Em 2025, 23% do diesel usado no Brasil veio de fora.",
     "fatos": [
-     "separar-bruto"
+     "brasil-diesel-2025",
+     "brasil-refino-diesel-demanda"
     ],
     "simulacao": {
-     "premissa": "Cena imaginada no porto onde a Lia trabalha: os navios e os caminhões são inventados. Os números vêm das fontes das lições."
-    },
-    "resumo": true
-   },
-   {
-    "tipo": "fala",
-    "quem": "rumo",
-    "fala": "Diesel no cais! Ei, Lia, e o terceiro navio da sua lista? Traz petróleo bruto de fora, para uma refinaria daqui.",
-    "acao": "Leia e toque para seguir.",
-    "mapa": {
-     "lugar": "Brasil",
-     "foco": [
-      "BR"
-     ],
-     "acender": [
-      "BR"
-     ],
-     "nomes": [
-      {
-       "texto": "oceano Atlântico",
-       "em": [
-        -22,
-        -12
-       ],
-       "tipo": "mar"
-      }
-     ],
-     "descricao": "Mapa do Brasil, em destaque.",
-     "mostra": "O Brasil aceso."
-    },
-    "palco": {
-     "cenario": "cais-vazio",
-     "personagens": [
-      {
-       "quem": "lia",
-       "pose": "anotando"
-      },
-      {
-       "quem": "rumo",
-       "pose": "apontando"
-      }
-     ],
-     "pecas": [
-      {
-       "peca": "navio-tanque-a",
-       "para": {
-        "x": 82,
-        "y": 46
-       },
-       "espelhar": true
-      },
-      {
-       "peca": "navio-tanque-b",
-       "para": {
-        "x": 18,
-        "y": 51
-       }
-      },
-      {
-       "peca": "caminhao-tanque",
-       "para": {
-        "x": 15,
-        "y": 66
-       }
-      },
-      {
-       "peca": "caminhao-tanque",
-       "para": {
-        "x": 86,
-        "y": 66
-       },
-       "espelhar": true
-      }
-     ]
-    },
-    "descoberta": "Um terceiro navio: petróleo bruto de fora chegando a um país que vende petróleo bruto.",
-    "fatos": [],
-    "simulacao": {
-     "premissa": "Cena imaginada no porto onde a Lia trabalha: os navios e os caminhões são inventados. Os números vêm das fontes das lições."
+     "premissa": "Cena imaginada no cais onde a Lia trabalha: os navios e os caminhões são inventados. O número do diesel é do fato desta tela."
     }
    },
    {
     "tipo": "escolha",
     "quem": "rumo",
-    "fala": "Pra que petróleo de fora? Dá o daqui pra essa refinaria! O que ela precisa saber do petróleo daqui antes de aceitar?",
-    "acao": "Escolha uma resposta.",
-    "mapa": {
-     "lugar": "Brasil",
-     "mostra": "O Brasil aceso.",
-     "foco": [
-      "BR"
-     ],
-     "acender": [
-      "BR"
-     ],
-     "nomes": [
-      {
-       "texto": "oceano Atlântico",
-       "em": [
-        -22,
-        -12
-       ],
-       "tipo": "mar"
-      }
-     ],
-     "descricao": "Mapa do Brasil, em destaque."
-    },
-    "palco": {
-     "cenario": "cais-vazio",
-     "personagens": [
-      {
-       "quem": "lia"
-      },
-      {
-       "quem": "rumo"
-      }
-     ],
-     "pecas": [
-      {
-       "peca": "navio-tanque-a",
-       "para": {
-        "x": 82,
-        "y": 46
-       },
-       "espelhar": true
-      },
-      {
-       "peca": "navio-tanque-b",
-       "para": {
-        "x": 18,
-        "y": 51
-       }
-      },
-      {
-       "peca": "caminhao-tanque",
-       "para": {
-        "x": 15,
-        "y": 66
-       }
-      },
-      {
-       "peca": "caminhao-tanque",
-       "para": {
-        "x": 86,
-        "y": 66
-       },
-       "espelhar": true
-      }
-     ]
-    },
-    "opcoes": [
-     "De que poço ele saiu",
-     "Quanto tempo ele viajou",
-     "De que tipo ele é"
-    ],
-    "certa": 2,
-    "se_errar": "O que podia dar errado com o petróleo pesado do seu caso?",
-    "descoberta": "Antes de trocar um petróleo por outro, a refinaria precisa saber o tipo dele: ela é projetada para certos tipos de petróleo bruto.",
-    "fatos": [
-     "projeto-refinaria",
-     "oleo-e-processo"
-    ],
-    "simulacao": {
-     "premissa": "Navio e refinaria imaginados, para aplicar a ideia da lição 3. As fontes não dizem o motivo de cada compra de petróleo bruto do Brasil."
-    },
-    "resumo": true
-   },
-   {
-    "tipo": "escolha",
-    "quem": "rumo",
-    "fala": "Entendi quase tudo! Agora responda você: o barril da notícia é o que você põe no tanque?",
+    "fala": "Um caminhão já voltou vazio. E o rádio avisa: “o petróleo subiu”. Responda você: o barril da notícia é o que você põe no tanque?",
     "acao": "Escolha a resposta da unidade.",
     "mapa": {
      "lugar": "Brasil",
-     "mostra": "Depois da resposta, a foto do posto sai e o mapa mostra o Brasil aceso.",
+     "mostra": "O Brasil aceso. A foto do posto entra pelo botão do palco, depois da resposta.",
      "foco": [
       "BR"
      ],
@@ -2034,34 +1863,13 @@
      ],
      "pecas": [
       {
-       "peca": "navio-tanque-a",
-       "para": {
-        "x": 82,
-        "y": 46
-       },
-       "espelhar": true
-      },
-      {
-       "peca": "navio-tanque-b",
-       "para": {
-        "x": 18,
-        "y": 51
-       }
-      },
-      {
        "peca": "caminhao-tanque",
        "para": {
         "x": 15,
         "y": 66
-       }
-      },
-      {
-       "peca": "caminhao-tanque",
-       "para": {
-        "x": 86,
-        "y": 66
        },
-       "espelhar": true
+       "de": "esquerda",
+       "duracao": 2400
       }
      ]
     },
@@ -2078,10 +1886,12 @@
      "produtos-tanque",
      "separar-bruto"
     ],
-    "simulacao": null,
+    "simulacao": {
+     "premissa": "Caminhão e notícia de rádio inventados: a notícia é a manchete de onde a unidade parte. A resposta se apoia nos fatos desta tela."
+    },
     "imagem": {
      "id": "posto-bananal",
-     "quando": "antes",
+     "quando": "depois",
      "foco": [
       0.5,
       0.7
