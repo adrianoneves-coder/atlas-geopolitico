@@ -18,6 +18,8 @@
  *   problemasDoCatalogo(cat)     -> { erros, arquivos } de arte/palco.json: o que está errado nele e os arquivos que ele usa
  *   problemasDoPalco(tela, cat)  -> { erros, avisos } do campo "palco" (cat = arte/palco.json, o catálogo de cenários, poses e peças)
  *   palcoDaTela(tela, cat)       -> o palco normalizado { cenario, personagens, pecas, descricao }, ou null (sem palco ou com erro)
+ *   problemasDaVinheta(tela, cat) -> { erros, avisos } do campo "vinheta" (cat = LabVinhetas.catalogo, de vinhetas.js)
+ *   vinhetaDaTela(tela, cat)     -> a vinheta normalizada { nome, descricao, p: os parâmetros }, ou null (sem vinheta ou com erro)
  *   resolverNome(v, dados)       -> um item de "mapa.nomes": { id, texto, lat, lng, tipo: 'pais' | 'lugar' | 'mar' | 'regiao' } ou null
  *   partes(unidade)              -> [{ id, tipo: 'licao' | 'cena', titulo, subtitulo, objetivo, telas }]
  *   partesDaTrilha(unidade)      -> as partes que a trilha toca, na ordem: as lições e uma cena só (a primeira abertura)
@@ -25,7 +27,8 @@
  *   criarSessao(telas)           -> a fila de uma parte, com o erro voltando no fim (ver abaixo)
  *   conferirResposta(tela, resp) -> true | false
  *   validarUnidade(u, dados)     -> { erros: [], avisos: [] }
- *   dados = { fatos: { id: fato }, lugares: { chave: lugar }, paises: { A2: país }, imagens?: { id: ficha de img/creditos.json }, palco?: arte/palco.json }
+ *   dados = { fatos: { id: fato }, lugares: { chave: lugar }, paises: { A2: país }, imagens?: { id: ficha de img/creditos.json }, palco?: arte/palco.json,
+ *             vinhetas?: LabVinhetas.catalogo }
  *   (com "imagens", o validador confere que o id da imagem existe; a ficha com arquivoExiste === false também é erro)
  */
 (function (raiz) {
@@ -464,6 +467,60 @@
     };
   }
 
+  /* ------------------------------------------------------------ a vinheta da tela
+   * "vinheta": { "nome": "...", "descricao"?: "...", ...parâmetros } põe no palco, no lugar do mapa, um desenho animado
+   * do catálogo de vinhetas.js. O catálogo diz os parâmetros de cada nome ("campos"):
+   *   texto { max }   numero { min, max, inteiro }   textos { min, max, cada }   numeros { n, min, max }
+   *   indice { de }   indices { de }   (posições, a partir de 0, da lista "de")   logico (true ou false);
+   *   "obrigatorio" em qualquer um.
+   * Fora "conclusao": nela o painel muda de tamanho depois da resposta (as peças somem), e o palco da vinheta, que
+   * cede altura nessa hora, mediria o painel antes da mudança. */
+  const VINHETA_VALE = ['escolha', 'aconteceu', 'ordenar', 'palpite'];
+  const VINHETA_FIXOS = ['nome', 'descricao'];
+  function problemasDaVinheta(t, cat) {
+    const erros = [], avisos = [], v = t.vinheta;
+    if (!ehObjeto(v)) { erros.push('tem de ser { "nome": "..." } (mais os parâmetros da vinheta)'); return { erros, avisos }; }
+    if (!ehObjeto(cat)) { erros.push('não achei o catálogo das vinhetas (vinhetas.js)'); return { erros, avisos }; }
+    if (!ehTexto(v.nome) || !tem(cat, v.nome)) { erros.push(`"nome" que não existe em vinhetas.js: ${JSON.stringify(v.nome)} (valem: ${Object.keys(cat).join(', ')})`); return { erros, avisos }; }
+    if (!VINHETA_VALE.includes(t.tipo)) erros.push(`vinheta não vale em "${t.tipo}" (vale em: ${VINHETA_VALE.join(', ')})`);
+    if (t.palco != null) erros.push('tela com "palco" não leva "vinheta" (os dois ocupam o lugar do mapa)');
+    if (ehObjeto(t.grafico) && (t.grafico.quando == null || t.grafico.quando === 'antes')) erros.push('com gráfico "antes", a vinheta não aparece: tire um dos dois');
+    if (v.descricao != null && !ehTexto(v.descricao)) erros.push('"descricao" tem de ser texto');
+    const campos = cat[v.nome].campos || {};
+    const sobra = Object.keys(v).filter(k => !VINHETA_FIXOS.includes(k) && !tem(campos, k));
+    if (sobra.length) avisos.push(`campo que a vinheta "${v.nome}" não usa: ${sobra.join(', ')}${Object.keys(campos).length ? ` (use ${Object.keys(campos).map(c => `"${c}"`).join(', ')})` : ' (ela não tem parâmetros)'}`);
+    const lista = k => (ehLista(v[k]) ? v[k] : []);
+    const ehIndice = (x, de) => Number.isInteger(x) && x >= 0 && x < lista(de).length;
+    for (const [k, c] of Object.entries(campos)) {
+      const x = v[k], veio = ` (veio ${JSON.stringify(x)})`;
+      if (x == null) { if (c.obrigatorio) erros.push(`a vinheta "${v.nome}" precisa de "${k}"`); continue; }
+      if (c.tipo === 'texto') {
+        if (!ehTexto(x)) erros.push(`"${k}" tem de ser texto${veio}`);
+        else if (x.trim().length > c.max) erros.push(`"${k}" com ${x.trim().length} caracteres (máximo ${c.max})`);
+      } else if (c.tipo === 'numero') {
+        if (!ehNumero(x) || x < c.min || x > c.max || (c.inteiro && !Number.isInteger(x))) erros.push(`"${k}" tem de ser um número${c.inteiro ? ' inteiro' : ''} de ${c.min} a ${c.max}${veio}`);
+      } else if (c.tipo === 'textos') {
+        if (!ehLista(x) || x.length < c.min || x.length > c.max || !x.every(ehTexto)) erros.push(`"${k}" tem de ser uma lista de ${c.min === c.max ? c.min : `${c.min} a ${c.max}`} textos${veio}`);
+        else for (const s of x) if (s.trim().length > c.cada) erros.push(`"${k}": "${s.trim()}" tem ${s.trim().length} caracteres (máximo ${c.cada})`);
+      } else if (c.tipo === 'numeros') {
+        if (!ehLista(x) || x.length !== c.n || !x.every(n => ehNumero(n) && n >= c.min && n <= c.max)) erros.push(`"${k}" tem de ser uma lista de ${c.n} números de ${c.min} a ${c.max}${veio}`);
+      } else if (c.tipo === 'indice') {
+        if (!ehIndice(x, c.de)) erros.push(`"${k}" tem de ser a posição (a partir de 0) de um item de "${c.de}"${veio}`);
+      } else if (c.tipo === 'logico') {
+        if (typeof x !== 'boolean') erros.push(`"${k}" tem de ser true ou false${veio}`);
+      } else if (c.tipo === 'indices') {
+        if (!ehLista(x) || !x.every(i => ehIndice(i, c.de)) || new Set(x).size !== x.length) erros.push(`"${k}" tem de ser uma lista de posições (a partir de 0) de "${c.de}", sem repetir${veio}`);
+      }
+    }
+    return { erros, avisos };
+  }
+  function vinhetaDaTela(t, cat) {
+    if (!ehObjeto(t) || t.vinheta == null || problemasDaVinheta(t, cat).erros.length) return null;
+    const v = t.vinheta, p = {};
+    for (const k of Object.keys(cat[v.nome].campos || {})) if (v[k] != null) p[k] = typeof v[k] === 'string' ? v[k].trim() : ehLista(v[k]) ? v[k].map(x => (typeof x === 'string' ? x.trim() : x)) : v[k];
+    return { nome: v.nome, descricao: ehTexto(v.descricao) ? v.descricao.trim() : null, p };
+  }
+
   function conferirResposta(t, resp) {
     switch (t.tipo) {
       case 'escolha': case 'aconteceu': case 'palpite': return resp === t.certa;
@@ -680,8 +737,11 @@
       // gráfico "antes" ocupa o palco a tela toda: o mapa fica opcional (e, se vier, não aparece)
       // (vale a intenção do arquivo: um gráfico com erro já é acusado abaixo, sem somar a falta do mapa)
       const grafCobre = ehObjeto(t.grafico) && (t.grafico.quando == null || t.grafico.quando === 'antes');
+      // a vinheta também fica no lugar do mapa a tela toda
       if (grafCobre) {
         if (t.mapa != null) aviso(onde, 'com gráfico "antes", o mapa não aparece: o campo "mapa" pode sair');
+      } else if (ehObjeto(t.vinheta)) {
+        if (t.mapa != null) aviso(onde, 'com vinheta, o mapa não aparece: o campo "mapa" pode sair');
       } else {
         if (!ehObjeto(t.mapa) || !ehTexto(t.mapa.lugar)) erro(onde, 'falta "mapa.lugar"');
         else if (!resolverLugar(t.mapa.lugar, dados)) aviso(onde, `o tocador não conhece o lugar "${t.mapa.lugar}": enquadra pelos campos de máquina ou mostra o mundo`);
@@ -757,6 +817,11 @@
         if (contexto !== 'cena') erro(`${onde}.palco`, 'o palco só vale nas telas da cena');
         conferirPalco(t, `${onde}.palco`);
       }
+      if (t.vinheta != null) {
+        const pv = problemasDaVinheta(t, dados && dados.vinhetas);
+        for (const m of pv.erros) erro(`${onde}.vinheta`, m);
+        for (const m of pv.avisos) aviso(`${onde}.vinheta`, m);
+      }
     }
     function conferirPalco(t, o) {
       const pp = problemasDoPalco(t, dados && dados.palco);
@@ -792,6 +857,12 @@
 
     function validarSequencia(telas, onde, contexto) {
       telas.forEach((t, i) => validarTela(t, `${onde}.telas[${i}]`, contexto));
+      // a mesma vinheta em duas telas seguidas cansa: é aviso
+      const nomeDaVinheta = t => (ehObjeto(t) && ehObjeto(t.vinheta) && ehTexto(t.vinheta.nome) ? t.vinheta.nome : null);
+      for (let i = 1; i < telas.length; i++) {
+        const n = nomeDaVinheta(telas[i]);
+        if (n && n === nomeDaVinheta(telas[i - 1])) aviso(`${onde}.telas[${i}]`, `a mesma vinheta ("${n}") da tela anterior`);
+      }
     }
     function semFalasSeguidas(telas, onde) {
       for (let i = 1; i < telas.length; i++) {
@@ -872,7 +943,7 @@
     TIPOS, VALEM_PONTO, DISCIPLINAS, MAX_FALA, MAX_OBJETIVO, MAX_QUANDO, MAX_MANCHETE, LACUNA, CAMPOS_MAQUINA, IMAGEM_ANTES, IMAGEM_DEPOIS,
     TIPOS_GRAFICO, GRAFICO_ANTES, GRAFICO_DEPOIS,
     normalizar, resolverLugar, resolverNome, ehPontoDeDesenho, temCamposDeMaquina, jogavel, valePonto, imagemDaTela, conferirResposta,
-    problemasDoGrafico, graficoDaTela, graficoTocavel, problemasDoCatalogo, problemasDoPalco, palcoDaTela,
+    problemasDoGrafico, graficoDaTela, graficoTocavel, problemasDoCatalogo, problemasDoPalco, palcoDaTela, problemasDaVinheta, vinhetaDaTela,
     partes, partesDaTrilha, acharParte, criarSessao, validarUnidade,
   });
 })(typeof window !== 'undefined' ? window : globalThis);

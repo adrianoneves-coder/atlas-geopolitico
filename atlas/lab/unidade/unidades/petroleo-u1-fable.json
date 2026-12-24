@@ -83,27 +83,9 @@
      "quem": "lia",
      "fala": "Este navio está enchendo de petróleo, no Iraque. Petróleo se vende por barril. Quantos litros tem um barril?",
      "acao": "Dê um palpite.",
-     "mapa": {
-      "lugar": "Iraque",
-      "mostra": "Depois do palpite, a foto sai e o mapa mostra o Iraque aceso, com o Golfo Pérsico ao lado.",
-      "foco": [
-       "IQ",
-       "Ormuz"
-      ],
-      "acender": [
-       "IQ"
-      ],
-      "nomes": [
-       {
-        "texto": "Golfo Pérsico",
-        "em": [
-         50.3,
-         27.6
-        ],
-        "tipo": "mar"
-       }
-      ],
-      "descricao": "Mapa do Iraque, em destaque, com o Golfo Pérsico ao lado."
+     "vinheta": {
+      "nome": "barril",
+      "depois": "159 litros"
      },
      "opcoes": [
       "Uns 50 litros",
@@ -127,26 +109,14 @@
      "quem": "rumo",
      "fala": "Ninguém põe petróleo no tanque. Antes ele passa por uma refinaria, como esta, em Cubatão (SP). O que sai dela?",
      "acao": "Dê um palpite.",
-     "mapa": {
-      "lugar": "Brasil",
-      "mostra": "Depois do palpite, a foto sai e o mapa mostra o Brasil aceso.",
-      "foco": [
-       "BR"
+     "vinheta": {
+      "nome": "torre",
+      "rotulos": [
+       "gasolina",
+       "querosene de avião",
+       "diesel"
       ],
-      "acender": [
-       "BR"
-      ],
-      "nomes": [
-       {
-        "texto": "oceano Atlântico",
-        "em": [
-         -22,
-         -12
-        ],
-        "tipo": "mar"
-       }
-      ],
-      "descricao": "Mapa do Brasil, em destaque."
+      "saidas_depois": true
      },
      "opcoes": [
       "Petróleo mais limpo",
@@ -172,16 +142,10 @@
      "quem": "rumo",
      "fala": "Refinarias dos Estados Unidos, 2025. De cada 100 barris de petróleo bruto, quantos viraram gasolina?",
      "acao": "Dê um palpite.",
-     "mapa": {
-      "lugar": "US",
-      "mostra": "Os Estados Unidos acesos.",
-      "foco": [
-       "US"
-      ],
-      "acender": [
-       "US"
-      ],
-      "descricao": "Mapa dos Estados Unidos, em destaque."
+     "vinheta": {
+      "nome": "cem-barris",
+      "acesos": 46,
+      "rotulo": "gasolina: 46 de 100"
      },
      "opcoes": [
       "Um quarto",
@@ -201,16 +165,11 @@
      "quem": "lia",
      "fala": "Só 46 de cada 100 barris viraram gasolina nos Estados Unidos. O que foi feito do resto?",
      "acao": "Escolha uma resposta.",
-     "mapa": {
-      "lugar": "US",
-      "foco": [
-       "US"
-      ],
-      "acender": [
-       "US"
-      ],
-      "descricao": "Mapa dos Estados Unidos, em destaque.",
-      "mostra": "Os Estados Unidos acesos. Com a resposta certa, a barra do que sai de 100 barris abre pelo botão do palco."
+     "vinheta": {
+      "nome": "barril",
+      "cheio": 46,
+      "rotulo": "gasolina",
+      "depois": "diesel e outros derivados"
      },
      "opcoes": [
       "Virou diesel e outros derivados",
@@ -345,26 +304,9 @@
      "quem": "lia",
      "fala": "Siga um diesel que chega pronto ao Brasil, de navio. Ponha o caminho dele em ordem, do começo ao fim.",
      "acao": "Toque na ordem do caminho.",
-     "mapa": {
-      "lugar": "Brasil",
-      "mostra": "Brasil aceso, com o oceano Atlântico ao lado. Sem rota: o caminho é a pessoa que monta.",
-      "foco": [
-       "BR"
-      ],
-      "acender": [
-       "BR"
-      ],
-      "nomes": [
-       {
-        "texto": "oceano Atlântico",
-        "em": [
-         -22,
-         -12
-        ],
-        "tipo": "mar"
-       }
-      ],
-      "descricao": "Mapa do Brasil, em destaque, com o oceano Atlântico ao lado."
+     "vinheta": {
+      "nome": "navio-tanque",
+      "rotulo": "diesel"
      },
      "opcoes": [
       "Navio",
@@ -392,26 +334,13 @@
      "quem": "rumo",
      "fala": "Caminhões como estes, no Maranhão, rodam a diesel. Aviões voam com querosene de avião. O que os dois combustíveis têm em comum?",
      "acao": "Escolha uma resposta.",
-     "mapa": {
-      "lugar": "Brasil",
-      "mostra": "Depois da resposta, a foto dos caminhões sai e o mapa mostra o Brasil aceso.",
-      "foco": [
-       "BR"
+     "vinheta": {
+      "nome": "caminhao-e-aviao",
+      "rotulos": [
+       "diesel",
+       "querosene de avião"
       ],
-      "acender": [
-       "BR"
-      ],
-      "nomes": [
-       {
-        "texto": "oceano Atlântico",
-        "em": [
-         -22,
-         -12
-        ],
-        "tipo": "mar"
-       }
-      ],
-      "descricao": "Mapa do Brasil, em destaque."
+      "depois": "petróleo bruto"
      },
      "opcoes": [
       "São o mesmo combustível",
@@ -436,16 +365,8 @@
      "quem": "lia",
      "fala": "Notícia: “País bate recorde de petróleo.” Um leitor comemora: “vai sobrar gasolina!” O que ele confundiu?",
      "acao": "Escolha uma resposta.",
-     "mapa": {
-      "lugar": "Brasil",
-      "mostra": "O mundo, sem nenhum país aceso: a notícia e o leitor do caso são inventados.",
-      "caixa": [
-       -170,
-       -55,
-       180,
-       75
-      ],
-      "descricao": "Mapa do mundo, sem nenhum país em destaque."
+     "vinheta": {
+      "nome": "cavalo-de-pau"
      },
      "opcoes": [
       "Petróleo bruto com derivado",
@@ -480,16 +401,8 @@
      "quem": "rumo",
      "fala": "1859: abrem o primeiro poço de petróleo dos Estados Unidos. O que queriam tirar dele?",
      "acao": "Dê um palpite.",
-     "mapa": {
-      "lugar": "US",
-      "foco": [
-       "US"
-      ],
-      "acender": [
-       "US"
-      ],
-      "descricao": "Mapa dos Estados Unidos, em destaque.",
-      "mostra": "Os Estados Unidos acesos. Sem foto: não há imagem de 1859 na pasta."
+     "vinheta": {
+      "nome": "poco-1859"
      },
      "opcoes": [
       "Gasolina para carro",
@@ -511,16 +424,8 @@
      "manchete": "Drake faz querosene do petróleo para iluminar. A gasolina que sai junto, ele joga fora.",
      "fala": "Por que ele jogava a gasolina fora?",
      "acao": "Escolha a explicação.",
-     "mapa": {
-      "lugar": "US",
-      "foco": [
-       "US"
-      ],
-      "acender": [
-       "US"
-      ],
-      "descricao": "Mapa dos Estados Unidos, em destaque.",
-      "mostra": "Os Estados Unidos acesos."
+     "vinheta": {
+      "nome": "lampiao"
      },
      "opcoes": [
       "Não tinha uso para ela",
@@ -541,16 +446,14 @@
      "quem": "rumo",
      "fala": "Em 2025, nos Estados Unidos, qual derivado mais saiu de cada barril?",
      "acao": "Escolha uma resposta.",
-     "mapa": {
-      "lugar": "US",
-      "foco": [
-       "US"
+     "vinheta": {
+      "nome": "torre",
+      "rotulos": [
+       "gasolina",
+       "querosene de avião",
+       "diesel"
       ],
-      "acender": [
-       "US"
-      ],
-      "descricao": "Mapa dos Estados Unidos, em destaque.",
-      "mostra": "Os Estados Unidos acesos."
+      "destaque": 0
      },
      "opcoes": [
       "Querosene de avião",
@@ -571,16 +474,8 @@
      "quem": "lia",
      "fala": "Em 2019, de cada 100 barris saíam pouco mais de 10 de querosene de avião nos Estados Unidos. E em 2020, ano da pandemia?",
      "acao": "Dê um palpite.",
-     "mapa": {
-      "lugar": "US",
-      "foco": [
-       "US"
-      ],
-      "acender": [
-       "US"
-      ],
-      "descricao": "Mapa dos Estados Unidos, em destaque.",
-      "mostra": "Os Estados Unidos acesos. Depois do palpite, a linha do querosene de avião, de 2015 a 2020, entra pelo botão do palco."
+     "vinheta": {
+      "nome": "aviao"
      },
      "opcoes": [
       "3 barris",
@@ -643,16 +538,8 @@
      "quem": "lia",
      "fala": "Monte o que aconteceu em 2020, da causa ao efeito.",
      "acao": "Toque na ordem certa.",
-     "mapa": {
-      "lugar": "US",
-      "foco": [
-       "US"
-      ],
-      "acender": [
-       "US"
-      ],
-      "descricao": "Mapa dos Estados Unidos, em destaque.",
-      "mostra": "Os Estados Unidos acesos."
+     "vinheta": {
+      "nome": "tanques"
      },
      "opcoes": [
       "Refinarias fazem menos querosene",
@@ -678,16 +565,8 @@
      "quem": "rumo",
      "fala": "Depois de 2020, a fatia do querosene de avião subiu de novo nos Estados Unidos. Em quanto tempo chegou ao nível de 2019?",
      "acao": "Dê um palpite.",
-     "mapa": {
-      "lugar": "US",
-      "foco": [
-       "US"
-      ],
-      "acender": [
-       "US"
-      ],
-      "descricao": "Mapa dos Estados Unidos, em destaque.",
-      "mostra": "Os Estados Unidos acesos. Depois do palpite, a linha inteira, de 2015 a 2025, entra pelo botão do palco."
+     "vinheta": {
+      "nome": "aviao"
      },
      "opcoes": [
       "Um ano",
@@ -774,26 +653,12 @@
      "quem": "lia",
      "fala": "Nos Estados Unidos sai mais gasolina. E no Brasil, em 2024?",
      "acao": "Dê um palpite.",
-     "mapa": {
-      "lugar": "Brasil",
-      "foco": [
-       "BR"
-      ],
-      "acender": [
-       "BR"
-      ],
-      "nomes": [
-       {
-        "texto": "oceano Atlântico",
-        "em": [
-         -22,
-         -12
-        ],
-        "tipo": "mar"
-       }
-      ],
-      "descricao": "Mapa do Brasil, em destaque.",
-      "mostra": "O Brasil aceso. Depois do palpite, a barra de diesel e gasolina abre pelo botão do palco."
+     "vinheta": {
+      "nome": "bomba-de-posto",
+      "rotulos": [
+       "diesel",
+       "gasolina"
+      ]
      },
      "opcoes": [
       "Mais diesel",
@@ -838,16 +703,15 @@
      "quem": "rumo",
      "fala": "Imagine um aparelho novo, que todo mundo compra e que só funciona com querosene. Nas refinarias, o que acontece com a gasolina?",
      "acao": "Escolha uma resposta.",
-     "mapa": {
-      "lugar": "Brasil",
-      "mostra": "O mundo, sem nenhum país aceso: o aparelho do caso é inventado.",
-      "caixa": [
-       -170,
-       -55,
-       180,
-       75
+     "vinheta": {
+      "nome": "torre",
+      "rotulos": [
+       "gasolina",
+       "querosene"
       ],
-      "descricao": "Mapa do mundo, sem nenhum país em destaque."
+      "antes": [
+       1
+      ]
      },
      "opcoes": [
       "Deixa de sair",
@@ -883,16 +747,8 @@
      "quem": "rumo",
      "fala": "Há petróleo bruto leve e pesado. O leve dá gasolina com menos etapas. A maioria das refinarias dos Estados Unidos foi feita para qual?",
      "acao": "Dê um palpite.",
-     "mapa": {
-      "lugar": "US",
-      "foco": [
-       "US"
-      ],
-      "acender": [
-       "US"
-      ],
-      "descricao": "Mapa dos Estados Unidos, em destaque.",
-      "mostra": "Os Estados Unidos acesos."
+     "vinheta": {
+      "nome": "leve-e-pesado"
      },
      "opcoes": [
       "O leve",
@@ -1117,26 +973,16 @@
      "quem": "lia",
      "fala": "Em 2024, o Brasil comprou petróleo bruto de fora, e vendeu também. Para cada barril comprado, vendeu quantos?",
      "acao": "Dê um palpite.",
-     "mapa": {
-      "lugar": "Brasil",
-      "mostra": "O Brasil aceso. Depois do palpite, a barra do que o Brasil vendeu e comprou entra pelo botão do palco.",
-      "foco": [
-       "BR"
+     "vinheta": {
+      "nome": "barris-em-fila",
+      "rotulos": [
+       "comprou",
+       "vendeu"
       ],
-      "acender": [
-       "BR"
-      ],
-      "nomes": [
-       {
-        "texto": "oceano Atlântico",
-        "em": [
-         -22,
-         -12
-        ],
-        "tipo": "mar"
-       }
-      ],
-      "descricao": "Mapa do Brasil, em destaque."
+      "barris": [
+       1,
+       6
+      ]
      },
      "opcoes": [
       "Menos de 1",
@@ -1181,16 +1027,9 @@
      "quem": "rumo",
      "fala": "Estados Unidos, 2015: a maior parte do petróleo bruto tirado lá era leve. O que as refinarias de lá mais compravam de fora?",
      "acao": "Escolha uma resposta.",
-     "mapa": {
-      "lugar": "US",
-      "foco": [
-       "US"
-      ],
-      "acender": [
-       "US"
-      ],
-      "descricao": "Mapa dos Estados Unidos, em destaque.",
-      "mostra": "Os Estados Unidos acesos."
+     "vinheta": {
+      "nome": "navio-tanque",
+      "rotulo": "petróleo bruto"
      },
      "opcoes": [
       "Petróleo mais leve",
@@ -1211,16 +1050,8 @@
      "quem": "lia",
      "fala": "Você tira petróleo pesado, e as refinarias da sua região foram feitas para o leve. O que falta nelas para receber o seu petróleo?",
      "acao": "Escolha uma resposta.",
-     "mapa": {
-      "lugar": "Brasil",
-      "mostra": "O mundo, sem nenhum país aceso: o produtor e a região do caso são inventados.",
-      "caixa": [
-       -170,
-       -55,
-       180,
-       75
-      ],
-      "descricao": "Mapa do mundo, sem nenhum país em destaque."
+     "vinheta": {
+      "nome": "leve-e-pesado"
      },
      "opcoes": [
       "Mais trabalhadores",
@@ -1243,16 +1074,8 @@
      "quem": "lia",
      "fala": "Você tira petróleo pesado. As refinarias da sua região, feitas para o leve, não foram adaptadas. O que você faz com ele?",
      "acao": "Decida o destino do seu petróleo.",
-     "mapa": {
-      "lugar": "Brasil",
-      "mostra": "O mundo, sem nenhum país aceso: o produtor e a região do caso são inventados.",
-      "caixa": [
-       -170,
-       -55,
-       180,
-       75
-      ],
-      "descricao": "Mapa do mundo, sem nenhum país em destaque."
+     "vinheta": {
+      "nome": "cavalo-de-pau"
      },
      "opcoes": [
       "Vendo para refinarias de fora",
@@ -1287,40 +1110,21 @@
      "quem": "lia",
      "fala": "Em 2025, o Brasil tirou 3,8 milhões de barris de petróleo bruto por dia. Quanto de derivados as refinarias fizeram?",
      "acao": "Dê um palpite.",
-     "mapa": {
-      "lugar": "Brasil",
-      "foco": [
-       "BR"
+     "vinheta": {
+      "nome": "barris-em-fila",
+      "rotulos": [
+       "petróleo bruto",
+       "derivados"
       ],
-      "acender": [
-       "BR"
+      "barris": [
+       3.8,
+       2.2
       ],
-      "nomes": [
-       {
-        "texto": "oceano Atlântico",
-        "em": [
-         -22,
-         -12
-        ],
-        "tipo": "mar"
-       }
+      "legendas": [
+       "3,8 milhões de barris por dia",
+       "2,2 milhões de barris por dia"
       ],
-      "descricao": "Mapa do Brasil, em destaque, com a produção de petróleo bruto de 2025: 3,8 milhões de barris por dia.",
-      "mostra": "Brasil aceso, com a produção de petróleo bruto de 2025 ao lado. Depois do palpite, o número troca para a produção de derivados.",
-      "numero": {
-       "lugar": "BR",
-       "valor": 3.8,
-       "sufixo": " milhões de barris/dia",
-       "fato": "bruto-br-2025"
-      },
-      "depois": {
-       "numero": {
-        "lugar": "BR",
-        "valor": 2.2,
-        "sufixo": " milhões de barris/dia",
-        "fato": "refino-br-2025"
-       }
-      }
+      "escala": "1 barril = 1 milhão de barris por dia"
      },
      "opcoes": [
       "2,2 milhões por dia",
@@ -1342,32 +1146,11 @@
      "quem": "rumo",
      "fala": "As refinarias daqui fizeram 2,2 milhões de barris de derivados por dia. Por que ainda faltou diesel?",
      "acao": "Escolha uma resposta.",
-     "mapa": {
-      "lugar": "Brasil",
-      "mostra": "O Brasil aceso, com a produção de derivados de 2025 ao lado.",
-      "foco": [
-       "BR"
-      ],
-      "acender": [
-       "BR"
-      ],
-      "nomes": [
-       {
-        "texto": "oceano Atlântico",
-        "em": [
-         -22,
-         -12
-        ],
-        "tipo": "mar"
-       }
-      ],
-      "descricao": "Mapa do Brasil, em destaque, com a produção de derivados de 2025: 2,2 milhões de barris por dia.",
-      "numero": {
-       "lugar": "BR",
-       "valor": 2.2,
-       "sufixo": " milhões de barris/dia",
-       "fato": "refino-br-2025"
-      }
+     "vinheta": {
+      "nome": "bomba-de-posto",
+      "rotulos": [
+       "diesel"
+      ]
      },
      "opcoes": [
       "Faltou petróleo bruto",
@@ -1566,26 +1349,9 @@
      "quem": "lia",
      "fala": "Se o Brasil quiser depender menos do diesel de fora, o que resolve?",
      "acao": "Escolha uma resposta.",
-     "mapa": {
-      "lugar": "Brasil",
-      "mostra": "O Brasil aceso, com o oceano Atlântico ao lado.",
-      "foco": [
-       "BR"
-      ],
-      "acender": [
-       "BR"
-      ],
-      "nomes": [
-       {
-        "texto": "oceano Atlântico",
-        "em": [
-         -22,
-         -12
-        ],
-        "tipo": "mar"
-       }
-      ],
-      "descricao": "Mapa do Brasil, em destaque."
+     "vinheta": {
+      "nome": "navio-tanque",
+      "rotulo": "diesel"
      },
      "opcoes": [
       "Tirar mais petróleo bruto",
@@ -1606,16 +1372,8 @@
      "quem": "rumo",
      "fala": "Agora outro país: muito petróleo bruto e nenhuma refinaria. De onde vem a gasolina dos postos de lá?",
      "acao": "Escolha uma resposta.",
-     "mapa": {
-      "lugar": "Brasil",
-      "mostra": "O mundo, sem nenhum país aceso: o país do caso é imaginado.",
-      "caixa": [
-       -170,
-       -55,
-       180,
-       75
-      ],
-      "descricao": "Mapa do mundo, sem nenhum país em destaque."
+     "vinheta": {
+      "nome": "cavalo-de-pau"
      },
      "opcoes": [
       "De fora, já pronta",
