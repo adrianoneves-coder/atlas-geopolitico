@@ -55,17 +55,8 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-118 · Tocador: abertura da parte mais limpa
-- **Porte:** M · **Modelo:** Opus 5.5 (`dev-m`); revisão Sonnet 5.5 · **Meta:** Jogo 2 · **Depende de:** A-117 na `main`
-- Retorno do dono em 2026-12-24, na abertura da lição 1 da unidade 1: "N gostei dessa primeira tela, acho que ficou poluida, sem um desgin bonito". Hoje a abertura empilha o mapa-múndi, a pergunta da unidade, um cartão com o tipo da parte e o que vamos investigar, a fala do Rumo e o botão.
-- [ ] A abertura mostra uma coisa principal por vez: o título da parte e uma ilustração do assunto (vinheta da A-117 ou foto), com a pergunta da unidade em segundo plano e uma só fala curta. Sem o mapa-múndi vazio.
-- [ ] Vale para lição, "E no Brasil?" e cena, nas três unidades, sem mudar nenhum texto das unidades.
-- [ ] Cabe sem rolagem em 375 × 667; funciona em 1280 px; leitor de tela lê título, pergunta e fala nessa ordem.
-- [ ] Validador, `check-data` e sintaxe passam; versão trocada; `LEIAME.md` atualizado.
-- **Como testar:** abrir qualquer lição da unidade 1 pela trilha, no celular.
-
 ### A-119 · Unidade 1: perguntas de número dosadas e cena reescrita
-- **Porte:** M · **Modelo:** Fable 5.2 (o dono decidiu em 2026-12-21: "Fable escreve"); revisão Opus 5.5 · **Meta:** Jogo 2 · **Depende de:** A-118 na `main`
+- **Porte:** M · **Modelo:** Fable 5.2 (o dono decidiu em 2026-12-21: "Fable escreve"); revisão Opus 5.5 · **Meta:** Jogo 2
 - Retorno do dono em 2026-12-24. Marcou como pergunta ruim "Para cada barril comprado, vendeu quantos?" (lição 3, tela 4) e "Quanto de derivados as refinarias fizeram?" ("E no Brasil?", tela 1), e explicou: "n acho perguntas de chutar numero ruim, mas devemos dosar, pergunta de quantas barris sao produzidos repetidamente, acho ruim ainda mais que vc faz a mesma pergunta para os eua... por exemplo perguntamos quanto a gente importou da arabia, teve outra que perguntamos quanto exportamos pra china, essas perguntas ficaram boa". Gostou de "de que país comprou mais?" (lição 3, tela 2). Sobre a cena: "n gostei das cenas, recursos visuais pobres, roteiro ruim... Mas a ideia boa, execucao n foi legal".
 - [ ] As duas perguntas marcadas são reescritas; na unidade inteira, o molde "quantos barris" não se repete em telas próximas e a mesma pergunta não é refeita trocando o país. No máximo uma pergunta de número a cada três telas.
 - [ ] As perguntas novas seguem as regras de 2026-12-19: respondível com o que a pessoa já viu, palavra nova só depois de apresentada, cartão e pergunta falam da mesma coisa. Todo fato novo leva fonte e ano; nenhum dado inventado.
@@ -217,6 +208,22 @@ Coisas maiores ou que dependem de uma decisão sua. Não entram no loop até voc
 - Celular: cartão do país em tela deitada (844 × 390), link de território que leve a câmera até ele e foco do teclado depois de fechar o cartão. (surgiu na A-20) **Plano 1.3 a 2.0:** A tela deitada e o cartão entram na C-29 (era A-57); o foco do teclado ao fechar o cartão, na A-61 (meta 1.3). O link de território que leva a câmera até ele não está no plano e continua como ideia.
 
 ## Feito
+
+### A-118 · Tocador: abertura da parte mais limpa
+- **Porte:** M · **Modelo:** Opus 5.5 (`dev-m`); revisão Sonnet 5.5 · **Meta:** Jogo 2
+- **Feito por:** Opus (`dev-m`); revisão Sonnet (`revisor` com o modelo trocado), sem defeito grave, dois pontos corrigidos pela orquestradora; conferência no navegador pela Fable 5.2 (orquestradora). PR 157 mesclado em 2026-12-24 (só mexe em `atlas/lab/`).
+- Retorno do dono em 2026-12-24, na abertura da lição 1 da unidade 1: "N gostei dessa primeira tela, acho que ficou poluida, sem um desgin bonito".
+- [x] A abertura mostra uma coisa principal por vez: a ilustração do assunto e o título, a pergunta da unidade em segundo plano e uma só fala. Sem o mapa-múndi vazio e sem o cartão.
+- [x] Vale para lição, "E no Brasil?" e cena nas três unidades (15 partes), pelo campo novo `abertura` de cada parte (`vinheta` na lição; `palco` na cena). Fora desse campo, os três arquivos de unidade são idênticos à versão anterior.
+- [x] Cabe sem rolagem em 375 × 667 e em 360 × 640; funciona em 1280 px; a ordem de leitura é título, pergunta e fala, com o foco no título.
+- [x] Validador das 8 unidades, `check-data` e sintaxe passam; versão `2026-12-24b`; `LEIAME.md` atualizado.
+- Ilustrações: unidade 1, bomba de poço, barril, navio-tanque, bomba de posto; unidade 2, barril, tanques, bomba de poço, bomba de posto; unidade 3, bomba de poço, caminhão e avião, tanques, navio-tanque; nas cenas, o cenário do porto com Lia e Rumo. Nenhuma repete a vinheta da primeira tela da própria parte nem entrega resposta (tabela das 15 partes feita pela revisão).
+- Fala única: a primeira lição de cada unidade usa a fala de abertura da unidade; as outras partes usam o objetivo, com o rótulo "O que vamos investigar". Na cena, o título grande é só "Cena".
+- O que deixou de aparecer: o objetivo da lição 1 de cada unidade (na unidade 1 ele entregava a resposta da pergunta da unidade); a fala de abertura da unidade fora da primeira lição; o mapa de abertura da unidade 3 (Estados Unidos e China acesos).
+- Em aberto: as três cenas abrem com o mesmo cenário do porto, porque a arte do `cais-vazio` não existe (C-52, parada); em 320 × 568 a abertura mais longa rola 76 px; nas unidades antigas sem o campo, a faixa lisa mantém o rótulo "Mapa" para leitor de tela.
+- Não testado: celular de verdade e Samsung Internet com tema escuro; leitor de tela real.
+- **Como testar:** abrir qualquer lição pela trilha (`lab/trilha/`), no celular.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/157
 
 ### A-117 · Unidade 1: um recurso visual próprio em cada tela de lição
 - **Porte:** G · **Modelo:** Fable 5.2 (`dev-m` com o modelo trocado); revisão Opus 5.5 · **Meta:** Jogo 2
