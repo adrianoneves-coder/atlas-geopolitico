@@ -12,7 +12,7 @@
       "id": "codex",
       "nome": "Codex",
       "funcao": "pesquisa e arte",
-      "faz": "Pesquisa com fonte, redação, geração de imagem e a segunda revisão das tarefas de porte G.",
+      "faz": "Pesquisa com fonte, redação, geração de imagem, desenho e animação. Não revisa código.",
       "branch": "codex/",
       "acorda": "Tarefa agendada no aplicativo dele, criada pelo dono.",
       "limite_de_uso": "Sem teto por execução. Para quando o limite do plano acaba. Nada que gere cobrança: sem chave de API e sem crédito extra."

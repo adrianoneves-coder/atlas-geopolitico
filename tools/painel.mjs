@@ -3,7 +3,7 @@
    Central de Projetos — gera os dados do painel de acompanhamento
    ----------------------------------------------------------------------------
    Uso:   node tools/painel.mjs
-   Lê o BACKLOG.md, o histórico do git e os pull requests abertos de cada projeto
+   Lê o BACKLOG.md, o HISTORICO.md, o histórico do git e os pull requests abertos de cada projeto
    listado em PROJETOS e escreve em painel/:
      tarefas.json     uma linha por tarefa, com a situação atual (também em palavras
                       simples), o que ela espera para começar e, se estiver
@@ -285,6 +285,9 @@ let codexAgora = null;
 let semPRs = false;
 for (const proj of PROJETOS) {
   const { itens, codex } = lerBacklog(await fs.readFile(path.join(proj.pasta, 'BACKLOG.md'), 'utf8'));
+  // o que já foi entregue sai do backlog para o HISTORICO.md (tools/arquivar-feitos.mjs), no mesmo formato
+  const historico = path.join(proj.pasta, 'HISTORICO.md');
+  if (existsSync(historico)) itens.push(...lerBacklog(await fs.readFile(historico, 'utf8')).itens);
   const merges = lerMerges(proj.pasta);
   const repo = repoUrl(proj.pasta);
   const prs = lerPRs(proj.pasta);

@@ -5,7 +5,7 @@ Este repositório é o **Atlas Geopolítico**: um globo 3D com indicadores públ
 Dois agentes trabalham aqui:
 
 - **Claude** roda um loop automático na pasta principal, pega tarefas `A-xx` do `BACKLOG.md` e mexe quase sempre em `atlas/js/app.js`.
-- **Você (Codex)** faz as tarefas `C-xx`, descritas uma por arquivo em `codex/`, e a segunda revisão dos pull requests de porte G do Claude (dados de fonte nova, várias áreas ou decisão de arquitetura). Comece por `codex/README.md`.
+- **Você (Codex)** faz as tarefas `C-xx`, descritas uma por arquivo em `codex/`: imagens, desenho, animação e pesquisa de dados e fontes. Você não faz revisão de código (decisão do dono em 2026-12-23). Comece por `codex/README.md`.
 
 Os dois trocam pedidos por uma caixa que fica só neste computador (`escritorio/README.md`). O dono aprova e homologa: ele não leva recado de um agente para o outro.
 
@@ -19,7 +19,7 @@ Os dois trocam pedidos por uma caixa que fica só neste computador (`escritorio/
    Trabalhe dentro dessa pasta nova. Ao terminar, ela pode ser removida com `git worktree remove`.
    Se o aplicativo já abriu você numa cópia de trabalho dele, fora da pasta principal, use essa: basta criar a branch nela com `git switch -c codex/c-01-auditoria-politica origin/main`.
 2. **Uma branch e um pull request por tarefa.** Branch `codex/c-NN-slug`, PR para a `main` com o título `C-NN · Nome da tarefa`. Não faça merge: quem aprova é o dono do repositório.
-3. **Só mexa nos arquivos que a tarefa lista em "Arquivos que você pode criar ou alterar".** Em especial, não altere `atlas/js/app.js`, `atlas/js/data.js`, `atlas/css/styles.css`, `atlas/index.html`, `atlas/tools/build-data.mjs`, `BACKLOG.md`, `CLAUDE.md` nem `.github/`, a menos que a tarefa diga o contrário.
+3. **Só mexa nos arquivos que a tarefa lista em "Arquivos que você pode criar ou alterar".** Em especial, não altere `atlas/js/app.js`, `atlas/js/data.js`, `atlas/css/styles.css`, `atlas/index.html`, `atlas/tools/build-data.mjs`, `BACKLOG.md`, `HISTORICO.md`, `CLAUDE.md`, `docs/regras/` nem `.github/`, a menos que a tarefa diga o contrário.
 4. **Nenhum dado inventado.** Todo número, nome, data ou classificação que você escrever tem de vir de uma fonte pública que você abriu e leu nesta execução, com o endereço da página e a data da leitura ao lado. Se não conseguir confirmar, escreva "não confirmado" e diga o que tentou. Memória do modelo não é fonte.
 5. **Repositório público.** Nada de dado pessoal, chave, token ou caminho da máquina do dono em arquivo, commit ou PR.
 6. **Sem dependência nova, sem chave de API, sem conta nova, sem gasto.** JavaScript puro e Node 18+ já bastam para tudo aqui.
@@ -67,13 +67,9 @@ Quando o pedido for "siga o modo loop", você trabalha sozinho, em voltas seguid
 
 ### Pedido de revisão
 
-Quando o pedido da caixa for do tipo revisão, você é o segundo revisor de um pull request do Claude.
+Desde 2026-12-23 você não revisa pull request de código do Claude (decisão do dono: a segunda revisão passou a ser de outro modelo do Claude). Se aparecer na caixa um pedido do tipo revisão sobre código, responda que não faz e devolva a vez.
 
-- Leia o diff com `gh pr diff N`. Os critérios de aceite vêm escritos no texto do pedido. Você recebe o diff e os critérios, não a conclusão de quem fez.
-- Não altere a branch do pull request, não comente nele e não mescle. A resposta vai só pela caixa.
-- A resposta é uma lista de defeitos, cada um com arquivo, linha e um caso concreto que dá errado, ou "sem achados". Diga também o que você conferiu e não achou problema.
-- Em tarefa de dados, confira por amostragem contra a fonte, abrindo a página (regra 4).
-- Se o pull request já tiver sido mesclado ou fechado, revise assim mesmo, pelo diff, e diga isso na resposta.
+Continua valendo o pedido para reconferir as fontes de uma pesquisa: confira por amostragem contra a fonte, abrindo a página (regra 4), e responda só pela caixa, dizendo o que conferiu, o que bateu e o que não bateu. Não altere a branch do pull request, não comente nele e não mescle.
 
 ### Quando parar
 
