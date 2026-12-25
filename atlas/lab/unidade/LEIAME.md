@@ -298,7 +298,7 @@ Na tela `ordenar`, a vinheta `caminho` (`caminho.js`) desenha as próprias opç�
 
 | Campo | O que é |
 |---|---|
-| `paradas` | obrigatório: o desenho de cada opção, na ordem de `opcoes`, um por opção. Valem `poco`, `refinaria`, `navio`, `posto`, `caminhao`, `tanque` e `porto`. O nome que aparece embaixo do desenho é o texto da opção, de até 18 caracteres |
+| `paradas` | obrigatório: o desenho de cada opção, na ordem de `opcoes`, um por opção. Valem `poco`, `refinaria`, `navio`, `posto`, `caminhao`, `tanque` e `porto`. O nome que aparece embaixo do desenho é o texto da opção, de até 18 caracteres (acima de uns 12, quebra em duas linhas no celular; em palco baixo, o nome sobe na própria plataforma para não cobrir o desenho de baixo) |
 | `cargas` | opcional: o nome do que corre no caminho, na legenda que aparece depois da resposta. Dois textos quando a refinaria está no caminho certo com paradas antes e depois dela (o de antes e o de depois); um nos outros casos. Só nome que a tela já traz |
 | `descricao` | opcional: troca o começo do texto alternativo ("quatro paradas espalhadas numa paisagem"). A lista das paradas e a ordem montada entram sempre |
 
@@ -432,6 +432,6 @@ O tocador informa a tela aberta com `LabRevisao.contexto({...})`, no formato de 
 
 ## Versão dos arquivos
 
-Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) e a trilha (`trilha/index.html`) estão em `?v=2026-12-24d`, sempre a mesma nas duas, e as páginas de `animacoes/` em `?v=2026-12-18b`.
+Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) e a trilha (`trilha/index.html`) estão em `?v=2026-12-25a`, sempre a mesma nas duas, e as páginas de `animacoes/` em `?v=2026-12-18b`.
 
-O valor é a data do dia com uma letra (`2026-12-24d`). O tocador e a trilha leem o `v` do endereço do próprio script e o repetem ao buscar os arquivos de dados (`unidades/<id>.json`, `fatos.json`, `lugares.json`, `img/creditos.json`, `arte/palco.json` e `trilha.json`). Por isso **mudança só de conteúdo também pede versão nova**: sem ela, o celular pode mostrar o texto velho. Basta trocar nas duas páginas; não há versão escrita dentro do JavaScript.
+O valor é a data do dia com uma letra (`2026-12-25a`). O tocador e a trilha leem o `v` do endereço do próprio script e o repetem ao buscar os arquivos de dados (`unidades/<id>.json`, `fatos.json`, `lugares.json`, `img/creditos.json`, `arte/palco.json` e `trilha.json`). Por isso **mudança só de conteúdo também pede versão nova**: sem ela, o celular pode mostrar o texto velho. Basta trocar nas duas páginas; não há versão escrita dentro do JavaScript.

@@ -36,7 +36,10 @@
   const RX = 47, RY = 13;                        // a plataforma
   const LUGARES = [[60, 87], [260, 87], [60, 188], [260, 188]];   // na ordem das opções, como na lista de duas colunas
   const CORAL = '#ff9978', VERDE = '#56dcb1', AGUA = '#2f9fd0';
-  const MAX_NOME = 18;   // caracteres: em duas linhas, no celular, o nome não chega ao desenho de baixo
+  const MAX_NOME = 18;   // caracteres: no celular, cabe em uma ou duas linhas
+  // o nome, em "u" abaixo do centro da plataforma: onde fica quando há espaço, o mais alto que sobe, e até onde vai
+  // o pé dele (o alto do desenho da fileira de baixo). Palco baixo: ele sobe na própria plataforma, não cobre o vizinho
+  const NOME = { y: 16, alto: 4, pe: 34 };
 
   /* ------------------------------------------------------------ as paradas
    * o_que: para o texto alternativo; chao: a cor da plataforma; agua: a parada pede mar em volta; cru e refina: dizem
@@ -356,7 +359,6 @@
       Object.assign(alvo.style, { left: `${x / T.W * 100}%`, top: `${(y - 66) / T.H * 100}%`, height: `${106 / T.H * 100}%` });
       const nome = novo('div', 'cam-nome'), num = novo('span', 'cam-num');
       nome.append(num, novo('span', 'cam-texto', opcoes[i]));
-      nome.style.top = `${82 / 106 * 100}%`;
       alvo.append(nome);
       toques.append(alvo);
       return { alvo, nome, num };
@@ -682,6 +684,9 @@
       // o nome vai até a borda do palco ou até o meio da cena, o que vier antes; daí em diante, quebra a linha
       const cabe = 2 * Math.min(m.x + LUGARES[0][0] * m.s, (T.W / 2 - LUGARES[0][0]) * m.s) - 6;
       for (const { alvo, nome } of fichas) { alvo.style.width = `${largura.toFixed(1)}px`; nome.style.maxWidth = `${cabe.toFixed(0)}px`; }
+      const alturaNome = Math.max(...fichas.map(q => q.nome.offsetHeight)) / m.s;
+      const topo = Math.max(NOME.alto, Math.min(NOME.y, NOME.pe - alturaNome));
+      for (const { nome } of fichas) nome.style.top = `${(topo + 66) / 106 * 100}%`;
       // a legenda fica no pé, à esquerda do selo e de "Fonte"
       const base = el.getBoundingClientRect();
       let livre = m.w - 16;
