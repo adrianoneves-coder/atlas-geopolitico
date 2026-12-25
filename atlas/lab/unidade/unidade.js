@@ -29,6 +29,8 @@
  * Vinheta: tela com "vinheta" mostra, no lugar do mapa, um desenho animado em canvas escolhido pelo nome (vinhetas.js).
  * O que entregaria a resposta só entra no desenho com a resposta certa à vista. A foto e o gráfico cobrem a vinheta
  * como cobrem o mapa. Sem vinhetas.js, a tela toca com o mapa que tiver (ou o mundo).
+ * Em "ordenar", a vinheta "caminho" (caminho.js) desenha as opções como paradas que a pessoa também toca: a lista e a
+ * cena mostram a mesma ordem, que mora aqui.
  *
  * Botões do palco: depois da resposta, no alto do mapa, "Rever a rota" (o movimento do mapa toca de novo) e a troca
  * entre o mapa e a foto ou o gráfico (ver "botões do palco", abaixo, e LEIAME.md).
@@ -36,7 +38,7 @@
  * Modo de revisão: a cada mudança de tela, o tocador diz a revisao.js que tela está aberta (naRevisao); o botão "Anotar"
  * e as anotações são de lá. Com o modo desligado, nada muda aqui.
  *
- * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), grafico.js (LabGrafico), palco.js (LabPalco), vinhetas.js (LabVinhetas), som.js (LabSom) e topojson-client (window.topojson). Sem o
+ * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), grafico.js (LabGrafico), palco.js (LabPalco), caminho.js (LabCaminho), vinhetas.js (LabVinhetas), som.js (LabSom) e topojson-client (window.topojson). Sem o
  * mapa (contorno que não carrega, script que falha), o tocador segue sem países, com um aviso discreto.
  */
 (function () {
@@ -252,7 +254,7 @@
     const daClasse = palco.getBoundingClientRect().height;
     medirBase();
     const sobra = painel.scrollHeight - painel.clientHeight;
-    const minimo = ui && ui.grafico ? GRAFICO_MINIMO : ui && ui.vinheta ? VINHETA_MINIMO : MAPA_MINIMO;
+    const minimo = ui && ui.grafico ? GRAFICO_MINIMO : ui && ui.vinheta ? dados.vinhetas[ui.vinheta.nome].minimo || VINHETA_MINIMO : MAPA_MINIMO;
     let alvo = sobra > 0 ? Math.max(minimo, Math.floor(daClasse - sobra)) : daClasse;
     if (soCeder) alvo = Math.min(alvo, Math.round(antes));
     palco.style.height = `${antes}px`;
@@ -1041,25 +1043,29 @@
       }, true);
     },
 
-    // ordenar: uma lista só; tocar numa peça dá a ela o próximo número, tocar de novo tira (e as seguintes sobem)
+    // ordenar: uma lista só; tocar numa peça dá a ela o próximo número, tocar de novo tira (e as seguintes sobem).
+    // Com a vinheta "caminho", a parada desenhada faz o mesmo que a peça, e a lista vai em duas colunas, como as paradas
     'ordenar'(tela) {
       mapaDaTela(tela);
       const n = tela.opcoes.length;
+      const cena = ui.vinheta ? camadaVinheta.controle() : null;
       let seq = [];
-      const caixa = el('div', 'sequencia');
+      const caixa = el('div', `sequencia${cena ? ' sequencia-dupla' : ''}`);
       caixa.setAttribute('role', 'group');
       caixa.setAttribute('aria-label', 'Peças para pôr em ordem. Toque de novo numa peça para tirar o número.');
+      const alternar = i => {
+        if (ui.respondida) return;
+        const k = seq.indexOf(i);
+        if (k >= 0) seq.splice(k, 1); else seq.push(i);
+        desenhar();
+        if (cena) cena.ordem(seq);
+      };
       const pecas = tela.opcoes.map((t, i) => {
         const b = botao('peca');
         const num = el('span', 'vaga-num');
         num.setAttribute('aria-hidden', 'true');
         b.append(num, el('span', 'peca-texto', t));
-        b.addEventListener('click', () => {
-          if (ui.respondida) return;
-          const k = seq.indexOf(i);
-          if (k >= 0) seq.splice(k, 1); else seq.push(i);
-          desenhar();
-        });
+        b.addEventListener('click', () => alternar(i));
         caixa.append(b);
         return b;
       });
@@ -1083,9 +1089,15 @@
         const certo = N.conferirResposta(tela, seq.slice());
         ui.respondida = true;
         caixa.classList.add(certo ? 'certo' : 'errado');
-        conferir(certo, () => { seq = tela.certa.slice(); caixa.classList.replace('errado', 'mostrada'); });
+        if (cena) cena.verificar(certo);
+        conferir(certo, () => {
+          seq = tela.certa.slice();
+          caixa.classList.replace('errado', 'mostrada');
+          if (cena) cena.mostrar(seq);
+        });
         desenhar();
       }, true);
+      if (cena) cena.aoTocar(alternar);
       desenhar();
     },
 

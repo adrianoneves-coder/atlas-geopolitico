@@ -29,7 +29,8 @@
    arte/ nem na lista "faltam", ou que está nos dois, é aviso.
    "vinheta" (nome do catálogo de vinhetas.js, no tipo de tela em que vale,
    sem palco nem gráfico "antes", e os parâmetros que aquela vinheta aceita:
-   nome que não existe é erro). "abertura" da lição e da cena (uma
+   nome que não existe é erro; em "caminho", só na tela "ordenar", uma parada
+   conhecida por opção e "cargas" de acordo com o caminho certo). "abertura" da lição e da cena (uma
    "vinheta" ou, só na cena, um "palco", com essas mesmas regras).
    Termina com "OK: nenhum erro" ou lista os erros e sai com código 1.
    Avisos não derrubam. Sem dependências: só Node 18+.
@@ -49,6 +50,7 @@ vm.runInNewContext(await fs.readFile(path.join(AQUI, 'nucleo.js'), 'utf8'), caix
 const N = caixa.LabNucleo;
 vm.runInNewContext(await fs.readFile(path.join(AQUI, 'pecas.js'), 'utf8'), caixa, { filename: 'pecas.js' });
 const DESENHOS = caixa.LabPecas.desenhos;
+vm.runInNewContext(await fs.readFile(path.join(AQUI, 'caminho.js'), 'utf8'), caixa, { filename: 'caminho.js' });   // antes de vinhetas.js, que a põe no catálogo
 vm.runInNewContext(await fs.readFile(path.join(AQUI, 'vinhetas.js'), 'utf8'), caixa, { filename: 'vinhetas.js' });
 
 let unidade;

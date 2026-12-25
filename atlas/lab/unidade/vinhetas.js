@@ -22,9 +22,14 @@
  * Medidas: cada cena é desenhada numa caixa de 320 × 240 "u", que cresce até caber no palco, encostada na faixa de
  * 46 px do pé (onde ficam o selo "simulação" e o botão "Fonte"). O fundo pinta o palco inteiro, além da caixa.
  *
+ * A vinheta "caminho" (a cena da tela "ordenar") mora em caminho.js, que carrega antes deste arquivo. Ela é a única em
+ * que a pessoa toca: montar() devolve também "vivo", e a camada repassa o controle dela a unidade.js.
+ *
  * API: window.LabVinhetas (ou globalThis.LabVinhetas no Node, para o validador)
  *   nomes                    os nomes que valem em "vinheta.nome"
- *   catalogo                 { nome: { o_que, campos } }: os parâmetros de cada vinheta (LabNucleo confere por aqui)
+ *   catalogo                 { nome: { o_que, campos } }: os parâmetros de cada vinheta (LabNucleo confere por aqui).
+ *                            Opcionais: so_em (os tipos de tela em que ela vale), minimo (px de altura do palco) e
+ *                            conferir(vinheta, tela) -> { erros, avisos }
  *   descrever(info, depois)  o texto alternativo ("Desenho: ..."), antes ou depois da resposta
  *   criar(palco, opcoes)  -> a camada (ou null sem canvas)
  *     opcoes.antesDe         elemento do palco antes do qual a camada entra (foto, gráfico e botões ficam por cima)
@@ -34,6 +39,7 @@
  *     camada.responder()     passa ao estado "depois"; Promise do fim do movimento
  *     camada.esconder()      tira tudo (troca de tela)
  *     camada.visivel()
+ *     camada.controle()      o controle da cena viva (caminho.js), ou null
  */
 (function (raiz) {
   'use strict';
@@ -1085,14 +1091,23 @@
     },
   };
 
+  // a cena da tela "ordenar", com as formas daqui
+  if (raiz.LabCaminho) {
+    CENAS.caminho = raiz.LabCaminho.cena({
+      W, H, COR, forma, caixa, linha, redonda, elipse, disco, curva, ceu, chao, nuvem, barril, gota, chama, cavalo, fumaca,
+    });
+  }
+
   /* ------------------------------------------------------------ o que o validador e o leitor de tela usam */
   const tem = nome => typeof nome === 'string' && Object.prototype.hasOwnProperty.call(CENAS, nome);
-  const catalogo = Object.freeze(Object.fromEntries(Object.entries(CENAS).map(([nome, cena]) => [nome, Object.freeze({ o_que: cena.o_que, campos: Object.freeze(cena.campos) })])));
+  const catalogo = Object.freeze(Object.fromEntries(Object.entries(CENAS).map(([nome, cena]) => [nome, Object.freeze({
+    o_que: cena.o_que, campos: Object.freeze(cena.campos), so_em: cena.so_em || null, minimo: cena.minimo || null, conferir: cena.conferir || null,
+  })])));
+  const dizer = t => `Desenho: ${t}${/[.!?]$/.test(t) ? '' : '.'}`;
   function descrever(info, depois) {
     if (!info || !tem(info.nome)) return 'Desenho.';
     if (!depois && info.descricao) return `Desenho: ${info.descricao}`;
-    const t = CENAS[info.nome].descrever(info.p || {}, !!depois);
-    return `Desenho: ${t}${/[.!?]$/.test(t) ? '' : '.'}`;
+    return dizer(CENAS[info.nome].descrever(info.p || {}, !!depois));
   }
 
   /* ------------------------------------------------------------ a camada */
@@ -1195,6 +1210,7 @@
       }
       ajustarRotulos();
       pintarFundo();
+      if (cena.vivo) cena.vivo.medir(medida);
       // as partes esticam pelo CSS enquanto o palco muda de altura e são repintadas quando ele para (ou quando a
       // densidade da tela muda: zoom do navegador, janela que troca de monitor)
       const chave = chaveDaPintura();
@@ -1291,6 +1307,7 @@
     function limpar() {
       clearTimeout(adiado); clearTimeout(fim);
       adiado = 0; fim = 0;
+      if (cena && cena.vivo) cena.vivo.parar();
       quadro.replaceChildren();
       cena = null;
       pintado = '';
@@ -1298,23 +1315,32 @@
     function mostrar(info) {
       limpar();
       if (!info || !tem(info.nome)) { esconder(); return false; }
-      cena = { info, def: CENAS[info.nome].montar(info.p || {}), telas: [], pecas: [], rotulos: [] };
+      cena = { info, def: CENAS[info.nome].montar(info.p || {}, info), telas: [], pecas: [], rotulos: [], vivo: null };
       el.className = 'vinheta';
       el.dataset.nome = info.nome;
-      el.setAttribute('aria-label', descrever(info, false));
       montar(cena.def.partes, quadro, W, H);
+      if (cena.def.vivo) cena.vivo = cena.def.vivo({ el, quadro, reduzir, evitar, densidade, medida: () => medida, rotular: () => rotular(false) });
+      rotular(false);
       el.hidden = false;
       medir();
       // os botões desta tela entram no palco logo depois da vinheta: os rótulos são conferidos de novo com eles lá
       const c = cena;
-      if (raiz.requestAnimationFrame) raiz.requestAnimationFrame(() => { if (cena === c) ajustarRotulos(); });
+      if (raiz.requestAnimationFrame) raiz.requestAnimationFrame(() => {
+        if (cena !== c) return;
+        ajustarRotulos();
+        if (c.vivo && medida) c.vivo.medir(medida);
+      });
       return true;
+    }
+    // o texto alternativo; a cena viva diz o dela, que muda a cada toque
+    function rotular(depois) {
+      if (cena) el.setAttribute('aria-label', cena.vivo ? dizer(cena.vivo.descrever()) : descrever(cena.info, depois));
     }
     // a resposta certa está à vista: entra o que esperava por ela. A Promise resolve quando o movimento termina
     function responder() {
       if (!cena) return Promise.resolve();
       el.classList.add('respondida');
-      el.setAttribute('aria-label', descrever(cena.info, true));
+      rotular(true);
       ajustarRotulos();
       const ms = reduzir() ? 0 : cena.def.depoisMs || 0;
       if (!ms) return Promise.resolve();
@@ -1329,7 +1355,7 @@
       delete el.dataset.nome;
     }
 
-    return { el, mostrar, responder, esconder, visivel: () => !!cena };
+    return { el, mostrar, responder, esconder, visivel: () => !!cena, controle: () => (cena && cena.vivo ? cena.vivo.controle : null) };
   }
 
   raiz.LabVinhetas = Object.freeze({ criar, descrever, catalogo, nomes: Object.freeze(Object.keys(CENAS)) });

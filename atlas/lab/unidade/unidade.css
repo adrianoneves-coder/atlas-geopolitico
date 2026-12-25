@@ -435,6 +435,107 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 @keyframes vin-surge { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
 @keyframes vin-acende { from { opacity: 0; } to { opacity: 1; } }
 
+/* a cena de caminho da tela "ordenar" (vinheta "caminho", caminho.js). Os estados de cada parada (acesa, certa, errada,
+   cheia, chegada, apertada) são classes, na parada (.cam-parada) e no alvo de toque com o nome dela (.cam-toque). Parada
+   apagada fica quieta e com cor mais fraca; acesa, funciona */
+.cam-tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.cam-corpo { transition: transform 110ms ease-out; }
+.cam-parada.apertada .cam-corpo { transform: translateY(4.4%); }
+.cam-figura { filter: saturate(0.72) brightness(0.86); transition: filter 220ms ease-out; }
+.cam-parada.acesa .cam-figura { filter: none; }
+.cam-parada:not(.acesa) .cam-figura * { animation-play-state: paused !important; }
+.cam-parada:not(.acesa) .cam-ligada { display: none; }
+.cam-anel { opacity: 0; transition: opacity 160ms ease-out; }
+.cam-parada:not(.acesa):not(.errada) .cam-anel-solto, .cam-parada.acesa .cam-anel-aceso { opacity: 1; }
+.cam-parada.certa .cam-anel-certo, .cam-parada.errada .cam-anel-errado { opacity: 1; }
+.cam-nivel { transform: translateY(100%); }
+.cam-parada.cheia .cam-nivel { transform: translateY(6%); transition: transform 1100ms cubic-bezier(.3, 0, .3, 1); }
+.cam-corpo.cam-pula { animation: cam-pula 460ms ease-out; transform-origin: 50% 80%; }
+.cam-parada.chegada .cam-corpo { animation: cam-chegada 620ms ease-out 2; transform-origin: 50% 80%; }
+@keyframes cam-pula {
+  0% { transform: translateY(4%) scale(1.05, 0.93); }
+  38% { transform: translateY(-9%) scale(0.97, 1.05); }
+  68% { transform: translateY(2%) scale(1.03, 0.97); }
+  100% { transform: none; }
+}
+@keyframes cam-chegada {
+  0%, 100% { transform: none; }
+  18% { transform: scale(1.06, 0.94); }
+  48% { transform: translateY(-11%) scale(1.04); }
+  80% { transform: scale(1.04, 0.97); }
+}
+.cam-toques { position: absolute; pointer-events: none; }
+.cam-toque {
+  position: absolute;
+  min-height: var(--alvo);
+  transform: translateX(-50%);
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cam-travada .cam-toque { cursor: default; }
+.cam-nome {
+  position: absolute;
+  left: 50%;
+  width: max-content;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 2px;
+  border: 1.5px solid var(--contorno);
+  border-radius: 999px;
+  background: rgba(5, 7, 12, 0.88);
+  color: var(--text);
+  font-size: var(--vin-letra, 13px);
+  font-weight: 700;
+  line-height: 1.15;
+  transition: border-color var(--transicao);
+}
+.cam-toque:hover .cam-nome { border-color: var(--accent); }
+.cam-num {
+  flex: 0 0 auto;
+  width: calc(var(--vin-letra, 13px) + 9px);
+  height: calc(var(--vin-letra, 13px) + 9px);
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--contorno);
+  border-radius: 50%;
+  font-weight: 800;
+  color: #fff;
+}
+.cam-toque.acesa .cam-nome { border-color: #ffc933; }
+.cam-num:not(:empty) { border: 2px solid #fff; background: #1c62ad; }
+.cam-num-novo { animation: cam-num 380ms cubic-bezier(.2, 1.5, .4, 1); }
+@keyframes cam-num { from { transform: scale(2.3); } to { transform: none; } }
+.cam-toque.certa .cam-nome { border-color: var(--ui-certo); }
+.cam-toque.certa .cam-num { background: #177a5b; }
+.cam-toque.errada .cam-nome { border-color: var(--ui-errado); border-style: dashed; }
+.cam-toque.errada .cam-num { background: #a8431f; }
+/* o que corre no cano, no pé da cena: cada carga entra na legenda quando aparece no caminho */
+.cam-legenda { position: absolute; left: 6px; bottom: 5px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; pointer-events: none; }
+.cam-carga {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px 0 5px;
+  border-radius: 9px;
+  background: rgba(5, 7, 12, 0.88);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 240ms ease-out, transform 240ms ease-out;
+}
+.cam-carga.a-vista { opacity: 1; transform: none; }
+.cam-carga i { flex: 0 0 auto; width: 15px; height: 9px; border: 1.5px solid #f6ecd2; border-radius: 5px; background: #fcb502; }
+.cam-carga-cru i { background: #1c1626; }
+
 /* gráfico da tela ("grafico", grafico.js): cobre o palco do mapa como a foto, abaixo do selo e de "Fonte". O desenho
    é canvas; título, unidade, nota, a linha da fonte e os pontos tocáveis são HTML com cor escura só em fundo */
 .mapa-grafico { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--oceano); opacity: 1; transition: opacity 300ms ease; }
@@ -705,6 +806,8 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 
 /* ordenar */
 .sequencia { display: grid; gap: 8px; margin-top: 10px; }
+/* com a cena de caminho: duas colunas, no mesmo lugar das paradas; a altura que sobra é da cena */
+.sequencia-dupla { grid-template-columns: 1fr 1fr; }
 .sequencia.mostrada .peca { border-color: var(--ui-certo); border-style: dashed; }
 .sequencia.mostrada .vaga-num { background: var(--ui-certo); }
 .peca {
