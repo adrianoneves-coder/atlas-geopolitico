@@ -1,0 +1,398 @@
+{
+ "unidade": {
+  "id": "petroleo-u5-opep",
+  "pergunta": "Como um grupo de países passou a mexer no preço do petróleo?",
+  "resposta_esperada": "Vendendo separados, eles podiam ser trocados um pelo outro, e o preço era decidido pelas grandes empresas. Em 1960, cinco países criaram a OPEP para se defender juntos.",
+  "abertura": {
+   "fala": "Quando a OPEP corta a produção, vira manchete no mundo todo. Que grupo é esse, e por que ele nasceu?",
+   "mapa": {
+    "caixa": [
+     -85,
+     -12,
+     68,
+     46
+    ],
+    "acender": [
+     "SA",
+     "IR",
+     "IQ",
+     "KW",
+     "VE"
+    ]
+   }
+  }
+ },
+ "cadeia": [
+  {
+   "n": 1,
+   "elo": "Em 1960, as grandes empresas mudavam o preço de tabela do petróleo, e a renda dos governos era calculada sobre ele. Com o corte de agosto, essa conta passaria a usar um preço menor, sem que os países tivessem decidido nada.",
+   "fatos": [
+    "lucro-meio-a-meio-1950",
+    "preco-base-imposto-1960",
+    "corte-de-preco-1960",
+    "petroleo-sovietico-1960"
+   ],
+   "simulacao": null
+  },
+  {
+   "n": 2,
+   "elo": "Sozinho, cada país podia ser trocado por outro. Em setembro de 1960, Irã, Iraque, Kuwait, Arábia Saudita e Venezuela criaram a OPEP e combinaram não ocupar o lugar do sócio que fosse punido por seguir o grupo. Dividir a produção parecia quase impossível.",
+   "fatos": [
+    "opep-fundacao-1960",
+    "opep-combinado-1960",
+    "opep-quase-impossivel-1960"
+   ],
+   "simulacao": null
+  }
+ ],
+ "licoes": [
+  {
+   "id": "l1",
+   "titulo": "Por que nasceu",
+   "objetivo": "Por que países que disputavam comprador resolveram se juntar?",
+   "abertura": {
+    "vinheta": {
+     "nome": "navio-tanque",
+     "rotulo": "petróleo bruto"
+    }
+   },
+   "elos": [
+    1,
+    2
+   ],
+   "disciplina": "história",
+   "telas": [
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "1960. O petróleo sai do chão da Arábia Saudita. Quem decide o preço dele?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "SA",
+      "mostra": "A Arábia Saudita acesa, com o Golfo Pérsico ao lado.",
+      "caixa": [
+       30,
+       10,
+       64,
+       40
+      ],
+      "acender": [
+       "SA"
+      ],
+      "nomes": [
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         51.5,
+         26.8
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do Oriente Médio, com a Arábia Saudita em destaque."
+     },
+     "opcoes": [
+      "O governo de lá",
+      "Grandes empresas de fora",
+      "Um leilão mundial"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "descoberta": "As grandes empresas de petróleo publicavam o preço. O petróleo saía do país, mas o preço vinha de fora.",
+     "fatos": [
+      "corte-de-preco-1960",
+      "preco-base-imposto-1960"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "O governo saudita fica com metade do lucro, e a conta usa esse preço. A empresa baixa o preço. Quem perde renda sem decidir nada?",
+     "acao": "Escolha uma resposta.",
+     "opcoes": [
+      "O governo saudita",
+      "Os compradores",
+      "Os países vizinhos"
+     ],
+     "certa": 0,
+     "se_errar": "Quem escolhe o preço, e quem só recebe a parte que sair da conta?",
+     "descoberta": "O governo. A renda dele dependia de um preço que ele não controlava: quando a empresa baixava a tabela, a parte do país encolhia junto.",
+     "fatos": [
+      "lucro-meio-a-meio-1950",
+      "preco-base-imposto-1960"
+     ],
+     "simulacao": null,
+     "vinheta": {
+      "nome": "barril",
+      "cheio": 50,
+      "rotulo": "metade da empresa",
+      "depois": "metade do governo",
+      "descricao": "Desenho: um barril que representa o lucro, cheio até a metade, com o rótulo “metade da empresa”."
+     },
+     "resumo": true
+    },
+    {
+     "tipo": "aconteceu",
+     "quem": "rumo",
+     "quando": "Agosto de 1960",
+     "manchete": "Grandes empresas cortam o preço do petróleo do Oriente Médio.",
+     "fala": "Por que elas cortaram o preço?",
+     "acao": "Escolha a explicação.",
+     "mapa": {
+      "lugar": "SA",
+      "mostra": "O Oriente Médio, com os quatro grandes produtores do Golfo acesos.",
+      "caixa": [
+       30,
+       10,
+       64,
+       42
+      ],
+      "acender": [
+       "SA",
+       "IR",
+       "IQ",
+       "KW"
+      ],
+      "descricao": "Mapa do Oriente Médio, com Arábia Saudita, Irã, Iraque e Kuwait em destaque."
+     },
+     "opcoes": [
+      "O petróleo acabava",
+      "Os produtores pediram",
+      "Havia rival mais barato"
+     ],
+     "certa": 2,
+     "se_errar": "Pense na unidade 2: o que faz um vendedor aceitar um preço menor?",
+     "descoberta": "A União Soviética oferecia petróleo barato, e muita gente vendia com desconto para não perder comprador. Lembra a sobra da unidade 2, agora com política dentro.",
+     "fatos": [
+      "corte-de-preco-1960",
+      "petroleo-sovietico-1960"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "Imagine: o Kuwait reclama sozinho e exige o preço antigo. Como a empresa escapa da exigência?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "KW",
+      "mostra": "O Kuwait aceso, pequeno, entre três vizinhos com muito petróleo.",
+      "caixa": [
+       41,
+       24,
+       56,
+       35
+      ],
+      "acender": [
+       "KW"
+      ],
+      "nomes": [
+       "SA",
+       "IQ",
+       "IR",
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         51.5,
+         26.8
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa do norte do Golfo Pérsico, com o Kuwait em destaque entre Iraque, Irã e Arábia Saudita."
+     },
+     "opcoes": [
+      "Produzir mais no vizinho",
+      "Baixar o preço de novo",
+      "Comprar só do Kuwait"
+     ],
+     "certa": 0,
+     "se_errar": "Se o Kuwait parar de vender, a empresa fica sem petróleo?",
+     "descoberta": "Sozinho, cada país podia ser trocado por outro. Por isso, reclamar um por um não bastava.",
+     "fatos": [
+      "opep-combinado-1960"
+     ],
+     "simulacao": {
+      "premissa": "Caso imaginado. O Kuwait e a reclamação servem de exemplo: a fonte não conta esse episódio. O risco era real: os fundadores da OPEP combinaram que, se uma empresa punisse um deles por seguir uma decisão do grupo, os outros não aceitariam exportar mais no lugar dele."
+     }
+    },
+    {
+     "tipo": "tocar-no-mapa",
+     "quem": "rumo",
+     "fala": "Setembro de 1960: quatro países do Golfo Pérsico e um distante criam um grupo em Bagdá. O distante tinha a maior reserva de 2025: toque nele.",
+     "acao": "Toque num dos quatro pontos.",
+     "mapa": {
+      "lugar": "VE",
+      "mostra": "O mundo, com o nome do Golfo Pérsico e quatro pontos sem nome.",
+      "caixa": [
+       -95,
+       -25,
+       130,
+       68
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -35,
+         15
+        ],
+        "tipo": "mar"
+       },
+       {
+        "texto": "Golfo Pérsico",
+        "em": [
+         51.5,
+         26.8
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "alvo": "VE",
+      "candidatos": [
+       "VE",
+       "NO",
+       "NG",
+       "ID"
+      ],
+      "descricao": "Mapa do mundo, com o nome do Golfo Pérsico e quatro pontos para tocar: na América do Sul, no norte da Europa, na África e no Sudeste Asiático."
+     },
+     "se_errar": "Você viu esse país na unidade 3: o primeiro da lista das maiores reservas.",
+     "descoberta": "A Venezuela. Com Irã, Iraque, Kuwait e Arábia Saudita, ela cria a Organização dos Países Exportadores de Petróleo: a OPEP.",
+     "fatos": [
+      "opep-fundacao-1960",
+      "reservas-dez"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "ordenar",
+     "quem": "lia",
+     "fala": "Monte o que aconteceu em 1960, da causa ao efeito.",
+     "acao": "Toque na ordem certa.",
+     "mapa": {
+      "lugar": "VE",
+      "mostra": "Os cinco fundadores acesos.",
+      "caixa": [
+       -85,
+       -12,
+       68,
+       46
+      ],
+      "acender": [
+       "SA",
+       "IR",
+       "IQ",
+       "KW",
+       "VE"
+      ],
+      "nomes": [
+       {
+        "texto": "oceano Atlântico",
+        "em": [
+         -35,
+         15
+        ],
+        "tipo": "mar"
+       }
+      ],
+      "descricao": "Mapa com os cinco fundadores da OPEP em destaque: Venezuela, Arábia Saudita, Irã, Iraque e Kuwait."
+     },
+     "opcoes": [
+      "Cinco países se juntam",
+      "Rival vende mais barato",
+      "Governos receberiam menos",
+      "Empresas cortam o preço"
+     ],
+     "certa": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "se_errar": "Comece por quem estava fora dos cinco países e das grandes empresas.",
+     "descoberta": "A OPEP nasceu como defesa. E os sócios combinaram: se uma empresa punir um deles por seguir o grupo, os outros não ocupam o lugar dele.",
+     "fatos": [
+      "opep-combinado-1960",
+      "opep-fundacao-1960",
+      "petroleo-sovietico-1960",
+      "corte-de-preco-1960",
+      "preco-base-imposto-1960"
+     ],
+     "simulacao": null,
+     "resumo": true
+    },
+    {
+     "tipo": "palpite",
+     "quem": "rumo",
+     "fala": "Os cinco vão estudar como dividir a produção entre si. Em novembro, o que diz do plano um memorando confidencial dos Estados Unidos?",
+     "acao": "Dê um palpite.",
+     "mapa": {
+      "lugar": "US",
+      "mostra": "Os Estados Unidos acesos.",
+      "foco": [
+       "US"
+      ],
+      "acender": [
+       "US"
+      ],
+      "descricao": "Mapa dos Estados Unidos, em destaque."
+     },
+     "opcoes": [
+      "Vai funcionar logo",
+      "Parece quase impossível",
+      "Já está funcionando"
+     ],
+     "certa": 1,
+     "se_errar": null,
+     "descoberta": "“Quase impossível”: nada indicava que os produtores do Oriente Médio deixariam de crescer se isso custasse renda. Guarde essa dúvida.",
+     "fatos": [
+      "opep-quase-impossivel-1960"
+     ],
+     "simulacao": null
+    },
+    {
+     "tipo": "escolha",
+     "quem": "lia",
+     "fala": "Cinco fazendas vendem café à mesma empresa, que baixou o preço. O que a história da OPEP sugere a elas?",
+     "acao": "Escolha uma resposta.",
+     "mapa": {
+      "lugar": "BR",
+      "mostra": "O Brasil aceso. As fazendas são inventadas.",
+      "foco": [
+       "BR"
+      ],
+      "acender": [
+       "BR"
+      ],
+      "descricao": "Mapa da América do Sul, com o Brasil em destaque."
+     },
+     "opcoes": [
+      "Cada uma vender mais",
+      "Trocar de plantação",
+      "Negociar juntas"
+     ],
+     "certa": 2,
+     "se_errar": "Lembre do Kuwait sozinho: o que faltava a ele?",
+     "descoberta": "Quem vende sozinho pode ser trocado. Foi isso que os fundadores da OPEP quiseram evitar, combinando não ocupar o lugar uns dos outros.",
+     "fatos": [
+      "opep-combinado-1960"
+     ],
+     "simulacao": {
+      "premissa": "Caso inventado, para usar a ideia fora do petróleo. As fazendas e a empresa não existem."
+     }
+    }
+   ]
+  }
+ ],
+ "cena": {
+  "objetivo": "Usar o que a OPEP ensina para decidir um caso novo.",
+  "aberturas": {
+   "A": [],
+   "B": []
+  },
+  "telas": []
+ }
+}

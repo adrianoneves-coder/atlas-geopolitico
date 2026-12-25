@@ -1862,6 +1862,104 @@
       },
       "obs": "Comunicado da ANP, a agência do petróleo do Brasil, de 30 de junho de 2026. Conta mostrada: 1,7 dividido pelos 3,8 milhões de barris por dia da produção do mesmo ano dá 0,45, quase a metade.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "lucro-meio-a-meio-1950",
+      "frase": "Em 1950, a Arábia Saudita criou um imposto que, somado ao que a empresa Aramco já pagava pelo petróleo, dividia o lucro líquido em metade para o governo e metade para a empresa. Outras empresas americanas que atuavam no Oriente Médio logo fizeram o mesmo.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1950",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — memorando de 11 de fevereiro de 1953 (FRUS 1952–1954, volume IX, documento 284)",
+        "url": "https://history.state.gov/historicaldocuments/frus1952-54v09p1/d284",
+        "lido_em": "2026-12-25"
+      },
+      "obs": "A Aramco era a empresa americana que explorava o petróleo saudita.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "preco-base-imposto-1960",
+      "frase": "O preço de tabela do petróleo, que as empresas mudavam, era a base da conta do imposto e da parte devida aos governos. Depois de criar a OPEP, os países avisaram às empresas que não aceitavam os preços novos nessa conta.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1960",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — memorando de 21 de novembro de 1960 (FRUS 1958–1960, volume IV, documento 314)",
+        "url": "https://history.state.gov/historicaldocuments/frus1958-60v04/d314",
+        "lido_em": "2026-12-25"
+      },
+      "obs": "Preço de tabela é o preço publicado (em inglês, “posted price”). Era diferente do preço de cada venda, que podia ter desconto.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "corte-de-preco-1960",
+      "frase": "Em agosto de 1960, as grandes empresas de petróleo baixaram os preços de tabela do petróleo do Oriente Médio. Segundo o memorando, foi isso que disparou a criação da OPEP.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1960",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — memorando de 21 de novembro de 1960 (FRUS 1958–1960, volume IV, documento 314)",
+        "url": "https://history.state.gov/historicaldocuments/frus1958-60v04/d314",
+        "lido_em": "2026-12-25"
+      },
+      "obs": "O documento é uma análise interna do governo dos Estados Unidos, escrita dois meses depois da fundação da OPEP.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "petroleo-sovietico-1960",
+      "frase": "Antes do corte, a União Soviética ofereceu petróleo barato à Índia, e as três empresas ocidentais que operavam lá tiveram de baixar os preços. Isso tornou o corte no Oriente Médio inevitável, segundo o memorando, porque as empresas eram ligadas entre si e outros países compradores também queriam pagar menos. Havia ainda muito petróleo vendido com desconto, por causa da disputa por compradores.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1960",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — memorando de 21 de novembro de 1960 (FRUS 1958–1960, volume IV, documento 314)",
+        "url": "https://history.state.gov/historicaldocuments/frus1958-60v04/d314",
+        "lido_em": "2026-12-25"
+      },
+      "obs": "É a explicação do governo dos Estados Unidos na época.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "opep-fundacao-1960",
+      "frase": "De 10 a 14 de setembro de 1960, em Bagdá, Irã, Iraque, Kuwait, Arábia Saudita e Venezuela criaram a Organização dos Países Exportadores de Petróleo, a OPEP. Eles exigiram preços estáveis e a volta do preço de antes de agosto.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1960",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — memorando de 21 de novembro de 1960 (FRUS 1958–1960, volume IV, documento 314)",
+        "url": "https://history.state.gov/historicaldocuments/frus1958-60v04/d314",
+        "lido_em": "2026-12-25"
+      },
+      "obs": "O Catar participou da conferência como observador.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "opep-combinado-1960",
+      "frase": "Os fundadores da OPEP combinaram: se uma empresa punisse um país por seguir uma decisão do grupo, nenhum outro aceitaria oferta dela, nem para exportar mais, nem por preço melhor.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1960",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — memorando de 21 de novembro de 1960 (FRUS 1958–1960, volume IV, documento 314)",
+        "url": "https://history.state.gov/historicaldocuments/frus1958-60v04/d314",
+        "lido_em": "2026-12-25"
+      },
+      "obs": "Vale para decisão unânime do grupo.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "opep-quase-impossivel-1960",
+      "frase": "Em novembro de 1960, um memorando confidencial do governo dos Estados Unidos dizia que o plano de dividir a produção entre os países da OPEP parecia quase impossível: não havia sinal de que os produtores do Oriente Médio abririam mão de aumentar a produção se isso custasse renda.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1960",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — memorando de 21 de novembro de 1960 (FRUS 1958–1960, volume IV, documento 314)",
+        "url": "https://history.state.gov/historicaldocuments/frus1958-60v04/d314",
+        "lido_em": "2026-12-25"
+      },
+      "obs": "O memorando também dizia que ainda era cedo para julgar o futuro da OPEP.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "_nota": "Fatos que o laboratório usa e que ainda não estão nos arquivos que gerar-dados.mjs lê (C-34 e C-41). gerar-dados.mjs lê este arquivo por último. Os cinco primeiros foram levantados pelo Codex na C-49 e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Os de 2026-12-22 entraram na A-109 (unidade 1 completa), cada um com a fonte aberta no navegador: seis da C-49 (luz-drake, oleo-e-processo, projeto-refinaria, br-origem, ben-diesel-producao e ben-gasolina-producao), dois da C-43 (brasil-exporta-bruto e brasil-importa-bruto) e dois levantados na própria A-109 (querosene-pandemia-2020, no lugar de voos-pandemia, da IEA, cuja página não abriu no navegador, e refino-br-2025, da mesma página de bruto-br-2025), reconferidos na fonte pelo Codex em 2026-12-23, conforme informado pela orquestradora. O de 2026-12-23 (refinarias-ajuste-2020) entrou na A-112: a página foi aberta no navegador pela orquestradora, que passou o resumo e o trecho; quem escreveu o registro não abriu a página. Na frase de luz-drake saiu, a pedido da revisão da A-112, o ano de invenção do automóvel que a página da EIA dá. Quando um arquivo do Codex com o mesmo fato entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro. Os da A-110 (unidade 2, em 2026-12-23) ficam juntos no fim do arquivo: dez com o identificador da C-50 (brent-anual, reacao-lenta, guardar-oleo, texas-1933, preco-1986, sobra-2015, royalties-base, pagamentos-br, dolar-br e producao-br), com a frase reescrita para a folha da fonte, e 24 levantados na própria A-110 (preco-faz-o-ajuste e os que vão de brent-referencia a brent-fim-2011). O campo como_li de cada um diz se a página foi aberta na A-110 (com a ferramenta de leitura de páginas, sem navegador), se é PDF que espera a conferência da orquestradora e, nesse caso, qual é a segunda fonte em página comum. Na segunda volta, a ficha reacao-lenta trocou a EIA pelo Federal Reserve (o texto da EIA virou a ficha preco-faz-o-ajuste), a ficha reacao-1986, que dependia de PDF, saiu e deu lugar a duas-quedas-bm, e a ficha barril-negativo-2020 foi reescrita depois da releitura da página. Na terceira volta entrou brent-fim-2011 e saiu queda-2014-fmi, do blog do FMI: a página que o site entrega à leitura automática é um resumo, não o texto dos autores. As fichas da C-50 que dependem só da IEA (procura-2020, base-2019, procura-abril e folga-novembro) não entraram: a página não abriu (erro 403). Na mesma passada, a nota de origem das fichas brasil-exporta-bruto e brasil-importa-bruto saiu da observação, que o jogador lê, e foi para o como_li. Os de 2026-12-23 marcados com como_li \"ferramenta de leitura de páginas (WebFetch)\" entraram na A-111 (unidade 3): nove com o identificador da C-51 (reserva-viavel, reservas-dez, lider-producao, china-compra, eua-extracao, eua-compras, xisto-eua, sob-o-sal e br-pre-sal), com a frase reescrita e a fonte lida de novo, e os outros levantados na própria A-111. Nas observações de projeto-refinaria e de luz-drake, fatos da unidade 1, a menção ao extrato virou \"Ver também\", porque a observação aparece na folha \"Fonte\". Foram lidos sem navegador; o campo nota_interna, que o gerador não copia, diz o que ficou por conferir.",
+  "_nota": "Fatos que o laboratório usa e que ainda não estão nos arquivos que gerar-dados.mjs lê (C-34 e C-41). gerar-dados.mjs lê este arquivo por último. Os cinco primeiros foram levantados pelo Codex na C-49 e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Os de 2026-12-22 entraram na A-109 (unidade 1 completa), cada um com a fonte aberta no navegador: seis da C-49 (luz-drake, oleo-e-processo, projeto-refinaria, br-origem, ben-diesel-producao e ben-gasolina-producao), dois da C-43 (brasil-exporta-bruto e brasil-importa-bruto) e dois levantados na própria A-109 (querosene-pandemia-2020, no lugar de voos-pandemia, da IEA, cuja página não abriu no navegador, e refino-br-2025, da mesma página de bruto-br-2025), reconferidos na fonte pelo Codex em 2026-12-23, conforme informado pela orquestradora. O de 2026-12-23 (refinarias-ajuste-2020) entrou na A-112: a página foi aberta no navegador pela orquestradora, que passou o resumo e o trecho; quem escreveu o registro não abriu a página. Na frase de luz-drake saiu, a pedido da revisão da A-112, o ano de invenção do automóvel que a página da EIA dá. Quando um arquivo do Codex com o mesmo fato entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro. Os da A-110 (unidade 2, em 2026-12-23) ficam juntos no fim do arquivo: dez com o identificador da C-50 (brent-anual, reacao-lenta, guardar-oleo, texas-1933, preco-1986, sobra-2015, royalties-base, pagamentos-br, dolar-br e producao-br), com a frase reescrita para a folha da fonte, e 24 levantados na própria A-110 (preco-faz-o-ajuste e os que vão de brent-referencia a brent-fim-2011). O campo como_li de cada um diz se a página foi aberta na A-110 (com a ferramenta de leitura de páginas, sem navegador), se é PDF que espera a conferência da orquestradora e, nesse caso, qual é a segunda fonte em página comum. Na segunda volta, a ficha reacao-lenta trocou a EIA pelo Federal Reserve (o texto da EIA virou a ficha preco-faz-o-ajuste), a ficha reacao-1986, que dependia de PDF, saiu e deu lugar a duas-quedas-bm, e a ficha barril-negativo-2020 foi reescrita depois da releitura da página. Na terceira volta entrou brent-fim-2011 e saiu queda-2014-fmi, do blog do FMI: a página que o site entrega à leitura automática é um resumo, não o texto dos autores. As fichas da C-50 que dependem só da IEA (procura-2020, base-2019, procura-abril e folga-novembro) não entraram: a página não abriu (erro 403). Na mesma passada, a nota de origem das fichas brasil-exporta-bruto e brasil-importa-bruto saiu da observação, que o jogador lê, e foi para o como_li. Os de 2026-12-23 marcados com como_li \"ferramenta de leitura de páginas (WebFetch)\" entraram na A-111 (unidade 3): nove com o identificador da C-51 (reserva-viavel, reservas-dez, lider-producao, china-compra, eua-extracao, eua-compras, xisto-eua, sob-o-sal e br-pre-sal), com a frase reescrita e a fonte lida de novo, e os outros levantados na própria A-111. Nas observações de projeto-refinaria e de luz-drake, fatos da unidade 1, a menção ao extrato virou \"Ver também\", porque a observação aparece na folha \"Fonte\". Foram lidos sem navegador; o campo nota_interna, que o gerador não copia, diz o que ficou por conferir. Os sete de 2026-12-25 entraram com a lição 1 da unidade da OPEP (petroleo-u5-opep): dois memorandos do governo dos Estados Unidos, baixados e lidos inteiros.",
   "fatos": [
     {
       "id": "barril-litros",
@@ -1330,6 +1330,120 @@
         "trecho": "As exportações líquidas (exportações menos importações) de petróleo alcançaram o volume de 1,7 milhão de barris/dia."
       },
       "obs": "Comunicado da ANP, a agência do petróleo do Brasil, de 30 de junho de 2026. Conta mostrada: 1,7 dividido pelos 3,8 milhões de barris por dia da produção do mesmo ano dá 0,45, quase a metade."
+    },
+    {
+      "id": "lucro-meio-a-meio-1950",
+      "frase": "Em 1950, a Arábia Saudita criou um imposto que, somado ao que a empresa Aramco já pagava pelo petróleo, dividia o lucro líquido em metade para o governo e metade para a empresa. Outras empresas americanas que atuavam no Oriente Médio logo fizeram o mesmo.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1950",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — memorando de 11 de fevereiro de 1953 (FRUS 1952–1954, volume IX, documento 284)",
+        "url": "https://history.state.gov/historicaldocuments/frus1952-54v09p1/d284",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-25",
+        "como_li": "página baixada e lida inteira em 2026-12-25, sem navegador; o trecho é cópia do texto da página",
+        "trecho": "The Saudi Arabian Government passed an income tax law in 1950 providing for a corporation tax which, when added to existing royalty payments, would give the Saudi Arabian Government and Aramco a 50–50 split of net profits. […] The Aramco move quickly led to similar action by the other American companies operating in the Middle East."
+      },
+      "obs": "A Aramco era a empresa americana que explorava o petróleo saudita.",
+      "nota_interna": "O memorando de novembro de 1960 (documento 314 de FRUS 1958–1960, volume IV) ainda chama a divisão de “present 50/50 formula”, a fórmula em vigor."
+    },
+    {
+      "id": "preco-base-imposto-1960",
+      "frase": "O preço de tabela do petróleo, que as empresas mudavam, era a base da conta do imposto e da parte devida aos governos. Depois de criar a OPEP, os países avisaram às empresas que não aceitavam os preços novos nessa conta.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1960",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — memorando de 21 de novembro de 1960 (FRUS 1958–1960, volume IV, documento 314)",
+        "url": "https://history.state.gov/historicaldocuments/frus1958-60v04/d314",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-25",
+        "como_li": "página baixada e lida inteira em 2026-12-25, sem navegador; o trecho é cópia do texto da página",
+        "trecho": "member countries have informed the oil companies that they do not recognize the new posted prices for crude as the basis for royalty or income tax purposes"
+      },
+      "obs": "Preço de tabela é o preço publicado (em inglês, “posted price”). Era diferente do preço de cada venda, que podia ter desconto."
+    },
+    {
+      "id": "corte-de-preco-1960",
+      "frase": "Em agosto de 1960, as grandes empresas de petróleo baixaram os preços de tabela do petróleo do Oriente Médio. Segundo o memorando, foi isso que disparou a criação da OPEP.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1960",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — memorando de 21 de novembro de 1960 (FRUS 1958–1960, volume IV, documento 314)",
+        "url": "https://history.state.gov/historicaldocuments/frus1958-60v04/d314",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-25",
+        "como_li": "página baixada e lida inteira em 2026-12-25, sem navegador; o trecho é cópia do texto da página",
+        "trecho": "The creation of OPEC was triggered by the major oil companies reducing Middle East posted prices for crude oil in August, 1960."
+      },
+      "obs": "O documento é uma análise interna do governo dos Estados Unidos, escrita dois meses depois da fundação da OPEP."
+    },
+    {
+      "id": "petroleo-sovietico-1960",
+      "frase": "Antes do corte, a União Soviética ofereceu petróleo barato à Índia, e as três empresas ocidentais que operavam lá tiveram de baixar os preços. Isso tornou o corte no Oriente Médio inevitável, segundo o memorando, porque as empresas eram ligadas entre si e outros países compradores também queriam pagar menos. Havia ainda muito petróleo vendido com desconto, por causa da disputa por compradores.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1960",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — memorando de 21 de novembro de 1960 (FRUS 1958–1960, volume IV, documento 314)",
+        "url": "https://history.state.gov/historicaldocuments/frus1958-60v04/d314",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-25",
+        "como_li": "página baixada e lida inteira em 2026-12-25, sem navegador; o trecho é cópia do texto da página",
+        "trecho": "A prior Soviet offer of cheap oil to India forced the three Western firms operating there to reduce their prices 12¼% below the Persian Gulf price. This in turn made price cuts for Middle East crude inevitable because of the interlocking system of oil company ownership and their pressure from other consumer countries for lower prices. Furthermore, a considerable amount of crude was being sold at discounts because of the intense competition for markets."
+      },
+      "obs": "É a explicação do governo dos Estados Unidos na época."
+    },
+    {
+      "id": "opep-fundacao-1960",
+      "frase": "De 10 a 14 de setembro de 1960, em Bagdá, Irã, Iraque, Kuwait, Arábia Saudita e Venezuela criaram a Organização dos Países Exportadores de Petróleo, a OPEP. Eles exigiram preços estáveis e a volta do preço de antes de agosto.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1960",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — memorando de 21 de novembro de 1960 (FRUS 1958–1960, volume IV, documento 314)",
+        "url": "https://history.state.gov/historicaldocuments/frus1958-60v04/d314",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-25",
+        "como_li": "página baixada e lida inteira em 2026-12-25, sem navegador; o trecho é cópia do texto da página",
+        "trecho": "At a conference […] held in Baghdad, September 10–14, 1960, a permanent body called the Organization of Petroleum Exporting Countries (OPEC) was established. Five of the nations represented—Iraq, Iran, Kuwait, Saudi Arabia and Venezuela—became charter members […] the members would demand that oil companies keep prices stable and that they restore present prices to those prevailing prior to the August, 1960, reduction"
+      },
+      "obs": "O Catar participou da conferência como observador.",
+      "nota_interna": "Data e fundadores conferidos também em https://www.opec.org/pr-detail/77-14-sep-2022.html, lida em 2026-12-25."
+    },
+    {
+      "id": "opep-combinado-1960",
+      "frase": "Os fundadores da OPEP combinaram: se uma empresa punisse um país por seguir uma decisão do grupo, nenhum outro aceitaria oferta dela, nem para exportar mais, nem por preço melhor.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1960",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — memorando de 21 de novembro de 1960 (FRUS 1958–1960, volume IV, documento 314)",
+        "url": "https://history.state.gov/historicaldocuments/frus1958-60v04/d314",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-25",
+        "como_li": "página baixada e lida inteira em 2026-12-25, sem navegador; o trecho é cópia do texto da página",
+        "trecho": "in the event the application of any unanimous decision by member countries should result in sanctions by an oil company against one member country, no other member would take advantage of the situation by accepting any offer from an oil company whether in the form of increased exports or an improvement in prices"
+      },
+      "obs": "Vale para decisão unânime do grupo."
+    },
+    {
+      "id": "opep-quase-impossivel-1960",
+      "frase": "Em novembro de 1960, um memorando confidencial do governo dos Estados Unidos dizia que o plano de dividir a produção entre os países da OPEP parecia quase impossível: não havia sinal de que os produtores do Oriente Médio abririam mão de aumentar a produção se isso custasse renda.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1960",
+      "fonte": {
+        "nome": "Departamento de Estado dos EUA, Office of the Historian — memorando de 21 de novembro de 1960 (FRUS 1958–1960, volume IV, documento 314)",
+        "url": "https://history.state.gov/historicaldocuments/frus1958-60v04/d314",
+        "tipo": "governo estrangeiro",
+        "lido_em": "2026-12-25",
+        "como_li": "página baixada e lida inteira em 2026-12-25, sem navegador; o trecho é cópia do texto da página",
+        "trecho": "While the motivation behind the creation of OPEC is to establish some form of joint pro-rationing among the member countries, this goal seems almost impossible to realize. […] There is no indication that Middle East oil producers are willing at the present time to forego production increases if it points to a loss in revenue."
+      },
+      "obs": "O memorando também dizia que ainda era cedo para julgar o futuro da OPEP."
     }
   ]
 }
