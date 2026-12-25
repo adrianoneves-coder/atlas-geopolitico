@@ -75,7 +75,7 @@ Toda tela precisa de `mapa.lugar` (menos a de gráfico `"antes"` e a de `vinheta
 | `tocar-no-mapa` | `mapa.alvo` e `mapa.candidatos` (2 a 4 lugares, o alvo entre eles). Os pontos aparecem como "Ponto 1, 2..." sem nome. Ou, no lugar do mapa, um gráfico de linha `"antes"` com `alvo` e `candidatos` (anos): a pessoa toca num ponto da série (abaixo, "O gráfico da tela") | sim |
 | `escolha` | `opcoes` (2 a 4 textos) e `certa` (índice) | sim |
 | `aconteceu` | `quando`, `manchete`, `opcoes` (2 a 4 textos), `certa` (índice) e pelo menos um fato em `fatos` (simulação não basta). No painel, acima da fala, um cartão de fato real: a etiqueta "Aconteceu" com `quando`, a `manchete` e a linha "Fonte: <fonte>, <ano>" do primeiro fato (tocar nela abre a folha da fonte). Depois, a fala (a pergunta sobre a consequência) e as opções, como em `escolha` | sim |
-| `ordenar` | `opcoes` (3 ou 4 peças, na ordem em que aparecem) e `certa` (os índices na ordem certa, como `[1, 3, 0, 2]`) | sim |
+| `ordenar` | `opcoes` (3 ou 4 peças, na ordem em que aparecem) e `certa` (os índices na ordem certa, como `[1, 3, 0, 2]`). Se as peças são coisas que se desenham (poço, navio, posto), use a vinheta `caminho`: elas aparecem no palco e a pessoa responde também por lá (abaixo, "A cena de caminho") | sim |
 | `conclusao` | `frase` com lacunas, `opcoes` (um grupo de 2 a 4 peças por lacuna) e `certa` (o índice certo de cada grupo, como `[1, 1]`). Na tela, cada lacuna da frase é um botão; embaixo aparecem só as peças da lacuna ativa, e ao escolher a ativa passa para a próxima vazia | sim |
 | `palpite` | `opcoes` e `certa`. Depois do chute, mostra a resposta e o que estiver em `mapa.depois` | não |
 | `animacao` | nada além do mapa. O botão de baixo dispara `mapa.depois` | não |
@@ -266,6 +266,7 @@ O validador confere `grafico`: os tipos e os limites acima, a fonte com nome, an
 | `tanques` | os tanques de uma refinaria, com canos, vapor e uma tocha acesa | nenhum | nada |
 | `bomba-de-posto` | uma ou duas bombas de um posto de combustível | `rotulos` (1 ou 2 textos: um por bomba) | nada |
 | `leve-e-pesado` | uma balança de dois pratos com dois copos iguais, cheios até a mesma marca, pendendo para o segundo. Mostra só a densidade (o mesmo volume pesa mais); os dois líquidos têm a mesma cor, porque cor e jeito de escorrer não estão nos fatos da unidade | `rotulos` (2 textos: o do copo mais leve e o do mais pesado; sem eles, "leve" e "pesado") | nada |
+| `caminho` | só em `ordenar`: as opções da tela como paradas desenhadas, que a pessoa liga tocando (abaixo, "A cena de caminho") | `paradas` (obrigatório, um desenho por opção), `cargas` (1 ou 2 textos de até 20) | a carga correndo pelo caminho inteiro e a legenda de `cargas` |
 
 **Nenhum dado novo.** A vinheta só mostra número e nome que a tela já traz (na fala, nas opções ou na descoberta, com a fonte que a tela já tem). O validador confere a forma dos parâmetros, não o valor: quem escreve a tela confere os números contra os fatos dela, como faz com a fala. O desenho também afirma coisas (o que está em cima, o que é maior, o que pesa mais): o que ele afirma precisa de fonte como o texto, e o que não tem fonte fica fora ou igual dos dois lados. No texto alternativo de `barris-em-fila`, com `legendas` vale a legenda, não a conta dos barris desenhados.
 
@@ -275,11 +276,48 @@ O validador confere `grafico`: os tipos e os limites acima, a fonte com nome, an
 
 **Altura.** Tela com vinheta usa o palco alto e cede até 170 px quando o conteúdo não cabe (o desenho encolhe inteiro); se a tela também tem gráfico, vale o piso de 240 px dele. Depois da resposta, se a explicação não couber, o palco cede de novo (o desenho só muda de tamanho); com o mapa isso não acontece, para ele não pular.
 
-**Como é desenhada.** Formas chapadas com contorno, nas cores de `pecas.js` e do cenário do porto. Tudo em canvas, nada de SVG: um canvas de fundo do tamanho do palco (céu, chão) e uma parte por canvas, pintada uma vez por tamanho na densidade da tela e movida por `transform` e `opacity` do CSS (classes `vin-...` em `unidade.css`). Não há laço de animação em JavaScript, e o navegador para o movimento sozinho com a aba escondida. A cena é desenhada numa caixa de 320 × 240 que cresce até caber no palco, encostada na faixa do selo "simulação" e do botão "Fonte"; o fundo pinta o resto. Os rótulos são HTML, com letra clara sobre fundo escuro; a letra deles não encolhe com o desenho, só passa de 13 para até 11 px em palco baixo. Por isso, a cada medida, a camada põe cada rótulo de volta dentro do palco, afasta o que encostar em outro ou num botão do palco ("Fonte", o selo, "Ver a foto") e, se houver rótulo acima do desenho, encolhe o desenho até 12% para ele caber. As partes são repintadas quando o palco muda de tamanho e quando a densidade da tela muda (zoom do navegador, janela que troca de monitor). Navio e caminhão são os de `pecas.js`. Ao trocar de tela, a vinheta anterior sai inteira.
+**Como é desenhada.** Formas chapadas com contorno, nas cores de `pecas.js` e do cenário do porto. Tudo em canvas, nada de SVG: um canvas de fundo do tamanho do palco (céu, chão) e uma parte por canvas, pintada uma vez por tamanho na densidade da tela e movida por `transform` e `opacity` do CSS (classes `vin-...` em `unidade.css`). Não há laço de animação em JavaScript (a exceção é a cena de caminho, abaixo), e o navegador para o movimento sozinho com a aba escondida. A cena é desenhada numa caixa de 320 × 240 que cresce até caber no palco, encostada na faixa do selo "simulação" e do botão "Fonte"; o fundo pinta o resto. Os rótulos são HTML, com letra clara sobre fundo escuro; a letra deles não encolhe com o desenho, só passa de 13 para até 11 px em palco baixo. Por isso, a cada medida, a camada põe cada rótulo de volta dentro do palco, afasta o que encostar em outro ou num botão do palco ("Fonte", o selo, "Ver a foto") e, se houver rótulo acima do desenho, encolhe o desenho até 12% para ele caber. As partes são repintadas quando o palco muda de tamanho e quando a densidade da tela muda (zoom do navegador, janela que troca de monitor). Navio e caminhão são os de `pecas.js`. Ao trocar de tela, a vinheta anterior sai inteira.
 
 **Leitor de tela e movimento.** O canvas não é lido: a camada tem `role="img"` e um texto alternativo ("Desenho: ..."), que muda quando a vinheta passa ao estado de depois; o de antes não diz o que só aparece depois. O mapa, por baixo, fica fora da leitura. Com redução de movimento, o desenho fica parado no quadro completo, e o que entra depois da resposta entra sem transição.
 
 **Vinheta nova.** Entra em `CENAS`, em `vinhetas.js`: o que é, os parâmetros (`campos`, que o validador lê dali), o texto alternativo de antes e de depois e as partes, com `quando: "depois"` no que só pode aparecer com a resposta. Depois, uma linha na tabela acima.
+
+### A cena de caminho
+
+Na tela `ordenar`, a vinheta `caminho` (`caminho.js`) desenha as próprias opções, cada uma numa plataforma, numa paisagem. Tocar numa parada faz o mesmo que tocar na peça da lista. Sem ela, a tela `ordenar` toca como sempre.
+
+```json
+"vinheta": {
+  "nome": "caminho",
+  "paradas": ["navio", "posto", "poco", "refinaria"],
+  "cargas": ["petróleo bruto", "diesel"]
+},
+"opcoes": ["Navio", "Posto", "Poço", "Refinaria"],
+"certa": [2, 3, 0, 1]
+```
+
+| Campo | O que é |
+|---|---|
+| `paradas` | obrigatório: o desenho de cada opção, na ordem de `opcoes`, um por opção. Valem `poco`, `refinaria`, `navio`, `posto`, `caminhao`, `tanque` e `porto`. O nome que aparece embaixo do desenho é o texto da opção, de até 18 caracteres |
+| `cargas` | opcional: o nome do que corre no caminho, na legenda que aparece depois da resposta. Dois textos quando a refinaria está no caminho certo com paradas antes e depois dela (o de antes e o de depois); um nos outros casos. Só nome que a tela já traz |
+| `descricao` | opcional: troca o começo do texto alternativo ("quatro paradas espalhadas numa paisagem"). A lista das paradas e a ordem montada entram sempre |
+
+| Momento | O que a cena faz |
+|---|---|
+| antes de tocar | as paradas ficam quietas, com cor mais fraca e um círculo vazio ao lado do nome |
+| parada posta | acende, pula, ganha o número e funciona (a bomba do poço se move, a tocha da refinaria acende, o navio balança). Um cano se desenha da anterior até ela, com uma gota na ponta |
+| parada tirada | apaga, e o cano recolhe. As seguintes mudam de número e se ligam de novo |
+| certo | a carga corre o caminho todo, por dentro dos canos: escura até a refinaria e amarela depois dela (sem refinaria, escura se há um poço). Cada parada fica verde quando a carga passa; na última, confetes. O vidro da bomba do posto e o do tanque enchem |
+| errado | a gota sai da primeira parada, encolhe e seca no meio; os canos ficam tracejados. É igual para qualquer erro, para não dizer qual trecho estava certo: a tela ainda volta no fim |
+| ordem certa mostrada (segundo erro) | o caminho errado recolhe, e o certo se abre parada por parada, já com a carga, sem confetes |
+
+**Lugar das paradas.** Cada parada fica no lugar da opção dela na lista, que nesta tela tem duas colunas: a primeira em cima à esquerda, a segunda em cima à direita, as outras embaixo. O desenho não usa `certa` para isso. Se `certa` for a própria ordem das opções, o validador avisa: troque as opções de lugar. Navio e porto põem o mar do lado deles.
+
+**Leitor de tela e teclado.** Quem usa teclado ou leitor de tela responde pela lista, que é a mesma de sempre. A cena é uma imagem só, com um texto alternativo que acompanha a ordem montada e só diz a certa quando ela está à vista. As paradas não entram no Tab.
+
+**Como é desenhada.** O fundo e as paradas são partes comuns de vinheta, movidas pelo CSS. O cano, a gota e os confetes mudam de forma e saem de dois canvas, redesenhados por um laço que só roda enquanto há o que mexer; ele para com a cena coberta pela foto ou pelo gráfico, ao trocar de tela e com a aba escondida. Com redução de movimento não há laço, e cada estado aparece pronto. O palco cede até 220 px nesta tela.
+
+**Parada nova.** Entra em `PARADAS`, em `caminho.js`: o que é, a cor da plataforma, se pede mar e as partes, numa caixa de 104 × 92 com o centro da plataforma em (52, 72). O validador passa a aceitar o nome.
 
 ## Campos de máquina do mapa
 

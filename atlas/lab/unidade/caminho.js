@@ -34,9 +34,9 @@
 
   const CW = 104, CH = 92, CX = 52, CHAO = 72;   // a caixa de cada parada, em "u", com o centro da plataforma em (52, 72)
   const RX = 47, RY = 13;                        // a plataforma
-  const LUGARES = [[60, 89], [260, 89], [60, 191], [260, 191]];   // na ordem das opções, como na lista de duas colunas
+  const LUGARES = [[60, 87], [260, 87], [60, 188], [260, 188]];   // na ordem das opções, como na lista de duas colunas
   const CORAL = '#ff9978', VERDE = '#56dcb1', AGUA = '#2f9fd0';
-  const MAX_NOME = 24;
+  const MAX_NOME = 18;   // caracteres: em duas linhas, no celular, o nome não chega ao desenho de baixo
 
   /* ------------------------------------------------------------ as paradas
    * o_que: para o texto alternativo; chao: a cor da plataforma; agua: a parada pede mar em volta; cru e refina: dizem
@@ -242,7 +242,7 @@
         cargas: { tipo: 'textos', min: 1, max: 2, cada: 20 },
       },
       so_em: ['ordenar'],
-      minimo: 210,   // px: abaixo disto, os nomes cobririam os desenhos
+      minimo: 220,   // px: abaixo disto, os nomes cobririam os desenhos
       conferir,
       descrever: p => `${NUMEROS[p.paradas.length]} paradas espalhadas numa paisagem: ${juntar(p.paradas.map(n => PARADAS[n].o_que))}`,
       montar: (p, info) => montar(T, p, info),
@@ -362,8 +362,8 @@
       return { alvo, nome, num };
     });
     const legenda = novo('div', 'cam-legenda');
-    const dizeres = ctx.cargas.map((t, i) => {
-      const l = novo('div', `cam-carga cam-carga-${ctx.cargas.length > 1 && !i ? 'cru' : 'pronto'}`);
+    const dizeres = ctx.cargas.map(t => {
+      const l = novo('div', 'cam-carga');
       l.append(novo('i'), t);
       legenda.append(l);
       return l;
@@ -587,7 +587,8 @@
       for (const q of pernas) q.t = 1;
     }
     const cargasDe = seq => cargaDosTrechos(seq.map(i => nomes[i]));
-    function dizer(cor) { const k = ctx.cargas.length > 1 && cor === 'pronto' ? 1 : 0; if (dizeres[k]) dizeres[k].classList.add('a-vista'); }
+    // a legenda ganha a carga que começa a correr, com a cor dela
+    function dizer(cor) { const l = dizeres[ctx.cargas.length > 1 && cor === 'pronto' ? 1 : 0]; if (l) l.classList.add('a-vista', `cam-carga-${cor}`); }
     const passou = i => { classe(i, 'certa', true); classe(i, 'cheia', true); pular(i); };
 
     // a carga percorre o caminho: no acerto, por dentro dos canos que a pessoa montou; na revelação, abrindo cada um
@@ -678,7 +679,9 @@
       }
       Object.assign(toques.style, { left: quadro.style.left, top: quadro.style.top, width: quadro.style.width, height: quadro.style.height });
       const largura = Math.max(44, 112 * m.s);
-      for (const { alvo, nome } of fichas) { alvo.style.width = `${largura.toFixed(1)}px`; nome.style.maxWidth = `${Math.max(largura, 130 * m.s).toFixed(0)}px`; }
+      // o nome vai até a borda do palco ou até o meio da cena, o que vier antes; daí em diante, quebra a linha
+      const cabe = 2 * Math.min(m.x + LUGARES[0][0] * m.s, (T.W / 2 - LUGARES[0][0]) * m.s) - 6;
+      for (const { alvo, nome } of fichas) { alvo.style.width = `${largura.toFixed(1)}px`; nome.style.maxWidth = `${cabe.toFixed(0)}px`; }
       // a legenda fica no pé, à esquerda do selo e de "Fonte"
       const base = el.getBoundingClientRect();
       let livre = m.w - 16;
