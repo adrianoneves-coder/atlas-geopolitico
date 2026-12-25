@@ -220,7 +220,7 @@
     {
      "tipo": "tocar-no-mapa",
      "quem": "rumo",
-     "fala": "Setembro de 1960: quatro países do Golfo Pérsico e um distante criam um grupo em Bagdá. O distante tinha a maior reserva de 2025: toque nele.",
+     "fala": "Setembro de 1960: quatro países do Golfo Pérsico e um de longe criam um grupo. O de longe tinha a maior reserva de 2025: toque nele.",
      "acao": "Toque num dos quatro pontos.",
      "mapa": {
       "lugar": "VE",
