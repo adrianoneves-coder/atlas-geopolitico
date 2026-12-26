@@ -10,7 +10,13 @@ O navio A vermelho busca bruto e o B azul traz diesel. Ambos apontam para a dire
 
 Na pose de apontar, a asa acompanha o bico, para a esquerda no palco e para a direita no busto, como nas respectivas bases. O olho e a abertura do bico crescem no susto. Na comemoração as asas se abrem e o pescoço se alonga. A pose pensativa tem o bico mais baixo. Variam os recortes azuis, as dobras do lenço e o ângulo da agulha. O brilho externo da prévia ficava em pixels transparentes. Na exportação normalizei o alfa quase transparente e o quase opaco antes da redução. Os quatro corpos têm 454 px de altura visível e terminam em y=745.
 
-Uma tentativa por imagem. Faltam os lotes 3 e 4 e a prancha.
+## Lote 3 e escala da prancha
+
+A Lia aponta com a prancheta no quadril, sinaliza com a mão aberta, abaixa o focinho sobre o lápis, procura a fila com a mão na testa e festeja em um pé só. As duas faixas seguem no colete, parcialmente cobertas na anotação. O pelo fica mais alaranjado na comemoração. O tamanho da prancheta, os bolsos e os bigodes variam. Na preocupação, as orelhas baixam e a cabeça fica mais larga. A silhueta mede 710 px ao apontar e 716 px nas demais poses. A sola termina em y=754. A [tira](C-52-tira-poses.png) inclui os dois originais para comparar os gestos a 120 px por quadro.
+
+Nos três cenários, os quadros de personagem medem 57,35% da altura do palco, com pés a 78%, Lia em x=40% e Rumo em x≈67%. Rumo mede cerca de 64% da altura visível da Lia. No cais, navios com 36% da largura, azul à esquerda a 51% da altura e vermelho à direita a 46%, com as proas parcialmente atrás dos personagens. Na refinaria e no pátio, caminhão com 28% da largura e pneus a 66%. Usar as bases visíveis a 98% nos navios e 97,4% no caminhão. As peças passam atrás da dupla. O quinto inferior fica livre.
+
+Uma tentativa por imagem. Falta o lote 4 e a tira de reações.
 
 ## Conferência
 
@@ -33,6 +39,15 @@ Uma tentativa por imagem. Faltam os lotes 3 e 4 e a prancha.
 | rumo-corpo-surpreso.png | 512 × 768 | 173,729 | 306667 |
 | rumo-corpo-comemorando.png | 512 × 768 | 179,195 | 301204 |
 | rumo-corpo-pensando.png | 512 × 768 | 145,136 | 320365 |
+| lia-corpo-apontando.png | 512 × 768 | 328,665 | 213710 |
+| lia-corpo-sinalizando.png | 512 × 768 | 323,279 | 219645 |
+| lia-corpo-anotando.png | 512 × 768 | 291,646 | 228293 |
+| lia-corpo-preocupada.png | 512 × 768 | 349,619 | 189460 |
+| lia-corpo-comemorando.png | 512 × 768 | 304,100 | 229359 |
+| C-52-montagem-cais.webp | 750 × 680 | 86,358 | — |
+| C-52-montagem-refinaria.webp | 750 × 680 | 99,056 | — |
+| C-52-montagem-patio.webp | 750 × 680 | 103,588 | — |
+| C-52-tira-poses.png | 480 × 240 | 116,476 | 0 |
 
 OK: nenhum erro
 
@@ -85,3 +100,23 @@ OK: nenhum erro
 ### rumo-surpreso
 
 > Edite o tucano Rumo da referência mantendo exatamente o traço de serigrafia editorial, cabeça, proporções, olho turquesa, bico âmbar com ponta marinho, garganta creme, lenço petróleo e broche redondo de bússola, penas geométricas azul-noite e royal, filete ciano. Busto quadrado exatamente no enquadramento do original, bico para a direita, borda inferior arredondada. Surpreso, olho arregalado, sobrancelha erguida, bico aberto de espanto, cabeça recuada. Uma figura só, inteira com margem e fundo genuinamente transparente, sem sombra, chão, brilhos externos, adereços extras, símbolos extras, texto, bandeira ou marca.
+
+### lia-corpo-apontando
+
+> Edite apenas a pose de corpo inteiro desta mesma Lia, capivara adulta do jogo. Preserve fielmente rosto, proporções, focinho e bigodes, pelo castanho âmbar, colete azul petróleo com DUAS faixas creme, camisa creme, calça, botas e botões dourados. Mesma serigrafia editorial de contorno azul-noite e fino recorte ciano sólido. Vertical 2:3, corpo inteiro das orelhas às solas, gesto compacto que caiba no quadro, virada para a direita. Aponta com o indicador esticado para o mar à direita, braço na horizontal, tronco inclinado nessa direção, na outra mão prancheta lisa junto ao quadril. Uma figura só, inteira com margem e fundo genuinamente transparente, sem sombra, chão, brilhos externos, adereços extras, símbolos extras, texto, bandeira ou marca.
+
+### lia-corpo-sinalizando
+
+> Edite apenas a pose de corpo inteiro desta mesma Lia, capivara adulta do jogo. Preserve fielmente rosto, proporções, focinho e bigodes, pelo castanho âmbar, colete azul petróleo com DUAS faixas creme, camisa creme, calça, botas e botões dourados. Mesma serigrafia editorial de contorno azul-noite e fino recorte ciano sólido. Vertical 2:3, corpo inteiro das orelhas às solas, gesto compacto que caiba no quadro, virada para a direita. Chama o navio para encostar. Ergue um único braço BEM ACIMA da cabeça com a palma aberta de frente chamando atenção, olha para cima à direita, passo firme à frente. Outra mão segura a prancheta lisa junto ao peito. Uma figura só, inteira com margem e fundo genuinamente transparente, sem sombra, chão, brilhos externos, adereços extras, símbolos extras, texto, bandeira ou marca.
+
+### lia-corpo-anotando
+
+> Edite apenas a pose de corpo inteiro desta mesma Lia, capivara adulta do jogo. Preserve fielmente rosto, proporções, focinho e bigodes, pelo castanho âmbar, colete azul petróleo com DUAS faixas creme, camisa creme, calça, botas e botões dourados. Mesma serigrafia editorial de contorno azul-noite e fino recorte ciano sólido. Vertical 2:3, corpo inteiro das orelhas às solas, gesto compacto que caiba no quadro, virada para a direita. Escreve com um lápis na prancheta inclinada e inteiramente lisa, olha para o papel, cabeça abaixada e corpo curvado, pés juntos. Uma figura só, inteira com margem e fundo genuinamente transparente, sem sombra, chão, brilhos externos, adereços extras, símbolos extras, texto, bandeira ou marca.
+
+### lia-corpo-preocupada
+
+> Edite apenas a pose de corpo inteiro desta mesma Lia, capivara adulta do jogo. Preserve fielmente rosto, proporções, focinho e bigodes, pelo castanho âmbar, colete azul petróleo com DUAS faixas creme, camisa creme, calça, botas e botões dourados. Mesma serigrafia editorial de contorno azul-noite e fino recorte ciano sólido. Vertical 2:3, corpo inteiro das orelhas às solas, gesto compacto que caiba no quadro, virada para a direita. Preocupada com a fila à direita, orelhas baixas, sobrancelha em arco e boca entreaberta. Uma mão na testa em pala para enxergar longe e a outra apoiada na cintura, pernas afastadas. Sem prancheta. Uma figura só, inteira com margem e fundo genuinamente transparente, sem sombra, chão, brilhos externos, adereços extras, símbolos extras, texto, bandeira ou marca.
+
+### lia-corpo-comemorando
+
+> Edite apenas a pose de corpo inteiro desta mesma Lia, capivara adulta do jogo. Preserve fielmente rosto, proporções, focinho e bigodes, pelo castanho âmbar, colete azul petróleo com DUAS faixas creme, camisa creme, calça, botas e botões dourados. Mesma serigrafia editorial de contorno azul-noite e fino recorte ciano sólido. Vertical 2:3, corpo inteiro das orelhas às solas, gesto compacto que caiba no quadro, virada para a direita. Comemora com sorriso largo e olho fechado, dois punhos cerrados erguidos junto às orelhas, dá um saltinho com uma perna dobrada para trás. Sem prancheta. Uma figura só, inteira com margem e fundo genuinamente transparente, sem sombra, chão, brilhos externos, adereços extras, símbolos extras, texto, bandeira ou marca.

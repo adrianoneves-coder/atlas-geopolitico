@@ -112,6 +112,11 @@ const arquivos = [
   ]),
   ...['apontando', 'surpreso', 'comemorando', 'pensando'].map(pose =>
     ['rumo-corpo-' + pose + '.png', 512, 768, 400000, png, pasta]),
+  ...['apontando', 'sinalizando', 'anotando', 'preocupada', 'comemorando'].map(pose =>
+    ['lia-corpo-' + pose + '.png', 512, 768, 400000, png, pasta]),
+  ...['cais', 'refinaria', 'patio'].map(nome =>
+    ['C-52-montagem-' + nome + '.webp', 750, 680, 250000, webp, import.meta.url]),
+  ['C-52-tira-poses.png', 480, 240, Infinity, dados => png(dados, false), import.meta.url],
 ];
 for (const [nome, largura, altura, limite, ler, base] of arquivos) {
   try {
