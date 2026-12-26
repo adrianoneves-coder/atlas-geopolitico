@@ -6,7 +6,11 @@ Referências do projeto consultadas em 26/12/2026 na [C-48](C-48-relatorio.md), 
 
 O navio A vermelho busca bruto e o B azul traz diesel. Ambos apontam para a direita. Espelhar o vermelho para a chegada. O caminhão tem cabine amarela. As peças em código continuam em uso até a integração. A faixa de água vai de 39% a 52% da altura, em toda a largura. As baias do pátio ficam no centro. Piso livre de 54% em diante no pátio e de 58% em diante na refinaria, em toda a largura. Os percentuais valem também no celular, pois o recorte conserva a altura inteira.
 
-Uma tentativa por imagem do lote 1. Para conferir, rode `python codex/entregas/C-52-montar.py` e `node codex/entregas/C-52-conferir.mjs`. Faltam os lotes 2 a 4 e a prancha.
+## Lote 2
+
+Na pose de apontar, a asa acompanha o bico, para a esquerda no palco e para a direita no busto, como nas respectivas bases. O olho e a abertura do bico crescem no susto. Na comemoração as asas se abrem e o pescoço se alonga. A pose pensativa tem o bico mais baixo. Variam os recortes azuis, as dobras do lenço e o ângulo da agulha. O brilho externo da prévia ficava em pixels transparentes. Na exportação normalizei o alfa quase transparente e o quase opaco antes da redução. Os quatro corpos têm 454 px de altura visível e terminam em y=745.
+
+Uma tentativa por imagem. Faltam os lotes 3 e 4 e a prancha.
 
 ## Conferência
 
@@ -21,6 +25,14 @@ Uma tentativa por imagem do lote 1. Para conferir, rode `python codex/entregas/C
 | navio-tanque-a.png | 1024 × 512 | 229,324 | 385120 |
 | navio-tanque-b.png | 1024 × 512 | 265,749 | 358173 |
 | caminhao-tanque.png | 768 × 384 | 253,811 | 135306 |
+| rumo-apontando.png | 512 × 512 | 236,368 | 112327 |
+| rumo-apontando-128.png | 128 × 128 | 25,367 | 6414 |
+| rumo-surpreso.png | 512 × 512 | 216,481 | 128741 |
+| rumo-surpreso-128.png | 128 × 128 | 22,910 | 7459 |
+| rumo-corpo-apontando.png | 512 × 768 | 162,936 | 308627 |
+| rumo-corpo-surpreso.png | 512 × 768 | 173,729 | 306667 |
+| rumo-corpo-comemorando.png | 512 × 768 | 179,195 | 301204 |
+| rumo-corpo-pensando.png | 512 × 768 | 145,136 | 320365 |
 
 OK: nenhum erro
 
@@ -49,3 +61,27 @@ OK: nenhum erro
 ### caminhao-tanque
 
 > Use o porto como referência de estilo e luz. Desenhe UMA peça isolada de jogo, horizontal 2:1 em perfil lateral rigoroso, frente à direita, inteira, pequena margem transparente nos quatro lados. Serigrafia editorial, formas chapadas, linhas azul-noite limpas, luz de manhã, brilhos creme e detalhes amarelos. Caminhão-tanque rodoviário com cabine amarelo-ouro, para-brisa azul, rodas detalhadas e tanque cilíndrico comprido prateado, uma faixa horizontal petróleo. Pneus alinhados na mesma reta. Fundo genuinamente transparente, sem sombra projetada, mar, ondas, chão, reflexo externo, cenário, pessoa, bandeira, logotipo, letras ou números.
+
+### rumo-corpo-apontando
+
+> Edite o tucano Rumo da referência mantendo exatamente o traço de serigrafia editorial, cabeça, proporções, olho turquesa, bico âmbar com ponta marinho, garganta creme, lenço petróleo e broche redondo de bússola, penas geométricas azul-noite e royal, filete ciano. Corpo inteiro vertical 2:3 ocupando o máximo do quadro, bico para a ESQUERDA, cauda e dois pés pousados visíveis. Estica uma asa para a esquerda em gesto firme de apontar, abaixo do bico, a outra recolhida. Olha nessa direção. Uma figura só, inteira com margem e fundo genuinamente transparente, sem sombra, chão, brilhos externos, adereços extras, símbolos extras, texto, bandeira ou marca.
+
+### rumo-corpo-surpreso
+
+> Edite o tucano Rumo da referência mantendo exatamente o traço de serigrafia editorial, cabeça, proporções, olho turquesa, bico âmbar com ponta marinho, garganta creme, lenço petróleo e broche redondo de bússola, penas geométricas azul-noite e royal, filete ciano. Corpo inteiro vertical 2:3 ocupando o máximo do quadro, bico para a ESQUERDA, cauda e dois pés pousados visíveis. Surpreso, olho bem aberto, sobrancelha levantada e bico entreaberto de espanto, recua o corpo, as duas asas meio abertas para baixo. Uma figura só, inteira com margem e fundo genuinamente transparente, sem sombra, chão, brilhos externos, adereços extras, símbolos extras, texto, bandeira ou marca.
+
+### rumo-corpo-comemorando
+
+> Edite o tucano Rumo da referência mantendo exatamente o traço de serigrafia editorial, cabeça, proporções, olho turquesa, bico âmbar com ponta marinho, garganta creme, lenço petróleo e broche redondo de bússola, penas geométricas azul-noite e royal, filete ciano. Corpo inteiro vertical 2:3 ocupando o máximo do quadro, bico para a ESQUERDA, cauda e dois pés pousados visíveis. Comemora com asas erguidas em V, olho fechado de alegria, bico aberto para cima. Uma figura só, inteira com margem e fundo genuinamente transparente, sem sombra, chão, brilhos externos, adereços extras, símbolos extras, texto, bandeira ou marca.
+
+### rumo-corpo-pensando
+
+> Edite o tucano Rumo da referência mantendo exatamente o traço de serigrafia editorial, cabeça, proporções, olho turquesa, bico âmbar com ponta marinho, garganta creme, lenço petróleo e broche redondo de bússola, penas geométricas azul-noite e royal, filete ciano. Corpo inteiro vertical 2:3 ocupando o máximo do quadro, bico para a ESQUERDA, cauda e dois pés pousados visíveis. Pensativo, cabeça inclinada para baixo, sobrancelha franzida, ponta de uma asa sob o queixo, outra dobrada. Uma figura só, inteira com margem e fundo genuinamente transparente, sem sombra, chão, brilhos externos, adereços extras, símbolos extras, texto, bandeira ou marca.
+
+### rumo-apontando
+
+> Edite o tucano Rumo da referência mantendo exatamente o traço de serigrafia editorial, cabeça, proporções, olho turquesa, bico âmbar com ponta marinho, garganta creme, lenço petróleo e broche redondo de bússola, penas geométricas azul-noite e royal, filete ciano. Busto quadrado exatamente no enquadramento do original, bico para a direita, borda inferior arredondada. Estende uma asa para apontar claramente para a direita, sob o bico, olhar decidido. Uma figura só, inteira com margem e fundo genuinamente transparente, sem sombra, chão, brilhos externos, adereços extras, símbolos extras, texto, bandeira ou marca.
+
+### rumo-surpreso
+
+> Edite o tucano Rumo da referência mantendo exatamente o traço de serigrafia editorial, cabeça, proporções, olho turquesa, bico âmbar com ponta marinho, garganta creme, lenço petróleo e broche redondo de bússola, penas geométricas azul-noite e royal, filete ciano. Busto quadrado exatamente no enquadramento do original, bico para a direita, borda inferior arredondada. Surpreso, olho arregalado, sobrancelha erguida, bico aberto de espanto, cabeça recuada. Uma figura só, inteira com margem e fundo genuinamente transparente, sem sombra, chão, brilhos externos, adereços extras, símbolos extras, texto, bandeira ou marca.

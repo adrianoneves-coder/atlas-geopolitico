@@ -106,6 +106,12 @@ const arquivos = [
   ]),
   ...['a','b'].map(id => ['navio-tanque-' + id + '.png', 1024, 512, 500000, png, pasta]),
   ['caminhao-tanque.png', 768, 384, 300000, png, pasta],
+  ...['apontando', 'surpreso'].flatMap(pose => [
+    ['rumo-' + pose + '.png', 512, 512, 300000, png, pasta],
+    ['rumo-' + pose + '-128.png', 128, 128, 40000, png, pasta],
+  ]),
+  ...['apontando', 'surpreso', 'comemorando', 'pensando'].map(pose =>
+    ['rumo-corpo-' + pose + '.png', 512, 768, 400000, png, pasta]),
 ];
 for (const [nome, largura, altura, limite, ler, base] of arquivos) {
   try {
