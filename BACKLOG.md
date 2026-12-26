@@ -55,6 +55,20 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
+### A-122 · Lição 1: abertura composta, desenho próprio da tela 8 e recapitulação animada
+- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus 5.5 e Sonnet 5.5 · **Meta:** Jogo 2
+- Retorno do dono em 2026-12-24 sobre a lição 1 da unidade 1 (versão `2026-12-24c`), com "Começa já" para os quatro ajustes (o primeiro foi a A-121). Abertura: "capa ruim animacao to basic, n ficou legal.... precisamos repensar isso". Tela 8: "entendi o conceito kkk, mas achei ruim... sla imagem/animacao n ta legal". Fim da parte: "achei legal essas recapitulacoes, mas precisamos pensar em talvez uma recapitulacao mais animada no final... pra pessoa revisionar ali rapidamente".
+- Hoje a abertura e a tela 8 usam o mesmo desenho genérico (o cavalo de pau), e o fim da parte é uma lista de texto.
+- [ ] **Abertura da lição 1:** um desenho composto, próprio dela, que conta a pergunta da lição em movimento: a manchete "o petróleo subiu", o barril e a bomba do posto, com a dúvida entre os dois. Nenhum número ou fato novo: só o que a fala da abertura já diz.
+- [ ] **Tela 8:** desenho próprio, com a manchete do recorde, o leitor comemorando ("vai sobrar gasolina!"), o barril de petróleo bruto e a bomba de gasolina. Antes da resposta nada indica a opção certa; depois dela, o desenho mostra o que faltava entre o barril e a bomba (a refinaria).
+- [ ] **Fim da parte, em todas as partes de todas as unidades:** cada descoberta do resumo (até 3) volta como um cartão curto, um de cada vez, com o desenho da tela dela em movimento quando a tela tem vinheta. A pessoa passa os cartões no toque e pode pular; o texto das descobertas continua igual e legível por leitor de tela.
+- [ ] Na unidade 1 mudam só o campo `abertura` da lição 1 e o campo `vinheta` da tela 8; nenhum texto, opção, fato ou número muda. O cavalo de pau continua existindo para as outras telas que o usam.
+- [ ] As regras das vinhetas valem: só canvas (nada de SVG), movimento por `transform` e `opacity` no CSS, estados prontos com redução de movimento, texto alternativo que não entrega a resposta antes da hora, "petróleo bruto" por extenso.
+- [ ] Sem rolagem em 375 × 812 na abertura, na tela 8 antes da resposta e no fim da parte; conferido também em 360 × 640 e 1280 × 800; console sem erros.
+- [ ] Na volta de revisão, em 375 px, a dica da tela ("Toque na ordem do caminho.") não aparece mais cortada ao lado do selo "Revendo".
+- [ ] Campos novos documentados no `LEIAME.md` e conhecidos pelo validador; `validar-unidade.mjs` passa nas 8 unidades, `check-data` e sintaxe passam; versão do laboratório trocada.
+- Só mexe em `atlas/lab/`. Sem imagem gerada e sem foto nova.
+
 ## Bloqueadas
 
 _(nenhum item)_
