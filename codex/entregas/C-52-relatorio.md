@@ -16,7 +16,31 @@ A Lia aponta com a prancheta no quadril, sinaliza com a mão aberta, abaixa o fo
 
 Nos três cenários, os quadros de personagem medem 57,35% da altura do palco, com pés a 78%, Lia em x=40% e Rumo em x≈67%. Rumo mede cerca de 64% da altura visível da Lia. No cais, navios com 36% da largura, azul à esquerda a 51% da altura e vermelho à direita a 46%, com as proas parcialmente atrás dos personagens. Na refinaria e no pátio, caminhão com 28% da largura e pneus a 66%. Usar as bases visíveis a 98% nos navios e 97,4% no caminhão. As peças passam atrás da dupla. O quinto inferior fica livre.
 
-Uma tentativa por imagem. Falta o lote 4 e a tira de reações.
+## Lote 4
+
+| Momento | Lia | Rumo |
+|---|---|---|
+| Fala comum | Neutra, pisca e volta | Neutro, pisca e volta |
+| Pergunta | Anota ou aponta | Pensa ou aponta para a opção |
+| Decisão da Lia | Sinaliza para encostar | Aponta para o navio |
+| Acerto | Acerto 1 → 2, polegar erguido | Acerto 1 → 2, bico aberto |
+| Erro | Erro 1 → 2 → 1, abraça a prancheta | Erro 1 → 2 → 1, bico baixo |
+| Fim da parte | Festeja em um pé só | Abre as asas em V |
+
+O gerador editou cada busto de referência. Para evitar deslocamento, o script compõe só a área do olho sobre a base, com bordas suavizadas. Na Lia, o acerto abre mais os cílios. No Rumo também muda a curva da sobrancelha. As áreas em pixels estão em `pares` no verificador. A 128 px a caixa é dividida por quatro e arredondada para fora, com margem de três pixels pelo filtro Lanczos. Limite fora da área em cada par, nos quatro canais RGBA, abaixo de um pixel diferente. Deu zero nas doze comparações. Dentro da área deve mudar pelo menos um pixel.
+
+## Como conferir e limites
+
+1. Abra a [prancha](C-52-prancha.md). Os três fundos são genéricos. Não encontrei texto, marcas, bandeiras nem rostos reais nas imagens.
+2. Para reproduzir as reduções, recortes e montagens, rode `python codex/entregas/C-52-montar.py` sem argumentos. A opção de passar uma pasta de originais com os nomes dos seis quadros editados serve apenas para recompor as máscaras.
+3. Rode `node --check codex/entregas/C-52-conferir.mjs`, `node codex/entregas/C-52-conferir.mjs` e `node atlas/tools/check-data.mjs`. Os três passaram. O último avisou que faltava o cache para comparar a cobertura com a coleta anterior.
+4. Confira a tabela na ordem dos lotes 1 a 4 e da prancha. Os PNG de palco e balão têm os quatro cantos transparentes. As tiras têm fundo opaco conforme solicitado.
+
+Os quatro lotes estão completos. O catálogo, o tocador e as unidades continuam como estavam. A integração, a duração das trocas de quadro e o teste em aparelho real ficam para a etapa seguinte. Falta a avaliação visual do dono.
+
+### Origem das imagens
+
+Uma tentativa por pedido abaixo. As seis edições do lote 4 usam os bustos neutros, os de acerto e os de erro da série existente. Sem geração adicional para as cópias de Rumo neutro, Lia satisfeita e Rumo certo (acerto 2), Lia preocupada e Rumo errado (erro 1), nem para as reduções e montagens. Os fundos e objetos usam o porto da C-48. Os gestos usam o respectivo corpo original e os dois novos bustos do Rumo usam o guia neutro.
 
 ## Conferência
 
@@ -44,10 +68,48 @@ Uma tentativa por imagem. Falta o lote 4 e a tira de reações.
 | lia-corpo-anotando.png | 512 × 768 | 291,646 | 228293 |
 | lia-corpo-preocupada.png | 512 × 768 | 349,619 | 189460 |
 | lia-corpo-comemorando.png | 512 × 768 | 304,100 | 229359 |
+| lia-neutra-pisca.png | 512 × 512 | 252,401 | 116647 |
+| lia-neutra-pisca-128.png | 128 × 128 | 25,258 | 6761 |
+| rumo-neutro.png | 512 × 512 | 247,881 | 116863 |
+| rumo-neutro-128.png | 128 × 128 | 23,744 | 6677 |
+| rumo-neutro-pisca.png | 512 × 512 | 212,968 | 116863 |
+| rumo-neutro-pisca-128.png | 128 × 128 | 23,628 | 6677 |
+| lia-acerto-1.png | 512 × 512 | 265,890 | 113063 |
+| lia-acerto-1-128.png | 128 × 128 | 26,366 | 6514 |
+| lia-acerto-2.png | 512 × 512 | 263,381 | 113063 |
+| lia-acerto-2-128.png | 128 × 128 | 26,149 | 6514 |
+| rumo-acerto-1.png | 512 × 512 | 218,440 | 117954 |
+| rumo-acerto-1-128.png | 128 × 128 | 24,206 | 6729 |
+| rumo-acerto-2.png | 512 × 512 | 251,381 | 117954 |
+| rumo-acerto-2-128.png | 128 × 128 | 24,146 | 6729 |
+| lia-erro-1.png | 512 × 512 | 262,878 | 110127 |
+| lia-erro-1-128.png | 128 × 128 | 26,121 | 6424 |
+| lia-erro-2.png | 512 × 512 | 261,951 | 110127 |
+| lia-erro-2-128.png | 128 × 128 | 26,052 | 6424 |
+| rumo-erro-1.png | 512 × 512 | 265,801 | 111415 |
+| rumo-erro-1-128.png | 128 × 128 | 25,369 | 6398 |
+| rumo-erro-2.png | 512 × 512 | 226,182 | 111415 |
+| rumo-erro-2-128.png | 128 × 128 | 25,156 | 6398 |
 | C-52-montagem-cais.webp | 750 × 680 | 86,358 | — |
 | C-52-montagem-refinaria.webp | 750 × 680 | 99,056 | — |
 | C-52-montagem-patio.webp | 750 × 680 | 103,588 | — |
 | C-52-tira-poses.png | 480 × 240 | 116,476 | 0 |
+| C-52-tira-quadros.png | 272 × 204 | 55,374 | 0 |
+
+| Segundo quadro | Lado (px) | Pixels diferentes dentro | Fora |
+|---|---:|---:|---:|
+| lia-neutra-pisca | 512 | 4588 | 0 |
+| lia-neutra-pisca | 128 | 320 | 0 |
+| rumo-neutro-pisca | 512 | 5892 | 0 |
+| rumo-neutro-pisca | 128 | 429 | 0 |
+| lia-acerto-2 | 512 | 7347 | 0 |
+| lia-acerto-2 | 128 | 505 | 0 |
+| rumo-acerto-2 | 512 | 7984 | 0 |
+| rumo-acerto-2 | 128 | 606 | 0 |
+| lia-erro-2 | 512 | 5296 | 0 |
+| lia-erro-2 | 128 | 361 | 0 |
+| rumo-erro-2 | 512 | 10244 | 0 |
+| rumo-erro-2 | 128 | 715 | 0 |
 
 OK: nenhum erro
 
@@ -120,3 +182,27 @@ OK: nenhum erro
 ### lia-corpo-comemorando
 
 > Edite apenas a pose de corpo inteiro desta mesma Lia, capivara adulta do jogo. Preserve fielmente rosto, proporções, focinho e bigodes, pelo castanho âmbar, colete azul petróleo com DUAS faixas creme, camisa creme, calça, botas e botões dourados. Mesma serigrafia editorial de contorno azul-noite e fino recorte ciano sólido. Vertical 2:3, corpo inteiro das orelhas às solas, gesto compacto que caiba no quadro, virada para a direita. Comemora com sorriso largo e olho fechado, dois punhos cerrados erguidos junto às orelhas, dá um saltinho com uma perna dobrada para trás. Sem prancheta. Uma figura só, inteira com margem e fundo genuinamente transparente, sem sombra, chão, brilhos externos, adereços extras, símbolos extras, texto, bandeira ou marca.
+
+### lia-neutra-pisca
+
+> Edição local para o próximo quadro de uma animação deste busto quadrado. Altere SÓ o olho visível, exatamente no mesmo lugar. Feche completamente o olho para uma piscada natural. Linha curva azul-noite nítida, sem pupila ou branco. Preserve a sobrancelha. Preserve o resto pixel por pixel, inclusive boca, contorno, traço, cor, roupa, transparência e enquadramento exato do original. Sem deslocar, ampliar, redesenhar o rosto ou acrescentar elementos. Mesmo fundo transparente. Sem texto.
+
+### rumo-neutro-pisca
+
+> Edição local para o próximo quadro de uma animação deste busto quadrado. Altere SÓ o olho visível, exatamente no mesmo lugar. Feche completamente o olho para uma piscada natural. Linha curva azul-noite nítida, sem pupila ou branco. Preserve a sobrancelha. Preserve o resto pixel por pixel, inclusive boca, contorno, traço, cor, roupa, transparência e enquadramento exato do original. Sem deslocar, ampliar, redesenhar o rosto ou acrescentar elementos. Mesmo fundo transparente. Sem texto.
+
+### lia-acerto-1
+
+> Edição local para o próximo quadro de uma animação deste busto quadrado. Altere SÓ o olho visível, exatamente no mesmo lugar. Abra bem o olho de alegria, olhando para a direita com brilho branco na pupila. Íris azul-noite escura e cílios. Preserve o resto pixel por pixel, inclusive boca, contorno, traço, cor, roupa, transparência e enquadramento exato do original. Sem deslocar, ampliar, redesenhar o rosto ou acrescentar elementos. Mesmo fundo transparente. Sem texto.
+
+### rumo-acerto-1
+
+> Edição local para o próximo quadro de uma animação deste busto quadrado. Altere SÓ o olho visível, exatamente no mesmo lugar. Abra bem o olho de alegria, olhando para a direita com brilho branco na pupila. Íris turquesa, pupila azul-noite, preserve o anel de penas âmbar. Preserve o resto pixel por pixel, inclusive boca, contorno, traço, cor, roupa, transparência e enquadramento exato do original. Sem deslocar, ampliar, redesenhar o rosto ou acrescentar elementos. Mesmo fundo transparente. Sem texto.
+
+### lia-erro-2
+
+> Edição local para o próximo quadro de uma animação deste busto quadrado. Altere SÓ o olho visível, exatamente no mesmo lugar. Feche o olho com expressão de preocupação, pálpebras apertadas em arco azul-noite inclinado, sem pupila ou branco. Mantenha a sobrancelha triste. Preserve o resto pixel por pixel, inclusive boca, contorno, traço, cor, roupa, transparência e enquadramento exato do original. Sem deslocar, ampliar, redesenhar o rosto ou acrescentar elementos. Mesmo fundo transparente. Sem texto.
+
+### rumo-erro-2
+
+> Edição local para o próximo quadro de uma animação deste busto quadrado. Altere SÓ o olho visível, exatamente no mesmo lugar. Feche o olho com expressão de preocupação, pálpebras apertadas em arco azul-noite inclinado, sem pupila ou branco. Mantenha a sobrancelha triste. Preserve o resto pixel por pixel, inclusive boca, contorno, traço, cor, roupa, transparência e enquadramento exato do original. Sem deslocar, ampliar, redesenhar o rosto ou acrescentar elementos. Mesmo fundo transparente. Sem texto.

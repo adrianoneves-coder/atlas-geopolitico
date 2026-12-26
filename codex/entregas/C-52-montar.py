@@ -1,6 +1,8 @@
 """Recortes, miniaturas e prancha da C-52. Usar Python com Pillow."""
 from pathlib import Path
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageFilter, ImageDraw
+from shutil import copyfile
+import sys
 
 saida = Path(__file__).resolve().parent
 arte = saida.parents[1] / "atlas/lab/unidade/arte"
@@ -71,3 +73,44 @@ tira([
     ["rumo-corpo", "rumo-corpo-apontando", "rumo-corpo-surpreso",
      "rumo-corpo-pensando", "rumo-corpo-comemorando"],
 ], 80, 120, "poses")
+
+
+# Os seis originais de edição são opcionais. A prancha usa os PNG finais do projeto.
+def registrar(pasta):
+    bases = [
+        (arte / "lia-neutra.png", "lia-neutra", "lia-neutra-pisca"),
+        (guias / "guia-neutro.png", "rumo-neutro", "rumo-neutro-pisca"),
+        (arte / "lia-satisfeita.png", "lia-acerto-2", "lia-acerto-1"),
+        (guias / "guia-certo.png", "rumo-acerto-2", "rumo-acerto-1"),
+        (arte / "lia-preocupada.png", "lia-erro-1", "lia-erro-2"),
+        (guias / "guia-errado.png", "rumo-erro-1", "rumo-erro-2"),
+    ]
+    regioes = [
+        (212, 106, 304, 161), (170, 88, 260, 158),
+        (184, 81, 278, 164), (168, 70, 267, 155),
+        (246, 104, 331, 172), (183, 74, 284, 180),
+    ]
+    for (origem, nome, novo), caixa in zip(bases, regioes):
+        if nome != "lia-neutra":
+            copyfile(origem, arte / f"{nome}.png")
+        base = abrir(nome)
+        olho = Image.open(pasta / f"{novo}.png").convert("RGBA").resize(base.size, filtro)
+        x, y, direita, baixo = caixa
+        mascara = Image.new("L", (direita - x, baixo - y))
+        ImageDraw.Draw(mascara).rounded_rectangle(
+            (3, 3, mascara.width - 4, mascara.height - 4), radius=10, fill=255)
+        mascara = mascara.filter(ImageFilter.GaussianBlur(1.6))
+        base.paste(olho.crop(caixa), caixa, mascara)
+        base.save(arte / f"{novo}.png", optimize=True)
+
+guias = saida.parents[1] / "atlas/jogo/img"
+if len(sys.argv) == 2:
+    registrar(Path(sys.argv[1]))
+
+duplas = [
+    ["lia-neutra", "lia-neutra-pisca", "rumo-neutro", "rumo-neutro-pisca"],
+    ["lia-acerto-1", "lia-acerto-2", "rumo-acerto-1", "rumo-acerto-2"],
+    ["lia-erro-1", "lia-erro-2", "rumo-erro-1", "rumo-erro-2"],
+]
+reduzir([nome for linha in duplas for nome in linha if nome != "lia-neutra"])
+tira([[nome + "-128" for nome in linha] for linha in duplas], 68, 68, "quadros")
