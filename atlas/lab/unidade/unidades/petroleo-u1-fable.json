@@ -310,8 +310,16 @@
      "fala": "Siga um diesel que chega pronto ao Brasil, de navio. Ponha o caminho dele em ordem, do começo ao fim.",
      "acao": "Toque na ordem do caminho.",
      "vinheta": {
-      "nome": "navio-tanque",
-      "rotulo": "diesel"
+      "nome": "caminho",
+      "paradas": [
+       "navio",
+       "posto",
+       "poco",
+       "refinaria"
+      ],
+      "carga": "petróleo bruto",
+      "vira": "diesel",
+      "vira_em": "refinaria"
      },
      "opcoes": [
       "Navio",

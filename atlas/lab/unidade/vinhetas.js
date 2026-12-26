@@ -19,19 +19,29 @@
  * partes marcadas "depois", que só existem na tela quando o tocador chama responder(); as marcadas "antes" (um "?")
  * saem nessa hora. O texto alternativo acompanha: o de antes não diz o que só aparece depois.
  *
+ * A cena de ordenar ("caminho") é a única em que a pessoa toca: as opções da tela são paradas desenhadas (poço,
+ * refinaria, navio...), cada uma num medalhão. O tocador avisa a ordem a cada toque e a cena desenha o caminho de uma
+ * parada à outra; na resposta, a carga percorre o caminho certo. Ver "a cena de ordenar", na camada.
+ *
  * Medidas: cada cena é desenhada numa caixa de 320 × 240 "u", que cresce até caber no palco, encostada na faixa de
  * 46 px do pé (onde ficam o selo "simulação" e o botão "Fonte"). O fundo pinta o palco inteiro, além da caixa.
  *
  * API: window.LabVinhetas (ou globalThis.LabVinhetas no Node, para o validador)
  *   nomes                    os nomes que valem em "vinheta.nome"
- *   catalogo                 { nome: { o_que, campos } }: os parâmetros de cada vinheta (LabNucleo confere por aqui)
- *   descrever(info, depois)  o texto alternativo ("Desenho: ..."), antes ou depois da resposta
+ *   catalogo                 { nome: { o_que, campos, so_em, minimo, toca } }: os parâmetros de cada vinheta, os tipos de
+ *                            tela em que ela vale (null: todos os da vinheta) e a altura mínima do palco, em px (0: a
+ *                            de sempre) e se o desenho é para tocar ("toca": não aceita foto "antes"). LabNucleo confere por aqui
+ *   descrever(info, depois, ordem)  o texto alternativo ("Desenho: ..."), antes ou depois da resposta; "ordem"
+ *                            ({ seq, estado }) só na cena de ordenar: o que a pessoa já pôs em ordem
  *   criar(palco, opcoes)  -> a camada (ou null sem canvas)
  *     opcoes.antesDe         elemento do palco antes do qual a camada entra (foto, gráfico e botões ficam por cima)
  *     opcoes.reduzir         () => true com redução de movimento
  *     opcoes.evitar          () => os elementos HTML do palco que os rótulos não podem cobrir (botões, selo)
  *     camada.mostrar(info)   põe a vinheta "info" (de LabNucleo.vinhetaDaTela) no palco
  *     camada.responder()     passa ao estado "depois"; Promise do fim do movimento
+ *     camada.paradas(aoTocar)  só na cena de ordenar (senão, null): aoTocar(i) é chamado quando a pessoa toca na
+ *                            parada da opção "i"; devolve { ordem(seq), resultado(estado, seq) }, com que o tocador
+ *                            diz à cena a ordem de agora e o que deu a resposta ('certo', 'errado' ou 'mostrada')
  *     camada.esconder()      tira tudo (troca de tela)
  *     camada.visivel()
  */
@@ -332,6 +342,204 @@
   }
   const ROTULO_TEXTO = 24, ROTULO_LONGO = 30;
 
+  /* ------------------------------------------------------------ as paradas da cena de ordenar (vinheta "caminho")
+   * Cada parada é um medalhão redondo com um desenho pequeno, que se reconhece sem ler: "fundo(c)" pinta a arte parada
+   * num quadrado de 80 u, cortado em círculo (o que passa de 40 u do meio não aparece), e "partes" são os pedaços que
+   * se mexem, no formato das partes das cenas, com x, y, w e h nesse mesmo quadrado. "nome" entra no texto alternativo. */
+  const ARTE = 80;
+  function ceuDaParada(c, horizonte, cor, borda) {
+    const g = c.createLinearGradient(0, 0, 0, horizonte);
+    g.addColorStop(0, COR.ceuAlto);
+    g.addColorStop(1, COR.ceuBaixo);
+    c.fillStyle = g; c.fillRect(0, 0, ARTE, horizonte + 1);
+    c.fillStyle = cor; c.fillRect(0, horizonte, ARTE, ARTE - horizonte);
+    if (borda) { c.fillStyle = borda; c.fillRect(0, horizonte, ARTE, 2.2); }
+  }
+  const sol = (c, x, y) => { disco(c, '#fff6c2', x, y, 7); disco(c, '#ffe27a', x, y, 5); };
+  const PARADAS = {
+    'poco': {
+      nome: 'poço de petróleo',
+      fundo(c) {
+        ceuDaParada(c, 58, COR.terra, COR.terraSombra);
+        sol(c, 17, 22);
+        forma(c, COR.morro, [[46, 58], [55, 49], [69, 49], [80, 55], [80, 58]]);
+        c.lineWidth = 2;
+        caixa(c, COR.marinho, 14, 62, 52, 5, true);                                                  // patim
+        for (const x of [32, 48]) { linha(c, COR.traco, 5.5, [x, 63], [40, 36]); linha(c, COR.aco, 2.6, [x, 63], [40, 36]); }
+        caixa(c, COR.vermelho, 14, 51, 12, 11, true);                                                // motor
+        caixa(c, COR.aco, 60.5, 56, 7, 8, true); caixa(c, COR.vermelho, 58.5, 53, 11, 4, true);      // cabeça do poço
+      },
+      partes: [
+        // o cabo e a viga, com a cabeça: sobem e descem juntos, em volta do pino (40, 36)
+        { x: 62.8, y: 34, w: 2.4, h: 22, desenha: c => linha(c, COR.traco, 2.2, [1.2, 0], [1.2, 22]), cls: 'vin-vaivem', v: { '--t': '1.3s', '--ay': '13%' } },
+        { x: 10, y: 16, w: 60, h: 40, cls: 'vin-balanca', v: { '--a': '7deg', '--t': '1.3s' }, desenha(c) {
+          c.lineWidth = 2;
+          forma(c, COR.amarelo, [[6, 17], [50, 17], [50, 23.5], [6, 23.5]], true);
+          c.beginPath(); c.moveTo(49, 11); c.lineTo(55, 9.5); c.quadraticCurveTo(61, 20, 56, 34); c.lineTo(51, 32); c.quadraticCurveTo(53, 24, 49, 23.5); c.closePath();
+          c.fillStyle = COR.vermelho; c.fill(); c.stroke();
+          disco(c, COR.creme, 30, 20, 3, true);
+        } },
+      ],
+    },
+    'refinaria': {
+      nome: 'refinaria',
+      fundo(c) {
+        ceuDaParada(c, 60, COR.cais, COR.caisSombra);
+        c.lineWidth = 2;
+        linha(c, COR.traco, 4, [66, 60], [66, 27]); linha(c, COR.aco, 1.8, [66, 60], [66, 27]);       // a tocha, atrás
+        caixa(c, COR.traco, 63, 23, 6, 4.5);
+        caixa(c, COR.marinho, 13, 33, 5, 13, true);                                                  // o forno e a chaminé
+        caixa(c, COR.aco, 9, 44, 16, 16, true);
+        redonda(c, '#0b1a33', 12.5, 49, 9, 9, 2, true);
+        const corpo = () => { c.beginPath(); c.moveTo(31, 60); c.lineTo(31, 22); c.arc(38, 22, 7, Math.PI, 0); c.lineTo(45, 60); c.closePath(); };
+        corpo(); c.fillStyle = COR.creme; c.fill();                                                  // a torre
+        c.save(); corpo(); c.clip(); c.fillStyle = COR.cremeSombra; c.fillRect(41, 10, 5, 52); c.restore();
+        corpo(); c.stroke();
+        for (const y of [29, 40, 51]) caixa(c, COR.aco, 29.5, y, 17, 3, true);
+        caixa(c, COR.acoClaro, 50, 37, 8, 23, true);                                                 // a coluna menor e o cano
+        caixa(c, COR.amarelo, 22, 54.5, 40, 3.6, true);
+      },
+      partes: [
+        fumaca(38, 12, 3.6, 0, 3.6), fumaca(38, 12, 3.6, -1.8, 3.6),
+        { x: 61.5, y: 10.5, w: 9, h: 13, desenha: c => chama(c, 4.5, 12.5, 8, 12), cls: 'vin-chama', v: { '--t': '0.8s' } },
+        { x: 14, y: 51, w: 6, h: 6.5, desenha: c => chama(c, 3, 6.2, 5.4, 6), cls: 'vin-chama', v: { '--t': '1.1s' } },
+      ],
+    },
+    'navio': {
+      nome: 'navio-tanque',
+      fundo(c) {
+        ceuDaParada(c, 50, COR.mar, COR.marClaro);
+        sol(c, 61, 19);
+        nuvem(c, 9, 27, 0.3);
+      },
+      partes: [
+        { x: 4, y: 20, w: 72, h: 44, cls: 'vin-vaivem', v: { '--t': '2.4s', '--ay': '2.4%' }, desenha(c) {
+          c.lineWidth = 2;
+          caixa(c, COR.vermelho, 10, 6, 6, 12, true); caixa(c, COR.creme, 10.8, 9, 4.4, 3);            // chaminé
+          caixa(c, COR.creme, 8, 16, 18, 14, true); caixa(c, COR.marinho, 11, 19, 12, 4);             // casa de comando
+          for (const x of [32, 43, 54]) redonda(c, COR.creme, x, 23, 8, 8, 3, true);                   // tampas dos tanques
+          linha(c, COR.traco, 3.4, [28, 27], [62, 27]); linha(c, COR.amarelo, 1.6, [28, 27], [62, 27]);
+          linha(c, COR.traco, 2, [65, 27], [65, 16]);
+          const casco = [[2, 30], [58, 30], [63, 26], [71, 26], [66, 44], [6, 44]];
+          forma(c, COR.vermelho, casco);
+          forma(c, COR.vermelhoSombra, [[2, 30], [12, 30], [14, 44], [6, 44]]);
+          forma(c, COR.marinhoSombra, [[4.4, 38], [67.6, 38], [66, 44], [6, 44]]);
+          linha(c, COR.creme, 1.6, [3.6, 33.6], [64, 33.6]);
+          tracar(c, casco); c.stroke();
+        } },
+        // a água da frente, por cima do casco, e a espuma que corre
+        { x: 0, y: 60, w: ARTE, h: 20, desenha: c => { c.fillStyle = COR.agua; c.fillRect(0, 0, ARTE, 20); } },
+        { x: -40, y: 58, w: 160, h: 8, cls: 'vin-corre', v: { '--px': '-25%', '--t': '4s' },
+          desenha: c => { for (let x = 0; x < 160; x += 40) { linha(c, COR.espuma, 2, [x + 3, 3], [x + 21, 3]); linha(c, COR.espuma, 1.3, [x + 26, 6], [x + 35, 6]); } } },
+      ],
+    },
+    'posto': {
+      nome: 'posto de combustível',
+      fundo(c) {
+        ceuDaParada(c, 62, COR.cais, COR.caisSombra);
+        c.lineWidth = 2;
+        for (const x of [12, 63]) caixa(c, COR.aco, x, 22, 5, 40, true);                              // a cobertura
+        caixa(c, COR.vermelho, 1, 12, 78, 10, true);
+        c.fillStyle = COR.creme; c.fillRect(2, 18, 76, 2.2);
+        curva(c, COR.traco, 2.8, 50, 42, 59, 35, 57, 50, 56, 61, 50, 60);                            // a mangueira
+        caixa(c, COR.aco, 26.5, 60, 27, 4.5, true);                                                  // a bomba
+        redonda(c, COR.creme, 29, 34, 22, 27, 3, true);
+        caixa(c, COR.cremeSombra, 46.5, 35.5, 3.6, 24);
+        redonda(c, COR.vermelho, 27, 26.5, 26, 10, 3, true);
+        redonda(c, '#0b1a33', 32, 39, 14, 9, 1.5, true);
+        caixa(c, COR.vermelho, 32, 51, 14, 3.2, true);
+      },
+      partes: [
+        { x: 34, y: 42.4, w: 10, h: 2.4, desenha: c => caixa(c, PARTES[0], 0, 0, 10, 2.4), cls: 'vin-pisca', v: { '--t': '1.2s' } },
+      ],
+    },
+    'caminhao': {
+      nome: 'caminhão-tanque',
+      fundo(c) {
+        ceuDaParada(c, 54, COR.grama, COR.gramaSombra);
+        forma(c, '#4fb3e8', [[0, 54], [0, 45], [14, 39], [30, 49], [46, 41], [62, 50], [80, 43], [80, 54]]);
+        c.fillStyle = COR.cais; c.fillRect(0, 60, ARTE, 20);
+        c.fillStyle = COR.creme; c.fillRect(0, 60.6, ARTE, 1);
+      },
+      partes: [
+        // a faixa da estrada corre para trás; a lataria treme e as rodas giram
+        { x: -40, y: 70, w: 160, h: 3, cls: 'vin-corre', v: { '--px': '-25%', '--t': '0.9s' }, desenha: c => { for (let x = 0; x < 160; x += 40) redonda(c, COR.creme, x + 4, 0.5, 18, 2, 1); } },
+        { x: 8, y: 30, w: 66, h: 34, cls: 'vin-treme', desenha(c) {
+          c.lineWidth = 2;
+          caixa(c, COR.marinho, 3, 22, 58, 4, true);
+          redonda(c, COR.creme, 2, 4, 42, 19, 8);
+          c.save(); arredondar(c, 2, 4, 42, 19, 8); c.clip(); c.fillStyle = COR.cremeSombra; c.fillRect(2, 18, 42, 6); c.fillStyle = COR.aco; c.fillRect(2, 11, 42, 3); c.restore();
+          arredondar(c, 2, 4, 42, 19, 8); c.stroke();
+          caixa(c, COR.amarelo, 18, 1.2, 9, 3.4, true);
+          forma(c, COR.amarelo, [[47, 7], [57, 7], [62, 16], [64, 17], [64, 25.5], [47, 25.5]], true);
+          forma(c, COR.vidro, [[50, 10], [56, 10], [59.4, 16], [50, 16]], true);
+          for (const x of [12, 23, 55]) { c.beginPath(); c.arc(x, 27, 6.6, Math.PI, 0); c.closePath(); c.fillStyle = COR.traco; c.fill(); }
+        } },
+        ...[12, 23, 55].map(x => ({ x: 3 + x, y: 52, w: 10, h: 10, cls: 'vin-gira', v: { '--t': '0.7s' },
+          desenha: c => { disco(c, COR.pneu, 5, 5, 5); disco(c, COR.cremeSombra, 5, 5, 3); disco(c, COR.amarelo, 5, 2.9, 0.9); disco(c, COR.traco, 5, 5, 0.9); } })),
+      ],
+    },
+    'tanque': {
+      nome: 'tanque de armazenamento',
+      fundo(c) {
+        ceuDaParada(c, 60, COR.cais, COR.caisSombra);
+        nuvem(c, 50, 22, 0.28);
+        c.lineWidth = 2;
+        caixa(c, COR.amarelo, 54, 52, 24, 4, true);                                                  // o cano e o registro
+        linha(c, COR.traco, 2, [69, 52], [69, 47]); disco(c, COR.vermelho, 69, 45.4, 3.2, true);
+        caixa(c, COR.creme, 15, 28, 44, 32);                                                         // o tanque
+        c.fillStyle = COR.cremeSombra; c.fillRect(46, 28, 13, 32);
+        c.fillStyle = 'rgba(255, 255, 255, 0.6)'; c.fillRect(19, 28, 3.5, 32);
+        caixa(c, COR.aco, 15, 39, 44, 4);
+        c.strokeRect(15, 28, 44, 32);
+        elipse(c, '#fffaf0', 37, 28, 22, 4.5, true);
+        linha(c, COR.traco, 3.8, [17, 58], [57, 33]); linha(c, COR.amarelo, 1.8, [17, 58], [57, 33]);  // a escada
+        linha(c, COR.traco, 2, [37, 24.5], [37, 17]);
+      },
+      partes: [
+        { x: 34.6, y: 13, w: 4.8, h: 4.8, desenha: c => { c.lineWidth = 1.2; disco(c, COR.vermelho, 2.4, 2.4, 1.9, true); }, cls: 'vin-pisca' },
+      ],
+    },
+    'porto': {
+      nome: 'porto',
+      fundo(c) {
+        ceuDaParada(c, 46, COR.mar, COR.marClaro);
+        c.fillStyle = COR.cais; c.fillRect(0, 58, ARTE, 22);                                         // o cais e a faixa da borda
+        c.fillStyle = COR.amarelo; c.fillRect(0, 58, ARTE, 3.6);
+        for (let x = -2; x < ARTE; x += 8) forma(c, COR.marinho, [[x, 61.6], [x + 3.6, 58], [x + 7.6, 58], [x + 4, 61.6]]);
+        linha(c, COR.traco, 1, [0, 58], [ARTE, 58]);
+        c.lineWidth = 2;
+        caixa(c, COR.vermelho, 49, 48, 19, 10, true); caixa(c, COR.marinho, 52, 39, 14, 9, true);    // os contêineres
+        for (const x of [54, 58.5, 63]) linha(c, COR.traco, 1, [x, 50], [x, 56]);
+        for (const [a, b] of [[16, 20], [31, 27]]) { linha(c, COR.traco, 4.6, [a, 58], [b, 30]); linha(c, COR.aco, 2, [a, 58], [b, 30]); }   // o guindaste
+        linha(c, COR.traco, 1.6, [17.6, 46], [29.4, 46]);
+        linha(c, COR.traco, 1.4, [18, 22], [25, 12]); linha(c, COR.traco, 1.4, [25, 12], [50, 10.5]);
+        linha(c, COR.traco, 4.6, [24, 24], [52, 11]); linha(c, COR.amarelo, 2.2, [24, 24], [52, 11]);
+        caixa(c, COR.amarelo, 15, 22, 17, 9, true); caixa(c, COR.vidro, 25, 24, 5, 4, true);
+      },
+      partes: [
+        // o cabo e a carga sobem e descem; a roldana, na ponta da lança, esconde o começo do cabo
+        { x: 44, y: 9, w: 12, h: 28, cls: 'vin-vaivem', v: { '--t': '2.2s', '--ay': '8%' }, desenha(c) { linha(c, COR.traco, 1.4, [6, 0], [6, 20]); c.lineWidth = 1.8; caixa(c, COR.amarelo, 1, 19.5, 10, 7, true); } },
+        { x: 47.5, y: 8, w: 6, h: 6, desenha: c => { c.lineWidth = 1.4; disco(c, COR.aco, 3, 3, 2.4, true); } },
+      ],
+    },
+  };
+  // onde ficam as paradas, pela ordem das opções: nas pontas de um losango (esquerda, embaixo, em cima, direita) ou de
+  // um triângulo, e não numa fila, para a posição não sugerir ordem nenhuma e todo trecho ter por onde passar
+  const CAMINHO = {
+    R: 38, ARTE_R: 31,
+    lugares: { 3: [[62, 150], [160, 62], [258, 150]], 4: [[52, 110], [160, 164], [160, 56], [268, 110]] },
+    TRECHO: 520, FECHO: 900,     // ms: a carga em cada trecho do caminho certo, e a comemoração no fim
+    ERRO: 900,                   // ms: quanto o caminho errado fica à vista antes de a cena refazer o certo (segundo erro)
+  };
+  // os textos da cena de paradas: o nome de cada parada quebra a linha ao lado do medalhão vizinho, e por isso é mais
+  // curto que os outros rótulos; a segunda linha ("vira diesel") também
+  const NOME_DA_PARADA = 20, CARGA_TEXTO = 20, VIRA_TEXTO = 14;
+  // as cores de cada momento da cena, as mesmas da lista de peças: azul (posta), verde (certa) e laranja (não fecha)
+  const COR_DA_ORDEM = { montando: 0, certo: 1, mostrada: 1, errado: 3 };
+  const QUANTAS = { 3: 'três', 4: 'quatro' };
+  const emLista = l => (l.length > 1 ? `${l.slice(0, -1).join(', ')} e ${l[l.length - 1]}` : l.join(''));
+
   /* ------------------------------------------------------------ o catálogo
    * Cada cena: o_que (para o texto alternativo e o LEIAME), campos (os parâmetros, conferidos por LabNucleo),
    * descrever(p, depois) e montar(p) -> { fundo(c, v), partes, depoisMs }.
@@ -345,7 +553,10 @@
    *   peca            um desenho de pecas.js (navio, caminhão), com "w" e "movimento"
    *   rotulo, sub     texto em HTML, com (x, y) no ponto de "ancora" ('c', 'e', 'd'); "ate": 'direita' ou 'esquerda'
    *                   deixa quebrar a linha na borda do palco e 'palco' usa a largura toda, andando para o lado; "destaque" acende o rótulo depois da resposta; "nota"
-   *                   é letra miúda. Os rótulos ficam só no nível de fora (a camada os mantém dentro do palco) */
+   *                   é letra miúda. Os rótulos ficam só no nível de fora (a camada os mantém dentro do palco)
+   *   parada          uma parada que se toca (só na cena "caminho": ver "a cena de ordenar", na camada)
+   * A cena pode trazer ainda "so_em" (os tipos de tela em que vale), "minimo" (a altura do palco, em px, abaixo da
+   * qual ele não cede) e "andamento(p, ordem)" (o que o texto alternativo diz do que a pessoa já fez). */
   const CENAS = {
     'barril': {
       o_que: 'um barril que enche por uma torneira',
@@ -1083,16 +1294,87 @@
         };
       },
     },
+
+    'caminho': {
+      // A cena da tela "ordenar": as opções viram paradas desenhadas, que a pessoa toca na ordem. Cada parada fica no
+      // lugar da opção dela (a ordem do arquivo, já embaralhada), em zigue-zague: nem a posição nem o texto
+      // alternativo dizem a ordem certa. A carga só viaja, com nome e cor, quando a resposta certa está à vista.
+      o_que: 'as paradas de um caminho, para tocar na ordem',
+      so_em: ['ordenar'],
+      toca: true,     // a pessoa toca na cena: nada pode cobri-la antes da resposta (foto "antes" é erro no validador)
+      minimo: 200,
+      campos: {
+        paradas: { tipo: 'paradas', valem: Object.freeze(Object.keys(PARADAS)), obrigatorio: true },
+        rotulos: { tipo: 'nomes', de: 'paradas', cada: NOME_DA_PARADA, padrao: 'opcoes' },
+        carga: { tipo: 'texto', max: CARGA_TEXTO, aviso_sem: { campo: 'vira', texto: 'a gota que viaja no caminho certo sai amarela, a cor de derivado: se a carga é petróleo bruto do começo ao fim, o desenho fica com a cor errada' } },
+        vira: { tipo: 'texto', max: VIRA_TEXTO, exige: ['carga', 'vira_em'] },
+        vira_em: { tipo: 'parada', de: 'paradas', exige: ['vira'] },
+      },
+      descrever(p, depois, ordem) {
+        const nomes = p.nomes || p.paradas, n = p.paradas.length;
+        if (!depois || !ordem || !['certo', 'mostrada'].includes(ordem.estado)) {
+          // o desenho entre parênteses só quando diz mais que o nome ("Navio (navio-tanque)", mas "Refinaria" sozinha)
+          const comDesenho = (nomeDela, d) => (nomeDela.trim().toLowerCase() === PARADAS[d].nome.toLowerCase() ? nomeDela : `${nomeDela} (${PARADAS[d].nome})`);
+          return `${QUANTAS[n] || n} paradas num tabuleiro, fora de ordem, cada uma com o desenho e o nome: ${emLista(p.paradas.map((d, i) => comDesenho(nomes[i], d)))}`;
+        }
+        const s = ordem.seq, nome = k => nomes[s[k]], fim = s.length - 1;
+        let carga = '';
+        if (p.carga) {
+          const v = p.vira ? s.indexOf(p.paradas.indexOf(p.vira_em)) : -1;
+          const trecho = (o_que, de, ate) => (ate > de ? `${o_que}, de ${nome(de)} até ${nome(ate)}` : '');
+          carga = `. Pelo caminho vai: ${[v < 0 ? trecho(p.carga, 0, fim) : trecho(p.carga, 0, v), v < 0 ? '' : trecho(p.vira, v, fim)].filter(Boolean).join('; ')}`;
+          if (v >= 0) carga += `. Na parada ${nome(v)}, ${p.carga} vira ${p.vira}`;
+        }
+        return `o caminho na ordem certa: ${s.map((i, k) => `${k + 1}, ${nomes[i]}`).join('; ')}${carga}`;
+      },
+      // o que a pessoa já fez, para o texto alternativo de antes da resposta
+      andamento(p, ordem) {
+        const nomes = p.nomes || p.paradas, s = ordem ? ordem.seq : [];
+        if (ordem && ordem.estado === 'errado') return `O caminho na ordem que você pôs (${s.map(i => nomes[i]).join(', ')}) não fecha.`;
+        if (ordem && ordem.estado !== 'montando') return '';
+        return s.length ? `Caminho até agora: ${s.map((i, k) => `${k + 1}, ${nomes[i]}`).join('; ')}.` : 'Nenhuma parada tem número ainda.';
+      },
+      montar(p) {
+        const n = p.paradas.length, R = CAMINHO.R;
+        const pos = CAMINHO.lugares[n] || CAMINHO.lugares[4].slice(0, n);
+        const nomes = p.nomes || p.paradas;
+        return {
+          depoisMs: (n - 1) * CAMINHO.TRECHO + CAMINHO.FECHO,
+          ordem: { pos, R, carga: p.carga || null, vira: p.vira || null, viraEm: p.vira ? p.paradas.indexOf(p.vira_em) : -1 },
+          fundo(c, v) {
+            const g = c.createLinearGradient(0, v.y0, 0, v.y1);
+            g.addColorStop(0, COR.parede);
+            g.addColorStop(1, COR.marinhoSombra);
+            c.fillStyle = g; c.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
+            // o pontilhado do tabuleiro e duas faixas largas, bem de leve, para o fundo não ficar liso
+            c.fillStyle = 'rgba(255, 255, 255, 0.075)';
+            for (let l = Math.floor(v.y0 / 20); l * 20 < v.y1; l++) {
+              for (let x = Math.floor(v.x0 / 20) * 20 + (l % 2 ? 10 : 0); x < v.x1; x += 20) { c.beginPath(); c.arc(x, l * 20, 1.1, 0, Math.PI * 2); c.fill(); }
+            }
+            curva(c, 'rgba(116, 185, 255, 0.06)', 28, v.x0, 168, 70, 96, 160, 132, 250, 168, v.x1, 104);
+            curva(c, 'rgba(116, 185, 255, 0.045)', 18, v.x0, 58, 96, 16, 190, 44, 270, 70, v.x1, 22);
+            // a sombra de cada medalhão no tabuleiro
+            for (const [x, y] of pos) elipse(c, 'rgba(5, 7, 12, 0.4)', x, y + 5.5, R, R * 0.97);
+          },
+          partes: p.paradas.map((desenho, i) => ({ parada: { i, desenho, nome: nomes[i], x: pos[i][0], y: pos[i][1], r: R } })),
+        };
+      },
+    },
   };
 
   /* ------------------------------------------------------------ o que o validador e o leitor de tela usam */
   const tem = nome => typeof nome === 'string' && Object.prototype.hasOwnProperty.call(CENAS, nome);
-  const catalogo = Object.freeze(Object.fromEntries(Object.entries(CENAS).map(([nome, cena]) => [nome, Object.freeze({ o_que: cena.o_que, campos: Object.freeze(cena.campos) })])));
-  function descrever(info, depois) {
+  const catalogo = Object.freeze(Object.fromEntries(Object.entries(CENAS).map(([nome, cena]) => [nome, Object.freeze({
+    o_que: cena.o_que, campos: Object.freeze(cena.campos), so_em: cena.so_em ? Object.freeze(cena.so_em.slice()) : null, minimo: cena.minimo || 0, toca: !!cena.toca,
+  })])));
+  // "ordem" ({ seq, estado }) só existe na cena de ordenar: o texto acompanha o que a pessoa já pôs em ordem
+  function descrever(info, depois, ordem) {
     if (!info || !tem(info.nome)) return 'Desenho.';
-    if (!depois && info.descricao) return `Desenho: ${info.descricao}`;
-    const t = CENAS[info.nome].descrever(info.p || {}, !!depois);
-    return `Desenho: ${t}${/[.!?]$/.test(t) ? '' : '.'}`;
+    const def = CENAS[info.nome], p = info.p || {};
+    const ponto = t => `${t}${/[.!?]$/.test(t) ? '' : '.'}`;
+    const feito = !depois && def.andamento ? def.andamento(p, ordem || null) : '';
+    if (!depois && info.descricao) return `Desenho: ${feito ? `${ponto(info.descricao)} ${feito}` : info.descricao}`;
+    return `Desenho: ${ponto(def.descrever(p, !!depois, ordem || null))}${feito ? ` ${feito}` : ''}`;
   }
 
   /* ------------------------------------------------------------ a camada */
@@ -1121,6 +1403,7 @@
     function montar(lista, pai, pw, ph) {
       for (const p of lista) {
         if (!p) continue;
+        if (p.parada) { montarParada(p.parada, pai, pw, ph); continue; }
         if (p.rotulo != null || p.sub != null) {
           if (typeof p.rotulo !== 'string' || !p.rotulo.trim()) continue;   // rótulo que a tela não passou
           const ancora = novo('div', `vin-parte vin-ancora${p.quando ? ` vin-${p.quando}` : ''}${p.quando === 'depois' ? ' vin-surge' : ''}`);
@@ -1179,21 +1462,54 @@
       // rótulo acima do desenho: em palco baixo o desenho encolhe um pouco (até 12%) para o rótulo caber no palco
       // sem cobrir o que está embaixo dele. Conta todos os rótulos, os de antes e os de depois, com a altura de uma
       // linha: a escala não muda quando a resposta chega.
-      const meia = (letra * 1.3 + 7) / 2;
-      let teto = s;
-      for (const { p } of cena.rotulos) {
-        if (!p.interrogacao && p.y < H / 2) teto = Math.min(teto, (h - FAIXA - meia - 3) / (H - p.y));
+      // Na cena de paradas, o nome fica inteiro acima (ou abaixo) do ponto dele, pode quebrar a linha e ganha a
+      // segunda linha depois da resposta: ali vale a altura medida de cada nome, e o desenho encolhe o que for
+      // preciso para o nome de cima caber no palco
+      const meia = (letra * 1.3 + 7) / 2, cheia = s, linha = letra * 1.3 + 7;
+      const larguras = escalaDeAgora => {
+        const mx = (w - W * escalaDeAgora) / 2;
+        for (const { p, no } of cena.rotulos) {
+          if (!p.parada) continue;
+          const ate = p.limD == null ? w - 3 : Math.min(w - 3, mx + p.limD * escalaDeAgora), de = p.limE == null ? 3 : Math.max(3, mx + p.limE * escalaDeAgora);
+          no.style.maxWidth = `${Math.max(48, Math.min(NOME_LARGO, ate - de)).toFixed(0)}px`;
+        }
+      };
+      const escala = () => {
+        let teto = cheia;
+        for (const { p, no } of cena.rotulos) {
+          const alto = p.vertical === 'acima' ? Math.max(linha, no.offsetHeight) : p.vertical === 'abaixo' ? 0 : meia;
+          if (!p.interrogacao && p.y < H / 2) teto = Math.min(teto, (h - FAIXA - alto - 3) / (H - p.y));
+        }
+        return Math.max(0.2, cena.ordem ? 0 : cheia * 0.88, teto);
+      };
+      // põe a escala "s" em uso: a caixa, a largura dos rótulos que quebram a linha e o lugar de cada um. Devolve
+      // quantos rótulos ficaram encostados em outra coisa, sem lugar livre por perto
+      const usar = () => {
+        larguras(s);
+        medida = { w, h, s, x: (w - W * s) / 2, y: Math.max(0, h - FAIXA - H * s) };
+        el.style.setProperty('--vin-u', `${s.toFixed(4)}px`);   // 1 u em px, para o que o CSS mede em u (a carga do caminho)
+        Object.assign(quadro.style, { left: `${medida.x.toFixed(2)}px`, top: `${medida.y.toFixed(2)}px`, width: `${(W * s).toFixed(2)}px`, height: `${(H * s).toFixed(2)}px` });
+        // rótulo que pode quebrar a linha vai até a borda do palco
+        for (const { p, no } of cena.rotulos) {
+          if (p.ate === 'direita') no.style.maxWidth = `${Math.max(48, w - medida.x - p.x * s - 6).toFixed(0)}px`;
+          if (p.ate === 'esquerda') no.style.maxWidth = `${Math.max(48, medida.x + p.x * s - 6).toFixed(0)}px`;
+          if (p.ate === 'palco') no.style.maxWidth = `${Math.max(48, w - 6).toFixed(0)}px`;
+        }
+        return ajustarRotulos();
+      };
+      el.classList.remove('vin-apertada');
+      larguras(cheia);
+      s = escala();
+      // Cena de paradas sem lugar para a segunda linha dos nomes (o que a carga é): em palco baixo, ou quando, com
+      // ela, um nome ficaria em cima de outro. A linha some (o CSS a esconde) e a conta é refeita sem ela; o texto
+      // alternativo e a descoberta continuam dizendo
+      const baixo = !!cena.ordem && s < APERTO;
+      const soltos = baixo ? 0 : usar();
+      if (baixo || (cena.ordem && soltos && el.classList.contains('respondida'))) {
+        el.classList.add('vin-apertada');
+        s = escala();
+        usar();
       }
-      s = Math.max(0.2, s * 0.88, teto);
-      medida = { w, h, s, x: (w - W * s) / 2, y: Math.max(0, h - FAIXA - H * s) };
-      Object.assign(quadro.style, { left: `${medida.x.toFixed(2)}px`, top: `${medida.y.toFixed(2)}px`, width: `${(W * s).toFixed(2)}px`, height: `${(H * s).toFixed(2)}px` });
-      // rótulo que pode quebrar a linha vai até a borda do palco
-      for (const { p, no } of cena.rotulos) {
-        if (p.ate === 'direita') no.style.maxWidth = `${Math.max(48, w - medida.x - p.x * s - 6).toFixed(0)}px`;
-        if (p.ate === 'esquerda') no.style.maxWidth = `${Math.max(48, medida.x + p.x * s - 6).toFixed(0)}px`;
-        if (p.ate === 'palco') no.style.maxWidth = `${Math.max(48, w - 6).toFixed(0)}px`;
-      }
-      ajustarRotulos();
       pintarFundo();
       // as partes esticam pelo CSS enquanto o palco muda de altura e são repintadas quando ele para (ou quando a
       // densidade da tela muda: zoom do navegador, janela que troca de monitor)
@@ -1211,14 +1527,21 @@
     // (os rótulos de "depois" só têm tamanho a partir daí). Mede pelo layout, não pelo desenho: a animação de entrada
     // muda a escala do rótulo, não o tamanho dele.
     function ajustarRotulos() {
-      if (!cena || !medida) return;
+      if (!cena || !medida) return 0;
       const m = medida, FOLGA = 3, postos = [];
+      let soltos = 0;
       // os botões do palco ("Fonte", o selo, "Ver a foto") já ocupam o lugar deles: o que ainda espera a resposta está
       // invisível, mas tem medida, e conta desde o começo para o rótulo não pular quando o botão aparece
       const base = el.getBoundingClientRect();
       for (const o of evitar()) {
         const r = o.getBoundingClientRect();
         if (r.width > 0 && r.height > 0) postos.push({ x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height });
+      }
+      // na cena de paradas, os medalhões também: nome nenhum vai para cima de um deles (o quadrado é um pouco menor
+      // que o círculo, para o nome encostado no próprio medalhão não contar)
+      if (cena.ordem) {
+        const lado = cena.ordem.R * m.s - 4;
+        if (lado > 0) for (const [px, py] of cena.ordem.pos) postos.push({ x: m.x + px * m.s - lado, y: m.y + py * m.s - lado, w: lado * 2, h: lado * 2 });
       }
       const cobre = (a, b) => a.x < b.x + b.w + FOLGA && b.x < a.x + a.w + FOLGA && a.y < b.y + b.h + FOLGA && b.y < a.y + a.h + FOLGA;
       const cabe = a => a.x >= FOLGA && a.y >= FOLGA && a.x + a.w <= m.w - FOLGA && a.y + a.h <= m.h - FOLGA;
@@ -1228,8 +1551,11 @@
         const w = no.offsetWidth, h = no.offsetHeight;
         if (!w || !h) continue;   // fora da tela neste estado (antes ou depois da resposta)
         const ax = m.x + p.x * m.s, ay = m.y + p.y * m.s;
-        const x0 = p.ancora === 'e' ? ax : p.ancora === 'd' ? ax - w : ax - w / 2, y0 = ay - h / 2;
-        let a = { x: Math.max(FOLGA, Math.min(x0, m.w - FOLGA - w)), y: Math.max(FOLGA, Math.min(y0, m.h - FOLGA - h)), w, h };
+        const x0 = p.ancora === 'e' ? ax : p.ancora === 'd' ? ax - w : ax - w / 2;
+        const y0 = p.vertical === 'acima' ? ay - h : p.vertical === 'abaixo' ? ay : ay - h / 2;
+        // o nome de uma parada não passa do medalhão vizinho ("limE" e "limD", em u): anda para o lado de fora
+        const deX = p.limE == null ? FOLGA : Math.max(FOLGA, m.x + p.limE * m.s), ateX = (p.limD == null ? m.w - FOLGA : Math.min(m.w - FOLGA, m.x + p.limD * m.s)) - w;
+        let a = { x: Math.max(deX, Math.min(x0, ateX)), y: Math.max(FOLGA, Math.min(y0, m.h - FOLGA - h)), w, h };
         if (!p.interrogacao) {   // o "?" fica onde está: marca um lugar do desenho
           for (let volta = 0; volta < 4; volta++) {
             const b = postos.find(q => cobre(a, q));
@@ -1242,10 +1568,12 @@
             a = opcoes[0];
           }
         }
+        if (!p.interrogacao && postos.some(q => cobre(a, q))) soltos++;
         postos.push(a);
         if (Math.abs(a.x - x0) > 0.5) no.style.marginLeft = `${(a.x - x0).toFixed(1)}px`;
         if (Math.abs(a.y - y0) > 0.5) no.style.marginTop = `${(a.y - y0).toFixed(1)}px`;
       }
+      return soltos;
     }
     function pronto(c) {
       c.strokeStyle = COR.traco;
@@ -1263,18 +1591,19 @@
       const v = { x0: -m.x / m.s - 1, y0: -m.y / m.s - 1, x1: (m.w - m.x) / m.s + 1, y1: (m.h - m.y) / m.s + 1 };
       cena.def.fundo(ctxFundo, v);
     }
+    function pintarUma(t) {
+      if (!cena || !medida) return;
+      const k = medida.s * densidade(), escala = t.p.k || 1;
+      t.canvas.width = Math.max(1, Math.round(t.cw * k));   // mudar o tamanho já limpa o canvas
+      t.canvas.height = Math.max(1, Math.round(t.ch * k));
+      t.ctx.setTransform(t.canvas.width / t.cw * escala, 0, 0, t.canvas.height / t.ch * escala, 0, 0);
+      pronto(t.ctx);
+      t.p.desenha(t.ctx);
+    }
     function pintarPartes() {
       if (!cena || !medida) return;
-      const k = medida.s * densidade();
       pintado = chaveDaPintura();
-      for (const t of cena.telas) {
-        const escala = t.p.k || 1;
-        t.canvas.width = Math.max(1, Math.round(t.cw * k));   // mudar o tamanho já limpa o canvas
-        t.canvas.height = Math.max(1, Math.round(t.ch * k));
-        t.ctx.setTransform(t.canvas.width / t.cw * escala, 0, 0, t.canvas.height / t.ch * escala, 0, 0);
-        pronto(t.ctx);
-        t.p.desenha(t.ctx);
-      }
+      for (const t of cena.telas) pintarUma(t);
       for (const q of cena.pecas) q.desenho.pintar(q.p.w * medida.s, densidade());
     }
     if (typeof ResizeObserver === 'function') new ResizeObserver(medir).observe(el);
@@ -1288,8 +1617,322 @@
       consulta.addEventListener('change', () => { medir(); vigiarDensidade(); }, { once: true });
     })();
 
+    /* ---------------------------------------------------------- a cena de ordenar (vinheta "caminho")
+     * As paradas são medalhões que a pessoa toca (um alvo de pelo menos 44 px por cima de cada um, e o nome também).
+     * Quem manda na ordem é o tocador (unidade.js): a camada avisa o toque e desenha a ordem que recebe de volta, para
+     * a lista de peças e a cena andarem juntas. O alvo é só para o dedo e o mouse: teclado e leitor de tela usam a
+     * lista, e a camada continua sendo uma imagem com texto alternativo, que acompanha o que a pessoa fez.
+     *   paradas(aoTocar) -> null (a vinheta à vista não tem paradas) ou:
+     *     ordem(seq)              enquanto a pessoa monta: anel e número em cada parada posta; o fio do trecho novo se
+     *                             desenha, com uma bolha que corre por ele; tirar uma parada desfaz os fios dela
+     *     resultado(estado, seq)  'certo': o caminho se refaz em verde, trecho a trecho, com a carga viajando, as
+     *                             paradas pulam e a última enche; 'errado': o caminho fica laranja e tracejado, sem
+     *                             dizer qual trecho falhou; 'mostrada': a ordem certa, em verde tracejado, com a carga
+     *                             (logo depois de 'errado', espera um instante com o erro à vista)
+     * Movimento: o fio se revela por uma janela que desliza (duas camadas com "transform" opostos) e a carga anda pela
+     * curva com dois "transform" somados (ao longo da corda, linear, e para o lado, em parábola). Não há laço em
+     * JavaScript. Com redução de movimento, os fios aparecem prontos e a carga não aparece. */
+    const FIO_FOLGA = 9, CARGA = 18, FIO_NOVO = 380;
+    const APERTO = 0.66;   // px por u: abaixo disso o medalhão tem menos de 50 px e os nomes ficam sem a segunda linha
+    const NOME_LARGO = 160;   // px: o nome de uma parada não passa disso (quebra a linha)
+    const NOME_ALTO = 70;     // u: até onde um nome pode crescer para cima ou para baixo da parada (para achar os vizinhos)
+    const rotular = depois => { if (cena) el.setAttribute('aria-label', descrever(cena.info, depois, cena.ordem)); };
+    const corDaOrdem = () => { const i = COR_DA_ORDEM[cena.ordem.estado] || 0; return [PARTES[i], PARTES_SOMBRA[i]]; };
+    const tracejada = () => cena.ordem.estado === 'errado' || cena.ordem.estado === 'mostrada';
+    // um canvas a mais na cena: pintado já e de novo a cada mudança de tamanho, como as partes. Sem "pw", o lugar dele vem do CSS
+    function novaTela(pai, classe, x, y, w, h, pw, ph, desenha) {
+      const canvas = novo('canvas', classe);
+      if (pw) Object.assign(canvas.style, { left: pct(x, pw), top: pct(y, ph), width: pct(w, pw), height: pct(h, ph) });
+      pai.append(canvas);
+      const t = { p: { desenha }, canvas, ctx: canvas.getContext('2d'), cw: w, ch: h };
+      cena.telas.push(t);
+      return t;
+    }
+    function comecarOrdem() {
+      const fios = novo('div', 'vin-fios'), toques = novo('div', 'vin-toques');
+      quadro.append(fios, toques);   // os fios e a carga passam por baixo dos medalhões; os alvos do toque ficam por cima de tudo (CSS)
+      cena.ordem = { ...cena.def.ordem, seq: [], estado: 'montando', nos: [], fios: new Map(), caixa: fios, toques, aoTocar: null, espera: 0 };
+      el.dataset.ordem = 'montando';
+    }
+    function tocar(i) {
+      const o = cena && cena.ordem;
+      if (o && o.estado === 'montando' && typeof o.aoTocar === 'function') o.aoTocar(i);
+    }
+    function montarParada(d, pai, pw, ph) {
+      const o = cena.ordem, ficha = PARADAS[d.desenho], R = d.r, lado = R * 2, AR = CAMINHO.ARTE_R;
+      if (!o || !ficha) return;
+      const no = novo('div', 'vin-parte vin-parada');
+      Object.assign(no.style, { left: pct(d.x - R, pw), top: pct(d.y - R, ph), width: pct(lado, pw), height: pct(lado, ph) });
+      const gesto = novo('div', 'vin-parada-gesto'), corpo = novo('div', 'vin-parada-corpo'), arte = novo('div', 'vin-parada-arte');
+      corpo.style.setProperty('--d', `${(d.i * 0.45).toFixed(2)}s`);
+      Object.assign(arte.style, { left: pct(R - AR, lado), top: pct(R - AR, lado), width: pct(AR * 2, lado), height: pct(AR * 2, lado) });
+      corpo.append(arte);
+      gesto.append(corpo);
+      no.append(gesto);
+      pai.append(no);
+      // a arte: o desenho parado e as partes que se mexem, do quadrado de 80 u para o círculo do medalhão
+      const f = AR * 2 / ARTE;
+      const naArte = q => ({ ...q, x: q.x * f, y: q.y * f, w: q.w * f, h: q.h * f, k: f * (q.k || 1) });
+      montar([{ x: 0, y: 0, w: ARTE, h: ARTE, desenha: ficha.fundo }, ...ficha.partes].map(naArte), arte, AR * 2, AR * 2);
+      // o aro, por cima da borda do corte; o anel do momento e o número só aparecem com a parada posta
+      const aro = (c, cor, grossura) => { c.lineWidth = grossura; c.strokeStyle = cor; disco(c, null, R, R, R - 3.75, true); };
+      novaTela(corpo, 'vin-parada-aro', 0, 0, lado, lado, lado, lado, c => {
+        aro(c, COR.traco, 7.5);
+        aro(c, COR.creme, 4);
+        c.strokeStyle = COR.cremeSombra; c.beginPath(); c.arc(R, R, R - 3.75, Math.PI * 0.12, Math.PI * 0.88); c.stroke();
+      });
+      const anel = novaTela(corpo, 'vin-parada-anel', 0, 0, lado, lado, lado, lado, c => {
+        aro(c, COR.traco, 7.5);
+        if (tracejada()) { c.setLineDash([9, 7]); c.lineCap = 'butt'; }   // a cor nunca vale sozinha: o que não fechou fica tracejado
+        aro(c, corDaOrdem()[0], 5);
+        c.setLineDash([]);
+      });
+      // o número fica no canto de fora do medalhão (o lado oposto ao meio da cena): é por dentro que os fios chegam
+      const meio = o.pos.reduce((m, q) => [m[0] + q[0] / o.pos.length, m[1] + q[1] / o.pos.length], [0, 0]);
+      const num = novaTela(corpo, 'vin-parada-num', d.x < meio[0] - 1 ? 0 : lado - 24, d.y > meio[1] + 1 ? lado - 24 : 0, 24, 24, lado, lado, c => {
+        const k = o.seq.indexOf(d.i);
+        if (k < 0) return;
+        c.lineWidth = 2;
+        disco(c, corDaOrdem()[0], 12, 12, 10.5, true);
+        letra(c, String(k + 1), 12, 12.9, 14, COR.traco);
+      });
+      // o alvo do toque fica numa camada por cima dos nomes: onde um nome encostar num medalhão, quem recebe o toque é o medalhão
+      const toque = novo('div', 'vin-parada-toque');
+      Object.assign(toque.style, { left: pct(d.x, pw), top: pct(d.y, ph), width: pct(lado, pw), height: pct(lado, ph) });
+      toque.addEventListener('click', () => tocar(d.i));
+      toque.addEventListener('pointerenter', () => no.classList.add('vin-sobre'));
+      toque.addEventListener('pointerleave', () => no.classList.remove('vin-sobre'));
+      o.toques.append(toque);
+      // o nome, em HTML: em cima da parada na fileira de cima, embaixo na de baixo (longe do caminho dos fios). Ele
+      // quebra a linha e não passa do medalhão vizinho que estiver na altura dele: "limE" e "limD" são esses limites
+      const acima = d.y < H / 2;
+      const pr = { x: d.x, y: acima ? d.y - R - 4 : d.y + R + 4, vertical: acima ? 'acima' : 'abaixo', parada: true, limE: null, limD: null };
+      o.pos.forEach(([qx, qy], j) => {
+        if (j === d.i || Math.abs(qx - d.x) < 1) return;
+        const naAltura = acima ? qy < d.y - 4 && qy > d.y - 2 * R - 4 - NOME_ALTO : qy > d.y + 4 && qy < d.y + 2 * R + 4 + NOME_ALTO;
+        if (!naAltura) return;
+        if (qx < d.x) pr.limE = Math.max(pr.limE == null ? -Infinity : pr.limE, qx + R + 4);
+        else pr.limD = Math.min(pr.limD == null ? Infinity : pr.limD, qx - R - 4);
+      });
+      const ancora = novo('div', 'vin-parte vin-ancora vin-ancora-parada');
+      Object.assign(ancora.style, { left: pct(pr.x, pw), top: pct(pr.y, ph) });
+      const r = novo('span', `vin-rotulo vin-rotulo-parada vin-rotulo-${pr.vertical}`);
+      r.append(novo('strong'));
+      r.firstChild.textContent = d.nome;
+      r.addEventListener('click', () => tocar(d.i));
+      ancora.append(r);
+      pai.append(ancora);
+      cena.rotulos.push({ p: pr, no: r });
+      o.nos[d.i] = { no, gesto, arte, anel, num, rotulo: r };
+    }
+    // um movimento curto da parada (o estalo do toque, o pulo da carga que chega): recomeça se já estava tocando
+    function mexer(q, classe, atraso) {
+      q.gesto.classList.remove('vin-pop', 'vin-salta');
+      void q.gesto.offsetWidth;
+      q.gesto.style.setProperty('--d', `${atraso || 0}ms`);
+      q.gesto.classList.add(classe);
+    }
+    // o anel, o número e o nome de cada parada, pela ordem de agora; "antes" (a ordem anterior) diz quem mudou
+    function atualizarParadas(antes) {
+      const o = cena.ordem;
+      o.nos.forEach((q, i) => {
+        const posta = o.seq.includes(i);
+        q.no.classList.toggle('posta', posta);
+        q.rotulo.classList.toggle('vin-posta', posta);
+        if (antes && posta !== antes.includes(i)) mexer(q, 'vin-pop');
+        if (!posta) return;   // quem saiu some esmaecendo, com o número que tinha
+        pintarUma(q.anel);
+        pintarUma(q.num);
+      });
+    }
+    // o trecho de "a" a "b": uma curva suave, da borda de um medalhão à do outro, que desvia para o lado em que passa
+    // mais longe das outras paradas. Devolve o começo, o comprimento da corda, o ângulo dela e a flecha do ponto de
+    // controle (para o lado, já no eixo da corda)
+    function tracado(o, a, b) {
+      const A = o.pos[a], B = o.pos[b], margem = o.R + 3;
+      const dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy) || 1;
+      const em = (C, t) => [(1 - t) * (1 - t) * A[0] + 2 * t * (1 - t) * C[0] + t * t * B[0], (1 - t) * (1 - t) * A[1] + 2 * t * (1 - t) * C[1] + t * t * B[1]];
+      // "desvio": quanto o ponto de controle sai da corda, em fração do comprimento dela (o sinal diz o lado)
+      const tentar = desvio => {
+        const C = [(A[0] + B[0]) / 2 - dy * desvio, (A[1] + B[1]) / 2 + dx * desvio];
+        let folga = Infinity;
+        for (let t = 0.1; t < 0.95; t += 0.05) {
+          const [x, y] = em(C, t);
+          folga = Math.min(folga, x - 8, W - 8 - x, y - 8, H - 8 - y);
+          o.pos.forEach((P, i) => { if (i !== a && i !== b) folga = Math.min(folga, Math.hypot(x - P[0], y - P[1]) - o.R - 6); });
+        }
+        return { C, folga };
+      };
+      // a primeira curva que passa com folga das outras paradas e da borda; se nenhuma passa, a que passa mais longe
+      const curvas = [0.2, -0.2, 0.12, -0.12, 0.3, -0.3, 0].map(tentar);
+      const C = (curvas.find(q => q.folga >= 5) || curvas.reduce((m, q) => (q.folga > m.folga ? q : m))).C;
+      let dentro = 0, fora = 0.5;   // onde a curva sai do medalhão de "a" (do outro lado é igual: a curva é simétrica)
+      for (let i = 0; i < 18; i++) {
+        const t = (dentro + fora) / 2, [x, y] = em(C, t);
+        if (Math.hypot(x - A[0], y - A[1]) < margem) dentro = t; else fora = t;
+      }
+      const P0 = em(C, fora), P1 = em(C, 1 - fora), dt = 1 - 2 * fora;
+      const vx = 2 * ((1 - fora) * (C[0] - A[0]) + fora * (B[0] - C[0])), vy = 2 * ((1 - fora) * (C[1] - A[1]) + fora * (B[1] - C[1]));
+      const Q = [P0[0] + vx * dt / 2, P0[1] + vy * dt / 2];
+      const L = Math.max(1, Math.hypot(P1[0] - P0[0], P1[1] - P0[1])), ang = Math.atan2(P1[1] - P0[1], P1[0] - P0[0]);
+      const flecha = (Q[0] - (P0[0] + P1[0]) / 2) * -Math.sin(ang) + (Q[1] - (P0[1] + P1[1]) / 2) * Math.cos(ang);
+      return { P0, L, ang, flecha: len < margem * 2 ? 0 : flecha };
+    }
+    // a carga que viaja: uma bolha clara enquanto a pessoa monta (não diz o que é); com a resposta certa, uma gota
+    // escura (a matéria-prima, como o petróleo do barril) ou amarela (o derivado), num canvas de CARGA u
+    function desenharCarga(c, tipo) {
+      const m = CARGA / 2;
+      if (tipo === 'bolha') { disco(c, 'rgba(255, 255, 255, 0.28)', m, m, 7); disco(c, COR.creme, m, m, 4); return; }
+      const bruta = tipo === 'bruta';
+      c.lineWidth = 1.8;
+      c.strokeStyle = bruta ? COR.creme : COR.traco;
+      gota(c, bruta ? COR.oleo : PARTES[2], m, m + 1.5, 5.2);
+      c.stroke();
+      disco(c, bruta ? COR.oleoBrilho : '#ffe08a', m - 1.6, m + 2, 1.5);
+    }
+    // "modo": 'novo' (o fio se desenha já), 'corrida' (o trecho "k" espera a vez dele, e leva a carga) ou 'parado'
+    function criarFio(chave, a, b, k, modo) {
+      const o = cena.ordem, g = tracado(o, a, b), folga = FIO_FOLGA;
+      const meia = Math.abs(g.flecha) / 2 + folga, w = g.L + folga * 2, h = meia * 2;
+      const corrida = modo === 'corrida';
+      const no = novo('div', `vin-fio${modo === 'parado' ? '' : ' vin-fio-entra'}`);
+      Object.assign(no.style, {
+        left: pct(g.P0[0] - folga, W), top: pct(g.P0[1] - meia, H), width: pct(w, W), height: pct(h, H),
+        transformOrigin: `${pct(folga, w)} 50%`, transform: `rotate(${g.ang.toFixed(5)}rad)`,
+      });
+      no.style.setProperty('--t', `${corrida ? CAMINHO.TRECHO : FIO_NOVO}ms`);
+      no.style.setProperty('--d', `${corrida ? k * CAMINHO.TRECHO : 0}ms`);
+      const janela = novo('div', 'vin-fio-a'), fundoDoFio = novo('div', 'vin-fio-b');
+      janela.append(fundoDoFio);
+      no.append(janela);
+      const [cor, sombra] = corDaOrdem(), risca = tracejada();   // o fio guarda a cor do momento em que foi feito
+      const telas = [novaTela(fundoDoFio, '', 0, 0, w, h, w, h, c => {
+        const x0 = folga, x1 = folga + g.L, y0 = meia;
+        const tl = Math.hypot(g.L / 2, g.flecha) || 1, ux = g.L / 2 / tl, uy = -g.flecha / tl;   // a direção em que a curva chega
+        const risco = (corDoRisco, grossura) => {
+          c.strokeStyle = corDoRisco; c.lineWidth = grossura;
+          c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(folga + g.L / 2, meia + g.flecha, x1 - ux * 7, y0 - uy * 7); c.stroke();
+        };
+        if (risca) { c.setLineDash([8, 7]); c.lineCap = 'butt'; }
+        risco(sombra, 7.5);
+        risco(cor, 4.2);
+        c.setLineDash([]);
+        c.lineWidth = 1.6; c.strokeStyle = sombra;   // a seta, na ponta: o caminho tem sentido
+        forma(c, cor, [[x1 + ux * 1.5, y0 + uy * 1.5], [x1 - ux * 9 - uy * 6.5, y0 - uy * 9 + ux * 6.5], [x1 - ux * 9 + uy * 6.5, y0 - uy * 9 - ux * 6.5]], true);
+      })];
+      if (modo !== 'parado' && !reduzir()) {
+        const tipo = !corrida ? 'bolha' : o.viraEm >= 0 && k < o.seq.indexOf(o.viraEm) ? 'bruta' : 'produto';
+        const anda = novo('div', 'vin-fio-x'), desvia = novo('div', 'vin-fio-y');
+        Object.assign(anda.style, { left: pct(folga, w), width: pct(g.L, w), height: pct(Math.abs(g.flecha) / 2, h) });
+        desvia.style.setProperty('--b', g.flecha < 0 ? '-100%' : '100%');
+        anda.append(desvia);
+        no.append(anda);
+        const t = novaTela(desvia, 'vin-fio-gota', 0, 0, CARGA, CARGA, 0, 0, c => desenharCarga(c, tipo));
+        t.canvas.style.transform = `rotate(${(-g.ang).toFixed(5)}rad)`;   // a gota viaja de pé, qualquer que seja o rumo do trecho
+        telas.push(t);
+      }
+      o.caixa.append(no);
+      o.fios.set(chave, { no, telas });
+      telas.forEach(pintarUma);
+    }
+    function tirarFio(chave) {
+      const o = cena.ordem, fio = o.fios.get(chave);
+      if (!fio) return;
+      fio.no.remove();
+      cena.telas = cena.telas.filter(t => !fio.telas.includes(t));
+      o.fios.delete(chave);
+    }
+    // os fios da ordem de agora. Em 'novo', fica o que já estava e só o trecho novo se desenha; nos outros modos, todos
+    // são refeitos, na cor do momento
+    function refazerFios(modo) {
+      const o = cena.ordem, querem = new Map();
+      for (let k = 0; k + 1 < o.seq.length; k++) querem.set(`${o.seq[k]}>${o.seq[k + 1]}`, k);
+      for (const chave of [...o.fios.keys()]) if (modo !== 'novo' || !querem.has(chave)) tirarFio(chave);
+      for (const [chave, k] of querem) if (!o.fios.has(chave)) criarFio(chave, o.seq[k], o.seq[k + 1], k, modo);
+    }
+    // o que a carga é, escrito embaixo do nome: na primeira parada, a carga; na parada em que ela muda, "vira ..."
+    // (só aparece com a resposta certa à vista: o CSS esconde até lá)
+    function legendar() {
+      const o = cena.ordem;
+      for (const q of o.nos) { const s = q && q.rotulo.querySelector('.vin-sub'); if (s) s.remove(); }
+      if (!o.carga) return;
+      const por = (i, texto) => { const s = novo('span', 'vin-sub'); s.textContent = texto; if (o.nos[i]) o.nos[i].rotulo.append(s); };
+      const muda = o.vira && o.viraEm >= 0;
+      por(o.seq[0], muda && o.viraEm === o.seq[0] ? `${o.carga} vira ${o.vira}` : o.carga);
+      if (muda && o.viraEm !== o.seq[0]) por(o.viraEm, `vira ${o.vira}`);
+    }
+    // o fecho: a carga chega e a última parada enche; no acerto, as paradas pulam uma a uma e a última solta faíscas
+    function fechar(festa) {
+      const o = cena.ordem, ultima = o.nos[o.seq[o.seq.length - 1]];
+      if (!ultima) return;
+      const espera = reduzir() ? 0 : (o.seq.length - 1) * CAMINHO.TRECHO, lado = CAMINHO.ARTE_R * 2, de = cena.telas.length;
+      montar([{ x: 0, y: 0, w: lado, h: lado, wcls: 'vin-enche', v: { '--nivel': '62%', '--t': '900ms', '--d': `${espera}ms` }, desenha(c) {
+        c.globalAlpha = 0.9;
+        c.fillStyle = PARTES[2];
+        c.beginPath(); c.moveTo(0, lado);
+        for (let x = 0; x <= lado; x += 2) c.lineTo(x, 3 + Math.sin(x / lado * Math.PI * 4) * 1.6);
+        c.lineTo(lado, lado); c.closePath(); c.fill();
+        c.globalAlpha = 1;
+        c.strokeStyle = '#ffe08a'; c.lineWidth = 1.6;
+        c.beginPath();
+        for (let x = 0; x <= lado; x += 2) c.lineTo(x, 3 + Math.sin(x / lado * Math.PI * 4) * 1.6);
+        c.stroke();
+      } }], ultima.arte, lado, lado);
+      if (festa && !reduzir()) {
+        o.seq.forEach((i, k) => mexer(o.nos[i], 'vin-salta', k * CAMINHO.TRECHO));
+        for (let j = 0; j < 8; j++) {
+          const a = j / 8 * Math.PI * 2 + 0.3;
+          const t = novaTela(ultima.no, 'vin-fagulha', 0, 0, 10, 10, 0, 0, c => forma(c, j % 2 ? PARTES[1] : COR.fogoClaro, [[5, 0], [6.4, 3.6], [10, 5], [6.4, 6.4], [5, 10], [3.6, 6.4], [0, 5], [3.6, 3.6]]));
+          t.canvas.style.setProperty('--fx', (Math.cos(a) * 58).toFixed(1));
+          t.canvas.style.setProperty('--fy', (Math.sin(a) * 58).toFixed(1));
+          t.canvas.style.setProperty('--d', `${espera + 60 + (j % 3) * 70}ms`);
+        }
+      }
+      cena.telas.slice(de).forEach(pintarUma);
+    }
+    function porOrdem(seq) {
+      const o = cena && cena.ordem;
+      if (!o || o.estado !== 'montando') return;
+      const antes = o.seq;
+      o.seq = seq.filter(i => o.nos[i]);
+      atualizarParadas(antes);
+      refazerFios('novo');
+      rotular(false);
+    }
+    function aplicar(estado, seq) {
+      const o = cena.ordem;
+      o.estado = estado;
+      o.seq = seq.filter(i => o.nos[i]);
+      el.dataset.ordem = estado;
+      atualizarParadas(null);
+      if (estado === 'errado') refazerFios('parado');
+      else { refazerFios('corrida'); legendar(); fechar(estado === 'certo'); }
+      rotular(el.classList.contains('respondida'));
+      medir();   // a segunda linha dos nomes muda a altura deles
+    }
+    // Segundo erro: o tocador avisa o erro e, em seguida, pede a ordem certa. O caminho que a pessoa montou fica à vista
+    // um instante, laranja e tracejado, e só então a cena refaz o certo. Com redução de movimento, sem espera.
+    function resultado(estado, seq) {
+      const o = cena && cena.ordem;
+      if (!o || !Object.prototype.hasOwnProperty.call(COR_DA_ORDEM, estado)) return;
+      clearTimeout(o.espera);
+      o.espera = 0;
+      if (estado === 'mostrada' && o.estado === 'errado' && !reduzir()) {
+        const c = cena, certa = seq.slice();
+        o.espera = setTimeout(() => { if (cena === c) { o.espera = 0; aplicar(estado, certa); } }, CAMINHO.ERRO);
+        return;
+      }
+      aplicar(estado, seq);
+    }
+    function paradas(aoTocar) {
+      if (!cena || !cena.ordem) return null;
+      cena.ordem.aoTocar = aoTocar;
+      return { ordem: porOrdem, resultado };
+    }
+
     function limpar() {
       clearTimeout(adiado); clearTimeout(fim);
+      if (cena && cena.ordem) clearTimeout(cena.ordem.espera);
       adiado = 0; fim = 0;
       quadro.replaceChildren();
       cena = null;
@@ -1298,10 +1941,12 @@
     function mostrar(info) {
       limpar();
       if (!info || !tem(info.nome)) { esconder(); return false; }
-      cena = { info, def: CENAS[info.nome].montar(info.p || {}), telas: [], pecas: [], rotulos: [] };
+      cena = { info, def: CENAS[info.nome].montar(info.p || {}), telas: [], pecas: [], rotulos: [], ordem: null };
       el.className = 'vinheta';
       el.dataset.nome = info.nome;
-      el.setAttribute('aria-label', descrever(info, false));
+      delete el.dataset.ordem;
+      if (cena.def.ordem) comecarOrdem();
+      rotular(false);
       montar(cena.def.partes, quadro, W, H);
       el.hidden = false;
       medir();
@@ -1314,9 +1959,11 @@
     function responder() {
       if (!cena) return Promise.resolve();
       el.classList.add('respondida');
-      el.setAttribute('aria-label', descrever(cena.info, true));
-      ajustarRotulos();
-      const ms = reduzir() ? 0 : cena.def.depoisMs || 0;
+      rotular(true);
+      if (cena.ordem) medir();   // a segunda linha dos nomes das paradas aparece agora: a altura deles muda
+      else ajustarRotulos();
+      // (na cena de paradas, depois de um erro, o caminho errado ainda fica à vista um instante antes do certo)
+      const ms = reduzir() ? 0 : (cena.def.depoisMs || 0) + (cena.ordem && cena.ordem.estado === 'errado' ? CAMINHO.ERRO : 0);
       if (!ms) return Promise.resolve();
       clearTimeout(fim);
       return new Promise(r => { fim = setTimeout(r, ms); });
@@ -1327,9 +1974,10 @@
       el.className = 'vinheta';
       el.removeAttribute('aria-label');
       delete el.dataset.nome;
+      delete el.dataset.ordem;
     }
 
-    return { el, mostrar, responder, esconder, visivel: () => !!cena };
+    return { el, mostrar, responder, esconder, paradas, visivel: () => !!cena };
   }
 
   raiz.LabVinhetas = Object.freeze({ criar, descrever, catalogo, nomes: Object.freeze(Object.keys(CENAS)) });

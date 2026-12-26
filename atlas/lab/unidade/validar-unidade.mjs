@@ -29,7 +29,9 @@
    arte/ nem na lista "faltam", ou que está nos dois, é aviso.
    "vinheta" (nome do catálogo de vinhetas.js, no tipo de tela em que vale,
    sem palco nem gráfico "antes", e os parâmetros que aquela vinheta aceita:
-   nome que não existe é erro). "abertura" da lição e da cena (uma
+   nome que não existe é erro; na vinheta "caminho", da tela "ordenar", uma
+   parada do catálogo por opção, sem repetir, nomes que cabem no desenho e
+   não se repetem, "vira" junto com "carga" e "vira_em", e sem foto "antes"). "abertura" da lição e da cena (uma
    "vinheta" ou, só na cena, um "palco", com essas mesmas regras).
    Termina com "OK: nenhum erro" ou lista os erros e sai com código 1.
    Avisos não derrubam. Sem dependências: só Node 18+.
