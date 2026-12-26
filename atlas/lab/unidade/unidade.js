@@ -28,7 +28,8 @@
  *
  * Vinheta: tela com "vinheta" mostra, no lugar do mapa, um desenho animado em canvas escolhido pelo nome (vinhetas.js).
  * O que entregaria a resposta só entra no desenho com a resposta certa à vista. A foto e o gráfico cobrem a vinheta
- * como cobrem o mapa. Sem vinhetas.js, a tela toca com o mapa que tiver (ou o mundo).
+ * como cobrem o mapa. Sem vinhetas.js, a tela toca com o mapa que tiver (ou o mundo). Na tela "ordenar" com a vinheta
+ * "caminho", as opções são paradas desenhadas: tocar numa delas vale o mesmo que tocar na peça da lista.
  *
  * Botões do palco: depois da resposta, no alto do mapa, "Rever a rota" (o movimento do mapa toca de novo) e a troca
  * entre o mapa e a foto ou o gráfico (ver "botões do palco", abaixo, e LEIAME.md).
@@ -243,6 +244,8 @@
   const MAPA_MINIMO = 120;
   const GRAFICO_MINIMO = 240;   // com gráfico na tela, o palco não cede abaixo disto (o desenho precisa de altura para ser lido)
   const VINHETA_MINIMO = 170;   // a vinheta encolhe inteira e continua legível: cede mais, para as opções caberem em celular baixo
+  // a vinheta em que a pessoa toca (as paradas do "caminho") pede mais altura: o catálogo diz quanto ("minimo")
+  const minimoDaVinheta = v => Math.max(VINHETA_MINIMO, (dados.vinhetas && dados.vinhetas[v.nome] && dados.vinhetas[v.nome].minimo) || 0);
   let medirBase = () => {};
   function encaixar(soCeder) {
     const palco = document.querySelector('.palco-mapa'), painel = $('painel');
@@ -252,7 +255,7 @@
     const daClasse = palco.getBoundingClientRect().height;
     medirBase();
     const sobra = painel.scrollHeight - painel.clientHeight;
-    const minimo = ui && ui.grafico ? GRAFICO_MINIMO : ui && ui.vinheta ? VINHETA_MINIMO : MAPA_MINIMO;
+    const minimo = ui && ui.grafico ? GRAFICO_MINIMO : ui && ui.vinheta ? minimoDaVinheta(ui.vinheta) : MAPA_MINIMO;
     let alvo = sobra > 0 ? Math.max(minimo, Math.floor(daClasse - sobra)) : daClasse;
     if (soCeder) alvo = Math.min(alvo, Math.round(antes));
     palco.style.height = `${antes}px`;
@@ -1041,29 +1044,37 @@
       }, true);
     },
 
-    // ordenar: uma lista só; tocar numa peça dá a ela o próximo número, tocar de novo tira (e as seguintes sobem)
+    // ordenar: uma lista só; tocar numa peça dá a ela o próximo número, tocar de novo tira (e as seguintes sobem).
+    // Com a vinheta "caminho", as mesmas peças são paradas desenhadas no palco: tocar na parada vale o mesmo que tocar
+    // na peça, e a cena acompanha a ordem (o fio de uma parada à outra) e a resposta. A lista continua sendo o caminho
+    // do teclado e do leitor de tela.
     'ordenar'(tela) {
       mapaDaTela(tela);
       const n = tela.opcoes.length;
       let seq = [];
+      const alternar = i => {
+        if (ui.respondida) return;
+        const k = seq.indexOf(i);
+        if (k >= 0) seq.splice(k, 1); else seq.push(i);
+        desenhar();
+      };
+      const cena = ui.vinheta && camadaVinheta.paradas ? camadaVinheta.paradas(alternar) : null;
       const caixa = el('div', 'sequencia');
       caixa.setAttribute('role', 'group');
       caixa.setAttribute('aria-label', 'Peças para pôr em ordem. Toque de novo numa peça para tirar o número.');
+      // a cena precisa da altura do palco: com peças de texto curto, a lista fica em duas colunas
+      if (cena && tela.opcoes.every(t => t.trim().length <= 22)) caixa.classList.add('com-cena');
       const pecas = tela.opcoes.map((t, i) => {
         const b = botao('peca');
         const num = el('span', 'vaga-num');
         num.setAttribute('aria-hidden', 'true');
         b.append(num, el('span', 'peca-texto', t));
-        b.addEventListener('click', () => {
-          if (ui.respondida) return;
-          const k = seq.indexOf(i);
-          if (k >= 0) seq.splice(k, 1); else seq.push(i);
-          desenhar();
-        });
+        b.addEventListener('click', () => alternar(i));
         caixa.append(b);
         return b;
       });
       function desenhar() {
+        if (cena && !ui.respondida) cena.ordem(seq);
         pecas.forEach((b, i) => {
           const k = seq.indexOf(i);
           b.querySelector('.vaga-num').textContent = k >= 0 ? String(k + 1) : '';
@@ -1083,7 +1094,14 @@
         const certo = N.conferirResposta(tela, seq.slice());
         ui.respondida = true;
         caixa.classList.add(certo ? 'certo' : 'errado');
-        conferir(certo, () => { seq = tela.certa.slice(); caixa.classList.replace('errado', 'mostrada'); });
+        // a cena responde junto: no acerto, a carga percorre o caminho; no erro, o caminho montado não fecha, sem dizer
+        // onde; quando a tela mostra a ordem certa, a cena refaz o caminho com ela
+        if (cena) cena.resultado(certo ? 'certo' : 'errado', seq);
+        conferir(certo, () => {
+          seq = tela.certa.slice();
+          caixa.classList.replace('errado', 'mostrada');
+          if (cena) cena.resultado('mostrada', seq);
+        });
         desenhar();
       }, true);
       desenhar();

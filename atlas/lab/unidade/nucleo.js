@@ -19,7 +19,8 @@
  *   problemasDoPalco(tela, cat)  -> { erros, avisos } do campo "palco" (cat = arte/palco.json, o catálogo de cenários, poses e peças)
  *   palcoDaTela(tela, cat)       -> o palco normalizado { cenario, personagens, pecas, descricao }, ou null (sem palco ou com erro)
  *   problemasDaVinheta(tela, cat) -> { erros, avisos } do campo "vinheta" (cat = LabVinhetas.catalogo, de vinhetas.js)
- *   vinhetaDaTela(tela, cat)     -> a vinheta normalizada { nome, descricao, p: os parâmetros }, ou null (sem vinheta ou com erro)
+ *   vinhetaDaTela(tela, cat)     -> a vinheta normalizada { nome, descricao, p: os parâmetros }, ou null (sem vinheta ou com erro);
+ *                                   na vinheta de paradas ("caminho"), p.nomes traz o nome de cada parada ("rotulos" ou as opções)
  *   problemasDaAbertura(ab, tipo, dados) -> { erros, avisos } do campo "abertura" da parte (tipo = 'licao' | 'cena')
  *   aberturaDaParte(parte, dados) -> a ilustração da abertura { vinheta, palco }, um dos dois (o outro null), ou null
  *   resolverNome(v, dados)       -> um item de "mapa.nomes": { id, texto, lat, lng, tipo: 'pais' | 'lugar' | 'mar' | 'regiao' } ou null
@@ -475,7 +476,13 @@
    * do catálogo de vinhetas.js. O catálogo diz os parâmetros de cada nome ("campos"):
    *   texto { max }   numero { min, max, inteiro }   textos { min, max, cada }   numeros { n, min, max }
    *   indice { de }   indices { de }   (posições, a partir de 0, da lista "de")   logico (true ou false);
-   *   "obrigatorio" em qualquer um.
+   *   paradas { valem }   (uma por opção da tela, na ordem de "opcoes", sem repetir: os desenhos da cena de ordenar)
+   *   nomes { de, cada, padrao }   (um texto por item da lista "de"; sem o campo, valem os textos de "padrao", da tela)
+   *   parada { de }   (um dos itens da lista "de");
+   *   "obrigatorio" em qualquer um, "exige" (os outros campos que têm de vir junto) e "aviso_sem" ({ campo, texto }:
+   *   o aviso de quando o campo vem sem aquele outro).
+   * A vinheta pode dizer também "so_em", os tipos de tela em que ela vale (a de paradas, só em "ordenar"), e "toca":
+   * a pessoa toca no desenho, e por isso foto "antes" por cima dele é erro.
    * Fora "conclusao": nela o painel muda de tamanho depois da resposta (as peças somem), e o palco da vinheta, que
    * cede altura nessa hora, mediria o painel antes da mudança. */
   const VINHETA_VALE = ['escolha', 'aconteceu', 'ordenar', 'palpite'];
@@ -486,7 +493,12 @@
     if (!ehObjeto(cat)) { erros.push('não achei o catálogo das vinhetas (vinhetas.js)'); return { erros, avisos }; }
     if (!ehTexto(v.nome) || !tem(cat, v.nome)) { erros.push(`"nome" que não existe em vinhetas.js: ${JSON.stringify(v.nome)} (valem: ${Object.keys(cat).join(', ')})`); return { erros, avisos }; }
     if (!VINHETA_VALE.includes(t.tipo) && t.tipo !== ABERTURA) erros.push(`vinheta não vale em "${t.tipo}" (vale em: ${VINHETA_VALE.join(', ')})`);
+    else if (ehLista(cat[v.nome].so_em) && !cat[v.nome].so_em.includes(t.tipo)) {
+      erros.push(`a vinheta "${v.nome}" só vale em ${cat[v.nome].so_em.map(s => `"${s}"`).join(', ')}${t.tipo === ABERTURA ? ' (não na abertura da parte)' : ` (a tela é "${t.tipo}")`}`);
+      return { erros, avisos };
+    }
     if (t.palco != null) erros.push('tela com "palco" não leva "vinheta" (os dois ocupam o lugar do mapa)');
+    if (cat[v.nome].toca && ehObjeto(t.imagem) && (t.imagem.quando == null || t.imagem.quando === 'antes')) erros.push(`a vinheta "${v.nome}" é para tocar: a foto "antes" cobriria o desenho. Tire a foto ou use "quando": "depois"`);
     if (ehObjeto(t.grafico) && (t.grafico.quando == null || t.grafico.quando === 'antes')) erros.push('com gráfico "antes", a vinheta não aparece: tire um dos dois');
     if (v.descricao != null && !ehTexto(v.descricao)) erros.push('"descricao" tem de ser texto');
     const campos = cat[v.nome].campos || {};
@@ -496,8 +508,34 @@
     const ehIndice = (x, de) => Number.isInteger(x) && x >= 0 && x < lista(de).length;
     for (const [k, c] of Object.entries(campos)) {
       const x = v[k], veio = ` (veio ${JSON.stringify(x)})`;
-      if (x == null) { if (c.obrigatorio) erros.push(`a vinheta "${v.nome}" precisa de "${k}"`); continue; }
-      if (c.tipo === 'texto') {
+      if (x == null) {
+        if (c.obrigatorio) erros.push(`a vinheta "${v.nome}" precisa de "${k}"`);
+        // sem o campo, o nome de cada item vem dos textos da tela (as opções): eles têm de caber
+        if (c.tipo === 'nomes' && c.padrao && ehLista(t[c.padrao])) {
+          for (const s of t[c.padrao]) if (ehTexto(s) && s.trim().length > c.cada) erros.push(`"${s.trim()}" tem ${s.trim().length} caracteres e não cabe ao lado do desenho (máximo ${c.cada}): passe "${k}", com um nome curto por item de "${c.de}"`);
+        }
+        continue;
+      }
+      for (const outro of c.exige || []) if (v[outro] == null) erros.push(`"${k}" precisa vir com "${outro}"`);
+      if (c.aviso_sem && v[c.aviso_sem.campo] == null) avisos.push(`"${k}" sem "${c.aviso_sem.campo}": ${c.aviso_sem.texto}`);
+      if (c.tipo === 'paradas') {
+        if (!ehLista(x) || !x.length || !x.every(s => typeof s === 'string' && c.valem.includes(s))) erros.push(`"${k}" tem de ser uma lista de paradas que o tocador sabe desenhar (${c.valem.join(', ')})${veio}`);
+        else {
+          if (new Set(x).size !== x.length) erros.push(`"${k}" repete uma parada: cada desenho aparece uma vez só${veio}`);
+          if (ehLista(t.opcoes) && x.length !== t.opcoes.length) erros.push(`"${k}" tem ${x.length} parada(s) e a tela tem ${t.opcoes.length} opções: é uma parada por opção, na mesma ordem`);
+          // as paradas aparecem na cena na ordem das opções: se essa já é a ordem certa (ou o contrário dela), a cena entrega a resposta
+          const n = x.length, cr = t.certa;
+          if (ehLista(cr) && cr.length === n && n > 1 && (cr.every((i, j) => i === j) || cr.every((i, j) => i === n - 1 - j))) avisos.push('as paradas aparecem na cena na ordem das opções, e "certa" está nessa ordem (ou de trás para a frente): embaralhe as opções');
+        }
+      } else if (c.tipo === 'nomes') {
+        if (!ehLista(x) || x.length !== lista(c.de).length || !x.every(ehTexto)) erros.push(`"${k}" tem de ser uma lista com um texto por item de "${c.de}"${veio}`);
+        else {
+          for (const s of x) if (s.trim().length > c.cada) erros.push(`"${k}": "${s.trim()}" tem ${s.trim().length} caracteres (máximo ${c.cada})`);
+          if (new Set(x.map(s => s.trim().toLowerCase())).size !== x.length) erros.push(`"${k}" repete um nome: cada item de "${c.de}" tem o seu${veio}`);
+        }
+      } else if (c.tipo === 'parada') {
+        if (typeof x !== 'string' || !lista(c.de).includes(x)) erros.push(`"${k}" tem de ser um dos itens de "${c.de}"${veio}`);
+      } else if (c.tipo === 'texto') {
         if (!ehTexto(x)) erros.push(`"${k}" tem de ser texto${veio}`);
         else if (x.trim().length > c.max) erros.push(`"${k}" com ${x.trim().length} caracteres (máximo ${c.max})`);
       } else if (c.tipo === 'numero') {
@@ -520,7 +558,10 @@
   function vinhetaDaTela(t, cat) {
     if (!ehObjeto(t) || t.vinheta == null || problemasDaVinheta(t, cat).erros.length) return null;
     const v = t.vinheta, p = {};
-    for (const k of Object.keys(cat[v.nome].campos || {})) if (v[k] != null) p[k] = typeof v[k] === 'string' ? v[k].trim() : ehLista(v[k]) ? v[k].map(x => (typeof x === 'string' ? x.trim() : x)) : v[k];
+    const campos = cat[v.nome].campos || {};
+    for (const k of Object.keys(campos)) if (v[k] != null) p[k] = typeof v[k] === 'string' ? v[k].trim() : ehLista(v[k]) ? v[k].map(x => (typeof x === 'string' ? x.trim() : x)) : v[k];
+    // o nome de cada parada: o campo de nomes ou, sem ele, os textos da tela (as opções)
+    for (const [k, c] of Object.entries(campos)) if (c.tipo === 'nomes') p.nomes = p[k] || (c.padrao && ehLista(t[c.padrao]) ? t[c.padrao].map(s => String(s).trim()) : null);
     return { nome: v.nome, descricao: ehTexto(v.descricao) ? v.descricao.trim() : null, p };
   }
 

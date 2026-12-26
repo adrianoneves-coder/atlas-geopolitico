@@ -434,6 +434,110 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 @keyframes vin-some { 0%, 86% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes vin-surge { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
 @keyframes vin-acende { from { opacity: 0; } to { opacity: 1; } }
+.vin-treme { animation: palco-treme 180ms linear infinite; }
+
+/* cena de ordenar (vinheta "caminho", vinhetas.js): as paradas são medalhões que se tocam; o fio do caminho se desenha
+   de uma à outra e a carga viaja por ele. data-ordem, na camada, diz o momento: montando, certo, errado ou mostrada.
+   Tudo é canvas, menos o nome de cada parada e o alvo do toque (HTML sem cor: só área). Só "transform" e "opacity" se
+   movem; com redução de movimento, cada coisa fica no estado de base: fio inteiro, carga fora da vista */
+.vin-parada { -webkit-tap-highlight-color: transparent; }
+.vin-parada-gesto, .vin-parada-corpo { position: absolute; inset: 0; }
+.vin-parada-corpo > canvas { position: absolute; display: block; }
+.vin-parada-arte { position: absolute; border-radius: 50%; overflow: hidden; isolation: isolate; }
+.vin-parada-anel, .vin-parada-num { opacity: 0; transition: opacity var(--transicao) ease-out; }
+.vin-parada.posta :is(.vin-parada-anel, .vin-parada-num) { opacity: 1; }
+.vin-parada.posta .vin-parada-num { animation: vin-surge 320ms cubic-bezier(.2, 1.3, .4, 1) both; }
+/* o alvo do toque: o medalhão inteiro e nunca menos de 44 px, mesmo com o desenho pequeno. Os alvos ficam numa camada
+   por cima dos nomes (o lugar e o tamanho de cada um vêm de vinhetas.js): onde um nome encostar num medalhão, quem
+   recebe o toque é o medalhão */
+.vin-toques { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.vin-parada-toque {
+  position: absolute;
+  pointer-events: auto;
+  min-width: var(--alvo);
+  min-height: var(--alvo);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.vinheta[data-ordem="montando"] :is(.vin-parada-toque, .vin-rotulo-parada) { cursor: pointer; }
+/* antes do toque, as paradas que faltam chamam a atenção, uma de cada vez */
+.vinheta[data-ordem="montando"] .vin-parada:not(.posta) .vin-parada-corpo { animation: vin-convida 2.7s var(--d, 0s) ease-in-out infinite; }
+@media (hover: hover) {
+  .vinheta[data-ordem="montando"] .vin-parada.vin-sobre .vin-parada-gesto { transform: scale(1.04); }
+}
+.vin-parada-gesto { transition: transform var(--transicao) ease-out; }
+.vin-parada-gesto.vin-pop { animation: vin-pop 300ms ease-out; }
+.vin-parada-gesto.vin-salta { animation: vin-salta 460ms var(--d, 0ms) ease-out both; }
+.vinheta[data-ordem="errado"] .vin-parada-gesto { animation: vin-nega 440ms ease-in-out; }
+@keyframes vin-convida { 0%, 68%, 100% { transform: none; } 80% { transform: scale(1.055); } }
+@keyframes vin-pop { 0% { transform: scale(0.9); } 55% { transform: scale(1.09); } 100% { transform: none; } }
+@keyframes vin-salta { 0%, 100% { transform: none; } 35% { transform: translateY(-9%) scale(1.07); } 70% { transform: translateY(1.5%) scale(0.98); } }
+@keyframes vin-nega { 0%, 100% { transform: none; } 20% { transform: translateX(-3.5%); } 45% { transform: translateX(3.5%); } 70% { transform: translateX(-2%); } }
+/* o nome: acima da parada na fileira de cima, abaixo na de baixo; por cima dos medalhões vizinhos */
+.vin-ancora-parada { z-index: 2; }
+.vin-rotulo-acima { transform: translate(-50%, -100%); }
+.vin-rotulo-abaixo { transform: translate(-50%, 0); }
+.vin-rotulo-parada { overflow-wrap: anywhere; }   /* a largura máxima vem de vinhetas.js: o nome quebra a linha */
+.vin-rotulo-parada .vin-sub { display: block; font-size: 0.92em; }
+.vinheta:not(.respondida) .vin-rotulo-parada .vin-sub, .vinheta.vin-apertada .vin-rotulo-parada .vin-sub { display: none; }
+.vin-rotulo.vin-posta { border-color: var(--accent); }
+.vinheta:is([data-ordem="certo"], [data-ordem="mostrada"]) .vin-rotulo.vin-posta { border-color: var(--ui-certo); }
+.vinheta[data-ordem="errado"] .vin-rotulo.vin-posta { border-color: var(--ui-errado); }
+.vinheta:is([data-ordem="errado"], [data-ordem="mostrada"]) .vin-rotulo.vin-posta { border-style: dashed; }
+/* o fio: a caixa dele é girada no rumo do trecho (vinhetas.js). Ele se revela por uma janela que desliza, com o
+   desenho deslizando ao contrário por dentro: o risco fica parado e aparece do começo para o fim */
+.vin-fios { position: absolute; inset: 0; pointer-events: none; }
+.vin-fio, .vin-fio-a, .vin-fio-b, .vin-fio-x, .vin-fio-y { position: absolute; }
+.vin-fio-a, .vin-fio-b { inset: 0; }
+.vin-fio-a { overflow: hidden; }
+.vin-fio-b > canvas { position: absolute; display: block; }
+.vin-fio-entra .vin-fio-a { animation: vin-fio-a var(--t, 380ms) var(--d, 0ms) linear both; }
+.vin-fio-entra .vin-fio-b { animation: vin-fio-b var(--t, 380ms) var(--d, 0ms) linear both; }
+@keyframes vin-fio-a { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes vin-fio-b { from { transform: translateX(100%); } to { transform: none; } }
+.vinheta[data-ordem="errado"] .vin-fio { opacity: 0.62; animation: vin-falha 900ms ease-out both; }
+@keyframes vin-falha { 0%, 30%, 60% { opacity: 1; } 15%, 45% { opacity: 0.25; } 100% { opacity: 0.62; } }
+/* a carga: anda ao longo da corda do trecho (linear) e desvia para o lado em parábola, que é a curva do fio; a caixa
+   de .vin-fio-x tem a largura da corda e a altura do desvio, e por isso os dois movimentos são 100% dela */
+.vin-fio-x { top: 50%; }
+.vin-fio-y { left: 0; top: 0; width: 0; height: 100%; }
+.vin-fio-gota {
+  position: absolute;
+  display: block;
+  left: calc(var(--vin-u, 1px) * -9);
+  top: calc(var(--vin-u, 1px) * -9);
+  width: calc(var(--vin-u, 1px) * 18);
+  height: calc(var(--vin-u, 1px) * 18);
+  opacity: 0;
+}
+.vin-fio-entra .vin-fio-x { animation: vin-fio-x var(--t, 380ms) var(--d, 0ms) linear both; }
+.vin-fio-entra .vin-fio-y { animation: vin-fio-y var(--t, 380ms) var(--d, 0ms) both; }
+.vin-fio-entra .vin-fio-gota { animation: vin-fio-gota var(--t, 380ms) var(--d, 0ms) linear both; }
+@keyframes vin-fio-x { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes vin-fio-y {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3333, .6667, .6667, 1); }
+  50% { transform: translateY(var(--b, 0%)); animation-timing-function: cubic-bezier(.3333, 0, .6667, .3333); }
+  100% { transform: none; }
+}
+@keyframes vin-fio-gota { 0% { opacity: 0; } 8%, 86% { opacity: 1; } 100% { opacity: 0; } }
+/* o fecho do acerto: faíscas que saem da última parada */
+.vin-fagulha {
+  position: absolute;
+  display: block;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--vin-u, 1px) * 10);
+  height: calc(var(--vin-u, 1px) * 10);
+  opacity: 0;
+  pointer-events: none;
+  animation: vin-fagulha 720ms var(--d, 0ms) ease-out both;
+}
+@keyframes vin-fagulha {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--vin-u, 1px) * var(--fx, 0)), calc(-50% + var(--vin-u, 1px) * var(--fy, 0))) scale(1.1) rotate(40deg); }
+}
 
 /* gráfico da tela ("grafico", grafico.js): cobre o palco do mapa como a foto, abaixo do selo e de "Fonte". O desenho
    é canvas; título, unidade, nota, a linha da fonte e os pontos tocáveis são HTML com cor escura só em fundo */
@@ -705,6 +809,8 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 
 /* ordenar */
 .sequencia { display: grid; gap: 8px; margin-top: 10px; }
+/* com a cena de paradas no palco (vinheta "caminho"), as peças ficam em duas colunas: a cena precisa da altura */
+.sequencia.com-cena { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sequencia.mostrada .peca { border-color: var(--ui-certo); border-style: dashed; }
 .sequencia.mostrada .vaga-num { background: var(--ui-certo); }
 .peca {
