@@ -81,6 +81,7 @@
   let parte = null, sessao = null, avisouRevisao = false, maxProgresso = 0;
   let geracao = 0;          // cada tela nova invalida o que a anterior ainda ia fazer (promessas do mapa)
   let ui = null;            // a tela em andamento
+  let noFim = null;         // { encaixar } enquanto o fim da parte está na tela: o que refazer quando a janela muda de tamanho
   let creditos = {};        // fichas das fotos (img/creditos.json), por id
 
   // mapa que não faz nada: o tocador segue sem países quando o mapa de verdade não pôde ser criado
@@ -247,7 +248,9 @@
   // a vinheta em que a pessoa toca (as paradas do "caminho") pede mais altura: o catálogo diz quanto ("minimo")
   const minimoDaVinheta = v => Math.max(VINHETA_MINIMO, (dados.vinhetas && dados.vinhetas[v.nome] && dados.vinhetas[v.nome].minimo) || 0);
   let medirBase = () => {};
-  function encaixar(soCeder) {
+  // "minimoDoPalco": quem não tem tela em andamento (o fim da parte) diz até onde o palco cede.
+  // Devolve quantos px ainda faltam com o palco já na altura nova (0: o conteúdo cabe sem rolagem)
+  function encaixar(soCeder, minimoDoPalco) {
     const palco = document.querySelector('.palco-mapa'), painel = $('painel');
     const antes = palco.getBoundingClientRect().height;   // a altura que está na tela agora (começo da transição)
     palco.style.transition = 'none';
@@ -255,18 +258,29 @@
     const daClasse = palco.getBoundingClientRect().height;
     medirBase();
     const sobra = painel.scrollHeight - painel.clientHeight;
-    const minimo = ui && ui.grafico ? GRAFICO_MINIMO : ui && ui.vinheta ? minimoDaVinheta(ui.vinheta) : MAPA_MINIMO;
+    const minimo = minimoDoPalco > 0 ? minimoDoPalco : ui && ui.grafico ? GRAFICO_MINIMO : ui && ui.vinheta ? minimoDaVinheta(ui.vinheta) : MAPA_MINIMO;
     let alvo = sobra > 0 ? Math.max(minimo, Math.floor(daClasse - sobra)) : daClasse;
     if (soCeder) alvo = Math.min(alvo, Math.round(antes));
     palco.style.height = `${antes}px`;
     void palco.offsetHeight;
     palco.style.transition = '';
     palco.style.height = alvo < daClasse ? `${alvo}px` : '';
+    return Math.max(0, sobra - (daClasse - alvo));
+  }
+  // No fim da parte: o palco cede até "minimo" e, se ainda assim o conteúdo não couber, o Rumo encolhe. Encolhido, fica
+  // assim até a janela mudar de tamanho ("doZero": confere de novo com ele grande)
+  function encaixarFim(minimo, doZero) {
+    const bloco = document.querySelector('#conteudo .fim-bloco');
+    if (bloco && doZero) bloco.classList.remove('apertado');
+    if (encaixar(false, minimo) > 0 && bloco && !bloco.classList.contains('apertado')) {
+      bloco.classList.add('apertado');
+      encaixar(false, minimo);
+    }
   }
   let encaixePendente = 0;
   window.addEventListener('resize', () => {
     clearTimeout(encaixePendente);
-    encaixePendente = setTimeout(() => { if (ui && !ui.respondida) encaixar(); }, 150);
+    encaixePendente = setTimeout(() => { if (ui && !ui.respondida) encaixar(); else if (!ui && noFim) noFim.encaixar(); }, 150);
   });
 
   /* ============================================================ mapa limpo (início, aviso, fim) */
@@ -414,6 +428,8 @@
   }
 
   function limparPainel() {
+    noFim = null;
+    if (camadaPalco) camadaPalco.cobrir(false);   // a cena de arte que um cartão do fim cobriu não fica escondida
     $('conteudo').replaceChildren();
     $('rodape').replaceChildren();
     const r = $('retorno');
@@ -464,7 +480,8 @@
     }
     if ((typeof tela.acao === 'string' && tela.acao.trim()) || it.revisao) {
       const a = el('p', 'acao');
-      if (it.revisao) a.append(el('span', 'revisao', 'Revendo'), ' ');
+      // na volta da tela, o selo "Revendo" vem antes da dica, e a dica quebra a linha se não couber ao lado dele
+      if (it.revisao) { a.classList.add('na-revisao'); a.append(el('span', 'revisao', 'Revendo'), ' '); }
       if (typeof tela.acao === 'string') { a.append(tela.acao); a.title = tela.acao; }
       balao.append(a);
     }
@@ -510,6 +527,18 @@
     p.focus({ preventScroll: true });
   }
 
+  /* O fim da parte, em dois passos no mesmo lugar (para o modo de revisão é um lugar só, "fim"; o som e o progresso
+   * gravado entram uma vez, na chegada):
+   *   1. a recapitulação: as descobertas do resumo voltam uma a uma, em cartões. A pessoa passa com "Continuar", no
+   *      pé da tela, onde estava o "Continuar" da última pergunta (ou tocando no cartão), e pode ir direto ao fim com
+   *      "Pular para o fim", no alto, ao lado do título dos cartões: longe do pé, para o toque dobrado no "Continuar"
+   *      não cair nele. Pelo mesmo motivo, toque nenhum conta nos primeiros 400 ms da tela dos cartões nem nos
+   *      300 ms depois de cada troca de cartão.
+   *      O palco de cada cartão mostra o que a tela da descoberta mostrou (ver desenharDoCartao). O palco e o cartão
+   *      têm o mesmo tamanho em todos os cartões.
+   *   2. o fim de sempre: o placar, a lista das descobertas e os botões de seguir, com o palco de sempre (o mundo ou,
+   *      na cena, quem está em cena).
+   * Parte sem descoberta nenhuma vai direto ao segundo passo. */
   function fimDaParte() {
     ui = null;
     naRevisao('fim');
@@ -535,31 +564,216 @@
     bloco.append(txt);
     c.append(bloco);
     const resumo = resumoDaParte(parte.telas);
+    if (resumo.length) recapitular(resumo); else fecharFim(resumo, false);
+    h.focus({ preventScroll: true });
+  }
+
+  // Quando a pessoa tocou, no relógio de performance.now(). É o instante do evento, e não o da hora em que o clique
+  // foi atendido: o toque feito enquanto a tela ainda se montava é atendido depois, mas foi cedo. (Navegador antigo
+  // dá o instante em outro relógio, o da data: aí vale a hora do atendimento.)
+  const instanteDoToque = e => (e && e.timeStamp > 0 && e.timeStamp < 1e12 ? e.timeStamp : performance.now());
+
+  // o primeiro passo do fim: um cartão por descoberta
+  function recapitular(resumo) {
+    const c = $('conteudo'), n = resumo.length;
+    // a vinheta de cada descoberta, como a tela dela a mostrou (tela de cena com palco de arte não tem vinheta)
+    const desenhos = resumo.map(r => (TIPOS[r.tela.tipo] && N.jogavel(r.tela) && !palcoDaTela(r.tela) ? vinhetaDaTela(r.tela) : null));
+    const minimo = Math.max(MAPA_MINIMO, ...desenhos.filter(Boolean).map(minimoDaVinheta));
+    const secao = el('section', 'recap');
+    const cabeca = el('div', 'recap-cabeca');
+    const conta = el('span', 'recap-conta');
+    conta.setAttribute('aria-hidden', 'true');   // o cartão já diz "Descoberta 1 de 3" a quem ouve
+    // o atalho fica no alto, ao lado do título: no pé da tela só o "Continuar", no lugar do "Continuar" da pergunta
+    const pular = botao('recap-pular', 'Pular para o fim');
+    cabeca.append(el('h2', 'rotulo', 'O que você descobriu'));
+    if (n > 1) cabeca.append(pular);   // com um cartão só, não há o que pular
+    // Todos os textos ocupam o mesmo lugar, e só o do cartão aparece: a caixa tem a altura do maior, e nem o cartão
+    // nem o palco mudam de tamanho de um cartão para o outro
+    const pilha = el('div', 'recap-pilha');
+    for (const r of resumo) {
+      const m = el('p', 'recap-medida', r.texto);
+      m.setAttribute('aria-hidden', 'true');
+      pilha.append(m);
+    }
+    const cartao = el('div', 'recap-cartao');
+    cartao.setAttribute('aria-live', 'polite');
+    cartao.setAttribute('aria-atomic', 'true');
+    pilha.append(cartao);
+    const pontos = el('div', 'recap-pontos');
+    pontos.setAttribute('aria-hidden', 'true');
+    if (n > 1) for (let i = 0; i < n; i++) pontos.append(el('span'));
+    const pe = el('div', 'recap-pe');
+    pe.append(pontos, conta);
+    secao.append(cabeca, pilha);
+    if (n > 1) secao.append(pe);
+    c.append(secao);
+
+    let atual = -1;
+    // Toque dobrado: o segundo toque no "Continuar" da última pergunta chega com esta tela já montada, e dois toques
+    // seguidos passariam dois cartões. Nos primeiros 400 ms da tela e nos 300 ms depois de cada troca, toque nenhum
+    // conta (nem no botão, nem no atalho, nem no cartão). O prazo conta de quando o cartão vai para a tela
+    let livre = Infinity;
+    const vale = e => noFim === passo && instanteDoToque(e) >= livre;
+    const fechar = e => { if (vale(e)) fecharFim(resumo, true); };
+    function segurar(ms) {
+      livre = performance.now() + ms;
+      // o cartão ainda vai ser pintado: o prazo recomeça no quadro em que ele aparece (aba escondida não pinta, e
+      // vale o prazo de cima)
+      const k = atual;
+      requestAnimationFrame(() => { if (noFim === passo && atual === k) livre = Math.max(livre, performance.now() + ms); });
+    }
+    function mostrar(k) {
+      const primeiro = atual < 0;
+      atual = k;
+      if (n > 1) conta.textContent = `${k + 1} de ${n}`;
+      const p = el('p', 'recap-texto');
+      p.append(soLeitor(n > 1 ? `Descoberta ${k + 1} de ${n}: ` : 'Descoberta: '), resumo[k].texto);
+      cartao.replaceChildren(p);
+      [...pontos.children].forEach((s, i) => s.classList.toggle('aceso', i <= k));
+      secao.dataset.desenho = desenharDoCartao(resumo[k].tela, desenhos[k]);
+      // no último cartão, "Continuar" já leva ao fim: o atalho sai da vista sem mexer no tamanho do título
+      pular.classList.toggle('some', k === n - 1);
+      pular.disabled = k === n - 1;
+      segurar(primeiro ? 400 : 300);
+    }
+    const avancar = e => { if (!vale(e)) return; if (atual < n - 1) mostrar(atual + 1); else fecharFim(resumo, true); };
+    cartao.addEventListener('click', avancar);   // tocar no cartão também passa; o teclado e o leitor de tela usam o botão
+    principal('Continuar', avancar);
+    pular.addEventListener('click', fechar);
+    const passo = { encaixar: () => encaixarFim(minimo, true) };
+    noFim = passo;
+    mapaDeCartao = false;
+    mostrar(0);
+    encaixarFim(minimo, false);
+  }
+  /* O palco do cartão mostra o que a tela da descoberta mostrou, como ficou com a resposta certa à vista. Pela ordem:
+   *   'vinheta'       o desenho da tela, já no estado de depois (na cena de ordenar, o caminho montado na ordem certa);
+   *   'palco'         a tela tocou na cena de arte: a cena fica, com quem está nela;
+   *   'mapa-da-tela'  o mapa da tela (foco, rota, marcadores, número), com o "depois" dela, que toca de novo; no
+   *                   "comparar", o último estado; no "tocar-no-mapa", o alvo marcado;
+   *   'foto'          a tela não tem mapa de máquina, mas tem foto: a foto, com a legenda e o crédito;
+   *   'mapa'          nada disso (a tela só tinha gráfico, ou mapa de rascunho): o palco do fim de sempre, o mundo (na
+   *                   parte de cena, a cena de arte: devolve 'palco').
+   * Na parte de cena, o desenho, o mapa ou a foto de um cartão cobrem a cena de arte sem desmontá-la: ela volta no
+   * cartão seguinte que não tiver nada disso e no fim de sempre. */
+  let mapaDeCartao = false;    // o mapa está com o desenho da tela de um cartão, e não com o mundo
+  function mundoNoMapa() {
+    if (!mapaDeCartao) return;
+    mapaDeCartao = false;
+    descreverMapa('Mapa do mundo.');
+    mostrarNoMapa(MUNDO, camadaDe({}));
+  }
+  function desenharDoCartao(tela, vinheta) {
+    const naCena = !!camadaPalco && camadaPalco.visivel();   // a cena de arte está montada (à vista ou coberta)
+    const cobrirCena = sim => { if (naCena) camadaPalco.cobrir(sim); };
+    tirarFoto();
+    if (vinheta && camadaVinheta.mostrar(vinheta)) {
+      cobrirCena(true);
+      const cena = camadaVinheta.paradas(() => {});
+      if (cena && Array.isArray(tela.certa)) cena.resultado('certo', tela.certa);
+      camadaVinheta.responder();
+      lerFundo(true);
+      return 'vinheta';
+    }
+    tirarVinheta();
+    const tocou = !!TIPOS[tela.tipo] && N.jogavel(tela);
+    if (!(naCena && palcoDaTela(tela)) && tocou) {
+      if (mapaDoCartao(tela)) {
+        cobrirCena(true);
+        lerFundo(true);
+        return 'mapa-da-tela';
+      }
+      const info = graficoDaTela(tela) ? null : fotoDaTela(tela);
+      if (info) {
+        mundoNoMapa();
+        cobrirCena(true);
+        foto = { ...info, estado: 'espera', timers: [] };
+        cobrir(foto, false);
+        return 'foto';
+      }
+    }
+    mundoNoMapa();
+    cobrirCena(false);
+    lerFundo(true);
+    return naCena ? 'palco' : 'mapa';
+  }
+  // o mapa da tela, sem a tela: a base mais o que a resposta certa mostrou. Devolve false se a tela não tem mapa de máquina
+  function mapaDoCartao(tela) {
+    const m = ehObjeto(tela.mapa) ? tela.mapa : null;
+    if (!mapaOk || !m || !N.temCamposDeMaquina(m)) return false;
+    const lugar = N.resolverLugar(m.lugar, dados);
+    const estados = tela.tipo === 'comparar' ? lista(m.estados).filter(ehObjeto) : [];
+    const candidatos = tela.tipo === 'tocar-no-mapa' ? resolver(m.candidatos) : [];
+    const depois = estados.length ? estados[estados.length - 1] : ehObjeto(m.depois) ? m.depois : null;
+    let camada = camadaDe(m, !depois);
+    let caixa = caixaDaCamada(m, lugar, estados.flatMap(citados).concat(candidatos)) || MUNDO;
+    if (tela.tipo === 'tocar-no-mapa') {
+      const alvo = N.resolverLugar(m.alvo, dados);
+      if (alvo && !camada.marcar.some(x => x.id === alvo.id)) camada.marcar.push(alvo);
+    }
+    if (depois) {
+      camada = combinar(camada, camadaDe(depois, true));
+      if (Array.isArray(depois.caixa) || (Array.isArray(depois.foco) && depois.foco.length)) caixa = caixaDaCamada(depois, lugar) || caixa;
+    }
+    const texto = mapa.descrever(camada);
+    descreverMapa(texto ? `Mapa. ${texto}` : 'Mapa.');
+    mapaDeCartao = true;
+    mostrarNoMapa(caixa, camada);
+    return true;
+  }
+
+  // o segundo passo: a lista das descobertas e os botões de seguir. "veioDosCartoes": a pessoa acabou de tocar em
+  // "Continuar" ou em "Pular para o fim", e os botões novos aparecem no mesmo lugar
+  function fecharFim(resumo, veioDosCartoes) {
+    const c = $('conteudo');
+    const desde = performance.now();
+    // um toque dobrado no último "Continuar" não vira um toque em "Próxima": os botões novos esperam um instante
+    const depois = acao => e => { if (!veioDosCartoes || instanteDoToque(e) - desde > 400) acao(); };
+    for (const r of c.querySelectorAll('.recap')) r.remove();
+    $('rodape').replaceChildren();
+    // o palco volta ao que o fim da parte mostrava antes dos cartões: o mundo ou, na cena, quem está em cena
+    tirarVinheta();
+    tirarFoto();
+    mundoNoMapa();
+    if (camadaPalco) camadaPalco.cobrir(false);
+    lerFundo(true);
+    let titulo = null;
     if (resumo.length) {
-      c.append(el('h2', 'rotulo', 'O que você descobriu'));
+      titulo = el('h2', 'rotulo', 'O que você descobriu');
+      titulo.tabIndex = -1;
       const ul = el('ul', 'resumo');
-      for (const r of resumo) ul.append(el('li', null, r));
-      c.append(ul);
+      for (const r of resumo) ul.append(el('li', null, r.texto));
+      c.append(titulo, ul);
     }
     const partes = DA_TRILHA ? N.partesDaTrilha(unidade) : N.partes(unidade);
     const i = partes.findIndex(p => p.id === parte.id);
     const proxima = i >= 0 ? partes[i + 1] : null;
     const textoDeVoltar = DA_TRILHA ? 'Voltar à trilha' : 'Voltar ao começo da unidade';
     if (proxima) {
-      principal(`Próxima: ${proxima.titulo}`, () => ir(proxima.id));
+      principal(`Próxima: ${proxima.titulo}`, depois(() => ir(proxima.id)));
       const voltar = botao('secundario', textoDeVoltar);
-      voltar.addEventListener('click', sair);
+      voltar.addEventListener('click', depois(sair));
       $('rodape').append(voltar);
-    } else principal(textoDeVoltar, sair);
-    encaixar();
-    h.focus({ preventScroll: true });
+    } else principal(textoDeVoltar, depois(sair));
+    noFim = { encaixar: () => encaixarFim(MAPA_MINIMO, true) };
+    encaixarFim(MAPA_MINIMO, false);
+    // quem veio dos cartões estava com o foco num botão que saiu: a leitura recomeça na lista
+    if (veioDosCartoes && titulo) titulo.focus({ preventScroll: true });
   }
-  // até três descobertas: as telas marcadas com "resumo": true; sem marca, as três últimas telas que não são fala
+  // até três descobertas, cada uma com a tela de onde veio: as telas marcadas com "resumo": true; sem marca, as três
+  // últimas telas que não são fala. Descoberta repetida entra uma vez, com a primeira tela que a trouxe
   function resumoDaParte(telas) {
     const com = t => ehObjeto(t) && typeof t.descoberta === 'string' && t.descoberta.trim();
     let escolhidas = telas.filter(t => com(t) && t.resumo === true);
     if (!escolhidas.length) escolhidas = telas.filter(t => com(t) && t.tipo !== 'fala').slice(-3);
-    return [...new Set(escolhidas.map(t => t.descoberta.trim()))].slice(0, 3);
+    const vistas = new Set(), unicas = [];
+    for (const t of escolhidas) {
+      const texto = t.descoberta.trim();
+      if (vistas.has(texto)) continue;
+      vistas.add(texto);
+      unicas.push({ texto, tela: t });
+    }
+    return unicas.slice(0, 3);
   }
 
   /* ============================================================ pedaços da tela */
@@ -706,7 +920,7 @@
     if (!b) { b = botao('primario'); r.prepend(b); }
     b.textContent = texto;
     b.disabled = !!desabilitado;
-    b.onclick = () => { if (!b.disabled) acao(); };
+    b.onclick = e => { if (!b.disabled) acao(e); };   // o evento vai junto: quem ignora toque dobrado olha o instante dele
     return b;
   }
 
@@ -1468,7 +1682,7 @@
   const palcoDaTela = tela => (camadaPalco && parte && parte.tipo === 'cena' ? N.palcoDaTela(tela, dados.palco) : null);
   // quem o leitor de tela lê no alto da tela: o palco, a vinheta ou o mapa, e nenhum deles com a foto ou o gráfico por cima
   function lerFundo(aVista) {
-    const noPalco = !!camadaPalco && camadaPalco.visivel();
+    const noPalco = !!camadaPalco && camadaPalco.visivel() && !camadaPalco.coberta();
     const naVinheta = !!camadaVinheta && camadaVinheta.visivel();
     const ler = (e, sim) => { if (sim) e.removeAttribute('aria-hidden'); else e.setAttribute('aria-hidden', 'true'); };
     ler($('mapa'), aVista && !noPalco && !naVinheta);
