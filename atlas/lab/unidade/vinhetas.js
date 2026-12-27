@@ -8,7 +8,8 @@
  * Desenho: formas chapadas com contorno, nas cores de pecas.js e do cenário do porto. Tudo sai de <canvas>, nunca de
  * SVG (o Samsung Internet com tema escuro troca as cores dele): um canvas de fundo, do tamanho do palco (céu, chão), e
  * uma parte por canvas, pintada uma vez por tamanho, na densidade da tela. Em HTML, por cima, só os rótulos: letra
- * clara sobre fundo escuro, como o resto do que fica sobre o mapa.
+ * clara sobre fundo escuro, como o resto do que fica sobre o mapa. A manchete de um jornal e a fala de um balão são
+ * parte do desenho (texto pintado no canvas, que encolhe com ele): a tela diz o mesmo na fala e no texto alternativo.
  *
  * Movimento: cada parte se mexe por "transform" e "opacity" do CSS (unidade.css, classes "vin-..."): a chama oscila,
  * a bomba sobe e desce, as gotas caem. Não há laço de animação em JavaScript, e o navegador para o movimento sozinho
@@ -127,6 +128,36 @@
     c.textBaseline = 'middle';
     c.fillText(texto, x, y);
   }
+  // Texto escrito dentro do desenho (a manchete de um jornal, a fala de um balão): quebra em até "linhasMax" linhas
+  // e diminui a letra até caber em larg × alt. (x, y) é o meio da caixa; com alinhar 'left', x é a borda esquerda.
+  // É parte do desenho e encolhe com ele: o que a tela precisa que se leia está também na fala e no texto alternativo
+  function textoEmCaixa(c, texto, x, y, larg, alt, tamanho, cor, linhasMax, alinhar) {
+    const palavras = String(texto).trim().split(/\s+/);
+    let t = tamanho, linhas = [];
+    for (; t > 4; t -= 0.5) {
+      c.font = `800 ${t}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+      linhas = [];
+      let atual = '';
+      for (const p of palavras) {
+        const tenta = atual ? `${atual} ${p}` : p;
+        if (atual && c.measureText(tenta).width > larg) { linhas.push(atual); atual = p; } else atual = tenta;
+      }
+      linhas.push(atual);
+      if (linhas.length <= linhasMax && linhas.length * t * 1.14 <= alt && linhas.every(l => c.measureText(l).width <= larg)) break;
+    }
+    c.fillStyle = cor;
+    c.textAlign = alinhar || 'center';
+    c.textBaseline = 'middle';
+    linhas.forEach((l, i) => c.fillText(l, x, y + (i - (linhas.length - 1) / 2) * t * 1.14));
+  }
+  // luz redonda de uma cor só, que some para as bordas ("rgb" como "255, 226, 122")
+  function luz(c, x, y, r, rgb, forca) {
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${rgb}, ${forca})`);
+    g.addColorStop(1, `rgba(${rgb}, 0)`);
+    c.fillStyle = g;
+    c.fillRect(x - r, y - r, r * 2, r * 2);
+  }
 
   /* ------------------------------------------------------------ peças de desenho que várias cenas usam */
   // o céu, do alto do palco até "ate", e o chão, de "de" até o pé do palco ("v" é o que o palco mostra, em u)
@@ -238,6 +269,81 @@
     c.fillStyle = g;
     c.fillRect(x - r, y - r, r * 2, r * 2);
   }
+  // bomba de um posto de combustível, com a mangueira e o bico: 76 × 124 u (o visor não mostra número nenhum)
+  function bombaDePosto(c) {
+    c.lineWidth = 2.4;
+    curva(c, COR.traco, 4.2, 61, 70, 76, 54, 73, 82, 71, 110, 55, 112);
+    caixa(c, COR.aco, 4, 114, 56, 8, true);
+    redonda(c, COR.creme, 8, 30, 48, 86, 5, true);
+    caixa(c, COR.cremeSombra, 45, 32, 9.5, 82);
+    redonda(c, COR.vermelho, 4, 4, 56, 28, 6, true);
+    redonda(c, COR.traco, 9, 9, 46, 18, 4);
+    redonda(c, '#0b1a33', 14, 40, 30, 20, 3, true);
+    caixa(c, PARTES[0], 18, 51, 22, 3);
+    caixa(c, COR.vermelho, 14, 67, 30, 6, true);
+    redonda(c, COR.cremeSombra, 16, 82, 26, 26, 3, true);
+    caixa(c, COR.aco, 54, 66, 9, 17, true);
+    linha(c, COR.traco, 4.5, [58, 82], [51, 93]); linha(c, COR.aco, 2, [58, 82], [51, 93]);
+  }
+  // o que se mexe na bomba com o canto em (x, y), no tamanho k: o risco do visor pisca e uma gota pinga do bico
+  function vidaDaBomba(x, y, k, d) {
+    return [
+      { x: x + 18 * k, y: y + 45 * k, w: 14 * k, h: 3 * k, k, desenha: c => caixa(c, PARTES[0], 0, 0, 14, 3), cls: 'vin-pisca', v: { '--t': '1.2s', '--d': `${-(d || 0) * 0.5}s` } },
+      { x: x + 48 * k, y: y + 93 * k, w: 5 * k, h: 8 * k, k, desenha: c => gota(c, COR.oleo, 2.5, 5, 2.1), cls: 'vin-pinga', v: { '--t': '3.2s', '--d': `${-(d || 0) * 1.4}s`, '--queda': '250%' } },
+    ];
+  }
+  // tambor de aço com a marca de uma gota, para as cenas em que o barril é personagem: w × h u, com 3 u de folga
+  function barrilComGota(c, w, h) {
+    c.lineWidth = 2.6;
+    barril(c, 3, 3, w - 6, h - 6, COR.aco, '#234a73', COR.acoClaro);
+    const r = w * 0.2;
+    disco(c, COR.creme, w / 2, h * 0.58, r, true);
+    gota(c, COR.oleo, w / 2, h * 0.58 + r * 0.2, r * 0.5);
+  }
+  // A primeira página de um jornal, de w × h u: a faixa do nome, a manchete e o resto em riscos. "o.linhas" e
+  // "o.letra" dizem em quantas linhas e com que letra a manchete entra (ela encolhe se não couber); "o.figura(c, x,
+  // y, w, h)" desenha a figura da notícia, ao lado dos riscos
+  function jornal(c, w, h, manchete, o) {
+    const m = 6, hF = Math.max(9, h * 0.125), lado = w - m * 2;
+    c.lineWidth = 2.4;
+    redonda(c, COR.creme, 1.5, 1.5, w - 3, h - 3, 3);
+    c.save();
+    arredondar(c, 1.5, 1.5, w - 3, h - 3, 3); c.clip();
+    c.fillStyle = COR.cremeSombra; c.fillRect(w - 9, 0, 9, h);            // a dobra
+    c.fillStyle = 'rgba(255, 255, 255, 0.55)'; c.fillRect(0, 0, w, 3.5);
+    c.restore();
+    caixa(c, COR.vermelho, m, m, lado, hF);
+    letra(c, 'NOTÍCIA', m + 4, m + hF / 2 + 0.4, hF * 0.68, COR.creme, 'left');
+    for (let i = 0; i < 3; i++) caixa(c, COR.creme, w - m - 5 - i * 5, m + hF / 2 - 1.2, 2.6, 2.4);
+    const yM = m + hF + 3, hM = o.linhas * o.letra * 1.14 + 2;
+    textoEmCaixa(c, manchete, m + 1, yM + hM / 2, lado - 6, hM, o.letra, COR.traco, o.linhas, 'left');
+    const yR = yM + hM + 3, hR = h - m - yR;
+    linha(c, COR.traco, 1.4, [m, yR - 1.5], [w - m - 3, yR - 1.5]);
+    const wF = o.figura ? Math.min(lado * 0.42, hR * 1.7) : 0;
+    if (o.figura && hR > 9) o.figura(c, w - m - 3 - wF, yR + 1.5, wF, hR - 2);
+    // os riscos do texto miúdo, em linhas de comprimento desigual
+    const ateX = w - m - 3 - (wF ? wF + 5 : 0);
+    for (let y = yR + 3, i = 0; y < h - m - 1.5; y += 5.2, i++) redonda(c, 'rgba(10, 31, 61, 0.34)', m + 1, y, (ateX - m - 1) * [1, 0.86, 0.94, 0.6, 0.9][i % 5], 2.2, 1.1);
+    arredondar(c, 1.5, 1.5, w - 3, h - 3, 3);
+    c.stroke();
+  }
+  // uma refinaria pequena: o forno, a torre com os anéis, a coluna e a tocha. 60 × 104 u, com o pé em 102
+  function refinariaPequena(c) {
+    c.lineWidth = 2.2;
+    linha(c, COR.traco, 4.2, [52, 102], [52, 30]); linha(c, COR.aco, 1.9, [52, 102], [52, 30]);   // a tocha, atrás
+    caixa(c, COR.traco, 49, 26, 6, 4.5);
+    caixa(c, COR.marinho, 5.5, 52, 5.5, 16, true);                                                // o forno e a chaminé
+    caixa(c, COR.aco, 1.5, 66, 18, 36, true);
+    caixa(c, COR.acoClaro, 3, 67.5, 15, 3.4);
+    redonda(c, '#0b1a33', 5, 79, 11, 15, 2.4, true);
+    const corpo = () => { c.beginPath(); c.moveTo(22, 102); c.lineTo(22, 24); c.arc(32, 24, 10, Math.PI, 0); c.lineTo(42, 102); c.closePath(); };
+    corpo(); c.fillStyle = COR.creme; c.fill();                                                   // a torre
+    c.save(); corpo(); c.clip(); c.fillStyle = COR.cremeSombra; c.fillRect(36.5, 10, 7, 94); c.fillStyle = 'rgba(255, 255, 255, 0.5)'; c.fillRect(24.5, 12, 2.6, 92); c.restore();
+    corpo(); c.stroke();
+    for (const y of [36, 56, 76]) caixa(c, COR.aco, 20.5, y, 23, 3.6, true);
+    caixa(c, COR.amarelo, 14, 93, 36, 4, true);                                                   // o cano, na frente
+    caixa(c, COR.marinho, 0.5, 100, 58, 3.2, true);
+  }
   // avião de linha, de lado, olhando para a direita: 130 × 52 u
   function aviao(c) {
     c.lineWidth = 2.2;
@@ -341,6 +447,19 @@
     };
   }
   const ROTULO_TEXTO = 24, ROTULO_LONGO = 30;
+  const MANCHETE_CURTA = 24, MANCHETE_LONGA = 30;   // a manchete escrita no jornal do desenho: numa linha, ou em até três
+  // os pontos de uma linha pontilhada que acendem um depois do outro, de "a" a "b" (u), passando perto de "c" (o
+  // ponto de controle da curva; sem ele, em linha reta). "extra" entra em cada ponto (quando, por exemplo)
+  function pontosEmFila(a, b, c, n, cor, extra) {
+    const em = t => (c
+      ? [(1 - t) * (1 - t) * a[0] + 2 * t * (1 - t) * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * t * (1 - t) * c[1] + t * t * b[1]]
+      : [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+    return Array.from({ length: n }, (_, i) => {
+      const [x, y] = em(n > 1 ? i / (n - 1) : 0.5);
+      return { x: x - 4, y: y - 4, w: 8, h: 8, desenha: cor, cls: 'vin-segue', v: { '--t': '2.2s', '--d': `${(i * 0.16).toFixed(2)}s` }, ...extra };
+    });
+  }
+  const pontoClaro = c => { disco(c, COR.traco, 4, 4, 3.6); disco(c, COR.creme, 4, 4, 2.3); };
 
   /* ------------------------------------------------------------ as paradas da cena de ordenar (vinheta "caminho")
    * Cada parada é um medalhão redondo com um desenho pequeno, que se reconhece sem ler: "fundo(c)" pinta a arte parada
@@ -1104,28 +1223,12 @@
       montar(p) {
         const r = p.rotulos || [], duas = r.length > 1;
         const k = duas ? 1.15 : 1.3;
-        const bomba = c => {   // 76 × 124 u
-          c.lineWidth = 2.4;
-          curva(c, COR.traco, 4.2, 61, 70, 76, 54, 73, 82, 71, 110, 55, 112);
-          caixa(c, COR.aco, 4, 114, 56, 8, true);
-          redonda(c, COR.creme, 8, 30, 48, 86, 5, true);
-          caixa(c, COR.cremeSombra, 45, 32, 9.5, 82);
-          redonda(c, COR.vermelho, 4, 4, 56, 28, 6, true);
-          redonda(c, COR.traco, 9, 9, 46, 18, 4);
-          redonda(c, '#0b1a33', 14, 40, 30, 20, 3, true);
-          caixa(c, PARTES[0], 18, 51, 22, 3);
-          caixa(c, COR.vermelho, 14, 67, 30, 6, true);
-          redonda(c, COR.cremeSombra, 16, 82, 26, 26, 3, true);
-          caixa(c, COR.aco, 54, 66, 9, 17, true);
-          linha(c, COR.traco, 4.5, [58, 82], [51, 93]); linha(c, COR.aco, 2, [58, 82], [51, 93]);
-        };
         const xs = duas ? [44, 186] : [112], y = 214 - 122 * k;
         const partes = [...nuvens(duas ? [[130, 96, 0.6, 17]] : [[14, 100, 0.7, 16], [170, 84, 0.5, 20, -8]])];
         xs.forEach((x, i) => {
           partes.push(
-            { x, y, w: 76 * k, h: 124 * k, k, desenha: bomba },
-            { x: x + 18 * k, y: y + 45 * k, w: 14 * k, h: 3 * k, k, desenha: c => caixa(c, PARTES[0], 0, 0, 14, 3), cls: 'vin-pisca', v: { '--t': '1.2s', '--d': `${-i * 0.5}s` } },
-            { x: x + 48 * k, y: y + 93 * k, w: 5 * k, h: 8 * k, k, desenha: c => gota(c, COR.oleo, 2.5, 5, 2.1), cls: 'vin-pinga', v: { '--t': '3.2s', '--d': `${-i * 1.4}s`, '--queda': '250%' } },
+            { x, y, w: 76 * k, h: 124 * k, k, desenha: bombaDePosto },
+            ...vidaDaBomba(x, y, k, i),
             { rotulo: r[i], x: x + 32 * k, y: y + 18 * k },
           );
         });
@@ -1290,6 +1393,254 @@
             { rotulo: p.rotulos[1], x: X0, y: TOPO[1] - 20, ancora: 'e', ate: 'palco', quando: temLegenda ? 'antes' : undefined },
             temLegenda ? { rotulo: p.rotulos[1], sub: leg[1], x: X0, y: TOPO[1] - 20, ancora: 'e', ate: 'palco', quando: 'depois', destaque: true } : null,
             { rotulo: p.escala, x: X0, y: 227, ancora: 'e', ate: 'palco', nota: true },
+          ],
+        };
+      },
+    },
+
+    'manchete-e-posto': {
+      // Uma capa: a manchete no alto, o barril e a bomba do posto embaixo, e a dúvida entre os dois. Feita para a
+      // abertura de uma parte: não tem estado de depois, e o desenho não afirma nada além da manchete que recebe
+      // (nenhum número, nenhum preço, nenhuma ligação entre o barril e a bomba: só o ponto de interrogação).
+      o_que: 'uma capa: a manchete de um jornal, um barril e a bomba de um posto, com um ponto de interrogação entre os dois',
+      campos: { manchete: { tipo: 'texto', max: MANCHETE_CURTA, obrigatorio: true } },
+      descrever: p => `a primeira página de um jornal, no céu de uma rua ao anoitecer, com a manchete “${p.manchete}” e uma seta para cima. Embaixo, um barril de um lado, sob a luz de um poste, e a bomba de um posto do outro; entre os dois, uma linha pontilhada e um ponto de interrogação`,
+      montar(p) {
+        const HOR = 188, PE = 206;        // onde os prédios encostam no chão, e o pé do barril e da bomba
+        const KB = 0.88, BX = 232, BY = PE - 122 * KB;   // a bomba
+        // a figura da notícia: uma linha que sobe (a seta, que se mexe, fica numa parte por cima)
+        const sobe = (c, x, y, w, h) => {
+          caixa(c, '#0b1a33', x, y, w, h);
+          const pts = [[0.08, 0.84], [0.3, 0.6], [0.46, 0.72], [0.78, 0.26]].map(([a, b]) => [x + w * a, y + h * b]);
+          linha(c, COR.amarelo, 2.2, ...pts);
+          c.lineWidth = 1.2; c.strokeRect(x, y, w, h);
+        };
+        // as medidas do jornal e de onde fica a figura dentro dele (as mesmas contas de "jornal")
+        const JW = 188, JH = 88, hF = Math.max(9, JH * 0.125), yR = 6 + hF + 3 + (17 * 1.14 + 2) + 3, hR = JH - 6 - yR, wF = Math.min((JW - 12) * 0.42, hR * 1.7);
+        const figX = JW - 6 - 3 - wF, figY = yR + 1.5;
+        return {
+          fundo(c, v) {
+            const L = v.x1 - v.x0;
+            // o céu do começo da noite, com o clarão atrás do jornal, e as estrelas
+            const g = c.createLinearGradient(0, Math.min(v.y0, -30), 0, HOR);
+            g.addColorStop(0, COR.noite); g.addColorStop(0.55, COR.marinho); g.addColorStop(1, COR.aco);
+            c.fillStyle = g; c.fillRect(v.x0, v.y0, L, HOR - v.y0 + 1);
+            luz(c, 150, 56, 170, '116, 185, 255', 0.3);
+            for (let i = Math.floor(v.x0 / 29) - 1; i * 29 < v.x1; i++) {
+              const r = ((i * 2654435761) >>> 0) % 89;
+              disco(c, 'rgba(255, 243, 214, 0.7)', i * 29 + r % 23, v.y0 + 6 + (r * 7) % Math.max(20, 118 - v.y0), r % 3 ? 0.8 : 1.2);
+            }
+            // a cidade ao fundo, em duas fileiras: a de trás mais clara, a da frente com janelas acesas
+            const predios = (passo, cor, alto, varia, janela) => {
+              for (let i = Math.floor(v.x0 / passo) - 1; i * passo < v.x1; i++) {
+                const r = (((i + 7) * 2654435761) >>> 0) % 97 / 97, h = alto + r * varia, x = i * passo, w = passo - 1.5;
+                c.fillStyle = cor; c.fillRect(x, HOR - h, w, h + 1);
+                if (!janela) continue;
+                c.fillStyle = janela;
+                for (let jy = HOR - h + 5, l = 0; jy < HOR - 6; jy += 8, l++) for (let jx = x + 4, k = 0; jx < x + w - 5; jx += 7, k++) if ((((i * 31 + l * 17 + k * 5) * 2654435761) >>> 0) % 5 < 2) c.fillRect(jx, jy, 3, 4);
+              }
+            };
+            predios(37, 'rgba(11, 50, 96, 0.6)', 34, 30);
+            predios(24, COR.marinhoSombra, 12, 30, 'rgba(252, 181, 2, 0.8)');
+            // a rua: a calçada, o asfalto e a faixa pintada
+            chao(c, v, HOR, COR.cais);
+            c.fillStyle = 'rgba(246, 236, 210, 0.3)'; c.fillRect(v.x0, HOR, L, 1.6);
+            c.fillStyle = COR.caisSombra; c.fillRect(v.x0, 214, L, v.y1 - 214);
+            c.fillStyle = 'rgba(246, 236, 210, 0.45)';
+            for (let x = Math.floor(v.x0 / 46) * 46 + 8; x < v.x1; x += 46) c.fillRect(x, 228, 24, 2.6);
+            // o poste, à esquerda, e a luz dele no chão
+            forma(c, 'rgba(255, 226, 122, 0.13)', [[40, 106], [58, 106], [118, PE + 6], [10, PE + 6]]);
+            elipse(c, 'rgba(255, 226, 122, 0.2)', 64, PE + 3, 56, 8);
+            c.lineWidth = 2.2;
+            linha(c, COR.traco, 5.4, [16, PE + 2], [16, 112]); linha(c, COR.aco, 2.6, [16, PE + 2], [16, 112]);
+            curva(c, COR.traco, 5.4, 16, 112, 18, 98, 44, 100); curva(c, COR.aco, 2.6, 16, 112, 18, 98, 44, 100);
+            forma(c, COR.marinho, [[38, 97], [58, 97], [55, 105], [41, 105]], true);
+            caixa(c, COR.fogoClaro, 42.5, 104.5, 11, 2.6);
+            caixa(c, COR.marinho, 11, PE - 2, 10, 6, true);
+            // o posto, à direita: o pilar, a cobertura acesa e a luz dela no chão
+            forma(c, 'rgba(255, 246, 194, 0.12)', [[208, 88], [v.x1, 88], [v.x1, PE + 6], [190, PE + 6]]);
+            elipse(c, 'rgba(255, 246, 194, 0.2)', 262, PE + 3, 58, 8);
+            caixa(c, COR.aco, 304, 88, 9, PE - 86, true); caixa(c, COR.acoClaro, 306, 90, 2.4, PE - 90);
+            caixa(c, COR.vermelho, 200, 70, v.x1 - 200 + 4, 18, true);
+            c.fillStyle = COR.creme; c.fillRect(201.2, 81, v.x1 - 201, 4);
+            for (let x = 214; x < v.x1; x += 30) caixa(c, COR.fogoClaro, x, 88, 12, 2.2);
+            redonda(c, COR.cremeSombra, BX - 6, PE - 3, 76 * KB + 6, 8, 3, true);
+          },
+          partes: [
+            // estrelas que piscam e a lâmpada do poste
+            ...[[30, 34, 0], [100, 8, -0.8], [284, 22, -1.5], [306, 52, -0.4], [12, 74, -2.1], [226, 4, -1.1]].map(([x, y, d]) => (
+              { x: x - 2.5, y: y - 2.5, w: 5, h: 5, desenha: c => disco(c, '#fff3d6', 2.5, 2.5, 1.7), cls: 'vin-brilho', v: { '--o0': '0.2', '--t': '1.7s', '--d': `${d}s` } })),
+            { x: 28, y: 86, w: 40, h: 40, desenha: c => luz(c, 20, 20, 20, '255, 226, 122', 0.85), cls: 'vin-brilho', v: { '--o0': '0.6', '--t': '2.4s' } },
+            // o barril, com um brilho que passa por ele
+            { x: 33, y: PE - 86, w: 62, h: 88, desenha: c => barrilComGota(c, 62, 88) },
+            { x: 37, y: PE - 74, w: 54, h: 72, corte: true, raio: '9%', filhos: [
+              { x: 0, y: 0, w: 13, h: 72, cls: 'vin-varre', v: { '--t': '6.5s', '--d': '0.6s' }, desenha: c => forma(c, 'rgba(255, 255, 255, 0.24)', [[6, 0], [13, 0], [7, 72], [0, 72]]) },
+            ] },
+            // a bomba do posto
+            { x: BX, y: BY, w: 76 * KB, h: 124 * KB, k: KB, desenha: bombaDePosto },
+            ...vidaDaBomba(BX, BY, KB, 0),
+            // a dúvida entre os dois: os pontos acendem um depois do outro e o "?" balança
+            ...pontosEmFila([104, 164], [128, 164], null, 3, pontoClaro),
+            ...pontosEmFila([194, 164], [218, 164], null, 3, pontoClaro).map((q, i) => ({ ...q, v: { ...q.v, '--d': `${((i + 4) * 0.16).toFixed(2)}s` } })),
+            { x: 139, y: 142, w: 44, h: 44, wcls: 'vin-vaivem', v: { '--ay': '7%', '--t': '1.5s' }, filhos: [
+              { x: 0, y: 0, w: 44, h: 44, cls: 'vin-balanca', v: { '--a': '8deg', '--t': '2.1s' }, desenha(c) {
+                luz(c, 22, 22, 22, '255, 226, 122', 0.5);
+                c.lineWidth = 2.6;
+                disco(c, '#0b1a33', 22, 22, 16, true);
+                c.strokeStyle = COR.fogoClaro; c.lineWidth = 2; c.setLineDash([4.2, 3.6]);
+                disco(c, null, 22, 22, 12, true);
+                c.setLineDash([]);
+                letra(c, '?', 22, 23.2, 19, COR.fogoClaro);
+              } },
+            ] },
+            // o jornal, na frente de tudo: flutua devagar; a folha de trás aparece por baixo e a seta da figura sobe
+            { x: 52, y: 8, w: JW + 6, h: JH + 10, wcls: 'vin-vaivem', v: { '--ay': '2.8%', '--t': '3.3s' }, filhos: [
+              { x: 8, y: 7, w: JW - 4, h: JH, gira: 4.5, desenha(c) { c.lineWidth = 2.4; redonda(c, COR.cremeSombra, 1.5, 1.5, JW - 7, JH - 3, 3, true); } },
+              { x: 0, y: 2, w: JW, h: JH, gira: -3.5, desenha: c => jornal(c, JW, JH, p.manchete, { linhas: 1, letra: 17, figura: sobe }), filhos: [
+                { x: figX + wF * 0.62, y: figY - 5, w: 18, h: 18, cls: 'vin-vaivem', v: { '--ay': '11%', '--t': '0.8s' }, desenha(c) {
+                  c.lineWidth = 1.8;
+                  disco(c, COR.vermelho, 9, 9, 7.6, true);
+                  forma(c, COR.creme, [[9, 3.4], [13.4, 8.6], [10.6, 8.6], [10.6, 14], [7.4, 14], [7.4, 8.6], [4.6, 8.6]]);
+                } },
+                { x: 3, y: 3, w: JW - 6, h: JH - 6, corte: true, filhos: [
+                  { x: 0, y: 0, w: 26, h: JH - 6, cls: 'vin-varre', v: { '--t': '7s', '--d': '2.2s' }, desenha: c => forma(c, 'rgba(255, 255, 255, 0.5)', [[12, 0], [26, 0], [14, JH - 6], [0, JH - 6]]) },
+                ] },
+              ] },
+            ] },
+          ],
+        };
+      },
+    },
+
+    'recorde-e-gasolina': {
+      // Um leitor comemora a manchete de um recorde, com um balão. Ao lado, o barril e a bomba, com uma linha
+      // pontilhada direto de um à outra: é a ideia do leitor, e não diz o que ele confundiu. O que faltava entre os
+      // dois (a refinaria) e o nome de cada coisa só entram com a resposta certa à vista: daí em diante, o que anda
+      // pela linha é escuro até a refinaria e amarelo depois dela, as cores da carga na cena de ordenar.
+      o_que: 'um leitor comemora a manchete de um jornal, ao lado de um barril e da bomba de um posto',
+      campos: {
+        manchete: { tipo: 'texto', max: MANCHETE_LONGA, obrigatorio: true },
+        balao: { tipo: 'texto', max: ROTULO_TEXTO },
+        rotulos: { tipo: 'textos', min: 3, max: 3, cada: ROTULO_TEXTO, obrigatorio: true },
+      },
+      descrever(p, depois) {
+        const cena = `um leitor comemora, de braço erguido, atrás de um jornal aberto com a manchete “${p.manchete}”${p.balao ? `. No balão dele: “${p.balao}”` : ''}. Ao lado, um barril e a bomba de um posto`;
+        if (!depois) return `${cena}, com uma linha pontilhada que vai direto do barril para a bomba`;
+        const [barrilNome, meio, bombaNome] = p.rotulos;
+        return `${cena}. Entre o barril (${barrilNome}) e a bomba (${bombaNome}) aparece o que faltava: ${meio}. A linha pontilhada agora passa por ela: escura do barril até ali, amarela dali até a bomba`;
+      },
+      montar(p) {
+        // O chão fica alto no desenho: embaixo dele sobra uma faixa para os nomes do barril e da bomba, que em palco
+        // baixo (o desenho encolhe, a letra não) não cabem em outro lugar sem cobrir o que nomeiam
+        const PE = 186, HOR = 180;
+        const KB = 0.7, BX = 266, BY = PE - 122 * KB;        // a bomba
+        const RX = 192, RY = PE - 102;                        // a refinaria que entra depois (60 × 104)
+        const Y = PE - 26;                                    // a altura da linha pontilhada
+        const pele = COR.morro, peleSombra = COR.terra, cabelo = COR.madeiraSombra, camisa = PARTES[1], camisaSombra = PARTES_SOMBRA[1];
+        // a figura da notícia: três barris e uma estrela (o recorde), sem número nenhum
+        const recorde = (c, x, y, w, h) => {
+          caixa(c, '#0b1a33', x, y, w, h);
+          c.lineWidth = 1;
+          const bw = w * 0.2, bh = h * 0.56;
+          for (let i = 0; i < 3; i++) barril(c, x + w * 0.07 + i * (bw + 1.6), y + h - bh - 2, bw, bh, COR.aco, '#234a73', COR.acoClaro);
+          const ex = x + w * 0.84, ey = y + h * 0.36, R = Math.min(w * 0.16, h * 0.3);
+          const pontas = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? R * 0.46 : R; return [ex + Math.cos(a) * r, ey + Math.sin(a) * r]; });
+          forma(c, COR.amarelo, pontas);
+          c.lineWidth = 1.2; c.strokeRect(x, y, w, h);
+        };
+        // o leitor, de perto: canvas de 124 × 300 u (o corpo segue para baixo do desenho, até o pé do palco)
+        const leitor = c => {
+          c.lineWidth = 2.4;
+          // o tronco e o pescoço
+          redonda(c, camisa, 16, 66, 88, 250, 22, true);
+          c.save(); arredondar(c, 16, 66, 88, 250, 22); c.clip(); c.fillStyle = camisaSombra; c.fillRect(82, 60, 30, 250); c.restore();
+          caixa(c, peleSombra, 50, 52, 20, 20, true);
+          // a cabeça: orelhas, rosto, cabelo, olhos fechados de riso e a boca aberta
+          disco(c, pele, 37, 40, 5, true); disco(c, pele, 83, 40, 5, true);
+          disco(c, pele, 60, 36, 23, true);
+          c.beginPath(); c.moveTo(37, 34); c.quadraticCurveTo(36, 8, 60, 9); c.quadraticCurveTo(86, 8, 83, 34); c.quadraticCurveTo(76, 22, 62, 24); c.quadraticCurveTo(48, 20, 37, 34); c.closePath();
+          c.fillStyle = cabelo; c.fill(); c.stroke();
+          for (const x of [50, 70]) { c.beginPath(); c.arc(x, 39, 4.2, Math.PI * 1.08, Math.PI * 1.92); c.stroke(); }
+          c.beginPath(); c.moveTo(51, 46); c.lineTo(69, 46); c.quadraticCurveTo(68, 57, 60, 57); c.quadraticCurveTo(52, 57, 51, 46); c.closePath();
+          c.fillStyle = COR.traco; c.fill();
+          caixa(c, COR.creme, 53.5, 46.6, 13, 2.6);
+          elipse(c, COR.vermelho, 60, 54, 4.2, 2.2);
+        };
+        // o jornal aberto, na frente do leitor, com os dedos da outra mão na borda: 118 × 104 u
+        const JW = 112, JH = 96;
+        const folha = c => {
+          c.translate(3, 4);
+          jornal(c, JW, JH, p.manchete, { linhas: 3, letra: 12.5, figura: recorde });
+          c.lineWidth = 2;
+          for (let i = 0; i < 3; i++) redonda(c, pele, JW - 6.6, 44 + i * 7.4, 9, 6.6, 3, true);
+        };
+        // o braço erguido: canvas de 44 × 74 u, que balança em volta do ombro (em baixo, à direita)
+        const braco = c => {
+          c.lineWidth = 2.4;
+          linha(c, COR.traco, 16.4, [36, 66], [20, 50]); linha(c, camisa, 11.6, [36, 66], [20, 50]);      // a manga
+          linha(c, COR.traco, 12.4, [19, 49], [15, 24]); linha(c, pele, 7.8, [19, 49], [15, 24]);          // o antebraço
+          disco(c, pele, 14, 16, 9, true);                                                              // o punho fechado
+          for (const x of [9.4, 14, 18.6]) linha(c, COR.traco, 1.4, [x, 9.4], [x, 14.4]);
+        };
+        const balao = c => {   // 150 × 54 u, com a ponta para baixo, à esquerda
+          c.lineWidth = 2.4;
+          const corpo = () => {
+            c.beginPath();
+            c.moveTo(14, 2); c.lineTo(136, 2); c.arcTo(148, 2, 148, 14, 12); c.lineTo(148, 26); c.arcTo(148, 38, 136, 38, 12);
+            c.lineTo(38, 38); c.lineTo(8, 52); c.lineTo(20, 38); c.lineTo(14, 38); c.arcTo(2, 38, 2, 26, 12); c.lineTo(2, 14); c.arcTo(2, 2, 14, 2, 12);
+            c.closePath();
+          };
+          corpo(); c.fillStyle = '#fffaf0'; c.fill(); c.stroke();
+          textoEmCaixa(c, p.balao, 75, 20.4, 134, 32, 13.5, COR.traco, 2);
+        };
+        const escuro = c => { disco(c, COR.creme, 4, 4, 3.8); disco(c, COR.oleo, 4, 4, 2.7); };
+        const amarelo = c => { disco(c, COR.traco, 4, 4, 3.8); disco(c, PARTES[2], 4, 4, 2.7); };
+        const ponta = { x: BX - 5, y: Y - 5, w: 9, h: 10, desenha: c => { c.lineWidth = 1.4; forma(c, COR.creme, [[1, 1], [8, 5], [1, 9]], true); } };
+        return {
+          depoisMs: 1000,
+          fundo(c, v) {
+            ceu(c, v, HOR);
+            disco(c, '#fff6c2', 292, 34, 15); disco(c, '#ffe27a', 292, 34, 11);
+            forma(c, '#4fb3e8', [[v.x0, HOR], [v.x0, HOR - 28], [-30, HOR - 34], [36, HOR - 20], [104, HOR - 38], [150, HOR - 22], [214, HOR - 34], [270, HOR - 18], [330, HOR - 36], [v.x1, HOR - 24], [v.x1, HOR]]);
+            cais(c, v, HOR);
+            elipse(c, 'rgba(10, 31, 61, 0.3)', 151, PE + 1, 27, 4.5);
+            redonda(c, COR.cremeSombra, BX - 5, PE - 3, 76 * KB + 4, 7, 3, true);
+          },
+          partes: [
+            ...nuvens([[128, 84, 0.6, 16], [254, 66, 0.5, 21, -8]]),
+            // o barril e a bomba, com o que a bomba tem de movimento
+            { x: 128, y: PE - 62, w: 46, h: 64, desenha: c => barrilComGota(c, 46, 64) },
+            { x: BX, y: BY, w: 76 * KB, h: 124 * KB, k: KB, desenha: bombaDePosto },
+            ...vidaDaBomba(BX, BY, KB, 0),
+            // antes: a linha pontilhada vai direto do barril à bomba
+            ...pontosEmFila([180, Y], [BX - 9, Y], null, 9, pontoClaro, { quando: 'antes' }),
+            // depois: a mesma linha, escura até a refinaria e amarela dali em diante, e a refinaria no meio dela
+            ...pontosEmFila([178, Y], [RX - 4, Y], null, 2, escuro, { quando: 'depois' }),
+            ...pontosEmFila([RX + 66, Y], [BX - 9, Y], null, 1, amarelo, { quando: 'depois' }).map(q => ({ ...q, v: { ...q.v, '--d': '0.6s' } })),
+            ponta,
+            { x: RX, y: RY, w: 60, h: 104, quando: 'depois', wcls: 'vin-brota', filhos: [
+              fumaca(32, 10, 4.4, 0, 3.8), fumaca(32, 10, 4.4, -1.9, 3.8),
+              { x: 0, y: 0, w: 60, h: 104, desenha: refinariaPequena },
+              { x: 46.5, y: 11, w: 11, h: 16, desenha: c => chama(c, 5.5, 15.4, 9.6, 14.6), cls: 'vin-chama', v: { '--t': '0.8s' } },
+              { x: 6.5, y: 82.5, w: 8, h: 10.5, desenha: c => chama(c, 4, 10, 7, 9.6), cls: 'vin-chama', v: { '--t': '1.1s' } },
+            ] },
+            // o leitor, na frente: pula de leve, com o braço no ar, atrás do jornal
+            { x: 4, y: 38, w: 124, h: 300, wcls: 'vin-vaivem', v: { '--ay': '0.9%', '--t': '0.46s' }, filhos: [
+              { x: 0, y: -6, w: 44, h: 74, origem: '82% 89%', cls: 'vin-balanca', v: { '--a': '9deg', '--t': '0.46s' }, desenha: braco },
+              { x: 0, y: 0, w: 124, h: 300, desenha: leitor },
+              { x: 0, y: 62, w: 118, h: 104, gira: -3, desenha: folha },
+            ] },
+            typeof p.balao === 'string' && p.balao.trim()
+              ? { x: 90, y: 4, w: 150, h: 54, cls: 'vin-vaivem', v: { '--ay': '2.6%', '--t': '0.92s' }, desenha: balao } : null,
+            // Os nomes, só com a resposta: o do meio, que faltava, em destaque, acima da refinaria. Os outros dois
+            // ficam na faixa de baixo do chão e crescem para lados opostos: o do barril, centrado nele; o da bomba,
+            // do canto esquerdo dela para a direita. Com 110 u entre o centro de um e a borda do outro, no palco mais
+            // baixo (0,51 px por u, letra de 11 px) "petróleo bruto" e "gasolina" ficam a uns 8 px um do outro, e
+            // nenhum dos dois precisa subir para cima do desenho. Em palco baixo, quem tira os dois de cima do selo e
+            // de "Fonte" é ajustarRotulos, que os sobe só o que falta: o chão alto deixa esse lugar livre
+            { rotulo: p.rotulos[0], x: 154, y: 223, quando: 'depois', v: { '--d': '250ms' } },
+            { rotulo: p.rotulos[1], x: RX + 30, y: RY - 20, quando: 'depois', destaque: true, v: { '--d': '450ms' } },
+            { rotulo: p.rotulos[2], x: BX - 2, y: 223, ancora: 'e', quando: 'depois', v: { '--d': '650ms' } },
           ],
         };
       },

@@ -25,6 +25,7 @@
  *     reagir(momento)                 'certo' | 'errado' | 'comemora' | 'neutro'
  *     responder()                     move as peças que esperavam a resposta certa; Promise do fim do movimento
  *     esconder(), visivel()
+ *     cobrir(sim), coberta()          a cena sai da vista e volta, sem ser desmontada (os cartões do fim da parte)
  *   opcoes = { catalogo, antesDe, reduzir: () => bool, pasta, novaImagem, avisar }
  *   "info" vem de LabNucleo.palcoDaTela.
  */
@@ -363,7 +364,12 @@
       el.classList.remove('pronta');
     }
 
-    return { el, carregar, mostrar, manter, reagir, responder, esconder, visivel: () => !!atual };
+    // A cena sai da vista sem ser desmontada (quem está nela continua lá) e volta como estava: no fim da parte, um
+    // cartão da recapitulação pode pôr no lugar o desenho ou o mapa da tela dele. "visivel" continua valendo: a cena
+    // está montada; "coberta" diz se ela está fora da vista por isso
+    function cobrir(sim) { if (atual) el.hidden = !!sim; }
+
+    return { el, carregar, mostrar, manter, reagir, responder, esconder, cobrir, visivel: () => !!atual, coberta: () => !!atual && el.hidden };
   }
 
   raiz.LabPalco = Object.freeze({ criar, medidas, lugar });

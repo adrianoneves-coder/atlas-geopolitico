@@ -72,7 +72,8 @@
    "objetivo": "O que é o petróleo da notícia, e por que não é ele que você compra no posto.",
    "abertura": {
     "vinheta": {
-     "nome": "cavalo-de-pau"
+     "nome": "manchete-e-posto",
+     "manchete": "O petróleo subiu"
     }
    },
    "elos": [
@@ -379,7 +380,14 @@
      "fala": "Notícia: “País bate recorde de petróleo.” Um leitor comemora: “vai sobrar gasolina!” O que ele confundiu?",
      "acao": "Escolha uma resposta.",
      "vinheta": {
-      "nome": "cavalo-de-pau"
+      "nome": "recorde-e-gasolina",
+      "manchete": "País bate recorde de petróleo",
+      "balao": "vai sobrar gasolina!",
+      "rotulos": [
+       "petróleo bruto",
+       "refinaria",
+       "gasolina"
+      ]
      },
      "opcoes": [
       "Petróleo bruto com derivado",
