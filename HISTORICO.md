@@ -5,6 +5,25 @@ O formato é o do backlog, porque `tools/painel.mjs` lê os dois.
 
 ## Feito
 
+### A-122 · Lição 1: abertura composta, desenho próprio da tela 8 e recapitulação animada
+- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus 5.5 e Sonnet 5.5 · **Meta:** Jogo 2
+- **Feito por:** Fable 5.2 (`dev-m` com o modelo trocado); revisão Opus 5.5 (`revisor`), um defeito médio e três baixos; revisão Sonnet 5.5 (`revisor` com o modelo trocado), um médio e três baixos; todos corrigidos pelo implementador na mesma branch, menos a rolagem de 10 px da tela 8 em 360 × 640, que já existia; segunda rodada do Sonnet sem achados; conferência no navegador pela Fable 5.2 (orquestradora), antes e depois das correções. PR 165 mesclado em 2026-12-27 (só mexe em `atlas/lab/`).
+- Retorno do dono em 2026-12-24 sobre a lição 1 da unidade 1 (versão `2026-12-24c`), com "Começa já" para os quatro ajustes (o primeiro foi a A-121). Abertura: "capa ruim animacao to basic, n ficou legal.... precisamos repensar isso". Tela 8: "entendi o conceito kkk, mas achei ruim... sla imagem/animacao n ta legal". Fim da parte: "achei legal essas recapitulacoes, mas precisamos pensar em talvez uma recapitulacao mais animada no final... pra pessoa revisionar ali rapidamente".
+- **O que faz:** a lição 1 abre com um jornal de manchete "O petróleo subiu", um barril sob o poste e a bomba do posto, com um ponto de interrogação entre os dois. Na tela 8, um leitor comemora atrás do jornal ("vai sobrar gasolina!") e, depois da resposta, a refinaria entra entre o barril e a bomba. No fim de cada parte, em todas as unidades, cada descoberta volta num cartão, um por vez, com o desenho, o mapa ou a foto da tela dela; depois vem a lista de sempre.
+- [x] **Abertura da lição 1:** vinheta `manchete-e-posto`, sem número nem fato novo, com movimento só por CSS.
+- [x] **Tela 8:** vinheta `recorde-e-gasolina`. Antes da resposta e no primeiro erro nada muda nem indica a certa; no acerto e no segundo erro a refinaria entra com os nomes "petróleo bruto", "refinaria" e "gasolina", sem um cobrir o outro (medido de 320 × 640 a 1280 × 800).
+- [x] **Fim da parte:** cartões nas 21 partes das 8 unidades (60 cartões: 39 com o mapa da tela, 10 com a vinheta, 9 com a cena de arte, 2 com o mundo neutro, em telas que só têm gráfico). "Continuar" passa, "Pular para o fim" fica na linha do título; toque dobrado não pula cartão nem a recapitulação. O texto das descobertas não mudou.
+- [x] Na unidade 1 mudaram só o campo `abertura` da lição 1 e o campo `vinheta` da tela 8. O cavalo de pau continua nas outras telas.
+- [x] Só canvas, movimento por `transform` e `opacity`, nenhuma animação com redução de movimento, texto alternativo que não entrega a resposta, "petróleo bruto" por extenso.
+- [x] Sem rolagem em 375 × 812 e em 1280 × 800 na abertura, na tela 8 e no fim da parte; console sem erros. Em 360 × 640 os cartões não rolam.
+- [x] Na volta de revisão, em 375 px, a dica aparece inteira ao lado do selo "Revendo".
+- [x] `LEIAME.md` atualizado; `validar-unidade.mjs` nas 8 unidades, `check-data` e sintaxe passam; versão `2026-12-26a`; verificação automática verde.
+- Para o dono decidir: (1) a lista das descobertas ainda aparece depois dos cartões, repetindo o que eles mostraram; (2) não dá para voltar ao cartão anterior; (3) o toque no próprio cartão também avança; (4) em tela com foto e mapa, o cartão mostra o mapa; (5) o leitor da tela 8 fica em primeiro plano, com o corpo cortado pela base do desenho.
+- Em aberto: em 360 × 640 a lista final rola em 15 das 21 partes (já rolava antes) e a tela 8 respondida rola 10 px (igual à versão anterior); em 375 × 812, tela revista e já respondida em que a dica quebra em duas linhas rola 18 px a mais (essas telas já rolavam); cartão de tela que só tem gráfico mostra o mapa-múndi neutro; `manchete-e-posto` só desenha alta.
+- Não testado: celular de verdade e Samsung Internet; leitor de tela; o cartão com foto, que nenhuma unidade atual aciona (rodou só com unidade de teste fora do repositório).
+- **Como testar:** abrir `lab/unidade/?u=petroleo-u1-fable&parte=l1` no celular, ver a abertura, jogar até a tela 8, errar de propósito, acertar na volta e passar os cartões do fim.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/165
+
 ### A-121 · Tocador: tela de ordenar com cena
 - **Porte:** G · **Modelo:** Fable 5.2; revisão Opus 5.5 e Sonnet 5.5 · **Meta:** Jogo 2
 - **Feito por:** Fable 5.2 (`dev-m` com o modelo trocado); revisão Opus 5.5 (`revisor`), um defeito médio e três baixos; revisão Sonnet 5.5 (`revisor` com o modelo trocado), dois médios e três baixos; todos corrigidos pelo implementador na mesma branch; conferência no navegador pela Fable 5.2 (orquestradora), antes e depois das correções. PR 162 mesclado em 2026-12-26 (só mexe em `atlas/lab/`).
