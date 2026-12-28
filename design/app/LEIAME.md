@@ -1,6 +1,6 @@
 # Telas do aplicativo
 
-Desenho de referência das primeiras telas do jogo em formato de aplicativo (tarefa A-128). É desenho, não é o jogo. Usa a paleta, as fontes e as medidas de [`../visual-novo/LEIAME.md`](../visual-novo/LEIAME.md) e os personagens de `../../personagens/`.
+Desenho de referência das primeiras telas do jogo em formato de aplicativo (tarefa A-128), aprovadas pelo dono em 2026-12-28. É desenho, não é o jogo. Usa a paleta, as fontes e as medidas de [`../visual-novo/LEIAME.md`](../visual-novo/LEIAME.md) e os personagens de `../../personagens/`.
 
 ![Todas as telas](todas-as-telas.png)
 
@@ -40,5 +40,5 @@ Desenho de referência das primeiras telas do jogo em formato de aplicativo (tar
 ## Falta
 
 - Ver num celular de verdade.
-- Expressões dos personagens (acertou, errou, pensando) e roupas de época.
+- Roupas de época. As expressões já estão em `../../personagens/expressoes/`.
 - Progresso em 1280 px, o retorno em 1280 px e a tela de quando a unidade inteira termina.
