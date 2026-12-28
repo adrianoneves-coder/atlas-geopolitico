@@ -67,7 +67,19 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-_(nenhum item)_
+### A-127 · Visual novo no tocador e na trilha: fundo claro e cor cheia por momento
+- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus e Sonnet · **Meta:** Jogo 2
+- O dono viu a unidade 1 do dinheiro no visual escuro e disse, em 2026-12-27: "fiquei preocupado com as cores... lembre do mood bord e o que nossa cmo passou". À pergunta "Você confirma a paleta que a sessão de design te mostrou, para eu aplicar no jogo?", respondeu: "Confirmo, aplica".
+- A paleta é a que a sessão de design descreveu por recado; as telas dela não estão no GitHub, então a aplicação segue a descrição e o dono avalia jogando. Era a ideia "Visual novo no tocador" (antiga A-125).
+- **Paleta:** uma cor cheia de fundo por momento: trilha lilás `#e4dbff`; pergunta amarelo `#ffd84a`, com a área da cena em laranja `#ef6a3a`; tela de mapa azul `#43b0f1`, mar `#23527b`, terra `#a8e06a`; fim e comemoração rosa `#f9abcb`. Texto e botão principal `#231b33`; opções em branco; destaque `#fedd2c`; certo `#1c7c4a`; errado `#b3261e`. Letra grande e pesada, cantos de 20 px, sem contorno preto.
+- [ ] Tocador (`atlas/lab/unidade/`), trilha (`atlas/lab/trilha/`) e lista do laboratório no visual novo, em todas as unidades. Nenhum texto, fato, ordem de tela ou regra de jogo muda.
+- [ ] **Contraste medido e listado no relato:** todo texto com pelo menos 4,5 para 1 contra o fundo em que aparece (3 para 1 em texto grande, ícone e borda de controle). Onde a paleta não alcançar, ajusta-se o tom e o relato diz qual cor mudou.
+- [ ] **Daltonismo:** certo e errado continuam distinguíveis sem a cor (sinal e texto) e as cores de estado são conferidas em simulação de protanopia, deuteranopia e tritanopia.
+- [ ] As cenas em canvas continuam legíveis: cena que pinta o próprio cenário fica como está, emoldurada no visual novo; o que usava o fundo escuro genérico passa para a cor nova. Gráficos e mapas legíveis no fundo claro, com os nomes sem um cobrir o outro.
+- [ ] A página se declara clara (`color-scheme`), para o navegador do celular não escurecer por conta própria; cor de dado continua só em canvas.
+- [ ] Sem fonte baixada, sem dependência nova, sem imagem nova.
+- [ ] Sem rolagem em 375 × 812 e em 1280 × 800 na unidade do dinheiro inteira e numa lição do petróleo; console sem erros; `validar-unidade.mjs` e `check-data` passam; versão do laboratório trocada.
+- Só mexe em `atlas/lab/`. Nada em `design/`, `personagens/` nem no globo.
 
 ## Bloqueadas
 
@@ -129,7 +141,6 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 ## Ideias
 
-- **Visual novo no tocador** (era a A-125; o número não é reutilizado). Retorno do dono em 2026-12-27, depois de ver a unidade 1 do dinheiro (A-124) no visual escuro de hoje: "dei uma revisada aqui e fiquei preocupado com as cores... lembre do mood bord e o que nossa cmo passou". A orquestradora perguntou a ele se a paleta que a sessão de design informou é a aprovada. O dono escolheu em 2026-12-27 que a proposta de cores e telas fica com a sessão de design. Quando ele aprovar a paleta e as telas dela: aplicar no tocador e na trilha, com contraste e daltonismo conferidos. Recado da sessão de design em 2026-12-28, que a orquestradora não ouviu do dono direto: à pergunta "Sigo com o visual das quatro telas que te mandei?", ele teria respondido "Seguir com esse visual"; as oito telas da lição 1 ele ainda não comentou. A paleta e as telas estão com ela, ainda fora do GitHub; nada foi montado no tocador.
 - **Tocador: folha "Fonte" para página sem data** (2026-12-27, da A-124). O rótulo fixo "ano do dado" fica estranho com "consultado em 2026" e "obra do séc. II d.C."; pensar num rótulo próprio para data de consulta.
 - **Jornada do dinheiro: unidade 1 com o visual e os personagens novos** (2026-12-27). Depois de o dono avaliar o conteúdo (A-124), escolher a paleta (sessão de design) e de os personagens entrarem no tocador (A-126): cena final com a Bia e a Tuca, Uni no fim do módulo, telas no visual claro.
 - **Jornada do dinheiro: unidades 2 a 7** (2026-12-27). Preço; inflação e congelamento; bancos e juros; bolsa e bolhas; 1929 e 2008; dólar e câmbio. A unidade 7 é a que os dois livros cobrem pior e pede outra fonte. Uma por vez, depois de o dono aprovar a anterior.
