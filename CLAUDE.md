@@ -22,6 +22,7 @@ Protótipo estático: sem backend, sem build, sem framework, sem dependências i
 | `atlas/vendor/` | Bibliotecas, contorno dos países e imagem de fundo (cópias locais, versões no `LEIAME.md`). |
 | `BACKLOG.md` | Meta atual, fila e ideias. O que já foi entregue vai para o `HISTORICO.md`. |
 | `docs/regras/` | Regras detalhadas, lidas só quando a tarefa pede (tabela abaixo). |
+| `docs/direcional.md`, `docs/jornada-dinheiro.md` | Direcional do jogo (para quem é, o que ensina e em que ordem, visual e personagens) e o material de partida da jornada do dinheiro. |
 | `AGENTS.md`, `codex/`, `escritorio/` | Regras e tarefas do Codex, e a caixa de pedidos entre os agentes. |
 
 ## Leia antes de
@@ -33,6 +34,7 @@ Protótipo estático: sem backend, sem build, sem framework, sem dependências i
 | Criar tarefa `C-xx`, revisar o Codex ou usar a caixa de pedidos | `docs/regras/codex.md` |
 | Dividir uma pesquisa de muitos países entre agentes | `docs/regras/pesquisa-em-lotes.md` |
 | Escrever ou mudar uma lição | `atlas/lab/unidade/LEIAME.md` |
+| Escrever lição, desenhar tela ou pedir arte do jogo | `docs/direcional.md` |
 
 ## Como rodar
 

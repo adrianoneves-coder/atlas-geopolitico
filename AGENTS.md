@@ -26,6 +26,7 @@ Os dois trocam pedidos por uma caixa que fica só neste computador (`escritorio/
 7. **Texto em português do Brasil**, direto, sem enfeite.
 8. Antes de abrir o PR, rode `node atlas/tools/check-data.mjs` (tem de terminar com "OK: nenhum erro") e `node --check` em todo arquivo `.js`/`.mjs` que você criou.
 9. Se a tarefa pedir algo ambíguo, ou se uma fonte contradisser outra, **não decida sozinho**: registre a dúvida no relatório da tarefa e siga com o resto.
+10. **Tarefa do jogo (arte, roteiro, tela ou pesquisa para lição):** leia antes o `docs/direcional.md`. Ele diz para quem é o jogo, o que se ensina primeiro, o visual e os personagens que valem hoje. Se a tarefa pedir arte de personagem que o direcional aposentou, não faça: avise pela caixa de pedidos.
 
 ## O que entregar em todo PR
 
