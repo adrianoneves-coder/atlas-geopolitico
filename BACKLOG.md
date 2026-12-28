@@ -14,7 +14,7 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 - **Conteúdo:** começa do básico, com perguntas que a pessoa consiga responder e respostas curtas. A primeira jornada passa a ser a do dinheiro; o petróleo vira uma jornada mais adiante. Base inicial escolhida por ele: os livros *Crash* (Versignassi) e *Economia Básica* (Sowell), "para tentar gerar trilhas mais básicas e dps ir avançando".
 - **O fio da jornada do dinheiro**, em sete unidades: o que é dinheiro; quem decide o preço; por que tudo sobe; de onde vem o dinheiro do banco; o que é a bolsa; como o mundo quebra; por que o dólar manda. À pergunta "O fio de sete unidades da jornada do dinheiro serve como ponto de partida?", ele respondeu "Serve, segue" (2026-12-27).
 - **Visual:** o de hoje foi avaliado como pouco atrativo e pesado. A direção é fundo claro, cores vivas e personagens simples. A paleta ainda não foi definida.
-- **Personagens:** Rumo e Lia saem. Entram cinco: Bia (capivara, a principal), Cara (cachorra caramelo), Tuca (tucano), Piter (gato) e Uni (unicórnio). A arte dos cinco está no PR 164, aberto por outra sessão.
+- **Personagens:** Rumo e Lia saem. Entram cinco: Bia (capivara, a principal), Cara (cachorra caramelo), Tuca (tucano), Piter (gato) e Uni (unicórnio). A arte dos cinco está em `personagens/` desde 2026-12-28 (PR 164, mesclado pela conta do dono).
 - **Etapas, na ordem** (proposta da orquestradora): (1) o direcional entra no repositório (A-123); (2) roteiro jogável da unidade 1 do dinheiro, para o dono avaliar o conteúdo (A-124); (3) paleta e telas novas, para ele escolher (com a sessão de design); (4) os personagens novos no tocador (A-126); (5) a unidade 1 com o visual e os personagens novos; (6) as unidades 2 a 7.
 - **O que fica como está até ele decidir:** as unidades do petróleo no ar, o tocador e o formato das unidades. O que este direcional contradiz nos parágrafos abaixo (os personagens Rumo e Lia, o piloto de Ormuz como porta de entrada) deixa de valer.
 - **Respostas do dono no questionário de 2026-12-27:** o tucano se chama Tuca; o Piter é o gato; cores e telas novas ficam com a outra sessão, a de design ("A outra sessão"), e esta fila fica com o conteúdo das lições; a unidade 1 do dinheiro espera ele mandar começar ("Espera").
@@ -72,7 +72,7 @@ _(máximo de 3 itens)_
 ### A-127 · Visual novo no tocador e na trilha: fundo claro e cor cheia por momento
 - **Porte:** G · **Modelo:** Fable 5.2; revisão Opus e Sonnet · **Meta:** Jogo 2
 - O dono viu a unidade 1 do dinheiro no visual escuro e disse, em 2026-12-27: "fiquei preocupado com as cores... lembre do mood bord e o que nossa cmo passou". À pergunta "Você confirma a paleta que a sessão de design te mostrou, para eu aplicar no jogo?", respondeu: "Confirmo, aplica".
-- A sessão de design publicou as telas de referência e as medidas em `design/visual-novo/`, na branch do PR 164 (2026-12-28). A aplicação segue esse desenho: de cima para baixo, progresso, pergunta, cena, opções e botão; retorno numa folha branca que sobe de baixo. Os personagens das telas de referência ficam de fora até a A-126. Era a ideia "Visual novo no tocador" (antiga A-125).
+- A sessão de design publicou as telas de referência e as medidas em `design/visual-novo/` (PR 164, na `main` desde 2026-12-28). A aplicação segue esse desenho: de cima para baixo, progresso, pergunta, cena, opções e botão; retorno numa folha branca que sobe de baixo. Os personagens das telas de referência ficam de fora até a A-126. Era a ideia "Visual novo no tocador" (antiga A-125).
 - **Paleta:** uma cor cheia de fundo por momento: trilha lilás `#e4dbff`; pergunta amarelo `#ffd84a`, com a área da cena em laranja `#ef6a3a`; tela de mapa azul `#43b0f1`, mar `#23527b`, terra `#a8e06a`; fim e comemoração rosa `#f9abcb`. Texto e botão principal `#231b33`; opções em branco; destaque `#fedd2c`; certo `#1c7c4a`; errado `#b3261e`. Letra grande e pesada, cantos de 20 px, sem contorno preto.
 - [ ] Tocador (`atlas/lab/unidade/`), trilha (`atlas/lab/trilha/`) e lista do laboratório no visual novo, em todas as unidades. Nenhum texto, fato, ordem de tela ou regra de jogo muda.
 - [ ] **Contraste medido e listado no relato:** todo texto com pelo menos 4,5 para 1 contra o fundo em que aparece (3 para 1 em texto grande, ícone e borda de controle). Onde a paleta não alcançar, ajusta-se o tom e o relato diz qual cor mudou.
@@ -82,6 +82,22 @@ _(máximo de 3 itens)_
 - [ ] Sem fonte baixada, sem dependência nova, sem imagem nova.
 - [ ] Sem rolagem em 375 × 812 e em 1280 × 800 na unidade do dinheiro inteira e numa lição do petróleo; console sem erros; `validar-unidade.mjs` e `check-data` passam; versão do laboratório trocada.
 - Só mexe em `atlas/lab/`. Nada em `design/`, `personagens/` nem no globo.
+
+### A-126 · Tocador: os cinco personagens novos nas telas do jogo
+- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus e Sonnet · **Meta:** Jogo 2
+- **Depende de:** A-127 (mexe nos mesmos arquivos do tocador).
+- Estava bloqueada pelo PR 164. Em 2026-12-28 a sessão de design relatou que o dono escreveu no chat dela "aprova o 164 e desenha as primeiras telas do app"; o PR aparece no GitHub mesclado pela conta dele (commit `31e6614`), só com `personagens/` e `design/visual-novo/`. Os nomes já estavam fechados: Bia (capivara), Cara (cachorra), Tuca (tucano), Piter (gato) e Uni (unicórnio).
+- O lugar de cada um segue `design/visual-novo/LEIAME.md`: Bia na trilha e na folha de retorno, Tuca na cena da pergunta, Cara nas telas de mapa, Uni no fim da parte, Piter na dica.
+- [ ] A arte vem de `personagens/` sem ser redesenhada: uma imagem leve de cada personagem de frente, copiada para dentro de `atlas/lab/`, em PNG e não em SVG (no Samsung Internet do dono o SVG sai com a cor errada). O tamanho de cada arquivo fica listado no relato. `personagens/` e `design/` não mudam.
+- [ ] Na unidade 1 do dinheiro, as quatro partes mostram os personagens nos lugares do desenho, e a unidade deixa de ser "sem guia". Quem fala numa tela é quem aparece nela.
+- [ ] Na trilha, a Bia aparece como na tela 1 do desenho.
+- [ ] Em tela baixa (360 × 640), o personagem da cena sai para o texto caber, como o desenho prevê.
+- [ ] Piter só entra se o tocador já tiver a dica; se não tiver, fica listado como "não feito", sem criar função nova.
+- [ ] Expressões (acertou, errou, pensando) não existem na arte: cada um tem uma só. Nada de expressão desenhada por conta própria.
+- [ ] As unidades do petróleo continuam abrindo sem erro. O que fazer com o Rumo e a Lia nelas (o desenho e o nome nos textos) fica listado para o dono, sem mudar texto de lição.
+- [ ] Cada imagem tem texto alternativo ou fica marcada como decorativa; nada de informação só no desenho.
+- [ ] Sem rolagem em 375 × 812 e em 1280 × 800 na unidade do dinheiro inteira; console sem erros; `validar-unidade.mjs` e `check-data` passam; versão do laboratório trocada.
+- Só mexe em `atlas/lab/`.
 
 ### A-130 · Laboratório: catálogo do que está aprovado, em avaliação e aposentado
 - **Porte:** M · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
@@ -147,10 +163,7 @@ _(máximo de 3 itens)_
 
 ## Bloqueadas
 
-### A-126 · Tocador: os cinco personagens novos no lugar do Rumo e da Lia
-- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus 5.5 · **Meta:** Jogo 2
-- **Bloqueada:** espera o dono mesclar o PR 164 (a arte dos cinco). Os nomes já estão fechados: Bia, Cara, Tuca, Piter (o gato) e Uni.
-- O que seria: a arte de `personagens/` preparada para o tocador (tamanhos leves, expressões), Bia e Tuca nas falas, Piter no botão de dica, Uni no fim do módulo. A arte antiga sai das unidades.
+_Nada bloqueado._
 
 ## Com o Codex
 
@@ -162,7 +175,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 **Direcional novo avisado ao Codex em 2026-12-27** (caixa, P-0054): Rumo e Lia antigos saem, o visual escuro sai, a primeira jornada é a do dinheiro. A arte da C-52 fica publicada, mas não será ligada no jogo. As C-53 e C-54 (PR 147) foram escritas para os personagens antigos e precisam ser revistas antes de entrar na fila dele.
 
-**Roupas de época para os personagens** (2026-12-28). Pedido do dono em 2026-12-28, no chat: "ja vai organizando em formato de app, montar as primeira telas, bota pra F ai... roda em loop, vai gerando telas, animacoes... quero animacoes que estejam com nosso desgin, mas que sejam mais sofisticadas, podemos passar dps tarefas para o codex gerar os personagens com roupinhas tematicas, quando realizamos referencias historicas". Vira a tarefa C-55, de imagem: os cinco personagens com roupa do lugar e da época das lições (para a unidade 1 do dinheiro: Mesopotâmia, Lídia, Atenas, Brasil colônia e Alemanha de 1923). Ela será escrita em `codex/` quando o PR 164 estiver na `main`, porque a arte dos cinco é a base do desenho.
+**Roupas de época para os personagens** (2026-12-28). Pedido do dono em 2026-12-28, no chat: "ja vai organizando em formato de app, montar as primeira telas, bota pra F ai... roda em loop, vai gerando telas, animacoes... quero animacoes que estejam com nosso desgin, mas que sejam mais sofisticadas, podemos passar dps tarefas para o codex gerar os personagens com roupinhas tematicas, quando realizamos referencias historicas". Vira a tarefa C-55, de imagem: os cinco personagens com roupa do lugar e da época das lições (para a unidade 1 do dinheiro: Mesopotâmia, Lídia, Atenas, Brasil colônia e Alemanha de 1923). O PR 164 entrou na `main` em 2026-12-28, então a arte dos cinco já pode servir de base; falta a orquestradora escrever a tarefa em `codex/`.
 
 - C-01 · Auditoria dos dados políticos — `codex/C-01-auditoria-politica.md` — feita pelo Claude, PR 18 mesclado em 2026-11-30
 - C-02 · Sistema de governo e calendário eleitoral — `codex/C-02-governo-e-eleicoes.md` — feita pelo Claude, PR 19 mesclado em 2026-11-30
