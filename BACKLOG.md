@@ -85,9 +85,11 @@ _(máximo de 3 itens)_
 - **Porte:** M · **Modelo:** Sonnet; revisão Opus · **Meta:** Jogo 2
 - **Depende de:** A-127 (as duas mexem na página inicial do laboratório).
 - Pedido do dono em 2026-12-28, no chat: "a parte de lab já tá muito pouluida, devemos sempre ter uma catolagação ali do que foi jogado fora, do que n vamis usar mais, animações que vamos avaliar, unidades que são aprovadas, unidades que n servem mais... sla algo desse tipo, pq a gente vai catologando as animaçies e telas que vao compor o roteiro é claro".
+- Para que serve, nas palavras dele, na mesma conversa: "pra facilitar meu fluxo de aprovacao e feedback do que foi desenvokvido". Por isso a página abre no que espera a avaliação dele.
 - Hoje a página do laboratório é uma lista corrida de 27 endereços (unidades, amostras antigas, protótipos de animação, cores), sem dizer o que vale. Esta tarefa troca a lista por um catálogo.
 - [ ] Um arquivo `atlas/lab/catalogo.json` com uma linha por coisa do laboratório: unidade, parte, cena animada, protótipo ou tela. Cada linha tem o tipo, o nome, o endereço, a **situação** e de onde ela veio (a frase do dono, com a data, ou "sem avaliação").
 - [ ] **Situações:** "aprovado", "em avaliação", "sem avaliação" e "aposentado" (não será mais usado). Só a palavra do dono no chat muda uma situação; a carga inicial sai do `BACKLOG.md` e do `HISTORICO.md`, e o que não tiver frase dele entra como "sem avaliação". Nada é adivinhado.
+- [ ] **O que é novo aparece primeiro:** cada entrega mesclada entra no topo, em "Para você avaliar", com a data, uma linha do que mudou e o endereço para abrir; sai de lá quando ele marcar.
 - [ ] A página do laboratório passa a ler o catálogo: primeiro o que está em avaliação, depois o aprovado, depois o que ainda não foi avaliado; o aposentado fica recolhido no fim. Filtro por tipo (unidades, animações, telas).
 - [ ] **Galeria de animações:** cada cena em canvas do tocador aparece sozinha, com o nome, a unidade em que é usada e os dois estados (antes e depois da resposta), para o dono avaliar uma por uma sem jogar a lição inteira.
 - [ ] **Retorno pelo catálogo:** em cada linha, o dono marca "aprovo", "não serve" ou "ver depois" e escreve uma nota; a marcação fica no aparelho e o botão "Copiar retorno" monta o texto para ele colar no chat. A orquestradora grava no catálogo o que ele mandar.
