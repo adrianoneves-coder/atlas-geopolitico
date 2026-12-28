@@ -67,23 +67,7 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-124 · Jornada do dinheiro, unidade 1: "O que é dinheiro?" (roteiro jogável)
-- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus 5.5 e Sonnet 5.5 · **Meta:** Jogo 2
-- O dono mandou começar em 2026-12-27, no chat: "Começa a A-124".
-- A lição 1 segue a sequência que a sessão de design desenhou e mostrou a ele (última compra; o que já foi dinheiro; por que sal e papel serviram; a nota que ninguém aceita; a Lídia no mapa; ordenar do grão ao número na tela), para o jogo e as telas novas contarem a mesma história.
-- Primeira unidade do direcional novo (2026-12-27). Serve para o dono avaliar o conteúdo jogando, antes de qualquer tela ou arte nova. O material de partida está nas notas de leitura dos dois livros (fora do repositório) e na análise que o dono recebeu em 2026-12-27.
-- Pergunta grande: por que um pedaço de papel vale alguma coisa? Três lições: (1) o que pode ser dinheiro; (2) do grão ao número na tela; (3) dinheiro de menos e dinheiro de mais. Fecha com "E no Brasil?".
-- [ ] Unidade nova em `atlas/lab/unidade/unidades/`, no formato do `LEIAME.md`, jogável no tocador de hoje, com entrada na lista de lições do laboratório. A tela da trilha do petróleo não muda.
-- [ ] **Começa do básico:** as duas primeiras perguntas de cada lição são do tipo que qualquer pessoa arrisca sem ter estudado (exemplo: "qual destas coisas já foi dinheiro?").
-- [ ] **Resposta curta:** toda opção cabe em uma linha em 375 px. Nenhuma conta para quem joga.
-- [ ] **Fatos com fonte e ano à vista.** Nenhum número entra só por estar no livro: cada um é conferido em fonte pública, aberta e lida na execução. O dado do Brasil de hoje vem do Banco Central.
-- [ ] **Fontes misturadas:** além do *Crash*, pelo menos duas outras fontes; nenhuma responde por mais da metade dos fatos em tela.
-- [ ] Os trechos que os leitores marcaram como erro do livro não entram (lista nos "Cuidados" das notas).
-- [ ] O palpite errado é da Tuca (o tucano); quem explica é a Bia (a capivara). Sem arte de personagem nesta entrega: as falas saem sem figura, e a cena final fica para depois da A-126.
-- [ ] Cada tela tem recurso visual próprio (mapa, ordem, gráfico ou vinheta). Desenho genérico reaproveitado não vale. Sem foto nova e sem imagem gerada.
-- [ ] O formato da tela de ordenar com cena não é tratado como padrão: entra só onde o conteúdo pedir.
-- [ ] Sem rolagem em 375 × 812 e em 1280 × 800; console sem erros; `validar-unidade.mjs` passa na unidade nova e nas outras; `check-data` passa; versão do laboratório trocada.
-- Só mexe em `atlas/lab/`.
+_(nenhum item)_
 
 ## Bloqueadas
 
@@ -146,6 +130,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 ## Ideias
 
 - **Visual novo no tocador** (era a A-125; o número não é reutilizado). O dono escolheu em 2026-12-27 que a proposta de cores e telas fica com a sessão de design. Quando ele aprovar a paleta e as telas dela: aplicar no tocador e na trilha, com contraste e daltonismo conferidos. Recado da sessão de design em 2026-12-28, que a orquestradora não ouviu do dono direto: à pergunta "Sigo com o visual das quatro telas que te mandei?", ele teria respondido "Seguir com esse visual"; as oito telas da lição 1 ele ainda não comentou. A paleta e as telas estão com ela, ainda fora do GitHub; nada foi montado no tocador.
+- **Tocador: folha "Fonte" para página sem data** (2026-12-27, da A-124). O rótulo fixo "ano do dado" fica estranho com "consultado em 2026" e "obra do séc. II d.C."; pensar num rótulo próprio para data de consulta.
 - **Jornada do dinheiro: unidade 1 com o visual e os personagens novos** (2026-12-27). Depois de o dono avaliar o conteúdo (A-124), escolher a paleta (sessão de design) e de os personagens entrarem no tocador (A-126): cena final com a Bia e a Tuca, Uni no fim do módulo, telas no visual claro.
 - **Jornada do dinheiro: unidades 2 a 7** (2026-12-27). Preço; inflação e congelamento; bancos e juros; bolsa e bolhas; 1929 e 2008; dólar e câmbio. A unidade 7 é a que os dois livros cobrem pior e pede outra fonte. Uma por vez, depois de o dono aprovar a anterior.
 - **Jornada do dinheiro: duas unidades a mais** (2026-12-27, ideias da sessão de design "Padronizar pés dos personagens", recebidas por recado). "Quando um país não paga a dívida" (Grécia, Argentina, Brasil nos anos 1980) e "Dinheiro como arma" (sanções à Rússia), como ponte mais direta para a geopolítica. O dono decide se entram e onde.

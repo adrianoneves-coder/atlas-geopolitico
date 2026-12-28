@@ -5,6 +5,29 @@ O formato é o do backlog, porque `tools/painel.mjs` lê os dois.
 
 ## Feito
 
+### A-124 · Jornada do dinheiro, unidade 1: "O que é dinheiro?" (roteiro jogável)
+- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus e Sonnet · **Meta:** Jogo 2
+- **Feito por:** Fable 5.2 (`dev-m` com o modelo trocado); revisão Opus (`revisor`), quatro defeitos médios e onze baixos; revisão Sonnet (`revisor` com o modelo trocado), cinco altos, onze médios e seis baixos; todos corrigidos pelo implementador na mesma branch, menos a cena repetida entre a abertura e uma tela da mesma parte, que ficou para o dono decidir; segunda rodada do Sonnet com seis achados baixos, corrigidos pela orquestradora (Fable 5.2), e um alto que não procedia (o ano do artigo do FMI: a página citada traz "Published: July 15, 2018", conferido de novo); conferência no navegador pela orquestradora em 375 × 812 e 1280 × 800, antes e depois das correções. Os seis ajustes finais da orquestradora não passaram por outro modelo: são cinco textos e uma regra a mais no validador. PR 167 mesclado em 2026-12-27 (só mexe em `atlas/lab/`).
+- O dono mandou começar em 2026-12-27, no chat: "Começa a A-124".
+- **O que faz:** o laboratório ganha a unidade `dinheiro-u1`, com a pergunta "Por que um pedaço de papel vale alguma coisa?", em quatro partes e 23 telas. Lição 1, o que pode ser dinheiro (última compra, tabaco, a nota que ninguém aceita, a Lídia no mapa, ordenar grão, moeda, nota e Pix). Lição 2, do grão ao número na tela (cevada na Mesopotâmia, tablete, pesos com o nome do rei, o selo da moeda, 4 de cada 100 libras em nota ou moeda, confiança). Lição 3, dinheiro de menos e dinheiro de mais (dívida em Atenas e Sólon, os bilhetes do Banco do Brasil em 1810, a Alemanha de 1923). "E no Brasil?" (mercadorias da colônia, gráfico das notas em circulação de 1994 a 2025, a cédula de R$ 200, o Pix, as cinco trocas de moeda).
+- [x] Unidade nova em `atlas/lab/unidade/unidades/dinheiro-u1.json`, jogável no tocador de hoje, com quatro entradas na lista do laboratório. Na tela da trilha do petróleo só mudou a versão.
+- [x] **Começa do básico:** cada parte abre com perguntas de arriscar (a primeira da lição 1 é sobre a pessoa e não tem resposta errada).
+- [x] **Resposta curta:** opções com até 25 caracteres, uma linha em 375 px; nenhuma conta.
+- [x] **Fatos com fonte e ano:** 29 fatos novos, cada um lido em fonte pública na execução, com endereço, data da leitura e o trecho que sustenta a tela. O gráfico do Brasil (32 anos) bate com os dados abertos do Banco Central, conferido pela orquestradora e pelas duas revisões. Página sem data aparece como "consultado em 2026".
+- [x] **Fontes misturadas:** Banco Central do Brasil (9), British Museum (5), Plutarco (4), FMI (3), Bundesbank (3), BCE (2), Banco da Inglaterra, Encyclopedia Virginia e a expedição de Sardis. Os livros deram o roteiro; nenhum número veio deles.
+- [x] Nada dos "Cuidados" das notas entrou.
+- [x] O palpite errado é da Tuca e quem explica é a Bia, só pelo nome ("o tucano Tuca", "a capivara Bia" na primeira vez de cada parte). O Rumo não aparece nesta unidade: campo novo `sem_guia`, que só ela usa.
+- [x] Cada tela tem recurso próprio: 18 cenas em canvas (17 novas), quatro mapas e um gráfico de linha. Sem foto nova e sem imagem gerada.
+- [x] A tela de ordenar com cena aparece uma vez.
+- [x] Sem rolagem em 375 × 812 e em 1280 × 800, console sem erros; `validar-unidade.mjs` nas 9 unidades, `check-data` e os testes passam; versão `2026-12-28a`; verificação automática verde.
+- No tocador, além da unidade: palpite com `"livre": true` (sem resposta certa, fora do placar e da revisão), paradas novas do `caminho` (`grao`, `moeda`, `nota`, `tela`) e `sem_gota`.
+- Ficou de fora por falta de fonte aberta: sal como dinheiro e a origem de "salário" (estava na sequência da sessão de design); tabaco "desde 1607 por duzentos anos"; R$ 218 bilhões em circulação no fim de 2018 (a soma dos dados abertos do Banco Central dá R$ 264,96 bilhões); "faltou moeda em Atenas".
+- Para o dono decidir: (1) Tuca e Bia só pelo nome, então a unidade fica sem personagem desenhado até a A-126; (2) as quatro aberturas repetem a cena de uma tela da mesma parte; (3) a folha "Fonte" escreve "ano do dado: consultado em 2026" e "obra do séc. II d.C."; (4) a última forma do dinheiro ficou "Pix".
+- Em aberto: em 375 × 667 (menor que o critério) a tela do Pix rola 2 px antes da resposta; duas descobertas vão um passo além da fonte ("o que as pessoas aceitam não muda de um dia para o outro" e "papel circulando no lugar da moeda que faltava"); segundo o revisor, uma versão anterior do texto do FMI saiu na revista em 2012, com redação um pouco diferente.
+- Não testado: celular de verdade e Samsung Internet; leitor de tela, teclado e movimento reduzido na prática; ritmo das animações a olho; os PDFs (British Museum, Bundesbank, Banco Central) foram lidos só na implementação.
+- **Como testar:** abrir `lab/unidade/?u=dinheiro-u1&parte=l1` no celular e jogar as quatro partes (as outras estão na lista do laboratório).
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/167
+
 ### A-123 · Direcional do jogo no repositório
 - **Porte:** P · **Modelo:** Fable 5.2 · **Meta:** Jogo 2
 - **Feito por:** Fable 5.2 (orquestradora). Sem revisão por outro modelo: são só textos, sem código.
