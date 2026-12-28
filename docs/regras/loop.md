@@ -33,13 +33,14 @@ Quem implementa e quem revisa depende do porte anotado no item do backlog:
 |---|---|---|---|
 | P | Mudança localizada, critérios objetivos | Sonnet 5.5 (`dev-p`) | Opus 5.5 (`revisor`, no modelo dele) |
 | M | Funcionalidade com várias partes de interface | Opus 5.5 (`dev-m`) | Sonnet 5.5 (`revisor`, com o modelo trocado) |
-| G | Dados de fonte nova, várias áreas ou decisão de arquitetura | Fable 5.2 (`dev-m`, com o modelo trocado) | Opus 5.5 (`revisor`, no modelo dele) e Sonnet 5.5 (`revisor`, com o modelo trocado) |
+| G | Dados de fonte nova, várias áreas ou decisão de arquitetura | Fable 5.2 (`dev-m`, com o modelo trocado) ou Opus 5.6 (`dev-m`), conforme o item do backlog | Os outros dois modelos: Opus e Sonnet quando o Fable implementa; Fable e Sonnet quando o Opus implementa (`revisor`, com o modelo trocado quando preciso) |
 | — | Só localizar código ou levantar fontes | Haiku 5.5 | — |
 
 - Divisão decidida pelo dono em 2026-12-02 e ajustada em 2026-12-06: o Fable faz as tarefas grandes (G), o Opus as funcionalidades (M), o Sonnet só os ajustes pequenos (P) e o Codex as imagens, o desenho, a animação e a pesquisa de dados e fontes novas. O Codex não faz revisão de código (decisão do dono em 2026-12-23). Se o Fable estiver sem limite, a tarefa G espera ou o dono decide quem faz.
+- Ajuste do dono em 2026-12-28, no chat: "passae algumas tarefas tipo g para o opus 5.6 tbm, n trate ele apenas como um revisor". Parte das tarefas G passa a ser implementada pelo Opus 5.6; a orquestradora anota o modelo em cada item ao montar a fila, dividindo mais ou menos meio a meio as G de código e interface. Roteiro e perguntas de lição continuam com o Fable (decisão de 2026-12-21). Quem implementa nunca revisa a própria tarefa.
 - Pesquisa de dado novo (país por país, fonte que o Atlas ainda não usa) vira tarefa `C-xx` do Codex; a integração na interface é um item `A-xx` com "Depende de C-NN".
 - O `revisor` roda em Opus por padrão, o que serve aos portes P (Sonnet implementa) e G (Fable implementa). No porte M ele é chamado com o modelo trocado para Sonnet, porque quem implementou foi o Opus e a revisão tem de ser de outro modelo.
-- No porte G, o `dev-m` é chamado com o modelo trocado para Fable 5.2.
+- No porte G, o `dev-m` é chamado com o modelo trocado para Fable 5.2 quando o item diz Fable, e no modelo dele quando o item diz Opus. Se o Opus implementa, as duas revisões são do `revisor` com o modelo trocado para Fable e para Sonnet.
 - Os agentes ficam em `.claude/agents/`. Se um deles não estiver disponível na sessão, usar a ferramenta de agentes com o modelo da tabela e o mesmo pedido.
 - O pedido para quem implementa leva: o texto do item, os critérios de aceite, os arquivos envolvidos e as convenções do `CLAUDE.md`. Quem implementa não faz commit, não troca de branch e não mexe no `BACKLOG.md`.
 - Quem revisa recebe o diff e os critérios, não a conclusão de quem implementou.
