@@ -128,6 +128,21 @@ _(máximo de 3 itens)_
 - [ ] Sem rolagem em 375 × 812 e em 1280 × 800; console sem erros; `validar-unidade.mjs` e `check-data` passam; versão do laboratório trocada.
 - Só mexe em `atlas/lab/`. Imagem gerada continua fora: arte de personagem é com o Codex.
 
+### A-131 · Jornada do dinheiro, unidade 2: "Quem decide o preço?"
+- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus e Sonnet · **Meta:** Jogo 2
+- **Depende de:** A-127 (as cenas novas já nascem na paleta nova).
+- Ordem do dono em 2026-12-28, no chat: "vai rodando em loop ai, gerando unidades, novas cores etc... quando chegar em um objetivo interessante avancamos, tome a decisao de quando vamos parar ou se uma das sessoes princiapis cai e vc n consegui avancar mais". Com isso, a unidade 2 não espera a avaliação da unidade 1; o retorno dele sobre a 1 entra como correção quando chegar.
+- Segunda unidade do fio do direcional: o preço é um recado sobre o que falta e o que sobra. Material de partida nas notas de leitura (fora do repositório).
+- [ ] Unidade nova em `atlas/lab/unidade/unidades/`, no mesmo formato e com as mesmas regras da unidade 1 (A-124): começa do básico, opção de até 25 letras, nenhuma conta, contexto antes da pergunta, palavra difícil explicada na primeira vez.
+- [ ] Três lições e "E no Brasil?", cada parte com cinco ou seis telas, com entrada na lista do laboratório.
+- [ ] **Fatos com fonte e ano:** cada número conferido em fonte pública lida na execução, com o trecho registrado; preço do Brasil de hoje vem de órgão público (IBGE, ANP, Banco Central ou Conab). Tese de autor não entra como fato; onde houver disputa entre economistas, a tela diz que há.
+- [ ] **Fontes misturadas:** nenhuma responde por mais da metade dos fatos em tela; os livros dão o roteiro, não os números.
+- [ ] Tuca chuta e Bia explica, só pelo nome; unidade com `sem_guia`.
+- [ ] Cada tela com recurso visual próprio, na paleta nova; nenhuma cena da unidade 1 reaproveitada como desenho genérico. Sem foto nova e sem imagem gerada.
+- [ ] A última tela liga com a unidade 3 (por que tudo sobe), sem prometer número de unidade.
+- [ ] Sem rolagem em 375 × 812 e em 1280 × 800; console sem erros; `validar-unidade.mjs` e `check-data` passam; versão do laboratório trocada.
+- Só mexe em `atlas/lab/`.
+
 ## Bloqueadas
 
 ### A-126 · Tocador: os cinco personagens novos no lugar do Rumo e da Lia
@@ -192,7 +207,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 - **Tocador: folha "Fonte" para página sem data** (2026-12-27, da A-124). O rótulo fixo "ano do dado" fica estranho com "consultado em 2026" e "obra do séc. II d.C."; pensar num rótulo próprio para data de consulta.
 - **Jornada do dinheiro: unidade 1 com o visual e os personagens novos** (2026-12-27). Depois de o dono avaliar o conteúdo (A-124), escolher a paleta (sessão de design) e de os personagens entrarem no tocador (A-126): cena final com a Bia e a Tuca, Uni no fim do módulo, telas no visual claro.
-- **Jornada do dinheiro: unidades 2 a 7** (2026-12-27). Preço; inflação e congelamento; bancos e juros; bolsa e bolhas; 1929 e 2008; dólar e câmbio. A unidade 7 é a que os dois livros cobrem pior e pede outra fonte. Uma por vez, depois de o dono aprovar a anterior.
+- **Jornada do dinheiro: unidades 3 a 7** (2026-12-27; a unidade 2 virou a A-131 em 2026-12-28). Preço; inflação e congelamento; bancos e juros; bolsa e bolhas; 1929 e 2008; dólar e câmbio. A unidade 7 é a que os dois livros cobrem pior e pede outra fonte. Uma por vez, depois de o dono aprovar a anterior.
 - **Jornada do dinheiro: duas unidades a mais** (2026-12-27, ideias da sessão de design "Padronizar pés dos personagens", recebidas por recado). "Quando um país não paga a dívida" (Grécia, Argentina, Brasil nos anos 1980) e "Dinheiro como arma" (sanções à Rússia), como ponte mais direta para a geopolítica. O dono decide se entram e onde.
 - **Jornada do dinheiro: outros livros** (2026-12-27). Sugestões da orquestradora para completar as fontes, nenhuma na pasta de livros: *Sapiens* (capítulo do dinheiro), *A Ascensão do Dinheiro* (Ferguson), *Saga Brasileira* (Miriam Leitão), *Economia: Modo de Usar* (Ha-Joon Chang), *O Economista Clandestino* (Harford), *Introdução à Economia* (Mankiw). O dono decide quais consegue.
 - **Central de Projetos: etapas do produto pelo direcional novo** (2026-12-27). `tools/painel-etapas.json` ainda descreve as etapas antigas; mudar com o dono.
