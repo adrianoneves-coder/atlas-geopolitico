@@ -22,7 +22,7 @@ Protótipo estático: sem backend, sem build, sem framework, sem dependências i
 | `atlas/vendor/` | Bibliotecas, contorno dos países e imagem de fundo (cópias locais, versões no `LEIAME.md`). |
 | `BACKLOG.md` | Meta atual, fila e ideias. O que já foi entregue vai para o `HISTORICO.md`. |
 | `docs/regras/` | Regras detalhadas, lidas só quando a tarefa pede (tabela abaixo). |
-| `docs/direcional.md` | Direcional do jogo: para quem é, o que ensina e em que ordem, visual e personagens. |
+| `docs/direcional.md`, `docs/jornada-dinheiro.md` | Direcional do jogo (para quem é, o que ensina e em que ordem, visual e personagens) e o material de partida da jornada do dinheiro. |
 | `AGENTS.md`, `codex/`, `escritorio/` | Regras e tarefas do Codex, e a caixa de pedidos entre os agentes. |
 
 ## Leia antes de

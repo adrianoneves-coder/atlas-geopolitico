@@ -17,7 +17,7 @@ Quem quer entender o cenário mundial sem ler jornal todo dia nem artigo difíci
 
 ### Jornada do dinheiro: ponto de partida
 
-Sete unidades, da mais simples à mais difícil. O dono aceitou esta ordem como ponto de partida em 2026-12-27 ("Serve, segue"); ela pode mudar conforme as unidades forem escritas.
+Sete unidades, da mais simples à mais difícil. O dono aceitou esta ordem como ponto de partida em 2026-12-27 ("Serve, segue"); ela pode mudar conforme as unidades forem escritas. O material de partida está em `docs/jornada-dinheiro.md`.
 
 1. O que é dinheiro?
 2. Quem decide o preço?
@@ -49,7 +49,7 @@ O que tirar da referência, que é o Duolingo:
 
 - O visual escuro de hoje foi avaliado como pouco atrativo e pesado.
 - A direção nova: fundo claro, cores vivas e chapadas, formas arredondadas, letra grande e personagens simples. O mapa-múndi continua sendo a marca do aplicativo.
-- **A paleta ainda não está definida.** Sai de uma proposta que o dono aprova. As cores dos personagens estão no `LEIAME.md` da pasta `personagens/`.
+- **A paleta ainda não está definida.** Sai de uma proposta que o dono aprova. Cores e telas novas são montadas por uma sessão só, a de design; as outras não mexem nisso (decisão do dono em 2026-12-27). As cores dos personagens estão no `LEIAME.md` da pasta `personagens/`.
 - Toda cor nova passa por conferência de contraste e de daltonismo antes de entrar.
 
 ## Personagens
@@ -60,8 +60,8 @@ Cinco, de um mesmo universo, com desenho simples: cor chapada, sem contorno pret
 |---|---|---|
 | Bia | capivara | A principal. Fala muito e ensina tudo. |
 | Cara | cachorra caramelo | Sabe de tudo. É irmã de criação da Bia. |
-| Erre (ou Tuca) | tucano | Não sabe nada e aprende junto com quem joga. Dá o palpite errado que quase todo mundo daria. |
-| Piter | gato (a confirmar) | Melhor amigo de quem joga. Dá dica quando a pessoa pede. |
+| Tuca | tucano | Não sabe nada e aprende junto com quem joga. Dá o palpite errado que quase todo mundo daria. |
+| Piter | gato | Melhor amigo de quem joga. Dá dica quando a pessoa pede. |
 | Uni | unicórnio | Aparece no fim do módulo para dar os parabéns. |
 
 Rumo (o tucano antigo) e Lia (a capivara antiga) saem: o desenho deles foi avaliado como complexo demais e pouco amigável. A arte antiga em `atlas/lab/unidade/arte/` continua no tocador até a troca; não se gera arte nova com ela.
@@ -74,7 +74,5 @@ Rumo (o tucano antigo) e Lia (a capivara antiga) saem: o desenho deles foi avali
 
 ## Em aberto, com o dono
 
-- O nome do tucano: Erre ou Tuca.
-- Qual dos cinco é o Piter.
 - A paleta do aplicativo.
 - Se a trilha do petróleo fica publicada enquanto a do dinheiro é montada.
