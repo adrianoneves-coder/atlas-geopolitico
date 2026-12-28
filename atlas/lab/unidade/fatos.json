@@ -1862,6 +1862,412 @@
       },
       "obs": "Comunicado da ANP, a agência do petróleo do Brasil, de 30 de junho de 2026. Conta mostrada: 1,7 dividido pelos 3,8 milhões de barris por dia da produção do mesmo ano dá 0,45, quase a metade.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bcb-meios-usados-2024",
+      "frase": "Em 2024, de cada 100 brasileiros ouvidos pelo Banco Central, 76 disseram que usam o Pix para pagar contas e compras, 69 o cartão de débito e 69 o dinheiro vivo. Cada pessoa podia citar mais de um meio.",
+      "valor": 76.4,
+      "unidade": "% dos entrevistados que usam o Pix",
+      "ano": "2024",
+      "fonte": {
+        "nome": "Banco Central — O brasileiro e sua relação com o dinheiro, 2024",
+        "url": "https://www.bcb.gov.br/content/cedulasemoedas/pesquisabrasileirodinheiro/Apresentacao_brasileiro_relacao_dinheiro_2024.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Pesquisa do Banco Central do Brasil com 1.000 pessoas, de 28 de maio a 1º de julho de 2024, nas capitais e em cidades com mais de 100 mil habitantes; margem de erro de 3,1 pontos. Na pesquisa: Pix 76,4%, cartão de débito 69,1% e dinheiro 68,9%; a frase arredonda.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bcb-pix-mais-frequente-2024",
+      "frase": "Em 2024, o Pix era o meio de pagamento usado com mais frequência por 46 de cada 100 brasileiros ouvidos pelo Banco Central. Em 2021 eram 17. No mesmo tempo, o dinheiro vivo caiu de 42 para 22.",
+      "valor": 46.1,
+      "unidade": "% dos entrevistados que usam mais o Pix",
+      "ano": "2024",
+      "fonte": {
+        "nome": "Banco Central — O brasileiro e sua relação com o dinheiro, 2024",
+        "url": "https://www.bcb.gov.br/content/cedulasemoedas/pesquisabrasileirodinheiro/Apresentacao_brasileiro_relacao_dinheiro_2024.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Pesquisa do Banco Central do Brasil com 1.000 pessoas, de 28 de maio a 1º de julho de 2024; margem de erro de 3,1 pontos. Na pesquisa: Pix 46,1% em 2024 e 16,7% em 2021; dinheiro 22,0% em 2024 e 41,7% em 2021; a frase arredonda.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bcb-pix-inicio-2020",
+      "frase": "O Pix entrou em operação plena em 16 de novembro de 2020.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2020",
+      "fonte": {
+        "nome": "Banco Central — Relatório de Gestão do Pix (2020 a 2022)",
+        "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/relatorio_de_gestao_pix/relatorio_gestao_pix_2023.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "O mesmo relatório diz que a operação restrita, para uma parte dos clientes, começou em 3 de novembro de 2020.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-ev-tabaco-virginia",
+      "frase": "Na Virgínia, colônia inglesa na América do Norte, o tabaco fez as vezes de dinheiro: pagava impostos, e o preço de quase tudo era dito em peso de tabaco.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2025",
+      "fonte": {
+        "nome": "Encyclopedia Virginia — Tobacco in Colonial Virginia",
+        "url": "https://encyclopediavirginia.org/entries/tobacco-in-colonial-virginia/",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Verbete de Emily Jones Salmon e John Salmon na enciclopédia da Virginia Humanities, atualizado em 13 de fevereiro de 2025 (o ano mostrado é o da atualização; o texto fala do período colonial). O peso era medido em libras, uma unidade de peso, sem relação com a moeda inglesa. Os recibos de tabaco valeram como moeda legal até a guerra de 1754 a 1763, quando a Virgínia começou a imprimir dinheiro.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-fmi-coisas-dinheiro",
+      "frase": "Muita coisa já serviu de dinheiro: conchas, cevada e grãos de pimenta, além de ouro e prata.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2018",
+      "fonte": {
+        "nome": "FMI — Money: At the Center of Transactions",
+        "url": "https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Money",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Artigo de Ceyda Oner e Irena Asmundson na revista Finance & Development, do Fundo Monetário Internacional, publicado em 15 de julho de 2018, série Back to Basics. A lista da página inclui também minutos de celular, em países em desenvolvimento.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-fmi-vale-porque-aceitam",
+      "frase": "Se todo mundo aceita uma moeda, ela funciona como dinheiro. O dinheiro de hoje não vale pelo material de que é feito: vale porque as pessoas, em conjunto, concordam em dar valor a ele.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2018",
+      "fonte": {
+        "nome": "FMI — Money: At the Center of Transactions",
+        "url": "https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Money",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Artigo de Ceyda Oner e Irena Asmundson na revista Finance & Development, do Fundo Monetário Internacional, publicado em 15 de julho de 2018. A segunda parte do trecho fala do dinheiro que não é mercadoria nem pode ser trocado por uma (em inglês, \"fiat money\").",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-fmi-demais-desgasta",
+      "frase": "Imprimir dinheiro demais pode desgastar a confiança nele e levar à hiperinflação, que é quando os preços sobem sem controle.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2018",
+      "fonte": {
+        "nome": "FMI — Money: At the Center of Transactions",
+        "url": "https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Money",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Artigo de Ceyda Oner e Irena Asmundson na revista Finance & Development, do Fundo Monetário Internacional, publicado em 15 de julho de 2018. A frase da fonte termina com uma condição: \"se as expectativas não forem administradas\". A explicação de hiperinflação entre vírgulas é nossa, para quem não conhece a palavra.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bce-sem-lastro",
+      "frase": "O dinheiro de hoje não está preso a mercadoria nenhuma e não pode ser trocado por ouro. O papel da nota vale pouco, mas ela é aceita porque serve para pagar em toda parte e porque os bancos centrais trabalham para manter estável o valor do dinheiro. É um valor em que as pessoas confiam.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2024",
+      "fonte": {
+        "nome": "Banco Central Europeu — What is money?",
+        "url": "https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/what_is_money.en.html",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Página de explicação do Banco Central Europeu, publicada em 24 de novembro de 2015 e atualizada em 19 de junho de 2024. Fala da zona do euro e das economias modernas em geral. A última frase do trecho fala em curso legal (a lei manda aceitar), o que vale para notas e moedas, não para o saldo no banco.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bce-registro-no-computador",
+      "frase": "O euro também pode existir numa conta de banco, como um registro no computador. O dinheiro criado pelos bancos é a maior parte do dinheiro que as pessoas usam de fato.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2024",
+      "fonte": {
+        "nome": "Banco Central Europeu — What is money?",
+        "url": "https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/what_is_money.en.html",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Página de explicação do Banco Central Europeu, publicada em 24 de novembro de 2015 e atualizada em 19 de junho de 2024.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-boe-96-eletronico",
+      "frase": "Segundo o Banco da Inglaterra, em página consultada em dezembro de 2026, 96% do dinheiro do Reino Unido existe em forma eletrônica, como depósito em banco, e 4% em notas e moedas.",
+      "valor": 4,
+      "unidade": "% do dinheiro do Reino Unido em notas e moedas",
+      "ano": "consultado em 2026",
+      "fonte": {
+        "nome": "Banco da Inglaterra — What is money?",
+        "url": "https://www.bankofengland.co.uk/explainers/what-is-money",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Página de explicação do Banco da Inglaterra, o banco central do Reino Unido. A página não traz data de publicação nem diz de que ano é a conta: por isso a fonte aparece como \"consultado em 2026\".",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bm-lidia-primeiras-moedas",
+      "frase": "As primeiras moedas saíram provavelmente da Lídia, onde hoje é a Turquia, por volta de 650 antes de Cristo. Tinham peso certo e um selo: a cabeça de um leão, que parece ter sido símbolo dos reis.",
+      "valor": null,
+      "unidade": null,
+      "ano": "c. 650 a.C.",
+      "fonte": {
+        "nome": "British Museum, guia 2020",
+        "url": "https://www.britishmuseum.org/sites/default/files/2021-05/Money_Gallery_LPG_2020_Room_68.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Guia em letra grande da sala 68, a Money Gallery (galeria do dinheiro), do British Museum, de Londres, edição de 2020. As moedas eram de eletro, mistura natural de ouro e prata. A legenda de uma das fotos conta como eram feitas: um pedaço de eletro posto sobre um molde e batido com um punção (\"a piece of electrum was placed on a die and hammered with a punch\").",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-kroll-sem-pesar",
+      "frase": "Com a moeda, deixou de ser preciso pesar cada pedaço de metal e testar a pureza: unidades com selo, já pesadas e garantidas, podiam trocar de mãos na hora, só de olhar.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2010",
+      "fonte": {
+        "nome": "Sardis Expedition — J. H. Kroll, The Coins of Sardis (2010)",
+        "url": "https://sardisexpedition.org/en/essays/latw-kroll-coins-of-sardis",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Ensaio de John H. Kroll no livro The Lydians and their World (2010), no site da expedição arqueológica de Sardes, a capital da Lídia. O autor lembra que, segundo o historiador grego Heródoto, os lídios foram os primeiros a cunhar moeda.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bm-tablete-cevada",
+      "frase": "Um tablete de argila da Mesopotâmia, onde hoje é o Iraque, feito entre 2400 e 2200 antes de Cristo, lista compras de terra pagas com cestos de cevada.",
+      "valor": null,
+      "unidade": null,
+      "ano": "c. 2400–2200 a.C.",
+      "fonte": {
+        "nome": "British Museum, guia 2020",
+        "url": "https://www.britishmuseum.org/sites/default/files/2021-05/Money_Gallery_LPG_2020_Room_68.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Guia em letra grande da sala 68, a Money Gallery (galeria do dinheiro), do British Museum, de Londres, edição de 2020. Uma das compras anotadas: o preço do campo em cevada, mais um pagamento adicional em cevada, lã e óleo.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bm-contas-antes-da-moeda",
+      "frase": "No Egito e na Mesopotâmia, sistemas de contas e de pagamento já existiam muito antes das moedas. Os metais preciosos entravam nas contas ao lado de outras mercadorias, em geral pelo peso.",
+      "valor": null,
+      "unidade": null,
+      "ano": "c. 2500–100 a.C.",
+      "fonte": {
+        "nome": "British Museum, guia 2020",
+        "url": "https://www.britishmuseum.org/sites/default/files/2021-05/Money_Gallery_LPG_2020_Room_68.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Guia em letra grande da sala 68, a Money Gallery (galeria do dinheiro), do British Museum, de Londres, edição de 2020. O período é o da vitrine \"Egypt and Mesopotamia 2500–100 BC\". O trecho fala em \"metais preciosos\", sem dizer qual, e em \"geralmente pelo peso\".",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bm-pesos-de-pato",
+      "frase": "Na Mesopotâmia, eram comuns os pesos oficiais em forma de pato dormindo. Alguns traziam gravados o nome do rei e o peso.",
+      "valor": null,
+      "unidade": null,
+      "ano": "c. 2000–500 a.C.",
+      "fonte": {
+        "nome": "British Museum, guia 2020",
+        "url": "https://www.britishmuseum.org/sites/default/files/2021-05/Money_Gallery_LPG_2020_Room_68.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Guia em letra grande da sala 68, a Money Gallery (galeria do dinheiro), do British Museum, de Londres, edição de 2020.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-plutarco-divida-liberdade",
+      "frase": "Em Atenas, antes das leis de Sólon, o povo estava endividado com os ricos. Uns lavravam a terra dos ricos e entregavam a eles um sexto da colheita. Outros davam a própria pessoa como garantia da dívida e podiam ser tomados por quem emprestou: uns viravam escravos ali mesmo, outros eram vendidos para o estrangeiro.",
+      "valor": null,
+      "unidade": null,
+      "ano": "obra do séc. II d.C.",
+      "fonte": {
+        "nome": "Plutarco, Vida de Sólon, cap. 13",
+        "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0063%3Achapter%3D13",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Relato de Plutarco, autor grego da Antiguidade, lido na tradução inglesa de Bernadotte Perrin (1914), na biblioteca digital Perseus, da Universidade Tufts. É a versão de um autor antigo, escrita séculos depois de Sólon, e não um documento da época. O ano mostrado é o da obra: as Vidas foram escritas provavelmente no começo do século II depois de Cristo (verbete Parallel Lives da Wikipédia em inglês, lido em 2026-12-27). O mesmo trecho conta que muitos tiveram de vender os próprios filhos ou ir para o exílio.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-plutarco-solon-remedio",
+      "frase": "A primeira medida pública de Sólon foi uma lei: as dívidas que existiam ficavam canceladas e, dali em diante, ninguém podia emprestar dinheiro com a pessoa do devedor como garantia.",
+      "valor": null,
+      "unidade": null,
+      "ano": "obra do séc. II d.C.",
+      "fonte": {
+        "nome": "Plutarco, Vida de Sólon, cap. 15",
+        "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0063%3Achapter%3D15",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Relato de Plutarco, autor grego da Antiguidade, lido na tradução inglesa de Bernadotte Perrin (1914), na biblioteca digital Perseus, da Universidade Tufts. É a versão de um autor antigo, escrita séculos depois de Sólon, e não um documento da época. O ano mostrado é o da obra: as Vidas foram escritas provavelmente no começo do século II depois de Cristo (verbete Parallel Lives da Wikipédia em inglês, lido em 2026-12-27). Plutarco diz que a maioria dos autores concorda que a medida foi o cancelamento de todas as dívidas.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-plutarco-androtion",
+      "frase": "Alguns autores antigos, e Andrócion é um deles, contam outra versão: os pobres não foram aliviados por um cancelamento das dívidas, e sim por uma redução dos juros e por uma mudança na moeda. Quem devia pagou a mesma quantia, mas em dinheiro de valor menor, e saiu ganhando. Plutarco registra que a maioria dos autores fala em cancelamento de todas as dívidas.",
+      "valor": null,
+      "unidade": null,
+      "ano": "obra do séc. II d.C.",
+      "fonte": {
+        "nome": "Plutarco, Vida de Sólon, cap. 15",
+        "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0063%3Achapter%3D15",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Relato de Plutarco, autor grego da Antiguidade, lido na tradução inglesa de Bernadotte Perrin (1914), na biblioteca digital Perseus, da Universidade Tufts. É a versão de um autor antigo, escrita séculos depois de Sólon, e não um documento da época. O ano mostrado é o da obra: as Vidas foram escritas provavelmente no começo do século II depois de Cristo (verbete Parallel Lives da Wikipédia em inglês, lido em 2026-12-27). Nessa versão, a mina, que valia 73 dracmas, passou a valer 100. O trecho fala em dinheiro de valor menor; não diz que a moeda mudou de tamanho.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bcb-colonia-mercadorias",
+      "frase": "No Brasil colônia, pano de algodão, açúcar, fumo e zimbo (um tipo de concha) foram usados como dinheiro. E continuaram sendo, mesmo depois que as moedas de metal começaram a circular.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2004",
+      "fonte": {
+        "nome": "Banco Central, cartilha 2004",
+        "url": "https://www.bcb.gov.br/content/acessoinformacao/museudocs/pub/Cartilha_Dinheiro_no_Brasil.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Cartilha “Dinheiro no Brasil”, do Museu de Valores do Banco Central do Brasil, 2ª edição, de dezembro de 2004. Antes disso, diz a cartilha, o pau-brasil foi a principal mercadoria de troca entre os nativos e os europeus. O ano mostrado é o da cartilha; o texto fala do período colonial.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bcb-1808-falta-moeda",
+      "frase": "Com a queda na produção de ouro e os gastos para instalar a administração no Rio de Janeiro, as moedas em circulação ficaram insuficientes. Em 1808 foi criado o Banco do Brasil, que em 1810 emitiu os primeiros bilhetes, precursores das cédulas.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1808-1810",
+      "fonte": {
+        "nome": "Banco Central, cartilha 2004",
+        "url": "https://www.bcb.gov.br/content/acessoinformacao/museudocs/pub/Cartilha_Dinheiro_no_Brasil.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Cartilha “Dinheiro no Brasil”, do Museu de Valores do Banco Central do Brasil, 2ª edição, de dezembro de 2004.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bcb-cinco-padroes",
+      "frase": "De 1986 a 1994 o Brasil trocou de moeda cinco vezes: cruzado (1986), cruzado novo (1989), cruzeiro (1990), cruzeiro real (1993) e real (1994). Em três dessas trocas, mil unidades da moeda velha viraram uma da nova. Em 1994, um real valeu 2.750 cruzeiros reais.",
+      "valor": 2750,
+      "unidade": "cruzeiros reais por real, em 1º de julho de 1994",
+      "ano": "1986-1994",
+      "fonte": {
+        "nome": "Banco Central, cartilha 2004",
+        "url": "https://www.bcb.gov.br/content/acessoinformacao/museudocs/pub/Cartilha_Dinheiro_no_Brasil.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Cartilha “Dinheiro no Brasil”, do Museu de Valores do Banco Central do Brasil, 2ª edição, de dezembro de 2004. A cartilha aponta o crescimento da inflação, a partir de 1980, como causa da criação do cruzado, em 1986. A troca de 1990 só mudou o nome: um cruzeiro valia um cruzado novo.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bcb-entesouramento-2020",
+      "frase": "Na pandemia, em 2020, a procura por dinheiro vivo aumentou no Brasil. O Banco Central apontou causas possíveis: saques para formar reserva, menos compras no comércio e auxílios pagos em dinheiro vivo que não voltaram aos bancos na velocidade esperada.",
+      "valor": 277,
+      "unidade": "R$ bilhões de papel-moeda em poder do público, em 17 de julho de 2020",
+      "ano": "2020",
+      "fonte": {
+        "nome": "Banco Central, coletiva R$ 200",
+        "url": "https://www.bcb.gov.br/conteudo/home-ptbr/TextosApresentacoes/CAB_Coletiva_29.7.20.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Apresentação do Banco Central do Brasil na entrevista coletiva de 29 de julho de 2020. O papel-moeda em poder do público (o que o Banco Central emitiu, menos o que está no caixa dos bancos) foi de R$ 216 bilhões em março para R$ 277 bilhões em 17 de julho de 2020. \"Entesouramento\" é guardar dinheiro vivo em vez de gastar ou depositar.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bcb-nota-200",
+      "frase": "Em julho de 2020, o Banco Central anunciou que lançaria naquele ano a cédula de R$ 200: uma ação preventiva, porque a procura por papel-moeda podia continuar crescendo, e um jeito de reduzir custos de logística e distribuição do dinheiro.",
+      "valor": 200,
+      "unidade": "reais (valor da cédula anunciada)",
+      "ano": "2020",
+      "fonte": {
+        "nome": "Banco Central, coletiva R$ 200",
+        "url": "https://www.bcb.gov.br/conteudo/home-ptbr/TextosApresentacoes/CAB_Coletiva_29.7.20.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Apresentação do Banco Central do Brasil na entrevista coletiva de 29 de julho de 2020. Até ali, a maior cédula era a de R$ 100. Nos dados abertos do Banco Central, a cédula de R$ 200 já aparece em circulação no fim de 2020.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bundesbank-postal-1923",
+      "frase": "Na Alemanha, o preço para enviar um cartão-postal foi de 5 centavos de marco, em 1920, a 10 bilhões de marcos, em 1923.",
+      "valor": 10,
+      "unidade": "bilhões de marcos para enviar um cartão-postal, em 1923",
+      "ano": "1920-1923",
+      "fonte": {
+        "nome": "Bundesbank — From the Reichsbank to the Bundesbank (2024)",
+        "url": "https://www.bundesbank.de/resource/blob/927730/25fef541e4458e82d064ac532464646f/mL/von-der-reichsbank-zur-bundesbank-data.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Livro publicado pelo Bundesbank, o banco central da Alemanha, em 2024 (organizadores: Magnus Brechtken e Ingo Loose), na tradução inglesa do próprio banco. O trecho é a legenda de uma foto de cartões-postais (coleção particular). Um pfennig era a centésima parte do marco. \"Billion\", em inglês, é o bilhão do português do Brasil. A legenda diz \"Reichsmark\"; a moeda daqueles anos era o marco de papel.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bundesbank-1923-deficit",
+      "frase": "A hiperinflação alemã (os preços subindo sem controle) começou de fato em janeiro de 1923. O governo assumiu os salários de trabalhadores em greve na região do Ruhr e cobriu o rombo nas contas com dinheiro do Reichsbank, o banco central da época.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1923",
+      "fonte": {
+        "nome": "Bundesbank — From the Reichsbank to the Bundesbank (2024)",
+        "url": "https://www.bundesbank.de/resource/blob/927730/25fef541e4458e82d064ac532464646f/mL/von-der-reichsbank-zur-bundesbank-data.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Livro publicado pelo Bundesbank, o banco central da Alemanha, em 2024 (organizadores: Magnus Brechtken e Ingo Loose), na tradução inglesa do próprio banco. O trecho liga o começo da hiperinflação à ocupação do Ruhr por tropas francesas e belgas.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bundesbank-1923-parou",
+      "frase": "No fim de 1923, o Reichsbank, banco central alemão da época, anunciou que a partir de uma data de novembro deixaria de financiar o governo com títulos do Tesouro, e manteve a data. A hiperinflação (os preços subindo sem controle) acabou em 1923.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1923",
+      "fonte": {
+        "nome": "Bundesbank — From the Reichsbank to the Bundesbank (2024)",
+        "url": "https://www.bundesbank.de/resource/blob/927730/25fef541e4458e82d064ac532464646f/mL/von-der-reichsbank-zur-bundesbank-data.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Livro publicado pelo Bundesbank, o banco central da Alemanha, em 2024 (organizadores: Magnus Brechtken e Ingo Loose), na tradução inglesa do próprio banco. \"Descontar títulos do Tesouro\" era o jeito de o banco central entregar dinheiro novo ao governo. Na estabilização entrou uma moeda nova, o Rentenmark.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bcb-meio-circulante-2025",
+      "frase": "No último dia de 2025 havia R$ 368,6 bilhões em cédulas e moedas em circulação no Brasil. No fim de 1994, ano em que o real nasceu, eram R$ 10,0 bilhões.",
+      "valor": 368.6,
+      "unidade": "R$ bilhões em cédulas e moedas em circulação, em 31 de dezembro de 2025",
+      "ano": "1994-2025",
+      "fonte": {
+        "nome": "Banco Central — dados abertos, Dinheiro em circulação",
+        "url": "https://dadosabertos.bcb.gov.br/dataset/dinheiro-em-circulacao",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "O Banco Central publica, dia a dia, a quantidade e o valor de cada cédula e de cada moeda em circulação. O total é a soma dessas linhas, feita para esta unidade. Os 32 pontos do gráfico (1994 a 2025) saíram da mesma consulta, cada um no último dia do ano com dado. Conta o dinheiro que o Banco Central pôs em circulação, inclusive o que está no caixa dos bancos. Valores em reais de cada ano, sem correção pela inflação.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-plutarco-solon-escolhido",
+      "frase": "No meio da crise das dívidas, Sólon foi escolhido arconte de Atenas e feito mediador e legislador: coube a ele fazer as leis.",
+      "valor": null,
+      "unidade": null,
+      "ano": "obra do séc. II d.C.",
+      "fonte": {
+        "nome": "Plutarco, Vida de Sólon, cap. 14",
+        "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0063%3Achapter%3D14",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Relato de Plutarco, autor grego da Antiguidade, lido na tradução inglesa de Bernadotte Perrin (1914), na biblioteca digital Perseus, da Universidade Tufts. É a versão de um autor antigo, escrita séculos depois de Sólon, e não um documento da época. O ano mostrado é o da obra: as Vidas foram escritas provavelmente no começo do século II depois de Cristo (verbete Parallel Lives da Wikipédia em inglês, lido em 2026-12-27). “Arconte” é a palavra do texto para o cargo que Sólon recebeu.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bm-papel-china",
+      "frase": "O primeiro papel-moeda do mundo apareceu na China da dinastia Tang, que durou de 618 a 907 depois de Cristo.",
+      "valor": null,
+      "unidade": null,
+      "ano": "618–907 d.C.",
+      "fonte": {
+        "nome": "British Museum, guia 2020",
+        "url": "https://www.britishmuseum.org/sites/default/files/2021-05/Money_Gallery_LPG_2020_Room_68.pdf",
+        "lido_em": "2026-12-27"
+      },
+      "obs": "Guia em letra grande da sala 68, a Money Gallery (galeria do dinheiro), do British Museum, de Londres, edição de 2020. O primeiro nome desse papel foi \"moedas voadoras\": era mais prático que carregar moedas pesadas de pouco valor.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
     }
   ]
 }

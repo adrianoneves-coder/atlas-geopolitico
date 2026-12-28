@@ -137,6 +137,8 @@
         // segue como "escolha"
       case 'escolha':
       case 'palpite':
+        // palpite "livre": pergunta sobre a própria pessoa, sem resposta certa ("certa" fica de fora ou é null)
+        if (t.tipo === 'palpite' && t.livre === true) return ehLista(op) && op.length >= 2 && op.length <= 4 && op.every(ehTexto) && t.certa == null;
         return ehLista(op) && op.length >= 2 && op.length <= 4 && op.every(ehTexto) && ehInteiro(t.certa) && t.certa >= 0 && t.certa < op.length;
       case 'ordenar':
         return ehLista(op) && op.length >= 3 && op.length <= 4 && op.every(ehTexto) && ehPermutacao(t.certa, op.length);
@@ -588,7 +590,9 @@
 
   function conferirResposta(t, resp) {
     switch (t.tipo) {
-      case 'escolha': case 'aconteceu': case 'palpite': return resp === t.certa;
+      case 'palpite': if (t.livre === true) return true;   // sem resposta certa: toda resposta vale
+        // segue como "escolha"
+      case 'escolha': case 'aconteceu': return resp === t.certa;
       case 'tocar-no-mapa': return graficoTocavel(t) ? resp === t.grafico.alvo : resp === t.mapa.alvo;
       case 'ordenar': return ehLista(resp) && resp.length === t.certa.length && resp.every((v, i) => v === t.certa[i]);
       case 'conclusao': return ehLista(resp) && resp.length === t.certa.length && resp.every((v, i) => v === t.certa[i]);
@@ -690,6 +694,17 @@
       else if (!/^[a-z0-9-]+$/.test(u.unidade.id)) erro('unidade.id', 'use só letras minúsculas sem acento, números e hífen');
       if (!ehTexto(u.unidade.pergunta)) erro('unidade.pergunta', 'falta');
       if (u.unidade.resposta_esperada != null && !ehTexto(u.unidade.resposta_esperada)) erro('unidade.resposta_esperada', 'tem de ser texto');
+      // "sem_guia": a unidade não mostra o Rumo na tela inicial, na abertura das partes, no aviso de revisão nem no fim
+      if (u.unidade.sem_guia != null && u.unidade.sem_guia !== true) erro('unidade.sem_guia', 'só vale true; para o guia aparecer, tire o campo');
+      if (u.unidade.sem_guia === true) {
+        const todas = [];
+        for (const l of ehLista(u.licoes) ? u.licoes : []) if (ehObjeto(l) && ehLista(l.telas)) todas.push(...l.telas);
+        if (ehObjeto(u.cena)) { if (ehLista(u.cena.telas)) todas.push(...u.cena.telas); for (const a of Object.values(ehObjeto(u.cena.aberturas) ? u.cena.aberturas : {})) if (ehLista(a)) todas.push(...a); }
+        if (todas.some(t => ehObjeto(t) && t.quem != null)) erro('unidade.sem_guia', 'com "sem_guia", nenhuma tela pode ter "quem": a unidade não usa o Rumo nem a Lia');
+        // nem palco com personagem, em tela nenhuma nem nas aberturas: o palco desenharia o Rumo ou a Lia
+        const temPersonagem = v => ehLista(v) ? v.some(temPersonagem) : ehObjeto(v) && Object.entries(v).some(([k, x]) => (k === 'personagens' && ehLista(x) && x.length > 0) || temPersonagem(x));
+        if (temPersonagem(u)) erro('unidade.sem_guia', 'com "sem_guia", nenhum palco pode ter "personagens"');
+      }
     }
 
     const nsCadeia = new Set();
@@ -831,11 +846,16 @@
 
       if (ehLista(t.opcoes) && t.opcoes.length > 4) erro(onde, `${t.opcoes.length} opções (máximo 4)`);
       if (VALEM_PONTO.includes(t.tipo) && !ehTexto(t.se_errar)) erro(onde, 'falta "se_errar"');
+      if (t.livre != null) {
+        if (t.livre !== true) erro(onde, `"livre" é true ou fica de fora (veio ${JSON.stringify(t.livre)})`);
+        else if (t.tipo !== 'palpite') erro(onde, '"livre" (pergunta sem resposta certa) só vale em "palpite"');
+        else if (t.certa != null) erro(onde, 'palpite com "livre" não tem resposta certa: tire "certa" (ou deixe null)');
+      }
       if (TIPOS.includes(t.tipo) && !jogavel(t)) {
         const o = {
           'escolha': '"opcoes" com 2 a 4 textos e "certa" com o índice (começa em 0)',
           'aconteceu': '"quando", "manchete", "opcoes" com 2 a 4 textos e "certa" com o índice (começa em 0)',
-          'palpite': '"opcoes" com 2 a 4 textos e "certa" com o índice da resposta (começa em 0)',
+          'palpite': '"opcoes" com 2 a 4 textos e "certa" com o índice da resposta (começa em 0); com "livre": true, sem "certa"',
           'ordenar': '"opcoes" com 3 ou 4 peças e "certa" com os índices na ordem certa, como [2, 0, 1]',
           'conclusao': `"frase" com uma lacuna "${LACUNA}" por grupo, "opcoes" com um grupo de 2 a 4 peças por lacuna e "certa" com o índice certo de cada grupo`,
           'tocar-no-mapa': '"mapa.alvo" e "mapa.candidatos" (2 a 4 lugares, o alvo entre eles), ou um gráfico de linha "antes" com "alvo" e "candidatos" sem erro',
