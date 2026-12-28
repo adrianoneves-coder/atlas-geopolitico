@@ -7,6 +7,8 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 **Meta atual: Jogo, etapa 2 — o formato do jogo** (decidida em 2026-12-16). A missão modelo foi entregue e o dono rejeitou o formato; o plano para repensar o jogo, que ele aprovou no mesmo dia, está logo abaixo e é o que o loop segue. Como a meta começou: O dono jogou a etapa 1, não gostou do resultado e pediu para ver o formato antes de construir o resto; à pergunta "Começo pela missão modelo?" respondeu "Sim, começa". Uma missão só é refeita com som, lugar marcado no globo, mapinha no cartão e imagem de perto. O dono joga e diz se o formato serve antes de ele ser aplicado às outras. Entram na meta os itens marcados com `**Meta:** Jogo 2`.
 
+**Loop sem esperar o dono, desde 2026-12-28.** Ele disse no chat: "vai rodando em loop ai, gerando unidades, novas cores etc... quando chegar em um objetivo interessante avancamos, tome a decisao de quando vamos parar ou se uma das sessoes princiapis cai e vc n consegui avancar mais". A orquestradora segue a fila de "Prontas" e para quando fechar um marco que valha ele jogar (a unidade 1 no visual novo, dentro das telas de aplicativo, com o catálogo), quando o limite de uso apertar ou quando a tarefa depender de decisão dele. Sobre os modelos, no mesmo dia: "passae algumas tarefas tipo g para o opus 5.6 tbm, n trate ele apenas como um revisor". Por isso parte das tarefas de porte G passa a ser implementada pelo Opus, com revisão do Fable e do Sonnet; roteiro e perguntas de lição continuam com o Fable (decisão de 2026-12-21). A tabela de `docs/regras/loop.md` ainda diz o contrário e muda por PR, com a aprovação dele.
+
 **Direcional novo do jogo, decidido pelo dono em 2026-12-27.** Ele pôs na pasta do projeto uma análise de experiência de uso e de marca, fora do repositório, e disse no chat: "nesse arquivo possui todo nosso direcional e que devemos seguir", "vamos precisar repensar as telas, cores" e "o desing dos personagens mudou e montamos novos personagens". O resumo está em `docs/direcional.md` (PR 166, mesclado em 2026-12-27 com a aprovação dele). O que muda:
 
 - **Conteúdo:** começa do básico, com perguntas que a pessoa consiga responder e respostas curtas. A primeira jornada passa a ser a do dinheiro; o petróleo vira uma jornada mais adiante. Base inicial escolhida por ele: os livros *Crash* (Versignassi) e *Economia Básica* (Sowell), "para tentar gerar trilhas mais básicas e dps ir avançando".
@@ -82,7 +84,7 @@ _(máximo de 3 itens)_
 - Só mexe em `atlas/lab/`. Nada em `design/`, `personagens/` nem no globo.
 
 ### A-130 · Laboratório: catálogo do que está aprovado, em avaliação e aposentado
-- **Porte:** M · **Modelo:** Sonnet; revisão Opus · **Meta:** Jogo 2
+- **Porte:** M · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
 - **Depende de:** A-127 (as duas mexem na página inicial do laboratório).
 - Pedido do dono em 2026-12-28, no chat: "a parte de lab já tá muito pouluida, devemos sempre ter uma catolagação ali do que foi jogado fora, do que n vamis usar mais, animações que vamos avaliar, unidades que são aprovadas, unidades que n servem mais... sla algo desse tipo, pq a gente vai catologando as animaçies e telas que vao compor o roteiro é claro".
 - Para que serve, nas palavras dele, na mesma conversa: "pra facilitar meu fluxo de aprovacao e feedback do que foi desenvokvido". Por isso a página abre no que espera a avaliação dele.
@@ -99,7 +101,7 @@ _(máximo de 3 itens)_
 - Só mexe em `atlas/lab/`.
 
 ### A-128 · Jogo em formato de aplicativo: primeiras telas
-- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus e Sonnet · **Meta:** Jogo 2
+- **Porte:** G · **Modelo:** Opus 5.6; revisão Fable 5.2 e Sonnet · **Meta:** Jogo 2
 - **Depende de:** A-127 (o visual novo).
 - Pedido do dono em 2026-12-28, no chat: "ja vai organizando em formato de app, montar as primeira telas, bota pra F ai... roda em loop, vai gerando telas, animacoes... quero animacoes que estejam com nosso desgin, mas que sejam mais sofisticadas, podemos passar dps tarefas para o codex gerar os personagens com roupinhas tematicas, quando realizamos referencias historicas".
 - Hoje o jogo é uma lista de endereços no laboratório mais a trilha do petróleo. Esta tarefa dá a ele cara de aplicativo, no visual novo, com a jornada do dinheiro na frente.
