@@ -316,7 +316,7 @@
     mapaNeutro();
     const c = $('conteudo');
     const cab = el('div', 'inicio-cabeca');
-    cab.append(personagem('rumo', 'neutro'));
+    if (!semGuia()) cab.append(personagem('rumo', 'neutro'));
     const txt = el('div', 'inicio-texto');
     txt.append(el('p', 'rotulo', 'A pergunta desta unidade'));
     const h1 = el('h1', 'pergunta', typeof unidade.unidade.pergunta === 'string' ? unidade.unidade.pergunta : 'Unidade sem pergunta');
@@ -398,11 +398,11 @@
     c.append(cab);
     if (fala) {
       const bloco = el('div', 'fala-bloco abertura-fala');
-      ui.personagem = personagem('rumo', 'neutro');
-      bloco.append(ui.personagem);
+      // unidade "sem_guia": o balão fica sozinho, na largura toda (ele já estica), e o leitor de tela não diz "Rumo:"
+      if (!semGuia()) { ui.personagem = personagem('rumo', 'neutro'); bloco.append(ui.personagem); }
       const balao = el('div', 'balao');
       const p = el('p', 'fala');
-      p.append(soLeitor('Rumo: '));
+      if (!semGuia()) p.append(soLeitor('Rumo: '));
       if (objetivo) p.append(el('span', 'abertura-rotulo', 'O que vamos investigar'), soLeitor(': '));
       p.append(fala);
       balao.append(p);
@@ -416,6 +416,9 @@
   }
   // uma fala só: a primeira parte abre a unidade com a fala dela; as outras dizem o que a parte investiga. O que faltar
   // cede o lugar ao outro
+  // unidade com "sem_guia": true (LEIAME.md): o Rumo não aparece na tela inicial, na abertura das partes, no aviso de
+  // revisão nem no fim, e o leitor de tela não anuncia o nome dele
+  const semGuia = () => !!unidade && ehObjeto(unidade.unidade) && unidade.unidade.sem_guia === true;
   function falaDaAbertura() {
     const ab = unidade.unidade.abertura;
     const daUnidade = ehObjeto(ab) && typeof ab.fala === 'string' ? ab.fala.trim() : '';
@@ -516,7 +519,7 @@
     if (!seguirNoPalco('rumo', 'pensando')) mapaNeutro();
     const c = $('conteudo');
     const bloco = el('div', 'fala-bloco');
-    bloco.append(personagem('rumo', 'pensando'));
+    if (!semGuia()) bloco.append(personagem('rumo', 'pensando'));
     const balao = el('div', 'balao');
     const p = el('p', 'fala', 'Vamos rever o que escapou.');
     p.tabIndex = -1;
@@ -549,9 +552,11 @@
     if (window.LabProgresso) window.LabProgresso.gravar(uId, parte.id, { acertos: sessao.acertosDePrimeira, total: sessao.totalValendo });
     const c = $('conteudo');
     const bloco = el('div', 'fim-bloco');
-    const rumo = personagem('rumo', 'comemora');
-    rumo.classList.add('grande', 'festa');
-    bloco.append(rumo);
+    if (!semGuia()) {
+      const rumo = personagem('rumo', 'comemora');
+      rumo.classList.add('grande', 'festa');
+      bloco.append(rumo);
+    }
     const txt = el('div', 'fim-texto');
     const h = el('h1', 'fim-titulo', parte.tipo === 'cena' ? 'Cena concluída!' : 'Lição concluída!');
     h.tabIndex = -1;
@@ -1203,11 +1208,27 @@
 
     'palpite'(tela) {
       mapaDaTela(tela);
-      const { g, bs } = grupoDeOpcoes(tela.opcoes, 'Palpites', i => { ui.resposta = i; botaoP.disabled = false; });
+      // palpite "livre": a pergunta é sobre a própria pessoa e não tem resposta certa
+      const livre = tela.livre === true;
+      const { g, bs } = grupoDeOpcoes(tela.opcoes, livre ? 'Respostas' : 'Palpites', i => { ui.resposta = i; botaoP.disabled = false; });
       $('conteudo').append(g);
-      const botaoP = principal('Ver a resposta', () => {
+      const botaoP = principal(livre ? 'Responder' : 'Ver a resposta', () => {
         ui.respondida = true;
         travar(bs);
+        if (livre) {
+          bs[ui.resposta].classList.add('palpite'); bs[ui.resposta].append(soLeitor(' (sua resposta)'));
+          esconderOutras(bs, [ui.resposta]);
+          trocarPose('neutro');
+          window.LabSom.tocar('revela');
+          retorno('info', 'Aqui não tem resposta errada.', tela.descoberta);
+          const fim = mostrarDepois(tela);
+          fotoNaResposta();
+          graficoNaResposta(true);
+          controlesNaResposta(true, fim);
+          principal('Continuar', seguir);
+          if (ui.vinheta) encaixar(true);
+          return;
+        }
         const acertou = ui.resposta === tela.certa;
         marcarOpcao(bs[tela.certa], 'certo', 'a resposta');
         if (!acertou) { bs[ui.resposta].classList.add('palpite'); bs[ui.resposta].append(soLeitor(' (seu palpite)')); }

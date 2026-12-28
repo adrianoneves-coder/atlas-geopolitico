@@ -461,6 +461,77 @@
   }
   const pontoClaro = c => { disco(c, COR.traco, 4, 4, 3.6); disco(c, COR.creme, 4, 4, 2.3); };
 
+  /* ------------------------------------------------------------ peças das cenas do dinheiro (unidade "dinheiro-u1")
+   * Moeda, nota, búzio, saco de grão, gente e celular: formas chapadas, nas cores de sempre. A nota e a moeda não
+   * copiam dinheiro de verdade: são um retângulo com moldura e um disco com aro, sem brasão nem retrato. */
+  function moeda(c, x, y, r, cor, sombra) {
+    disco(c, cor || COR.amarelo, x, y, r, true);
+    c.save();
+    c.strokeStyle = sombra || COR.amareloSombra; c.lineWidth = Math.max(0.8, r * 0.14);
+    disco(c, null, x, y, r * 0.66, true);
+    c.restore();
+    disco(c, 'rgba(255, 255, 255, 0.6)', x - r * 0.36, y - r * 0.4, r * 0.15);
+  }
+  function nota(c, x, y, w, h, valor, cor, sombra) {
+    redonda(c, cor || COR.grama, x, y, w, h, h * 0.09, true);
+    c.save();
+    c.strokeStyle = COR.creme; c.lineWidth = Math.max(0.8, h * 0.045);
+    arredondar(c, x + h * 0.12, y + h * 0.12, w - h * 0.24, h * 0.76, h * 0.05); c.stroke();
+    c.restore();
+    elipse(c, sombra || COR.gramaSombra, x + w / 2, y + h / 2, h * 0.27, h * 0.3);
+    disco(c, COR.creme, x + w / 2, y + h / 2, h * 0.1);
+    if (valor) { letra(c, valor, x + w * 0.21, y + h * 0.35, h * 0.26, COR.creme); letra(c, valor, x + w * 0.79, y + h * 0.68, h * 0.26, COR.creme); }
+  }
+  function buzio(c, x, y, r) {   // a concha que já foi dinheiro: oval clara, com a fenda no meio
+    elipse(c, COR.creme, x, y, r, r * 0.68, true);
+    curva(c, COR.traco, Math.max(0.8, r * 0.12), x - r * 0.62, y, x, y - r * 0.22, x + r * 0.62, y);
+    for (let i = -2; i <= 2; i++) linha(c, COR.cremeSombra, Math.max(0.6, r * 0.08), [x + i * r * 0.2, y + r * 0.02], [x + i * r * 0.2, y + r * 0.24]);
+  }
+  function saco(c, x, y, w, h, cor, boca) {   // saco de pano amarrado, com o meio da base em (x, y)
+    c.beginPath();
+    c.moveTo(x - w * 0.5, y); c.quadraticCurveTo(x - w * 0.64, y - h * 0.5, x - w * 0.2, y - h * 0.8);
+    c.lineTo(x + w * 0.2, y - h * 0.8); c.quadraticCurveTo(x + w * 0.64, y - h * 0.5, x + w * 0.5, y); c.closePath();
+    c.fillStyle = cor || COR.morro; c.fill(); c.stroke();
+    forma(c, boca || COR.terra, [[x - w * 0.22, y - h * 0.8], [x - w * 0.3, y - h], [x + w * 0.3, y - h], [x + w * 0.22, y - h * 0.8]], true);
+  }
+  function gente(c, x, y, k, roupa, pele) {   // uma pessoa de frente, com os pés em (x, y)
+    forma(c, roupa, [[x - 12 * k, y], [x - 9 * k, y - 30 * k], [x + 9 * k, y - 30 * k], [x + 12 * k, y]], true);
+    disco(c, pele || COR.morro, x, y - 39 * k, 8.5 * k, true);
+  }
+  function celular(c, x, y, w, h, tela) {
+    redonda(c, COR.marinho, x, y, w, h, w * 0.14, true);
+    redonda(c, tela || COR.vidro, x + w * 0.09, y + h * 0.07, w * 0.82, h * 0.8, w * 0.07);
+    disco(c, COR.creme, x + w / 2, y + h * 0.935, w * 0.05);
+  }
+  // o quadriculado de um código para apontar a câmera. Não é um código de verdade: não leva a lugar nenhum
+  function quadriculado(c, x, y, lado) {
+    const linhas = ['1110111', '1010101', '1110111', '0001000', '1110101', '1010010', '1110111'], q = lado / 7;
+    caixa(c, COR.creme, x - q * 0.7, y - q * 0.7, lado + q * 1.4, lado + q * 1.4);
+    c.fillStyle = COR.traco;
+    linhas.forEach((l, j) => [...l].forEach((b, i) => { if (b === '1') c.fillRect(x + i * q, y + j * q, q + 0.2, q + 0.2); }));
+  }
+  // a marca de cunha da escrita em argila: um triângulo e um risco
+  function cunha(c, x, y, deitada) {
+    if (deitada) { forma(c, COR.madeiraSombra, [[x, y], [x + 5, y + 2.5], [x, y + 5]]); linha(c, COR.madeiraSombra, 1.5, [x + 4, y + 2.5], [x + 11, y + 2.5]); }
+    else { forma(c, COR.madeiraSombra, [[x, y], [x + 5, y], [x + 2.5, y + 5]]); linha(c, COR.madeiraSombra, 1.5, [x + 2.5, y + 4], [x + 2.5, y + 10]); }
+  }
+  // uma estrela de quatro pontas (o brilho do metal), num canvas de lado × lado
+  const brilho = (c, lado, cor) => forma(c, cor || COR.creme, [[lado / 2, 0], [lado * 0.62, lado * 0.38], [lado, lado / 2], [lado * 0.62, lado * 0.62], [lado / 2, lado], [lado * 0.38, lado * 0.62], [0, lado / 2], [lado * 0.38, lado * 0.38]]);
+  // o "certo" desenhado: um disco verde com o risco dentro
+  function certinho(c, x, y, r) {
+    disco(c, PARTES[1], x, y, r, true);
+    linha(c, COR.traco, Math.max(1.6, r * 0.24), [x - r * 0.45, y + r * 0.02], [x - r * 0.1, y + r * 0.38], [x + r * 0.5, y - r * 0.36]);
+  }
+  // a parede de dentro de casa, com as juntas das tábuas, e a mesa (ou o balcão) na frente
+  function salaComMesa(c, v, mesa, parede, junta) {
+    chao(c, v, v.y0, parede || COR.parede);
+    c.fillStyle = junta || COR.paredeSombra;
+    for (let x = Math.floor(v.x0 / 52) * 52; x < v.x1; x += 52) c.fillRect(x, v.y0, 2, mesa - v.y0);
+    chao(c, v, mesa, COR.madeira);
+    c.fillStyle = COR.madeiraClara; c.fillRect(v.x0, mesa, v.x1 - v.x0, 4);
+    c.fillStyle = COR.madeiraSombra; c.fillRect(v.x0, 216, v.x1 - v.x0, v.y1 - 216);
+  }
+
   /* ------------------------------------------------------------ as paradas da cena de ordenar (vinheta "caminho")
    * Cada parada é um medalhão redondo com um desenho pequeno, que se reconhece sem ler: "fundo(c)" pinta a arte parada
    * num quadrado de 80 u, cortado em círculo (o que passa de 40 u do meio não aparece), e "partes" são os pedaços que
@@ -640,6 +711,71 @@
         // o cabo e a carga sobem e descem; a roldana, na ponta da lança, esconde o começo do cabo
         { x: 44, y: 9, w: 12, h: 28, cls: 'vin-vaivem', v: { '--t': '2.2s', '--ay': '8%' }, desenha(c) { linha(c, COR.traco, 1.4, [6, 0], [6, 20]); c.lineWidth = 1.8; caixa(c, COR.amarelo, 1, 19.5, 10, 7, true); } },
         { x: 47.5, y: 8, w: 6, h: 6, desenha: c => { c.lineWidth = 1.4; disco(c, COR.aco, 3, 3, 2.4, true); } },
+      ],
+    },
+    // as quatro formas do dinheiro (unidade "dinheiro-u1")
+    'grao': {
+      nome: 'saco de grãos',
+      fundo(c) {
+        ceuDaParada(c, 56, COR.terra, COR.terraSombra);
+        sol(c, 62, 19);
+        c.lineWidth = 2;
+        saco(c, 50, 70, 32, 34);
+        for (const [x, y] of [[28, 71], [33, 68], [24, 67], [36, 72]]) elipse(c, COR.amarelo, x, y, 2.2, 1.4);
+      },
+      partes: [14, 24, 34].map((x, i) => ({
+        x, y: 20, w: 14, h: 46, origem: '50% 100%', cls: 'vin-balanca', v: { '--a': '5deg', '--t': '1.7s', '--d': `${-i * 0.5}s` },
+        desenha(c) {   // uma espiga: o talo e os grãos, dois a dois
+          linha(c, COR.amareloSombra, 1.8, [7, 46], [7, 12]);
+          c.lineWidth = 1;
+          for (let y = 8; y < 30; y += 5.5) { elipse(c, COR.amarelo, 4.2, y, 2.6, 3.4, true); elipse(c, COR.amarelo, 9.8, y, 2.6, 3.4, true); }
+          elipse(c, COR.amarelo, 7, 4, 2.6, 3.6, true);
+        },
+      })),
+    },
+    'nota': {
+      nome: 'nota de papel',
+      fundo(c) {
+        c.fillStyle = COR.parede; c.fillRect(0, 0, ARTE, ARTE);
+        luz(c, 40, 40, 40, '255, 255, 255', 0.22);
+      },
+      partes: [
+        // a nota, balançando de leve, como papel solto
+        { x: 9, y: 22, w: 62, h: 36, origem: '50% 50%', cls: 'vin-balanca', v: { '--a': '4deg', '--t': '2.2s' },
+          desenha: c => { c.lineWidth = 2; nota(c, 3, 4, 56, 28); } },
+      ],
+    },
+    'moeda': {
+      nome: 'moeda de metal com selo',
+      fundo(c) {
+        c.fillStyle = COR.marinho; c.fillRect(0, 0, ARTE, ARTE);
+        luz(c, 40, 40, 40, '252, 181, 2', 0.4);
+      },
+      partes: [
+        { x: 15, y: 15, w: 50, h: 50, cls: 'vin-vaivem', v: { '--ay': '5%', '--t': '1.3s' }, desenha(c) {
+          c.lineWidth = 2;
+          moeda(c, 25, 25, 22);
+          c.save(); c.translate(13, 13); brilho(c, 24, COR.amareloSombra); c.restore();   // o selo, no meio
+          disco(c, COR.amarelo, 25, 25, 4.5, true);
+        } },
+        { x: 52, y: 14, w: 12, h: 12, cls: 'vin-pisca', v: { '--t': '1.4s' }, desenha: c => brilho(c, 12) },
+        { x: 14, y: 52, w: 9, h: 9, cls: 'vin-pisca', v: { '--t': '1.4s', '--d': '-0.7s' }, desenha: c => brilho(c, 9) },
+      ],
+    },
+    'tela': {
+      nome: 'celular com um número na tela',
+      fundo(c) {
+        c.fillStyle = COR.parede; c.fillRect(0, 0, ARTE, ARTE);
+        luz(c, 40, 40, 40, '116, 185, 255', 0.3);
+        c.lineWidth = 2;
+        celular(c, 23, 7, 34, 66, COR.marinhoSombra);
+        redonda(c, COR.acoClaro, 29, 16, 14, 4, 2);
+        for (const x of [29, 36.5]) redonda(c, PARTES[1], x, 27, 6, 10, 1.6);
+        for (const y of [46, 53]) redonda(c, COR.aco, 29, y, 22, 3.4, 1.7);
+      },
+      partes: [
+        // o último algarismo, piscando: o número que ainda está sendo escrito
+        { x: 44, y: 27, w: 6, h: 10, cls: 'vin-pisca', v: { '--t': '1.1s' }, desenha: c => redonda(c, PARTES[1], 0, 0, 6, 10, 1.6) },
       ],
     },
   };
@@ -1646,6 +1782,796 @@
       },
     },
 
+    /* ---------------------------------------------------------- as cenas do dinheiro (unidade "dinheiro-u1") */
+    'jeitos-de-pagar': {
+      o_que: 'três jeitos de pagar num balcão: celular, cartão e dinheiro vivo',
+      campos: { rotulos: { tipo: 'textos', min: 3, max: 3, cada: ROTULO_TEXTO } },
+      descrever(p) {
+        const r = p.rotulos || [], n = i => (r[i] ? ` (${r[i]})` : '');
+        return `um balcão de loja com três jeitos de pagar, lado a lado: um celular com um código quadriculado na tela${n(0)}, um cartão${n(1)} e uma nota com duas moedas${n(2)}`;
+      },
+      montar(p) {
+        const r = p.rotulos || [];
+        return {
+          fundo(c, v) { salaComMesa(c, v, 150); },
+          partes: [
+            // o celular, de pé, com as ondas do sinal piscando em cima
+            { x: 30, y: 72, w: 56, h: 100, desenha(c) { celular(c, 3, 3, 50, 94); quadriculado(c, 15, 30, 26); } },
+            { x: 38, y: 40, w: 40, h: 30, cls: 'vin-brilho', v: { '--o0': '0.2', '--t': '1.1s' }, desenha(c) {
+              c.strokeStyle = COR.vidro; c.lineWidth = 2.6;
+              for (const raio of [9, 17, 25]) { c.beginPath(); c.arc(20, 32, raio, Math.PI * 1.22, Math.PI * 1.78); c.stroke(); }
+            } },
+            // o cartão
+            { x: 116, y: 104, w: 88, h: 58, gira: -8, cls: 'vin-vaivem', v: { '--ay': '5%', '--t': '1.9s' }, desenha(c) {
+              redonda(c, PARTES[0], 2, 2, 84, 54, 7, true);
+              caixa(c, COR.traco, 3.2, 13, 81.6, 9);
+              redonda(c, COR.amarelo, 12, 30, 15, 11, 2.5, true);
+              for (const x of [34, 46, 58]) redonda(c, COR.creme, x, 40, 9, 4, 2);
+            } },
+            // a nota e as moedas
+            { x: 222, y: 104, w: 86, h: 46, gira: 6, desenha: c => nota(c, 2, 2, 82, 42) },
+            { x: 232, y: 140, w: 30, h: 30, desenha: c => moeda(c, 15, 15, 12) },
+            { x: 262, y: 134, w: 30, h: 30, desenha: c => moeda(c, 15, 15, 12), cls: 'vin-vaivem', v: { '--ay': '13%', '--t': '0.9s' } },
+            { rotulo: r[0], x: 58, y: 194 }, { rotulo: r[1], x: 160, y: 194 }, { rotulo: r[2], x: 264, y: 194 },
+          ],
+        };
+      },
+    },
+
+    'banca-de-troca': {
+      // O desenho é fixo: folhas, jarro e monte de areia, nessa ordem. Os rótulos dão nome a cada um.
+      o_que: 'uma banca de feira com três coisas à mostra: um maço de folhas, um jarro de água e um monte de areia',
+      campos: { rotulos: { tipo: 'textos', min: 3, max: 3, cada: ROTULO_TEXTO, obrigatorio: true }, aceita: { tipo: 'indice', de: 'rotulos' } },
+      descrever(p, depois) {
+        const r = p.rotulos;
+        return `uma banca de feira, debaixo de um toldo listrado, com três coisas à mostra: um maço de folhas secas (${r[0]}), um jarro de barro pingando (${r[1]}) e um monte de areia (${r[2]})${depois && p.aceita != null ? `. Uma moeda aparece em cima de ${r[p.aceita]}` : ''}`;
+      },
+      montar(p) {
+        const r = p.rotulos, xs = [66, 160, 254];
+        const partes = [
+          // o toldo e os dois paus
+          { x: 6, y: 14, w: 308, h: 150, desenha(c) {
+            for (const x of [14, 290]) { caixa(c, COR.madeira, x, 30, 6, 120, true); }
+            for (let i = 0; i < 9; i++) {
+              const x = 4 + i * 33.4;
+              c.beginPath(); c.moveTo(x, 4); c.lineTo(x + 33.4, 4); c.lineTo(x + 33.4, 30); c.arc(x + 16.7, 30, 16.7, 0, Math.PI); c.closePath();
+              c.fillStyle = i % 2 ? COR.creme : COR.vermelho; c.fill(); c.stroke();
+            }
+          } },
+          // a mesa
+          { x: 14, y: 158, w: 292, h: 60, desenha(c) {
+            caixa(c, COR.madeiraClara, 2, 2, 288, 12, true);
+            caixa(c, COR.madeira, 8, 14, 276, 24, true);
+            for (const x of [18, 262]) caixa(c, COR.madeiraSombra, x, 38, 12, 20, true);
+          } },
+          // o maço de folhas, que balança
+          { x: xs[0] - 34, y: 96, w: 68, h: 66, origem: '50% 100%', cls: 'vin-balanca', v: { '--a': '2.5deg', '--t': '2.1s' }, desenha(c) {
+            c.lineWidth = 2;
+            const folha = (ang, cor) => {
+              c.save(); c.translate(34, 62); c.rotate(ang);
+              c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-13, -26, 0, -56); c.quadraticCurveTo(13, -26, 0, 0); c.closePath();
+              c.fillStyle = cor; c.fill(); c.stroke();
+              linha(c, COR.madeiraSombra, 1.3, [0, -6], [0, -48]);
+              c.restore();
+            };
+            folha(-0.62, COR.madeira); folha(0.62, COR.madeira); folha(-0.3, COR.madeiraClara); folha(0.3, COR.madeiraClara); folha(0, COR.terra);
+            redonda(c, COR.creme, 26, 50, 16, 7, 2.5, true);
+          } },
+          // o jarro e a gota
+          { x: xs[1] - 28, y: 92, w: 56, h: 70, desenha(c) {
+            c.lineWidth = 2.2;
+            c.beginPath(); c.arc(46, 34, 11, -Math.PI * 0.5, Math.PI * 0.5); c.lineWidth = 5; c.strokeStyle = COR.traco; c.stroke(); c.lineWidth = 2.2; c.strokeStyle = COR.terraSombra; c.stroke(); c.strokeStyle = COR.traco;
+            c.beginPath(); c.moveTo(18, 6); c.lineTo(38, 6); c.lineTo(36, 18); c.quadraticCurveTo(54, 40, 40, 68); c.lineTo(16, 68); c.quadraticCurveTo(2, 40, 20, 18); c.closePath();
+            c.fillStyle = COR.terra; c.fill(); c.stroke();
+            elipse(c, COR.vidro, 28, 7, 10, 3, true);
+            caixa(c, COR.terraSombra, 13, 40, 30, 4);
+          } },
+          { x: xs[1] - 36, y: 104, w: 8, h: 12, desenha: c => gota(c, COR.vidro, 4, 7, 3.2), cls: 'vin-pinga', v: { '--t': '2.6s', '--queda': '380%' } },
+          // o monte de areia
+          { x: xs[2] - 40, y: 122, w: 80, h: 40, desenha(c) {
+            c.lineWidth = 2.2;
+            c.beginPath(); c.moveTo(2, 38); c.quadraticCurveTo(20, 30, 34, 8); c.quadraticCurveTo(40, 0, 47, 8); c.quadraticCurveTo(60, 30, 78, 38); c.closePath();
+            c.fillStyle = COR.morro; c.fill(); c.stroke();
+            for (const [x, y] of [[30, 24], [42, 16], [50, 28], [22, 33], [60, 34], [38, 31]]) disco(c, COR.terraSombra, x, y, 1.2);
+          } },
+        ];
+        r.forEach((t, i) => partes.push({ rotulo: t, x: xs[i], y: 184 }));
+        if (p.aceita != null) {
+          partes.push({ x: xs[p.aceita] - 15, y: 58, w: 30, h: 30, quando: 'depois', wcls: 'vin-surge', v: { '--d': '200ms', '--ay': '9%', '--t': '0.9s' }, desenha: c => moeda(c, 15, 15, 12.5), cls: 'vin-vaivem' });
+        }
+        return {
+          depoisMs: 700,
+          fundo(c, v) { ceu(c, v, 206); chao(c, v, 204, COR.terra); c.fillStyle = COR.terraSombra; c.fillRect(v.x0, 204, v.x1 - v.x0, 3); },
+          partes,
+        };
+      },
+    },
+
+    'de-mao-em-mao': {
+      o_que: 'três pessoas numa feira, de mão erguida, e uma concha que passa da mão de uma para a da outra',
+      campos: { depois: { tipo: 'texto', max: ROTULO_LONGO } },
+      descrever: (p, depois) => `três pessoas numa feira, cada uma atrás do seu caixote: uma com peixes, uma com pães e uma com potes. Cada uma ergue uma das mãos, e a primeira tem uma concha na mão${depois ? `. Agora a concha passa de mão em mão: da primeira para a segunda e da segunda para a terceira, e as três ficam com uma concha na mão${p.depois ? `. Aparece o rótulo: “${p.depois}”` : ''}` : ''}`,
+      montar(p) {
+        const xs = [58, 160, 262], PE = 150;
+        const roupas = [PARTES[0], PARTES[3], PARTES[1]], peles = [COR.madeiraClara, COR.morro, COR.madeira];
+        const partes = [
+          ...nuvens([[20, 50, 0.7, 16], [220, 38, 0.55, 20, -7]]),
+          { x: 0, y: 0, w: W, h: H, desenha(c) {
+            c.lineWidth = 2.4;
+            xs.forEach((x, i) => {
+              gente(c, x, PE, 1.5, roupas[i], peles[i]);
+              // o braço erguido e a mão aberta, ao lado da cabeça: é nela que a concha fica
+              linha(c, COR.traco, 8.4, [x + 11, PE - 40], [x + 27, PE - 50]); linha(c, roupas[i], 4.6, [x + 11, PE - 40], [x + 26, PE - 49.4]);
+              disco(c, peles[i], x + 28, PE - 52, 5.2, true);
+              caixa(c, COR.madeira, x - 34, PE - 4, 68, 40, true);
+              caixa(c, COR.madeiraClara, x - 38, PE - 10, 76, 9, true);
+              for (const dx of [-17, 17]) linha(c, COR.madeiraSombra, 1.6, [x + dx, PE + 3], [x + dx, PE + 32]);
+            });
+            c.lineWidth = 1.8;
+            // peixes, pães e potes, em cima de cada caixote
+            for (const dx of [-16, 12]) { elipse(c, COR.acoClaro, xs[0] + dx, PE - 16, 12, 5.5, true); forma(c, COR.acoClaro, [[xs[0] + dx + 11, PE - 16], [xs[0] + dx + 19, PE - 22], [xs[0] + dx + 19, PE - 10]], true); disco(c, COR.traco, xs[0] + dx - 6, PE - 17, 1.1); }
+            for (const dx of [-16, 14]) { elipse(c, COR.madeiraClara, xs[1] + dx, PE - 17, 13, 7, true); for (const k of [-5, 0, 5]) linha(c, COR.madeiraSombra, 1.4, [xs[1] + dx + k - 2, PE - 20], [xs[1] + dx + k + 2, PE - 14]); }
+            for (const dx of [-17, 15]) { c.beginPath(); c.moveTo(xs[2] + dx - 6, PE - 28); c.lineTo(xs[2] + dx + 6, PE - 28); c.quadraticCurveTo(xs[2] + dx + 15, PE - 18, xs[2] + dx + 8, PE - 10); c.lineTo(xs[2] + dx - 8, PE - 10); c.quadraticCurveTo(xs[2] + dx - 15, PE - 18, xs[2] + dx - 6, PE - 28); c.closePath(); c.fillStyle = COR.terra; c.fill(); c.stroke(); }
+          } },
+          // antes: a concha na mão da primeira pessoa
+          { x: xs[0] + 28 - 13, y: PE - 73, w: 26, h: 20, quando: 'antes', cls: 'vin-vaivem', v: { '--ay': '8%', '--t': '1.3s' }, desenha: c => { c.lineWidth = 2; buzio(c, 13, 10, 10.5); } },
+          // depois: a concha passa de mão em mão, e cada mão fica com a sua
+          ...pontosEmFila([xs[0] + 44, PE - 66], [xs[1] + 12, PE - 66], [(xs[0] + xs[1]) / 2 + 28, 44], 5, pontoClaro, { quando: 'depois' }),
+          ...pontosEmFila([xs[1] + 44, PE - 66], [xs[2] + 12, PE - 66], [(xs[1] + xs[2]) / 2 + 28, 44], 5, pontoClaro, { quando: 'depois' }).map(q => ({ ...q, v: { ...q.v, '--d': `${(parseFloat(q.v['--d']) + 0.8).toFixed(2)}s` } })),
+          ...xs.map((x, i) => ({ x: x + 28 - 13, y: PE - 73, w: 26, h: 20, quando: 'depois', cls: 'vin-surge', v: { '--d': `${i * 260}ms` }, desenha: c => { c.lineWidth = 2; buzio(c, 13, 10, 10.5); } })),
+          { rotulo: p.depois, x: 160, y: 16, quando: 'depois', destaque: true, v: { '--d': '700ms' } },
+        ];
+        return {
+          depoisMs: 1100,
+          fundo(c, v) { ceu(c, v, 190); chao(c, v, 188, COR.terra); c.fillStyle = COR.terraSombra; c.fillRect(v.x0, 188, v.x1 - v.x0, 3); },
+          partes,
+        };
+      },
+    },
+
+    'nota-de-papel': {
+      o_que: 'uma mão estendendo uma nota de papel',
+      campos: { valor: { tipo: 'texto', max: 5 }, depois: { tipo: 'texto', max: ROTULO_LONGO } },
+      descrever: (p, depois) => `uma mão estende uma nota de papel${p.valor ? ` com o número ${p.valor}` : ''}, que balança de leve${depois ? `. A estampa da nota some, e fica só o papel em branco${p.depois ? `: ${p.depois}` : ''}` : ''}`,
+      montar(p) {
+        const NW = 196, NH = 104;
+        const papel = c => { redonda(c, COR.creme, 3, 3, NW - 6, NH - 6, 9, true); c.fillStyle = COR.cremeSombra; c.fillRect(12, NH - 16, NW - 24, 3); c.fillRect(12, 13, NW - 24, 3); };
+        const estampa = c => nota(c, 3, 3, NW - 6, NH - 6, p.valor || '');
+        const inteiro = { x: 0, y: 0, w: NW, h: NH };
+        return {
+          depoisMs: 1300,
+          fundo(c, v) {
+            chao(c, v, v.y0, COR.parede);
+            luz(c, 160, 104, 190, '116, 185, 255', 0.2);
+            chao(c, v, 218, COR.paredeSombra);
+          },
+          partes: [
+            { x: 62, y: 44, w: NW, h: NH, gira: -5, filhos: [
+              { ...inteiro, wcls: 'vin-vaivem', v: { '--ay': '4%', '--t': '2.2s' }, filhos: [
+                { ...inteiro, desenha: papel },
+                { ...inteiro, desenha: estampa, quando: 'antes' },
+                { ...inteiro, desenha: estampa, quando: 'depois', wcls: 'vin-some', v: { '--t': '1.2s' } },
+              ] },
+            ] },
+            // a manga e a mão, por cima da ponta da nota
+            { x: 104, y: 124, w: 110, h: 130, desenha(c) {
+              c.lineWidth = 2.6;
+              forma(c, PARTES[0], [[30, 130], [36, 64], [84, 64], [90, 130]], true);
+              caixa(c, COR.creme, 33, 56, 54, 11, true);
+              redonda(c, COR.madeiraClara, 34, 8, 52, 52, 16, true);
+              redonda(c, COR.madeiraClara, 22, 2, 22, 34, 10, true);
+              for (const x of [50, 62, 74]) linha(c, COR.madeiraSombra, 1.6, [x, 12], [x, 30]);
+            } },
+            { x: 36, y: 34, w: 16, h: 16, quando: 'antes', cls: 'vin-pisca', v: { '--t': '1.5s' }, desenha: c => brilho(c, 16) },
+            { x: 268, y: 126, w: 12, h: 12, quando: 'antes', cls: 'vin-pisca', v: { '--t': '1.5s', '--d': '-0.7s' }, desenha: c => brilho(c, 12) },
+            { rotulo: p.depois, x: 160, y: 22, quando: 'depois', destaque: true, v: { '--d': '1100ms' } },
+          ],
+        };
+      },
+    },
+
+    'tablete-de-argila': {
+      o_que: 'um tablete de argila sendo escrito, ao lado de sacos de grãos',
+      campos: { depois: { tipo: 'texto', max: ROTULO_LONGO } },
+      descrever: (p, depois) => `um tablete de argila em cima de uma mesa, com fileiras de marcas em forma de cunha. Um estilete de junco risca a argila. Ao lado, dois sacos de grãos${depois ? `. As últimas fileiras de marcas aparecem${p.depois ? `: ${p.depois}` : ''}` : ''}`,
+      montar(p) {
+        const TX = 118, TY = 50, TW = 150, TH = 150;
+        const fileira = (l, n) => c => { for (let i = 0; i < n; i++) cunha(c, 8 + i * 19, 4, (l + i) % 2 === 0); };
+        const partes = [
+          { x: 0, y: 0, w: W, h: H, desenha(c) {
+            // os sacos de grãos e um punhado caído
+            c.lineWidth = 2.4;
+            saco(c, 44, 196, 62, 84); saco(c, 86, 198, 50, 62, COR.madeiraClara, COR.madeira);
+            for (const [x, y] of [[20, 200], [30, 204], [104, 204], [112, 199], [64, 205]]) elipse(c, COR.amarelo, x, y, 3.2, 2);
+            // o tablete
+            redonda(c, COR.terraSombra, TX, TY + 6, TW, TH, 12, true);
+            redonda(c, COR.terra, TX, TY, TW, TH, 12, true);
+            c.fillStyle = 'rgba(255, 255, 255, 0.16)'; c.fillRect(TX + 8, TY + 8, 5, TH - 16);
+          } },
+          ...[0, 1, 2].map(l => ({ x: TX + 8, y: TY + 16 + l * 26, w: TW - 16, h: 16, desenha: fileira(l, 7) })),
+          { x: TX + 8, y: TY + 94, w: TW - 16, h: 16, desenha: fileira(3, 3), quando: 'antes' },
+          { x: TX + 8, y: TY + 94, w: TW - 16, h: 16, desenha: fileira(3, 7), quando: 'depois', cls: 'vin-acende', v: { '--d': '150ms' } },
+          { x: TX + 8, y: TY + 120, w: TW - 16, h: 16, desenha: fileira(4, 5), quando: 'depois', cls: 'vin-acende', v: { '--d': '500ms' } },
+          // o estilete
+          { x: TX + 62, y: TY + 34, w: 96, h: 76, quando: 'antes', cls: 'vin-vaivem', v: { '--ax': '5%', '--ay': '4%', '--t': '0.65s' },
+            desenha: c => { linha(c, COR.traco, 8, [6, 70], [88, 8]); linha(c, COR.madeiraClara, 4.4, [6, 70], [88, 8]); linha(c, COR.madeiraSombra, 4.4, [6, 70], [16, 62]); } },
+          { rotulo: p.depois, x: TX + TW / 2, y: 22, quando: 'depois', destaque: true, v: { '--d': '800ms' } },
+        ];
+        return {
+          depoisMs: 1000,
+          fundo(c, v) { salaComMesa(c, v, 196); luz(c, 40, 60, 150, '255, 196, 92', 0.25); },
+          partes,
+        };
+      },
+    },
+
+    'balanca-de-metal': {
+      // Só o que a fonte diz: metal pago por peso, e pesos oficiais em forma de pato. A balança fica em equilíbrio:
+      // o desenho não afirma quanto pesa nada.
+      o_que: 'uma balança de dois pratos, com pedaços de metal precioso de um lado e um peso em forma de pato do outro',
+      campos: { rotulos: { tipo: 'textos', min: 2, max: 2, cada: ROTULO_TEXTO } },
+      descrever(p) {
+        const r = p.rotulos || ['metal', 'peso'];
+        return `uma balança de dois pratos, em equilíbrio, balançando de leve: num prato, pedaços de metal claro de vários tamanhos (${r[0]}); no outro, um peso de pedra em forma de pato deitado (${r[1]})`;
+      },
+      montar(p) {
+        const r = p.rotulos || ['metal', 'peso'];
+        const PINO = [160, 56], BRACO = 92, VAI = 3, T = '2.4s', PW = 88, PH = 100;
+        const sobe = BRACO * Math.sin(VAI * Math.PI / 180);
+        const cordas = c => { linha(c, COR.traco, 2, [44, 4], [4, 84]); linha(c, COR.traco, 2, [44, 4], [84, 84]); };
+        const prato = c => { redonda(c, COR.amarelo, 2, 84, 84, 8, 4, true); caixa(c, COR.amareloSombra, 6, 88.5, 76, 2); disco(c, COR.creme, 44, 4, 3.4, true); };
+        const metais = c => {
+          c.lineWidth = 2.2; cordas(c);
+          forma(c, COR.creme, [[18, 84], [22, 68], [36, 64], [44, 74], [42, 84]], true);
+          forma(c, COR.cremeSombra, [[40, 84], [46, 60], [60, 58], [66, 72], [62, 84]], true);
+          forma(c, COR.creme, [[58, 84], [62, 74], [72, 72], [76, 84]], true);
+          forma(c, COR.creme, [[30, 66], [34, 54], [46, 52], [48, 62], [40, 68]], true);
+          prato(c);
+        };
+        const pato = c => {
+          c.lineWidth = 2.2; cordas(c);
+          elipse(c, COR.aco, 42, 70, 26, 14, true);                       // o corpo
+          c.beginPath(); c.moveTo(58, 64); c.quadraticCurveTo(70, 50, 54, 50); c.quadraticCurveTo(40, 52, 36, 62);   // o pescoço, virado para trás
+          c.lineWidth = 9; c.strokeStyle = COR.traco; c.stroke(); c.lineWidth = 5; c.strokeStyle = COR.aco; c.stroke();
+          c.lineWidth = 2.2; c.strokeStyle = COR.traco;
+          disco(c, COR.aco, 36, 62, 6, true); forma(c, COR.amareloSombra, [[31, 63], [24, 66], [32, 67]], true); disco(c, COR.traco, 37, 60.5, 1.1);
+          caixa(c, COR.acoClaro, 30, 74, 22, 3);
+          prato(c);
+        };
+        const ponta = lado => [PINO[0] + lado * BRACO, PINO[1]];
+        return {
+          fundo(c, v) { ceu(c, v, 208); chao(c, v, 206, COR.terra); c.fillStyle = COR.terraSombra; c.fillRect(v.x0, 206, v.x1 - v.x0, 3); },
+          partes: [
+            ...nuvens([[24, 150, 0.6, 18], [230, 170, 0.5, 21, -8]]),
+            { x: 110, y: 30, w: 100, h: 184, desenha(c) {
+              c.lineWidth = 2.6;
+              forma(c, COR.madeira, [[8, 180], [92, 180], [82, 166], [18, 166]], true);
+              caixa(c, COR.madeiraClara, 44, 26, 12, 140, true);
+              forma(c, COR.vermelho, [[50, 8], [58, 22], [42, 22]], true);
+            } },
+            { x: ponta(-1)[0] - PW / 2, y: PINO[1] - 4, w: PW, h: PH, desenha: metais, cls: 'vin-vaivem', v: { '--ay': `${(-sobe / PH * 100).toFixed(3)}%`, '--t': T } },
+            { x: ponta(1)[0] - PW / 2, y: PINO[1] - 4, w: PW, h: PH, desenha: pato, cls: 'vin-vaivem', v: { '--ay': `${(sobe / PH * 100).toFixed(3)}%`, '--t': T } },
+            { x: PINO[0] - 100, y: PINO[1] - 12, w: 200, h: 24, origem: '50% 50%', cls: 'vin-balanca', v: { '--a': `${VAI}deg`, '--t': T }, desenha(c) {
+              c.lineWidth = 2.6;
+              caixa(c, COR.madeiraClara, 6, 8, 188, 8, true);
+              for (const x of [8, 192]) disco(c, COR.aco, x, 12, 4.4, true);
+              disco(c, COR.creme, 100, 12, 5, true);
+            } },
+            { rotulo: r[0], x: ponta(-1)[0], y: PINO[1] + PH + 12 },
+            { rotulo: r[1], x: ponta(1)[0], y: PINO[1] + PH + 12 },
+          ],
+        };
+      },
+    },
+
+    'cunhagem': {
+      o_que: 'um martelo batendo um selo num pedaço de metal, em cima de uma bigorna',
+      campos: { depois: { tipo: 'texto', max: ROTULO_LONGO } },
+      descrever: (p, depois) => `uma oficina à luz do fogo: um martelo sobe e desce sobre um pedaço de metal dourado, em cima de uma bigorna${depois ? `. Aparece a moeda pronta, com um selo no meio: a cabeça de um leão${p.depois ? `. Aparece o rótulo: “${p.depois}”` : ''}` : ''}`,
+      montar(p) {
+        const leao = c => {   // a moeda pronta, num canvas de 84 × 84
+          c.lineWidth = 2.4;
+          disco(c, COR.amarelo, 42, 42, 38, true);
+          c.lineWidth = 1.6;
+          for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; forma(c, COR.amareloSombra, [[42 + Math.cos(a) * 27, 42 + Math.sin(a) * 27], [42 + Math.cos(a + 0.2) * 16, 42 + Math.sin(a + 0.2) * 16], [42 + Math.cos(a - 0.2) * 16, 42 + Math.sin(a - 0.2) * 16]], true); }
+          disco(c, COR.amarelo, 42, 43, 15, true);
+          for (const x of [36, 48]) disco(c, COR.traco, x, 40, 1.8);
+          forma(c, COR.traco, [[39, 46], [45, 46], [42, 50]]);
+          linha(c, COR.traco, 1.4, [42, 50], [42, 53]); curva(c, COR.traco, 1.4, 37, 53, 42, 57, 47, 53);
+          disco(c, 'rgba(255, 255, 255, 0.55)', 22, 20, 4);
+        };
+        return {
+          depoisMs: 900,
+          fundo(c, v) {
+            chao(c, v, v.y0, COR.noite);
+            luz(c, 300, 150, 190, '255, 138, 31', 0.42);
+            chao(c, v, 212, COR.madeiraSombra);
+            c.fillStyle = COR.madeira; c.fillRect(v.x0, 212, v.x1 - v.x0, 3);
+          },
+          partes: [
+            // a fornalha, no canto, e o fogo dela
+            { x: 262, y: 120, w: 60, h: 94, desenha(c) { c.lineWidth = 2.4; caixa(c, COR.cais, 4, 20, 60, 74, true); redonda(c, COR.traco, 14, 42, 40, 44, 16); caixa(c, COR.caisSombra, 0, 12, 64, 10, true); } },
+            { x: 282, y: 150, w: 26, h: 46, desenha: c => chama(c, 13, 45, 22, 42), cls: 'vin-chama', v: { '--t': '0.9s' } },
+            // o toco e a bigorna, com o metal em cima
+            { x: 96, y: 138, w: 132, h: 76, desenha(c) {
+              c.lineWidth = 2.6;
+              caixa(c, COR.madeira, 34, 44, 64, 32, true); caixa(c, COR.madeiraClara, 34, 44, 64, 6, true);
+              forma(c, COR.aco, [[4, 14], [128, 14], [118, 26], [86, 28], [80, 44], [52, 44], [46, 28], [26, 26]], true);
+              caixa(c, COR.acoClaro, 6, 14, 120, 4);
+              elipse(c, COR.amarelo, 66, 11, 13, 4.5, true);
+            } },
+            // as faíscas
+            { x: 132, y: 128, w: 10, h: 10, cls: 'vin-pisca', v: { '--t': '0.6s' }, desenha: c => brilho(c, 10, COR.fogoClaro) },
+            { x: 184, y: 124, w: 12, h: 12, cls: 'vin-pisca', v: { '--t': '0.6s', '--d': '-0.2s' }, desenha: c => brilho(c, 12, COR.fogoClaro) },
+            { x: 150, y: 112, w: 8, h: 8, cls: 'vin-pisca', v: { '--t': '0.6s', '--d': '-0.4s' }, desenha: c => brilho(c, 8, COR.fogo) },
+            // o martelo: gira em volta da mão, na ponta do cabo
+            { x: 136, y: 54, w: 150, h: 100, origem: '90% 76%', cls: 'vin-balanca', v: { '--a': '11deg', '--t': '0.5s' }, desenha(c) {
+              c.lineWidth = 2.6;
+              linha(c, COR.traco, 9, [36, 74], [136, 76]); linha(c, COR.madeiraClara, 5, [36, 74], [136, 76]);
+              caixa(c, COR.aco, 12, 56, 30, 36, true); caixa(c, COR.acoClaro, 12, 56, 30, 6);
+              caixa(c, COR.cremeSombra, 20, 92, 14, 8, true);          // o cunho, na ponta
+              redonda(c, COR.madeiraClara, 122, 64, 24, 24, 9, true);  // a mão
+            } },
+            // depois: a moeda pronta, com o selo
+            { x: 14, y: 30, w: 84, h: 84, quando: 'depois', cls: 'vin-surge', v: { '--d': '150ms' }, desenha: leao },
+            { rotulo: p.depois, x: 56, y: 132, quando: 'depois', destaque: true, v: { '--d': '500ms' } },
+          ],
+        };
+      },
+    },
+
+    'cem-moedas': {
+      o_que: 'cem moedas numa bandeja, em dez fileiras de dez',
+      campos: { fisicas: { tipo: 'numero', min: 1, max: 99, inteiro: true, obrigatorio: true }, rotulo: { tipo: 'texto', max: ROTULO_LONGO } },
+      descrever: (p, depois) => `cem moedas douradas numa bandeja, em dez fileiras de dez${depois ? `. ${p.fisicas} continuam moedas; as outras ${100 - p.fisicas} viram quadradinhos azuis com zeros e uns, como números numa tela${p.rotulo ? `: ${p.rotulo}` : ''}` : ''}`,
+      montar(p) {
+        const n = p.fisicas, PASSO = 20.4, X0 = 58, Y0 = 26;
+        // a moeda "i" (0 a 99): a contagem começa na fileira de baixo, da esquerda para a direita
+        const lugar = i => [X0 + (i % 10) * PASSO + PASSO / 2, Y0 + (9 - Math.floor(i / 10)) * PASSO + PASSO / 2];
+        const todas = Array.from({ length: 100 }, (_, i) => i);
+        const moedas = lista => c => { c.lineWidth = 1.6; for (const i of lista) { const [x, y] = lugar(i); moeda(c, x, y, 8.2); } };
+        const numeros = c => {
+          c.lineWidth = 1.6;
+          for (const i of todas.slice(n)) { const [x, y] = lugar(i); redonda(c, PARTES[0], x - 7.8, y - 7.8, 15.6, 15.6, 3.5, true); letra(c, (i * 7 + Math.floor(i / 10)) % 3 ? '0' : '1', x, y + 0.6, 10.5, COR.traco); }
+        };
+        const inteiro = { x: 0, y: 0, w: W, h: H };
+        return {
+          depoisMs: 700,
+          fundo(c, v) {
+            chao(c, v, v.y0, COR.parede);
+            luz(c, 160, 128, 200, '116, 185, 255', 0.16);
+            c.lineWidth = 2.5;
+            redonda(c, COR.marinhoSombra, X0 - 8, Y0 - 8, PASSO * 10 + 16, PASSO * 10 + 16, 10, true);
+          },
+          partes: [
+            { ...inteiro, desenha: moedas(todas.slice(0, n)) },
+            { ...inteiro, desenha: moedas(todas.slice(n)), quando: 'antes' },
+            { ...inteiro, desenha: numeros, quando: 'depois', cls: 'vin-acende' },
+            // antes: um brilho passa pelas moedas
+            { x: X0, y: Y0, w: PASSO * 10, h: PASSO * 10, corte: true, quando: 'antes', filhos: [
+              { x: 0, y: 0, w: 30, h: PASSO * 10, cls: 'vin-varre', v: { '--t': '4s', '--d': '0.6s' }, desenha: c => forma(c, 'rgba(255, 255, 255, 0.3)', [[12, 0], [30, 0], [18, PASSO * 10], [0, PASSO * 10]]) },
+            ] },
+            { rotulo: p.rotulo, x: 160, y: 10, quando: 'depois', destaque: true, v: { '--d': '400ms' } },
+          ],
+        };
+      },
+    },
+
+    'saldo-no-celular': {
+      o_que: 'um celular com o saldo na tela e moedas caindo para dentro dele',
+      campos: { depois: { tipo: 'texto', max: ROTULO_LONGO } },
+      descrever: (p, depois) => `um celular grande, com um saldo escrito em blocos na tela e um bloco piscando no fim do número. Moedas douradas caem do alto e somem dentro do aparelho. Ao lado, o contorno tracejado de uma nota e de uma moeda${depois ? `${p.depois ? `. Aparece o rótulo: “${p.depois}”` : ''}` : ''}`,
+      montar(p) {
+        const CX = 54, CY = 44, CW = 108, CH = 176;
+        return {
+          fundo(c, v) {
+            const g = c.createLinearGradient(0, v.y0, 0, v.y1);
+            g.addColorStop(0, COR.parede); g.addColorStop(1, COR.marinhoSombra);
+            c.fillStyle = g; c.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
+            luz(c, CX + CW / 2, CY + CH / 2, 170, '116, 185, 255', 0.28);
+          },
+          partes: [
+            // as moedas caem e somem atrás do alto do celular
+            ...[[78, 0], [108, -0.6], [134, -1.2]].map(([x, d]) => ({ x, y: 2, w: 24, h: 24, cls: 'vin-gota', v: { '--t': '1.8s', '--d': `${d}s`, '--queda': '190%' }, desenha: c => { c.lineWidth = 2; moeda(c, 12, 12, 10); } })),
+            { x: CX, y: CY, w: CW, h: CH, desenha(c) {
+              c.lineWidth = 2.8;
+              celular(c, 3, 3, CW - 6, CH - 6, COR.marinhoSombra);
+              redonda(c, COR.acoClaro, 20, 28, 40, 7, 3.5);                                   // "saldo"
+              for (let i = 0; i < 4; i++) redonda(c, PARTES[1], 20 + i * 15, 44, 11, 20, 3);   // o número, em blocos
+              for (let l = 0; l < 4; l++) { disco(c, COR.aco, 25, 88 + l * 18, 5); redonda(c, COR.aco, 36, 84.5 + l * 18, 50, 7, 3.5); }
+            } },
+            { x: CX + 80, y: CY + 44, w: 11, h: 20, cls: 'vin-pisca', v: { '--t': '1.1s' }, desenha: c => redonda(c, PARTES[1], 0, 0, 11, 20, 3) },
+            // o que o dinheiro era: só o contorno
+            { x: 186, y: 150, w: 116, h: 66, desenha(c) {
+              c.setLineDash([6, 5]); c.strokeStyle = COR.acoClaro; c.lineWidth = 2;
+              arredondar(c, 4, 6, 84, 44, 5); c.stroke();
+              disco(c, null, 92, 44, 17, true);
+              c.setLineDash([]);
+            } },
+            { rotulo: p.depois, x: 178, y: 96, ancora: 'e', ate: 'direita', quando: 'depois', destaque: true, v: { '--d': '200ms' } },
+          ],
+        };
+      },
+    },
+
+    'algema-da-divida': {
+      o_que: 'uma algema de ferro presa à parede, ao lado de um tablete com a dívida anotada',
+      campos: { depois: { tipo: 'texto', max: ROTULO_LONGO } },
+      descrever: (p, depois) => `uma parede de pedra à luz de uma tocha. Da parede pende uma corrente com uma algema de ferro ${depois ? 'aberta, com as duas metades soltas' : 'fechada'}. Ao lado, pendurado num prego, balança um tablete com marcas${depois ? `, agora riscado de ponta a ponta${p.depois ? `. Aparece o rótulo: “${p.depois}”` : ''}` : ''}`,
+      montar(p) {
+        const ferro = (c, desenhar) => { c.lineWidth = 11; c.strokeStyle = COR.traco; desenhar(); c.stroke(); c.lineWidth = 6.4; c.strokeStyle = COR.acoClaro; desenhar(); c.stroke(); c.lineWidth = 2.4; c.strokeStyle = COR.traco; };
+        const elos = (c, a, b, n) => {
+          for (let i = 0; i < n; i++) {
+            const t = (i + 0.5) / n, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+            c.save(); c.translate(x, y); c.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? 0.5 : -0.5));
+            c.lineWidth = 5.4; c.strokeStyle = COR.traco; elipse(c, null, 0, 0, 7, 4.4, true); c.lineWidth = 2.4; c.strokeStyle = COR.aco; elipse(c, null, 0, 0, 7, 4.4, true);
+            c.restore();
+          }
+          c.strokeStyle = COR.traco;
+        };
+        // a corrente e a algema num canvas de 150 × 190, com a argola da parede em (75, 14)
+        const corrente = c => { c.lineWidth = 2.4; disco(c, COR.cais, 75, 14, 11, true); disco(c, COR.traco, 75, 14, 4); elos(c, [75, 22], [75, 104], 6); };
+        const fechada = c => {
+          corrente(c);
+          ferro(c, () => { c.beginPath(); c.arc(75, 140, 30, 0, Math.PI * 2); });
+          redonda(c, COR.aco, 62, 104, 26, 16, 4, true); disco(c, COR.traco, 75, 112, 2.6);
+        };
+        const aberta = c => {
+          corrente(c);
+          ferro(c, () => { c.beginPath(); c.arc(75, 140, 30, Math.PI * 1.5, Math.PI * 2.5); });          // a metade que ficou
+          c.save(); c.translate(75, 170); c.rotate(-0.95); c.translate(-75, -170);
+          ferro(c, () => { c.beginPath(); c.arc(75, 140, 30, Math.PI * 0.5, Math.PI * 1.5); });          // a metade que abriu, pela dobradiça de baixo
+          c.restore();
+          redonda(c, COR.aco, 62, 104, 26, 16, 4, true); disco(c, COR.traco, 75, 112, 2.6);
+          disco(c, COR.aco, 75, 170, 4.6, true);
+        };
+        const TW = 78, TH = 104;
+        const tablete = c => {
+          c.lineWidth = 2.4;
+          linha(c, COR.traco, 1.8, [TW / 2, 2], [14, 20]); linha(c, COR.traco, 1.8, [TW / 2, 2], [TW - 14, 20]);
+          redonda(c, COR.terraSombra, 4, 22, TW - 8, TH - 26, 8, true);
+          redonda(c, COR.terra, 4, 18, TW - 8, TH - 26, 8, true);
+          for (let l = 0; l < 4; l++) for (let i = 0; i < 4; i++) cunha(c, 12 + i * 15, 28 + l * 16, (l + i) % 2 === 0);
+          disco(c, COR.traco, TW / 2, 3, 2.6);
+        };
+        return {
+          depoisMs: 900,
+          fundo(c, v) {
+            chao(c, v, v.y0, COR.cais);
+            c.fillStyle = COR.caisSombra;
+            for (let l = Math.floor(v.y0 / 34); l * 34 < 214; l++) {
+              c.fillRect(v.x0, l * 34, v.x1 - v.x0, 2);
+              for (let x = Math.floor(v.x0 / 68) * 68 + (l % 2 ? 34 : 0); x < v.x1; x += 68) c.fillRect(x, l * 34, 2, 34);
+            }
+            luz(c, 40, 70, 150, '255, 138, 31', 0.4);
+            chao(c, v, 214, COR.caisSombra);
+          },
+          partes: [
+            // a tocha
+            { x: 22, y: 78, w: 36, h: 84, desenha(c) { c.lineWidth = 2.4; forma(c, COR.madeira, [[12, 0], [24, 0], [21, 70], [15, 70]], true); caixa(c, COR.aco, 8, 22, 20, 7, true); } },
+            { x: 26, y: 40, w: 28, h: 42, desenha: c => chama(c, 14, 41, 24, 38), cls: 'vin-chama', v: { '--t': '0.9s' } },
+            { x: 86, y: 18, w: 150, h: 190, desenha: fechada, quando: 'antes' },
+            { x: 86, y: 18, w: 150, h: 190, desenha: aberta, quando: 'depois', cls: 'vin-surge' },
+            // o tablete da dívida, pendurado, e o risco de depois
+            { x: 226, y: 62, w: TW, h: TH, origem: '50% 3%', cls: 'vin-balanca', v: { '--a': '3deg', '--t': '2.6s' }, desenha: tablete },
+            { x: 226, y: 62, w: TW, h: TH, quando: 'depois', cls: 'vin-acende', v: { '--d': '350ms' }, desenha: c => { linha(c, COR.traco, 8, [12, 30], [TW - 12, TH - 16]); linha(c, COR.vermelho, 4.4, [12, 30], [TW - 12, TH - 16]); } },
+            { rotulo: p.depois, x: 160, y: 14, quando: 'depois', destaque: true, v: { '--d': '500ms' } },
+          ],
+        };
+      },
+    },
+
+    'moedas-na-mesa': {
+      // O desenho só afirma o que a fonte conta: a mesma quantia de moedas, e cada moeda valendo menos. Não diz que a
+      // moeda ficou menor nem que tem menos metal: as moedas de depois têm o mesmo tamanho, só opacas e com uma seta para baixo.
+      o_que: 'cinco moedas em fila numa mesa, ao lado de um tablete com cinco riscos',
+      campos: { depois: { tipo: 'texto', max: ROTULO_LONGO } },
+      descrever: (p, depois) => `cinco moedas claras em fila, em cima de uma mesa, e embaixo delas um tablete com cinco riscos: a conta da dívida${depois ? `. As cinco moedas continuam do mesmo tamanho, mas ficam opacas, cada uma com uma seta para baixo; os cinco riscos continuam iguais${p.depois ? `. Aparece o rótulo: “${p.depois}”` : ''}` : ''}`,
+      montar(p) {
+        const xs = [48, 104, 160, 216, 272], Y = 92, R = 23;
+        const clara = c => { c.lineWidth = 2.2; moeda(c, 26, 26, R, COR.creme, COR.cremeSombra); };
+        const opaca = c => {
+          c.lineWidth = 2.2; moeda(c, 26, 26, R, COR.acoClaro, COR.aco);
+          disco(c, COR.acoClaro, 26, 26, 13);   // cobre o miolo, para a seta aparecer limpa
+          linha(c, COR.vermelho, 4.2, [26, 15], [26, 30]);
+          forma(c, COR.vermelho, [[17.5, 27], [34.5, 27], [26, 38.5]]);
+        };
+        const partes = [
+          // o tablete com os riscos: a conta, que não muda
+          { x: 100, y: 150, w: 120, h: 56, desenha(c) {
+            c.lineWidth = 2.4;
+            redonda(c, COR.terraSombra, 2, 6, 116, 48, 8, true); redonda(c, COR.terra, 2, 2, 116, 48, 8, true);
+            for (let i = 0; i < 5; i++) linha(c, COR.madeiraSombra, 4, [24 + i * 18, 14], [24 + i * 18, 38]);
+          } },
+          ...xs.map((x, i) => ({ x: x - 26, y: Y - 26, w: 52, h: 52, quando: 'antes', desenha: clara, cls: 'vin-vaivem', v: { '--ay': '5%', '--t': '1.1s', '--d': `${-i * 0.22}s` } })),
+          ...xs.map((x, i) => ({ x: x - 26, y: Y - 26, w: 52, h: 52, quando: 'depois', desenha: opaca, cls: 'vin-surge', v: { '--d': `${i * 110}ms` } })),
+          { rotulo: p.depois, x: 160, y: 30, quando: 'depois', destaque: true, v: { '--d': '650ms' } },
+        ];
+        return {
+          depoisMs: 1000,
+          fundo(c, v) { salaComMesa(c, v, 128); },
+          partes,
+        };
+      },
+    },
+
+    'selo-postal': {
+      o_que: 'um cartão-postal com um selo',
+      campos: { rotulo: { tipo: 'texto', max: ROTULO_TEXTO }, depois: { tipo: 'texto', max: ROTULO_LONGO } },
+      descrever: (p, depois) => `um cartão-postal em cima de uma mesa, com linhas de endereço, um carimbo e um selo vermelho no canto${!depois && p.rotulo ? `. Junto do selo, o preço: ${p.rotulo}` : ''}${depois ? `. Ao lado do cartão cresce uma pilha de maços de notas${p.depois ? `. Junto do selo, o preço novo: ${p.depois}` : ''}` : ''}`,
+      montar(p) {
+        const CW = 196, CH = 126;
+        const cartao = c => {
+          c.lineWidth = 2.6;
+          redonda(c, COR.creme, 3, 3, CW - 6, CH - 6, 6, true);
+          linha(c, COR.cremeSombra, 2, [CW * 0.52, 14], [CW * 0.52, CH - 14]);
+          for (const y of [70, 84, 98]) linha(c, COR.cremeSombra, 2.4, [CW * 0.58, y], [CW - 16, y]);
+          for (const y of [30, 44, 58, 72, 86]) linha(c, COR.cremeSombra, 2.4, [16, y], [CW * 0.46 - (y % 3) * 8, y]);
+          // o carimbo, por cima do canto do selo
+          c.lineWidth = 1.8; c.strokeStyle = COR.aco;
+          disco(c, null, CW - 78, 34, 15, true); disco(c, null, CW - 78, 34, 10, true);
+          for (const y of [26, 34, 42]) curva(c, COR.aco, 1.8, CW - 62, y, CW - 54, y - 5, CW - 46, y, CW - 38, y + 5, CW - 30, y);
+          // o selo
+          c.strokeStyle = COR.traco; c.lineWidth = 2;
+          caixa(c, COR.creme, CW - 50, 12, 36, 42, true);
+          caixa(c, COR.vermelho, CW - 46, 16, 28, 34);
+          disco(c, COR.creme, CW - 32, 30, 7); caixa(c, COR.creme, CW - 39, 40, 14, 5);
+        };
+        const macos = c => {   // canvas de 96 × 96: maços de notas empilhados
+          c.lineWidth = 2;
+          const maco = (x, y) => { caixa(c, COR.grama, x, y, 42, 14, true); caixa(c, COR.creme, x + 15, y, 12, 14, true); };
+          for (let l = 0; l < 6; l++) for (let i = 0; i < 2; i++) if (l < 5 || i === 0) maco(4 + i * 44 + (l % 2 ? 3 : 0), 80 - l * 15);
+        };
+        return {
+          depoisMs: 900,
+          fundo(c, v) {
+            chao(c, v, v.y0, COR.madeira);
+            c.fillStyle = COR.madeiraSombra;
+            for (let y = Math.floor(v.y0 / 44) * 44; y < v.y1; y += 44) c.fillRect(v.x0, y, v.x1 - v.x0, 2);
+            luz(c, 110, 100, 190, '255, 246, 194', 0.22);
+          },
+          partes: [
+            { x: 22, y: 62, w: CW, h: CH, gira: -4, desenha: cartao, cls: 'vin-vaivem', v: { '--ay': '2.5%', '--t': '2.4s' } },
+            { x: 216, y: 112, w: 96, h: 96, quando: 'depois', cls: 'vin-brota', v: { '--d': '200ms' }, desenha: macos },
+            { rotulo: p.rotulo, x: 200, y: 44, quando: 'antes' },
+            { rotulo: p.depois, x: 200, y: 44, quando: 'depois', destaque: true, v: { '--d': '500ms' } },
+          ],
+        };
+      },
+    },
+
+    'prensa-de-notas': {
+      o_que: 'uma máquina que imprime notas sem parar',
+      campos: { depois: { tipo: 'texto', max: ROTULO_LONGO } },
+      descrever: (p, depois) => (depois
+        ? `uma máquina de imprimir notas, agora parada: os rolos não giram, a chaminé não solta mais vapor, a esteira está vazia e um sinal vermelho de parada está aceso em cima dela. A pilha de maços ao lado continua lá${p.depois ? `. Aparece o rótulo: “${p.depois}”` : ''}`
+        : 'uma máquina de imprimir notas trabalhando: dois rolos giram, a chaminé solta vapor e as notas saem uma atrás da outra por uma esteira, ao lado de uma pilha de maços'),
+      montar(p) {
+        const rolo = c => { c.lineWidth = 2.4; disco(c, COR.creme, 17, 17, 15, true); for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI; linha(c, COR.traco, 2, [17 + Math.cos(a) * 12, 17 + Math.sin(a) * 12], [17 - Math.cos(a) * 12, 17 - Math.sin(a) * 12]); } disco(c, COR.vermelho, 17, 17, 4, true); };
+        const rolos = [[44, 112], [86, 112]];
+        const FAIXA_W = 720, PASSO = 60;
+        return {
+          depoisMs: 700,
+          fundo(c, v) {
+            chao(c, v, v.y0, COR.parede);
+            c.fillStyle = COR.paredeSombra;
+            for (let x = Math.floor(v.x0 / 64) * 64; x < v.x1; x += 64) c.fillRect(x, v.y0, 2, 214 - v.y0);
+            cais(c, v, 214);
+          },
+          partes: [
+            { ...fumaca(40, 60, 6, 0, 3.6), quando: 'antes' }, { ...fumaca(40, 60, 6, -1.8, 3.6), quando: 'antes' },   // o vapor da chaminé, só com a máquina ligada
+            // a esteira e a pilha de maços no fim dela
+            { x: 146, y: 150, w: 174, h: 64, desenha(c) {
+              c.lineWidth = 2.4;
+              for (const x of [20, 110]) caixa(c, COR.aco, x, 34, 8, 30, true);
+              redonda(c, COR.traco, 0, 24, 136, 12, 6); redonda(c, COR.cais, 2, 26, 132, 8, 4);
+              for (let l = 0; l < 4; l++) { caixa(c, COR.grama, 136, 50 - l * 13, 36, 12, true); caixa(c, COR.creme, 149, 50 - l * 13, 10, 12, true); }
+            } },
+            // as notas, correndo pela esteira (só antes da resposta)
+            { x: 146, y: 150, w: 132, h: 26, corte: true, quando: 'antes', filhos: [
+              { x: -360, y: 0, w: FAIXA_W, h: 26, cls: 'vin-corre', v: { '--px': `${(PASSO / FAIXA_W * 100).toFixed(4)}%`, '--t': '0.8s' },
+                desenha: c => { c.lineWidth = 1.8; for (let x = 0; x < FAIXA_W; x += PASSO) nota(c, x + 4, 5, 44, 19); } },
+            ] },
+            // a máquina
+            { x: 10, y: 60, w: 140, h: 154, desenha(c) {
+              c.lineWidth = 2.6;
+              caixa(c, COR.aco, 22, 6, 16, 26, true);                                     // a chaminé
+              redonda(c, COR.marinho, 4, 28, 132, 124, 8, true);
+              caixa(c, COR.marinhoSombra, 5.4, 132, 129.2, 18);
+              redonda(c, COR.parede, 14, 34, 88, 46, 6, true);                            // a janela dos rolos
+              redonda(c, COR.traco, 104, 96, 34, 16, 3);                                  // a boca por onde a nota sai
+              for (const x of [18, 34, 50]) disco(c, x === 34 ? COR.amarelo : COR.creme, x, 104, 5, true);
+              caixa(c, COR.acoClaro, 14, 118, 78, 6, true);
+            } },
+            ...rolos.map(([x, y], i) => ({ x: x - 17, y: y - 17 - 2, w: 34, h: 34, quando: 'antes', desenha: rolo, cls: 'vin-gira', v: { '--t': '1s', '--d': `${-i * 0.3}s` } })),
+            ...rolos.map(([x, y]) => ({ x: x - 17, y: y - 17 - 2, w: 34, h: 34, quando: 'depois', desenha: rolo })),
+            // depois: o sinal de parada, em cima da máquina
+            { x: 96, y: 28, w: 44, h: 44, quando: 'depois', cls: 'vin-surge', desenha(c) { c.lineWidth = 2.6; disco(c, COR.vermelho, 22, 22, 19, true); redonda(c, COR.creme, 9, 18, 26, 8, 2); } },
+            { rotulo: p.depois, x: 214, y: 104, quando: 'depois', destaque: true, v: { '--d': '350ms' } },
+          ],
+        };
+      },
+    },
+
+    'mercadorias-da-colonia': {
+      // O desenho é fixo: pano, pão de açúcar e rolo de fumo, nessa ordem. Os rótulos dão nome a cada um.
+      o_que: 'um cais antigo com três mercadorias: um rolo de pano, um pão de açúcar e um rolo de fumo',
+      campos: { rotulos: { tipo: 'textos', min: 3, max: 3, cada: ROTULO_TEXTO, obrigatorio: true }, depois: { tipo: 'texto', max: ROTULO_LONGO } },
+      descrever(p, depois) {
+        const r = p.rotulos;
+        return `um cais de madeira, com um veleiro balançando no mar ao fundo. No cais, três mercadorias: um rolo de pano claro (${r[0]}), um cone branco (${r[1]}) e um rolo de corda escura (${r[2]})${depois ? `. Moedas de metal aparecem ao lado das três, que continuam no lugar${p.depois ? `. Aparece o rótulo: “${p.depois}”` : ''}` : ''}`;
+      },
+      montar(p) {
+        const r = p.rotulos, xs = [62, 160, 258], CHAO = 176;
+        const partes = [
+          ...nuvens([[10, 46, 0.7, 17], [150, 34, 0.5, 21, -8]]),
+          // o veleiro, no mar
+          { x: 196, y: 52, w: 108, h: 84, cls: 'vin-vaivem', v: { '--ay': '2.6%', '--t': '2.6s' }, desenha(c) {
+            c.lineWidth = 2.2;
+            for (const x of [40, 70]) linha(c, COR.traco, 2.4, [x, 62], [x, 6]);
+            forma(c, COR.creme, [[18, 16], [38, 12], [38, 52], [14, 50]], true);
+            forma(c, COR.creme, [[44, 10], [68, 8], [68, 54], [42, 52]], true);
+            forma(c, COR.cremeSombra, [[74, 22], [94, 28], [74, 52]], true);
+            forma(c, COR.madeira, [[6, 60], [102, 60], [92, 78], [18, 78]], true);
+            linha(c, COR.madeiraSombra, 1.6, [12, 67], [98, 67]);
+            forma(c, COR.vermelho, [[40, 6], [52, 3], [40, 0]], true);
+          } },
+          { x: -40, y: 126, w: 400, h: 10, cls: 'vin-corre', v: { '--px': '-10%', '--t': '5s' }, desenha: c => { for (let x = 0; x < 400; x += 40) { linha(c, COR.espuma, 2, [x + 4, 4], [x + 22, 4]); linha(c, COR.espuma, 1.4, [x + 27, 7], [x + 35, 7]); } } },
+          // as mercadorias, no cais
+          { x: 0, y: 96, w: W, h: 90, desenha(c) {
+            const b = CHAO - 96;
+            c.lineWidth = 2.4;
+            // o rolo de pano
+            caixa(c, COR.creme, xs[0] - 30, b - 30, 56, 30, true);
+            for (const k of [8, 20, 32, 44]) linha(c, COR.cremeSombra, 1.6, [xs[0] - 30 + k, b - 28], [xs[0] - 30 + k, b - 2]);
+            elipse(c, COR.creme, xs[0] + 26, b - 15, 8, 15, true); elipse(c, COR.cremeSombra, xs[0] + 26, b - 15, 3, 6, true);
+            caixa(c, PARTES[0], xs[0] - 12, b - 30, 9, 30, true);
+            // o pão de açúcar, em cima da fôrma de barro
+            forma(c, COR.terra, [[xs[1] - 24, b], [xs[1] + 24, b], [xs[1] + 18, b - 12], [xs[1] - 18, b - 12]], true);
+            c.beginPath(); c.moveTo(xs[1] - 17, b - 12); c.quadraticCurveTo(xs[1] - 10, b - 58, xs[1], b - 64); c.quadraticCurveTo(xs[1] + 10, b - 58, xs[1] + 17, b - 12); c.closePath();
+            c.fillStyle = '#fffaf0'; c.fill(); c.stroke();
+            curva(c, COR.cremeSombra, 2, xs[1] + 6, b - 50, xs[1] + 11, b - 34, xs[1] + 12, b - 18);
+            // o rolo de fumo: corda enrolada
+            for (let l = 0; l < 4; l++) { elipse(c, COR.madeiraSombra, xs[2], b - 6 - l * 9, 26 - l * 1.5, 7, true); curva(c, COR.madeira, 1.6, xs[2] - 18 + l, b - 8 - l * 9, xs[2], b - 3 - l * 9, xs[2] + 18 - l, b - 8 - l * 9); }
+            elipse(c, COR.madeira, xs[2], b - 35, 9, 3, true);
+          } },
+        ];
+        r.forEach((t, i) => partes.push({ rotulo: t, x: xs[i], y: 198 }));
+        // depois: as moedas de metal chegam, e as mercadorias continuam valendo
+        [[xs[0] + 46, 0], [xs[1] + 40, 1], [xs[1] - 44, 2]].forEach(([x, i]) => partes.push({ x: x - 12, y: CHAO - 25, w: 24, h: 24, quando: 'depois', cls: 'vin-surge', v: { '--d': `${150 + i * 180}ms` }, desenha: c => { c.lineWidth = 2; moeda(c, 12, 12, 10.5); } }));
+        partes.push({ rotulo: p.depois, x: 110, y: 22, quando: 'depois', destaque: true, v: { '--d': '650ms' } });
+        return {
+          depoisMs: 1000,
+          fundo(c, v) {
+            ceu(c, v, 122);
+            chao(c, v, 120, COR.mar); c.fillStyle = COR.marClaro; c.fillRect(v.x0, 120, v.x1 - v.x0, 2.5);
+            chao(c, v, 150, COR.madeira);
+            c.fillStyle = COR.madeiraClara; c.fillRect(v.x0, 150, v.x1 - v.x0, 4);
+            c.fillStyle = COR.madeiraSombra;
+            for (let x = Math.floor(v.x0 / 46) * 46; x < v.x1; x += 46) c.fillRect(x, 154, 2, v.y1 - 154);
+          },
+          partes,
+        };
+      },
+    },
+
+    'caixa-eletronico': {
+      o_que: 'um caixa eletrônico soltando notas, com uma fila de gente esperando',
+      campos: { valor: { tipo: 'texto', max: 5 }, depois: { tipo: 'texto', max: ROTULO_LONGO } },
+      descrever: (p, depois) => `um caixa eletrônico na calçada, com uma nota saindo pela boca dele, e três pessoas em fila esperando a vez${depois ? `. Em cima da fila aparece uma nota grande${p.valor ? `, com o número ${p.valor}` : ''}${p.depois ? `: ${p.depois}` : ''}` : ''}`,
+      montar(p) {
+        const fila = [[196, 1.5, PARTES[3], COR.madeiraClara], [240, 1.42, PARTES[0], COR.morro], [282, 1.36, PARTES[1], COR.madeira]];
+        return {
+          depoisMs: 800,
+          fundo(c, v) {
+            chao(c, v, v.y0, COR.parede);
+            c.fillStyle = COR.paredeSombra;
+            for (let y = 214 - 30; y > v.y0; y -= 30) c.fillRect(v.x0, y, v.x1 - v.x0, 2);
+            cais(c, v, 214);
+          },
+          partes: [
+            // a nota que sai (por baixo da boca do caixa)
+            { x: 58, y: 142, w: 60, h: 30, cls: 'vin-vaivem', v: { '--ay': '16%', '--t': '0.8s' }, desenha: c => { c.lineWidth = 2; nota(c, 3, 2, 54, 26); } },
+            { x: 26, y: 34, w: 124, h: 180, desenha(c) {
+              c.lineWidth = 2.6;
+              redonda(c, COR.aco, 4, 4, 116, 176, 8, true);
+              caixa(c, COR.acoClaro, 5.4, 5.4, 10, 173.2);
+              redonda(c, COR.marinhoSombra, 22, 16, 80, 54, 5, true);
+              redonda(c, COR.vidro, 28, 22, 68, 42, 3);
+              for (const y of [32, 42, 52]) redonda(c, COR.marinho, 36, y, y === 32 ? 30 : 50, 4.4, 2.2);
+              for (let l = 0; l < 2; l++) for (let i = 0; i < 4; i++) redonda(c, COR.creme, 30 + i * 17, 80 + l * 12, 12, 8, 2, true);
+              redonda(c, COR.traco, 26, 106, 72, 10, 4);                              // a boca das notas
+              caixa(c, COR.amarelo, 30, 150, 64, 8, true);
+            } },
+            ...fila.map(([x, k, roupa, pele], i) => ({ x: x - 22, y: 214 - 76, w: 44, h: 78, cls: 'vin-vaivem', v: { '--ax': '2.5%', '--t': `${2 + i * 0.4}s`, '--d': `${-i * 0.6}s` }, desenha: c => { c.lineWidth = 2.4; gente(c, 22, 76, k, roupa, pele); } })),
+            { x: 186, y: 44, w: 112, h: 60, quando: 'depois', cls: 'vin-surge', v: { '--d': '150ms' }, desenha: c => { c.lineWidth = 2.6; nota(c, 3, 3, 106, 54, p.valor || '', PARTES[0], PARTES_SOMBRA[0]); } },
+            { rotulo: p.depois, x: 160, y: 16, quando: 'depois', destaque: true, v: { '--d': '450ms' } },   // em cima, no meio: acima do caixa, sem cobrir nada
+          ],
+        };
+      },
+    },
+
+    'barraca-com-placa': {
+      o_que: 'uma barraca de frutas com uma plaquinha de código para pagar pelo celular',
+      campos: { depois: { tipo: 'texto', max: ROTULO_LONGO } },
+      descrever: (p, depois) => `uma barraca de frutas na rua, debaixo de um toldo listrado, com o vendedor atrás do balcão. No balcão, um pote de vidro com moedas e uma plaquinha com um código quadriculado. Um celular se aproxima da plaquinha${depois ? `, e um sinal de certo aparece na frente do balcão, embaixo da plaquinha${p.depois ? `. Aparece o rótulo: “${p.depois}”` : ''}` : ''}`,
+      montar(p) {
+        return {
+          depoisMs: 700,
+          fundo(c, v) { ceu(c, v, 214); cais(c, v, 214); },
+          partes: [
+            ...nuvens([[8, 30, 0.55, 19], [248, 24, 0.5, 22, -9]]),
+            { x: 0, y: 0, w: W, h: H, desenha(c) {
+              c.lineWidth = 2.6;
+              for (const x of [40, 266]) caixa(c, COR.aco, x, 60, 8, 154, true);
+              gente(c, 150, 150, 1.7, PARTES[3], COR.madeiraClara);                       // o vendedor
+              for (let i = 0; i < 7; i++) {                                                 // o toldo
+                const x = 28 + i * 37;
+                c.beginPath(); c.moveTo(x, 34); c.lineTo(x + 37, 34); c.lineTo(x + 37, 60); c.arc(x + 18.5, 60, 18.5, 0, Math.PI); c.closePath();
+                c.fillStyle = i % 2 ? COR.creme : PARTES[1]; c.fill(); c.stroke();
+              }
+              caixa(c, COR.madeiraClara, 30, 132, 254, 12, true);                           // o balcão
+              caixa(c, COR.madeira, 36, 144, 242, 70, true);
+              for (const x of [96, 156, 216]) linha(c, COR.madeiraSombra, 1.8, [x, 146], [x, 212]);
+              // as frutas, em dois caixotes inclinados
+              c.lineWidth = 2;
+              forma(c, COR.madeiraSombra, [[44, 132], [118, 132], [112, 110], [50, 110]], true);
+              [[60, 116, COR.vermelho], [76, 114, COR.amarelo], [92, 116, COR.vermelho], [104, 118, PARTES[3]], [68, 104, PARTES[3]], [86, 102, COR.amarelo]].forEach(([x, y, cor]) => disco(c, cor, x, y, 8.5, true));
+              // o pote de moedas
+              redonda(c, 'rgba(216, 246, 247, 0.55)', 178, 100, 26, 32, 5, true);
+              for (const [x, y] of [[185, 124], [196, 125], [190, 117]]) { c.lineWidth = 1.4; moeda(c, x, y, 5); }
+              c.lineWidth = 2; caixa(c, COR.aco, 176, 96, 30, 6, true);
+              // a plaquinha com o código
+              forma(c, COR.creme, [[222, 132], [262, 132], [258, 88], [226, 88]], true);
+              quadriculado(c, 231, 96, 22);
+            } },
+            // o celular, chegando perto da plaquinha
+            { x: 256, y: 60, w: 46, h: 84, gira: -16, cls: 'vin-vaivem', v: { '--ax': '9%', '--ay': '5%', '--t': '1.4s' }, desenha: c => { c.lineWidth = 2.4; celular(c, 3, 3, 40, 78); redonda(c, PARTES[0], 12, 24, 22, 22, 4); } },
+            { x: 225, y: 150, w: 34, h: 34, quando: 'depois', cls: 'vin-surge', v: { '--d': '120ms' }, desenha: c => { c.lineWidth = 2.4; certinho(c, 17, 17, 14); } },
+            { rotulo: p.depois, x: 160, y: 14, quando: 'depois', destaque: true, v: { '--d': '350ms' } },
+          ],
+        };
+      },
+    },
+
+    'corte-de-zeros': {
+      o_que: 'uma nota com o número 1000 e uma tesoura em cima dos zeros',
+      campos: { depois: { tipo: 'texto', max: ROTULO_LONGO } },
+      descrever: (p, depois) => `uma nota grande em cima de uma mesa, com o número 1000, e uma tesoura que abre e fecha em cima dos três zeros${depois ? `. Os três zeros somem, e na nota fica só o número 1${p.depois ? `. Aparece o rótulo: “${p.depois}”` : ''}` : ''}`,
+      montar(p) {
+        const NX = 28, NY = 86, NW = 264, NH = 112;
+        const zeros = c => { for (const x of [118, 166, 214]) letra(c, '0', x, NH / 2 + 3, 62, COR.creme); };
+        const lamina = lado => c => {   // canvas de 110 × 60, com o pino em (55, 30)
+          c.lineWidth = 2.4;
+          forma(c, COR.cremeSombra, [[55, 26], [55, 34], [4, 30 + lado * 3]], true);
+          linha(c, COR.traco, 6.5, [55, 30], [86, 30 - lado * 12]); linha(c, COR.vermelho, 3, [55, 30], [86, 30 - lado * 12]);
+          c.lineWidth = 5.6; c.strokeStyle = COR.traco; disco(c, null, 95, 30 - lado * 15, 9, true);
+          c.lineWidth = 2.6; c.strokeStyle = COR.vermelho; disco(c, null, 95, 30 - lado * 15, 9, true);
+          c.strokeStyle = COR.traco; c.lineWidth = 2;
+          disco(c, COR.aco, 55, 30, 3.4, true);
+        };
+        return {
+          depoisMs: 1100,
+          fundo(c, v) { salaComMesa(c, v, 70); },
+          partes: [
+            { x: NX, y: NY, w: NW, h: NH, desenha(c) {
+              c.lineWidth = 2.8;
+              redonda(c, COR.grama, 3, 3, NW - 6, NH - 6, 10, true);
+              c.strokeStyle = COR.creme; c.lineWidth = 3; arredondar(c, 14, 14, NW - 28, NH - 28, 6); c.stroke();
+              letra(c, '1', 64, NH / 2 + 3, 62, COR.creme);
+              c.setLineDash([5, 5]); linha(c, COR.creme, 2, [91, 18], [91, NH - 18]); c.setLineDash([]);
+            } },
+            { x: NX, y: NY, w: NW, h: NH, quando: 'antes', desenha: zeros },
+            { x: NX, y: NY, w: NW, h: NH, quando: 'depois', wcls: 'vin-some', v: { '--t': '1s' }, desenha: zeros },
+            // a tesoura: duas lâminas que giram em volta do mesmo pino, uma para cada lado
+            { x: 140, y: 24, w: 110, h: 60, origem: '50% 50%', cls: 'vin-balanca', v: { '--a': '8deg', '--t': '0.6s' }, desenha: lamina(1) },
+            { x: 140, y: 24, w: 110, h: 60, origem: '50% 50%', cls: 'vin-balanca', v: { '--a': '-8deg', '--t': '0.6s' }, desenha: lamina(-1) },
+            { rotulo: p.depois, x: 160, y: 214, quando: 'depois', destaque: true, v: { '--d': '900ms' } },
+          ],
+        };
+      },
+    },
+
     'caminho': {
       // A cena da tela "ordenar": as opções viram paradas desenhadas, que a pessoa toca na ordem. Cada parada fica no
       // lugar da opção dela (a ordem do arquivo, já embaralhada), em zigue-zague: nem a posição nem o texto
@@ -1660,6 +2586,8 @@
         carga: { tipo: 'texto', max: CARGA_TEXTO, aviso_sem: { campo: 'vira', texto: 'a gota que viaja no caminho certo sai amarela, a cor de derivado: se a carga é petróleo bruto do começo ao fim, o desenho fica com a cor errada' } },
         vira: { tipo: 'texto', max: VIRA_TEXTO, exige: ['carga', 'vira_em'] },
         vira_em: { tipo: 'parada', de: 'paradas', exige: ['vira'] },
+        // caminho que não é de petróleo: quem viaja é a bolha clara de sempre, e a última parada não enche de líquido
+        sem_gota: { tipo: 'logico' },
       },
       descrever(p, depois, ordem) {
         const nomes = p.nomes || p.paradas, n = p.paradas.length;
@@ -1691,7 +2619,7 @@
         const nomes = p.nomes || p.paradas;
         return {
           depoisMs: (n - 1) * CAMINHO.TRECHO + CAMINHO.FECHO,
-          ordem: { pos, R, carga: p.carga || null, vira: p.vira || null, viraEm: p.vira ? p.paradas.indexOf(p.vira_em) : -1 },
+          ordem: { pos, R, carga: p.carga || null, vira: p.vira || null, viraEm: p.vira ? p.paradas.indexOf(p.vira_em) : -1, semGota: p.sem_gota === true },
           fundo(c, v) {
             const g = c.createLinearGradient(0, v.y0, 0, v.y1);
             g.addColorStop(0, COR.parede);
@@ -2172,7 +3100,7 @@
         forma(c, cor, [[x1 + ux * 1.5, y0 + uy * 1.5], [x1 - ux * 9 - uy * 6.5, y0 - uy * 9 + ux * 6.5], [x1 - ux * 9 + uy * 6.5, y0 - uy * 9 - ux * 6.5]], true);
       })];
       if (modo !== 'parado' && !reduzir()) {
-        const tipo = !corrida ? 'bolha' : o.viraEm >= 0 && k < o.seq.indexOf(o.viraEm) ? 'bruta' : 'produto';
+        const tipo = !corrida || o.semGota ? 'bolha' : o.viraEm >= 0 && k < o.seq.indexOf(o.viraEm) ? 'bruta' : 'produto';
         const anda = novo('div', 'vin-fio-x'), desvia = novo('div', 'vin-fio-y');
         Object.assign(anda.style, { left: pct(folga, w), width: pct(g.L, w), height: pct(Math.abs(g.flecha) / 2, h) });
         desvia.style.setProperty('--b', g.flecha < 0 ? '-100%' : '100%');
@@ -2217,7 +3145,8 @@
       const o = cena.ordem, ultima = o.nos[o.seq[o.seq.length - 1]];
       if (!ultima) return;
       const espera = reduzir() ? 0 : (o.seq.length - 1) * CAMINHO.TRECHO, lado = CAMINHO.ARTE_R * 2, de = cena.telas.length;
-      montar([{ x: 0, y: 0, w: lado, h: lado, wcls: 'vin-enche', v: { '--nivel': '62%', '--t': '900ms', '--d': `${espera}ms` }, desenha(c) {
+      // (com "sem_gota", nada enche: o caminho não é de líquido)
+      if (!o.semGota) montar([{ x: 0, y: 0, w: lado, h: lado, wcls: 'vin-enche', v: { '--nivel': '62%', '--t': '900ms', '--d': `${espera}ms` }, desenha(c) {
         c.globalAlpha = 0.9;
         c.fillStyle = PARTES[2];
         c.beginPath(); c.moveTo(0, lado);
