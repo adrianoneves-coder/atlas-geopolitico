@@ -12,10 +12,12 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 - **Conteúdo:** começa do básico, com perguntas que a pessoa consiga responder e respostas curtas. A primeira jornada passa a ser a do dinheiro; o petróleo vira uma jornada mais adiante. Base inicial escolhida por ele: os livros *Crash* (Versignassi) e *Economia Básica* (Sowell), "para tentar gerar trilhas mais básicas e dps ir avançando".
 - **O fio da jornada do dinheiro**, em sete unidades: o que é dinheiro; quem decide o preço; por que tudo sobe; de onde vem o dinheiro do banco; o que é a bolsa; como o mundo quebra; por que o dólar manda. À pergunta "O fio de sete unidades da jornada do dinheiro serve como ponto de partida?", ele respondeu "Serve, segue" (2026-12-27).
 - **Visual:** o de hoje foi avaliado como pouco atrativo e pesado. A direção é fundo claro, cores vivas e personagens simples. A paleta ainda não foi definida.
-- **Personagens:** Rumo e Lia saem. Entram cinco: Bia (capivara, a principal), Cara (cachorra caramelo), Erre ou Tuca (tucano), Piter e Uni (unicórnio). A arte dos cinco está no PR 164, aberto por outra sessão.
-- **Etapas, na ordem** (proposta da orquestradora): (1) o direcional entra no repositório (A-123); (2) roteiro jogável da unidade 1 do dinheiro, para o dono avaliar o conteúdo (A-124); (3) paleta e telas novas, para ele escolher (A-125); (4) os personagens novos no tocador (A-126); (5) a unidade 1 com o visual e os personagens novos; (6) as unidades 2 a 7.
+- **Personagens:** Rumo e Lia saem. Entram cinco: Bia (capivara, a principal), Cara (cachorra caramelo), Tuca (tucano), Piter (gato) e Uni (unicórnio). A arte dos cinco está no PR 164, aberto por outra sessão.
+- **Etapas, na ordem** (proposta da orquestradora): (1) o direcional entra no repositório (A-123); (2) roteiro jogável da unidade 1 do dinheiro, para o dono avaliar o conteúdo (A-124); (3) paleta e telas novas, para ele escolher (com a sessão de design); (4) os personagens novos no tocador (A-126); (5) a unidade 1 com o visual e os personagens novos; (6) as unidades 2 a 7.
 - **O que fica como está até ele decidir:** as unidades do petróleo no ar, o tocador e o formato das unidades. O que este direcional contradiz nos parágrafos abaixo (os personagens Rumo e Lia, o piloto de Ormuz como porta de entrada) deixa de valer.
-- **Em aberto com o dono:** o nome do tucano (Erre ou Tuca); qual dos cinco é o Piter; quem monta as telas novas, que ele disse que "estavam sendo montadas" em outra sessão; se a trilha do petróleo continua publicada.
+- **Respostas do dono no questionário de 2026-12-27:** o tucano se chama Tuca; o Piter é o gato; cores e telas novas ficam com a outra sessão, a de design ("A outra sessão"), e esta fila fica com o conteúdo das lições; a unidade 1 do dinheiro espera ele mandar começar ("Espera").
+- **Como as sessões se falam** (ele perguntou em 2026-12-27, porque a sessão de design tem o plano e as telas e não tinha as notas dos livros): o que as duas precisam ler fica no repositório. `docs/direcional.md` e `docs/jornada-dinheiro.md` estão no PR 166. As duas sessões da nuvem ("Revisão de estrutura de software" e "Padronizar pés dos personagens") receberam recado em 2026-12-27; a resposta delas chega por push no GitHub. A orquestradora não mexe em `design/`, `personagens/`, cores nem telas.
+- **Em aberto com o dono:** se a trilha do petróleo continua publicada; a unidade 5 da OPEP, que a sessão de design começou pelo plano anterior (branch `claude/compassionate-gauss-rsjeyl`).
 
 A ordem combinada no mesmo dia, depois desta etapa: (2) as cinco missões no formato aprovado e teste com cinco pessoas; (3) mais duas trilhas; (4) lançamento gratuito com endereço próprio e contagem de uso; (5) cobrar. Vídeo educativo fica para depois da etapa 2, por decisão do dono ("acho que o vídeo n precisa ser feito agr"); o roteiro do piloto está guardado no PR 109, em rascunho.
 
@@ -67,7 +69,7 @@ _(máximo de 3 itens)_
 - **Porte:** P · **Modelo:** Fable 5.2 · **Meta:** Jogo 2
 - **Feito por:** Fable 5.2 (orquestradora). Sem revisão por outro modelo: são só textos, sem código.
 - Pedido do dono em 2026-12-27: comunicar o direcional novo e os personagens novos ao Codex e ao `CLAUDE.md`.
-- **O que faz:** cria `docs/direcional.md` (para quem é o jogo, o que se ensina e em que ordem, como tratar as fontes, visual e os cinco personagens). O `CLAUDE.md` ganha duas linhas que apontam para ele, sem mudar regra. O `AGENTS.md` ganha a regra 10: o Codex lê o direcional antes de tarefa do jogo e não gera arte de personagem aposentado.
+- **O que faz:** cria `docs/direcional.md` (para quem é o jogo, o que se ensina e em que ordem, como tratar as fontes, visual e os cinco personagens) e `docs/jornada-dinheiro.md` (o que os dois livros dão, a ordem das sete unidades e o material da unidade 1), para as sessões da nuvem e o Codex lerem o mesmo que a orquestradora. O `CLAUDE.md` ganha duas linhas que apontam para ele, sem mudar regra. O `AGENTS.md` ganha a regra 10: o Codex lê o direcional antes de tarefa do jogo e não gera arte de personagem aposentado.
 - [x] O direcional está escrito sem dado pessoal, sem caminho da máquina e sem nome de terceiros.
 - [x] O `CLAUDE.md` só ganhou as duas linhas; a regra 9 do `AGENTS.md` continua a mesma.
 - [x] `check-data` passa e a verificação automática do PR está verde.
@@ -79,8 +81,13 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
+_(nenhum item)_
+
+## Bloqueadas
+
 ### A-124 · Jornada do dinheiro, unidade 1: "O que é dinheiro?" (roteiro jogável)
 - **Porte:** G · **Modelo:** Fable 5.2; revisão Opus 5.5 e Sonnet 5.5 · **Meta:** Jogo 2
+- **Bloqueada:** o dono escolheu esperar (questionário de 2026-12-27, opção "Espera"). Começa quando ele mandar.
 - Primeira unidade do direcional novo (2026-12-27). Serve para o dono avaliar o conteúdo jogando, antes de qualquer tela ou arte nova. O material de partida está nas notas de leitura dos dois livros (fora do repositório) e na análise que o dono recebeu em 2026-12-27.
 - Pergunta grande: por que um pedaço de papel vale alguma coisa? Três lições: (1) o que pode ser dinheiro; (2) do grão ao número na tela; (3) dinheiro de menos e dinheiro de mais. Fecha com "E no Brasil?".
 - [ ] Unidade nova em `atlas/lab/unidade/unidades/`, no formato do `LEIAME.md`, jogável no tocador de hoje, com entrada na trilha do laboratório.
@@ -89,23 +96,16 @@ _(máximo de 3 itens)_
 - [ ] **Fatos com fonte e ano à vista.** Nenhum número entra só por estar no livro: cada um é conferido em fonte pública, aberta e lida na execução. O dado do Brasil de hoje vem do Banco Central.
 - [ ] **Fontes misturadas:** além do *Crash*, pelo menos duas outras fontes; nenhuma responde por mais da metade dos fatos em tela.
 - [ ] Os trechos que os leitores marcaram como erro do livro não entram (lista nos "Cuidados" das notas).
-- [ ] O palpite errado é do tucano; quem explica é a capivara. Sem arte de personagem nesta entrega: as falas saem sem figura, e a cena final fica para depois da A-126.
+- [ ] O palpite errado é da Tuca (o tucano); quem explica é a Bia (a capivara). Sem arte de personagem nesta entrega: as falas saem sem figura, e a cena final fica para depois da A-126.
 - [ ] Cada tela tem recurso visual próprio (mapa, ordem, gráfico ou vinheta). Desenho genérico reaproveitado não vale. Sem foto nova e sem imagem gerada.
 - [ ] O formato da tela de ordenar com cena não é tratado como padrão: entra só onde o conteúdo pedir.
 - [ ] Sem rolagem em 375 × 812 e em 1280 × 800; console sem erros; `validar-unidade.mjs` passa na unidade nova e nas outras; `check-data` passa; versão do laboratório trocada.
 - Só mexe em `atlas/lab/`.
 
-## Bloqueadas
-
-### A-125 · Visual novo: paleta e telas para o dono escolher
-- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus 5.5 · **Meta:** Jogo 2
-- **Bloqueada:** o dono disse em 2026-12-27 que as telas novas "estavam sendo montadas" em outra sessão. Quem monta a proposta de paleta e de telas: esta fila ou a outra sessão?
-- O que seria: duas ou três opções de paleta clara aplicadas às telas principais (trilha, pergunta, acerto e erro, fim da parte), em página do laboratório, para ele escolher. Contraste e daltonismo conferidos em cada opção.
-
 ### A-126 · Tocador: os cinco personagens novos no lugar do Rumo e da Lia
 - **Porte:** G · **Modelo:** Fable 5.2; revisão Opus 5.5 · **Meta:** Jogo 2
-- **Bloqueada:** espera o dono mesclar o PR 164 (a arte dos cinco) e fechar dois nomes: o tucano é Erre ou Tuca? Qual dos cinco é o Piter?
-- O que seria: a arte de `personagens/` preparada para o tocador (tamanhos leves, expressões), Bia e o tucano nas falas, Piter no botão de dica, Uni no fim do módulo. A arte antiga sai das unidades.
+- **Bloqueada:** espera o dono mesclar o PR 164 (a arte dos cinco). Os nomes já estão fechados: Bia, Cara, Tuca, Piter (o gato) e Uni.
+- O que seria: a arte de `personagens/` preparada para o tocador (tamanhos leves, expressões), Bia e Tuca nas falas, Piter no botão de dica, Uni no fim do módulo. A arte antiga sai das unidades.
 
 ## Com o Codex
 
@@ -160,7 +160,8 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 ## Ideias
 
-- **Jornada do dinheiro: unidade 1 com o visual e os personagens novos** (2026-12-27). Depois de o dono avaliar o conteúdo (A-124), escolher a paleta (A-125) e de os personagens entrarem no tocador (A-126): cena final com a Bia e o tucano, Uni no fim do módulo, telas no visual claro.
+- **Visual novo no tocador** (era a A-125; o número não é reutilizado). O dono escolheu em 2026-12-27 que a proposta de cores e telas fica com a sessão de design. Quando ele aprovar a paleta e as telas dela: aplicar no tocador e na trilha, com contraste e daltonismo conferidos.
+- **Jornada do dinheiro: unidade 1 com o visual e os personagens novos** (2026-12-27). Depois de o dono avaliar o conteúdo (A-124), escolher a paleta (sessão de design) e de os personagens entrarem no tocador (A-126): cena final com a Bia e a Tuca, Uni no fim do módulo, telas no visual claro.
 - **Jornada do dinheiro: unidades 2 a 7** (2026-12-27). Preço; inflação e congelamento; bancos e juros; bolsa e bolhas; 1929 e 2008; dólar e câmbio. A unidade 7 é a que os dois livros cobrem pior e pede outra fonte. Uma por vez, depois de o dono aprovar a anterior.
 - **Jornada do dinheiro: outros livros** (2026-12-27). Sugestões da orquestradora para completar as fontes, nenhuma na pasta de livros: *Sapiens* (capítulo do dinheiro), *A Ascensão do Dinheiro* (Ferguson), *Saga Brasileira* (Miriam Leitão), *Economia: Modo de Usar* (Ha-Joon Chang), *O Economista Clandestino* (Harford), *Introdução à Economia* (Mankiw). O dono decide quais consegue.
 - **Central de Projetos: etapas do produto pelo direcional novo** (2026-12-27). `tools/painel-etapas.json` ainda descreve as etapas antigas; mudar com o dono.
