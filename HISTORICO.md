@@ -5,6 +5,20 @@ O formato é o do backlog, porque `tools/painel.mjs` lê os dois.
 
 ## Feito
 
+### A-123 · Direcional do jogo no repositório
+- **Porte:** P · **Modelo:** Fable 5.2 · **Meta:** Jogo 2
+- **Feito por:** Fable 5.2 (orquestradora). Sem revisão por outro modelo: são só textos, sem código.
+- Pedido do dono em 2026-12-27: comunicar o direcional novo e os personagens novos ao Codex e ao `CLAUDE.md`.
+- **O que faz:** cria `docs/direcional.md` (para quem é o jogo, o que se ensina e em que ordem, como tratar as fontes, visual e os cinco personagens) e `docs/jornada-dinheiro.md` (o que os dois livros dão, a ordem das sete unidades e o material da unidade 1), para as sessões da nuvem e o Codex lerem o mesmo que a orquestradora. O `CLAUDE.md` ganha duas linhas que apontam para ele, sem mudar regra. O `AGENTS.md` ganha a regra 10: o Codex lê o direcional antes de tarefa do jogo e não gera arte de personagem aposentado.
+- [x] O direcional está escrito sem dado pessoal, sem caminho da máquina e sem nome de terceiros.
+- [x] O `CLAUDE.md` só ganhou as duas linhas; a regra 9 do `AGENTS.md` continua a mesma.
+- [x] `check-data` passa e a verificação automática do PR está verde.
+- [x] O Codex foi avisado pela caixa (P-0054).
+- Não testado: nada roda; o navegador não se aplica.
+- Aprovado pelo dono no chat em 2026-12-27 ("Aprova o PR 166") e mesclado pela orquestradora.
+- **Como testar:** ler `docs/direcional.md` no PR e conferir se diz o que foi decidido.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/166
+
 ### A-122 · Lição 1: abertura composta, desenho próprio da tela 8 e recapitulação animada
 - **Porte:** G · **Modelo:** Fable 5.2; revisão Opus 5.5 e Sonnet 5.5 · **Meta:** Jogo 2
 - **Feito por:** Fable 5.2 (`dev-m` com o modelo trocado); revisão Opus 5.5 (`revisor`), um defeito médio e três baixos; revisão Sonnet 5.5 (`revisor` com o modelo trocado), um médio e três baixos; todos corrigidos pelo implementador na mesma branch, menos a rolagem de 10 px da tela 8 em 360 × 640, que já existia; segunda rodada do Sonnet sem achados; conferência no navegador pela Fable 5.2 (orquestradora), antes e depois das correções. PR 165 mesclado em 2026-12-27 (só mexe em `atlas/lab/`).

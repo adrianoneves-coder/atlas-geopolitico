@@ -7,7 +7,7 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 **Meta atual: Jogo, etapa 2 — o formato do jogo** (decidida em 2026-12-16). A missão modelo foi entregue e o dono rejeitou o formato; o plano para repensar o jogo, que ele aprovou no mesmo dia, está logo abaixo e é o que o loop segue. Como a meta começou: O dono jogou a etapa 1, não gostou do resultado e pediu para ver o formato antes de construir o resto; à pergunta "Começo pela missão modelo?" respondeu "Sim, começa". Uma missão só é refeita com som, lugar marcado no globo, mapinha no cartão e imagem de perto. O dono joga e diz se o formato serve antes de ele ser aplicado às outras. Entram na meta os itens marcados com `**Meta:** Jogo 2`.
 
-**Direcional novo do jogo, decidido pelo dono em 2026-12-27.** Ele pôs na pasta do projeto uma análise de experiência de uso e de marca, fora do repositório, e disse no chat: "nesse arquivo possui todo nosso direcional e que devemos seguir", "vamos precisar repensar as telas, cores" e "o desing dos personagens mudou e montamos novos personagens". O resumo está em `docs/direcional.md` (PR 166, que espera o dono). O que muda:
+**Direcional novo do jogo, decidido pelo dono em 2026-12-27.** Ele pôs na pasta do projeto uma análise de experiência de uso e de marca, fora do repositório, e disse no chat: "nesse arquivo possui todo nosso direcional e que devemos seguir", "vamos precisar repensar as telas, cores" e "o desing dos personagens mudou e montamos novos personagens". O resumo está em `docs/direcional.md` (PR 166, mesclado em 2026-12-27 com a aprovação dele). O que muda:
 
 - **Conteúdo:** começa do básico, com perguntas que a pessoa consiga responder e respostas curtas. A primeira jornada passa a ser a do dinheiro; o petróleo vira uma jornada mais adiante. Base inicial escolhida por ele: os livros *Crash* (Versignassi) e *Economia Básica* (Sowell), "para tentar gerar trilhas mais básicas e dps ir avançando".
 - **O fio da jornada do dinheiro**, em sete unidades: o que é dinheiro; quem decide o preço; por que tudo sobe; de onde vem o dinheiro do banco; o que é a bolsa; como o mundo quebra; por que o dólar manda. À pergunta "O fio de sete unidades da jornada do dinheiro serve como ponto de partida?", ele respondeu "Serve, segue" (2026-12-27).
@@ -16,7 +16,7 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 - **Etapas, na ordem** (proposta da orquestradora): (1) o direcional entra no repositório (A-123); (2) roteiro jogável da unidade 1 do dinheiro, para o dono avaliar o conteúdo (A-124); (3) paleta e telas novas, para ele escolher (com a sessão de design); (4) os personagens novos no tocador (A-126); (5) a unidade 1 com o visual e os personagens novos; (6) as unidades 2 a 7.
 - **O que fica como está até ele decidir:** as unidades do petróleo no ar, o tocador e o formato das unidades. O que este direcional contradiz nos parágrafos abaixo (os personagens Rumo e Lia, o piloto de Ormuz como porta de entrada) deixa de valer.
 - **Respostas do dono no questionário de 2026-12-27:** o tucano se chama Tuca; o Piter é o gato; cores e telas novas ficam com a outra sessão, a de design ("A outra sessão"), e esta fila fica com o conteúdo das lições; a unidade 1 do dinheiro espera ele mandar começar ("Espera").
-- **Como as sessões se falam** (ele perguntou em 2026-12-27, porque a sessão de design tem o plano e as telas e não tinha as notas dos livros): o que as duas precisam ler fica no repositório. `docs/direcional.md` e `docs/jornada-dinheiro.md` estão no PR 166. As duas sessões da nuvem ("Revisão de estrutura de software" e "Padronizar pés dos personagens") receberam recado em 2026-12-27; a resposta delas chega por push no GitHub. A orquestradora não mexe em `design/`, `personagens/`, cores nem telas.
+- **Como as sessões se falam** (ele perguntou em 2026-12-27, porque a sessão de design tem o plano e as telas e não tinha as notas dos livros): o que as duas precisam ler fica no repositório. `docs/direcional.md` e `docs/jornada-dinheiro.md` estão na `main` (PR 166). As duas sessões da nuvem ("Revisão de estrutura de software" e "Padronizar pés dos personagens") receberam recado em 2026-12-27; a resposta delas chega por push no GitHub. A orquestradora não mexe em `design/`, `personagens/`, cores nem telas.
 - **Em aberto com o dono:** se a trilha do petróleo continua publicada; a unidade 5 da OPEP, que a sessão de design começou pelo plano anterior (branch `claude/compassionate-gauss-rsjeyl`).
 
 A ordem combinada no mesmo dia, depois desta etapa: (2) as cinco missões no formato aprovado e teste com cinco pessoas; (3) mais duas trilhas; (4) lançamento gratuito com endereço próprio e contagem de uso; (5) cobrar. Vídeo educativo fica para depois da etapa 2, por decisão do dono ("acho que o vídeo n precisa ser feito agr"); o roteiro do piloto está guardado no PR 109, em rascunho.
@@ -64,20 +64,6 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 ## Aguardando validação
 
 _(máximo de 3 itens)_
-
-### A-123 · Direcional do jogo no repositório
-- **Porte:** P · **Modelo:** Fable 5.2 · **Meta:** Jogo 2
-- **Feito por:** Fable 5.2 (orquestradora). Sem revisão por outro modelo: são só textos, sem código.
-- Pedido do dono em 2026-12-27: comunicar o direcional novo e os personagens novos ao Codex e ao `CLAUDE.md`.
-- **O que faz:** cria `docs/direcional.md` (para quem é o jogo, o que se ensina e em que ordem, como tratar as fontes, visual e os cinco personagens) e `docs/jornada-dinheiro.md` (o que os dois livros dão, a ordem das sete unidades e o material da unidade 1), para as sessões da nuvem e o Codex lerem o mesmo que a orquestradora. O `CLAUDE.md` ganha duas linhas que apontam para ele, sem mudar regra. O `AGENTS.md` ganha a regra 10: o Codex lê o direcional antes de tarefa do jogo e não gera arte de personagem aposentado.
-- [x] O direcional está escrito sem dado pessoal, sem caminho da máquina e sem nome de terceiros.
-- [x] O `CLAUDE.md` só ganhou as duas linhas; a regra 9 do `AGENTS.md` continua a mesma.
-- [x] `check-data` passa e a verificação automática do PR está verde.
-- [x] O Codex foi avisado pela caixa (P-0054).
-- Não testado: nada roda; o navegador não se aplica.
-- Só o dono mescla: o PR mexe no `CLAUDE.md`.
-- **Como testar:** ler `docs/direcional.md` no PR e conferir se diz o que foi decidido.
-- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/166
 
 ## Prontas
 
