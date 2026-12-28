@@ -67,16 +67,13 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-_(nenhum item)_
-
-## Bloqueadas
-
 ### A-124 · Jornada do dinheiro, unidade 1: "O que é dinheiro?" (roteiro jogável)
 - **Porte:** G · **Modelo:** Fable 5.2; revisão Opus 5.5 e Sonnet 5.5 · **Meta:** Jogo 2
-- **Bloqueada:** o dono escolheu esperar (questionário de 2026-12-27, opção "Espera"). Começa quando ele mandar.
+- O dono mandou começar em 2026-12-27, no chat: "Começa a A-124".
+- A lição 1 segue a sequência que a sessão de design desenhou e mostrou a ele (última compra; o que já foi dinheiro; por que sal e papel serviram; a nota que ninguém aceita; a Lídia no mapa; ordenar do grão ao número na tela), para o jogo e as telas novas contarem a mesma história.
 - Primeira unidade do direcional novo (2026-12-27). Serve para o dono avaliar o conteúdo jogando, antes de qualquer tela ou arte nova. O material de partida está nas notas de leitura dos dois livros (fora do repositório) e na análise que o dono recebeu em 2026-12-27.
 - Pergunta grande: por que um pedaço de papel vale alguma coisa? Três lições: (1) o que pode ser dinheiro; (2) do grão ao número na tela; (3) dinheiro de menos e dinheiro de mais. Fecha com "E no Brasil?".
-- [ ] Unidade nova em `atlas/lab/unidade/unidades/`, no formato do `LEIAME.md`, jogável no tocador de hoje, com entrada na trilha do laboratório.
+- [ ] Unidade nova em `atlas/lab/unidade/unidades/`, no formato do `LEIAME.md`, jogável no tocador de hoje, com entrada na lista de lições do laboratório. A tela da trilha do petróleo não muda.
 - [ ] **Começa do básico:** as duas primeiras perguntas de cada lição são do tipo que qualquer pessoa arrisca sem ter estudado (exemplo: "qual destas coisas já foi dinheiro?").
 - [ ] **Resposta curta:** toda opção cabe em uma linha em 375 px. Nenhuma conta para quem joga.
 - [ ] **Fatos com fonte e ano à vista.** Nenhum número entra só por estar no livro: cada um é conferido em fonte pública, aberta e lida na execução. O dado do Brasil de hoje vem do Banco Central.
@@ -87,6 +84,8 @@ _(nenhum item)_
 - [ ] O formato da tela de ordenar com cena não é tratado como padrão: entra só onde o conteúdo pedir.
 - [ ] Sem rolagem em 375 × 812 e em 1280 × 800; console sem erros; `validar-unidade.mjs` passa na unidade nova e nas outras; `check-data` passa; versão do laboratório trocada.
 - Só mexe em `atlas/lab/`.
+
+## Bloqueadas
 
 ### A-126 · Tocador: os cinco personagens novos no lugar do Rumo e da Lia
 - **Porte:** G · **Modelo:** Fable 5.2; revisão Opus 5.5 · **Meta:** Jogo 2
