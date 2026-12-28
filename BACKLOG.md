@@ -7,6 +7,16 @@ Para mudar a prioridade, mude a ordem. Para pedir algo novo, escreva em "Ideias"
 
 **Meta atual: Jogo, etapa 2 — o formato do jogo** (decidida em 2026-12-16). A missão modelo foi entregue e o dono rejeitou o formato; o plano para repensar o jogo, que ele aprovou no mesmo dia, está logo abaixo e é o que o loop segue. Como a meta começou: O dono jogou a etapa 1, não gostou do resultado e pediu para ver o formato antes de construir o resto; à pergunta "Começo pela missão modelo?" respondeu "Sim, começa". Uma missão só é refeita com som, lugar marcado no globo, mapinha no cartão e imagem de perto. O dono joga e diz se o formato serve antes de ele ser aplicado às outras. Entram na meta os itens marcados com `**Meta:** Jogo 2`.
 
+**Direcional novo do jogo, decidido pelo dono em 2026-12-27.** Ele pôs na pasta do projeto uma análise de experiência de uso e de marca, fora do repositório, e disse no chat: "nesse arquivo possui todo nosso direcional e que devemos seguir", "vamos precisar repensar as telas, cores" e "o desing dos personagens mudou e montamos novos personagens". O resumo está em `docs/direcional.md` (PR 166, que espera o dono). O que muda:
+
+- **Conteúdo:** começa do básico, com perguntas que a pessoa consiga responder e respostas curtas. A primeira jornada passa a ser a do dinheiro; o petróleo vira uma jornada mais adiante. Base inicial escolhida por ele: os livros *Crash* (Versignassi) e *Economia Básica* (Sowell), "para tentar gerar trilhas mais básicas e dps ir avançando".
+- **O fio da jornada do dinheiro**, em sete unidades: o que é dinheiro; quem decide o preço; por que tudo sobe; de onde vem o dinheiro do banco; o que é a bolsa; como o mundo quebra; por que o dólar manda. À pergunta "O fio de sete unidades da jornada do dinheiro serve como ponto de partida?", ele respondeu "Serve, segue" (2026-12-27).
+- **Visual:** o de hoje foi avaliado como pouco atrativo e pesado. A direção é fundo claro, cores vivas e personagens simples. A paleta ainda não foi definida.
+- **Personagens:** Rumo e Lia saem. Entram cinco: Bia (capivara, a principal), Cara (cachorra caramelo), Erre ou Tuca (tucano), Piter e Uni (unicórnio). A arte dos cinco está no PR 164, aberto por outra sessão.
+- **Etapas, na ordem** (proposta da orquestradora): (1) o direcional entra no repositório (A-123); (2) roteiro jogável da unidade 1 do dinheiro, para o dono avaliar o conteúdo (A-124); (3) paleta e telas novas, para ele escolher (A-125); (4) os personagens novos no tocador (A-126); (5) a unidade 1 com o visual e os personagens novos; (6) as unidades 2 a 7.
+- **O que fica como está até ele decidir:** as unidades do petróleo no ar, o tocador e o formato das unidades. O que este direcional contradiz nos parágrafos abaixo (os personagens Rumo e Lia, o piloto de Ormuz como porta de entrada) deixa de valer.
+- **Em aberto com o dono:** o nome do tucano (Erre ou Tuca); qual dos cinco é o Piter; quem monta as telas novas, que ele disse que "estavam sendo montadas" em outra sessão; se a trilha do petróleo continua publicada.
+
 A ordem combinada no mesmo dia, depois desta etapa: (2) as cinco missões no formato aprovado e teste com cinco pessoas; (3) mais duas trilhas; (4) lançamento gratuito com endereço próprio e contagem de uso; (5) cobrar. Vídeo educativo fica para depois da etapa 2, por decisão do dono ("acho que o vídeo n precisa ser feito agr"); o roteiro do piloto está guardado no PR 109, em rascunho.
 
 **O formato ainda não foi aprovado** (retorno do dono em 2026-12-16, depois de jogar no celular). Palavras dele: "testei o jogo e ainda continua muito ruim", "essa primeira entrega foi horrível, precisamos repensar". A etapa 2 (levar o formato às cinco missões) não começa. Antes de construir qualquer missão nova, o dono escolhe um formato a partir de protótipos pequenos. O retorno inteiro está em "Ideias".
@@ -53,13 +63,49 @@ A meta 1.0 (decidida em 2026-12-02) foi concluída em 2026-12-05.
 
 _(máximo de 3 itens)_
 
+### A-123 · Direcional do jogo no repositório
+- **Porte:** P · **Modelo:** Fable 5.2 · **Meta:** Jogo 2
+- **Feito por:** Fable 5.2 (orquestradora). Sem revisão por outro modelo: são só textos, sem código.
+- Pedido do dono em 2026-12-27: comunicar o direcional novo e os personagens novos ao Codex e ao `CLAUDE.md`.
+- **O que faz:** cria `docs/direcional.md` (para quem é o jogo, o que se ensina e em que ordem, como tratar as fontes, visual e os cinco personagens). O `CLAUDE.md` ganha duas linhas que apontam para ele, sem mudar regra. O `AGENTS.md` ganha a regra 10: o Codex lê o direcional antes de tarefa do jogo e não gera arte de personagem aposentado.
+- [x] O direcional está escrito sem dado pessoal, sem caminho da máquina e sem nome de terceiros.
+- [x] O `CLAUDE.md` só ganhou as duas linhas; a regra 9 do `AGENTS.md` continua a mesma.
+- [x] `check-data` passa e a verificação automática do PR está verde.
+- [x] O Codex foi avisado pela caixa (P-0054).
+- Não testado: nada roda; o navegador não se aplica.
+- Só o dono mescla: o PR mexe no `CLAUDE.md`.
+- **Como testar:** ler `docs/direcional.md` no PR e conferir se diz o que foi decidido.
+- **PR:** https://github.com/adrianoneves-coder/atlas-geopolitico/pull/166
+
 ## Prontas
 
-_(nenhum item)_
+### A-124 · Jornada do dinheiro, unidade 1: "O que é dinheiro?" (roteiro jogável)
+- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus 5.5 e Sonnet 5.5 · **Meta:** Jogo 2
+- Primeira unidade do direcional novo (2026-12-27). Serve para o dono avaliar o conteúdo jogando, antes de qualquer tela ou arte nova. O material de partida está nas notas de leitura dos dois livros (fora do repositório) e na análise que o dono recebeu em 2026-12-27.
+- Pergunta grande: por que um pedaço de papel vale alguma coisa? Três lições: (1) o que pode ser dinheiro; (2) do grão ao número na tela; (3) dinheiro de menos e dinheiro de mais. Fecha com "E no Brasil?".
+- [ ] Unidade nova em `atlas/lab/unidade/unidades/`, no formato do `LEIAME.md`, jogável no tocador de hoje, com entrada na trilha do laboratório.
+- [ ] **Começa do básico:** as duas primeiras perguntas de cada lição são do tipo que qualquer pessoa arrisca sem ter estudado (exemplo: "qual destas coisas já foi dinheiro?").
+- [ ] **Resposta curta:** toda opção cabe em uma linha em 375 px. Nenhuma conta para quem joga.
+- [ ] **Fatos com fonte e ano à vista.** Nenhum número entra só por estar no livro: cada um é conferido em fonte pública, aberta e lida na execução. O dado do Brasil de hoje vem do Banco Central.
+- [ ] **Fontes misturadas:** além do *Crash*, pelo menos duas outras fontes; nenhuma responde por mais da metade dos fatos em tela.
+- [ ] Os trechos que os leitores marcaram como erro do livro não entram (lista nos "Cuidados" das notas).
+- [ ] O palpite errado é do tucano; quem explica é a capivara. Sem arte de personagem nesta entrega: as falas saem sem figura, e a cena final fica para depois da A-126.
+- [ ] Cada tela tem recurso visual próprio (mapa, ordem, gráfico ou vinheta). Desenho genérico reaproveitado não vale. Sem foto nova e sem imagem gerada.
+- [ ] O formato da tela de ordenar com cena não é tratado como padrão: entra só onde o conteúdo pedir.
+- [ ] Sem rolagem em 375 × 812 e em 1280 × 800; console sem erros; `validar-unidade.mjs` passa na unidade nova e nas outras; `check-data` passa; versão do laboratório trocada.
+- Só mexe em `atlas/lab/`.
 
 ## Bloqueadas
 
-_(nenhum item)_
+### A-125 · Visual novo: paleta e telas para o dono escolher
+- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus 5.5 · **Meta:** Jogo 2
+- **Bloqueada:** o dono disse em 2026-12-27 que as telas novas "estavam sendo montadas" em outra sessão. Quem monta a proposta de paleta e de telas: esta fila ou a outra sessão?
+- O que seria: duas ou três opções de paleta clara aplicadas às telas principais (trilha, pergunta, acerto e erro, fim da parte), em página do laboratório, para ele escolher. Contraste e daltonismo conferidos em cada opção.
+
+### A-126 · Tocador: os cinco personagens novos no lugar do Rumo e da Lia
+- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus 5.5 · **Meta:** Jogo 2
+- **Bloqueada:** espera o dono mesclar o PR 164 (a arte dos cinco) e fechar dois nomes: o tucano é Erre ou Tuca? Qual dos cinco é o Piter?
+- O que seria: a arte de `personagens/` preparada para o tocador (tamanhos leves, expressões), Bia e o tucano nas falas, Piter no botão de dica, Uni no fim do módulo. A arte antiga sai das unidades.
 
 ## Com o Codex
 
@@ -68,6 +114,8 @@ Tarefas de outro agente de código. O loop do Claude não pega estes itens; cada
 Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Codex como C-07 e C-08, e A-18 (celular, porte G) como C-09; as três mexem no aplicativo. O motivo é gastar menos do limite semanal do Claude e mais do plano do Codex. Por isso o Claude não pega A-14, A-15 nem A-18; o PR do Codex é conferido no navegador pela orquestradora antes de ir para a aprovação.
 
 **O Codex voltou ao fluxo em 2026-12-26, para gerar imagem.** À pergunta "O Codex volta ao fluxo para gerar as imagens da C-52?", o dono respondeu no chat: "Volta, manda a C-52". Vale para a C-52 (avisado pela caixa, P-0052). Revisão de código continua fora das tarefas dele (decisão de 2026-12-23), e as C-53 e C-54 esperam o dono no PR 147. Histórico: esteve fora do fluxo de 2026-12-23 a 2026-12-26, por decisão do dono no chat: "codex por enquanto fora, vamos precisa trabalhar aqui, inclusive gerar animaçoes e outras coisas que solicitei por aqui". Enquanto ele estiver fora, o Claude faz aqui o que dá para fazer em código (movimento, peças desenhadas em canvas, pesquisa de fatos e fontes), em branch `loop/`. O que depende de imagem gerada (cenários novos e poses novas dos personagens) espera o Codex voltar, porque a regra de imagens do `CLAUDE.md` continua valendo. Os pedidos P-0046, P-0048, P-0050 e P-0051 ficam na caixa, com a vez nele.
+
+**Direcional novo avisado ao Codex em 2026-12-27** (caixa, P-0054): Rumo e Lia antigos saem, o visual escuro sai, a primeira jornada é a do dinheiro. A arte da C-52 fica publicada, mas não será ligada no jogo. As C-53 e C-54 (PR 147) foram escritas para os personagens antigos e precisam ser revistas antes de entrar na fila dele.
 
 - C-01 · Auditoria dos dados políticos — `codex/C-01-auditoria-politica.md` — feita pelo Claude, PR 18 mesclado em 2026-11-30
 - C-02 · Sistema de governo e calendário eleitoral — `codex/C-02-governo-e-eleicoes.md` — feita pelo Claude, PR 19 mesclado em 2026-11-30
@@ -112,11 +160,15 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 ## Ideias
 
+- **Jornada do dinheiro: unidade 1 com o visual e os personagens novos** (2026-12-27). Depois de o dono avaliar o conteúdo (A-124), escolher a paleta (A-125) e de os personagens entrarem no tocador (A-126): cena final com a Bia e o tucano, Uni no fim do módulo, telas no visual claro.
+- **Jornada do dinheiro: unidades 2 a 7** (2026-12-27). Preço; inflação e congelamento; bancos e juros; bolsa e bolhas; 1929 e 2008; dólar e câmbio. A unidade 7 é a que os dois livros cobrem pior e pede outra fonte. Uma por vez, depois de o dono aprovar a anterior.
+- **Jornada do dinheiro: outros livros** (2026-12-27). Sugestões da orquestradora para completar as fontes, nenhuma na pasta de livros: *Sapiens* (capítulo do dinheiro), *A Ascensão do Dinheiro* (Ferguson), *Saga Brasileira* (Miriam Leitão), *Economia: Modo de Usar* (Ha-Joon Chang), *O Economista Clandestino* (Harford), *Introdução à Economia* (Mankiw). O dono decide quais consegue.
+- **Central de Projetos: etapas do produto pelo direcional novo** (2026-12-27). `tools/painel-etapas.json` ainda descreve as etapas antigas; mudar com o dono.
 - **Trilha do petróleo, lição 1: retorno do dono sobre a versão 2026-12-24c** (2026-12-24, seis anotações pelo modo de revisão). Gostou das telas 1 e 7 e das recapitulações. Pediu: (1) abertura da lição: "capa ruim animacao to basic, n ficou legal.... precisamos repensar isso"; (2) tela 6, de ordenar: "precisa ficar mais interativo, as opcoes tem que aparecer precisam ser representadas na tela... nesse tipo de pergunta a imagem precisa conversa com as opcoes"; (3) tela 8: "entendi o conceito kkk, mas achei ruim... imagem/animacao n ta legal"; (4) fim da parte: "uma recapitulacao mais animada no final... pra pessoa revisionar ali rapidamente". Hoje a abertura e a tela 8 usam a mesma vinheta (cavalo de pau) e a tela 6 mostra só um navio. Proposta: quatro itens, todos em código, sem imagem gerada: ordenar com a cena mostrando as opções e reagindo a cada toque (vale para toda tela de ordenar); abertura composta; vinheta própria da tela 8; recapitulação animada. Faltam as anotações das lições 2 e 3, de "E no Brasil?" e da cena. Só mexe em `atlas/lab/`. **Andamento:** o dono mandou fazer os quatro ("Começa já", 2026-12-24). A tela de ordenar com cena foi entregue na A-121 (2026-12-26). A abertura composta, o desenho próprio da tela 8 e a recapitulação em cartões foram entregues na A-122 (2026-12-27). Os quatro ajustes estão no ar; falta o dono jogar e dizer. **Retorno sobre a tela 6 nova (2026-12-26):** "Ficou boa", e logo depois: "N SEI SE EU QUERO ISSO COMO PADRÃO, AINDA ACHO QUE PODE FICAR MELHOR, MAS PARA SEGUIR VAMOS DEIXAR ASSIM". A cena de ordenar fica como está na tela 6; não é padrão e não vai para outras telas nem para as unidades 2 e 3 sem ele pedir.
 - **Trilha do petróleo: levar às unidades 2 e 3 o que mudar na unidade 1** (2026-12-24). Depois de o dono jogar a unidade 1 refeita (A-117, A-118, A-119) e dizer se serviu: recurso visual próprio em cada tela, perguntas de número dosadas e cena reescrita nas unidades 2 e 3.
 - **Trilha do petróleo: fotos para as unidades 2 e 3** (A-110 e A-111, 2026-12-23). A unidade 2 tem foto em três telas e a 3 em duas; faltam umas quinze em cada (tanques de petróleo, reunião da OPEP, Líbia em 2011, campo do Texas nos anos 1930, campo na Venezuela, porto chinês, refinaria no Golfo do México, areias de Alberta, fila de posto em 1973, poço de xisto, plataforma do pré-sal). Pesquisa de imagem de uso livre é tarefa do Codex (como a C-39); a ligação nas telas é um item do Claude. Baixar imagem pede a autorização do dono.
 - **Trilha do petróleo: fontes das unidades 2 e 3** (A-110 e A-111, 2026-12-23). (1) A EIA responde por 25 de 43 fatos em tela na unidade 2 e 25 de 39 na 3; a especificação pedia no máximo metade e nenhum fato vem de livro: somar fontes (ANP, OPEP, IEA, Energy Institute, livros da pasta do dono). (2) Fontes em PDF ainda sem conferência no navegador: consumo mundial de 2015 e as fichas do diesel e do petróleo bruto do Brasil. (3) Juntar as fichas de mesmo identificador quando os PRs 139 (C-50) e 141 (C-51) entrarem: o gerador para com id repetido. (4) Na lição 3 da unidade 2, a tela diz que a Arábia Saudita "não quis" cortar em 2014; a EIA diz que cortou menos que antes. (5) Discurso de diretor do banco central dos Estados Unidos e blog do Banco Mundial entram como fonte, atribuídos ao autor: o dono diz se servem.
-- **Trilha do petróleo: ligar a arte nova** (A-113 e A-114, 2026-12-23). Quando a C-52 (navios, caminhão, cais vazio, poses) e a C-53 (arte da tela inicial) chegarem: tirar os nomes da lista `faltam` de `arte/palco.json`, conferir as posições das peças nas cenas das três unidades e trocar a versão. Também ficou pedida a expressão da Lia por tela, que precisa de código.
+- **Trilha do petróleo: ligar a arte nova** (A-113 e A-114, 2026-12-23). **Em espera desde 2026-12-27:** os personagens mudaram (ver o direcional, no topo); não ligar a arte do Rumo e da Lia antigos. Quando a C-52 (navios, caminhão, cais vazio, poses) e a C-53 (arte da tela inicial) chegarem: tirar os nomes da lista `faltam` de `arte/palco.json`, conferir as posições das peças nas cenas das três unidades e trocar a versão. Também ficou pedida a expressão da Lia por tela, que precisa de código.
 
 - **Jogo: mais arte dos personagens e cenas com movimento** (dono, 2026-12-22, depois de jogar a unidade 1: "acho que vamos demandar pro gpt mais animações ou imagens, principalmente dos personagens... as cenas precisam ficar mais animadas e interessantes"). São dois trabalhos. (a) Arte pelo chat do Codex: mais poses do Rumo (hoje só `rumo-palpite`), a Lia em ação e os cenários das cenas (cais, navios, refinaria); no questionário de 2026-12-22, à pergunta "O que pedir primeiro ao GPT (chat do Codex) em arte dos personagens?", o dono marcou as quatro opções (cenários das cenas, mais poses do Rumo, Lia em ação e quadros para animar); é a tarefa `C-52`, com a ordem entre os quatro proposta pela orquestradora. (b) Movimento em código no tocador, em canvas: entrada do personagem, expressão que muda com acerto e erro, navio que se move no cais; vira item `A-xx` de porte M. Fotos reais novas dependem do PR 134 (C-39), que o dono quer rever.
 - **Trilha do petróleo: Ormuz como unidade 4** (decisão do dono em 2026-12-20: "ormuz fica para unidade 4, tem coisas ali que vamos precisar ajustar, mas eu curti muito as animações"). O que já existe: o roteiro de 54 telas (C-41) e a lição 1 publicada (A-98, PR 135). O que falta e vem da A-98: a abertura da cena, o número grande da tela 4 e o gráfico da tela 7, que o tocador ainda não desenha. O que ajustar o dono ainda não disse; perguntar quando as unidades 1 a 3 estiverem jogáveis. O roteiro terá de ser revisto para a pessoa chegar sabendo o que as unidades 1 a 3 ensinam.
