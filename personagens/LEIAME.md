@@ -9,6 +9,7 @@ Esta pasta guarda a arte original. Ela fica fora de `atlas/`, então não vai pa
 | `capivara`, `tucano`, `unicornio`, `cachorro`, `gato` (`.svg` e `.png`) | Cada personagem de frente, de perfil e de costas, com fundo transparente. |
 | `folha-completa.svg` e `.png` | Os cinco nas três vistas. O SVG tem fundo transparente; o PNG, fundo creme. |
 | `turma-reunida.png` | Os cinco de frente, lado a lado. |
+| `expressoes/` | Os cinco de frente em quatro rostos: normal, acertou, errou e pensando. Regras no `LEIAME.md` da pasta. |
 
 O SVG é o arquivo para editar. Cada vista é um grupo com nome, como `capivara-frente`, `capivara-perfil` e `capivara-costas`.
 
