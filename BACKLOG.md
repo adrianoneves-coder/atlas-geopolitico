@@ -81,6 +81,36 @@ _(máximo de 3 itens)_
 - [ ] Sem rolagem em 375 × 812 e em 1280 × 800 na unidade do dinheiro inteira e numa lição do petróleo; console sem erros; `validar-unidade.mjs` e `check-data` passam; versão do laboratório trocada.
 - Só mexe em `atlas/lab/`. Nada em `design/`, `personagens/` nem no globo.
 
+### A-128 · Jogo em formato de aplicativo: primeiras telas
+- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus e Sonnet · **Meta:** Jogo 2
+- **Depende de:** A-127 (o visual novo).
+- Pedido do dono em 2026-12-28, no chat: "ja vai organizando em formato de app, montar as primeira telas, bota pra F ai... roda em loop, vai gerando telas, animacoes... quero animacoes que estejam com nosso desgin, mas que sejam mais sofisticadas, podemos passar dps tarefas para o codex gerar os personagens com roupinhas tematicas, quando realizamos referencias historicas".
+- Hoje o jogo é uma lista de endereços no laboratório mais a trilha do petróleo. Esta tarefa dá a ele cara de aplicativo, no visual novo, com a jornada do dinheiro na frente.
+- [ ] **Entrada**, na primeira visita: o nome, uma frase sobre o que se aprende e o botão "Começar". Não pede conta nem dado nenhum.
+- [ ] **Aprender**, a tela inicial: a jornada do dinheiro como trilha, com a unidade 1 e suas quatro partes na ordem, o progresso guardado no aparelho e a próxima parte em destaque. As unidades 2 a 7 aparecem fechadas, com os títulos do direcional e "em breve". A trilha do petróleo continua acessível como segunda jornada.
+- [ ] **Progresso:** partes concluídas e acertos de primeira, lidos do que o aparelho já guarda. Sem número inventado e sem comparação com outras pessoas.
+- [ ] **Barra de navegação** fixa embaixo: Aprender, Progresso e Globo (abre o Atlas). Alvo de toque de 44 px, nome escrito em cada item, item atual marcado sem depender só da cor.
+- [ ] Ao terminar uma parte, o tocador volta para a tela Aprender, que mostra a parte como feita e oferece a próxima.
+- [ ] Sem conta, sem servidor, sem dependência nova, sem imagem nova. Personagens só pelo nome até a A-126.
+- [ ] Sem rolagem horizontal; em 375 × 812 e 1280 × 800 a entrada e a barra cabem sem rolar; console sem erros; teclado e leitor de tela com nomes nos controles; versão do laboratório trocada.
+- Só mexe em `atlas/lab/`.
+- Para o dono decidir ao ver: os nomes e a quantidade de abas; se a trilha do petróleo continua aparecendo; nome do aplicativo na entrada.
+
+### A-129 · Animações mais ricas no design novo: lição 1 do dinheiro, acerto, erro e fim de parte
+- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus e Sonnet · **Meta:** Jogo 2
+- **Depende de:** A-127 (o visual novo).
+- Pedido do dono em 2026-12-28, no chat: "ja vai organizando em formato de app, montar as primeira telas, bota pra F ai... roda em loop, vai gerando telas, animacoes... quero animacoes que estejam com nosso desgin, mas que sejam mais sofisticadas, podemos passar dps tarefas para o codex gerar os personagens com roupinhas tematicas, quando realizamos referencias historicas".
+- As cenas de hoje foram desenhadas para o fundo escuro e têm movimento simples. Esta tarefa refaz o movimento da lição 1 do dinheiro na paleta nova, em código (canvas e CSS), e serve de modelo para as outras lições.
+- [ ] As seis cenas da lição 1 e a abertura refeitas na paleta nova, com formas chapadas e arredondadas e sem contorno preto, cada uma com três tempos: entrada, espera viva (movimento pequeno e contínuo) e reação à resposta.
+- [ ] Movimento com aceleração e freio, em camadas, com as partes entrando em sequência, e não tudo de uma vez.
+- [ ] **Acerto e erro** ganham resposta animada própria na tela (sem depender só da cor) e o **fim de parte** ganha uma comemoração no rosa da paleta.
+- [ ] Passagem de uma tela para a outra com transição curta, que não atrasa quem toca rápido.
+- [ ] A cena nunca entrega a resposta antes da hora; o texto alternativo acompanha o que mudou.
+- [ ] Com movimento reduzido ligado, nada se mexe e nenhuma informação se perde.
+- [ ] Leve no celular: só canvas, `transform` e `opacity`; nenhuma animação roda fora da tela visível.
+- [ ] Sem rolagem em 375 × 812 e em 1280 × 800; console sem erros; `validar-unidade.mjs` e `check-data` passam; versão do laboratório trocada.
+- Só mexe em `atlas/lab/`. Imagem gerada continua fora: arte de personagem é com o Codex.
+
 ## Bloqueadas
 
 ### A-126 · Tocador: os cinco personagens novos no lugar do Rumo e da Lia
@@ -97,6 +127,8 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 **O Codex voltou ao fluxo em 2026-12-26, para gerar imagem.** À pergunta "O Codex volta ao fluxo para gerar as imagens da C-52?", o dono respondeu no chat: "Volta, manda a C-52". Vale para a C-52 (avisado pela caixa, P-0052). Revisão de código continua fora das tarefas dele (decisão de 2026-12-23), e as C-53 e C-54 esperam o dono no PR 147. Histórico: esteve fora do fluxo de 2026-12-23 a 2026-12-26, por decisão do dono no chat: "codex por enquanto fora, vamos precisa trabalhar aqui, inclusive gerar animaçoes e outras coisas que solicitei por aqui". Enquanto ele estiver fora, o Claude faz aqui o que dá para fazer em código (movimento, peças desenhadas em canvas, pesquisa de fatos e fontes), em branch `loop/`. O que depende de imagem gerada (cenários novos e poses novas dos personagens) espera o Codex voltar, porque a regra de imagens do `CLAUDE.md` continua valendo. Os pedidos P-0046, P-0048, P-0050 e P-0051 ficam na caixa, com a vez nele.
 
 **Direcional novo avisado ao Codex em 2026-12-27** (caixa, P-0054): Rumo e Lia antigos saem, o visual escuro sai, a primeira jornada é a do dinheiro. A arte da C-52 fica publicada, mas não será ligada no jogo. As C-53 e C-54 (PR 147) foram escritas para os personagens antigos e precisam ser revistas antes de entrar na fila dele.
+
+**Roupas de época para os personagens** (2026-12-28). Pedido do dono em 2026-12-28, no chat: "ja vai organizando em formato de app, montar as primeira telas, bota pra F ai... roda em loop, vai gerando telas, animacoes... quero animacoes que estejam com nosso desgin, mas que sejam mais sofisticadas, podemos passar dps tarefas para o codex gerar os personagens com roupinhas tematicas, quando realizamos referencias historicas". Vira a tarefa C-55, de imagem: os cinco personagens com roupa do lugar e da época das lições (para a unidade 1 do dinheiro: Mesopotâmia, Lídia, Atenas, Brasil colônia e Alemanha de 1923). Ela será escrita em `codex/` quando o PR 164 estiver na `main`, porque a arte dos cinco é a base do desenho.
 
 - C-01 · Auditoria dos dados políticos — `codex/C-01-auditoria-politica.md` — feita pelo Claude, PR 18 mesclado em 2026-11-30
 - C-02 · Sistema de governo e calendário eleitoral — `codex/C-02-governo-e-eleicoes.md` — feita pelo Claude, PR 19 mesclado em 2026-11-30
