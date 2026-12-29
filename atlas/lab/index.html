@@ -4,32 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="only light">
   <title>Laboratório do Atlas</title>
   <link rel="icon" href="../img/icone-32.png">
   <style>
-    :root { color-scheme: dark; --bg: #05070c; --panel: #0d111a; --interno: #182334; --contorno: #7288a4; --text: #f0efec; --muted: #aab6c8; --accent: #74b9ff; --foco: #ffe09a; }
+    /* visual claro, o mesmo do tocador e da trilha (unidade/unidade.css): fundo lilás, letra de tinta, cartões brancos
+       de cantos de 20 px com a sombra seca embaixo; o primeiro cartão (a trilha) é de tinta com letra branca */
+    :root { color-scheme: only light; --fundo: #e4dbff; --tinta: #231b33; --tinta-2: #3d3152; --papel: #ffffff; --papel-2: #f1ecf9; --sobre-2: #4f4563; --apoio: #5a4f6e; --destaque: #fedd2c; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    main { max-width: 520px; margin: 0 auto; padding: 32px 16px; }
-    h1 { font-size: 24px; margin: 0 0 8px; }
-    p { margin: 0 0 12px; color: var(--muted); font-size: 16px; }
+    body { margin: 0; min-height: 100vh; background: var(--fundo); color: var(--tinta); font: 500 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 520px; margin: 0 auto; padding: 32px 20px; }
+    h1 { font-size: 34px; line-height: 1.06; font-weight: 900; letter-spacing: -0.01em; margin: 0 0 12px; }
+    p { margin: 0 0 12px; color: var(--sobre-2); font-size: 16px; font-weight: 600; }
     ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
-    a.prototipo { display: block; min-height: 64px; padding: 14px 16px; background: var(--interno); border: 2px solid var(--contorno); border-radius: 16px; color: var(--text); text-decoration: none; }
-    a.prototipo:hover { border-color: var(--accent); }
-    a.prototipo strong { display: block; font-size: 17px; }
-    a.prototipo span { font-size: 14px; color: var(--muted); }
-    a.destaque { border: 3px solid var(--accent); padding: 18px 16px; }
-    a.destaque strong { font-size: 21px; color: var(--accent); }
-    a.destaque span { font-size: 15px; color: var(--text); }
-    :focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+    a.prototipo { display: block; min-height: 64px; padding: 14px 18px; background: var(--papel); border-radius: 20px; box-shadow: 0 4px 0 rgba(35, 27, 51, 0.15); color: var(--tinta); text-decoration: none; }
+    a.prototipo:hover { background: var(--papel-2); }
+    a.prototipo:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(35, 27, 51, 0.15); }
+    a.prototipo strong { display: block; font-size: 17px; line-height: 1.3; font-weight: 800; }
+    a.prototipo span { font-size: 14px; font-weight: 600; color: var(--apoio); }
+    a.destaque, a.destaque:hover { background: var(--tinta); color: var(--papel); padding: 18px; }
+    a.destaque:hover { background: var(--tinta-2); }
+    a.destaque strong { font-size: 22px; font-weight: 900; color: var(--destaque); }
+    a.destaque span { font-size: 15px; color: var(--papel); }
+    :focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; box-shadow: 0 0 0 2px var(--papel); }
   </style>
 </head>
 <body>
   <main>
     <h1>Laboratório do jogo</h1>
     <p>Aqui ficam protótipos de formatos para o jogo do Atlas, para testar ideias antes de virarem produto.</p>
-    <p>Não é o produto: as telas podem mudar ou quebrar, e as caixas cinzas marcam a arte que ainda não existe.</p>
+    <p>Não é o produto: as telas podem mudar ou quebrar, e as caixas de borda tracejada marcam a arte que ainda não existe.</p>
     <ul>
       <li>
         <a class="prototipo destaque" href="trilha/">

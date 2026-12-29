@@ -72,4 +72,4 @@ O bloco e as anotações são de `../unidade/revisao.js`: a trilha só informa a
 
 ## Desenho
 
-O traço do caminho e os botões redondos são `<canvas>`, porque o Samsung Internet com tema escuro repinta SVG. O pulso da parada da vez e a entrada das marcas somem com "reduzir movimento".
+O traço do caminho e os botões redondos são `<canvas>`, porque o Samsung Internet com tema escuro repinta SVG. Visual claro, o mesmo do tocador (`../unidade/LEIAME.md`, "O visual"): fundo lilás, círculos de 72 px. A parada da vez é laranja, com anel branco e o triângulo de tocar; a feita é verde, com a marca; a que ainda não foi feita (aberta ou fechada) é lilás escuro, com o número dela em letra escura. O pontilhado do caminho é branco, e verde até onde a pessoa chegou. O pulso da parada da vez e a entrada das marcas somem com "reduzir movimento". A lista rola entre o topo e o botão "Continuar", que fica no pé, fora da área que rola (o mesmo arranjo do tocador).

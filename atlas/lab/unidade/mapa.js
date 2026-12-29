@@ -4,8 +4,8 @@
  * Desenho em canvas 2D. Motivo: o Samsung Internet com tema escuro (versão 31, Android) repinta por conta própria
  * as cores escuras de forma e de texto dentro de SVG (a terra fica cinza-claro, o halo escuro dos nomes fica branco)
  * e ignora color-scheme: dark. Canvas ele não repinta (atlas/lab/cores/index.html, variante D). Por isso nenhum SVG
- * pinta o mapa: só canvas, e por cima uma camada HTML com os pontos tocáveis (botões de verdade), que usa cor escura
- * só em fundo.
+ * pinta o mapa: só canvas, e por cima uma camada HTML com os pontos tocáveis (botões de verdade), cada um com o nome
+ * numa ficha branca de letra de tinta. A página é clara e declara "color-scheme: only light" (unidade.css).
  *
  * Duas telas de canvas, uma sobre a outra, do tamanho do mapa, com resolução de devicePixelRatio (teto DPR_MAX = 2):
  *   - .mapa-base: oceano e países. Redesenhada quando a câmera anda, a camada (leve ou detalhada) troca, o recorte
@@ -15,8 +15,8 @@
  *     a câmera anda ou o conteúdo muda, e a cada quadro enquanto uma rota se desenha ou o número sobe.
  * Nada roda em laço permanente: quem muda algo marca a tela como suja e um requestAnimationFrame só a redesenha
  * ("sujar"), no máximo uma vez por quadro. O voo da câmera e o tamanho que muda desenham na hora ("pintar"): o canvas
- * não fica um quadro atrás dos botões HTML, e o canvas redimensionado (que se apaga) não chega vazio à tela. As cores vêm das variáveis de unidade.css, lidas uma vez na criação; espessuras,
- * tamanhos de letra, halos, tracejados e opacidades são as que valiam no CSS do SVG de antes.
+ * não fica um quadro atrás dos botões HTML, e o canvas redimensionado (que se apaga) não chega vazio à tela. As cores vêm das variáveis de unidade.css, lidas uma vez na criação (visual claro: mar
+ * azul-escuro, terra verde-clara, país marcado em laranja com um alfinete de tinta, letra de tinta com halo branco).
  *
  * Projeção equirretangular com a largura corrigida pelo cosseno da latitude do centro do enquadramento (como
  * atlas/jogo/mapinha.js): cada país é guardado como Path2D em graus (x = longitude, y = -latitude), uma vez só, e a
@@ -136,11 +136,13 @@
   function lerCores(el) {
     const cs = getComputedStyle(el);
     const v = (nome, reserva) => (cs.getPropertyValue(nome) || '').trim() || reserva;
+    // mar azul-escuro, terra verde-clara, país marcado em laranja (com o alfinete de tinta por cima: a marca não
+    // depende da cor). Letra de tinta com halo branco, que se lê na terra, no mar e no laranja; sobre o mar, o que
+    // é só do mar (nome de mar, rota, número) vai em cor clara com contorno de tinta
     return {
-      oceano: v('--oceano', '#0a1220'), terra: v('--cor-terra', '#5a5850'), destaque: v('--cor-destaque', '#fab219'),
-      texto: v('--text', '#f0efec'), texto2: v('--text-2', '#c3c2b7'), fundo: v('--bg', '#05070c'), apagado: v('--muted', '#aab6c8'),
-      accent: v('--accent', '#74b9ff'), uiErrado: v('--ui-errado', '#ff9978'), corErrado: v('--cor-errado', '#d95926'),
-      aviso: v('--warning', '#fab219'), nomePais: v('--nome-pais', '#fff3d6'),
+      oceano: v('--oceano', '#23527b'), terra: v('--cor-terra', '#a8e06a'), destaque: v('--cor-destaque', '#ef6a3a'),
+      tinta: v('--tinta', '#231b33'), papel: v('--papel', '#ffffff'), ponto: v('--cor-ponto', '#fedd2c'),
+      uiErrado: v('--ui-errado', '#b3261e'), nomeMar: v('--nome-mar', '#cfe6ff'),
     };
   }
   // cor CSS -> [r, g, b], pela normalização do próprio canvas
@@ -177,18 +179,20 @@
     const rgbTerra = rgbDe(cb, cor.terra), rgbDestaque = rgbDe(cb, cor.destaque);
     const temMatriz = typeof DOMMatrix === 'function';
     const temEspaco = 'letterSpacing' in cs;
-    // estilos de texto: os do CSS do SVG de antes (peso, cor, halo, junta do halo, opacidade, espaço entre letras em em)
+    // estilos de texto: peso, cor, halo (largura, cor e junta) e espaço entre letras em em. O halo é branco, a não
+    // ser que o estilo diga outro ("haloCor"): o nome de fundo de país e de região usa o verde da terra (some nela), o
+    // nome de mar usa o azul do mar, e o número e o selo (amarelos) usam a tinta
     const ESTILO = {
-      nome: { peso: 600, cor: cor.texto, halo: 4, junta: 'round' },
-      'pais-nome': { peso: 600, cor: cor.nomePais, halo: 4, junta: 'round' },
-      fechado: { peso: 600, cor: cor.uiErrado, halo: 4, junta: 'round' },
-      numero: { peso: 800, cor: cor.aviso, halo: 5, junta: 'round' },
-      selo: { peso: 700, cor: cor.aviso, halo: 3, junta: 'miter' },
-      nota: { peso: 400, cor: cor.apagado, halo: 3, junta: 'miter' },
-      'fundo-pais': { peso: 500, cor: cor.texto2, halo: 3, junta: 'round', alfa: 0.92 },
-      'fundo-lugar': { peso: 500, cor: cor.texto2, halo: 3, junta: 'round', alfa: 0.92 },
-      'fundo-regiao': { peso: 500, cor: cor.texto2, halo: 3, junta: 'round', alfa: 0.92, espaco: 0.04 },
-      'fundo-mar': { peso: 400, italico: true, cor: cor.accent, halo: 3, junta: 'round', alfa: 0.8, espaco: 0.02 },
+      nome: { peso: 700, cor: cor.tinta, halo: 4, junta: 'round' },
+      'pais-nome': { peso: 800, cor: cor.tinta, halo: 4, junta: 'round' },
+      fechado: { peso: 700, cor: cor.uiErrado, halo: 4, junta: 'round' },
+      numero: { peso: 800, cor: cor.ponto, haloCor: cor.tinta, halo: 5, junta: 'round' },
+      selo: { peso: 700, cor: cor.ponto, haloCor: cor.tinta, halo: 4, junta: 'round' },
+      nota: { peso: 600, cor: cor.tinta, halo: 3, junta: 'round' },
+      'fundo-pais': { peso: 600, cor: cor.tinta, haloCor: cor.terra, halo: 3, junta: 'round' },
+      'fundo-lugar': { peso: 600, cor: cor.tinta, halo: 3, junta: 'round' },
+      'fundo-regiao': { peso: 600, cor: cor.tinta, haloCor: cor.terra, halo: 3, junta: 'round', espaco: 0.04 },
+      'fundo-mar': { peso: 500, italico: true, cor: cor.nomeMar, haloCor: cor.oceano, halo: 3, junta: 'round', espaco: 0.02 },
     };
     for (const [id, e] of Object.entries(ESTILO)) e.id = id;
     const fonteDe = (e, tamanho) => `${e.italico ? 'italic ' : ''}${e.peso} ${tamanho}px ${FAMILIA}`;
@@ -625,7 +629,8 @@
      * texto é o que aparece agora; selo (só no número de simulação) e ponto (nome de fundo de passagem) são booleanos.
      * Durante o voo, o rótulo só acompanha o ponto: a posição na tela é o ponto projetado mais (dx, dy).
      * modo: 'lado' (ao lado de um ponto: direita, esquerda, acima, abaixo, diagonais), 'centro' (centrado no ponto e
-     * depois em volta) ou 'numero' (acima, abaixo, direita, esquerda). */
+     * depois em volta), 'alfinete' (o nome do país marcado, em volta do alfinete) ou 'numero' (acima, abaixo, direita,
+     * esquerda). */
     function novoRotulo(r) {
       const rot = { dx: 0, dy: 0, linha: 0, visivel: false, texto: r.textos.longo, ...r };
       rotulos.push(rot);
@@ -639,6 +644,9 @@
         [x + 4, y - a - h], [x + 4, y + a], [x - 4 - w, y - a - h], [x - 4 - w, y + a],
       ];
       if (r.modo === 'lado') return lado;
+      // o nome do país marcado foge do alfinete (ponta no ponto, 25 px de altura): embaixo, ao lado da cabeça, em cima
+      if (r.modo === 'alfinete') return [[x - w / 2, y + 3], [x + 12, y - 16 - h / 2], [x - 12 - w, y - 16 - h / 2], [x - w / 2, y - 28 - h],
+        [x + 6, y + 3], [x - 6 - w, y + 3]];
       return [[x - w / 2, y - h / 2], [x - w / 2, y - h * 1.5 - 2], [x - w / 2, y + h / 2 + 2], [x + 6, y - h / 2], [x - 6 - w, y - h / 2],
         [x - w / 2, y - h * 2.5 - 4], [x - w / 2, y + h * 1.5 + 4]];
     }
@@ -655,6 +663,13 @@
       if (notaVisivel) {
         const ny = Math.max(14, H - 10);
         ocupar(4, ny - 13, 8 + larguraDe(NOTA, ESTILO.nota, 14) + 4, ny + 5);
+      }
+      // o alfinete de cada país marcado: nenhum nome passa por cima dele
+      for (const a2 of acesos) {
+        const info = paises[a2];
+        if (!info) continue;
+        const [ax, ay] = projetar(info.lat, info.lng);
+        ocupar(ax - 10, ay - 26, ax + 10, ay + 1);
       }
       const r0 = raiz.getBoundingClientRect();
       for (const e of evitar()) {
@@ -784,7 +799,7 @@
       }
       return p;
     }
-    // uma rota: halo escuro largo e linha (cheia ou tracejada). A que se desenha cresce do começo ao fim em
+    // uma rota: contorno de tinta largo e, por cima, a linha amarela (cheia) ou branca (tracejada). A que se desenha cresce do começo ao fim em
     // DURACAO_ROTA (curva ease-in-out), adiantada 12 px como a máscara de traço largo de antes. Devolve true se ainda cresce.
     function desenharRota(rt, agora) {
       if (rt.pontos.length < 2) return false;
@@ -806,19 +821,17 @@
       cs.lineCap = 'round';
       cs.lineJoin = 'round';
       cs.setLineDash([]);
-      cs.globalAlpha = 0.7;
-      cs.strokeStyle = cor.fundo;
+      cs.strokeStyle = cor.tinta;
       cs.lineWidth = 7;
       cs.stroke(caminho);
-      cs.globalAlpha = 1;
-      cs.strokeStyle = rt.tracejada ? cor.texto2 : cor.accent;
+      cs.strokeStyle = rt.tracejada ? cor.papel : cor.ponto;
       cs.lineWidth = 3.5;
       if (rt.tracejada) cs.setLineDash([8, 7]);
       cs.stroke(caminho);
       cs.setLineDash([]);
       return cresce;
     }
-    // texto com halo escuro por baixo (era o paint-order: stroke do SVG)
+    // texto com halo por baixo (era o paint-order: stroke do SVG)
     function escrever(texto, x, y, estilo, tamanho) {
       cs.font = fonteDe(estilo, tamanho);
       if (temEspaco) cs.letterSpacing = estilo.espaco ? `${estilo.espaco * tamanho}px` : '0px';
@@ -826,11 +839,31 @@
       cs.lineJoin = estilo.junta;
       cs.miterLimit = 4;
       cs.lineWidth = estilo.halo;
-      cs.strokeStyle = cor.fundo;
+      cs.strokeStyle = estilo.haloCor || cor.papel;
       cs.strokeText(texto, x, y);
       cs.fillStyle = estilo.cor;
       cs.fillText(texto, x, y);
       cs.globalAlpha = 1;
+    }
+    // O alfinete do país marcado: gota de tinta com a ponta no ponto e um miolo branco. É a marca que não depende da
+    // cor (o laranja e o verde se confundem para quem não distingue vermelho de verde)
+    function alfinete(x, y) {
+      cs.beginPath();
+      cs.moveTo(x, y);
+      cs.bezierCurveTo(x - 4, y - 7, x - 9, y - 11, x - 9, y - 16);
+      cs.arc(x, y - 16, 9, Math.PI, 0);
+      cs.bezierCurveTo(x + 9, y - 11, x + 4, y - 7, x, y);
+      cs.closePath();
+      cs.fillStyle = cor.tinta;
+      cs.fill();
+      cs.strokeStyle = cor.papel;
+      cs.lineWidth = 1.5;
+      cs.lineJoin = 'round';
+      cs.stroke();
+      cs.beginPath();
+      cs.arc(x, y - 16, 3.5, 0, Math.PI * 2);
+      cs.fillStyle = cor.papel;
+      cs.fill();
     }
     function circulo(x, y, raio, preenche, traco, largura) {
       cs.beginPath();
@@ -855,13 +888,13 @@
       for (const r of rotulos) {
         if (r.essencial || !r.visivel || !r.ponto) continue;
         const [x, y] = projetar(r.lat, r.lng);
-        circulo(x, y, 3, cor.texto2, cor.fundo, 1.5);
+        circulo(x, y, 3, cor.papel, cor.tinta, 1.5);
       }
       for (const r of rotulos) if (!r.essencial && r.visivel) escreverRotulo(r);
       for (const m of marcas) {
         const [x, y] = projetar(m.lat, m.lng);
-        if (m.tipo === 'ponto') { circulo(x, y, 5, cor.texto, cor.fundo, 2); continue; }
-        circulo(x, y, 11, cor.fundo, cor.corErrado, 2.5);
+        if (m.tipo === 'ponto') { circulo(x, y, 5, cor.papel, cor.tinta, 2); continue; }
+        circulo(x, y, 11, cor.papel, cor.uiErrado, 2.5);
         cs.beginPath();
         cs.moveTo(x - 6, y - 6); cs.lineTo(x + 6, y + 6);
         cs.moveTo(x + 6, y - 6); cs.lineTo(x - 6, y + 6);
@@ -869,6 +902,12 @@
         cs.lineWidth = 3;
         cs.lineCap = 'round';
         cs.stroke();
+      }
+      for (const a2 of acesos) {
+        const info = paises[a2];
+        if (!info) continue;
+        const [x, y] = projetar(info.lat, info.lng);
+        alfinete(x, y);
       }
       for (const r of rotulos) if (r.essencial && r.visivel) escreverRotulo(r);
       if (notaVisivel) escrever(NOTA, 8, Math.max(14, H - 10), ESTILO.nota, 14);
@@ -931,7 +970,7 @@
         acesos.add(a2);
         mudarBrilho(a2, 1);
         const info = paises[a2];
-        if (info) novoRotulo({ lat: info.lat, lng: info.lng, essencial: true, modo: 'centro', estilo: ESTILO['pais-nome'], tamanhoBase: 14, tamanho: 14,
+        if (info) novoRotulo({ lat: info.lat, lng: info.lng, essencial: true, modo: 'alfinete', estilo: ESTILO['pais-nome'], tamanhoBase: 14, tamanho: 14,
           textos: { longo: info.nome, curto: null }, afastar: 9 });
       }
       // nomes de fundo: o que já tem nome (marcado, aceso ou fechado) não ganha outro
@@ -995,7 +1034,7 @@
           p.sufixo = `: ${nomeCerto}, a resposta certa`;
         } else if (p.id === escolhido) {
           p.botao.classList.add('errado');
-          rot.textContent = `✗ ${rot.textContent}`;
+          rot.textContent = `✕ ${rot.textContent}`;
           p.sufixo = ': sua escolha, errada';
         }
       }
