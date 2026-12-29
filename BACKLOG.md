@@ -126,6 +126,8 @@ _(máximo de 3 itens)_
 - **Depende de:** A-127 (o visual novo).
 - Pedido do dono em 2026-12-28, no chat: "ja vai organizando em formato de app, montar as primeira telas, bota pra F ai... roda em loop, vai gerando telas, animacoes... quero animacoes que estejam com nosso desgin, mas que sejam mais sofisticadas, podemos passar dps tarefas para o codex gerar os personagens com roupinhas tematicas, quando realizamos referencias historicas".
 - As cenas de hoje foram desenhadas para o fundo escuro e têm movimento simples. Esta tarefa refaz o movimento da lição 1 do dinheiro na paleta nova, em código (canvas e CSS), e serve de modelo para as outras lições.
+- **Desenho de referência:** `design/cenas/` (PR 173, da sessão de design, mesclado em 2026-12-29 depois de o dono dizer no chat "Aprova o 173"): as 19 cenas da unidade 1, antes e depois da resposta, com o personagem dentro da cena, peças com nome e uma ideia de movimento para cada uma. As cenas da lição 1 seguem esse desenho; as das outras partes entram em seguida, no mesmo molde.
+- **Pergunta ao dono quando chegar a hora:** a cena `falta-de-moeda` (Rio de Janeiro, 1808) é nova e entraria no lugar do mapa da tela 4 da lição 3. A aprovação do PR 173 não troca a tela.
 - [ ] As seis cenas da lição 1 e a abertura refeitas na paleta nova, com formas chapadas e arredondadas e sem contorno preto, cada uma com três tempos: entrada, espera viva (movimento pequeno e contínuo) e reação à resposta.
 - [ ] Movimento com aceleração e freio, em camadas, com as partes entrando em sequência, e não tudo de uma vez.
 - [ ] **Acerto e erro** ganham resposta animada própria na tela (sem depender só da cor) e o **fim de parte** ganha uma comemoração no rosa da paleta.
