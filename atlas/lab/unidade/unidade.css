@@ -1,38 +1,64 @@
-/* Laboratório · Tocador de unidades. Tema escuro com os valores de cor de atlas/jogo/jogo.css (copiados, não
-   importados: o laboratório é autocontido). Celular primeiro; no computador, uma coluna central de até 520 px. */
+/* Laboratório · Tocador de unidades. Visual claro (A-127): uma cor cheia de fundo por momento, cartões e opções
+   brancos, letra grande e pesada, cantos de 20 px. O laboratório é autocontido: nada é importado do globo nem do
+   jogo antigo. Celular primeiro; no computador, uma coluna central de até 520 px.
+
+   Momento: unidade.js (e a trilha, no HTML) escreve body[data-momento], e ele troca --fundo e --sobre-2:
+     trilha (lilás): a trilha e a tela inicial da unidade · pergunta (amarelo): tela com cena, foto ou gráfico no palco
+     mapa (azul): tela com o mapa no palco · fim (rosa): o fim da parte
+   A tela, de cima para baixo: progresso, enunciado (a fala em letra de título), palco, opções e botão. O palco é a
+   área laranja da cena (--cena) na tela de pergunta; a cena que pinta o próprio cenário é uma moldura sobre o laranja.
+
+   Contraste (medido; a tabela está no LEIAME.md): texto direto no fundo do momento usa --tinta ou --sobre-2; verde e
+   vermelho de certo e errado só aparecem como letra sobre branco ou creme, ou como fundo de letra branca. */
 :root {
-  color-scheme: dark;
-  --bg: #05070c;
-  --panel: #0d111a;
-  --interno: #182334;
-  --contorno: #7288a4;
-  --border: rgba(255, 255, 255, 0.12);
-  --hair: rgba(255, 255, 255, 0.08);
-  --text: #f0efec;
-  --text-2: #c3c2b7;
-  --muted: #aab6c8;
-  --accent: #74b9ff;
-  --accent-pressionado: #559ff0;
-  --ui-certo: #56dcb1;
-  --ui-errado: #ff9978;
-  --warning: #fab219;
-  --foco: #ffe09a;
-  --oceano: #0a1220;
-  --cor-terra: #5a5850;
-  --cor-certo: #3987e5;
-  --cor-errado: #d95926;
-  --cor-destaque: #fab219;
-  --nome-pais: #fff3d6;
-  --cinza: #2a2e36;
-  --cinza-borda: #8d939e;
-  --raio: 16px;
-  --raio-controle: 12px;
+  color-scheme: only light;
+  --tinta: #231b33;             /* texto e botão principal */
+  --tinta-2: #3d3152;           /* botão principal sob o ponteiro */
+  --papel: #ffffff;             /* opções, balão, cartões, fichas sobre o palco */
+  --papel-2: #f1ecf9;           /* opção ou ficha sob o ponteiro */
+  --creme: #fcefdc;             /* neutro claro: folha da fonte, gráfico, cartão do fato, legenda da foto */
+  --fundo: #e4dbff;             /* a cor do momento (aqui, o lilás da trilha) */
+  --cena: #ef6a3a;              /* a área da cena */
+  --sobre-2: #4f4563;           /* texto de apoio direto no fundo do momento (muda com ele) */
+  --apoio: #5a4f6e;             /* texto de apoio sobre branco ou creme */
+  --fio: rgba(35, 27, 51, 0.16);      /* linha fina sobre branco ou creme */
+  --relevo: rgba(35, 27, 51, 0.2);    /* a borda de baixo que dá relevo a opções e fichas */
+  --apagado: rgba(35, 27, 51, 0.14);  /* fundo de controle desabilitado, por cima do fundo do momento */
+  --destaque: #fedd2c;
+  --ui-certo: #1c7c4a;
+  --ui-errado: #b3261e;
+  --foco: #231b33;
+  /* o mapa (mapa.js lê estas variáveis uma vez) */
+  --oceano: #23527b;
+  --cor-terra: #a8e06a;
+  --cor-destaque: #ef6a3a;      /* país marcado (laranja, com o alfinete de tinta por cima: mapa.js) */
+  --cor-ponto: #fedd2c;         /* ponto de tocar, número e rota sobre o mar */
+  --cor-certo: #1c7c4a;
+  --cor-errado: #b3261e;
+  --nome-mar: #cfe6ff;          /* nome de mar, sobre o mar */
+  /* o gráfico (grafico.js lê estas variáveis uma vez): fundo creme, linha na cor do mar, partes nas cores de sempre
+     com um fio de tinta entre elas */
+  --graf-linha: #23527b;
+  --graf-1: #74b9ff;
+  --graf-2: #fab219;
+  --graf-3: #56dcb1;
+  --graf-4: #ff9978;
+  --graf-5: #ffffff;
+  --graf-6: #b9a9e8;
+  --cinza: #e7e0d2;
+  --cinza-borda: #5a4f6e;
+  --raio: 20px;
+  --raio-controle: 16px;
   --alvo: 44px;
-  --botao: 48px;
+  --botao: 56px;
+  --margem: 20px;             /* margem lateral de opções, botão e moldura do palco */
   --coluna: 520px;
   --transicao: 160ms;
-  --fonte: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte: 500 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+body[data-momento="pergunta"] { --fundo: #ffd84a; --sobre-2: #4f4563; }
+body[data-momento="mapa"] { --fundo: #43b0f1; --sobre-2: #352a45; }
+body[data-momento="fim"] { --fundo: #f9abcb; --sobre-2: #453a57; }
 @media (prefers-reduced-motion: reduce) {
   :root { --transicao: 0ms; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -41,11 +67,12 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
-  background: var(--bg);
-  color: var(--text);
+  background: var(--fundo);
+  color: var(--tinta);
   font: var(--fonte);
   overflow: hidden;
   -webkit-text-size-adjust: 100%;
+  transition: background-color var(--transicao);
 }
 h1, h2, h3, p, ul, ol { margin: 0; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -55,10 +82,12 @@ button:disabled { cursor: default; }
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
-:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+/* foco do teclado em dois tons: um anel branco colado no controle e um de tinta por fora. Um dos dois contrasta com
+   qualquer fundo (o de tinta com os fundos claros, 5,3:1 no pior caso; o branco com o mar e as fotos) */
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; box-shadow: 0 0 0 2px var(--papel); }
 /* fala e título recebem o foco por programa (para o leitor de tela começar dali): não são controles, sem anel */
 [tabindex="-1"]:focus { outline: none; }
-a.link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+a.link { color: var(--tinta); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ------------------------------------------------------------ coluna */
 .app {
@@ -68,12 +97,7 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--panel);
   position: relative;
-}
-@media (min-width: 600px) {
-  body { background: radial-gradient(ellipse at 50% 0%, #0b1a33 0%, var(--bg) 70%); }
-  .app { border-left: 1px solid var(--border); border-right: 1px solid var(--border); box-shadow: 0 0 60px rgba(0, 0, 0, 0.5); }
 }
 
 /* ------------------------------------------------------------ topo */
@@ -95,28 +119,26 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   background: transparent;
   border: 0;
   border-radius: var(--raio-controle);
-  color: var(--text);
+  color: var(--tinta);
 }
-.icone:hover { background: var(--interno); }
-.icone svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.icone .som-corpo { fill: currentColor; }
-#som .som-corte { display: none; }
-#som.desligado .som-corte { display: inline; }
-#som.desligado .som-ondas { display: none; }
-#som.desligado { color: var(--muted); }
+.icone:hover { background: var(--apagado); }
+/* o desenho do ícone é canvas (unidade.js, desenharIcones), em tinta: fechar, som ligado (ondas) e desligado (xis) */
+.icone-desenho { display: block; width: 22px; height: 22px; pointer-events: none; }
 .topo-titulo {
   flex: 1 1 auto;
   padding-left: 8px;
-  color: var(--muted);
+  color: var(--sobre-2);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
-.topo-titulo:hover { color: var(--text); text-decoration: underline; }
+.topo-titulo:hover { color: var(--tinta); text-decoration: underline; }
+/* a barra: 14 px, trilho branco a 60% e o que já andou em tinta (7:1 ou mais entre os dois, em qualquer fundo) */
 .progresso {
   flex: 1 1 auto;
   height: 14px;
-  background: var(--interno);
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.6);
   border-radius: 7px;
   overflow: hidden;
 }
@@ -124,39 +146,80 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   display: block;
   height: 100%;
   width: 0;
-  background: var(--ui-certo);
+  background: var(--tinta);
   border-radius: 7px;
   transition: width 300ms ease;
 }
 
-/* ------------------------------------------------------------ mapa */
+/* ------------------------------------------------------------ enunciado */
+/* O título da tela: a fala, direto sobre o fundo, sem balão. Vem antes do palco. A letra depende do comprimento da
+   fala (unidade.js, letraDaFala): 25 px até 60 letras, 22 px até 105 e 20 px daí em diante */
+.enunciado { flex: 0 0 auto; padding: 4px 22px 14px; overflow-wrap: anywhere; }
+.enunciado:empty { display: none; }
+.enunciado .balao { background: none; border-radius: 0; padding: 0; }
+.enunciado .fala { font-size: 20px; line-height: 1.2; font-weight: 900; letter-spacing: -0.01em; }
+.enunciado .fala[data-letra="m"] { font-size: 22px; line-height: 1.16; }
+.enunciado .fala[data-letra="g"] { font-size: 25px; line-height: 1.13; }
+.enunciado .acao { margin-top: 6px; color: var(--sobre-2); font-weight: 700; white-space: normal; overflow: visible; }
+/* fim da parte em tela baixa: quando a lista das descobertas não cabe, o mapa-múndi (enfeite) sai e fica a faixa do chão */
+.app.fim-curto[data-mapa="mundo"] .palco-mapa { flex: 0 0 auto; height: 34px; min-height: 0; }
+.app.fim-curto[data-mapa="mundo"] .palco-mapa > * { display: none; }
+/* depois da resposta, a dica de como responder ("Toque numa.") não serve mais: sai, e a altura vai para o palco */
+.app.respondida .enunciado .acao { display: none; }
+.enunciado .aconteceu { margin: 0 -2px 10px; }
+
+/* ------------------------------------------------------------ palco */
+/* O palco fica entre o enunciado e as opções e ocupa o que sobra da tela: é ele que encolhe em tela baixa, até o
+   mínimo que unidade.js escreve em --palco-minimo (mais a moldura); depois da resposta o mínimo é menor (unidade.js,
+   aposResposta). Abaixo do mínimo ele não encolhe: a área toda (enunciado, palco e opções) passa a rolar. Na tela de pergunta ele é a área laranja da cena,
+   de borda a borda, com o alto curvo; no fim da parte, o chão amarelo; na tela de mapa e na inicial, não tem fundo.
+   O que vai dentro (mapa, desenho, foto, gráfico, cena de arte) é uma moldura de cantos de 20 px, afastada das
+   bordas (--m-topo, --m-lado, --m-pe). O desenho que não pinta cenário próprio pinta o laranja da cena e some nele */
 .palco-mapa {
-  flex: 0 0 auto;
+  --m-topo: 0px; --m-lado: var(--margem); --m-pe: 8px;
+  flex: 1 1 0;
   position: relative;
-  height: 42vh;
-  height: clamp(190px, 42dvh, 480px);
-  transition: height 260ms ease;
-  background: var(--oceano);
-  border-top: 1px solid var(--hair);
-  border-bottom: 1px solid var(--hair);
+  min-height: calc(var(--palco-minimo, 120px) + var(--m-topo) + var(--m-pe));
+  overflow: hidden;
+  isolation: isolate;   /* o corte dos cantos vale também para as camadas com transform (Safari) */
+}
+body[data-momento="pergunta"] .palco-mapa,
+body[data-momento="fim"] .palco-mapa {
+  --m-topo: 22px; --m-pe: 14px;
+  background: var(--cena);
+  border-radius: 50% 50% 0 0 / 34px 34px 0 0;
+}
+body[data-momento="fim"] .palco-mapa { background: var(--destaque); }
+/* depois da resposta, quando a tela não cabe (unidade.js, aposResposta, classe "justa"): as folgas apertam. Menos
+   laranja em cima e embaixo do desenho (e o alto menos curvo, para a moldura não ser cortada por ele), menos espaço
+   entre o enunciado, o palco e as opções, e opções de 50 px */
+body[data-momento="pergunta"] .app.justa .palco-mapa { --m-topo: 10px; --m-pe: 8px; border-radius: 50% 50% 0 0 / 16px 16px 0 0; }
+.app.justa .enunciado { padding-bottom: 8px; }
+.app.justa .conteudo { padding-top: 8px; }
+.app.justa .opcoes { gap: 6px; margin-top: 6px; }
+.app.justa .opcoes:not(.opcoes-compactas):not(.opcoes-curtas) .opcao { min-height: 50px; }
+.app[data-mapa="liso"] #mapa { visibility: hidden; }
+/* só o mapa-múndi no palco (tela inicial, aviso de revisão, fim): o palco fica da altura dele, sem mar sobrando */
+.app[data-mapa="mundo"] .palco-mapa { flex: 0 1000000 auto; height: calc(min(100vw, var(--coluna)) * 0.5 + var(--m-topo) + var(--m-pe)); }
+#mapa, .mapa-foto, .palco-cena, .vinheta, .mapa-grafico {
+  position: absolute;
+  inset: var(--m-topo) var(--m-lado) var(--m-pe);
+  border-radius: var(--raio);
   overflow: hidden;
 }
-.app[data-mapa="baixo"] .palco-mapa { height: 29vh; height: clamp(150px, 29dvh, 330px); }
-/* abertura da parte: a ilustração manda na tela (e cede altura se o texto não couber, como sempre). Sem ilustração nem
-   mapa, uma faixa lisa no lugar do mapa-múndi vazio */
-.app[data-mapa="abertura"] .palco-mapa { height: 50vh; height: clamp(190px, 50dvh, 480px); }
-.app[data-mapa="liso"] .palco-mapa { height: 96px; background: linear-gradient(var(--interno), var(--panel)) padding-box; border-color: transparent; }
-.app[data-mapa="liso"] #mapa { visibility: hidden; }
-#mapa { position: absolute; inset: 0; }
-.mapa-indisponivel { position: absolute; left: 8px; top: 8px; margin: 0; font-size: 14px; color: var(--muted); }
+/* o mapa fica 1 px para dentro das outras camadas: a borda dele não aparece por baixo da cena que o cobre */
+#mapa { inset: calc(var(--m-topo) + 1px) calc(var(--m-lado) + 1px) calc(var(--m-pe) + 1px); background: var(--oceano); isolation: isolate; }
+.mapa-indisponivel { position: absolute; left: 8px; top: 8px; margin: 0; padding: 2px 10px; border-radius: 10px; background: var(--papel); font-size: 14px; color: var(--tinta); }
 /* fichas no canto de baixo do mapa: selo de simulação e "Fonte" */
-.mapa-fichas { position: absolute; right: 6px; bottom: 2px; display: flex; align-items: center; gap: 6px; }
+.mapa-fichas { position: absolute; right: calc(var(--m-lado) + 8px); bottom: calc(var(--m-pe) + 6px); display: flex; align-items: center; gap: 6px; }
+/* com o retorno aberto, a fonte está no link "De onde vem isso?" da folha: o botão do palco sai da vista */
+.app.com-retorno .mapa-fichas .fonte { display: none; }
 .mapa-fichas:empty { display: none; }
 /* controles no alto do mapa (o seletor do "comparar") */
-.mapa-controles { position: absolute; left: 8px; right: 8px; top: 8px; }
+.mapa-controles { position: absolute; left: calc(var(--m-lado) + 8px); right: calc(var(--m-lado) + 8px); top: calc(var(--m-topo) + 8px); }
 .mapa-controles:empty { display: none; }
-/* o desenho do mapa é canvas (mapa.js): as cores vêm das variáveis do :root, lidas uma vez. Por cima, só HTML com cor
-   escura em fundo (o Samsung Internet com tema escuro repinta letra, borda e sombra escuras, ver mapa.js) */
+/* o desenho do mapa é canvas (mapa.js): as cores vêm das variáveis do :root, lidas uma vez. Cor de dado só em canvas
+   (o Samsung Internet repinta SVG por conta própria, ver mapa.js); por cima, só HTML: fichas brancas com letra de tinta */
 .mapa-base, .mapa-sobre { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .mapa-sobre { pointer-events: none; }
 .mapa-toques { position: absolute; inset: 0; pointer-events: none; }
@@ -174,13 +237,18 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   pointer-events: auto;
 }
 .mapa-alvo:focus-visible { outline-offset: 0; }
-/* o anel escuro em volta do ponto é o fundo da marca (padding), não sombra: sombra escura seria repintada de claro */
+/* por cima do palco (mar, foto, cenário), o anel de tinta ganha um anel branco também por fora */
+.palco-mapa :focus-visible { box-shadow: 0 0 0 7px var(--papel); }
+/* O ponto de tocar: miolo amarelo com anel de tinta (o anel é o fundo da marca, o padding). O amarelo se vê no mar
+   (6,1:1) e o anel de tinta se vê na terra (10,6:1) e no creme do gráfico (14,5:1). Escolhido: cresce, o miolo vira
+   tinta e o anel, branco (a diferença não depende de cor). Certo e errado: miolo verde ou vermelho com anel branco, e
+   o nome ao lado com o sinal escrito */
 .mapa-alvo-marca {
   width: 26px;
   height: 26px;
   padding: 3px;
   border-radius: 50%;
-  background: var(--bg);
+  background: var(--tinta);
   animation: pulso 1.6s ease-in-out infinite;
 }
 .mapa-alvo-marca::before {
@@ -190,14 +258,13 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: var(--text);
-  border: 3px solid var(--accent);
+  background: var(--cor-ponto);
 }
-.mapa-alvo[aria-pressed="true"] .mapa-alvo-marca { transform: scale(1.25); animation: none; }
-.mapa-alvo[aria-pressed="true"] .mapa-alvo-marca::before { background: var(--foco); border-color: var(--foco); }
-.mapa-alvo.certo .mapa-alvo-marca, .mapa-alvo.errado .mapa-alvo-marca { animation: none; }
-.mapa-alvo.certo .mapa-alvo-marca::before { background: var(--cor-certo); border-color: #fff; }
-.mapa-alvo.errado .mapa-alvo-marca::before { background: var(--cor-errado); border-color: #fff; }
+.mapa-alvo[aria-pressed="true"] .mapa-alvo-marca { transform: scale(1.25); animation: none; background: var(--papel); }
+.mapa-alvo[aria-pressed="true"] .mapa-alvo-marca::before { background: var(--tinta); }
+.mapa-alvo.certo .mapa-alvo-marca, .mapa-alvo.errado .mapa-alvo-marca { animation: none; background: var(--papel); }
+.mapa-alvo.certo .mapa-alvo-marca::before { background: var(--cor-certo); }
+.mapa-alvo.errado .mapa-alvo-marca::before { background: var(--cor-errado); }
 .mapa-alvo:disabled { cursor: default; }
 .mapa-alvo.rotulo-esquerda .mapa-alvo-rotulo { left: auto; right: 38px; }
 .mapa-alvo-rotulo {
@@ -205,50 +272,50 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   left: 38px;
   top: 50%;
   transform: translateY(-50%);
-  padding: 1px 7px;
-  border-radius: 8px;
-  background: rgba(5, 7, 12, 0.85);
-  color: var(--text);
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--papel);
+  color: var(--tinta);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
   white-space: nowrap;
 }
 .mapa-alvo.certo .mapa-alvo-rotulo { color: var(--ui-certo); }
 .mapa-alvo.errado .mapa-alvo-rotulo { color: var(--ui-errado); }
-/* o halo azul cresce a partir da borda do anel escuro (26 px), como antes */
+/* o halo claro cresce a partir da borda do anel (26 px) */
 @keyframes pulso {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(116, 185, 255, 0.5); }
-  50% { box-shadow: 0 0 0 8px rgba(116, 185, 255, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.75); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
 }
 .mapa-rascunho {
   position: absolute;
-  left: 8px;
-  right: 8px;
-  top: 8px;
+  left: calc(var(--m-lado) + 8px);
+  right: calc(var(--m-lado) + 8px);
+  top: calc(var(--m-topo) + 8px);
   max-height: 45%;
   overflow: auto;
   font-size: 14px;
-  background: rgba(42, 46, 54, 0.94);
 }
 
 /* foto da tela ("imagem"): canvas por cima do mapa, abaixo do selo e de "Fonte" (que vêm depois no HTML). O fundo
-   escuro aparece já, antes de a imagem chegar, para o mapa não piscar por baixo. Legenda e crédito em HTML, com cor
-   escura só em fundo (letra e borda claras, sem sombra), como o resto do que fica sobre o mapa */
-.mapa-foto { position: absolute; inset: 0; background: var(--bg); opacity: 1; transition: opacity 300ms ease; }
+   (a cor da cena) aparece já, antes de a imagem chegar, para o mapa não piscar por baixo. Legenda e crédito em HTML,
+   numa faixa creme opaca no pé da foto (letra de tinta: o contraste não depende da foto) */
+.mapa-foto { background: var(--cena); opacity: 1; transition: opacity 300ms ease; }
 .mapa-foto.apagada { opacity: 0; }
 .foto-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 300ms ease; }
-.foto-texto { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 10px 0; background: rgba(5, 7, 12, 0.78); opacity: 0; transition: opacity 300ms ease; }
+.foto-texto { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 12px 0; background: var(--creme); opacity: 0; transition: opacity 300ms ease; }
 .mapa-foto.pronta .foto-canvas, .mapa-foto.pronta .foto-texto { opacity: 1; }
 .foto-legenda {
   font-size: 13px;
   line-height: 1.3;
-  color: var(--text);
+  font-weight: 600;
+  color: var(--tinta);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-/* a linha do crédito tem a altura da faixa de "Fonte" (44 px a 2 px da borda) e deixa à direita a largura dela */
+/* a linha do crédito tem a altura da faixa de "Fonte" (44 px a 4 px da borda) e deixa à direita a largura dela */
 .foto-linha { min-height: 46px; display: flex; align-items: center; padding-right: var(--fichas-largura, 0px); }
 .foto-credito {
   min-height: var(--alvo);
@@ -260,16 +327,16 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   text-align: left;
   font-size: 13px;
   line-height: 1.25;
-  color: var(--text-2);
+  color: var(--apoio);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.foto-credito:hover { color: var(--text); }
+.foto-credito:hover { color: var(--tinta); }
 
 /* palco de arte da cena ("palco", palco.js): cobre o mapa e fica abaixo da foto, do gráfico, do selo e de "Fonte". Cada
    coisa mora numa camada do tamanho do palco, que o tocador desloca em % (translate): só transform se move. palco.js
    escreve --palco-quadro (altura do quadro dos personagens), --palco-escala, --pe (onde fica o pé na imagem) e --tras */
-.palco-cena { position: absolute; inset: 0; overflow: hidden; isolation: isolate; background: var(--oceano); }
+.palco-cena { isolation: isolate; background: var(--cena); }
 .palco-fundo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; }
 .palco-cena.pronta .palco-fundo { opacity: 1; }
 .palco-mundo, .palco-camada { position: absolute; inset: 0; pointer-events: none; }
@@ -343,7 +410,7 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
    resposta à vista (.respondida), e as "antes" saem nessa hora: como voltam de "display: none", o movimento delas
    começa do zero. Com redução de movimento (regra do alto deste arquivo), cada parte fica no estado de base, que é o
    quadro completo */
-.vinheta { position: absolute; inset: 0; overflow: hidden; isolation: isolate; background: var(--oceano); }
+.vinheta { isolation: isolate; background: var(--cena); }
 .vin-fundo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .vin-caixa, .vin-parte { position: absolute; }
 .vin-parte > canvas { position: absolute; display: block; }
@@ -355,7 +422,7 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 .vin-peca canvas { position: absolute; display: block; }
 .vin-peca[data-movimento="roda"] .palco-lataria { animation: palco-treme 180ms linear infinite; }
 .vin-peca[data-movimento="roda"] .palco-roda { animation: vin-gira 0.8s linear infinite; }
-/* rótulos: HTML com cor escura só em fundo (letra e borda claras), como "Fonte" */
+/* rótulos: fichas brancas com letra de tinta (16,5:1), como "Fonte"; a borda só aparece para dizer um estado */
 .vin-ancora { width: 0; height: 0; }
 .vin-rotulo {
   position: absolute;
@@ -364,22 +431,25 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   width: max-content;
   transform: translate(-50%, -50%);
   padding: 2px 9px;
-  border: 1.5px solid var(--contorno);
+  border: 2px solid transparent;
   border-radius: 12px;
-  background: rgba(5, 7, 12, 0.88);
-  color: var(--text);
+  background: var(--papel);
+  box-shadow: 0 2px 0 var(--relevo);
+  color: var(--tinta);
   font-size: var(--vin-letra, 13px);   /* vinhetas.js diminui a letra em palco baixo */
+  font-weight: 600;
   line-height: 1.3;
   text-align: center;
 }
 .vin-rotulo-e { transform: translate(0, -50%); text-align: left; }
 .vin-rotulo-d { transform: translate(-100%, -50%); text-align: right; }
-.vin-rotulo strong { font-weight: 700; }
-.vin-sub { color: var(--text-2); font-weight: 400; }
-.vin-nota { padding: 1px 7px; border-width: 1px; font-size: 11px; color: var(--text-2); }
-.vin-nota strong { font-weight: 400; }
-.vin-interrogacao { min-width: calc(var(--vin-letra, 13px) + 15px); font-size: calc(var(--vin-letra, 13px) + 4px); border-style: dashed; border-color: var(--foco); color: var(--foco); }
-.vinheta.respondida .vin-destaque { border-color: var(--warning); color: var(--foco); }
+.vin-rotulo strong { font-weight: 800; }
+.vin-sub { color: var(--apoio); font-weight: 600; }
+.vin-nota { padding: 1px 7px; border-width: 1px; font-size: 11px; color: var(--apoio); }
+.vin-nota strong { font-weight: 600; }
+.vin-interrogacao { min-width: calc(var(--vin-letra, 13px) + 15px); font-size: calc(var(--vin-letra, 13px) + 4px); border-style: dashed; border-color: var(--tinta); }
+/* o rótulo que a resposta acende: fundo amarelo e borda de tinta (a borda diz o destaque sem depender da cor) */
+.vinheta.respondida .vin-destaque { background: var(--destaque); border-color: var(--tinta); }
 /* movimentos; tempo (--t), atraso (--d) e medidas vêm da parte, em vinhetas.js */
 .vin-corre { animation: vin-corre var(--t, 8s) linear infinite; }
 .vin-vaivem { animation: vin-vaivem var(--t, 10s) var(--d, 0s) ease-in-out infinite alternate; }
@@ -487,7 +557,7 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 .vin-rotulo-parada { overflow-wrap: anywhere; }   /* a largura máxima vem de vinhetas.js: o nome quebra a linha */
 .vin-rotulo-parada .vin-sub { display: block; font-size: 0.92em; }
 .vinheta:not(.respondida) .vin-rotulo-parada .vin-sub, .vinheta.vin-apertada .vin-rotulo-parada .vin-sub { display: none; }
-.vin-rotulo.vin-posta { border-color: var(--accent); }
+.vin-rotulo.vin-posta { border-color: var(--tinta); }
 .vinheta:is([data-ordem="certo"], [data-ordem="mostrada"]) .vin-rotulo.vin-posta { border-color: var(--ui-certo); }
 .vinheta[data-ordem="errado"] .vin-rotulo.vin-posta { border-color: var(--ui-errado); }
 .vinheta:is([data-ordem="errado"], [data-ordem="mostrada"]) .vin-rotulo.vin-posta { border-style: dashed; }
@@ -546,17 +616,18 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 }
 
 /* gráfico da tela ("grafico", grafico.js): cobre o palco do mapa como a foto, abaixo do selo e de "Fonte". O desenho
-   é canvas; título, unidade, nota, a linha da fonte e os pontos tocáveis são HTML com cor escura só em fundo */
-.mapa-grafico { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--oceano); opacity: 1; transition: opacity 300ms ease; }
+   é canvas; título, unidade, nota, a linha da fonte e os pontos tocáveis são HTML. O fundo é creme: é um neutro, para
+   as cores do dado (e não a cor do momento) mandarem no gráfico */
+.mapa-grafico { display: flex; flex-direction: column; background: var(--creme); opacity: 1; transition: opacity 300ms ease; }
 .mapa-grafico.apagada { opacity: 0; }
-.grafico-cabeca { flex: 0 0 auto; padding: 8px 12px 0; }
-.grafico-titulo { font-size: 15px; font-weight: 700; line-height: 1.25; color: var(--text); }
-.grafico-unidade { font-size: 13px; line-height: 1.3; color: var(--muted); }
+.grafico-cabeca { flex: 0 0 auto; padding: 10px 14px 0; }
+.grafico-titulo { font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.grafico-unidade { font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--apoio); }
 .grafico-nota {
   margin-top: 2px;
   font-size: 13px;
   line-height: 1.3;
-  color: var(--text-2);
+  color: var(--apoio);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -565,8 +636,8 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 .grafico-area { flex: 1 1 auto; position: relative; min-height: 0; margin-top: 4px; }
 .grafico-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .grafico-toques { position: absolute; inset: 0; pointer-events: none; }
-/* a linha da fonte tem a altura da faixa de "Fonte" (44 px a 2 px da borda) e deixa à direita a largura dela */
-.grafico-linha { flex: 0 0 auto; min-height: 46px; display: flex; align-items: center; padding: 0 0 0 10px; padding-right: var(--fichas-largura, 10px); min-width: 0; }
+/* a linha da fonte tem a altura da faixa de "Fonte" (44 px a 4 px da borda) e deixa à direita a largura dela */
+.grafico-linha { flex: 0 0 auto; min-height: 48px; display: flex; align-items: center; padding: 0 0 0 12px; padding-right: var(--fichas-largura, 10px); min-width: 0; }
 .grafico-fonte {
   min-height: var(--alvo);
   max-width: 100%;
@@ -577,14 +648,14 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   text-align: left;
   font-size: 13px;
   line-height: 1.25;
-  color: var(--text-2);
+  color: var(--apoio);
   text-decoration: underline;
   text-underline-offset: 3px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.grafico-fonte:hover { color: var(--text); }
+.grafico-fonte:hover { color: var(--tinta); }
 /* a tabela para o leitor de tela fica no canto de cima, fora da vista (no pé, ela empurraria o palco) */
 .mapa-grafico > .so-leitor { top: 0; left: 0; }
 /* o ano do ponto tocável do gráfico: só no ponto escolhido e nos marcados depois de conferir (os anos dos pontos ficam
@@ -601,98 +672,111 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 .grafico-alvo[aria-pressed="true"] .mapa-alvo-rotulo,
 .grafico-alvo.certo .mapa-alvo-rotulo,
 .grafico-alvo.errado .mapa-alvo-rotulo { display: block; }
-.grafico-alvo[aria-pressed="true"]:not(.certo):not(.errado) .mapa-alvo-rotulo { color: var(--foco); }
+.grafico-alvo[aria-pressed="true"]:not(.certo):not(.errado) .mapa-alvo-rotulo { background: var(--tinta); color: var(--papel); }
 
 /* botões do palco depois da resposta: "Rever" e a troca entre o mapa e a foto (ou o gráfico), no alto do mapa, à
    direita, por cima da foto e do gráfico. Ficam no lugar desde o começo da tela, invisíveis (os nomes do mapa já são
-   colocados fora deles), e aparecem quando o movimento do mapa termina. Cor escura só em fundo, como "Fonte" */
+   colocados fora deles), e aparecem quando o movimento do mapa termina. Fichas brancas com letra de tinta, como "Fonte" */
 .mapa-controles.controles-palco { left: auto; display: flex; gap: 6px; justify-content: flex-end; pointer-events: none; }
 .palco-botao {
   min-height: var(--alvo);
   padding: 0 14px;
-  background: rgba(5, 7, 12, 0.88);
-  border: 1px solid var(--contorno);
+  background: var(--papel);
+  border: 0;
   border-radius: 999px;
+  box-shadow: 0 2px 0 var(--relevo);
   font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
+  font-weight: 800;
+  color: var(--tinta);
   white-space: nowrap;
   pointer-events: auto;
 }
-.palco-botao:hover { border-color: var(--accent); }
+.palco-botao:hover { background: var(--papel-2); }
+.palco-botao:active { transform: translateY(2px); box-shadow: none; }
 .palco-botao.esperando { visibility: hidden; }
-.palco-botao[aria-disabled="true"] { color: var(--muted); border-color: var(--hair); cursor: default; }
-.palco-botao-icone { margin-right: 6px; font-weight: 700; }
-/* "Ver a foto" e "Ver o gráfico": a borda e a letra azuis e um pulso curto ao aparecer chamam a pessoa */
-.palco-botao.chama { border-color: var(--accent); color: var(--accent); }
+/* desabilitado ("Rever" enquanto o movimento toca): fundo apagado, sem relevo, letra de apoio */
+.palco-botao[aria-disabled="true"] { background: var(--papel-2); box-shadow: none; color: var(--apoio); cursor: default; transform: none; }
+.palco-botao-icone { margin-right: 6px; font-weight: 800; }
+/* "Ver a foto" e "Ver o gráfico": o fundo amarelo e um pulso curto ao aparecer chamam a pessoa */
+.palco-botao.chama { background: var(--destaque); }
+.palco-botao.chama:hover { background: #ffe75e; }
 .palco-botao.chama.chegou { animation: pulso 1.6s ease-in-out 3; }
-/* com os botões no alto, o título do gráfico deixa livre a largura deles */
-.palco-mapa .grafico-cabeca { padding-right: var(--controles-largura, 12px); }
+/* com os botões no alto ("Rever no mapa", "Ver o mapa"), o gráfico começa embaixo deles: os botões ficam numa linha
+   só deles (8 px, 44 px do botão, 6 px) e o título usa a largura toda do cartão */
+.palco-mapa.com-controles .grafico-cabeca { padding-top: calc(8px + var(--alvo) + 6px); }
 
 /* ------------------------------------------------------------ caixas provisórias */
 .caixa-cinza {
-  background: var(--cinza);
+  background: var(--papel);
   border: 2px dashed var(--cinza-borda);
   border-radius: var(--raio-controle);
-  color: var(--text-2);
+  color: var(--apoio);
   padding: 10px 12px;
   font-size: 15px;
 }
 
 /* ------------------------------------------------------------ painel */
+/* A área da tela: o enunciado, o palco e as opções, entre o topo e o pé. É a única que rola, e rola inteira: quando
+   a tela não cabe (tela baixa, letra grande do aparelho, folha do retorno comprida), tudo continua ao alcance */
 .painel {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 0;
   overflow-y: auto;
-  padding-bottom: var(--base-altura, 80px);
-  scroll-padding-bottom: var(--base-altura, 80px);
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   overflow-wrap: anywhere;
 }
-.conteudo { flex: 1 0 auto; padding: 10px 14px 8px; }
-.carregando { color: var(--muted); padding: 16px; }
+.conteudo { flex: 0 0 auto; padding: 14px var(--margem) 6px; }
+.conteudo:empty { padding-top: 0; }
+.conteudo > :first-child { margin-top: 0; }
+.carregando { color: var(--sobre-2); padding: 16px; }
+/* o pé: o botão e, depois da resposta, a folha do retorno. Fica fora da área que rola, sempre à vista */
 .base {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  flex: 0 0 auto;
+  position: relative;
   z-index: 5;
-  background: var(--panel);
-  border-top: 1px solid var(--hair);
-  padding: 0 16px 12px;
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  background: var(--fundo);
+  transition: background-color var(--transicao);
+  padding: 0 var(--margem) 16px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
 }
-.rodape { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; }
+/* com o retorno, o pé inteiro vira a folha branca que sobe de baixo: cantos de cima de 32 px, o retorno e o botão */
+.base.com-retorno {
+  background: var(--papel);
+  border-radius: 32px 32px 0 0;
+  padding-top: 20px;
+  animation: sobe-retorno 260ms cubic-bezier(.2, .9, .3, 1);
+}
+@keyframes sobe-retorno { from { transform: translateY(100%); } to { transform: none; } }
+.rodape { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+.base.com-retorno .rodape { padding-top: 14px; }
 .primario, .secundario {
   width: 100%;
   min-height: var(--botao);
-  border-radius: var(--raio-controle);
-  font-size: 17px;
-  font-weight: 700;
+  border-radius: var(--raio);
+  font-size: 18px;
+  font-weight: 900;
   padding: 10px 16px;
   transition: background var(--transicao), color var(--transicao);
 }
-.primario { background: var(--accent); color: var(--bg); border: 0; }
-.primario:hover:not(:disabled) { background: var(--accent-pressionado); }
-.primario:disabled { background: var(--interno); color: var(--muted); }
-.secundario { background: var(--interno); color: var(--text); border: 1px solid var(--contorno); }
-.secundario:hover { border-color: var(--accent); }
+/* principal: tinta com letra branca (16,5:1). Desabilitado: fundo quase transparente e letra de tinta, sem cara de
+   botão cheio (a diferença é de forma, não só de tom) */
+.primario { background: var(--tinta); color: var(--papel); border: 0; }
+.primario:hover:not(:disabled) { background: var(--tinta-2); }
+.primario:active:not(:disabled) { transform: translateY(2px); }
+.primario:disabled { background: var(--apagado); color: var(--tinta); }
+/* secundário: só o contorno de tinta (5,3:1 ou mais contra qualquer fundo do tocador) */
+.secundario { background: transparent; color: var(--tinta); border: 2px solid var(--tinta); }
+.secundario:hover { background: var(--apagado); }
+.secundario:active { transform: translateY(2px); }
 
 .retorno:empty { display: none; }
-.retorno {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin-top: 12px;
-  padding: 10px 12px;
-  border-radius: var(--raio-controle);
-  border-left: 5px solid var(--accent);
-  background: rgba(116, 185, 255, 0.12);
-  animation: entra 200ms ease-out;
-}
-.retorno.certo { border-left-color: var(--ui-certo); background: rgba(86, 220, 177, 0.13); }
-.retorno.errado { border-left-color: var(--ui-errado); background: rgba(255, 153, 120, 0.13); }
+/* O retorno, dentro da folha branca: o sinal numa forma de cor com letra branca (certo: círculo verde com ✓; errado:
+   quadrado vermelho com ✕; o resto: círculo de tinta com ★), o título na mesma cor, a explicação em tinta e o link
+   da fonte. Verde e vermelho só como letra sobre branco (5,2:1 e 6,5:1) ou como fundo de letra branca; a forma do
+   sinal e a palavra do título dizem o mesmo sem a cor */
+.retorno-cabeca { display: flex; align-items: center; gap: 10px; }
 .retorno-icone {
   flex: 0 0 auto;
   width: 30px;
@@ -700,17 +784,36 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   display: grid;
   place-items: center;
   border-radius: 50%;
-  font-weight: 800;
-  background: var(--accent);
-  color: var(--bg);
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+  background: var(--tinta);
+  color: var(--papel);
 }
 .retorno.certo .retorno-icone { background: var(--ui-certo); }
-.retorno.errado .retorno-icone { background: var(--ui-errado); }
-.retorno-titulo { display: block; font-size: 16px; }
+.retorno.errado .retorno-icone { background: var(--ui-errado); border-radius: 8px; }
+.retorno-titulo { display: block; font-size: 22px; font-weight: 900; line-height: 1.2; }
 .retorno.certo .retorno-titulo { color: var(--ui-certo); }
 .retorno.errado .retorno-titulo { color: var(--ui-errado); }
-.retorno p { font-size: 15px; line-height: 1.4; color: var(--text); }
-.retorno .retorno-nota { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.retorno p { margin-top: 6px; font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--tinta); }
+.retorno .retorno-nota { color: var(--apoio); font-size: 14px; margin-top: 4px; }
+/* o link da fonte: cinza-lilás sobre branco (7,2:1), sublinhado, com alvo de toque de 44 px */
+.retorno-fonte {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo);
+  margin: 0 0 -10px;
+  padding: 0 8px 0 0;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  color: #5b5270;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.retorno-fonte:hover { color: var(--tinta); }
 @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* ------------------------------------------------------------ fala */
@@ -723,7 +826,7 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 @keyframes pula { 0%, 100% { transform: none; } 40% { transform: translateY(-12px) scale(1.06); } 70% { transform: translateY(2px); } }
 @keyframes vibra { 0%, 45%, 100% { transform: none; } 20% { transform: translateY(-16px) rotate(-6deg) scale(1.1); } 68% { transform: translateY(-12px) rotate(6deg) scale(1.08); } }
 @keyframes balanca { 0%, 100% { transform: none; } 25% { transform: rotate(-8deg); } 50% { transform: rotate(7deg); } 75% { transform: rotate(-4deg); } }
-.personagem-nome { font-size: 14px; font-weight: 700; color: var(--text-2); }
+.personagem-nome { font-size: 14px; font-weight: 700; color: var(--apoio); }
 .personagem.lia {
   width: 88px;
   min-height: 72px;
@@ -732,113 +835,148 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   text-align: center;
   padding: 6px 4px;
 }
-.personagem.lia .personagem-nome { font-size: 16px; color: var(--text); }
+.personagem.lia .personagem-nome { font-size: 16px; color: var(--tinta); }
 /* a Lia com a arte (arte/lia-*.png): o mesmo tamanho do Rumo; a largura desliza da caixa (88 px) para 68 px, sem salto no balão */
 .personagem.lia { transition: width var(--transicao) ease-out; }
 .personagem.lia.com-arte { width: 68px; min-height: 0; padding: 0; }
 .personagem.lia.com-arte.grande { width: 120px; }
-.provisorio { font-size: 14px; line-height: 1.2; color: var(--muted); }
+.provisorio { font-size: 14px; line-height: 1.2; color: var(--apoio); }
 .balao {
   flex: 1 1 auto;
   min-width: 0;
-  background: var(--interno);
+  background: var(--papel);
   border-radius: var(--raio);
-  padding: 10px 12px;
+  padding: 12px 14px;
 }
-.fala { font-size: 16px; line-height: 1.45; }
-.acao { margin-top: 4px; font-size: 14px; line-height: 1.3; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fala { font-size: 16px; line-height: 1.4; font-weight: 700; }
+.acao { margin-top: 4px; font-size: 14px; line-height: 1.3; font-weight: 600; color: var(--apoio); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* na volta da tela, a dica vem inteira depois do selo "Revendo": na mesma linha se couber, quebrando se não couber */
 .acao.na-revisao { white-space: normal; overflow: visible; }
 .revisao {
   display: inline-block;
   padding: 0 7px;
   border-radius: 999px;
-  background: rgba(255, 153, 120, 0.18);
-  color: var(--ui-errado);
-  font-size: 14px;
-  font-weight: 700;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 13px;
+  font-weight: 800;
 }
+/* o selo de simulação: ficha branca com borda tracejada de tinta e o sinal "≈" (o tracejado é o que o distingue) */
 .selo-simulacao {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 3px 10px;
-  background: rgba(5, 7, 12, 0.88);
-  border: 1.5px dashed var(--warning);
+  background: var(--papel);
+  border: 2px dashed var(--tinta);
   border-radius: 999px;
-  color: var(--warning);
+  color: var(--tinta);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
 }
 .selo-icone { font-weight: 800; }
 .fonte {
   min-height: var(--alvo);
-  padding: 0 14px;
-  background: rgba(5, 7, 12, 0.88);
-  border: 1px solid var(--contorno);
+  padding: 0 16px;
+  background: var(--papel);
+  border: 0;
   border-radius: 999px;
+  box-shadow: 0 2px 0 var(--relevo);
   font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
+  font-weight: 800;
+  color: var(--tinta);
 }
-.fonte:hover { border-color: var(--accent); }
-.instrucao { margin-top: 12px; font-size: 15px; color: var(--muted); }
-.escolhido { margin-top: 6px; font-size: 15px; font-weight: 600; min-height: 1.5em; }
+.fonte:hover { background: var(--papel-2); }
+.fonte:active { transform: translateY(2px); box-shadow: none; }
+.instrucao { margin: 0 2px 8px; font-size: 14px; font-weight: 700; color: var(--sobre-2); }
+.escolhido { margin-top: 6px; font-size: 16px; font-weight: 700; min-height: 1.5em; }
 
 /* ------------------------------------------------------------ opções */
-.opcoes { display: grid; gap: 8px; margin-top: 10px; }
+.opcoes { display: grid; gap: 10px; margin-top: 10px; }
 .opcoes-curtas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 /* lista mais justa, para a tela que já tem um cartão em cima (aconteceu) */
 .opcoes-compactas { gap: 6px; margin-top: 8px; }
-.opcoes-compactas .opcao { min-height: var(--alvo); padding: 6px 12px; font-size: 15px; }
-.opcoes-curtas .opcao { min-height: var(--alvo); padding: 6px 12px; font-size: 15px; }
+.opcoes-compactas .opcao { min-height: var(--alvo); padding: 5px 12px; font-size: 15px; border-radius: var(--raio-controle); }
+.opcoes-curtas .opcao { min-height: var(--alvo); padding: 5px 12px; font-size: 15px; border-radius: var(--raio-controle); }
+/* Opção: branca, 54 px, canto de 19 px, sem contorno, com uma sombra seca embaixo (4 px, tinta a 15%). A borda de
+   3 px existe sempre (transparente) para a opção não mudar de tamanho quando ganha um estado. Estados, nenhum só
+   pela cor:
+     sob o ponteiro    fundo lilás bem claro
+     apertada          desce 2 px e a sombra encolhe
+     escolhida         fundo de tinta, letra branca
+     depois da resposta (desabilitada): sem sombra que afunde; a escolhida volta a ser branca, com borda de tinta
+     certa / errada    à direita, um círculo verde com ✓ ou um quadrado vermelho com ✕ (formas diferentes)
+     palpite           borda tracejada */
 .opcao {
-  min-height: 48px;
+  min-height: 54px;
   display: flex;
   align-items: center;
   gap: 8px;
   text-align: left;
-  padding: 10px 14px;
-  background: var(--panel);
-  border: 2px solid var(--contorno);
-  border-radius: var(--raio-controle);
-  font-size: 16px;
-  transition: border-color var(--transicao), background var(--transicao);
+  padding: 6px 15px;
+  background: var(--papel);
+  border: 3px solid transparent;
+  border-radius: 19px;
+  box-shadow: 0 4px 0 rgba(35, 27, 51, 0.15);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: border-color var(--transicao), background var(--transicao), color var(--transicao);
 }
-.opcao:hover:not(:disabled) { border-color: var(--accent); }
-.opcao[aria-pressed="true"] { border-color: var(--accent); background: rgba(116, 185, 255, 0.14); }
-.opcao:disabled { color: var(--text); }
-.opcao.certo { border-color: var(--ui-certo); background: rgba(86, 220, 177, 0.13); }
-.opcao.errado { border-color: var(--ui-errado); background: rgba(255, 153, 120, 0.13); }
+.opcao:hover:not(:disabled) { background: var(--papel-2); }
+.opcao:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 rgba(35, 27, 51, 0.15); }
+.opcao[aria-pressed="true"], .opcao[aria-pressed="true"]:hover:not(:disabled) { background: var(--tinta); color: var(--papel); }
+.opcao:disabled { color: var(--tinta); }
+.opcao:disabled[aria-pressed="true"] { background: var(--papel); color: var(--tinta); border-color: var(--tinta); }
+.opcao.certo, .opcao.errado, .opcao:disabled.certo, .opcao:disabled.errado { border-color: transparent; }
 .opcao.palpite { border-style: dashed; }
-.opcao-icone { font-weight: 800; }
-.opcao.certo .opcao-icone { color: var(--ui-certo); }
-.opcao.errado .opcao-icone { color: var(--ui-errado); }
+.opcao-icone {
+  order: 2;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+}
+.opcao.certo .opcao-icone { background: var(--ui-certo); }
+.opcao.errado .opcao-icone { background: var(--ui-errado); border-radius: 7px; }
 
 /* ordenar */
 .sequencia { display: grid; gap: 8px; margin-top: 10px; }
 /* com a cena de paradas no palco (vinheta "caminho"), as peças ficam em duas colunas: a cena precisa da altura */
 .sequencia.com-cena { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.sequencia.mostrada .peca { border-color: var(--ui-certo); border-style: dashed; }
-.sequencia.mostrada .vaga-num { background: var(--ui-certo); }
+/* Peça: branca como a opção. Posta: borda de tinta e o número num disco de tinta. Certo: borda e disco verdes.
+   Errado: borda vermelha tracejada. Ordem mostrada: borda verde tracejada. (O tracejado é o que não depende da cor.) */
 .peca {
   min-height: 48px;
   display: flex;
   align-items: center;
   gap: 10px;
   text-align: left;
-  padding: 6px 12px;
-  background: var(--panel);
-  border: 2px solid var(--contorno);
+  padding: 5px 12px;
+  background: var(--papel);
+  border: 3px solid transparent;
   border-radius: var(--raio-controle);
+  box-shadow: 0 3px 0 var(--relevo);
   font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
   transition: border-color var(--transicao), background var(--transicao);
 }
-.peca:hover:not(:disabled) { border-color: var(--accent); }
-.peca.posta { border-color: var(--accent); background: rgba(116, 185, 255, 0.14); }
-.peca:disabled { color: var(--text); }
-.sequencia.certo .peca { border-color: var(--ui-certo); background: rgba(86, 220, 177, 0.1); }
-.sequencia.errado .peca { border-color: var(--ui-errado); border-style: dashed; background: transparent; }
+.peca:hover:not(:disabled) { background: var(--papel-2); }
+.peca:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--relevo); }
+.peca.posta { border-color: var(--tinta); }
+.peca:disabled { color: var(--tinta); box-shadow: none; }
+.sequencia.certo .peca { border-color: var(--ui-certo); }
+.sequencia.errado .peca { border-color: var(--ui-errado); border-style: dashed; }
+.sequencia.mostrada .peca { border-color: var(--ui-certo); border-style: dashed; }
 .vaga-num {
   flex: 0 0 auto;
   width: 28px;
@@ -846,39 +984,40 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 2px dashed var(--contorno);
+  border: 2px dashed var(--apoio);
   font-size: 14px;
   font-weight: 800;
-  color: var(--bg);
+  color: var(--papel);
 }
-.peca.posta .vaga-num { background: var(--accent); border: 0; }
+.peca.posta .vaga-num { background: var(--tinta); border: 0; }
 .sequencia.certo .vaga-num { background: var(--ui-certo); }
 .sequencia.errado .vaga-num { background: var(--ui-errado); }
+.sequencia.mostrada .vaga-num { background: var(--ui-certo); }
 
-/* conclusão */
-.frase-lacunas { margin-top: 10px; font-size: 16px; line-height: 2; }
+/* conclusão: a frase vai num cartão branco (o verde e o vermelho do traço das lacunas pedem fundo branco) */
+.frase-lacunas { margin-top: 10px; padding: 8px 14px; border-radius: var(--raio); background: var(--papel); font-size: 17px; font-weight: 600; line-height: 2; }
 .lacuna {
   min-height: 32px;
   padding: 0 6px;
   margin: 0 2px;
   background: transparent;
   border: 0;
-  border-bottom: 2px dashed var(--accent);
-  border-radius: 4px 4px 0 0;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text);
+  border-bottom: 3px dashed var(--tinta);
+  border-radius: 6px 6px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--tinta);
   position: relative;
 }
 .lacuna::after { content: ""; position: absolute; inset: -6px -2px; }   /* área de toque de 44 px */
-.lacuna[aria-pressed="true"] { background: rgba(116, 185, 255, 0.18); border-bottom-style: solid; }
-.lacuna:disabled { color: var(--text); }
-.frase-lacunas.mostrada .lacuna { border-bottom: 2px dashed var(--ui-certo); }
-.lacuna[data-vazia="true"] { color: var(--muted); font-weight: 400; }
-.frase-lacunas.certo .lacuna { border-bottom: 2px solid var(--ui-certo); }
+.lacuna[aria-pressed="true"] { background: var(--destaque); border-bottom-style: solid; }
+.lacuna:disabled { color: var(--tinta); }
+.frase-lacunas.mostrada .lacuna { border-bottom: 3px dashed var(--ui-certo); }
+.lacuna[data-vazia="true"] { color: var(--apoio); font-weight: 600; }
+.frase-lacunas.certo .lacuna { border-bottom: 3px solid var(--ui-certo); }
 .frase-lacunas.errado .lacuna { border-bottom-color: var(--ui-errado); }
 .grupo-lacuna { margin-top: 12px; }
-.rotulo { font-size: 14px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+.rotulo { font-size: 14px; font-weight: 800; color: var(--sobre-2); letter-spacing: 0.02em; }
 
 /* comparar */
 .segmentado {
@@ -886,7 +1025,7 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   grid-template-columns: 1fr 1fr;
   gap: 4px;
   padding: 4px;
-  background: rgba(24, 35, 52, 0.94);
+  background: var(--papel);
   border-radius: var(--raio-controle);
 }
 .segmento {
@@ -894,22 +1033,20 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   padding: 6px 8px;
   background: transparent;
   border: 0;
-  border-radius: 9px;
+  border-radius: 12px;
   font-size: 15px;
-  font-weight: 700;
-  color: var(--text-2);
+  font-weight: 800;
+  color: var(--apoio);
 }
-.segmento[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
-.estado-texto { margin-top: 10px; font-size: 16px; min-height: 3em; }
+.segmento[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+.estado-texto { margin-top: 10px; font-size: 17px; font-weight: 600; min-height: 3em; }
 
 /* ------------------------------------------------------------ aconteceu: o cartão do fato real */
 .aconteceu {
   margin-bottom: 8px;
-  padding: 8px 12px 2px;
-  background: var(--interno);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--raio-controle);
+  padding: 10px 14px 2px;
+  background: var(--creme);
+  border-radius: var(--raio);
   animation: entra 200ms ease-out;
 }
 .aconteceu-texto { line-height: 1.3; }
@@ -917,15 +1054,15 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
 .aconteceu-selo {
   padding: 0 8px;
   border-radius: 999px;
-  background: var(--accent);
-  color: var(--bg);
+  background: var(--tinta);
+  color: var(--papel);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-size: 12px;
   line-height: 20px;
 }
-.aconteceu-quando { color: var(--text-2); font-weight: 700; }
+.aconteceu-quando { color: var(--apoio); font-weight: 800; }
 .aconteceu-manchete { display: block; margin-top: 4px; font-size: 16px; font-weight: 800; }
 /* uma linha só (o nome inteiro da fonte está na folha e no nome acessível do botão) */
 .aconteceu-fonte {
@@ -937,28 +1074,42 @@ a.link { color: var(--accent); text-decoration: underline; text-underline-offset
   border: 0;
   text-align: left;
   font-size: 14px;
-  color: var(--muted);
+  color: var(--apoio);
   text-decoration: underline;
   text-underline-offset: 3px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.aconteceu-fonte:hover { color: var(--text); }
+.aconteceu-fonte:hover { color: var(--tinta); }
+/* antes da resposta, quando a tela não cabe, o cartão fica justo (unidade.js, encaixar): a manchete um ponto menor e,
+   se o palco já tem o botão "Fonte" (que abre a mesma folha), sem a linha da fonte */
+.aconteceu.justo .aconteceu-manchete { font-size: 15px; }
+.aconteceu.sem-fonte { padding-bottom: 10px; }
+.aconteceu.sem-fonte .aconteceu-fonte { display: none; }
+/* depois da resposta, quando a tela não cabe, o cartão recolhe e fica só a manchete (unidade.js, aposResposta). A
+   fonte continua no link "De onde vem isso?" da folha; se a folha não tiver o link, o botão da fonte fica no cartão */
+.aconteceu.recolhido { margin-bottom: 6px; padding: 8px 14px; }
+.aconteceu.recolhido .aconteceu-etiqueta { display: none; }
+.aconteceu.recolhido .aconteceu-manchete { margin-top: 0; font-size: 15px; }
+.app.com-retorno .aconteceu.recolhido .aconteceu-fonte { display: none; }
+.app:not(.com-retorno) .aconteceu.recolhido { padding-bottom: 2px; }
 
 /* ------------------------------------------------------------ abertura da parte */
-.abertura { padding: 4px 2px 0; }
-.abertura-sub { font-size: 14px; line-height: 1.4; color: var(--muted); }
-.abertura-titulo { font-size: 26px; line-height: 1.2; font-weight: 800; }
-.abertura-pergunta { margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--text-2); }
-.abertura-rotulo { display: block; font-size: 13px; line-height: 1.4; color: var(--muted); }
-.abertura-fala { margin-top: 14px; }
+.abertura { padding: 0; }
+.abertura-sub { font-size: 14px; line-height: 1.4; font-weight: 800; color: var(--sobre-2); }
+.abertura-titulo { font-size: 30px; line-height: 1.1; font-weight: 900; letter-spacing: -0.01em; }
+.abertura-pergunta { margin-top: 8px; font-size: 16px; line-height: 1.35; font-weight: 700; color: var(--tinta); }
+.abertura-rotulo { display: block; font-size: 13px; line-height: 1.4; font-weight: 700; color: var(--sobre-2); }
+/* dentro do balão (fundo branco), o rótulo usa a cor de apoio dos cartões */
+.balao .abertura-rotulo { color: var(--apoio); }
+.abertura-fala { margin-top: 0; }
 
 /* ------------------------------------------------------------ tela inicial e fim */
 .inicio-cabeca { display: flex; gap: 12px; align-items: flex-start; }
 .inicio-texto { flex: 1 1 auto; min-width: 0; }
-.pergunta { margin-top: 4px; font-size: 21px; line-height: 1.35; font-weight: 800; }
-h2.rotulo { margin: 18px 0 8px; }
+.pergunta { margin-top: 4px; font-size: 25px; line-height: 1.13; font-weight: 900; letter-spacing: -0.01em; }
+h2.rotulo { margin: 14px 0 8px; }
 .partes { list-style: none; padding: 0; display: grid; gap: 10px; }
 .parte {
   width: 100%;
@@ -968,23 +1119,44 @@ h2.rotulo { margin: 18px 0 8px; }
   gap: 2px;
   text-align: left;
   padding: 12px 16px;
-  background: var(--interno);
-  border: 2px solid var(--contorno);
+  background: var(--papel);
+  border: 0;
   border-radius: var(--raio);
+  box-shadow: 0 3px 0 var(--relevo);
 }
-.parte:hover { border-color: var(--accent); }
-.parte-titulo { font-size: 17px; font-weight: 700; }
-.parte-sub { font-size: 14px; color: var(--muted); }
+.parte:hover { background: var(--papel-2); }
+.parte:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--relevo); }
+.parte-titulo { font-size: 17px; font-weight: 800; }
+.parte-sub { font-size: 14px; font-weight: 600; color: var(--apoio); }
 .fim-bloco { display: flex; align-items: center; gap: 14px; }
 .personagem.grande { width: 120px; }
 .personagem.grande img { width: 120px; height: 120px; }
 .personagem.festa { animation: festa 700ms cubic-bezier(.3, 1.6, .5, 1) both; }
 @keyframes festa { 0% { transform: translateY(30px) scale(.6); opacity: 0; } 60% { transform: translateY(-14px) scale(1.08); opacity: 1; } 100% { transform: none; } }
-.fim-titulo { font-size: 22px; }
-.fim-placar { margin-top: 6px; display: flex; flex-direction: column; }
-.fim-numero { font-size: 30px; font-weight: 800; color: var(--ui-certo); line-height: 1.1; }
-.fim-legenda { font-size: 14px; color: var(--text-2); }
-.resumo { padding-left: 20px; display: grid; gap: 6px; font-size: 15px; color: var(--text-2); }
+/* fim da parte: o título grande no alto (centrado quando não há personagem ao lado), o placar numa linha, e as
+   descobertas numa folha branca, numeradas */
+.fim-texto { flex: 1 1 auto; min-width: 0; }
+.fim-texto:first-child { text-align: center; }
+.fim-titulo { font-size: 34px; line-height: 1.08; font-weight: 900; letter-spacing: -0.01em; }
+.fim-placar { margin-top: 6px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.fim-texto:first-child .fim-placar { justify-content: center; }
+/* o placar vai em tinta: o verde sobre o rosa do fim dá 2,9:1, menos que os 3:1 de letra grande */
+.fim-numero { font-size: 22px; font-weight: 900; color: var(--tinta); line-height: 1.1; }
+.fim-legenda { font-size: 15px; font-weight: 700; color: var(--sobre-2); }
+.resumo {
+  margin: 0;
+  padding: 12px 16px 12px 38px;
+  list-style: decimal;
+  display: grid;
+  gap: 6px;
+  background: var(--papel);
+  border-radius: var(--raio);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--tinta);
+}
+.resumo li::marker { font-weight: 900; }
 /* a recapitulação do fim da parte: um cartão por descoberta. Os textos de todos os cartões ocupam a mesma célula
    (".recap-medida", invisíveis) e dão a ela a altura do maior: o cartão não muda de tamanho de um para o outro */
 .recap-cabeca { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0 2px; min-height: 48px; }
@@ -998,47 +1170,83 @@ h2.rotulo { margin: 18px 0 8px; }
   background: none;
   border: 0;
   border-radius: var(--raio);
-  color: var(--accent);
+  color: var(--tinta);
   font: inherit;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.recap-pular:hover { color: var(--text); }
+.recap-pular:hover { color: var(--tinta-2); }
 .recap-pular.some { visibility: hidden; }
 .recap-pe { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; min-height: 18px; }
-.recap-conta { flex: 0 0 auto; font-size: 14px; line-height: 18px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.recap-conta { flex: 0 0 auto; font-size: 14px; line-height: 18px; font-weight: 800; color: var(--sobre-2); font-variant-numeric: tabular-nums; }
 .recap-pilha { display: grid; }
-.recap-pilha > * { grid-area: 1 / 1; min-width: 0; padding: 12px 14px 12px 16px; border-left: 5px solid transparent; font-size: 16px; line-height: 1.42; }
+.recap-pilha > * { grid-area: 1 / 1; min-width: 0; padding: 14px 16px; font-size: 17px; font-weight: 600; line-height: 1.4; }
 .recap-medida { visibility: hidden; }
 .recap-cartao {
   border-radius: var(--raio);
-  border-left-color: var(--ui-certo);
-  background: rgba(86, 220, 177, 0.13);
+  background: var(--papel);
+  box-shadow: 0 3px 0 var(--relevo);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.recap-texto { color: var(--text); animation: recap-entra 320ms cubic-bezier(.2, .9, .3, 1) both; }
+.recap-texto { color: var(--tinta); animation: recap-entra 320ms cubic-bezier(.2, .9, .3, 1) both; }
 @keyframes recap-entra { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
-.recap-pontos { display: flex; justify-content: center; gap: 8px; }
-.recap-pontos span { width: 22px; height: 6px; border-radius: 3px; background: var(--interno); }
-.recap-pontos span.aceso { background: var(--ui-certo); }
+/* os traços do passo: o do cartão que falta é branco com contorno de tinta (o contorno se vê no rosa, 9,2:1; o
+   branco sozinho daria 1,8:1), o do cartão já visto é cheio de tinta e o do cartão à vista é mais largo (a
+   diferença é de forma, não só de cor) */
+.recap-pontos { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.recap-pontos span { width: 22px; height: 10px; border-radius: 5px; background: var(--papel); border: 2px solid var(--tinta); }
+.recap-pontos span.aceso { background: var(--tinta); }
+.recap-pontos span.agora { width: 36px; }
 /* quando o conteúdo não cabe nem com o palco no mínimo (unidade.js põe a classe), o Rumo do fim encolhe e o placar
    fica numa linha só */
 .fim-bloco.apertado .personagem.grande { width: 64px; }
 .fim-bloco.apertado .personagem.grande img { width: 64px; height: 64px; }
-.fim-bloco.apertado .fim-placar { margin-top: 2px; flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
-/* em tela baixa, o Rumo do fim e o cartão encolhem um pouco, para o desenho caber em cima sem rolagem */
+.fim-bloco.apertado .fim-placar { margin-top: 2px; }
+.fim-bloco.apertado .fim-titulo { font-size: 26px; }
+/* em tela baixa (celular pequeno, ou com a barra do navegador à vista), as medidas descem um degrau para a tela
+   caber sem rolar: a letra do enunciado (22, 20, 18 px), as opções (48 px), o botão (50 px) e as folgas. Nada é
+   cortado e nenhum alvo de toque fica abaixo de 44 px. O Rumo do fim e o cartão também encolhem um pouco */
 @media (max-height: 700px) {
+  :root { --botao: 50px; }
+  .topo { min-height: 48px; padding-top: max(2px, env(safe-area-inset-top)); padding-bottom: 2px; }
+  .enunciado { padding-bottom: 10px; }
+  .enunciado .fala { font-size: 18px; }
+  .enunciado .fala[data-letra="m"] { font-size: 20px; }
+  .enunciado .fala[data-letra="g"] { font-size: 22px; }
+  body[data-momento="pergunta"] .palco-mapa,
+  body[data-momento="fim"] .palco-mapa { --m-topo: 14px; --m-pe: 10px; border-radius: 50% 50% 0 0 / 26px 26px 0 0; }
+  .conteudo { padding-top: 10px; }
+  .opcoes { gap: 8px; margin-top: 8px; }
+  .opcao { min-height: 48px; font-size: 17px; }
+  .app.justa .opcoes:not(.opcoes-compactas):not(.opcoes-curtas) .opcao { min-height: 46px; }
+  .base.com-retorno { padding-top: 14px; }
+  .base.com-retorno .rodape { padding-top: 10px; }
+  .retorno-titulo { font-size: 20px; }
+  .retorno p { font-size: 15px; }
   .fim-bloco .personagem.grande { width: 72px; }
   .fim-bloco .personagem.grande img { width: 72px; height: 72px; }
   .recap-cabeca { margin: 2px 0 0; }
-  .recap-pilha > * { padding: 10px 12px 10px 14px; font-size: 15px; line-height: 1.38; }
+  .recap-pilha > * { padding: 10px 14px; font-size: 15px; line-height: 1.38; }
   .recap-pe { margin-top: 8px; }
 }
-.titulo-erro { font-size: 20px; margin-bottom: 8px; }
+/* Tela muito baixa (celular deitado, janela pequena): não há altura para uma área de rolagem entre o topo e o pé. A
+   página inteira rola: o palco fica no mínimo dele, o botão acompanha o pé da janela e a folha do retorno entra no
+   fluxo, depois das opções (unidade.js, aposResposta, traz a folha para a vista). Nada fica sem alcance */
+@media (max-height: 520px) {
+  /* o foco que cai numa opção atrás do pé fixo (Tab) rola até ficar à vista, acima dele */
+  html { scroll-padding-bottom: 150px; }
+  html, body { height: auto; min-height: 100%; }
+  body { overflow: visible; }
+  .app { height: auto; min-height: 100vh; min-height: 100dvh; }
+  .painel { flex: 1 0 auto; overflow: visible; }
+  .base { position: sticky; bottom: 0; }
+  .base.com-retorno { position: static; animation: none; }   /* no fluxo da página a folha não sobe: já está no lugar */
+}
+.titulo-erro { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
 
 /* ------------------------------------------------------------ folha da fonte */
 .folha-fundo {
@@ -1048,37 +1256,37 @@ h2.rotulo { margin: 18px 0 8px; }
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(35, 27, 51, 0.6);
 }
+/* a folha é creme: neutro claro, para a leitura comprida (tinta 14,5:1; apoio 6,7:1) */
 .folha {
   width: min(var(--coluna), 100%);
   max-height: 80vh;
   max-height: 80dvh;
   overflow-y: auto;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-bottom: 0;
+  background: var(--creme);
+  border: 0;
   border-radius: var(--raio) var(--raio) 0 0;
   padding: 16px 16px max(16px, env(safe-area-inset-bottom));
   animation: sobe 200ms ease-out;
   overflow-wrap: anywhere;
 }
 @keyframes sobe { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
-.folha h2 { font-size: 18px; margin-bottom: 4px; }
+.folha h2 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
 .folha-simulacao {
   margin: 10px 0;
   padding: 10px 12px;
-  border: 1.5px dashed var(--warning);
+  border: 2px dashed var(--tinta);
   border-radius: var(--raio-controle);
-  background: rgba(250, 178, 25, 0.08);
+  background: var(--papel);
 }
-.folha-simulacao h3 { font-size: 15px; color: var(--warning); margin-bottom: 4px; }
-.fato { border-top: 1px solid var(--hair); padding: 12px 0; }
-.fato-frase { font-size: 16px; }
-.fato-fonte, .fato-lido { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.folha-simulacao h3 { font-size: 15px; font-weight: 800; color: var(--tinta); margin-bottom: 4px; }
+.fato { border-top: 1px solid var(--fio); padding: 12px 0; }
+.fato-frase { font-size: 16px; font-weight: 600; }
+.fato-fonte, .fato-lido { font-size: 14px; color: var(--apoio); margin-top: 4px; }
 .fato .link { display: inline-flex; align-items: center; min-height: var(--alvo); font-size: 15px; }
-.fato-obs summary { min-height: var(--alvo); display: flex; align-items: center; font-size: 14px; color: var(--text-2); cursor: pointer; }
-.fato-obs p { font-size: 14px; color: var(--muted); }
+.fato-obs summary { min-height: var(--alvo); display: flex; align-items: center; font-size: 14px; font-weight: 700; color: var(--apoio); cursor: pointer; }
+.fato-obs p { font-size: 14px; color: var(--apoio); }
 #folha-fechar { margin-top: 8px; }
 
 /* ------------------------------------------------------------ modo de revisão (revisao.js), no tocador e na trilha
@@ -1096,29 +1304,28 @@ h2.rotulo { margin: 18px 0 8px; }
   background: transparent;
   border: 0;
   border-radius: var(--raio-controle);
-  color: var(--warning);
+  color: var(--tinta);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
   white-space: nowrap;
 }
-.rev-anotar:hover { background: var(--interno); }
+.rev-anotar:hover { background: var(--apagado); }
 .rev-marca {
   min-width: 18px;
   padding: 0 5px;
-  border: 1px solid var(--warning);
   border-radius: 999px;
-  background: var(--interno);
-  color: var(--text);
+  background: var(--tinta);
+  color: var(--papel);
   font-size: 12px;
-  line-height: 16px;
+  line-height: 18px;
   text-align: center;
 }
-.rev-folha { color: var(--text); margin: auto auto 0; max-width: none; max-height: 90vh; max-height: 90dvh; }
-.rev-folha::backdrop { background: rgba(0, 0, 0, 0.6); }
-.rev-folha > p { font-size: 16px; color: var(--text-2); }
+.rev-folha { color: var(--tinta); margin: auto auto 0; max-width: none; max-height: 90vh; max-height: 90dvh; }
+.rev-folha::backdrop { background: rgba(35, 27, 51, 0.6); }
+.rev-folha > p { font-size: 16px; color: var(--apoio); }
 .rev-folha > .rev-trecho { font-size: 15px; line-height: 1.4; }
 .rev-tipos { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 12px 0 0; padding: 0; border: 0; }
-.rev-tipos legend, .rev-rotulo { padding: 0; font-size: 15px; font-weight: 700; color: var(--text-2); }
+.rev-tipos legend, .rev-rotulo { padding: 0; font-size: 15px; font-weight: 800; color: var(--apoio); }
 .rev-tipos legend { margin-bottom: 6px; }
 .rev-rotulo { display: block; margin: 12px 0 6px; }
 /* o rádio de verdade fica invisível por cima da pastilha; a escolhida ganha a marca escrita, além da cor */
@@ -1129,28 +1336,29 @@ h2.rotulo { margin: 18px 0 8px; }
   align-items: center;
   min-height: var(--alvo);
   padding: 0 14px;
-  border: 2px solid var(--contorno);
+  border: 2px solid var(--apoio);
   border-radius: 999px;
-  background: var(--panel);
+  background: var(--papel);
   font-size: 15px;
+  font-weight: 600;
 }
-.rev-tipo input:hover + span { border-color: var(--accent); }
-.rev-tipo input:checked + span { background: var(--interno); border-color: var(--accent); font-weight: 700; }
-.rev-tipo input:checked + span::before { content: "✓"; margin-right: 6px; color: var(--accent); }
+.rev-tipo input:hover + span { border-color: var(--tinta); }
+.rev-tipo input:checked + span { background: var(--tinta); border-color: var(--tinta); color: var(--papel); font-weight: 800; }
+.rev-tipo input:checked + span::before { content: "✓"; margin-right: 6px; }
 .rev-tipo input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 2px; }
 .rev-campo {
   display: block;
   width: 100%;
   padding: 10px 12px;
-  background: var(--interno);
-  color: var(--text);
-  border: 1px solid var(--contorno);
+  background: var(--papel);
+  color: var(--tinta);
+  border: 2px solid var(--apoio);
   border-radius: var(--raio-controle);
   font: inherit;
   line-height: 1.4;
   resize: vertical;
 }
-.rev-aviso { font-size: 15px; color: var(--text); }
+.rev-aviso { font-size: 15px; font-weight: 600; color: var(--tinta); }
 .rev-aviso:not(:empty) { margin-top: 8px; }
 .rev-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .rev-discreto {
@@ -1161,21 +1369,23 @@ h2.rotulo { margin: 18px 0 8px; }
   background: transparent;
   border: 0;
   font-size: 15px;
-  color: var(--muted);
+  font-weight: 600;
+  color: var(--apoio);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.rev-discreto:hover { color: var(--text); }
-.rev-guardadas { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--hair); }
-.rev-conta { font-size: 14px; color: var(--muted); }
+.rev-discreto:hover { color: var(--tinta); }
+.rev-guardadas { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--fio); }
+.rev-conta { font-size: 14px; color: var(--apoio); }
 .rev-copiar { margin-top: 8px; }
 .rev-copiar .rev-campo { margin-top: 8px; font-size: 14px; }
-.rev-copiar .secundario:disabled { color: var(--muted); border-color: var(--border); }
-.rev-bloco { margin: 24px 0 8px; padding: 12px 14px; border: 1px solid var(--contorno); border-radius: var(--raio); }
-.rev-bloco h2 { font-size: 18px; }
+.rev-copiar .secundario:disabled { color: var(--apoio); border-color: var(--apoio); border-style: dashed; }
+/* o bloco do modo de revisão no fim da trilha: um cartão branco (o que está dentro usa as cores de apoio dos cartões) */
+.rev-bloco { margin: 24px 0 8px; padding: 12px 14px; border-radius: var(--raio); background: var(--papel); }
+.rev-bloco h2 { font-size: 18px; font-weight: 900; }
 .rev-lista { list-style: none; margin: 8px 0 0; padding: 0; }
-.rev-lista li { padding: 10px 0 0; border-top: 1px solid var(--hair); }
-.rev-onde { font-size: 14px; color: var(--muted); }
+.rev-lista li { padding: 10px 0 0; border-top: 1px solid var(--fio); }
+.rev-onde { font-size: 14px; color: var(--apoio); }
 .rev-nota { font-size: 16px; white-space: pre-line; }
 .rev-nota-acoes { display: flex; gap: 20px; }
 .rev-nota-acoes .rev-discreto { min-width: var(--alvo); margin: 0; padding: 0; text-align: left; }

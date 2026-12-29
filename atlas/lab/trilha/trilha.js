@@ -9,6 +9,8 @@
  * O modo de revisão (../unidade/revisao.js) põe o botão "Anotar" no topo e o bloco dele no fim da página.
  *
  * O traço do caminho e os botões redondos são canvas: o Samsung Internet com tema escuro repinta SVG.
+ * Visual claro: fundo lilás; a parada da vez é um círculo laranja com anel branco; a parada feita, verde com a marca;
+ * a que ainda não foi feita, lilás escuro com o número dela em tinta. As cores vêm de trilha.css e de unidade.css.
  */
 (function () {
   'use strict';
@@ -138,7 +140,7 @@
         const traco = el('canvas', 'traco');
         traco.setAttribute('aria-hidden', 'true');
         const ol = el('ol', 'paradas');
-        for (const p of paradas) ol.append(desenharParada(p, DESVIO[passo++ % DESVIO.length], feitas > 0));
+        paradas.forEach((p, k) => ol.append(desenharParada(p, DESVIO[passo++ % DESVIO.length], feitas > 0, k + 1)));
         caminho.append(traco, ol);
         s.append(caminho);
       }
@@ -163,7 +165,6 @@
       rodape.append(a);
       base.append(rodape);
     }
-    $('painel').style.setProperty('--base-altura', `${Math.ceil(base.getBoundingClientRect().height)}px`);
     $('painel').removeAttribute('aria-busy');
     tracarTudo();
     if (focado) {
@@ -193,7 +194,7 @@
     return d;
   }
 
-  function desenharParada(p, desvio, jaComecou) {
+  function desenharParada(p, desvio, jaComecou, numero) {
     const li = el('li', `parada ${p.estado}${p.atual ? ' atual' : ''}`);
     li.style.setProperty('--desvio', `${desvio}px`);
     const aberta = p.estado !== 'fechada';
@@ -202,7 +203,7 @@
     if (p.atual) alvo.setAttribute('aria-current', 'step');
     const no = el('span', 'no');
     no.setAttribute('aria-hidden', 'true');
-    no.append(desenharNo(p));
+    no.append(desenharNo(p, numero));
     const txt = el('span', 'parada-texto');
     txt.append(el('span', 'parada-sub', p.parte.subtitulo), el('span', 'so-leitor', '. '), el('span', 'parada-titulo', p.parte.titulo));
     const r = p.resultado;
@@ -215,7 +216,7 @@
   }
 
   /* ============================================================ desenho (canvas) */
-  const NO = 64;   // lado do botão redondo, em px de tela
+  const NO = 88;   // lado do canvas do botão redondo, em px de tela: um círculo de 72 px e a folga do anel da parada da vez
   const densidade = () => Math.min(3, Math.max(1, window.devicePixelRatio || 1));
   function preparar(cv, w, h) {
     const d = densidade();
@@ -224,43 +225,45 @@
     g.scale(d, d);
     return g;
   }
-  function desenharNo(p) {
+  // Três desenhos, que não dependem só da cor: a parada da vez é laranja, com anel branco e o triângulo de tocar; a
+  // feita é verde, com a marca; a que ainda não foi feita (aberta ou fechada) é lilás escuro, com o número em tinta
+  function desenharNo(p, numero) {
     const cv = el('canvas');
     const g = preparar(cv, NO, NO);
-    const feita = p.estado === 'feita', fechada = p.estado === 'fechada';
-    const r = 28, cx = NO / 2, cy = 30;
-    const disco = (y, c) => { g.beginPath(); g.arc(cx, y, r, 0, 2 * Math.PI); g.fillStyle = c; g.fill(); };
-    // a borda de baixo dá o relevo de botão
-    disco(cy + 4, cor('--contorno'));
-    disco(cy, feita ? cor('--ui-certo') : fechada ? cor('--interno') : cor('--accent'));
-    const tinta = fechada ? cor('--muted') : cor('--bg');
-    g.strokeStyle = tinta; g.fillStyle = tinta;
-    g.lineWidth = 5; g.lineCap = 'round'; g.lineJoin = 'round';
+    const feita = p.estado === 'feita';
+    const r = 36, cx = NO / 2, cy = NO / 2;
+    const disco = (raio, c) => { g.beginPath(); g.arc(cx, cy, raio, 0, 2 * Math.PI); g.fillStyle = c; g.fill(); };
+    if (p.atual) disco(r + 7, cor('--papel'));
+    disco(r, p.atual ? cor('--cena') : feita ? cor('--ui-certo') : cor('--trilha-espera'));
+    g.strokeStyle = cor('--papel'); g.fillStyle = cor('--papel');
+    g.lineCap = 'round'; g.lineJoin = 'round';
     g.beginPath();
-    if (feita) {            // marca de feito
-      g.moveTo(cx - 11, cy + 1); g.lineTo(cx - 3, cy + 9); g.lineTo(cx + 12, cy - 8); g.stroke();
-    } else if (fechada) {   // cadeado
-      g.lineWidth = 3.5;
-      g.arc(cx, cy - 4, 6, Math.PI, 0); g.stroke();
-      g.fillRect(cx - 10, cy - 3, 20, 14);
-    } else {                // tocar
+    if (p.atual) {          // tocar
       g.lineWidth = 4;
-      g.moveTo(cx - 6, cy - 10); g.lineTo(cx + 11, cy); g.lineTo(cx - 6, cy + 10); g.closePath(); g.fill(); g.stroke();
+      g.moveTo(cx - 8, cy - 13); g.lineTo(cx + 14, cy); g.lineTo(cx - 8, cy + 13); g.closePath(); g.fill(); g.stroke();
+    } else if (feita) {     // marca de feito
+      g.lineWidth = 6;
+      g.moveTo(cx - 14, cy + 1); g.lineTo(cx - 4, cy + 11); g.lineTo(cx + 15, cy - 10); g.stroke();
+    } else {                // o número da parada
+      g.fillStyle = cor('--tinta');
+      g.font = '900 30px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(String(numero), cx, cy + 2);
     }
     return cv;
   }
-  // o traço pontilhado entre as paradas de uma unidade: verde até onde a pessoa chegou
+  // o traço pontilhado entre as paradas de uma unidade: verde até onde a pessoa chegou, branco daí em diante
   function tracar(caminho) {
     const cv = caminho.querySelector('.traco');
     const q = caminho.getBoundingClientRect();
     if (!q.width || !q.height) return;
     const g = preparar(cv, q.width, q.height);
     const lis = [...caminho.querySelectorAll('.parada')];
-    const pontos = lis.map(li => { const r = li.querySelector('.no').getBoundingClientRect(); return { x: r.left - q.left + NO / 2, y: r.top - q.top + 30 }; });
-    g.lineWidth = 7; g.lineCap = 'round'; g.setLineDash([0.1, 14]);
+    const pontos = lis.map(li => { const r = li.querySelector('.no').getBoundingClientRect(); return { x: r.left - q.left + NO / 2, y: r.top - q.top + NO / 2 }; });
+    g.lineWidth = 9; g.lineCap = 'round'; g.setLineDash([0.1, 17]);
     for (let i = 1; i < pontos.length; i++) {
       const a = pontos[i - 1], b = pontos[i], meio = (a.y + b.y) / 2;
-      g.strokeStyle = lis[i - 1].classList.contains('feita') ? cor('--ui-certo') : cor('--contorno');
+      g.strokeStyle = lis[i - 1].classList.contains('feita') ? cor('--ui-certo') : cor('--papel');
       g.beginPath();
       g.moveTo(a.x, a.y);
       g.bezierCurveTo(a.x, meio, b.x, meio, b.x, b.y);

@@ -11,8 +11,17 @@
  * Ao terminar uma parte, guarda o resultado no aparelho (../trilha/progresso.js). Com &de=trilha (quem veio da trilha,
  * atlas/lab/trilha/), sair e terminar levam de volta à trilha; sem isso, à tela inicial da unidade.
  *
- * Altura do mapa: telas que se respondem no painel (escolha, aconteceu, palpite, ordenar, conclusão) deixam o mapa mais baixo
- * (.app[data-mapa="baixo"], no CSS); as outras, mais alto; a ilustração da abertura, mais alto ainda ("abertura"). O mapa se reenquadra quando a altura muda.
+ * A tela, de cima para baixo: o progresso, o enunciado (#enunciado: a fala da tela em letra de título, direto sobre o
+ * fundo), o palco (a cena, o mapa, a foto ou o gráfico), as opções (#conteudo) e o botão. Depois da resposta, o
+ * retorno sobe do pé da tela numa folha branca, com o botão dentro.
+ *
+ * Momento: cada tela diz ao CSS que cor de fundo a página tem (body[data-momento], ver "momento", abaixo, e o alto
+ * de unidade.css): lilás na tela inicial, amarelo na tela com cena, foto ou gráfico no palco, azul na tela com o mapa
+ * no palco, rosa no fim da parte.
+ *
+ * Altura do palco: ele ocupa o que sobra entre o enunciado e as opções (flex, no CSS) e é quem encolhe em tela baixa,
+ * até o mínimo que "encaixar" escreve em --palco-minimo; abaixo disso, o painel das opções rola. O mapa se reenquadra
+ * quando a altura muda. (.app[data-mapa] só distingue hoje o palco "liso" da abertura sem ilustração.)
  *
  * Fotos: tela com "imagem" (id de img/creditos.json) mostra a foto num canvas por cima do mapa, com legenda e crédito;
  * "antes" cobre o mapa até a resposta, "depois" entra quando a pessoa pede, depois dela (ver "fotos", abaixo, e
@@ -137,7 +146,6 @@
       const aviso = el('p', 'mapa-indisponivel', 'O mapa não carregou. As telas seguem sem ele.');
       $('mapa').append(aviso);
     }
-    prepararBase();
     prepararPalco();   // antes da foto e do gráfico, que ficam por cima dele
     prepararVinheta();
     prepararFoto();
@@ -145,6 +153,7 @@
     prepararControles();
     addEventListener('popstate', rotear);
     $('sair').addEventListener('click', sair);
+    desenharIcones();
     if (DA_TRILHA) { $('voltar-lab').href = TRILHA; $('voltar-lab').textContent = 'Trilha'; }
     prepararFolha();
     rotear();
@@ -174,18 +183,43 @@
     a.href = DA_TRILHA ? TRILHA : `?u=${AMOSTRA}`;
     c.append(a);
   }
-  // o rodapé fica fixo por cima do painel; o painel ganha embaixo a altura real dele, para a rolagem alcançar tudo
-  function prepararBase() {
-    const base = document.querySelector('.base'), painel = $('painel');
-    const medir = () => painel.style.setProperty('--base-altura', `${Math.ceil(base.getBoundingClientRect().height)}px`);
-    medirBase = medir;
-    if ('ResizeObserver' in window) new ResizeObserver(medir).observe(base);
-    else {
-      // navegador sem ResizeObserver: mede quando o conteúdo do rodapé muda e quando a janela muda
-      new MutationObserver(medir).observe(base, { childList: true, subtree: true, characterData: true, attributes: true });
-      window.addEventListener('resize', medir);
-    }
-    medir();
+  // Os dois ícones do topo (fechar e som) são canvas, não SVG: o Samsung Internet com tema escuro repinta SVG por
+  // conta própria (ver mapa.js). Cada um é desenhado em tinta, na densidade da tela; o do som tem dois desenhos
+  // (ligado: o alto-falante com as ondas; desligado: o alto-falante com um xis), e é redesenhado quando o botão muda
+  // de estado (som.js escreve "aria-pressed")
+  function desenharIcones() {
+    const tinta = getComputedStyle(document.documentElement).getPropertyValue('--tinta').trim() || '#231b33';
+    const LADO = 22;
+    const desenhar = c => {
+      const k = Math.max(1, Math.min(4, window.devicePixelRatio || 1));
+      c.width = c.height = Math.round(LADO * k);
+      c.style.width = c.style.height = `${LADO}px`;
+      const x = c.getContext('2d');
+      if (!x) return;
+      x.setTransform(c.width / 24, 0, 0, c.height / 24, 0, 0);   // o desenho é feito numa grade de 24 por 24
+      x.clearRect(0, 0, 24, 24);
+      x.strokeStyle = x.fillStyle = tinta;
+      x.lineWidth = 2;
+      x.lineCap = x.lineJoin = 'round';
+      const linhas = pares => { x.beginPath(); for (const [a, b, c2, d] of pares) { x.moveTo(a, b); x.lineTo(c2, d); } x.stroke(); };
+      if (c.dataset.icone === 'fechar') { linhas([[6, 6, 18, 18], [18, 6, 6, 18]]); return; }
+      // som: o corpo do alto-falante, cheio
+      x.beginPath();
+      x.moveTo(4, 9); x.lineTo(8, 9); x.lineTo(13, 5); x.lineTo(13, 19); x.lineTo(8, 15); x.lineTo(4, 15); x.closePath();
+      x.fill(); x.stroke();
+      const ligado = !c.parentElement || c.parentElement.getAttribute('aria-pressed') !== 'false';
+      if (!ligado) { linhas([[16, 9, 22, 15], [22, 9, 16, 15]]); return; }
+      x.beginPath();
+      x.moveTo(16, 9); x.bezierCurveTo(17.3, 10.6, 17.3, 13.4, 16, 15);
+      x.moveTo(18.5, 6.5); x.bezierCurveTo(21.2, 9.5, 21.2, 14.5, 18.5, 17.5);
+      x.stroke();
+    };
+    const todos = [...document.querySelectorAll('canvas.icone-desenho')];
+    const tudo = () => todos.forEach(desenhar);
+    tudo();
+    const som = $('som');
+    if (som && 'MutationObserver' in window) new MutationObserver(tudo).observe(som, { attributes: true, attributeFilter: ['aria-pressed'] });
+    window.addEventListener('resize', tudo);   // o zoom do navegador muda a densidade
   }
 
   /* ============================================================ rotas */
@@ -234,60 +268,181 @@
     barra.setAttribute('aria-valuenow', String(pct));
     barra.querySelector('span').style.width = `${pct}%`;
   }
+  // 'alto': o palco ocupa o que sobra da tela. 'mundo': o palco mostra só o mapa-múndi (tela inicial, aviso de
+  // revisão, fim da parte) e fica da altura dele. 'liso': abertura sem ilustração nem mapa. ('baixo' e 'abertura', de
+  // quando o palco tinha altura fixa, valem hoje o mesmo que 'alto'.)
   function alturaDoMapa(qual) {
     document.querySelector('.app').dataset.mapa = qual;
-    document.querySelector('.palco-mapa').style.height = '';
+    document.querySelector('.app').classList.remove('fim-curto');
+    document.querySelector('.palco-mapa').style.removeProperty('--palco-minimo');   // o mínimo é de cada tela (encaixar)
   }
-  // O mapa cede altura quando o conteúdo da tela não cabe no painel: a pessoa vê a fala e todas as opções sem
-  // rolar. Roda depois de montar a tela (e quando a janela muda); não roda depois da resposta, para o mapa não pular.
-  // A exceção é a tela de vinheta ("soCeder"): o desenho só muda de tamanho, então o palco cede também depois da
-  // resposta, para a explicação não cobrir as opções; nunca volta a crescer.
+  // A cor de fundo da página é a do momento (unidade.css, body[data-momento]): 'trilha' (lilás) na tela inicial,
+  // 'pergunta' (amarelo) na tela com cena, foto ou gráfico no palco, 'mapa' (azul) na tela com o mapa no palco e 'fim'
+  // (rosa) no fim da parte. Vale o que o palco mostra quando a tela abre: a cor não muda no meio da tela (a foto que
+  // sai na resposta ou o gráfico que entra depois não trocam o fundo).
+  function momento(qual) { document.body.dataset.momento = qual; }
+  const momentoDoPalco = cobreOMapa => momento(cobreOMapa ? 'pergunta' : 'mapa');
+  // O palco cede altura quando o conteúdo da tela não cabe: a pessoa vê a fala e todas as opções sem rolar. Ele é
+  // flexível (CSS); "encaixar" só escreve o mínimo dele. Roda depois de montar a tela (e quando a janela muda) e
+  // também depois da resposta ("soCeder", em qualquer tela), com um mínimo menor.
+  // O enunciado, o palco e as opções ficam numa área só (#painel), acima do pé (o botão e a folha do retorno). Se nem
+  // com o palco no mínimo a tela couber, essa área rola inteira: nada fica sem alcance.
   const MAPA_MINIMO = 120;
-  const GRAFICO_MINIMO = 240;   // com gráfico na tela, o palco não cede abaixo disto (o desenho precisa de altura para ser lido)
   const VINHETA_MINIMO = 170;   // a vinheta encolhe inteira e continua legível: cede mais, para as opções caberem em celular baixo
+  // depois da resposta, com a folha do retorno aberta: a vinheta cede até 150 px (abaixo disso os rótulos dela não
+  // têm onde ficar) e o resto (mapa, foto "antes" que saiu, cena de arte) até 120 px
+  const VINHETA_RESPONDIDA = 150;
+  // O gráfico e a foto que cobrem o palco não cedem por número fixo: pedem a altura de que precisam.
+  //   gráfico (antes ou depois da resposta): a altura em que ele aparece inteiro, com título, desenho, legenda com
+  //     todos os nomes e a linha da fonte (grafico.js, "altura()"). Espremido, o corte é dentro do canvas e rolar a
+  //     tela não o traz de volta;
+  //   foto trazida de volta depois da resposta ("Ver a foto"): a legenda e o crédito inteiros e, em cima deles, uma
+  //     faixa da imagem em que os botões do alto não cobrem tudo.
+  // Se essa altura não cabe na tela, a área rola. O palco que cresceu para o gráfico ou a foto fica desse tamanho até
+  // a tela acabar (não encolhe de novo em "Ver o mapa": a tela não fica pulando)
+  const FOTO_FAIXA = 150;       // a faixa da imagem acima da legenda: os botões do alto ocupam uns 52 px dela
+  function alturaDaCobertura(soCeder) {
+    if (grafico && camadaGrafico && grafico.estado === 'cobrindo') return camadaGrafico.altura();
+    if (soCeder && controles && foto && camadaFoto && foto.estado === 'cobrindo') {
+      const texto = camadaFoto.el.querySelector('.foto-texto');
+      return texto ? Math.ceil(texto.offsetHeight) + FOTO_FAIXA : 0;
+    }
+    return 0;
+  }
+  const MUNDO_MINIMO = 72;          // o mapa-múndi de enfeite do fim da parte: abaixo disto, sai (ver encaixarFim)
   // a vinheta em que a pessoa toca (as paradas do "caminho") pede mais altura: o catálogo diz quanto ("minimo")
   const minimoDaVinheta = v => Math.max(VINHETA_MINIMO, (dados.vinhetas && dados.vinhetas[v.nome] && dados.vinhetas[v.nome].minimo) || 0);
-  let medirBase = () => {};
-  // "minimoDoPalco": quem não tem tela em andamento (o fim da parte) diz até onde o palco cede.
-  // Devolve quantos px ainda faltam com o palco já na altura nova (0: o conteúdo cabe sem rolagem)
+  // em tela muito baixa (celular deitado), a página rola inteira e o painel não tem rolagem própria (unidade.css)
+  const paginaRola = () => getComputedStyle($('painel')).overflowY === 'visible';
+  // O palco é o que sobra da tela (flex: unidade.css): aqui só se diz até onde ele encolhe ("--palco-minimo").
+  // "minimoDoPalco": quem não tem tela em andamento (o fim da parte) diz esse mínimo.
+  // Devolve quantos px ainda faltam com o palco no mínimo (0: o conteúdo cabe sem rolagem)
   function encaixar(soCeder, minimoDoPalco) {
     const palco = document.querySelector('.palco-mapa'), painel = $('painel');
-    const antes = palco.getBoundingClientRect().height;   // a altura que está na tela agora (começo da transição)
-    palco.style.transition = 'none';
-    palco.style.height = '';
-    const daClasse = palco.getBoundingClientRect().height;
-    medirBase();
-    const sobra = painel.scrollHeight - painel.clientHeight;
-    const minimo = minimoDoPalco > 0 ? minimoDoPalco : ui && ui.grafico ? GRAFICO_MINIMO : ui && ui.vinheta ? minimoDaVinheta(ui.vinheta) : MAPA_MINIMO;
-    let alvo = sobra > 0 ? Math.max(minimo, Math.floor(daClasse - sobra)) : daClasse;
-    if (soCeder) alvo = Math.min(alvo, Math.round(antes));
-    palco.style.height = `${antes}px`;
-    void palco.offsetHeight;
-    palco.style.transition = '';
-    palco.style.height = alvo < daClasse ? `${alvo}px` : '';
-    return Math.max(0, sobra - (daClasse - alvo));
+    // o gráfico (e a foto trazida de volta) só pede a altura dele quando está no palco: o "antes" desde o começo, o
+    // "depois" quando a pessoa toca em "Ver o gráfico"
+    let cobertura = ui && !(minimoDoPalco > 0) ? alturaDaCobertura(!!soCeder) : 0;
+    let minimo = minimoDoPalco > 0 ? minimoDoPalco : ui && ui.vinheta ? minimoDaVinheta(ui.vinheta) : MAPA_MINIMO;
+    // depois da resposta ("soCeder"), o palco já foi visto: cede mais, para a folha do retorno não empurrar as opções
+    // para fora da vista
+    if (soCeder) minimo = ui && ui.vinheta ? Math.min(minimo, VINHETA_RESPONDIDA) : MAPA_MINIMO;
+    if (soCeder && ui && ui.alturaAberta) minimo = Math.max(minimo, ui.alturaAberta);
+    // o que cobre o palco manda: o palco não fica mais baixo que o gráfico inteiro
+    if (cobertura > 0) minimo = cobertura;
+    palco.style.setProperty('--palco-minimo', `${minimo}px`);
+    // com o mínimo novo, a área pode ganhar barra de rolagem e o cartão ficar mais estreito: o título quebra em mais
+    // linhas e o gráfico pede mais altura. Mede de novo até a conta fechar
+    for (let k = 0; k < 3 && cobertura > 0; k++) {
+      const deNovo = alturaDaCobertura(!!soCeder);
+      if (!(deNovo > 0) || deNovo === cobertura) break;
+      cobertura = minimo = deNovo;
+      palco.style.setProperty('--palco-minimo', `${minimo}px`);
+    }
+    if (ui && cobertura > 0) ui.alturaAberta = cobertura;
+    const falta = () => Math.max(0, painel.scrollHeight - painel.clientHeight);
+    // Antes da resposta, se nem com o palco no mínimo a tela couber, cede o que custa menos, um passo por vez:
+    //   1. a letra do enunciado desce um degrau (25, 22, 20 px);
+    //   2. o cartão "Aconteceu" fica justo: manchete um ponto menor e sem a linha da fonte, quando o palco já tem o
+    //      botão "Fonte" (os dois abrem a mesma folha);
+    //   3. a vinheta sem pontos de tocar cede até o mínimo de depois da resposta.
+    // Nada é cortado; se ainda faltar, a área rola. Depois da resposta quem cuida é aposResposta()
+    const fala = soCeder ? null : document.querySelector('#enunciado .fala[data-letra]');
+    const cartao = soCeder ? null : document.querySelector('#enunciado .aconteceu');
+    if (fala) {
+      if (!fala.dataset.letraCheia) fala.dataset.letraCheia = fala.dataset.letra;
+      fala.dataset.letra = fala.dataset.letraCheia;
+    }
+    if (cartao) cartao.classList.remove('justo', 'sem-fonte');
+    let sobra = falta();
+    while (sobra > 0 && fala && fala.dataset.letra !== 'p') {
+      fala.dataset.letra = fala.dataset.letra === 'g' ? 'm' : 'p';
+      sobra = falta();
+    }
+    if (sobra > 0 && cartao) {
+      cartao.classList.add('justo');
+      if ($('mapa-fichas').querySelector('.fonte')) cartao.classList.add('sem-fonte');
+      sobra = falta();
+    }
+    if (sobra > 0 && !soCeder && !(minimoDoPalco > 0) && ui && ui.vinheta && !cobertura && minimo === VINHETA_MINIMO) {
+      palco.style.setProperty('--palco-minimo', `${VINHETA_RESPONDIDA}px`);
+      sobra = falta();
+    }
+    return sobra;
   }
   // No fim da parte: o palco cede até "minimo" e, se ainda assim o conteúdo não couber, o Rumo encolhe. Encolhido, fica
-  // assim até a janela mudar de tamanho ("doZero": confere de novo com ele grande)
+  // assim até a janela mudar de tamanho ("doZero": confere de novo com ele grande). Se nem assim a lista couber e o
+  // palco só mostrar o mapa-múndi (enfeite, sem informação), o mapa sai e fica só a faixa do chão ("fim-curto").
   function encaixarFim(minimo, doZero) {
-    const bloco = document.querySelector('#conteudo .fim-bloco');
+    const bloco = document.querySelector('#enunciado .fim-bloco'), app = document.querySelector('.app');
+    if (doZero) app.classList.remove('fim-curto');
     if (bloco && doZero) bloco.classList.remove('apertado');
     if (encaixar(false, minimo) > 0 && bloco && !bloco.classList.contains('apertado')) {
       bloco.classList.add('apertado');
       encaixar(false, minimo);
     }
+    if (app.dataset.mapa === 'mundo' && !app.classList.contains('fim-curto')) {
+      const falta = encaixar(false, minimo);
+      // falta pouco: o mapa-múndi fica mais baixo; falta muito: ele sai
+      if (falta > 0 && minimo - falta >= MUNDO_MINIMO) encaixar(false, minimo - falta);
+      else if (falta > 0) { app.classList.add('fim-curto'); encaixar(false, minimo); }
+    }
+  }
+  // Depois da resposta, com a folha do retorno aberta, a tela cede um passo por vez, só enquanto faltar altura:
+  //   1. o palco vai ao mínimo de depois da resposta (mapa, cena e foto que saiu: 120 px; vinheta: 150 px). O
+  //      gráfico que está no palco não cede: fica com a altura em que aparece inteiro (alturaDaCobertura);
+  //   2. o cartão "Aconteceu" recolhe e fica só a manchete;
+  //   3. as folgas apertam (classe "justa": menos laranja em cima e embaixo do desenho, menos espaço entre o
+  //      enunciado, o palco e as opções, opções de 50 px);
+  //   4. a letra do enunciado desce um degrau (até os 20 px).
+  // Se ainda assim a área rolar, ela desce até o fim, onde estão a opção escolhida e a certa, logo acima da folha.
+  // Em tela muito baixa (a página rola inteira), é a folha que vem para a vista. O que saiu da vista volta rolando:
+  // nada fica sem alcance
+  function aposResposta() {
+    const painel = $('painel');
+    const medir = () => Math.max(0, painel.scrollHeight - painel.clientHeight);
+    let falta = encaixar(true);
+    const cartao = document.querySelector('#enunciado .aconteceu');
+    if (falta > 0 && cartao) { cartao.classList.add('recolhido'); falta = medir(); }
+    if (falta > 0) { document.querySelector('.app').classList.add('justa'); falta = medir(); }
+    const fala = document.querySelector('#enunciado .fala[data-letra]');
+    while (falta > 0 && fala && fala.dataset.letra !== 'p') {
+      fala.dataset.letra = fala.dataset.letra === 'g' ? 'm' : 'p';
+      falta = medir();
+    }
+    if (paginaRola()) {
+      const r = document.querySelector('.base').getBoundingClientRect();
+      window.scrollBy(0, r.height <= window.innerHeight ? r.bottom - window.innerHeight : r.top);
+    } else painel.scrollTop = falta > 0 ? painel.scrollHeight : 0;
   }
   let encaixePendente = 0;
   window.addEventListener('resize', () => {
     clearTimeout(encaixePendente);
-    encaixePendente = setTimeout(() => { if (ui && !ui.respondida) encaixar(); else if (!ui && noFim) noFim.encaixar(); }, 150);
+    encaixePendente = setTimeout(() => {
+      if (ui && !ui.respondida) encaixar();
+      else if (ui) { ui.alturaAberta = 0; encaixar(true); }   // a largura mudou: o gráfico mede de novo a altura dele
+      else if (noFim) noFim.encaixar();
+    }, 150);
   });
+  // A pessoa trouxe o gráfico ou a foto para o palco, ou voltou ao mapa (botões do alto do palco, depois da
+  // resposta): o palco cresce até a altura de que o gráfico ou a foto precisa e vem para a vista, inteiro se couber
+  // na área (ou na página, em tela muito baixa). O resto da tela continua ao alcance, rolando
+  function encaixarCobertura() {
+    if (!ui) return;
+    encaixar(ui.respondida);
+    if (!coberturaAVista()) return;
+    const palco = document.querySelector('.palco-mapa');
+    if (typeof palco.scrollIntoView === 'function') palco.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
 
   /* ============================================================ mapa limpo (início, aviso, fim) */
-  function mapaNeutro() {
+  // "enfeite": o mundo é só o desenho do palco (tela inicial, aviso de revisão), sem fichas por cima: fica inteiro e
+  // centrado na moldura, com 8 px de folga em cima e embaixo (sem isso, o mapa guarda 40 px embaixo para as fichas e
+  // encosta no alto)
+  function mapaNeutro(enfeite) {
     pedidoMapa++;
     mapa.tirarPontos();
     limparMapaExtras();
+    if (enfeite) mapa.reservar(8, 8);
     mapa.desenhar({});
     mapa.enquadrar(MUNDO, true);
     descreverMapa('Mapa do mundo.');
@@ -311,9 +466,10 @@
     parte = null; sessao = null; ui = null;
     topo('inicio');
     naRevisao('inicio', { trecho: unidade.unidade.pergunta });
-    alturaDoMapa('alto');
+    momento('trilha');
+    alturaDoMapa('mundo');
     limparPainel();
-    mapaNeutro();
+    mapaNeutro(true);
     const c = $('conteudo');
     const cab = el('div', 'inicio-cabeca');
     if (!semGuia()) cab.append(personagem('rumo', 'neutro'));
@@ -323,7 +479,7 @@
     h1.tabIndex = -1;
     txt.append(h1);
     cab.append(txt);
-    c.append(cab);
+    $('enunciado').append(cab);
     const partes = N.partes(unidade);
     if (!partes.length) { c.append(caixaCinza('Esta unidade ainda não tem nenhuma parte com telas.')); return; }
     c.append(el('h2', 'rotulo', 'Partes'));
@@ -376,10 +532,12 @@
     ui.vinheta = arte && camadaVinheta ? arte.vinheta : null;
     const semArte = () => {
       alturaDoMapa(m ? 'baixo' : 'liso');
+      momentoDoPalco(!m);
       if (m) mapaDaTela(ui.tela);
     };
     if (ui.palco || ui.vinheta) {
       alturaDoMapa('abertura');
+      momento('pergunta');
       if (ui.palco) mostrarPalco({ quem: 'rumo' }, 'neutro', () => { semArte(); encaixar(); });
       else mostrarVinheta();
     } else semArte();
@@ -395,7 +553,7 @@
       p.append(el('span', 'abertura-rotulo', 'A pergunta desta unidade'), soLeitor(': '), unidade.unidade.pergunta);
       cab.append(p);
     }
-    c.append(cab);
+    $('enunciado').append(cab);
     if (fala) {
       const bloco = el('div', 'fala-bloco abertura-fala');
       // unidade "sem_guia": o balão fica sozinho, na largura toda (ele já estica), e o leitor de tela não diz "Rumo:"
@@ -433,12 +591,16 @@
   function limparPainel() {
     noFim = null;
     if (camadaPalco) camadaPalco.cobrir(false);   // a cena de arte que um cartão do fim cobriu não fica escondida
+    $('enunciado').replaceChildren();
     $('conteudo').replaceChildren();
     $('rodape').replaceChildren();
     const r = $('retorno');
     r.className = 'retorno';
     r.replaceChildren();
+    document.querySelector('.base').classList.remove('com-retorno');
+    document.querySelector('.app').classList.remove('com-retorno', 'respondida', 'justa');
     $('painel').scrollTop = 0;
+    if (paginaRola()) window.scrollTo(0, 0);
   }
 
   function mostrarTela() {
@@ -471,6 +633,8 @@
     const pose = PERGUNTAM.includes(tela.tipo) && N.jogavel(tela) ? 'pensando' : 'neutro';
     if (ui.palco) mostrarPalco(tela, pose); else tirarPalco();
     if (ui.vinheta) mostrarVinheta();
+    // o fundo da página: o do mapa, a não ser que a cena, a vinheta, a foto ou o gráfico cubram o mapa desde o começo
+    momentoDoPalco(!!ui.palco || !!ui.vinheta || fotoAntes || (!!graficoInfo && graficoInfo.quando === 'antes'));
     ui.personagem = personagem(tela.quem, pose);
     if (ui.personagem) bloco.append(ui.personagem);
     const balao = el('div', 'balao');
@@ -479,6 +643,7 @@
       if (tela.quem === 'rumo' || tela.quem === 'lia') p.append(soLeitor(tela.quem === 'rumo' ? 'Rumo: ' : 'Lia: '));
       p.append(tela.fala);
       p.tabIndex = -1;
+      p.dataset.letra = letraDaFala(tela.fala);
       balao.append(p);
     }
     if ((typeof tela.acao === 'string' && tela.acao.trim()) || it.revisao) {
@@ -489,7 +654,7 @@
       balao.append(a);
     }
     bloco.append(balao);
-    c.append(bloco);
+    $('enunciado').append(bloco);
     fichasDaTela(tela);
     // "antes" cobre o palco já, no mesmo passo em que o mapa da tela é montado (o mapa não aparece antes da foto)
     if (fotoInfo) comecarFoto(fotoInfo);
@@ -504,9 +669,12 @@
     else desenho(tela);
     encaixar();
 
-    const foco = c.querySelector('[data-foco]') || c.querySelector('.fala') || c.querySelector('button');
+    const foco = $('enunciado').querySelector('[data-foco]') || $('enunciado').querySelector('.fala') || c.querySelector('button');
     if (foco) foco.focus({ preventScroll: true });
   }
+  // A fala é o título da tela: 25 px quando é curta e menos quando é comprida, para o palco não sumir em 375 × 812
+  // (unidade.css, .fala[data-letra]). Nada é cortado: só a letra diminui
+  const letraDaFala = texto => { const n = texto.trim().length; return n <= 60 ? 'g' : n <= 105 ? 'm' : 'p'; };
 
   // o texto principal da tela: a fala ou, sem ela, o que a tela tiver
   const textoDaTela = tela => [tela.fala, tela.manchete, tela.frase, tela.acao].find(t => typeof t === 'string' && t.trim()) || '';
@@ -515,17 +683,16 @@
     avisouRevisao = true;
     naRevisao('revisao', { trecho: 'Vamos rever o que escapou.' });
     ui = null;
-    alturaDoMapa('alto');
-    if (!seguirNoPalco('rumo', 'pensando')) mapaNeutro();
-    const c = $('conteudo');
+    if (seguirNoPalco('rumo', 'pensando')) { alturaDoMapa('alto'); momento('pergunta'); } else { alturaDoMapa('mundo'); momento('mapa'); mapaNeutro(true); }
     const bloco = el('div', 'fala-bloco');
     if (!semGuia()) bloco.append(personagem('rumo', 'pensando'));
     const balao = el('div', 'balao');
     const p = el('p', 'fala', 'Vamos rever o que escapou.');
     p.tabIndex = -1;
+    p.dataset.letra = 'g';
     balao.append(p);
     bloco.append(balao);
-    c.append(bloco);
+    $('enunciado').append(bloco);
     principal('Continuar', () => mostrarTela());
     p.focus({ preventScroll: true });
   }
@@ -546,6 +713,7 @@
     ui = null;
     naRevisao('fim');
     progresso(1);
+    momento('fim');
     alturaDoMapa('alto');
     if (seguirNoPalco(null, 'comemora')) camadaPalco.reagir('comemora'); else mapaNeutro();
     window.LabSom.tocar('fim');
@@ -567,7 +735,7 @@
       txt.append(placar);
     }
     bloco.append(txt);
-    c.append(bloco);
+    $('enunciado').append(bloco);
     const resumo = resumoDaParte(parte.telas);
     if (resumo.length) recapitular(resumo); else fecharFim(resumo, false);
     h.focus({ preventScroll: true });
@@ -634,7 +802,7 @@
       const p = el('p', 'recap-texto');
       p.append(soLeitor(n > 1 ? `Descoberta ${k + 1} de ${n}: ` : 'Descoberta: '), resumo[k].texto);
       cartao.replaceChildren(p);
-      [...pontos.children].forEach((s, i) => s.classList.toggle('aceso', i <= k));
+      [...pontos.children].forEach((s, i) => { s.classList.toggle('aceso', i <= k); s.classList.toggle('agora', i === k); });
       secao.dataset.desenho = desenharDoCartao(resumo[k].tela, desenhos[k]);
       // no último cartão, "Continuar" já leva ao fim: o atalho sai da vista sem mexer no tamanho do título
       pular.classList.toggle('some', k === n - 1);
@@ -739,8 +907,14 @@
     // o palco volta ao que o fim da parte mostrava antes dos cartões: o mundo ou, na cena, quem está em cena
     tirarVinheta();
     tirarFoto();
+    // sem cena de arte, o palco do fim mostra só o mapa-múndi, de enfeite: inteiro e centrado na moldura (ver mapaNeutro)
+    const soMundo = !(camadaPalco && camadaPalco.visivel()), vinhaDeCartao = mapaDeCartao;
+    if (soMundo) mapa.reservar(8, 8);
     mundoNoMapa();
+    if (soMundo && !vinhaDeCartao) mapa.enquadrar(MUNDO, true);
     if (camadaPalco) camadaPalco.cobrir(false);
+    // com o mundo no palco (parte sem cena de arte), o palco fica só da altura do mapa-múndi: o resto é da lista
+    alturaDoMapa(camadaPalco && camadaPalco.visivel() ? 'alto' : 'mundo');
     lerFundo(true);
     let titulo = null;
     if (resumo.length) {
@@ -929,17 +1103,31 @@
     return b;
   }
 
-  // a faixa de retorno: cor, ícone e texto (a cor nunca vale sozinha). Ao aparecer, o painel volta ao topo.
+  // O retorno: uma folha branca que sobe do pé da tela, com o botão dentro. Cor, forma do ícone e palavra: o certo é
+  // um círculo verde com ✓, o errado um quadrado vermelho com ✕, o resto um círculo de tinta com ★ (a cor nunca vale
+  // sozinha). Se a tela tem fonte (o botão "Fonte" do palco), a folha ganha o link "De onde vem isso?", que abre a
+  // mesma folha da fonte, e o botão do palco sai da vista (CSS, .app.com-retorno). Ao aparecer, o painel volta ao topo.
   function retorno(tipo, titulo, texto, nota) {
     const r = $('retorno');
     r.className = `retorno ${tipo}`;
-    const icone = el('span', 'retorno-icone', tipo === 'certo' ? '✓' : tipo === 'errado' ? '✗' : '★');
+    const icone = el('span', 'retorno-icone', tipo === 'certo' ? '✓' : tipo === 'errado' ? '✕' : '★');
     icone.setAttribute('aria-hidden', 'true');
-    const corpo = el('div', 'retorno-corpo');
-    corpo.append(el('strong', 'retorno-titulo', titulo));
-    if (texto) corpo.append(el('p', null, texto));
-    if (nota) corpo.append(el('p', 'retorno-nota', nota));
-    r.replaceChildren(icone, corpo);
+    const cabeca = el('div', 'retorno-cabeca');
+    cabeca.append(icone, el('strong', 'retorno-titulo', titulo));
+    r.replaceChildren(cabeca);
+    if (texto) r.append(el('p', null, texto));
+    if (nota) r.append(el('p', 'retorno-nota', nota));
+    const daFonte = $('mapa-fichas').querySelector('.fonte');
+    const tela = ui && ui.tela;
+    if (daFonte && tela) {
+      const link = botao('retorno-fonte', 'De onde vem isso?');
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', () => abrirFolha(tela, link));
+      r.append(link);
+    }
+    document.querySelector('.base').classList.add('com-retorno');
+    document.querySelector('.app').classList.toggle('com-retorno', !!daFonte && !!tela);
+    document.querySelector('.app').classList.add('respondida');   // a dica de como responder sai da vista (CSS)
     $('painel').scrollTop = 0;
   }
 
@@ -968,7 +1156,7 @@
       } else retorno('errado', 'Ainda não.', t.se_errar, 'Esta volta no fim para você tentar de novo.');
     }
     principal('Continuar', seguir);
-    if (ui.vinheta) encaixar(true);
+    aposResposta();
   }
 
   /* ============================================================ mapa da tela */
@@ -1147,7 +1335,7 @@
   }
   function marcarOpcao(b, tipo, rotulo) {
     b.classList.add(tipo);
-    const i = el('span', 'opcao-icone', tipo === 'certo' ? '✓' : '✗');
+    const i = el('span', 'opcao-icone', tipo === 'certo' ? '✓' : '✕');
     i.setAttribute('aria-hidden', 'true');
     b.prepend(i);
     b.append(soLeitor(` (${rotulo})`));
@@ -1202,7 +1390,7 @@
 
     // aconteceu: um fato real (cartão acima da fala) e uma pergunta de escolha sobre a consequência; conta erro como escolha
     'aconteceu'(tela) {
-      $('conteudo').prepend(cartaoDoFato(tela));
+      $('enunciado').prepend(cartaoDoFato(tela));
       TIPOS.escolha(tela, true);
     },
 
@@ -1226,7 +1414,7 @@
           graficoNaResposta(true);
           controlesNaResposta(true, fim);
           principal('Continuar', seguir);
-          if (ui.vinheta) encaixar(true);
+          aposResposta();
           return;
         }
         const acertou = ui.resposta === tela.certa;
@@ -1241,7 +1429,7 @@
         graficoNaResposta(true);
         controlesNaResposta(true, fimDoMapa);   // "Rever" e a troca aparecem quando o movimento do mapa termina
         principal('Continuar', seguir);
-        if (ui.vinheta) encaixar(true);
+        aposResposta();
       }, true);
     },
 
@@ -1423,6 +1611,7 @@
           if (minha !== geracao) return;
           retorno('info', 'Descoberta', tela.descoberta);
           principal('Continuar', seguir).focus({ preventScroll: true });
+          aposResposta();
         });
       });
     },
@@ -1464,6 +1653,7 @@
           aviso.hidden = true;
           ui.respondida = true;
           retorno('info', 'Descoberta', tela.descoberta);
+          aposResposta();
         }
       }
       // o primeiro estado já aparece (depois do desenho da base, que mapaDaTela começou)
@@ -1494,7 +1684,7 @@
    * A foto da tela ("imagem", formato em LEIAME.md) é desenhada num canvas por cima do mapa, cortada para encher o
    * palco sem deformar (o ponto "foco" da imagem fica no centro, até onde a borda deixa). Canvas, e não <img> nem fundo
    * de CSS, porque o Samsung Internet com tema escuro repinta cores por conta própria; canvas ele não repinta. Por cima
-   * da foto, em HTML: a legenda e o botão do crédito (cor escura só em fundo). O selo "simulação" e "Fonte" continuam
+   * da foto, em HTML: a legenda e o botão do crédito, numa faixa creme com letra escura. O selo "simulação" e "Fonte" continuam
    * por cima de tudo, no canto de baixo; a linha do crédito reserva a largura deles.
    *   "antes": o palco fica escuro desde o começo da tela, a foto aparece quando a imagem chega e sai na resposta.
    *            Depois, o botão "Ver a foto" do palco a traz de volta.
@@ -1712,15 +1902,17 @@
     document.querySelector('.palco-mapa').setAttribute('aria-label', noPalco ? 'Cena' : naVinheta ? 'Desenho' : 'Mapa');
   }
   // "semArte": o que fazer se nem o cenário nem o de reserva abrirem (sem ela, a tela segue com o mapa)
-  function mostrarPalco(tela, momento, semArte) {
+  // "pose": o momento da cena de arte (neutro, certo...). Não se chama "momento" para não esconder a função momento()
+  function mostrarPalco(tela, pose, semArte) {
     const minha = geracao, da = ui;
     camadaPalco.mostrar(da.palco, {
-      quem: tela.quem, momento,
+      quem: tela.quem, momento: pose,
       aoFalhar: () => {
         if (minha !== geracao) return;
         da.palco = null;
         lerFundo(!coberturaAVista());
         if (semArte) { semArte(); return; }
+        momento('mapa');   // sem a arte da cena, a tela segue com o mapa
         mapaDaTela(tela);
         if (controles) rotularTroca(controles);
       },
@@ -1734,9 +1926,9 @@
     lerFundo(true);
   }
   // o palco da última tela continua (true), ou não havia palco (false)
-  function seguirNoPalco(quem, momento) {
+  function seguirNoPalco(quem, pose) {
     if (!camadaPalco || !camadaPalco.visivel()) return false;
-    camadaPalco.manter({ quem, momento });
+    camadaPalco.manter({ quem, momento: pose });
     return true;
   }
 
@@ -1944,15 +2136,15 @@
     }
     controles = c;
     rotularTroca(c);
-    // o título do gráfico "depois" deixa livre, à direita, a largura dos botões
-    const palco = document.querySelector('.palco-mapa');
-    palco.style.setProperty('--controles-largura', `${Math.ceil(caixa.getBoundingClientRect().width) + 16}px`);
+    // com os botões no alto, o gráfico "depois" começa embaixo deles: os botões ficam numa linha só deles e o título
+    // usa a largura toda do cartão (ao lado dos botões, sobrava para o título uma coluna de uma sílaba por linha)
+    document.querySelector('.palco-mapa').classList.add('com-controles');
   }
   function tirarControles() {
     controles = null;
     $('mapa-controles').classList.remove('controles-palco');
     const palco = document.querySelector('.palco-mapa');
-    if (palco) palco.style.removeProperty('--controles-largura');
+    if (palco) palco.classList.remove('com-controles');
     if (avisoControles) avisoControles.textContent = '';
   }
   // a foto ou o gráfico está por cima do mapa agora?
@@ -1996,6 +2188,7 @@
     else if (c.cobre === 'foto') trazerFoto();
     else trazerGrafico();
     rotularTroca(c);
+    encaixarCobertura();
     c.trocar.classList.remove('chegou');
   }
   function tirarCobertura(c) {

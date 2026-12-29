@@ -63,6 +63,9 @@
     terra: '#d39a3f', terraSombra: '#b07a2a', morro: '#e7b96a', madeira: '#a8672f', madeiraSombra: '#7a4520', madeiraClara: '#cf9455',
     oleo: '#1c1626', oleoBrilho: '#5a4a72', fogo: '#ff8a1f', fogoClaro: '#ffe27a', parede: '#1f2d4a', paredeSombra: '#18233b',
     noite: '#1b1838', grama: '#3d9a7a', gramaSombra: '#2f7d63',
+    // o laranja da área da cena (o --cena de unidade.css, repetido aqui porque este arquivo também roda no Node): o
+    // desenho sem cenário próprio pinta este fundo e fica solto sobre o palco
+    cena: '#ef6a3a',
   };
   // as cores das partes dos gráficos (unidade.css): azul, verde, amarelo e laranja
   const PARTES = ['#74b9ff', '#56dcb1', '#fab219', '#ff9978'];
@@ -1940,11 +1943,7 @@
         const inteiro = { x: 0, y: 0, w: NW, h: NH };
         return {
           depoisMs: 1300,
-          fundo(c, v) {
-            chao(c, v, v.y0, COR.parede);
-            luz(c, 160, 104, 190, '116, 185, 255', 0.2);
-            chao(c, v, 218, COR.paredeSombra);
-          },
+          fundo(c, v) { chao(c, v, v.y0, COR.cena); },   // sem cenário: a nota fica solta sobre o laranja da cena
           partes: [
             { x: 62, y: 44, w: NW, h: NH, gira: -5, filhos: [
               { ...inteiro, wcls: 'vin-vaivem', v: { '--ay': '4%', '--t': '2.2s' }, filhos: [
@@ -2138,8 +2137,7 @@
         return {
           depoisMs: 700,
           fundo(c, v) {
-            chao(c, v, v.y0, COR.parede);
-            luz(c, 160, 128, 200, '116, 185, 255', 0.16);
+            chao(c, v, v.y0, COR.cena);   // sem cenário: a bandeja fica solta sobre o laranja da cena
             c.lineWidth = 2.5;
             redonda(c, COR.marinhoSombra, X0 - 8, Y0 - 8, PASSO * 10 + 16, PASSO * 10 + 16, 10, true);
           },
@@ -2165,10 +2163,7 @@
         const CX = 54, CY = 44, CW = 108, CH = 176;
         return {
           fundo(c, v) {
-            const g = c.createLinearGradient(0, v.y0, 0, v.y1);
-            g.addColorStop(0, COR.parede); g.addColorStop(1, COR.marinhoSombra);
-            c.fillStyle = g; c.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
-            luz(c, CX + CW / 2, CY + CH / 2, 170, '116, 185, 255', 0.28);
+            chao(c, v, v.y0, COR.cena);   // sem cenário: o celular fica solto sobre o laranja da cena
           },
           partes: [
             // as moedas caem e somem atrás do alto do celular
@@ -2183,7 +2178,7 @@
             { x: CX + 80, y: CY + 44, w: 11, h: 20, cls: 'vin-pisca', v: { '--t': '1.1s' }, desenha: c => redonda(c, PARTES[1], 0, 0, 11, 20, 3) },
             // o que o dinheiro era: só o contorno
             { x: 186, y: 150, w: 116, h: 66, desenha(c) {
-              c.setLineDash([6, 5]); c.strokeStyle = COR.acoClaro; c.lineWidth = 2;
+              c.setLineDash([6, 5]); c.strokeStyle = COR.traco; c.lineWidth = 2.4;
               arredondar(c, 4, 6, 84, 44, 5); c.stroke();
               disco(c, null, 92, 44, 17, true);
               c.setLineDash([]);
@@ -2621,19 +2616,14 @@
           depoisMs: (n - 1) * CAMINHO.TRECHO + CAMINHO.FECHO,
           ordem: { pos, R, carga: p.carga || null, vira: p.vira || null, viraEm: p.vira ? p.paradas.indexOf(p.vira_em) : -1, semGota: p.sem_gota === true },
           fundo(c, v) {
-            const g = c.createLinearGradient(0, v.y0, 0, v.y1);
-            g.addColorStop(0, COR.parede);
-            g.addColorStop(1, COR.marinhoSombra);
-            c.fillStyle = g; c.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
-            // o pontilhado do tabuleiro e duas faixas largas, bem de leve, para o fundo não ficar liso
-            c.fillStyle = 'rgba(255, 255, 255, 0.075)';
+            chao(c, v, v.y0, COR.cena);   // sem cenário: o tabuleiro é o laranja da cena
+            // o pontilhado do tabuleiro, bem de leve, para o fundo não ficar liso
+            c.fillStyle = 'rgba(255, 255, 255, 0.2)';
             for (let l = Math.floor(v.y0 / 20); l * 20 < v.y1; l++) {
               for (let x = Math.floor(v.x0 / 20) * 20 + (l % 2 ? 10 : 0); x < v.x1; x += 20) { c.beginPath(); c.arc(x, l * 20, 1.1, 0, Math.PI * 2); c.fill(); }
             }
-            curva(c, 'rgba(116, 185, 255, 0.06)', 28, v.x0, 168, 70, 96, 160, 132, 250, 168, v.x1, 104);
-            curva(c, 'rgba(116, 185, 255, 0.045)', 18, v.x0, 58, 96, 16, 190, 44, 270, 70, v.x1, 22);
             // a sombra de cada medalhão no tabuleiro
-            for (const [x, y] of pos) elipse(c, 'rgba(5, 7, 12, 0.4)', x, y + 5.5, R, R * 0.97);
+            for (const [x, y] of pos) elipse(c, 'rgba(35, 27, 51, 0.3)', x, y + 5.5, R, R * 0.97);
           },
           partes: p.paradas.map((desenho, i) => ({ parada: { i, desenho, nome: nomes[i], x: pos[i][0], y: pos[i][1], r: R } })),
         };
@@ -3061,7 +3051,7 @@
     // escura (a matéria-prima, como o petróleo do barril) ou amarela (o derivado), num canvas de CARGA u
     function desenharCarga(c, tipo) {
       const m = CARGA / 2;
-      if (tipo === 'bolha') { disco(c, 'rgba(255, 255, 255, 0.28)', m, m, 7); disco(c, COR.creme, m, m, 4); return; }
+      if (tipo === 'bolha') { disco(c, COR.traco, m, m, 6.4); disco(c, COR.creme, m, m, 4.4); return; }   // contorno escuro: a bolha clara se vê no laranja
       const bruta = tipo === 'bruta';
       c.lineWidth = 1.8;
       c.strokeStyle = bruta ? COR.creme : COR.traco;
@@ -3084,7 +3074,9 @@
       const janela = novo('div', 'vin-fio-a'), fundoDoFio = novo('div', 'vin-fio-b');
       janela.append(fundoDoFio);
       no.append(janela);
-      const [cor, sombra] = corDaOrdem(), risca = tracejada();   // o fio guarda a cor do momento em que foi feito
+      // o fio guarda a cor do momento em que foi feito; o contorno é sempre o traço escuro, para o fio se ver no
+      // laranja da cena qualquer que seja a cor (o salmão do "errado" quase some nele sem o contorno)
+      const cor = corDaOrdem()[0], sombra = COR.traco, risca = tracejada();
       const telas = [novaTela(fundoDoFio, '', 0, 0, w, h, w, h, c => {
         const x0 = folga, x1 = folga + g.L, y0 = meia;
         const tl = Math.hypot(g.L / 2, g.flecha) || 1, ux = g.L / 2 / tl, uy = -g.flecha / tl;   // a direção em que a curva chega

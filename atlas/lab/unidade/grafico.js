@@ -4,7 +4,7 @@
  * Dois tipos: "linha" (uma série de ano e valor, com até três pontos destacados) e "partes" (um todo dividido em até
  * seis partes, numa barra só). O desenho é canvas, não SVG: o Samsung Internet com tema escuro repinta as cores
  * escuras de SVG (ver mapa.js); canvas ele não repinta. Em HTML, por cima, só o título, a unidade, a nota, a linha da
- * fonte e os pontos tocáveis, com cor escura só em fundo (letra e borda claras).
+ * fonte e os pontos tocáveis. Visual claro: o gráfico fica sobre o creme, com letra e eixos de tinta.
  *
  * A camada cobre o palco do mapa inteiro (como a foto). Em cima, o título e a unidade; no meio, o canvas; embaixo, a
  * linha "Fonte: <nome>, <ano>", que abre a folha da fonte e deixa à direita o lugar do selo e de "Fonte" da tela.
@@ -13,12 +13,12 @@
  *
  * Linha: o eixo vertical começa no zero (ou abaixo, se houver valor negativo), com 2 a 4 marcas de valor; o eixo dos
  * anos mostra o primeiro, o último e os do meio que couberem. Os destaques são um ponto amarelo com "ano: valor" (e o
- * rótulo do arquivo, se houver), numa caixa escura colocada onde não cobre outra caixa nem um ponto tocável.
+ * rótulo do arquivo, se houver), numa caixa de tinta colocada onde não cobre outra caixa nem um ponto tocável.
  * Pontos tocáveis (tela "tocar-no-mapa" com gráfico de linha): botões de verdade de 44 px, como os do mapa, no lugar
  * do ponto da série. O ano deles não fica escrito ao lado do ponto (cobriria a linha): os anos dos pontos tocáveis
  * entram sempre no eixo, em letra mais forte, e só o ponto escolhido ganha o ano junto dele (embaixo do ponto num vale
  * da linha, em cima num pico), com uma guia tracejada até o eixo e o ano do eixo aceso. Depois de conferir, o certo e
- * o errado ganham "✓ ano" e "✗ ano" do mesmo jeito.
+ * o errado ganham "✓ ano" e "✕ ano" do mesmo jeito.
  * Partes: barra empilhada na ordem do arquivo, com um vão entre as partes e o valor dentro da parte quando cabe; a
  * parte por diferença leva listras. Embaixo, a legenda (cor, nome e valor), em uma coluna ou em duas.
  *
@@ -32,10 +32,16 @@
  *   camada.mostrar(g, { animar, esmaecer, revelar }) põe o gráfico g (de LabNucleo.graficoDaTela) por cima do mapa
  *   camada.pontos(anos, aoEscolher)    pontos tocáveis nos anos dados
  *   camada.travar()                     os pontos deixam de responder
- *   camada.marcar(escolhido, certo)     depois de conferir: ✓ no certo, ✗ no escolhido errado
+ *   camada.marcar(escolhido, certo)     depois de conferir: ✓ no certo, ✕ no escolhido errado
  *   camada.revelar()                    mostra os destaques que esperavam a resposta
  *   camada.esconder({ esmaecer })       tira a camada (troca de tela na hora; com esmaecer, sai em 300 ms)
  *   camada.visivel                      true enquanto cobre o palco
+ *   camada.altura()                     a altura que a camada precisa para o gráfico à vista aparecer inteiro e
+ *                                       legível: o cabeçalho (medido), o desenho com a altura mínima (a linha com as
+ *                                       marcas do eixo; a barra com a escala e a legenda inteira, sem nome cortado) e
+ *                                       a linha da fonte. Quem põe a camada no palco (unidade.js) não deixa o palco
+ *                                       ficar mais baixo que isso: o corte seria dentro do canvas, e rolar a tela não
+ *                                       o traria de volta
  */
 (function () {
   'use strict';
@@ -45,6 +51,11 @@
   const FAMILIA = 'system-ui, -apple-system, "Segoe UI", sans-serif';
   const ALVO = 44;
   const DURACAO_SAIDA = 300;   // o esmaecimento da camada (o CSS usa o mesmo tempo)
+  // altura mínima do desenho (a área do canvas) para ser lido
+  const LINHA_MINIMA = 150;    // a linha: quatro marcas no eixo dos valores e lugar para as caixas dos destaques
+  const LINHA_TOCAVEL = 170;   // com pontos de tocar (botões de 44 px e o ano em cima ou embaixo do ponto)
+  const BARRA_MINIMA = 32;     // a barra das partes
+  const MARGEM_AREA = 4;       // o vão entre o cabeçalho e o desenho (.grafico-area, em unidade.css)
 
   const reduzirMovimento = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const el = (tag, classe, texto) => {
@@ -64,11 +75,17 @@
   function lerCores(e) {
     const cs = getComputedStyle(e);
     const v = (nome, reserva) => (cs.getPropertyValue(nome) || '').trim() || reserva;
+    // Visual claro: o gráfico é desenhado sobre o creme (.mapa-grafico, em unidade.css). Letra e eixos de tinta, a
+    // linha na cor do mar, o destaque amarelo com anel de tinta e a caixa do destaque de tinta com letra clara. As
+    // partes usam as seis cores de sempre (claras), separadas por um fio de tinta e com contorno de tinta: a parte
+    // branca não some no creme, e nenhuma parte depende só da cor (cada uma tem nome e valor na legenda)
+    const tinta = v('--tinta', '#231b33'), apoio = v('--apoio', '#5a4f6e');
     return {
-      fundo: v('--bg', '#05070c'), oceano: v('--oceano', '#0a1220'), texto: v('--text', '#f0efec'), texto2: v('--text-2', '#c3c2b7'),
-      apagado: v('--muted', '#aab6c8'), accent: v('--accent', '#74b9ff'), certo: v('--ui-certo', '#56dcb1'), errado: v('--ui-errado', '#ff9978'),
-      aviso: v('--warning', '#fab219'), foco: v('--foco', '#ffe09a'), creme: v('--nome-pais', '#fff3d6'), cinza: v('--cinza', '#2a2e36'), cinzaBorda: v('--cinza-borda', '#8d939e'),
-      grade: 'rgba(255, 255, 255, 0.12)',
+      tinta, papel: v('--papel', '#ffffff'), anel: v('--creme', '#fcefdc'), texto: tinta, texto2: apoio, apagado: apoio,
+      accent: v('--graf-linha', '#23527b'), aviso: v('--destaque', '#fedd2c'), foco: v('--foco', '#231b33'),
+      partes: [v('--graf-1', '#74b9ff'), v('--graf-2', '#fab219'), v('--graf-3', '#56dcb1'), v('--graf-4', '#ff9978'), v('--graf-5', '#ffffff'), v('--graf-6', '#b9a9e8')],
+      cinza: v('--cinza', '#e7e0d2'), cinzaBorda: v('--cinza-borda', '#5a4f6e'),
+      grade: 'rgba(35, 27, 51, 0.14)', eixo: 'rgba(35, 27, 51, 0.55)', tocavel: 'rgba(35, 27, 51, 0.5)',
     };
   }
 
@@ -244,7 +261,7 @@
           t.botao.setAttribute('aria-label', `Ponto de ${t.ano}: a resposta certa`);
         } else if (t.ano === escolhido) {
           t.botao.classList.add('errado');
-          rot.textContent = `✗ ${t.ano}`;
+          rot.textContent = `✕ ${t.ano}`;
           t.botao.setAttribute('aria-label', `Ponto de ${t.ano}: sua escolha, errada`);
         }
       }
@@ -356,7 +373,7 @@
       ctx.lineWidth = 1;
       for (const v of rotulosY) {
         const yy = Math.round(y(v)) + 0.5;
-        ctx.strokeStyle = v === 0 ? 'rgba(255, 255, 255, 0.32)' : cor.grade;
+        ctx.strokeStyle = v === 0 ? cor.eixo : cor.grade;
         ctx.beginPath(); ctx.moveTo(esq, yy); ctx.lineTo(esq + pw, yy); ctx.stroke();
         texto(formatar(v, casasEixo), esq - 8, yy, { cor: cor.apagado, alinhar: 'right' });
       }
@@ -387,10 +404,18 @@
       for (let a = Math.ceil((a0 + 1) / salto) * salto; a < a1; a += salto) tentar(a);
       for (const a of anosEixo) {
         const xx = x(a), tocavel = anosTocaveis.includes(a), aceso = a === escolhido;
-        ctx.strokeStyle = aceso ? cor.foco : tocavel ? 'rgba(255, 255, 255, 0.45)' : cor.grade;
+        ctx.strokeStyle = aceso ? cor.foco : tocavel ? cor.tocavel : cor.grade;
         ctx.lineWidth = tocavel ? 1.5 : 1;
         ctx.beginPath(); ctx.moveTo(Math.round(xx) + 0.5, cima + ph); ctx.lineTo(Math.round(xx) + 0.5, cima + ph + (tocavel ? 6 : 4)); ctx.stroke();
-        texto(String(a), xx, cima + ph + 13, { cor: aceso ? cor.foco : tocavel ? cor.texto : cor.apagado, peso: tocavel ? 700 : 400, alinhar: alinhar(a) });
+        // o ano do ponto escolhido vai numa pílula de tinta com letra branca: o destaque é de forma, não só de cor
+        // (os outros anos tocáveis já são de tinta e em negrito)
+        if (aceso) {
+          const [l, r] = faixa(a);
+          caixaArredondada(l - 6, cima + ph + 5, r - l + 12, 17, 8.5);
+          ctx.fillStyle = cor.tinta;
+          ctx.fill();
+        }
+        texto(String(a), xx, cima + ph + 13.5, { cor: aceso ? cor.papel : tocavel ? cor.texto : cor.apagado, peso: tocavel ? 700 : 400, alinhar: alinhar(a) });
       }
       ctx.lineWidth = 1;
       // guia tracejada do ponto escolhido até o ano dele no eixo
@@ -420,7 +445,7 @@
       ctx.stroke();
       // os pontos da série: anel escuro e miolo azul
       for (const p of serie) {
-        ctx.beginPath(); ctx.arc(x(p.ano), y(p.valor), 4, 0, Math.PI * 2); ctx.fillStyle = cor.oceano; ctx.fill();
+        ctx.beginPath(); ctx.arc(x(p.ano), y(p.valor), 4, 0, Math.PI * 2); ctx.fillStyle = cor.anel; ctx.fill();
         ctx.beginPath(); ctx.arc(x(p.ano), y(p.valor), 2.6, 0, Math.PI * 2); ctx.fillStyle = cor.accent; ctx.fill();
       }
       ctx.restore();
@@ -431,7 +456,7 @@
       const ocupadas = caixasOcupadas.slice();
       for (const d of g.destaques) {
         const px = x(d.ano), py = y(d.valor);
-        ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fillStyle = cor.oceano; ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fillStyle = cor.tinta; ctx.fill();
         ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fillStyle = cor.aviso; ctx.fill();
         ocupadas.push({ x: px - 7, y: py - 7, w: 14, h: 14 });
       }
@@ -454,17 +479,17 @@
           if (!sobra) break;
         }
         ocupadas.push(melhor);
-        ctx.fillStyle = 'rgba(5, 7, 12, 0.9)';
+        ctx.fillStyle = cor.tinta;
         caixaArredondada(melhor.x, melhor.y, melhor.w, melhor.h, 7);
         ctx.fill();
         ctx.strokeStyle = cor.aviso; ctx.lineWidth = 1.5; ctx.stroke();
         linhas.forEach((t, i) => texto(t, melhor.x + 7, melhor.y + 4 + 7.5 + i * 15, {
-          cor: i === linhas.length - 1 ? cor.texto : cor.aviso, peso: i === linhas.length - 1 ? 700 : 600, tamanho: 12,
+          cor: i === linhas.length - 1 ? cor.papel : cor.aviso, peso: i === linhas.length - 1 ? 700 : 600, tamanho: 12,
         }));
       }
     }
 
-    // listras da parte por diferença (cinza sobre cinza escuro), alinhadas à tela
+    // listras da parte por diferença (traços de apoio sobre cinza claro), alinhadas à tela
     function listras(x0, y0, w0, h0) {
       ctx.save();
       ctx.beginPath(); ctx.rect(x0, y0, w0, h0); ctx.clip();
@@ -473,19 +498,71 @@
       for (let k = x0 - h0; k < x0 + w0 + h0; k += 7) { ctx.beginPath(); ctx.moveTo(k, y0 + h0); ctx.lineTo(k + h0, y0); ctx.stroke(); }
       ctx.restore();
     }
+    // o valor de uma parte, como vai escrito na legenda
+    const valorDaParte = p => `${formatar(p.valor, g.casas)}${p.diferenca ? ' (diferença)' : ''}`;
+    // quebra o nome em linhas que cabem na largura. Devolve null se uma palavra sozinha não cabe na linha (esse
+    // jeito de escrever a legenda não serve: cortaria o nome)
+    function quebrar(nome, max, tamanho) {
+      const linhas = [];
+      let atual = '';
+      for (const palavra of String(nome).split(/\s+/).filter(Boolean)) {
+        const junto = atual ? `${atual} ${palavra}` : palavra;
+        if (medir(junto, tamanho) <= max) { atual = junto; continue; }
+        if (medir(palavra, tamanho) > max) return null;
+        if (atual) linhas.push(atual);
+        atual = palavra;
+      }
+      if (atual) linhas.push(atual);
+      return linhas.length ? linhas : [''];
+    }
+    // Os jeitos de escrever a legenda inteira (cor, nome completo e valor de cada parte), do melhor para o mais baixo:
+    // uma coluna com letra de 13 px, uma coluna com letra de 12 px e duas colunas com letra de 12 px. O nome que não
+    // cabe na linha continua na linha de baixo. Cada jeito diz a altura que ocupa; o jeito em que uma palavra do nome
+    // não cabe na coluna fica de fora
+    function legendas(larg, largura) {
+      const jeitos = [{ colunas: 1, tamanho: 13, passo: 20 }, { colunas: 1, tamanho: 12, passo: 18 }];
+      if (largura >= 300 && g.partes.length > 1) jeitos.push({ colunas: 2, tamanho: 12, passo: 16 });
+      return jeitos.map(j => {
+        const porColuna = Math.ceil(g.partes.length / j.colunas);
+        const largColuna = (larg - (j.colunas - 1) * 14) / j.colunas;
+        const itens = g.partes.map(p => {
+          const v = valorDaParte(p);
+          return { v, nome: quebrar(p.nome, largColuna - 18 - medir(v, j.tamanho, 700) - 8, j.tamanho) };
+        });
+        if (itens.some(it => !it.nome)) return null;
+        // cada linha da legenda tem a altura do nome mais comprido dela (nas duas colunas)
+        const alturas = [];
+        for (let lin = 0; lin < porColuna; lin++) {
+          let n = 1;
+          for (let col = 0; col < j.colunas; col++) { const it = itens[col * porColuna + lin]; if (it) n = Math.max(n, it.nome.length); }
+          alturas.push(j.passo + (n - 1) * (j.tamanho + 2));
+        }
+        return { ...j, porColuna, largColuna, itens, alturas, altura: alturas.reduce((s, a) => s + a, 0) };
+      }).filter(Boolean);
+    }
+    // a altura mínima do desenho das partes: a barra, a escala (ou o vão) e a legenda mais baixa que mostra tudo
+    function minimoDasPartes(w) {
+      const jeitos = legendas(w - 24, w);
+      if (!jeitos.length) return 60 + g.partes.length * 18;   // cartão estreito demais para a legenda inteira: o aperto
+      return 8 + BARRA_MINIMA + (g.total != null ? 22 : 10) + Math.min(...jeitos.map(j => j.altura)) + 4;
+    }
     function desenharPartes(w, h) {
       escala = null;
-      const CORES = [cor.accent, cor.aviso, cor.certo, cor.errado, cor.creme, cor.apagado];
+      const CORES = cor.partes;
       const partes = g.partes;
       const soma = partes.reduce((s, p) => s + p.valor, 0);
       const todo = g.total != null ? Math.max(g.total, soma) : soma;
       const m = 12;
       const larg = w - 2 * m;
-      // palco baixo: a legenda (em duas colunas, 16 px por linha) tem de caber; se não cabe, a barra afina e a escala
-      // embaixo dela sai (o total continua na legenda da tabela e na folha da fonte)
-      const linhasMin = Math.ceil(partes.length / (w < 300 ? 1 : 2)) * 16 + 4;
-      const apertado = h < 8 + 26 + 22 + linhasMin;
-      const alturaBarra = apertado ? 22 : h >= 170 ? 40 : h >= 120 ? 32 : 26;
+      // A legenda vai inteira sempre que a altura dá (quem põe a camada no palco garante a altura de "altura()"): do
+      // jeito melhor que couber com a barra de 32 px. O que sobra engorda a barra (40 px) e afasta as linhas.
+      // Sem altura nem para o jeito mais baixo (palco de outro tamanho, que não devia acontecer), fica o aperto de
+      // antes: a barra afina, a escala sai e a legenda vai em duas colunas, com os nomes cortados
+      const fixo = g.total != null ? 22 : 10;
+      const inteira = legendas(larg, w).find(j => 8 + BARRA_MINIMA + fixo + j.altura + 4 <= h) || null;
+      const apertado = !inteira;
+      const livre = inteira ? h - 8 - fixo - inteira.altura - 4 : 0;
+      const alturaBarra = apertado ? 22 : livre >= 40 ? 40 : BARRA_MINIMA;
       const yb = apertado ? 4 : 8;
       // a escala embaixo da barra: 0 e o total (só quando o arquivo diz qual é o todo)
       const temEscala = g.total != null && !apertado;
@@ -503,17 +580,19 @@
         const v = formatar(p.valor, g.casas);
         const tv = medir(v, 13, 700);
         if (progresso >= 1 && largura >= tv + 10) {
-          if (c) texto(v, xx + largura / 2, yb + alturaBarra / 2, { cor: cor.fundo, peso: 700, tamanho: 13, alinhar: 'center' });
+          if (c) texto(v, xx + largura / 2, yb + alturaBarra / 2, { cor: cor.tinta, peso: 700, tamanho: 13, alinhar: 'center' });
           else {
-            ctx.fillStyle = 'rgba(5, 7, 12, 0.85)';
+            ctx.fillStyle = cor.tinta;
             caixaArredondada(xx + largura / 2 - tv / 2 - 4, yb + alturaBarra / 2 - 9, tv + 8, 18, 4); ctx.fill();
-            texto(v, xx + largura / 2, yb + alturaBarra / 2, { cor: cor.texto, peso: 700, tamanho: 13, alinhar: 'center' });
+            texto(v, xx + largura / 2, yb + alturaBarra / 2, { cor: cor.papel, peso: 700, tamanho: 13, alinhar: 'center' });
           }
         }
         xx += largura;
-        // vão entre as partes, da cor do fundo (parte de menos de 4 px fica sem vão, para não sumir debaixo dele)
-        if (largura >= 4 && i < partes.length - 1) { ctx.fillStyle = cor.oceano; ctx.fillRect(xx - 1, yb, 2, alturaBarra); }
+        // fio de tinta entre as partes (parte de menos de 4 px fica sem fio, para não sumir debaixo dele)
+        if (largura >= 4 && i < partes.length - 1) { ctx.fillStyle = cor.tinta; ctx.fillRect(xx - 1, yb, 2, alturaBarra); }
       });
+      // contorno de tinta em volta do que já foi desenhado da barra: a parte clara não some no fundo creme
+      if (xx > m) { ctx.strokeStyle = cor.tinta; ctx.lineWidth = 2; ctx.strokeRect(m, yb, xx - m, alturaBarra); }
       // o que falta até o total (sem parte por diferença): contorno tracejado, sem cor
       if (g.total != null && soma < g.total && progresso >= 1) {
         ctx.setLineDash([4, 3]); ctx.strokeStyle = cor.cinzaBorda; ctx.lineWidth = 1;
@@ -525,9 +604,30 @@
         texto(formatar(g.total, g.casasTotal), m + larg, yb + alturaBarra + 10, { cor: cor.apagado, tamanho: 12, alinhar: 'right' });
       }
 
-      // legenda: cor, nome e valor; uma coluna se couber na altura, senão duas
+      // legenda inteira: cor, nome completo e valor de cada parte
+      if (inteira) {
+        const j = inteira;
+        // a altura que sobrou afasta as linhas, até 4 px cada
+        const folga = Math.max(0, Math.min(4, Math.floor((h - yLeg - 4 - j.altura) / j.porColuna)));
+        const topos = [];
+        let yy = yLeg;
+        for (const a of j.alturas) { topos.push(yy); yy += a + folga; }
+        j.itens.forEach((it, i) => {
+          const p = partes[i];
+          const col = Math.floor(i / j.porColuna), lin = i % j.porColuna;
+          const x0 = m + col * (j.largColuna + 14), meio = topos[lin] + (j.alturas[lin] + folga) / 2;
+          const linhaNome = j.tamanho + 2, y1 = meio - ((it.nome.length - 1) * linhaNome) / 2;
+          const c = cores[i];
+          if (c) { ctx.fillStyle = c; ctx.fillRect(x0, y1 - 6, 12, 12); } else listras(x0, y1 - 6, 12, 12);
+          ctx.strokeStyle = cor.tinta; ctx.lineWidth = 1.5; ctx.strokeRect(x0, y1 - 6, 12, 12);
+          texto(it.v, x0 + j.largColuna, y1, { cor: p.diferenca ? cor.texto2 : cor.texto, peso: 700, tamanho: j.tamanho, alinhar: 'right' });
+          it.nome.forEach((t, k) => texto(t, x0 + 18, y1 + k * linhaNome, { cor: cor.texto2, tamanho: j.tamanho }));
+        });
+        return;
+      }
+      // o aperto: uma coluna se couber na altura (18 px por linha ou mais), senão duas, com o nome cortado
       const disponivel = h - yLeg - 4;
-      const umaColuna = partes.length * 22 <= disponivel || w < 300;
+      const umaColuna = partes.length * 18 <= disponivel || w < 300;
       const colunas = umaColuna ? 1 : 2;
       const porColuna = Math.ceil(partes.length / colunas);
       const passoLinha = Math.max(16, Math.min(22, Math.floor(disponivel / porColuna)));
@@ -538,7 +638,8 @@
         const x0 = m + col * (largColuna + 14), y0 = yLeg + lin * passoLinha + passoLinha / 2;
         const c = cores[i];
         if (c) { ctx.fillStyle = c; ctx.fillRect(x0, y0 - 6, 12, 12); } else listras(x0, y0 - 6, 12, 12);
-        const v = `${formatar(p.valor, g.casas)}${p.diferenca ? ' (diferença)' : ''}`;
+        ctx.strokeStyle = cor.tinta; ctx.lineWidth = 1.5; ctx.strokeRect(x0, y0 - 6, 12, 12);
+        const v = valorDaParte(p);
         const tv = medir(v, tamanho, 700);
         texto(v, x0 + largColuna, y0, { cor: p.diferenca ? cor.texto2 : cor.texto, peso: 700, tamanho, alinhar: 'right' });
         texto(caber(p.nome, largColuna - 20 - tv - 8, tamanho), x0 + 18, y0, { cor: cor.texto2, tamanho });
@@ -549,6 +650,14 @@
       el: camada,
       mostrar, esconder, pontos, travar, marcar, revelar,
       get visivel() { return !camada.hidden && !!g; },
+      altura() {
+        if (!g || camada.hidden) return 0;
+        const w = Math.round(area.clientWidth);
+        if (!w) return 0;
+        const desenho = g.tipo === 'linha' ? (tocaveis.length ? LINHA_TOCAVEL : LINHA_MINIMA) : minimoDasPartes(w);
+        // as alturas de verdade (com fração) e 1 px de folga: o desenho não fica 1 px abaixo do mínimo por arredondamento
+        return Math.ceil(cabeca.getBoundingClientRect().height + MARGEM_AREA + desenho + linha.getBoundingClientRect().height) + 1;
+      },
       reservar(px) { camada.style.setProperty('--fichas-largura', `${px}px`); },
     };
   }
