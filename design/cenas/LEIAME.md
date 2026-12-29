@@ -8,7 +8,8 @@ Desenho de referência das 19 cenas, cada uma antes e depois da resposta. **Não
 
 ## Como usar no jogo
 
-- O nome da cena é o da vinheta que a tela já usa, e os textos são os dela. Área de 375 × 340. A altura no jogo varia: encolher a cena inteira, sem cortar.
+- O nome da cena é o da vinheta que a tela já usa, e os textos são os dela, menos os da lista abaixo. Área de 375 × 340. A altura no jogo varia: encolher a cena inteira, sem cortar.
+- Textos novos, que o catálogo de vinhetas ainda não tem: "nome do rei e peso" (`balanca-de-metal`, que precisa ganhar o estado de depois), "a dívida" e "o pagamento" (`moedas-na-mesa`), "dívida" (`algema-da-divida`), "seu saldo" (`saldo-no-celular`) e "papel no lugar da moeda" (`falta-de-moeda`).
 - Cada peça (`P('nome', ...)`) pode virar uma camada da animação. `antes(...)` e `depois(...)` só existem naquele estado: o que está em `depois` mostra a resposta e só entra com ela à vista.
 - No jogo, desenhar em canvas ou PNG: no Samsung Internet do dono, SVG sai com a cor errada.
 - As imagens de época têm uma expressão só. Nas cenas com elas, quem reage à resposta é o objeto.
@@ -28,7 +29,7 @@ Desenho de referência das 19 cenas, cada uma antes e depois da resposta. **Não
 | `cem-moedas` | uma onda passa pelos cem lugares | 4 viram moeda; 96, número |
 | `saldo-no-celular` | o balão da Tuca flutua | o cofre some e a turma entra |
 | `algema-da-divida` | a corrente balança | o papel rasga e a algema abre |
-| `moedas-na-mesa` | a interrogação pulsa | a pilha do pagamento cai, menor |
+| `moedas-na-mesa` | a interrogação pulsa | a pilha do pagamento chega igual e perde o brilho; a seta desce |
 | `falta-de-moeda` | a moeda solta brilha no baú | os bilhetes enchem o baú |
 | `selo-postal` | o cartão flutua | o preço de 1923 cai pesado sobre a cena |
 | `prensa-de-notas` | a roda gira e as notas caem | a roda freia, a luz muda, nada mais cai |
@@ -41,5 +42,5 @@ Desenho de referência das 19 cenas, cada uma antes e depois da resposta. **Não
 
 - `falta-de-moeda` é nova. A tela 4 da parte 3 usa mapa hoje; trocar é proposta, não decisão. No jogo ela precisa entrar no catálogo de vinhetas.
 - As outras quatro telas sem vinheta (l1 tela 5, l2 tela 1, l3 tela 1 e brasil tela 2) são de mapa ou gráfico e não foram desenhadas.
-- As roupas de época não provam o que se vestia no dia a dia: ver `codex/entregas/C-55-relatorio.md`. A prensa, o cartão-postal, o baú e as marcas do tablete são ilustração, não cópia de peça histórica. O código quadrado do Pix é desenho e não abre nada.
-- O pagamento menor em `moedas-na-mesa` quer dizer "vale menos"; não afirma tamanho, metal nem quantidade.
+- As roupas de época não provam o que se vestia no dia a dia: ver `codex/entregas/C-55-relatorio.md`. São ilustração, não cópia de peça histórica: a prensa, o cartão-postal, o baú, a balança, o martelo, a bigorna, a moeda com o leão, o rolo da dívida, a algema e as marcas do tablete e do pato, que não são escrita de verdade. O código quadrado do Pix é desenho e não abre nada.
+- Em `moedas-na-mesa` as duas pilhas têm o mesmo número de moedas, do mesmo tamanho: a quantia é igual, e a seta diz que cada uma vale menos. A fonte não fala em tamanho nem em metal.
