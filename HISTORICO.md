@@ -5,6 +5,24 @@ O formato é o do backlog, porque `tools/painel.mjs` lê os dois.
 
 ## Feito
 
+### A-127 · Visual novo no tocador e na trilha: fundo claro e cor cheia por momento
+- **Porte:** G · **Modelo:** Fable 5.2; revisão Opus e Sonnet · **Meta:** Jogo 2
+- **Feito por:** Fable 5.2 (`dev-m` com o modelo trocado); revisão Opus e Sonnet na primeira rodada (três defeitos altos: erro quando a arte não carregava, tela deitada sem como responder, opção certa atrás da folha) e Opus na segunda (um alto: o gráfico sumia em "Ver o gráfico"); tudo corrigido na mesma branch. A correção final dos gráficos foi conferida no navegador pela orquestradora (Opus 5.6). PR 174 mesclado em 2026-12-29 pela exceção do laboratório.
+- O dono viu a unidade 1 do dinheiro no visual escuro e disse, em 2026-12-27: "fiquei preocupado com as cores... lembre do mood bord e o que nossa cmo passou". À pergunta "Você confirma a paleta que a sessão de design te mostrou, para eu aplicar no jogo?", respondeu: "Confirmo, aplica".
+- A sessão de design publicou as telas de referência e as medidas em `design/visual-novo/` (PR 164, na `main` desde 2026-12-28). A aplicação segue esse desenho: de cima para baixo, progresso, pergunta, cena, opções e botão; retorno numa folha branca que sobe de baixo. Os personagens das telas de referência ficam de fora até a A-126. Era a ideia "Visual novo no tocador" (antiga A-125).
+- **Paleta:** uma cor cheia de fundo por momento: trilha lilás `#e4dbff`; pergunta amarelo `#ffd84a`, com a área da cena em laranja `#ef6a3a`; tela de mapa azul `#43b0f1`, mar `#23527b`, terra `#a8e06a`; fim e comemoração rosa `#f9abcb`. Texto e botão principal `#231b33`; opções em branco; destaque `#fedd2c`; certo `#1c7c4a`; errado `#b3261e`. Letra grande e pesada, cantos de 20 px, sem contorno preto.
+- [x] Tocador (`atlas/lab/unidade/`), trilha (`atlas/lab/trilha/`) e lista do laboratório no visual novo, em todas as unidades. Nenhum texto, fato, ordem de tela ou regra de jogo muda.
+- [x] **Contraste medido e listado no relato:** todo texto com pelo menos 4,5 para 1 contra o fundo em que aparece (3 para 1 em texto grande, ícone e borda de controle). Onde a paleta não alcançar, ajusta-se o tom e o relato diz qual cor mudou.
+- [x] **Daltonismo:** certo e errado continuam distinguíveis sem a cor (sinal e texto) e as cores de estado são conferidas em simulação de protanopia, deuteranopia e tritanopia.
+- [x] As cenas em canvas continuam legíveis: cena que pinta o próprio cenário fica como está, emoldurada no visual novo; o que usava o fundo escuro genérico passa para a cor nova. Gráficos e mapas legíveis no fundo claro, com os nomes sem um cobrir o outro.
+- [x] A página se declara clara (`color-scheme`), para o navegador do celular não escurecer por conta própria; cor de dado continua só em canvas.
+- [x] Sem fonte baixada, sem dependência nova, sem imagem nova.
+- [x] Sem rolagem em 375 × 812 e em 1280 × 800 na unidade do dinheiro inteira e numa lição do petróleo; console sem erros; `validar-unidade.mjs` e `check-data` passam; versão do laboratório trocada.
+- Só mexe em `atlas/lab/`. Nada em `design/`, `personagens/` nem no globo.
+- **Como ficou:** contraste de 67 pares medido, nenhum abaixo do mínimo; versão `2026-12-28d`. A unidade do dinheiro foi jogada inteira em 375 × 812; as dez lições com gráfico, em 375 × 812 e 360 × 640. Uma área só rola quando a tela não cabe, e o gráfico aparece sempre inteiro.
+- **Não testado:** celular de verdade, Samsung Internet com tema escuro, leitor de tela e o movimento da folha.
+- **Em aberto com o dono, sem pressa:** celular deitado com cena e opções lado a lado; em 360 × 640, a tela que rola depois da resposta; a lição fechada da trilha sem cadeado, como na referência.
+
 ### A-124 · Jornada do dinheiro, unidade 1: "O que é dinheiro?" (roteiro jogável)
 - **Porte:** G · **Modelo:** Fable 5.2; revisão Opus e Sonnet · **Meta:** Jogo 2
 - **Feito por:** Fable 5.2 (`dev-m` com o modelo trocado); revisão Opus (`revisor`), quatro defeitos médios e onze baixos; revisão Sonnet (`revisor` com o modelo trocado), cinco altos, onze médios e seis baixos; todos corrigidos pelo implementador na mesma branch, menos a cena repetida entre a abertura e uma tela da mesma parte, que ficou para o dono decidir; segunda rodada do Sonnet com seis achados baixos, corrigidos pela orquestradora (Fable 5.2), e um alto que não procedia (o ano do artigo do FMI: a página citada traz "Published: July 15, 2018", conferido de novo); conferência no navegador pela orquestradora em 375 × 812 e 1280 × 800, antes e depois das correções. Os seis ajustes finais da orquestradora não passaram por outro modelo: são cinco textos e uma regra a mais no validador. PR 167 mesclado em 2026-12-27 (só mexe em `atlas/lab/`).
