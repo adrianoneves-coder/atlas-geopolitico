@@ -75,7 +75,7 @@
       if (!fila.length) {
         if (d.querySelector('img')) return;   // fica o rosto que já está à vista
         d.hidden = true;
-        if (d.aoFalhar) d.aoFalhar();
+        if (d.aoFalhar && d.isConnected) d.aoFalhar();   // quem já saiu da tela não mexe no que veio depois
         return;
       }
       const url = fila[0];

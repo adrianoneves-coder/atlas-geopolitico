@@ -46,7 +46,7 @@ Bia (a capivara que explica), Tuca (o tucano que chuta), Cara (a cachorra), Pite
 - Quem fala é quem aparece: o palpite errado é do Tuca, a explicação é da Bia. O nome de quem fala está no texto; a figura é decorativa (`aria-hidden`) e nenhuma informação fica só nela.
 - A roupa de época é ilustração: não prova o que se vestia no dia a dia, e nenhum texto deve dizer isso.
 - **O personagem não cobre nada.** O desenho, o mapa e os botões do palco começam depois da coluna dele. Com foto ou gráfico por cima do palco, ele sai. Se quem está na cena é o mesmo da folha, ele passa para a folha e o desenho volta à largura toda.
-- **Rosto.** `neutro` na abertura e no palpite, `pensando` na pergunta, `acertou` e `errou` na resposta. Uni só tem o da festa. Com roupa de época há um rosto só, e a reação é o movimento. Os movimentos somem com "reduzir movimento".
+- **Rosto.** `neutro` na abertura e depois de um palpite que não bateu (palpite não tem erro), `pensando` na pergunta e no palpite, `acertou` e `errou` na resposta. Uni só tem o da festa. Com roupa de época há um rosto só, e a reação é o movimento. Os movimentos somem com "reduzir movimento".
 - **Quando falta altura,** o personagem cede antes do texto: na folha fica só o rosto, num círculo ao lado do título (`folha-justa`), e sai se a tela ainda rolar (`folha-sem-boneco`). Em tela de até 700 px de altura, a coluna da cena não aparece, a folha já vem com o rosto e a Uni passa para o lado do título do fim.
 - Arquivo que não carrega: a roupa cai para o rosto comum, o rosto cai para o neutro e, sem ele, a figura some, sem ícone quebrado e sem buraco.
 

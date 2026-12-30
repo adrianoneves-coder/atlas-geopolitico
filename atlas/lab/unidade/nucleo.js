@@ -699,7 +699,10 @@
       if (!ehObjeto(x)) { erro(o, 'tem de ser { "cena", "folha", "roupa" }'); return; }
       const sobram = Object.keys(x).filter(k => !['cena', 'folha', 'roupa'].includes(k));
       if (sobram.length) erro(o, `campo que não existe: ${sobram.join(', ')} (use "cena", "folha" e "roupa")`);
-      for (const k of ['cena', 'folha']) if (x[k] != null) conferirQuem(x[k], `${o}.${k}`);
+      for (const k of ['cena', 'folha']) if (x[k] != null) {
+        conferirQuem(x[k], `${o}.${k}`);
+        if (tem(daTurma, x[k]) && !daTurma[x[k]].expressoes.includes('errou')) aviso(`${o}.${k}`, `"${x[k]}" não tem o rosto de erro: fica com o da festa mesmo quando a pessoa erra`);
+      }
       if (x.roupa == null) return;
       if (!Object.values(daTurma).some(p => p.roupas.includes(x.roupa))) erro(`${o}.roupa`, `roupa que não existe em turma.js: ${JSON.stringify(x.roupa)}`);
       else if (![x.cena, x.folha || u.unidade.turma.guia].some(q => tem(daTurma, q) && daTurma[q].roupas.includes(x.roupa))) aviso(`${o}.roupa`, `ninguém desta tela tem a roupa "${x.roupa}": aparecem com a de sempre`);

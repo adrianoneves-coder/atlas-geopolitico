@@ -378,14 +378,19 @@
   // palco só mostrar o mapa-múndi (enfeite, sem informação), o mapa sai e fica só a faixa do chão ("fim-curto").
   function encaixarFim(minimo, doZero) {
     const bloco = document.querySelector('#enunciado .fim-bloco'), app = document.querySelector('.app');
-    if (doZero) app.classList.remove('fim-curto');
+    if (doZero) app.classList.remove('fim-curto', 'festa-ao-lado');
     if (bloco && doZero) bloco.classList.remove('apertado');
     if (encaixar(false, minimo) > 0 && bloco && !bloco.classList.contains('apertado')) {
       bloco.classList.add('apertado');
       encaixar(false, minimo);
     }
     if (app.dataset.mapa === 'mundo' && !app.classList.contains('fim-curto')) {
-      const falta = encaixar(false, minimo);
+      let falta = encaixar(false, minimo);
+      // quem festeja no palco não encolhe com ele: passa para o lado do título, e o palco volta a ser só enfeite
+      if (falta > 0 && document.querySelector('.palco-mapa').classList.contains('em-festa')) {
+        app.classList.add('festa-ao-lado');
+        falta = encaixar(false, minimo);
+      }
       // falta pouco: o mapa-múndi fica mais baixo; falta muito: ele sai
       if (falta > 0 && minimo - falta >= MUNDO_MINIMO) encaixar(false, minimo - falta);
       else if (falta > 0) { app.classList.add('fim-curto'); encaixar(false, minimo); }
@@ -427,8 +432,16 @@
   window.addEventListener('resize', () => {
     clearTimeout(encaixePendente);
     encaixePendente = setTimeout(() => {
+      medirColuna();
       if (ui && !ui.respondida) encaixar();
-      else if (ui) { ui.alturaAberta = 0; encaixar(true); }   // a largura mudou: o gráfico mede de novo a altura dele
+      else if (ui) {
+        ui.alturaAberta = 0;   // a largura mudou: o gráfico mede de novo a altura dele
+        const app = document.querySelector('.app');
+        app.classList.remove('folha-justa', 'folha-sem-boneco');
+        let falta = encaixar(true);
+        if ((falta > 0 || window.innerHeight <= 700) && $('retorno').classList.contains('com-boneco')) { app.classList.add('folha-justa'); falta = encaixar(true); }
+        if (falta > 0) { app.classList.add('folha-sem-boneco'); encaixar(true); }
+      }
       else if (noFim) noFim.encaixar();
     }, 150);
   });
@@ -742,9 +755,8 @@
     const c = $('conteudo');
     const bloco = el('div', 'fim-bloco');
     // quem dá os parabéns: a turma nova fica no palco (em tela baixa, pequena, ao lado do título: unidade.css)
-    const quemFesteja = turma() ? turma().fim : null;
+    const quemFesteja = turma() ? turma().fim || turma().guia : null;
     if (quemFesteja) {
-      bloco.append(T.boneco(quemFesteja, { pose: 'comemora', classe: 'no-titulo' }));
       porNaCena(quemFesteja, null, 'comemora');
     } else if (!semGuia() && !turma()) {
       const rumo = personagem('rumo', 'comemora');
@@ -761,6 +773,7 @@
       txt.append(placar);
     }
     bloco.append(txt);
+    if (quemFesteja) bloco.append(T.boneco(quemFesteja, { pose: 'comemora', classe: 'no-titulo' }));
     $('enunciado').append(bloco);
     const resumo = resumoDaParte(parte.telas);
     if (resumo.length) recapitular(resumo); else fecharFim(resumo, false);
@@ -1015,7 +1028,7 @@
   function prepararTurma(p) {
     if (!turma()) return;
     for (const t of p.telas) { const x = turmaDaTela(ehObjeto(t) ? t : {}); for (const q of [x.cena, x.folha]) if (q) T.preparar(q, x.roupa); }
-    if (turma().fim) T.preparar(turma().fim);
+    T.preparar(turma().fim || turma().guia);
   }
   // O personagem da cena fica numa coluna só dele, à esquerda: o que estiver no palco (desenho, mapa) usa o resto da
   // largura e nada é coberto. Em tela baixa ele sai (unidade.css)
@@ -1028,7 +1041,13 @@
     if (!naCena || naCena.hidden) { naCena = null; return; }
     palco.insertBefore(naCena, $('mapa-controles'));
     palco.classList.add('com-boneco');
-    palco.style.setProperty('--coluna-boneco', `${naCena.offsetWidth}px`);   // a largura é a de cada um (unidade.css)
+    medirColuna();
+  }
+  // a coluna tem a largura de cada um (unidade.css), que muda com a janela; em tela baixa ele está fora, e não há coluna
+  function medirColuna() {
+    const largura = naCena ? naCena.offsetWidth : 0, palco = document.querySelector('.palco-mapa');
+    if (largura > 0) palco.style.setProperty('--coluna-boneco', `${largura}px`);
+    else palco.style.removeProperty('--coluna-boneco');
   }
   function tirarDaCena() {
     if (naCena) naCena.remove();

@@ -953,11 +953,19 @@ body[data-momento="pergunta"] .app.justa .palco-mapa { --m-topo: 10px; --m-pe: 8
 .app.folha-justa.folha-sem-boneco .boneco.na-folha { display: none; }
 .app.folha-justa.folha-sem-boneco .retorno.com-boneco .retorno-cabeca { min-height: 0; }
 /* em tela baixa o personagem da cena sai, para o texto caber; quem festeja no fim passa para o lado do título */
-.boneco.no-titulo { display: none; }
+.boneco.no-titulo { --k: 0.5; display: none; order: -1; }
+.app.festa-ao-lado .boneco.no-titulo { display: block; }
+.app.festa-ao-lado .boneco.na-cena { display: none; }
+.app.festa-ao-lado .palco-mapa.em-festa:not(.coberto) { --m-esq: var(--m-lado); }
+.app.festa-ao-lado .palco-mapa.em-festa #mapa { visibility: visible; }
+.app.festa-ao-lado .fim-texto:first-child { text-align: left; }
+.app.festa-ao-lado .fim-texto:first-child .fim-placar { justify-content: flex-start; }
 @media (max-height: 700px) {
   .boneco.na-cena { display: none; }
   .boneco.no-texto { --k: 0.56; }
-  .boneco.no-titulo { --k: 0.5; display: block; }
+  .boneco.no-titulo { display: block; }
+  .fim-texto:first-child:not(:last-child) { text-align: left; }
+  .fim-texto:first-child:not(:last-child) .fim-placar { justify-content: flex-start; }
 }
 
 /* ------------------------------------------------------------ opções */
@@ -1274,6 +1282,7 @@ h2.rotulo { margin: 14px 0 8px; }
    fica numa linha só */
 .fim-bloco.apertado .personagem.grande { width: 64px; }
 .fim-bloco.apertado .personagem.grande img { width: 64px; height: 64px; }
+.fim-bloco.apertado .boneco.no-titulo { --k: 0.4; }
 .fim-bloco.apertado .fim-placar { margin-top: 2px; }
 .fim-bloco.apertado .fim-titulo { font-size: 26px; }
 /* em tela baixa (celular pequeno, ou com a barra do navegador à vista), as medidas descem um degrau para a tela
