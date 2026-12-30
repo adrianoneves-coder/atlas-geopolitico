@@ -585,7 +585,7 @@
           ],
           "certa": 1,
           "se_errar": "De um lado da troca está o cartão, que é o mesmo. O que está do outro lado?",
-          "descoberta": "O dinheiro passou a valer menos. Para a mesma coisa, eram precisos cada vez mais marcos. Quando os preços sobem assim, sem controle, o nome é hiperinflação.",
+          "descoberta": "O dinheiro passou a valer menos: para a mesma coisa, cada vez mais marcos. Preços que sobem assim, sem controle, são a hiperinflação.",
           "fatos": [
             "din-bundesbank-postal-1923",
             "din-fmi-demais-desgasta"
@@ -600,7 +600,7 @@
             "cena": "bia",
             "roupa": "alemanha-1923"
           },
-          "fala": "E por que ele perdeu valor? Em 1923, o governo assume os salários de trabalhadores em greve. Falta dinheiro. De onde ele tira?",
+          "fala": "Por quê? Em 1923, o governo alemão assume os salários de grevistas no Ruhr, região do país. Falta dinheiro. De onde ele tira?",
           "acao": "Dê um palpite.",
           "vinheta": {
             "nome": "cofre-do-governo",
@@ -608,13 +608,13 @@
             "depois": "dinheiro novo"
           },
           "opcoes": [
-            "Do banco central, que cria mais",
-            "De um cofre cheio de ouro",
-            "Do bolso dos trabalhadores"
+            "Do banco central",
+            "De uma reserva de ouro",
+            "Dos próprios grevistas"
           ],
           "certa": 0,
           "se_errar": null,
-          "descoberta": "Do banco central, o banco que cuida do dinheiro do país. Ele cobriu o rombo com dinheiro novo. E dinheiro demais perde a confiança: cada marco passa a valer menos.",
+          "descoberta": "Do banco central, que cuida do dinheiro do país. Ele cobriu a falta com dinheiro novo. Com dinheiro demais, a confiança cai, e cada marco compra menos.",
           "fatos": [
             "din-bundesbank-1923-deficit",
             "din-fmi-demais-desgasta"
@@ -721,7 +721,6 @@
           "fatos": [
             "din-bcb-colonia-mercadorias"
           ],
-          "resumo": true,
           "simulacao": null
         },
         {
@@ -757,7 +756,7 @@
           "turma": {
             "cena": "piter"
           },
-          "fala": "De papel, dá para fazer demais. De 1986 a 1994, o dinheiro perde valor e os preços se enchem de zeros. O que o governo faz?",
+          "fala": "Muito depois, de 1986 a 1994, o dinheiro perde valor e os preços se enchem de zeros. O que o governo faz?",
           "acao": "Dê um palpite.",
           "vinheta": {
             "nome": "corte-de-zeros",

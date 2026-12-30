@@ -57,7 +57,7 @@
   --fonte: 500 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 body[data-momento="pergunta"] { --fundo: #ffd84a; --sobre-2: #4f4563; }
-body[data-momento="mapa"] { --fundo: #43b0f1; --sobre-2: #352a45; }
+body[data-momento="mapa"] { --fundo: #8bcef8; --sobre-2: #4f4563; }
 body[data-momento="fim"] { --fundo: #f9abcb; --sobre-2: #453a57; }
 @media (prefers-reduced-motion: reduce) {
   :root { --transicao: 0ms; }
@@ -411,6 +411,8 @@ body[data-momento="pergunta"] .app.justa .palco-mapa { --m-topo: 10px; --m-pe: 8
    começa do zero. Com redução de movimento (regra do alto deste arquivo), cada parte fica no estado de base, que é o
    quadro completo */
 .vinheta { isolation: isolate; background: var(--cena); }
+/* a cena que pinta uma paisagem vai até a borda do palco (vinhetas.js, "inteira"): quem corta é o palco */
+.vinheta.vin-inteira { overflow: visible; border-radius: 0; }
 .vin-fundo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .vin-caixa, .vin-parte { position: absolute; }
 .vin-parte > canvas { position: absolute; display: block; }

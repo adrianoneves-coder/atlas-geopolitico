@@ -25,7 +25,8 @@
  * parada à outra; na resposta, a carga percorre o caminho certo. Ver "a cena de ordenar", na camada.
  *
  * Medidas: cada cena é desenhada numa caixa de 320 × 240 "u", que cresce até caber no palco, encostada na faixa de
- * 46 px do pé (onde ficam o selo "simulação" e o botão "Fonte"). O fundo pinta o palco inteiro, além da caixa.
+ * 46 px do pé (onde ficam o selo "simulação" e o botão "Fonte"). O fundo pinta a moldura inteira, além da caixa; na
+ * cena com "inteira: true", pinta o palco todo, por trás do personagem.
  *
  * API: window.LabVinhetas (ou globalThis.LabVinhetas no Node, para o validador)
  *   nomes                    os nomes que valem em "vinheta.nome"
@@ -2437,6 +2438,7 @@
         const n = p.cifras || [];
         return {
           depoisMs: 1000,
+          inteira: true,
           fundo(c, v) { poente(c, v, [160, 104, 84], [[V.morro, [20, 176], [120, 160], [240, 178], [320, 166]], [V.escuro, [30, 206], [170, 188], [300, 206]]]); },
           partes: [
             { x: 70, y: 186, w: 190, h: 18, desenha: c => elipse(c, SOMBRA, 95, 9, 92, 7), cls: 'vin-brilho', v: { '--o0': '0.7', '--t': '2.4s' } },
@@ -2474,6 +2476,7 @@
         const monte = [[88, 208, -7], [140, 210, 5], [192, 208, -4], [112, 198, 9], [164, 198, -10], [138, 188, 3]];
         return {
           depoisMs: 700,
+          inteira: true,
           fundo(c, v) {
             poente(c, v, [170, 92, 86], [[V.morro, [40, 170], [180, 158], [310, 172]], [V.escuro, [20, 196], [160, 184], [300, 196]]]);
             // janelas altas de oficina, ao fundo
@@ -2522,7 +2525,7 @@
       montar(p) {
         const r = p.rotulos, xs = [60, 160, 260], B = 162;
         const partes = [
-          { x: 208, y: 36, w: 92, h: 80, cls: 'vin-vaivem', v: { '--ay': '2.6%', '--t': '2.6s' }, desenha: veleiro },
+          { x: 180, y: 36, w: 92, h: 80, k: 0.8, cls: 'vin-vaivem', v: { '--ay': '2.6%', '--t': '2.6s' }, desenha: veleiro },
           { x: -330, y: 112, w: 990, h: 10, cls: 'vin-corre', v: { '--px': '-6.6667%', '--t': '7s' }, desenha: c => { for (let x = 0; x < 990; x += 66) { redonda(c, V.azul, x + 4, 2, 26, 2.6, 1.3); redonda(c, V.mar3, x + 40, 6, 16, 2.4, 1.2); } } },
           // o pano: um rolo deitado, com a ponta caída na beira do balcão
           { x: xs[0] - 50, y: B - 58, w: 100, h: 86, cls: 'vin-vaivem', v: { '--ay': '1.4%', '--t': '2.1s' }, desenha(c) {
@@ -2558,6 +2561,7 @@
         partes.push({ rotulo: p.depois, x: 130, y: 22, quando: 'depois', destaque: true, v: { '--d': '650ms' } });
         return {
           depoisMs: 1000,
+          inteira: true,
           fundo(c, v) {
             poente(c, v, [142, 84, 60], []);
             ondulado(c, v, V.morro, [[20, 92], [60, 74], [96, 98], [200, 106]]);
@@ -2667,19 +2671,22 @@
         };
         return {
           depoisMs: 1200,
+          inteira: true,
           fundo(c, v) {
             poente(c, v, [160, 100, 80], [[V.morro, [40, 190], [180, 178], [310, 192]], [V.escuro, [20, 214], [170, 204], [300, 214]]]);
             for (const [x, y, w, t, g] of atras) { c.save(); c.translate(x + w / 2, y + 14); c.rotate(g * Math.PI / 180); linha(c, V.escuro, 1.6, [-w / 2 + 8, 0], [-w / 2 + 2, -90]); etiqueta(c, -w / 2, -14, w, 28, '', '#f28a55'); letra(c, t, 5, 1, 12, V.fundo2); c.restore(); }
           },
           partes: [
             // a etiqueta inteira, antes; depois, só o pedaço do 1
-            { x: 30, y: 40, w: 264, h: 122, origem: '14% 0%', quando: 'antes', cls: 'vin-balanca', v: { '--a': '1.6deg', '--t': '2.4s' }, desenha(c) {
-              curva(c, V.creme2, 2.6, 33, 70, 26, 34, 40, 0);
+            { x: 30, y: -140, w: 264, h: 302, origem: '14% 20%', quando: 'antes', cls: 'vin-balanca', v: { '--a': '1.1deg', '--t': '2.4s' }, desenha(c) {
+              c.translate(0, 180);
+              curva(c, V.creme2, 2.6, 32, 70, 30, 20, 38, -178);
               c.save(); c.translate(0, 5); etiqueta(c, 6, 28, 252, 86, '', SOMBRA); c.restore(); etiqueta(c, 6, 28, 252, 86, '', V.branco);
               letra(c, '1.000', 146, 74, 62, V.tinta);
             } },
-            { x: 30, y: 40, w: 128, h: 122, origem: '28% 0%', quando: 'depois', cls: 'vin-balanca', v: { '--a': '2.4deg', '--t': '2s' }, desenha(c) {
-              curva(c, V.creme2, 2.6, 33, 70, 26, 34, 40, 0);
+            { x: 30, y: -140, w: 128, h: 302, origem: '28% 20%', quando: 'depois', cls: 'vin-balanca', v: { '--a': '1.6deg', '--t': '2s' }, desenha(c) {
+              c.translate(0, 180);
+              curva(c, V.creme2, 2.6, 32, 70, 30, 20, 38, -178);
               const pedaco = cor => { c.beginPath(); c.moveTo(42, 28); c.lineTo(114, 28); for (let i = 0; i < 6; i++) c.lineTo(i % 2 ? 114 : 120, 35 + i * 14.4); c.lineTo(114, 114); c.lineTo(42, 114); c.lineTo(9, 76); c.quadraticCurveTo(6, 71, 9, 66); c.closePath(); c.fillStyle = cor; c.fill(); };
               c.save(); c.translate(0, 5); pedaco(SOMBRA); c.restore(); pedaco(V.branco); disco(c, V.fundo2, 32, 71, 7);
               letra(c, '1', 78, 74, 66, V.tinta);
@@ -2748,6 +2755,7 @@
         partes.push({ rotulo: p.depois, x: 160, y: 20, quando: 'depois', destaque: true, v: { '--d': '850ms' } });
         return {
           depoisMs: 1200,
+          inteira: true,
           fundo(c, v) { poente(c, v, [162, 96, 70], [[V.morro, [30, 128], [110, 116], [220, 132], [310, 120]], [V.escuro, [40, 146], [170, 138], [290, 148]]]); balcaoDeTabuas(c, v, 156); },
           partes,
         };
@@ -2767,6 +2775,7 @@
         };
         const torre = c => { caixa(c, '#d9552b', 14, 44, 28, 90); forma(c, '#c44a22', [[9, 45], [28, 2], [47, 45]]); disco(c, V.luz, 28, 60, 8); linha(c, V.fundo3, 2, [28, 60], [28, 55]); linha(c, V.fundo3, 2, [28, 60], [32, 61]); };
         return {
+          inteira: true,
           fundo(c, v) {
             poente(c, v, [150, 108, 66], []);
             for (const [x, y, l] of [[-70, 46, 90], [40, 26, 64], [214, 40, 84], [330, 64, 100]]) { redonda(c, 'rgba(255, 235, 154, 0.38)', x, y, l, 9, 4.5); redonda(c, 'rgba(255, 235, 154, 0.38)', x + l * 0.24, y - 8, l * 0.5, 9, 4.5); }
@@ -2808,6 +2817,7 @@
         const vaga = c => { c.setLineDash([7, 6]); c.lineCap = 'butt'; c.strokeStyle = V.luz2; c.lineWidth = 2.6; arredondar(c, 3, 3, 114, 56, 8); c.stroke(); c.setLineDash([]); };
         return {
           depoisMs: 1200,
+          inteira: true,
           fundo(c, v) {
             poente(c, v, null, [[V.morro, [30, 150], [150, 132], [290, 150]]]);
             for (const x of [84, 236]) { disco(c, 'rgba(255, 216, 74, 0.26)', x, 82, 74); disco(c, V.luz, x, 82, 58); }
@@ -2835,6 +2845,7 @@
         const X = 150, Y = 62;
         return {
           depoisMs: 1400,
+          inteira: true,
           fundo(c, v) {
             poente(c, v, [84, 92, 62], [[V.morro, [20, 160], [130, 146], [300, 164]]]);
             predioComColunas(c, 82, 158, 116, 112, '#f7b28f', '#dd6d44');
@@ -2899,6 +2910,7 @@
         const caixilho = c => { c.strokeStyle = V.creme; c.lineWidth = 8; arredondar(c, 6, 6, 112, 118, 6); c.stroke(); c.fillStyle = V.creme; c.fillRect(59, 6, 6, 118); c.fillRect(6, 60, 112, 6); redonda(c, V.creme2, 0, 122, 124, 10, 3); };
         return {
           depoisMs: 1700,
+          inteira: true,
           fundo(c, v) {
             chao(c, v, v.y0, V.morro);
             c.fillStyle = 'rgba(189, 71, 32, 0.28)'; for (let x = Math.floor(v.x0 / 36) * 36; x < v.x1; x += 36) c.fillRect(x, v.y0, 14, MESA - v.y0);
@@ -2965,6 +2977,7 @@
         const longe = [[176, 20, 58], [200, 26, 84], [230, 18, 66], [252, 30, 104], [286, 22, 74], [312, 28, 96], [344, 24, 64], [372, 30, 88], [406, 22, 58], [432, 34, 100], [470, 28, 70]];
         const perto = [[190, 24, 34], [218, 18, 46], [276, 20, 38], [300, 30, 58], [334, 22, 44], [360, 26, 60], [390, 34, 40], [428, 24, 54], [456, 40, 36]];
         return {
+          inteira: true,
           fundo(c, v) {
             poente(c, v, [164, 92, 62], []);
             for (const [x, y, l] of [[-90, 40, 96], [6, 22, 70], [92, 44, 54], [206, 26, 78], [320, 46, 110]]) { redonda(c, 'rgba(255, 235, 154, 0.42)', x, y, l, 9, 4.5); redonda(c, 'rgba(255, 235, 154, 0.42)', x + l * 0.22, y - 8, l * 0.48, 9, 4.5); }
@@ -3036,6 +3049,7 @@
         const bilhetes = [[52, 74, -22], [150, 72, 20], [84, 58, -9], [120, 56, 9], [36, 92, -12], [168, 92, 14], [70, 88, 6], [136, 88, -7], [102, 76, 2], [102, 96, -3]];
         return {
           depoisMs: 1300,
+          inteira: true,
           fundo(c, v) {
             poente(c, v, [226, 78, 50], []);
             // os morros da baía e uma faixa de mar
@@ -3091,6 +3105,7 @@
         };
         return {
           depoisMs: 1000,
+          inteira: true,
           fundo(c, v) {
             poente(c, v, [160, 118, 92], [[V.morro, [40, 180], [170, 168], [310, 180]]]);
             balcaoDeTabuas(c, v, 194);
@@ -3151,6 +3166,7 @@
           { rotulo: p.depois, x: 160, y: 16, quando: 'depois', destaque: true, v: { '--d': '800ms' } });
         return {
           depoisMs: 1100,
+          inteira: true,
           fundo(c, v) {
             poente(c, v, [160, 104, 74], []);
             const bloco = (cor, base, luzes, passo, alt) => { for (let i = Math.floor(v.x0 / passo) - 1; i * passo < v.x1; i++) { const a = Math.abs(i * 37 + 11), w = passo - 5, h = alt + a % 46, x = i * passo; redonda(c, cor, x, base - h, w, h + 30, 3); if (luzes) for (let l = 0; l < h / 14 - 1; l++) for (let k = 0; k < Math.floor((w - 4) / 9); k++) if ((a + l * 3 + k * 5) % 5 < 2) redonda(c, luzes, x + 5 + k * 9, base - h + 8 + l * 14, 4, 6, 1); } };
@@ -3314,6 +3330,15 @@
       }
     }
 
+    // cena "inteira" (a que pinta uma paisagem): na tela de pergunta, o fundo vai até a borda do palco laranja, por trás
+    // do personagem, e não para na moldura. Aqui, quanto sobra de palco em cada lado da moldura
+    function bordas(r) {
+      const q = cena.def.inteira && document.body.dataset.momento === 'pergunta' && palco.getBoundingClientRect();
+      const n = v => Math.max(0, Math.round(v));
+      const b = q ? { esq: n(r.left - q.left), dir: n(q.right - r.right), alto: n(r.top - q.top), pe: n(q.bottom - r.bottom) } : { esq: 0, dir: 0, alto: 0, pe: 0 };
+      el.classList.toggle('vin-inteira', b.esq + b.dir + b.alto + b.pe > 0);
+      return b;
+    }
     function medir() {
       if (el.hidden || !cena) return;
       const r = el.getBoundingClientRect();
@@ -3350,7 +3375,7 @@
       // quantos rótulos ficaram encostados em outra coisa, sem lugar livre por perto
       const usar = () => {
         larguras(s);
-        medida = { w, h, s, x: (w - W * s) / 2, y: Math.max(0, h - FAIXA - H * s) };
+        medida = { w, h, s, x: (w - W * s) / 2, y: Math.max(0, h - FAIXA - H * s), ...bordas(r) };
         el.style.setProperty('--vin-u', `${s.toFixed(4)}px`);   // 1 u em px, para o que o CSS mede em u (a carga do caminho)
         Object.assign(quadro.style, { left: `${medida.x.toFixed(2)}px`, top: `${medida.y.toFixed(2)}px`, width: `${(W * s).toFixed(2)}px`, height: `${(H * s).toFixed(2)}px` });
         // rótulo que pode quebrar a linha vai até a borda do palco
@@ -3447,12 +3472,15 @@
     }
     function pintarFundo() {
       const m = medida, e = densidade();
-      const cw = Math.round(m.w * e), ch = Math.round(m.h * e);
+      const cw = Math.round((m.esq + m.w + m.dir) * e), ch = Math.round((m.alto + m.h + m.pe) * e);
+      Object.assign(fundo.style, m.esq + m.dir + m.alto + m.pe > 0
+        ? { left: `${-m.esq}px`, top: `${-m.alto}px`, width: `${m.esq + m.w + m.dir}px`, height: `${m.alto + m.h + m.pe}px` }
+        : { left: '', top: '', width: '', height: '' });
       if (fundo.width !== cw) fundo.width = cw;
       if (fundo.height !== ch) fundo.height = ch;
-      ctxFundo.setTransform(e * m.s, 0, 0, e * m.s, e * m.x, e * m.y);
+      ctxFundo.setTransform(e * m.s, 0, 0, e * m.s, e * (m.x + m.esq), e * (m.y + m.alto));
       pronto(ctxFundo);
-      const v = { x0: -m.x / m.s - 1, y0: -m.y / m.s - 1, x1: (m.w - m.x) / m.s + 1, y1: (m.h - m.y) / m.s + 1 };
+      const v = { x0: -(m.x + m.esq) / m.s - 1, y0: -(m.y + m.alto) / m.s - 1, x1: (m.w + m.dir - m.x) / m.s + 1, y1: (m.h + m.pe - m.y) / m.s + 1 };
       cena.def.fundo(ctxFundo, v);
     }
     function pintarUma(t) {
