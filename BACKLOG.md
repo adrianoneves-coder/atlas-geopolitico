@@ -88,6 +88,24 @@ _(máximo de 3 itens)_
 - [ ] Sem rolagem em 375 × 812 e em 1280 × 800 na unidade do dinheiro inteira; console sem erros; `validar-unidade.mjs` e `check-data` passam; versão do laboratório trocada.
 - Só mexe em `atlas/lab/`.
 
+### A-128 · Jogo em formato de aplicativo: primeiras telas
+- **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
+- **Depende de:** A-126 (os personagens).
+- **Passou à frente da A-130 em 2026-12-29**, por decisão da orquestradora: a trilha do jogo só mostra o petróleo, e a jornada do dinheiro ainda não tem entrada própria. Segundo a sessão de design, o dono escreveu no chat dela no mesmo dia: "lembra que temos que focar na nova trilha ? ela tem que ser implementada".
+- Pedido do dono em 2026-12-28, no chat: "ja vai organizando em formato de app, montar as primeira telas, bota pra F ai... roda em loop, vai gerando telas, animacoes... quero animacoes que estejam com nosso desgin, mas que sejam mais sofisticadas, podemos passar dps tarefas para o codex gerar os personagens com roupinhas tematicas, quando realizamos referencias historicas".
+- **O desenho está na `main`:** `design/app/`, com o fim da unidade e as telas de computador (PRs 169 e 172). A unidade 1 vale 13 acertos: 4, 3, 3 e 3.
+- **Desenho de referência (proposta):** a sessão de design publicou as telas em `design/app/`, na branch `claude/cool-wright-umr98z` (commit `3f3fd23`, 2026-12-28): entrada, Aprender, folha de trocar jornada, Progresso, barra de navegação e a versão em 1280 px. Segundo o relato da sessão de design (2026-12-28), o dono respondeu no chat dela "Seguir com essas telas", sem pedir mudança nas três escolhas que ela listou; a orquestradora não viu essa conversa. As escolhas eram: o nome "Atlas" e a frase da entrada, os nomes das três abas (Aprender, Progresso, Globo) e o petróleo dentro da folha de trocar jornada. A pasta `design/app/` ainda não está na `main` (sem PR aberto); lê-se pela branch. Sem desenho ainda: Progresso e retorno em 1280 px e o fim da unidade inteira.
+- Hoje o jogo é uma lista de endereços no laboratório mais a trilha do petróleo. Esta tarefa dá a ele cara de aplicativo, no visual novo, com a jornada do dinheiro na frente.
+- [ ] **Entrada**, na primeira visita: o nome, uma frase sobre o que se aprende e o botão "Começar". Não pede conta nem dado nenhum.
+- [ ] **Aprender**, a tela inicial: a jornada do dinheiro como trilha, com a unidade 1 e suas quatro partes na ordem, o progresso guardado no aparelho e a próxima parte em destaque. As unidades 2 a 7 aparecem fechadas, com os títulos do direcional e "em breve". A trilha do petróleo continua acessível como segunda jornada.
+- [ ] **Progresso:** partes concluídas e acertos de primeira, lidos do que o aparelho já guarda. Sem número inventado e sem comparação com outras pessoas.
+- [ ] **Barra de navegação** fixa embaixo: Aprender, Progresso e Globo (abre o Atlas). Alvo de toque de 44 px, nome escrito em cada item, item atual marcado sem depender só da cor.
+- [ ] Ao terminar uma parte, o tocador volta para a tela Aprender, que mostra a parte como feita e oferece a próxima.
+- [ ] Sem conta, sem servidor, sem dependência nova, sem imagem nova. Personagens com a arte que a A-126 trouxe para `atlas/lab/`.
+- [ ] Sem rolagem horizontal; em 375 × 812 e 1280 × 800 a entrada e a barra cabem sem rolar; console sem erros; teclado e leitor de tela com nomes nos controles; versão do laboratório trocada.
+- Só mexe em `atlas/lab/`.
+- Para o dono decidir ao ver: os nomes e a quantidade de abas; se a trilha do petróleo continua aparecendo; nome do aplicativo na entrada.
+
 ### A-130 · Laboratório: catálogo do que está aprovado, em avaliação e aposentado
 - **Porte:** M · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
 - **Depende de:** A-127 (as duas mexem na página inicial do laboratório).
@@ -105,29 +123,13 @@ _(máximo de 3 itens)_
 - [ ] 375 px e 1280 px sem rolagem horizontal; console sem erros; versão do laboratório trocada.
 - Só mexe em `atlas/lab/`.
 
-### A-128 · Jogo em formato de aplicativo: primeiras telas
-- **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
-- **Depende de:** A-127 (o visual novo).
-- Pedido do dono em 2026-12-28, no chat: "ja vai organizando em formato de app, montar as primeira telas, bota pra F ai... roda em loop, vai gerando telas, animacoes... quero animacoes que estejam com nosso desgin, mas que sejam mais sofisticadas, podemos passar dps tarefas para o codex gerar os personagens com roupinhas tematicas, quando realizamos referencias historicas".
-- **Desenho de referência (proposta):** a sessão de design publicou as telas em `design/app/`, na branch `claude/cool-wright-umr98z` (commit `3f3fd23`, 2026-12-28): entrada, Aprender, folha de trocar jornada, Progresso, barra de navegação e a versão em 1280 px. Segundo o relato da sessão de design (2026-12-28), o dono respondeu no chat dela "Seguir com essas telas", sem pedir mudança nas três escolhas que ela listou; a orquestradora não viu essa conversa. As escolhas eram: o nome "Atlas" e a frase da entrada, os nomes das três abas (Aprender, Progresso, Globo) e o petróleo dentro da folha de trocar jornada. A pasta `design/app/` ainda não está na `main` (sem PR aberto); lê-se pela branch. Sem desenho ainda: Progresso e retorno em 1280 px e o fim da unidade inteira.
-- Hoje o jogo é uma lista de endereços no laboratório mais a trilha do petróleo. Esta tarefa dá a ele cara de aplicativo, no visual novo, com a jornada do dinheiro na frente.
-- [ ] **Entrada**, na primeira visita: o nome, uma frase sobre o que se aprende e o botão "Começar". Não pede conta nem dado nenhum.
-- [ ] **Aprender**, a tela inicial: a jornada do dinheiro como trilha, com a unidade 1 e suas quatro partes na ordem, o progresso guardado no aparelho e a próxima parte em destaque. As unidades 2 a 7 aparecem fechadas, com os títulos do direcional e "em breve". A trilha do petróleo continua acessível como segunda jornada.
-- [ ] **Progresso:** partes concluídas e acertos de primeira, lidos do que o aparelho já guarda. Sem número inventado e sem comparação com outras pessoas.
-- [ ] **Barra de navegação** fixa embaixo: Aprender, Progresso e Globo (abre o Atlas). Alvo de toque de 44 px, nome escrito em cada item, item atual marcado sem depender só da cor.
-- [ ] Ao terminar uma parte, o tocador volta para a tela Aprender, que mostra a parte como feita e oferece a próxima.
-- [ ] Sem conta, sem servidor, sem dependência nova, sem imagem nova. Personagens só pelo nome até a A-126.
-- [ ] Sem rolagem horizontal; em 375 × 812 e 1280 × 800 a entrada e a barra cabem sem rolar; console sem erros; teclado e leitor de tela com nomes nos controles; versão do laboratório trocada.
-- Só mexe em `atlas/lab/`.
-- Para o dono decidir ao ver: os nomes e a quantidade de abas; se a trilha do petróleo continua aparecendo; nome do aplicativo na entrada.
-
 ### A-129 · Animações mais ricas no design novo: lição 1 do dinheiro, acerto, erro e fim de parte
 - **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
 - **Depende de:** A-127 (o visual novo).
 - Pedido do dono em 2026-12-28, no chat: "ja vai organizando em formato de app, montar as primeira telas, bota pra F ai... roda em loop, vai gerando telas, animacoes... quero animacoes que estejam com nosso desgin, mas que sejam mais sofisticadas, podemos passar dps tarefas para o codex gerar os personagens com roupinhas tematicas, quando realizamos referencias historicas".
 - As cenas de hoje foram desenhadas para o fundo escuro e têm movimento simples. Esta tarefa refaz o movimento da lição 1 do dinheiro na paleta nova, em código (canvas e CSS), e serve de modelo para as outras lições.
 - **Desenho de referência:** `design/cenas/` (PR 173, da sessão de design, mesclado em 2026-12-29 depois de o dono dizer no chat "Aprova o 173"): as 19 cenas da unidade 1, antes e depois da resposta, com o personagem dentro da cena, peças com nome e uma ideia de movimento para cada uma. As cenas da lição 1 seguem esse desenho; as das outras partes entram em seguida, no mesmo molde.
-- **Pergunta ao dono quando chegar a hora:** a cena `falta-de-moeda` (Rio de Janeiro, 1808) é nova e entraria no lugar do mapa da tela 4 da lição 3. A aprovação do PR 173 não troca a tela.
+- [ ] **Cena do baú na lição 3, decidida pelo dono em 2026-12-29.** À pergunta "Troco o mapa do Rio de 1808 pela cena do baú?", ele respondeu no chat "Troca pela cena". A vinheta nova `falta-de-moeda` entra na tela 4 da lição 3 (Rio de Janeiro, 1808) no lugar do mapa e passa a constar no catálogo de `vinhetas.js`. Antes da resposta: o baú com uma moeda só. Depois: os bilhetes enchem o baú e aparece "papel no lugar da moeda". Fala, opções, descoberta e fatos não mudam; o texto alternativo de antes não cita papel nem bilhete.
 - [ ] As seis cenas da lição 1 e a abertura refeitas na paleta nova, com formas chapadas e arredondadas e sem contorno preto, cada uma com três tempos: entrada, espera viva (movimento pequeno e contínuo) e reação à resposta.
 - [ ] Movimento com aceleração e freio, em camadas, com as partes entrando em sequência, e não tudo de uma vez.
 - [ ] **Acerto e erro** ganham resposta animada própria na tela (sem depender só da cor) e o **fim de parte** ganha uma comemoração no rosa da paleta.
@@ -213,6 +215,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 ## Ideias
 
+- **Petróleo: leitor de jornal solto no asfalto em tela larga** (relato da sessão de design, 2026-12-29, com captura do dono: "ficou bugado esse personagem"). Em `atlas/lab/unidade/vinhetas.js`, função `leitor`: o corpo é uma coluna de 88 × 250 até o pé do palco. Fica para quando a trilha do petróleo voltar à fila, junto com a troca do Rumo e da Lia.
 - **Tocador: folha "Fonte" para página sem data** (2026-12-27, da A-124). O rótulo fixo "ano do dado" fica estranho com "consultado em 2026" e "obra do séc. II d.C."; pensar num rótulo próprio para data de consulta.
 - **Jornada do dinheiro: unidade 1 com o visual e os personagens novos** (2026-12-27). Depois de o dono avaliar o conteúdo (A-124), escolher a paleta (sessão de design) e de os personagens entrarem no tocador (A-126): cena final com a Bia e a Tuca, Uni no fim do módulo, telas no visual claro.
 - **Jornada do dinheiro: unidades 3 a 7** (2026-12-27; a unidade 2 virou a A-131 em 2026-12-28). Preço; inflação e congelamento; bancos e juros; bolsa e bolhas; 1929 e 2008; dólar e câmbio. A unidade 7 é a que os dois livros cobrem pior e pede outra fonte. Uma por vez, depois de o dono aprovar a anterior.
