@@ -5,6 +5,28 @@ O formato é o do backlog, porque `tools/painel.mjs` lê os dois.
 
 ## Feito
 
+### A-128 · Jogo em formato de aplicativo: primeiras telas
+- **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
+- **Feito por:** Opus 5.6 (`dev-m`); revisão Sonnet (dois defeitos e três detalhes), corrigida pela orquestradora. PR 177 mesclado em 2026-12-29 pela exceção do laboratório.
+- **Depende de:** A-126 (os personagens).
+- **Passou à frente da A-130 em 2026-12-29**, por decisão da orquestradora: a trilha do jogo só mostra o petróleo, e a jornada do dinheiro ainda não tem entrada própria. Segundo a sessão de design, o dono escreveu no chat dela no mesmo dia: "lembra que temos que focar na nova trilha ? ela tem que ser implementada".
+- Pedido do dono em 2026-12-28, no chat: "ja vai organizando em formato de app, montar as primeira telas, bota pra F ai... roda em loop, vai gerando telas, animacoes... quero animacoes que estejam com nosso desgin, mas que sejam mais sofisticadas, podemos passar dps tarefas para o codex gerar os personagens com roupinhas tematicas, quando realizamos referencias historicas".
+- **O desenho está na `main`:** `design/app/`, com o fim da unidade e as telas de computador (PRs 169 e 172). A unidade 1 vale 13 acertos: 4, 3, 3 e 3.
+- **Desenho de referência (proposta):** a sessão de design publicou as telas em `design/app/`, na branch `claude/cool-wright-umr98z` (commit `3f3fd23`, 2026-12-28): entrada, Aprender, folha de trocar jornada, Progresso, barra de navegação e a versão em 1280 px. Segundo o relato da sessão de design (2026-12-28), o dono respondeu no chat dela "Seguir com essas telas", sem pedir mudança nas três escolhas que ela listou; a orquestradora não viu essa conversa. As escolhas eram: o nome "Atlas" e a frase da entrada, os nomes das três abas (Aprender, Progresso, Globo) e o petróleo dentro da folha de trocar jornada. A pasta `design/app/` ainda não está na `main` (sem PR aberto); lê-se pela branch. Sem desenho ainda: Progresso e retorno em 1280 px e o fim da unidade inteira.
+- Hoje o jogo é uma lista de endereços no laboratório mais a trilha do petróleo. Esta tarefa dá a ele cara de aplicativo, no visual novo, com a jornada do dinheiro na frente.
+- [x] **Entrada**, na primeira visita: o nome, uma frase sobre o que se aprende e o botão "Começar". Não pede conta nem dado nenhum.
+- [x] **Aprender**, a tela inicial: a jornada do dinheiro como trilha, com a unidade 1 e suas quatro partes na ordem, o progresso guardado no aparelho e a próxima parte em destaque. As unidades 2 a 7 aparecem fechadas, com os títulos do direcional e "em breve". A trilha do petróleo continua acessível como segunda jornada.
+- [x] **Progresso:** partes concluídas e acertos de primeira, lidos do que o aparelho já guarda. Sem número inventado e sem comparação com outras pessoas.
+- [x] **Barra de navegação** fixa embaixo: Aprender, Progresso e Globo (abre o Atlas). Alvo de toque de 44 px, nome escrito em cada item, item atual marcado sem depender só da cor.
+- [x] Ao terminar uma parte, o tocador volta para a tela Aprender, que mostra a parte como feita e oferece a próxima.
+- [x] Sem conta, sem servidor, sem dependência nova, sem imagem nova. Personagens com a arte que a A-126 trouxe para `atlas/lab/`.
+- [x] Sem rolagem horizontal; em 375 × 812 e 1280 × 800 a entrada e a barra cabem sem rolar; console sem erros; teclado e leitor de tela com nomes nos controles; versão do laboratório trocada.
+- Só mexe em `atlas/lab/`.
+- Para o dono decidir ao ver: os nomes e a quantidade de abas; se a trilha do petróleo continua aparecendo; nome do aplicativo na entrada.
+- **Como ficou:** Entrada, Aprender, Progresso, fim da unidade e barra em `atlas/lab/trilha/`, versão `2026-12-29c`; as quatro telas entraram no catálogo.
+- **Não testado:** celular de verdade, Samsung Internet, Safari e leitor de tela.
+- **Falta:** a lição em duas colunas no computador (telas `pc-3` a `pc-5` do desenho) não foi feita, porque muda o cálculo de altura do palco; o "voltar" do celular pode repetir a trilha uma vez quando a lição foi aberta pelo Progresso; o teste `atlas/lab/trilha/testar-trilha.mjs` roda à mão, como o do catálogo.
+
 ### A-130 · Laboratório: catálogo do que está aprovado, em avaliação e aposentado
 - **Porte:** M · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
 - **Feito por:** Opus 5.6 (`dev-m`); revisão Sonnet (um defeito que quebrava a entrada com cena nova e quatro correções), corrigida pela orquestradora. PR 176 mesclado em 2026-12-29 pela exceção do laboratório.
