@@ -121,7 +121,11 @@ _(máximo de 3 itens)_
 - [ ] A tela 6 da lição 1 deixa de ser uma lista para ordenar datas.
 - [ ] A abertura de "E no Brasil?" ganha cena nova, no desenho do jogo.
 - [ ] O texto sobre o azul das telas de mapa fica mais leve de ler, com contraste de 4,5 ou mais.
-- [ ] O roteiro novo passa pelo dono antes de virar tela.
+- [x] O roteiro novo passa pelo dono antes de virar tela. À pergunta "Monto a lição 3 e a do Brasil com esse roteiro novo?", ele respondeu em 2026-12-29: "Monta assim".
+- **Roteiro aprovado. Lição 3, só a Alemanha de 1920 a 1923, pelo preço do cartão-postal:** (1) em 1920 o cartão custa 5 centavos; e em 1923? (2) o cartão é o mesmo: o que mudou? O dinheiro passou a valer menos; (3) o governo assume salários de grevistas e falta dinheiro: de onde ele tira? Dinheiro novo do banco central; (4) você recebe o salário de manhã: guarda ou gasta logo? (5) como parou? O banco central deixou de bancar o governo.
+- **"E no Brasil?", do pano ao Pix, em ordem:** (1) colônia, pano e açúcar valem como dinheiro; (2) 1808, falta moeda, com a cena do baú (`falta-de-moeda`, que sai da A-129 e vem para cá); (3) 1986 a 1994, os preços se enchem de zeros: o governo corta zeros e troca a moeda; (4) 1994, 2.750 cruzeiros reais viram 1 real: você ficou mais pobre? Não; (5) quando você faz um Pix, o que viaja? Nada: muda o número nas duas contas.
+- **Lição 1, tela 6:** qual serviria melhor de dinheiro: peixe fresco, sal ou areia?
+- **A confirmar em fonte pública antes de entrar:** a tela 4 da lição 3, a do Pix e a do sal. O que não se confirmar é trocado e contado ao dono.
 - Fatos conferidos em fonte pública, com o ano. Só mexe em `atlas/lab/`.
 
 ### A-129 · Animações mais ricas no design novo: lição 1 do dinheiro, acerto, erro e fim de parte
@@ -130,7 +134,7 @@ _(máximo de 3 itens)_
 - Pedido do dono em 2026-12-28, no chat: "ja vai organizando em formato de app, montar as primeira telas, bota pra F ai... roda em loop, vai gerando telas, animacoes... quero animacoes que estejam com nosso desgin, mas que sejam mais sofisticadas, podemos passar dps tarefas para o codex gerar os personagens com roupinhas tematicas, quando realizamos referencias historicas".
 - As cenas de hoje foram desenhadas para o fundo escuro e têm movimento simples. Esta tarefa refaz o movimento da lição 1 do dinheiro na paleta nova, em código (canvas e CSS), e serve de modelo para as outras lições.
 - **Desenho de referência:** `design/cenas/` (PR 173, da sessão de design, mesclado em 2026-12-29 depois de o dono dizer no chat "Aprova o 173"): as 19 cenas da unidade 1, antes e depois da resposta, com o personagem dentro da cena, peças com nome e uma ideia de movimento para cada uma. As cenas da lição 1 seguem esse desenho; as das outras partes entram em seguida, no mesmo molde.
-- [ ] **Cena do baú na lição 3, decidida pelo dono em 2026-12-29.** À pergunta "Troco o mapa do Rio de 1808 pela cena do baú?", ele respondeu no chat "Troca pela cena". A vinheta nova `falta-de-moeda` entra na tela 4 da lição 3 (Rio de Janeiro, 1808) no lugar do mapa e passa a constar no catálogo de `vinhetas.js`. Antes da resposta: o baú com uma moeda só. Depois: os bilhetes enchem o baú e aparece "papel no lugar da moeda". Fala, opções, descoberta e fatos não mudam; o texto alternativo de antes não cita papel nem bilhete.
+- **Cena do baú (`falta-de-moeda`):** passou para a A-132 em 2026-12-29. No roteiro novo aprovado pelo dono, o Rio de 1808 sai da lição 3 e entra em "E no Brasil?".
 - [ ] As seis cenas da lição 1 e a abertura refeitas na paleta nova, com formas chapadas e arredondadas e sem contorno preto, cada uma com três tempos: entrada, espera viva (movimento pequeno e contínuo) e reação à resposta.
 - [ ] Movimento com aceleração e freio, em camadas, com as partes entrando em sequência, e não tudo de uma vez.
 - [ ] **Acerto e erro** ganham resposta animada própria na tela (sem depender só da cor) e o **fim de parte** ganha uma comemoração no rosa da paleta.
