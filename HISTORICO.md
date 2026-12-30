@@ -5,6 +5,27 @@ O formato é o do backlog, porque `tools/painel.mjs` lê os dois.
 
 ## Feito
 
+### A-130 · Laboratório: catálogo do que está aprovado, em avaliação e aposentado
+- **Porte:** M · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
+- **Feito por:** Opus 5.6 (`dev-m`); revisão Sonnet (um defeito que quebrava a entrada com cena nova e quatro correções), corrigida pela orquestradora. PR 176 mesclado em 2026-12-29 pela exceção do laboratório.
+- **Depende de:** A-127 (as duas mexem na página inicial do laboratório).
+- Pedido do dono em 2026-12-28, no chat: "a parte de lab já tá muito pouluida, devemos sempre ter uma catolagação ali do que foi jogado fora, do que n vamis usar mais, animações que vamos avaliar, unidades que são aprovadas, unidades que n servem mais... sla algo desse tipo, pq a gente vai catologando as animaçies e telas que vao compor o roteiro é claro".
+- Para que serve, nas palavras dele, na mesma conversa: "pra facilitar meu fluxo de aprovacao e feedback do que foi desenvokvido". Por isso a página abre no que espera a avaliação dele.
+- Hoje a página do laboratório é uma lista corrida de 27 endereços (unidades, amostras antigas, protótipos de animação, cores), sem dizer o que vale. Esta tarefa troca a lista por um catálogo.
+- [x] Um arquivo `atlas/lab/catalogo.json` com uma linha por coisa do laboratório: unidade, parte, cena animada, protótipo ou tela. Cada linha tem o tipo, o nome, o endereço, a **situação** e de onde ela veio (a frase do dono, com a data, ou "sem avaliação").
+- [x] **Situações:** "aprovado", "em avaliação", "sem avaliação" e "aposentado" (não será mais usado). Só a palavra do dono no chat muda uma situação; a carga inicial sai do `BACKLOG.md` e do `HISTORICO.md`, e o que não tiver frase dele entra como "sem avaliação". Nada é adivinhado.
+- [x] **O que é novo aparece primeiro:** cada entrega mesclada entra no topo, em "Para você avaliar", com a data, uma linha do que mudou e o endereço para abrir; sai de lá quando ele marcar.
+- [x] A página do laboratório passa a ler o catálogo: primeiro o que está em avaliação, depois o aprovado, depois o que ainda não foi avaliado; o aposentado fica recolhido no fim. Filtro por tipo (unidades, animações, telas).
+- [x] **Galeria de animações:** cada cena em canvas do tocador aparece sozinha, com o nome, a unidade em que é usada e os dois estados (antes e depois da resposta), para o dono avaliar uma por uma sem jogar a lição inteira.
+- [x] **Retorno pelo catálogo:** em cada linha, o dono marca "aprovo", "não serve" ou "ver depois" e escreve uma nota; a marcação fica no aparelho e o botão "Copiar retorno" monta o texto para ele colar no chat. A orquestradora grava no catálogo o que ele mandar.
+- [x] Nada é apagado nesta tarefa: item aposentado continua abrindo pelo endereço. Tirar arquivo do repositório é decisão do dono, item por item.
+- [x] Validação: um teste confere que todo endereço listado existe e que toda unidade e toda cena do tocador estão no catálogo; o `LEIAME.md` explica como registrar um item novo. Tarefa que criar unidade, cena ou tela passa a incluir a linha no catálogo.
+- [x] 375 px e 1280 px sem rolagem horizontal; console sem erros; versão do laboratório trocada.
+- Só mexe em `atlas/lab/`.
+- **Como ficou:** 155 linhas em `atlas/lab/catalogo.json`; abas Avaliar, Jogo, Animações e Imagens; situação a mais, "refazer"; versão `2026-12-29b`. As roupas de época estão como aprovadas pela frase "Gostei das roupas", dita no chat da sessão de design (relato dela) e pelo PR 171, mesclado pelo dono.
+- **Não testado:** celular de verdade, Samsung Internet, leitor de tela, Safari e Firefox.
+- **Falta:** o teste `atlas/lab/testar-catalogo.mjs` roda à mão; pô-lo na verificação automática mexe fora de `atlas/lab/` e pede PR com o ok do dono.
+
 ### A-126 · Tocador: os cinco personagens novos nas telas do jogo
 - **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
 - **Feito por:** Opus 5.6 (`dev-m`, interrompido três vezes por quedas do aplicativo); revisão Sonnet, com três defeitos a corrigir e cinco detalhes, corrigidos pela orquestradora na mesma branch. PR 175 mesclado em 2026-12-29 pela exceção do laboratório.
