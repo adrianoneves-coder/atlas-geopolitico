@@ -1,6 +1,6 @@
 # Tocador de unidades: o formato do arquivo
 
-O tocador (`atlas/lab/unidade/`) lê uma unidade de `unidades/<id>.json` e toca no celular. Trocar o conteúdo não exige mexer em código. Abrir: `unidade/?u=<id>`; direto numa parte: `&parte=l1`, `&parte=cena-A`, `&parte=cena-B` ou `&parte=cena`. Sem `u`, abre a amostra (`ormuz-amostra`). Com `&de=trilha`, o tocador veio da trilha (ver [`../trilha/LEIAME.md`](../trilha/LEIAME.md)): sair e terminar levam de volta a ela.
+O tocador (`atlas/lab/unidade/`) lê uma unidade de `unidades/<id>.json` e toca no celular. Trocar o conteúdo não exige mexer em código. Abrir: `unidade/?u=<id>`; direto numa parte: `&parte=l1`, `&parte=cena-A`, `&parte=cena-B` ou `&parte=cena`. Sem `u`, abre a amostra (`ormuz-amostra`). Com `&de=trilha`, o tocador veio da trilha (ver [`../trilha/LEIAME.md`](../trilha/LEIAME.md)): sair e terminar levam de volta a ela, que oferece a parte seguinte ou, na última, o fim da unidade.
 
 Conferir antes de entregar: `node atlas/lab/unidade/validar-unidade.mjs atlas/lab/unidade/unidades/<id>.json` (termina com "OK: nenhum erro").
 
@@ -529,7 +529,7 @@ Vista de perto (altura do mapa até 17° de latitude, como as telas do Golfo) us
 
 Serve para anotar o retorno em cada tela, jogando, e copiar tudo para colar num chat. Fica em `revisao.js` (`window.LabRevisao`), carregado pelo tocador e pela trilha. Nada sai do aparelho.
 
-- **Ligar:** `?rev=1` no endereço do tocador ou da trilha, ou o botão no fim da trilha. **Desligar:** `?rev=0` ou o botão da trilha. A escolha fica guardada e o `rev` sai do endereço. Desligar não apaga as anotações.
+- **Ligar:** `?rev=1` no endereço do tocador ou da trilha, ou o botão no fim da tela Aprender. **Desligar:** `?rev=0` ou o botão da trilha. A escolha fica guardada e o `rev` sai do endereço. Desligar não apaga as anotações.
 - **Desligado**, o tocador fica igual: nenhum botão. Se o navegador não deixa guardar, o modo não liga e nada aparece.
 - **Ligado**, o topo ganha "Anotar" (com um "1" ao lado quando a tela já tem anotação). A folha diz de que tela se trata e guarda um tipo ("Pergunta ruim", "Texto", "Imagem ou cena", "Mapa ou gráfico", "Defeito" ou "Gostei"), um texto de até 500 caracteres, ou os dois. É uma anotação por tela: abrir de novo edita. A tela que volta depois do erro é a mesma tela. A chave da anotação leva um resumo do texto da tela: se a unidade for reescrita, a anotação antiga continua na lista da trilha, mas não aparece na tela que passou a ocupar aquela posição.
 - **"Copiar retorno"** monta o texto com a versão dos arquivos, as anotações gerais e as de cada tela. Se a cópia falhar, o texto aparece para copiar à mão.
@@ -556,7 +556,7 @@ O que fica guardado, na chave `atlas-lab-revisao` do `localStorage`:
 
 As notas ficam na ordem em que foram criadas. Conteúdo estragado ou de outra `versao` conta como vazio; ao mudar o formato, subir `VERSAO` em `revisao.js`.
 
-O tocador informa a tela aberta com `LabRevisao.contexto({...})`, no formato de `onde`, a cada mudança. `lugar` é `inicio` (tela inicial da unidade), `abertura`, `tela`, `revisao` (o aviso antes de rever os erros) ou `fim` (os cartões da recapitulação e a tela de fim: um lugar só, informado uma vez, na chegada); a trilha informa `trilha`. `numero` é a posição da tela na parte, não na fila da sessão; `volta` diz se ela voltou por causa de um erro; `trecho` é o começo da fala, cortado em 90 caracteres. Tela nova no tocador precisa informar o contexto também, senão o botão anota a anterior.
+O tocador informa a tela aberta com `LabRevisao.contexto({...})`, no formato de `onde`, a cada mudança. `lugar` é `inicio` (tela inicial da unidade), `abertura`, `tela`, `revisao` (o aviso antes de rever os erros) ou `fim` (os cartões da recapitulação e a tela de fim: um lugar só, informado uma vez, na chegada); o aplicativo (`../trilha/`) informa `entrada`, `trilha` (a tela Aprender), `progresso` ou `fim-da-unidade` (com a `unidade`). `numero` é a posição da tela na parte, não na fila da sessão; `volta` diz se ela voltou por causa de um erro; `trecho` é o começo da fala, cortado em 90 caracteres. Tela nova no tocador precisa informar o contexto também, senão o botão anota a anterior.
 
 ## Versão dos arquivos
 

@@ -9,7 +9,8 @@
  *
  * Endereço: ?u=<id da unidade> (sem u, a amostra) e &parte=l1 | cena-A | cena-B | cena para abrir direto numa parte.
  * Ao terminar uma parte, guarda o resultado no aparelho (../trilha/progresso.js). Com &de=trilha (quem veio da trilha,
- * atlas/lab/trilha/), sair e terminar levam de volta à trilha; sem isso, à tela inicial da unidade.
+ * atlas/lab/trilha/), sair e terminar levam de volta à trilha, que mostra a parte seguinte ou o fim da unidade; sem isso,
+ * à tela inicial da unidade.
  *
  * A tela, de cima para baixo: o progresso, o enunciado (#enunciado: a fala da tela em letra de título, direto sobre o
  * fundo), o palco (a cena, o mapa, a foto ou o gráfico), as opções (#conteudo) e o botão. Depois da resposta, o
@@ -247,6 +248,16 @@
     else location.replace(trilha);
   }
   function sair() { if (DA_TRILHA) voltarATrilha(); else ir(null); }
+  // guarda a parte terminada. Vindo da trilha, deixa também o recado do que acabou, lido uma vez só por ela, que decide
+  // entre a parte seguinte e o fim da unidade, seja qual for a saída (o botão, o X ou o "voltar" do celular)
+  function gravarFim() {
+    const P = window.LabProgresso;
+    if (!P) return;
+    const nova = !P.ler(uId)[parte.id];
+    P.gravar(uId, parte.id, { acertos: sessao.acertosDePrimeira, total: sessao.totalValendo });
+    if (!DA_TRILHA) return;
+    try { sessionStorage.setItem('atlas-lab-volta', JSON.stringify({ unidade: uId, parte: parte.id, nova })); } catch { /* a trilha abre na parte seguinte */ }
+  }
   function rotear(focar) {
     fecharFolha(false);
     const id = new URLSearchParams(location.search).get('parte');
@@ -751,7 +762,7 @@
     alturaDoMapa('alto');
     if (seguirNoPalco(null, 'comemora')) camadaPalco.reagir('comemora'); else mapaNeutro();
     window.LabSom.tocar('fim');
-    if (window.LabProgresso) window.LabProgresso.gravar(uId, parte.id, { acertos: sessao.acertosDePrimeira, total: sessao.totalValendo });
+    gravarFim();
     const c = $('conteudo');
     const bloco = el('div', 'fim-bloco');
     // quem dá os parabéns: a turma nova fica no palco (em tela baixa, pequena, ao lado do título: unidade.css)
@@ -964,11 +975,13 @@
       for (const r of resumo) ul.append(el('li', null, r.texto));
       c.append(titulo, ul);
     }
-    const partes = DA_TRILHA ? N.partesDaTrilha(unidade) : N.partes(unidade);
+    const partes = N.partes(unidade);
     const i = partes.findIndex(p => p.id === parte.id);
     const proxima = i >= 0 ? partes[i + 1] : null;
-    const textoDeVoltar = DA_TRILHA ? 'Voltar à trilha' : 'Voltar ao começo da unidade';
-    if (proxima) {
+    const textoDeVoltar = 'Voltar ao começo da unidade';
+    // vindo da trilha, quem oferece a parte seguinte é ela
+    if (DA_TRILHA) principal('Continuar', depois(voltarATrilha));
+    else if (proxima) {
       principal(`Próxima: ${proxima.titulo}`, depois(() => ir(proxima.id)));
       const voltar = botao('secundario', textoDeVoltar);
       voltar.addEventListener('click', depois(sair));

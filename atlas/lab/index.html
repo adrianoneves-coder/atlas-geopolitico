@@ -2,202 +2,31 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="only light">
   <title>Laboratório do Atlas</title>
   <link rel="icon" href="../img/icone-32.png">
-  <style>
-    /* visual claro, o mesmo do tocador e da trilha (unidade/unidade.css): fundo lilás, letra de tinta, cartões brancos
-       de cantos de 20 px com a sombra seca embaixo; o primeiro cartão (a trilha) é de tinta com letra branca */
-    :root { color-scheme: only light; --fundo: #e4dbff; --tinta: #231b33; --tinta-2: #3d3152; --papel: #ffffff; --papel-2: #f1ecf9; --sobre-2: #4f4563; --apoio: #5a4f6e; --destaque: #fedd2c; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: var(--fundo); color: var(--tinta); font: 500 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    main { max-width: 520px; margin: 0 auto; padding: 32px 20px; }
-    h1 { font-size: 34px; line-height: 1.06; font-weight: 900; letter-spacing: -0.01em; margin: 0 0 12px; }
-    p { margin: 0 0 12px; color: var(--sobre-2); font-size: 16px; font-weight: 600; }
-    ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
-    a.prototipo { display: block; min-height: 64px; padding: 14px 18px; background: var(--papel); border-radius: 20px; box-shadow: 0 4px 0 rgba(35, 27, 51, 0.15); color: var(--tinta); text-decoration: none; }
-    a.prototipo:hover { background: var(--papel-2); }
-    a.prototipo:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(35, 27, 51, 0.15); }
-    a.prototipo strong { display: block; font-size: 17px; line-height: 1.3; font-weight: 800; }
-    a.prototipo span { font-size: 14px; font-weight: 600; color: var(--apoio); }
-    a.destaque, a.destaque:hover { background: var(--tinta); color: var(--papel); padding: 18px; }
-    a.destaque:hover { background: var(--tinta-2); }
-    a.destaque strong { font-size: 22px; font-weight: 900; color: var(--destaque); }
-    a.destaque span { font-size: 15px; color: var(--papel); }
-    :focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; box-shadow: 0 0 0 2px var(--papel); }
-  </style>
+  <link rel="stylesheet" href="catalogo.css?v=2026-12-29d">
 </head>
 <body>
-  <main>
+  <!-- a página é montada por catalogo.js a partir de catalogo.json (formato em LEIAME.md, nesta pasta) -->
+  <header class="cabeca">
     <h1>Laboratório do jogo</h1>
-    <p>Aqui ficam protótipos de formatos para o jogo do Atlas, para testar ideias antes de virarem produto.</p>
-    <p>Não é o produto: as telas podem mudar ou quebrar, e as caixas de borda tracejada marcam a arte que ainda não existe.</p>
-    <ul>
-      <li>
-        <a class="prototipo destaque" href="trilha/">
-          <strong>Trilha do petróleo</strong>
-          <span>Comece por aqui: as lições na ordem, com o progresso guardado neste aparelho.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=dinheiro-u1&amp;parte=l1">
-          <strong>Dinheiro, unidade 1 · Lição 1: O que pode ser dinheiro</strong>
-          <span>Seis telas: do tabaco à nota de papel, o que faz uma coisa virar dinheiro.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=dinheiro-u1&amp;parte=l2">
-          <strong>Dinheiro, unidade 1 · Lição 2: Do grão ao número na tela</strong>
-          <span>Seis telas: a cevada, a balança, a moeda com selo e o saldo no celular.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=dinheiro-u1&amp;parte=l3">
-          <strong>Dinheiro, unidade 1 · Lição 3: Dinheiro de menos, dinheiro de mais</strong>
-          <span>Seis telas: as dívidas de Atenas e os preços da Alemanha de 1923.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=dinheiro-u1&amp;parte=brasil">
-          <strong>Dinheiro, unidade 1 · E no Brasil?</strong>
-          <span>Cinco telas: as notas em circulação, a cédula de R$ 200 e o Pix.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/">
-          <strong>Tocador de unidades</strong>
-          <span>Uma unidade lida de um arquivo: lição curta e abertura de cena, com a amostra de Ormuz.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=ormuz-brasil&amp;parte=l1">
-          <strong>Lição 1: A saída do Golfo</strong>
-          <span>A primeira lição do roteiro aprovado, na ordem, com fotos reais.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=ormuz-fotos&amp;parte=fotos">
-          <strong>Tocador com fotos</strong>
-          <span>Sete telas da unidade de Ormuz com fotos reais, legenda e crédito.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=amostra-graficos&amp;parte=l1">
-          <strong>Tocador com gráficos</strong>
-          <span>Cinco telas com o gráfico de linha e o de partes, com números da EIA.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u1-fable&amp;parte=l1">
-          <strong>Petróleo, unidade 1 · Lição 1: O petróleo da notícia</strong>
-          <span>Oito telas: o barril, a refinaria e os derivados.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u1-fable&amp;parte=l2">
-          <strong>Petróleo, unidade 1 · Lição 2: Um barril, vários produtos</strong>
-          <span>Oito telas: do lampião de 1859 ao avião parado em 2020.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u1-fable&amp;parte=l3">
-          <strong>Petróleo, unidade 1 · Lição 3: Nem todo petróleo é igual</strong>
-          <span>Sete telas: petróleo leve e pesado, e por que quem tem petróleo ainda compra petróleo.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u1-fable&amp;parte=brasil">
-          <strong>Petróleo, unidade 1 · E no Brasil?</strong>
-          <span>Seis telas: o petróleo bruto que sobra e o diesel que vem de fora.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u1-fable&amp;parte=cena-A">
-          <strong>Petróleo, unidade 1 · Cena: dois navios e um cais</strong>
-          <span>Oito telas com a Lia e o Rumo no porto, até a resposta da unidade.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u2-fable&amp;parte=l1">
-          <strong>Petróleo, unidade 2 · Lição 1: Um ano na vida do barril</strong>
-          <span>Oito telas: o preço do barril, quem usa petróleo e quem produz.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u2-fable&amp;parte=l2">
-          <strong>Petróleo, unidade 2 · Lição 2: O que sobra e o que falta</strong>
-          <span>Oito telas: os tanques, um dia de abril de 2020 e uma rota fechada.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u2-fable&amp;parte=l3">
-          <strong>Petróleo, unidade 2 · Lição 3: Quem mexe na torneira?</strong>
-          <span>Oito telas: do Texas de 1933 à OPEP de 2020.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u2-fable&amp;parte=brasil">
-          <strong>Petróleo, unidade 2 · E no Brasil?</strong>
-          <span>Cinco telas: os royalties, o dólar e o posto.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u2-fable&amp;parte=cena-A">
-          <strong>Petróleo, unidade 2 · Cena: os tanques da Lia</strong>
-          <span>Onze telas com a Lia e o Rumo no porto, até a resposta da unidade.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u3-fable&amp;parte=l1">
-          <strong>Petróleo, unidade 3 · Lição 1: Quem tem</strong>
-          <span>Oito telas: onde ficam as reservas de petróleo e quanto delas sai do chão.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u3-fable&amp;parte=l2">
-          <strong>Petróleo, unidade 3 · Lição 2: Quem precisa</strong>
-          <span>Nove telas: quem compra o petróleo do mundo, e de quem.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u3-fable&amp;parte=l3">
-          <strong>Petróleo, unidade 3 · Lição 3: O mapa muda</strong>
-          <span>Oito telas: o petróleo dos Estados Unidos, de 1973 até hoje.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u3-fable&amp;parte=brasil">
-          <strong>Petróleo, unidade 3 · E no Brasil?</strong>
-          <span>Seis telas: de onde sai o petróleo do Brasil e para onde ele vai.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=petroleo-u3-fable&amp;parte=cena-A">
-          <strong>Petróleo, unidade 3 · Cena: a notícia do rádio</strong>
-          <span>Dez telas com a Lia e o Rumo no porto, até a resposta da unidade.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="unidade/?u=perguntas-refeitas&amp;parte=refeitas">
-          <strong>Três perguntas refeitas</strong>
-          <span>As telas 4, 5 e 6 do “Tocador com fotos”, com as mesmas fotos e perguntas novas.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="animacoes/">
-          <strong>Protótipos de animação</strong>
-          <span>Cinco movimentos para experimentar no mapa e na cena.</span>
-        </a>
-      </li>
-      <li>
-        <a class="prototipo" href="cores/">
-          <strong>Teste de cores</strong>
-          <span>Seis jeitos de desenhar o mesmo mapa, para achar o que funciona no Android.</span>
-        </a>
-      </li>
-    </ul>
-  </main>
+    <p class="versao">versão 2026-12-29d</p>
+  </header>
+  <nav class="abas" aria-label="Áreas do laboratório">
+    <a href="#avaliar" data-aba="avaliar">Avaliar</a>
+    <a href="#jogo" data-aba="jogo">Jogo</a>
+    <a href="#animacoes" data-aba="animacoes">Animações</a>
+    <a href="#imagens" data-aba="imagens">Imagens</a>
+  </nav>
+  <main id="vista"><p class="aviso">Carregando o catálogo…</p></main>
+  <div id="barra" class="barra" hidden></div>
+
+  <noscript>
+    <p class="aviso">O catálogo precisa de JavaScript. Sem ele, dá para abrir a <a href="trilha/">trilha do jogo</a>.</p>
+  </noscript>
+  <script src="catalogo.js?v=2026-12-29d"></script>
 </body>
 </html>

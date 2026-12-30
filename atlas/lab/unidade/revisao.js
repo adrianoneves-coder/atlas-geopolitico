@@ -15,7 +15,8 @@
  * API: window.LabRevisao
  *   CHAVE            -> o nome da chave no localStorage
  *   disponivel       -> false quando o navegador não deixa guardar (aí o modo não liga e nada aparece)
- *   contexto(onde)   -> a tela que está aberta: { lugar: 'trilha' | 'inicio' | 'abertura' | 'tela' | 'revisao' | 'fim',
+ *   contexto(onde)   -> a tela que está aberta: { lugar: 'entrada' | 'trilha' | 'progresso' | 'fim-da-unidade' |
+ *                       'inicio' | 'abertura' | 'tela' | 'revisao' | 'fim',
  *                       unidade, parte: { id, tipo, titulo, subtitulo }, numero, total, tipo, volta, trecho }
  *   blocoDaTrilha()  -> o elemento do fim da trilha (o botão de ligar ou o bloco "Modo de revisão"); é sempre o mesmo
  *                       e se redesenha sozinho
@@ -25,7 +26,9 @@
 
   const CHAVE = 'atlas-lab-revisao', VERSAO = 1;
   const TIPOS = ['Pergunta ruim', 'Texto', 'Imagem ou cena', 'Mapa ou gráfico', 'Defeito', 'Gostei'];
-  const LUGARES = ['trilha', 'inicio', 'abertura', 'tela', 'revisao', 'fim'];
+  // as telas do aplicativo (../trilha/), fora de qualquer unidade: o nome de cada uma
+  const DO_APLICATIVO = { entrada: 'Entrada', trilha: 'Tela inicial da trilha', progresso: 'Progresso' };
+  const LUGARES = [...Object.keys(DO_APLICATIVO), 'fim-da-unidade', 'inicio', 'abertura', 'tela', 'revisao', 'fim'];
   const MAX_TEXTO = 500, MAX_TRECHO = 90;
   const V = new URL(document.currentScript.src).searchParams.get('v') || '';
 
@@ -62,10 +65,10 @@
   // tocador informa e ao que se lê do aparelho
   function normalizar(o) {
     if (!ehObjeto(o) || !LUGARES.includes(o.lugar)) return null;
-    if (o.lugar === 'trilha') return { lugar: 'trilha' };
+    if (DO_APLICATIVO[o.lugar]) return { lugar: o.lugar };
     if (!texto(o.unidade)) return null;
     const out = { lugar: o.lugar, unidade: o.unidade, trecho: cortar(o.trecho) };
-    if (o.lugar === 'inicio') return out;
+    if (o.lugar === 'inicio' || o.lugar === 'fim-da-unidade') return out;
     if (!ehObjeto(o.parte) || !texto(o.parte.id)) return null;
     out.parte = { id: o.parte.id, tipo: texto(o.parte.tipo), titulo: texto(o.parte.titulo), subtitulo: texto(o.parte.subtitulo) };
     if (o.lugar !== 'tela') return out;
@@ -121,12 +124,13 @@
   const NOMES = { abertura: 'abertura', revisao: 'aviso de revisão do erro', fim: 'fim da parte' };
   function rotulo(o) {
     if (!o) return 'Anotação geral';
-    if (o.lugar === 'trilha') return 'Tela inicial da trilha';
+    if (DO_APLICATIVO[o.lugar]) return DO_APLICATIVO[o.lugar];
+    if (o.lugar === 'fim-da-unidade') return 'Fim da unidade';
     if (o.lugar === 'inicio') return 'Tela inicial da unidade';
     return [nomeDaParte(o.parte), ...(o.lugar === 'tela' ? [nomeDaTela(o), ...tipoDaTela(o)] : [NOMES[o.lugar]])].join(' · ');
   }
   function rotuloDeSaida(o) {
-    if (o.lugar === 'trilha') return rotulo(o);
+    if (DO_APLICATIVO[o.lugar]) return rotulo(o);
     if (o.lugar !== 'tela') return `${o.unidade} · ${rotulo(o)}`;
     return `${o.unidade} · ${nomeDaParte(o.parte)} · ${nomeDaTela(o)} (${tipoDaTela(o).join(', ')})`;
   }
@@ -138,8 +142,9 @@
     const naParte = o => (o.lugar === 'tela' ? o.numero : { abertura: 0, revisao: 1e6, fim: 1e6 + 1 }[o.lugar]);
     const chave = o => {
       if (!o) return [0, 0, 0, 0];
-      if (o.lugar === 'trilha') return [2, 0, 0, 0];
+      if (DO_APLICATIVO[o.lugar]) return [2, Object.keys(DO_APLICATIVO).indexOf(o.lugar), 0, 0];
       const u = posicao(unidades, o.unidade);
+      if (o.lugar === 'fim-da-unidade') return [1, u, 1e6, 0];
       return o.lugar === 'inicio' ? [1, u, -1, 0] : [1, u, posicao(partes, `${o.unidade}/${o.parte.id}`), naParte(o)];
     };
     return notas.map(n => ({ n, k: chave(n.onde) }))

@@ -71,41 +71,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-128 · Jogo em formato de aplicativo: primeiras telas
-- **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
-- **Depende de:** A-126 (os personagens).
-- **Passou à frente da A-130 em 2026-12-29**, por decisão da orquestradora: a trilha do jogo só mostra o petróleo, e a jornada do dinheiro ainda não tem entrada própria. Segundo a sessão de design, o dono escreveu no chat dela no mesmo dia: "lembra que temos que focar na nova trilha ? ela tem que ser implementada".
-- Pedido do dono em 2026-12-28, no chat: "ja vai organizando em formato de app, montar as primeira telas, bota pra F ai... roda em loop, vai gerando telas, animacoes... quero animacoes que estejam com nosso desgin, mas que sejam mais sofisticadas, podemos passar dps tarefas para o codex gerar os personagens com roupinhas tematicas, quando realizamos referencias historicas".
-- **O desenho está na `main`:** `design/app/`, com o fim da unidade e as telas de computador (PRs 169 e 172). A unidade 1 vale 13 acertos: 4, 3, 3 e 3.
-- **Desenho de referência (proposta):** a sessão de design publicou as telas em `design/app/`, na branch `claude/cool-wright-umr98z` (commit `3f3fd23`, 2026-12-28): entrada, Aprender, folha de trocar jornada, Progresso, barra de navegação e a versão em 1280 px. Segundo o relato da sessão de design (2026-12-28), o dono respondeu no chat dela "Seguir com essas telas", sem pedir mudança nas três escolhas que ela listou; a orquestradora não viu essa conversa. As escolhas eram: o nome "Atlas" e a frase da entrada, os nomes das três abas (Aprender, Progresso, Globo) e o petróleo dentro da folha de trocar jornada. A pasta `design/app/` ainda não está na `main` (sem PR aberto); lê-se pela branch. Sem desenho ainda: Progresso e retorno em 1280 px e o fim da unidade inteira.
-- Hoje o jogo é uma lista de endereços no laboratório mais a trilha do petróleo. Esta tarefa dá a ele cara de aplicativo, no visual novo, com a jornada do dinheiro na frente.
-- [ ] **Entrada**, na primeira visita: o nome, uma frase sobre o que se aprende e o botão "Começar". Não pede conta nem dado nenhum.
-- [ ] **Aprender**, a tela inicial: a jornada do dinheiro como trilha, com a unidade 1 e suas quatro partes na ordem, o progresso guardado no aparelho e a próxima parte em destaque. As unidades 2 a 7 aparecem fechadas, com os títulos do direcional e "em breve". A trilha do petróleo continua acessível como segunda jornada.
-- [ ] **Progresso:** partes concluídas e acertos de primeira, lidos do que o aparelho já guarda. Sem número inventado e sem comparação com outras pessoas.
-- [ ] **Barra de navegação** fixa embaixo: Aprender, Progresso e Globo (abre o Atlas). Alvo de toque de 44 px, nome escrito em cada item, item atual marcado sem depender só da cor.
-- [ ] Ao terminar uma parte, o tocador volta para a tela Aprender, que mostra a parte como feita e oferece a próxima.
-- [ ] Sem conta, sem servidor, sem dependência nova, sem imagem nova. Personagens com a arte que a A-126 trouxe para `atlas/lab/`.
-- [ ] Sem rolagem horizontal; em 375 × 812 e 1280 × 800 a entrada e a barra cabem sem rolar; console sem erros; teclado e leitor de tela com nomes nos controles; versão do laboratório trocada.
-- Só mexe em `atlas/lab/`.
-- Para o dono decidir ao ver: os nomes e a quantidade de abas; se a trilha do petróleo continua aparecendo; nome do aplicativo na entrada.
-
-### A-130 · Laboratório: catálogo do que está aprovado, em avaliação e aposentado
-- **Porte:** M · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
-- **Depende de:** A-127 (as duas mexem na página inicial do laboratório).
-- Pedido do dono em 2026-12-28, no chat: "a parte de lab já tá muito pouluida, devemos sempre ter uma catolagação ali do que foi jogado fora, do que n vamis usar mais, animações que vamos avaliar, unidades que são aprovadas, unidades que n servem mais... sla algo desse tipo, pq a gente vai catologando as animaçies e telas que vao compor o roteiro é claro".
-- Para que serve, nas palavras dele, na mesma conversa: "pra facilitar meu fluxo de aprovacao e feedback do que foi desenvokvido". Por isso a página abre no que espera a avaliação dele.
-- Hoje a página do laboratório é uma lista corrida de 27 endereços (unidades, amostras antigas, protótipos de animação, cores), sem dizer o que vale. Esta tarefa troca a lista por um catálogo.
-- [ ] Um arquivo `atlas/lab/catalogo.json` com uma linha por coisa do laboratório: unidade, parte, cena animada, protótipo ou tela. Cada linha tem o tipo, o nome, o endereço, a **situação** e de onde ela veio (a frase do dono, com a data, ou "sem avaliação").
-- [ ] **Situações:** "aprovado", "em avaliação", "sem avaliação" e "aposentado" (não será mais usado). Só a palavra do dono no chat muda uma situação; a carga inicial sai do `BACKLOG.md` e do `HISTORICO.md`, e o que não tiver frase dele entra como "sem avaliação". Nada é adivinhado.
-- [ ] **O que é novo aparece primeiro:** cada entrega mesclada entra no topo, em "Para você avaliar", com a data, uma linha do que mudou e o endereço para abrir; sai de lá quando ele marcar.
-- [ ] A página do laboratório passa a ler o catálogo: primeiro o que está em avaliação, depois o aprovado, depois o que ainda não foi avaliado; o aposentado fica recolhido no fim. Filtro por tipo (unidades, animações, telas).
-- [ ] **Galeria de animações:** cada cena em canvas do tocador aparece sozinha, com o nome, a unidade em que é usada e os dois estados (antes e depois da resposta), para o dono avaliar uma por uma sem jogar a lição inteira.
-- [ ] **Retorno pelo catálogo:** em cada linha, o dono marca "aprovo", "não serve" ou "ver depois" e escreve uma nota; a marcação fica no aparelho e o botão "Copiar retorno" monta o texto para ele colar no chat. A orquestradora grava no catálogo o que ele mandar.
-- [ ] Nada é apagado nesta tarefa: item aposentado continua abrindo pelo endereço. Tirar arquivo do repositório é decisão do dono, item por item.
-- [ ] Validação: um teste confere que todo endereço listado existe e que toda unidade e toda cena do tocador estão no catálogo; o `LEIAME.md` explica como registrar um item novo. Tarefa que criar unidade, cena ou tela passa a incluir a linha no catálogo.
-- [ ] 375 px e 1280 px sem rolagem horizontal; console sem erros; versão do laboratório trocada.
-- Só mexe em `atlas/lab/`.
-
 ### A-132 · Jornada do dinheiro, unidade 1: refazer a lição 3 e "E no Brasil?"
 - **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
 - **Depende de:** A-126 (as duas mexem em `dinheiro-u1.json`).

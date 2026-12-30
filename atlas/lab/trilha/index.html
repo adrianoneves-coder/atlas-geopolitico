@@ -5,38 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="only light">
-  <title>Trilha do petróleo · Laboratório do Atlas</title>
+  <title>Atlas</title>
   <link rel="icon" href="../../img/icone-32.png">
   <link rel="stylesheet" href="../unidade/unidade.css?v=2026-12-29d">
   <link rel="stylesheet" href="trilha.css?v=2026-12-29d">
 </head>
 <body>
   <div class="app">
-    <header class="topo">
-      <a class="topo-titulo" href="../">Laboratório</a>
-      <span class="versao">versão 2026-12-29d</span>
-    </header>
     <main id="painel" class="painel" aria-busy="true">
-      <div id="conteudo" class="conteudo"><p class="carregando">Carregando a trilha…</p></div>
+      <!-- o topo é sempre o mesmo elemento: cada tela o põe no lugar dela, e o modo de revisão põe nele o "Anotar" -->
+      <header id="topo" class="topo"><div id="topo-itens" class="topo-itens"></div></header>
+      <p class="carregando">Carregando…</p>
     </main>
-    <div id="base" class="base" hidden></div>
+    <nav id="barra" class="barra" aria-label="Telas do aplicativo" hidden></nav>
   </div>
+
+  <dialog id="jornadas" class="folha jornadas" aria-labelledby="jornadas-titulo">
+    <div class="jornadas-cabeca">
+      <h2 id="jornadas-titulo">Escolha a jornada</h2>
+      <button id="jornadas-fechar" class="icone" type="button" aria-label="Fechar"></button>
+    </div>
+    <div id="jornadas-lista" class="jornadas-lista"></div>
+  </dialog>
 
   <dialog id="recomecar" class="folha confirmar" aria-labelledby="recomecar-titulo" aria-describedby="recomecar-texto">
     <h2 id="recomecar-titulo">Recomeçar do zero?</h2>
-    <p id="recomecar-texto">O progresso desta trilha será apagado deste aparelho. Não dá para desfazer.</p>
+    <p id="recomecar-texto"></p>
     <div class="rodape">
       <button id="recomecar-nao" class="primario" type="button">Continuar de onde parei</button>
       <button id="recomecar-sim" class="secundario" type="button">Apagar e recomeçar</button>
     </div>
   </dialog>
 
-  <noscript><p class="carregando">A trilha precisa de JavaScript.</p></noscript>
+  <noscript><p class="carregando">O aplicativo precisa de JavaScript.</p></noscript>
   <script src="../unidade/nucleo.js?v=2026-12-29d"></script>
   <script src="progresso.js?v=2026-12-29d"></script>
   <script src="../../vendor/topojson-client.min.js"></script>
   <script src="../unidade/turma.js?v=2026-12-29d"></script>
   <script src="../unidade/revisao.js?v=2026-12-29d"></script>
+  <script src="regras.js?v=2026-12-29d"></script>
+  <script src="desenho.js?v=2026-12-29d"></script>
   <script src="trilha.js?v=2026-12-29d"></script>
 </body>
 </html>
