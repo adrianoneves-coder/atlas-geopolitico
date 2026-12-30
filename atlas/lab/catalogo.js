@@ -55,12 +55,13 @@
   const link = (href, conteudo, classe) => { const a = el('a', classe, conteudo); a.href = href; return a; };
   const contar = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
   const dataBr = d => d.split('-').reverse().join('/');
+  const comDatas = t => t.replace(/\b\d{4}-\d{2}-\d{2}\b/g, dataBr);   // no catálogo, AAAA-MM-DD; na tela, dia/mês/ano
   const kb = b => `${Math.max(1, Math.round(b / 1024))} KB`;
   const ehObjeto = v => v !== null && typeof v === 'object' && !Array.isArray(v);
   const minuscula = s => s.charAt(0).toLowerCase() + s.slice(1);
 
   const vista = document.getElementById('vista'), barra = document.getElementById('barra');
-  let itens = [];
+  let itens = [], avisos = {};   // "avisos": uma frase a mais no alto de uma área, escrita no catálogo
   const porId = new Map();
 
   /* ============================================================ o retorno guardado no aparelho */
@@ -200,7 +201,7 @@
       return r;
     });
     const rotulo = el('label', 'nota', 'Nota (opcional)'), nota = el('textarea');
-    nota.rows = 2;
+    nota.rows = 1;
     nota.maxLength = MAX_NOTA;
     nota.value = m ? m.nota : '';
     rotulo.append(nota);
@@ -260,7 +261,7 @@
     if (item.tipo === 'imagem') c.append(figura(item));
     if (item.tipo === 'cena') c.append(...palcoDaCena(item.id.slice('cena/'.length)));
     if (o.novidade) c.append(el('p', 'quando', `Novo em ${dataBr(item.novo.data)}`));
-    const h = el('h4'), nome = o.novidade ? nomeInteiro(item.id) : item.nome;
+    const h = el('h4'), nome = o.novidade || (o.inteiro && item.tipo === 'parte') ? nomeInteiro(item.id) : item.nome;
     if (item.tipo === 'cena') h.textContent = nome;
     else {
       c.classList.add('abre');
@@ -272,20 +273,26 @@
     if (o.novidade) c.append(el('p', 'mudou', item.novo.mudou));
     if (item.tipo === 'cena') c.append(el('p', null, maiuscula(oQueE(item.id.slice('cena/'.length)))));
     else if (item.resumo) c.append(el('p', null, item.resumo));
-    if (item.frase) c.append(citacao(item));
-    if (item.nota) c.append(el('p', null, item.nota));
+    if (item.frase && !o.semFrase) c.append(citacao(item));
+    if (item.nota) c.append(el('p', null, comDatas(item.nota)));
     if (item.arquivos) c.append(el('p', null, `Peso: ${kb(item.arquivos[0].bytes)}${item.arquivos[1] ? ` (grande: ${kb(item.arquivos[1].bytes)})` : ''}`));
     const chave = item.tipo === 'cena' ? item.id : item.id.startsWith('foto/') || item.id.startsWith('imagem/foto/') ? `foto/${item.id.split('/').pop()}` : null;
     const usos = chave && indice ? indice.usos.get(chave) || [] : null;
     if (usos && usos.length) c.append(usosEmTexto(usos));
     else if (usos) c.append(el('p', null, 'Não aparece em nenhuma lição.'));
-    if (item.onde) c.append(el('p', null, item.onde));
+    if (item.onde) c.append(el('p', null, comDatas(item.onde)));
 
     const av = avaliacao(item, o.aberto), acoes = el('div', 'acoes');
     if (o.novidade) {
       const abre = link(item.endereco === './' ? '#animacoes' : item.endereco, item.endereco === './' ? 'Ver as animações' : 'Abrir', 'botao forte');
       abre.setAttribute('aria-label', `${abre.textContent}: ${nome}`);
       acoes.append(abre);
+    }
+    // o cartão inteiro já é o link do título: aqui vai só a aparência de botão, para se ver que ele abre
+    else if (['unidade', 'parte', 'tela', 'prototipo'].includes(item.tipo)) {
+      const b = el('span', 'botao forte', item.tipo === 'parte' ? 'Jogar' : 'Abrir');
+      b.setAttribute('aria-hidden', 'true');
+      acoes.append(b);
     }
     if (!o.aberto) acoes.append(av.abrir);
     if (acoes.childNodes.length) c.append(acoes);
@@ -308,12 +315,21 @@
     return g;
   }
   // a grade certa para cada tipo; "lista" é de um tipo só, ou de tipos com o mesmo jeito de cartão
-  const gradeDe = lista => grade(lista, lista[0].tipo === 'cena' ? 'cenas' : ['imagem', 'desenho'].includes(lista[0].tipo) ? 'imagens' : '');
+  const gradeDe = (lista, op) => grade(lista, lista[0].tipo === 'cena' ? 'cenas' : ['imagem', 'desenho'].includes(lista[0].tipo) ? 'imagens' : '', op);
+  // quando a mesma frase vale para o grupo inteiro (as roupas de época), ela aparece uma vez, no alto
+  function comFraseUmaVez(lista, op) {
+    const [a] = lista, igual = lista.length > 1 && a.frase && lista.every(i => i.frase === a.frase && i.data === a.data);
+    if (!igual) return [gradeDe(lista, op)];
+    const q = el('div', 'frase-do-grupo');
+    q.append(citacao(a));
+    return [q, gradeDe(lista, { ...op, semFrase: true })];
+  }
 
   // seção que se abre: o nome, quantas coisas há dentro e o que pede atenção
   function bloco(nome, conta, lista, aberto, montar, classe) {
     const d = el('details', `bloco${classe ? ` ${classe}` : ''}`), s = el('summary');
     s.append(el('span', 'nome', nome), el('span', 'conta', conta));
+    if (lista[0] && lista[0].tipo === 'unidade' && lista[0].grupo !== 'antigo') s.append(selo(lista[0].situacao));
     const refazer = lista.filter(i => i.situacao === 'refazer').length;
     if (refazer) { const e = selo('refazer'); e.append(` ${refazer}`); s.append(e); }
     const dentro = el('div', 'dentro');
@@ -330,7 +346,9 @@
 
   /* ============================================================ as cenas animadas */
   let indice = null;       // { usos: Map(id -> [{ parte, tela, info, certa }]) }, das unidades do catálogo
-  let folhaDaCena = null;  // o CSS do tocador, para dentro do shadow root de cada cena
+  // o CSS do tocador, para dentro do shadow root de cada cena: assim ele não mexe no resto da página. As variáveis que
+  // ele põe em ":root" passam a valer no ":host", a caixa da cena
+  let folhaDaCena = null;
   let cssDaCena = '';
   const reduzir = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -352,7 +370,7 @@
     if (!carga) {
       carga = (async () => {
         await script('unidade/nucleo.js');
-        await Promise.all([script('unidade/pecas.js').then(() => script('unidade/vinhetas.js')), pedir('unidade/unidade.css', 'texto').then(t => { cssDaCena = t; })]);
+        await Promise.all([script('unidade/pecas.js').then(() => script('unidade/vinhetas.js')), pedir('unidade/unidade.css', 'texto').then(t => { cssDaCena = t.replace(/:root\b/g, ':host'); })]);
         const N = window.LabNucleo, cat = window.LabVinhetas.catalogo;
         const usos = new Map();
         const somar = (chave, uso) => { if (!usos.has(chave)) usos.set(chave, []); usos.get(chave).push(uso); };
@@ -396,8 +414,8 @@
       if (!folhaDaCena) { folhaDaCena = new CSSStyleSheet(); folhaDaCena.replaceSync(cssDaCena); }
       raiz.adoptedStyleSheets = [folhaDaCena];
     } catch { raiz.append(el('style', null, cssDaCena)); }
-    raiz.append(el('style', null, '.palco-mapa { height: 100%; min-height: 0; --m-topo: 0px; --m-lado: 0px; --m-pe: 0px; --raio: 0px; }'));
-    const palco = el('div', 'palco-mapa');
+    raiz.append(el('style', null, '.palco-mapa.na-galeria { height: 100%; min-height: 0; --m-topo: 0px; --m-lado: 0px; --m-pe: 0px; --raio: 0px; }'));
+    const palco = el('div', 'palco-mapa na-galeria');
     raiz.append(palco);
     const texto = el('p', 'so-leitor'), botoes = el('div', 'cena-botoes');
     botoes.setAttribute('role', 'group');
@@ -473,6 +491,8 @@
     return apoio ? [h, el('p', 'apoio', apoio)] : [h];
   };
 
+  const aviso = (area, texto) => [texto, avisos[area] && comDatas(avisos[area])].filter(Boolean).join(' ');
+
   // o que saiu fica junto, recolhido, no fim de cada área
   const fechoDosAposentados = lista => {
     const saiu = lista.filter(i => i.situacao === 'aposentado');
@@ -483,7 +503,7 @@
     const grades = [];
     for (const tipos of [['unidade', 'parte', 'tela', 'prototipo'], ['cena'], ['desenho', 'imagem']]) {
       const q = lista.filter(i => tipos.includes(i.tipo));
-      if (q.length) grades.push(gradeDe(q));
+      if (q.length) grades.push(...comFraseUmaVez(q, { inteiro: true }));
     }
     return grades;
   }
@@ -496,7 +516,7 @@
       ['novo', '#avaliar', novos, 'Novo', 'espera você'],
       ['', '#aprovado', quantos('aprovado'), 'Aprovado', 'está valendo'],
       ['', '#refazer', quantos('refazer'), 'Refazer', 'você não gostou'],
-      ['', '#aposentado', quantos('aposentado'), 'Aposentado', 'saiu do jogo'],
+      ['', '#aposentado', quantos('aposentado'), 'Aposentado', 'não usar mais'],
     ]) {
       const li = el('li'), a = link(href, null, classe), t = el('div');
       t.append(el('strong', null, nome), el('span', null, oque));
@@ -559,7 +579,7 @@
     return [cabeca, g];
   }
   function vistaJogo() {
-    const saida = titulo('Jogo', 'Toque numa lição para jogar.');
+    const saida = titulo('Jogo', aviso('jogo', 'Toque numa lição para jogar.'));
     const vivas = doTipo('unidade').filter(u => u.situacao !== 'aposentado');
     const conta = u => contar(partesDe(u).length, 'parte', 'partes');
     for (const [grupo, nome] of Object.entries(JORNADAS)) {
@@ -585,7 +605,7 @@
   }
 
   function vistaAnimacoes() {
-    const saida = titulo('Animações', 'As cenas do jogo, uma por uma. As do dinheiro vão ser refeitas pelos desenhos que você aprovou em 29/12/2026.');
+    const saida = titulo('Animações', aviso('animacoes', 'As cenas do jogo, uma por uma.'));
     const cenas = doTipo('cena').filter(i => i.situacao !== 'aposentado');
     // cada cena fica na primeira parte que a usa, na ordem do catálogo
     const ordem = itens.filter(i => i.tipo === 'parte').map(i => i.id), grupos = new Map();
@@ -617,12 +637,12 @@
   }
 
   function vistaImagens() {
-    const saida = titulo('Imagens', 'Toque numa imagem para ver grande.');
+    const saida = titulo('Imagens', aviso('imagens', 'Toque numa imagem para ver grande.'));
     const vivas = doTipo('imagem', 'desenho').filter(i => i.situacao !== 'aposentado');
     const nomes = [...new Set([...Object.keys(GRUPOS_DE_IMAGEM), ...vivas.map(i => i.grupo)])].filter(g => vivas.some(i => i.grupo === g));
     nomes.forEach((g, n) => {
       const lista = vivas.filter(i => i.grupo === g);
-      saida.push(bloco(GRUPOS_DE_IMAGEM[g] || g, contar(lista.length, 'item', 'itens'), lista, n === 0, () => [gradeDe(porSituacao(lista))]));
+      saida.push(bloco(GRUPOS_DE_IMAGEM[g] || g, contar(lista.length, 'item', 'itens'), lista, n === 0, () => comFraseUmaVez(porSituacao(lista))));
     });
     saida.push(...fechoDosAposentados(doTipo('imagem', 'desenho')));
     return saida;
@@ -638,7 +658,7 @@
       if (a.id !== 'imagens') { saida.push(...porTipoDeGrade(lista)); continue; }
       for (const g of [...new Set(lista.map(i => i.grupo))]) {
         const doGrupo = lista.filter(i => i.grupo === g);
-        saida.push(bloco(GRUPOS_DE_IMAGEM[g] || g, contar(doGrupo.length, 'item', 'itens'), doGrupo, false, () => [gradeDe(doGrupo)]));
+        saida.push(bloco(GRUPOS_DE_IMAGEM[g] || g, contar(doGrupo.length, 'item', 'itens'), doGrupo, false, () => comFraseUmaVez(doGrupo)));
       }
     }
     if (saida.length === 3) saida.push(el('p', 'apoio', 'Nada aqui por enquanto.'));
@@ -696,6 +716,7 @@
     try {
       const d = await pedir('catalogo.json');
       itens = d.itens.filter(i => SITUACOES[i.situacao]);
+      avisos = d.avisos || {};
       for (const i of itens) porId.set(i.id, i);
     } catch (e) { console.warn('Catálogo:', e); falhou('Não consegui carregar o catálogo.'); return; }
     lerMarcas();

@@ -1,7 +1,6 @@
 /* Laboratório · Catálogo. Visual novo (design/visual-novo/LEIAME.md): fundo lilás, cartões brancos de cantos de 20 px
-   com a sombra seca embaixo, letra pesada de tinta. As variáveis com o nome das de unidade/unidade.css (--tinta, --papel,
-   --cena, --destaque, --relevo, --apoio, --raio) também servem às cenas da galeria: cada cena fica num shadow root com o
-   CSS do tocador, e lá dentro o :root dele não vale, só o que se herda daqui. */
+   com a sombra seca embaixo, letra pesada de tinta. As cenas da galeria não usam nada daqui: cada uma
+   fica num shadow root com o CSS do tocador (catalogo.js, criarPalco). */
 :root {
   color-scheme: only light;
   --fundo: #e4dbff;
@@ -49,10 +48,10 @@ p { margin: 0; }
 
 /* ---- o resumo: o que é novo, o que vale, o que se refaz, o que saiu */
 .resumo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
-.resumo a { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; height: 100%; min-height: 76px; padding: 10px 14px; border-radius: var(--raio); background: var(--papel); box-shadow: var(--sombra); color: var(--tinta); text-decoration: none; }
+.resumo a { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; height: 100%; min-height: 72px; padding: 10px 12px; border-radius: var(--raio); background: var(--papel); box-shadow: var(--sombra); color: var(--tinta); text-decoration: none; }
 .resumo a:hover { background: var(--papel-2); }
-.resumo b { font-size: 30px; line-height: 1; font-weight: 900; }
-.resumo strong { display: block; font-size: 16px; line-height: 1.2; font-weight: 900; }
+.resumo b { font-size: 28px; line-height: 1; font-weight: 900; }
+.resumo strong { display: block; font-size: 15px; line-height: 1.2; font-weight: 900; }
 .resumo span { display: block; color: var(--apoio); font-size: 13px; line-height: 1.25; font-weight: 700; }
 .resumo .novo, .resumo .novo:hover { background: var(--destaque); }
 .resumo .novo span { color: var(--tinta); }
@@ -74,6 +73,9 @@ p { margin: 0; }
 .cartao .quando { color: var(--chamada); font-size: 13px; font-weight: 800; }
 .cartao blockquote { margin: 0; padding-left: 12px; border-left: 4px solid var(--destaque); color: var(--tinta); font-size: 15px; line-height: 1.4; font-weight: 700; }
 .cartao blockquote footer { color: var(--apoio); font-size: 13px; font-weight: 600; }
+.frase-do-grupo { margin: 0 2px 12px; }
+.frase-do-grupo blockquote { margin: 0; padding-left: 12px; border-left: 4px solid var(--destaque); font-size: 16px; font-weight: 800; }
+.frase-do-grupo footer { color: var(--sobre-2); font-size: 13px; font-weight: 600; }
 .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 4px; }
 
 .selo { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; line-height: 1.4; font-weight: 800; white-space: nowrap; }
@@ -98,7 +100,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .opcao input:checked + span { border-color: var(--tinta); background: var(--tinta); color: var(--papel); }
 .opcao input:focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 2px; }
 .avaliar label.nota { display: grid; gap: 4px; color: var(--apoio); font-size: 14px; font-weight: 700; }
-textarea { width: 100%; min-height: 64px; padding: 10px 12px; border: 2px solid var(--fio); border-radius: 16px; background: var(--papel); color: var(--tinta); font: 600 16px/1.4 inherit; font-family: inherit; resize: vertical; }
+textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 2px solid var(--fio); border-radius: 16px; background: var(--papel); color: var(--tinta); font: 600 16px/1.4 inherit; font-family: inherit; resize: vertical; }
 .cartao .feito { color: #14603a; font-weight: 800; }
 
 /* ---- seções que se abrem */
@@ -109,6 +111,7 @@ details.bloco > summary::before { content: "+"; display: grid; place-items: cent
 details.bloco[open] > summary::before { content: "–"; }
 details.bloco > summary:hover { background: var(--papel-2); }
 details.bloco > summary .nome { flex: 1 1 0; min-width: 60%; }
+details.bloco > summary .selo { align-self: center; }
 details.bloco > summary .conta { color: var(--apoio); font-size: 14px; font-weight: 700; }
 details.bloco > .dentro { padding: 12px 0 8px; }
 details.bloco.antigo { margin-top: 28px; }
@@ -124,9 +127,10 @@ details.bloco.antigo > summary { background: transparent; box-shadow: inset 0 0 
 /* ---- animações */
 .cena-palco { height: 320px; margin: -14px -16px 0; border-radius: var(--raio) var(--raio) 0 0; overflow: hidden; background: var(--cena); }
 .cena-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 18px; background: var(--papel-2); }
+.cena-botoes p { grid-column: 1 / -1; padding: 12px; text-align: center; }
 .cena-botoes button { min-height: var(--alvo); padding: 2px 6px; border: 0; border-radius: 14px; background: transparent; font-size: 14px; line-height: 1.2; font-weight: 800; }
 .cena-botoes button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
-.usos a { display: inline-block; padding: 11px 0; margin: -8px 0; color: var(--tinta); font-weight: 800; }
+.usos a { display: inline-block; padding: 12px 0; margin: -9px 0; color: var(--tinta); font-weight: 800; }
 .alvo-do-link { outline: 4px solid var(--tinta); outline-offset: 3px; }
 
 /* ---- imagens */

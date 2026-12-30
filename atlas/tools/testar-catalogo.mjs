@@ -82,6 +82,8 @@ for (const [n, i] of itens.entries()) {
   } else if (i.arquivos) erro('só imagem leva "arquivos"');
 }
 
+for (const [k, v] of Object.entries(catalogo.avisos || {})) if (!['jogo', 'animacoes', 'imagens'].includes(k) || !ehTexto(v)) erros.push(`avisos.${k}: a área é "jogo", "animacoes" ou "imagens", e o aviso é um texto`);
+
 /* ---- o que falta */
 const noCatalogo = new Set(itens.filter(i => Array.isArray(i.arquivos)).flatMap(i => i.arquivos.map(a => a.arquivo)));
 const enderecos = new Set(itens.map(i => i.endereco));
