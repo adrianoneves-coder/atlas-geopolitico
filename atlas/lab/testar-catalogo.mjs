@@ -45,10 +45,15 @@ const paginas = fs.readdirSync(path.join(LAB, 'animacoes')).filter(f => f.endsWi
 
 /* ---- cada linha */
 const erros = [], ids = new Set();
+const jornadas = new Set(JSON.parse(fs.readFileSync(path.join(LAB, 'trilha', 'trilha.json'), 'utf8')).jornadas.map(j => j.id));
 function enderecoExiste(e) {
   if (e.startsWith('#cena/')) return cenas.includes(e.slice(6));
   if (e.startsWith(REPO)) return ehArquivo(path.join(RAIZ, decodeURIComponent(e.slice(REPO.length))));
   if (/^[a-z]+:|^\/|^#/i.test(e)) return false;
+  // as telas do aplicativo moram todas em trilha/, uma por "#"
+  const tela = /^trilha\/#(?:entrada|(?:aprender|progresso)\/([a-z0-9-]+)|fim\/([a-z0-9-]+))$/.exec(e);
+  if (tela) return (!tela[1] || jornadas.has(tela[1])) && (!tela[2] || unidades.has(tela[2]));
+  if (e.includes('#')) return false;
   const [caminho, busca] = e.split('?'), p = path.join(LAB, caminho), q = new URLSearchParams(busca || '');
   if (!(caminho.endsWith('/') ? ehArquivo(path.join(p, 'index.html')) : ehArquivo(p))) return false;
   if (q.has('parte')) return partes.has(`${q.get('u')}/${q.get('parte')}`);

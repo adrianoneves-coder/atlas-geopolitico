@@ -714,7 +714,7 @@
     const p = el('p', 'aviso', mensagem);
     p.setAttribute('role', 'alert');
     const outros = el('p', 'aviso', 'Enquanto isso, dá para abrir ');
-    outros.append(link('unidade/?u=dinheiro-u1', 'a unidade do dinheiro'), ' e ', link('trilha/', 'a trilha do petróleo'), '.');
+    outros.append(link('unidade/?u=dinheiro-u1', 'a unidade do dinheiro'), ' e ', link('trilha/', 'a trilha do jogo'), '.');
     vista.replaceChildren(p, b, outros);
   }
 
