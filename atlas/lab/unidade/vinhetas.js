@@ -2927,16 +2927,14 @@
             { x: 108, y: 60, w: 150, h: 100, quando: 'antes', origem: '50% 100%', cls: 'vin-balanca', v: { '--a': '1.2deg', '--t': '1.8s' }, desenha(c) {
               for (const [g, x, t] of [[-0.42, 52, 'ocre'], [0.4, 98, 'ocre'], [-0.16, 66, 'azul'], [0.12, 84, 'ocre']]) { c.save(); c.translate(x, 98); c.rotate(g); c.rotate(-Math.PI / 2); notaNova(c, 8, -20, 82, 40, t, '1'); c.restore(); }
             } },
-            { x: 88, y: 84, w: 190, h: 78, quando: 'depois', origem: '50% 100%', cls: 'vin-murcha', desenha(c) {   // o que sobrou delas: moles, dobradas para fora do envelope
-              const mole = (t, m, x0, y0, cx, cy, x1, y1) => {
-                const [a, b] = NOTAS[t]; c.lineCap = 'round';
-                curva(c, a, 38, x0, y0, cx, cy, x1, y1); curva(c, b, 29, x0, y0, cx, cy, x1, y1);
-                const [mx, my] = [x0 * 0.25 + cx * 0.5 + x1 * 0.25, y0 * 0.25 + cy * 0.5 + y1 * 0.25];
-                c.save(); c.translate(mx, my); c.scale(1.25, 0.8); c.rotate(m); disco(c, a, 0, 0, 9); estrela(c, b, 0, 0, 6); c.restore();
-                for (const [dx, l] of [[-9, 13], [3, 20], [11, 10]]) redonda(c, a, x1 + dx - 4, y1, 8, l + 14, 4);
-                for (const [dx, l] of [[-9, 8], [3, 15]]) redonda(c, b, x1 + dx - 2.6, y1 - 2, 5.2, l + 10, 2.6);
-              };
-              mole('azul', 0.2, 96, 84, 92, 26, 104, 60); mole('ocre', -0.4, 74, 80, 58, 12, 26, 38); mole('ocre', 0.4, 118, 80, 136, 10, 164, 40);
+            // o que sobrou delas: as mesmas notas, encolhidas, com a ponta de fora escorrendo
+            { x: 88, y: 60, w: 190, h: 100, quando: 'depois', origem: '50% 100%', cls: 'vin-murcha', desenha(c) {
+              for (const [g, x, t] of [[-0.62, 66, 'ocre'], [0.6, 124, 'ocre'], [-0.2, 85, 'azul'], [0.16, 105, 'ocre']]) {
+                const [a, b] = NOTAS[t]; c.save(); c.translate(x, 98); c.rotate(g);
+                c.save(); c.rotate(-Math.PI / 2); notaNova(c, 0, -17, 60, 34, t, '1'); c.restore();
+                for (const [dx, y, l] of [[g < 0 ? -15 : 15, -57, 30]]) { redonda(c, a, dx - 4.4, y, 8.8, l + 3, 4.4); redonda(c, b, dx - 2.2, y + 2, 4.4, l - 3, 2.2); }
+                c.restore();
+              }
             } },
             { x: 104, y: 112, w: 158, h: 82, desenha(c) {   // o envelope, na frente
               elipse(c, 'rgba(50, 16, 4, 0.3)', 80, 73, 74, 5);

@@ -585,7 +585,7 @@
           ],
           "certa": 1,
           "se_errar": "De um lado da troca está o cartão, que é o mesmo. O que está do outro lado?",
-          "descoberta": "O dinheiro passou a valer menos: para a mesma coisa, cada vez mais marcos. Preços que sobem assim, sem controle, são a hiperinflação.",
+          "descoberta": "O dinheiro passou a valer menos: para a mesma coisa, cada vez mais marcos. Quando os preços sobem assim, sem controle, é hiperinflação.",
           "fatos": [
             "din-bundesbank-postal-1923",
             "din-fmi-demais-desgasta"
@@ -670,7 +670,7 @@
           ],
           "certa": 2,
           "se_errar": "Volte ao começo da história: de onde vinha o dinheiro novo que pagava as contas do governo?",
-          "descoberta": "Parou de bancar o governo: não criou mais dinheiro para pagar as contas dele. A hiperinflação acabou ainda em 1923.",
+          "descoberta": "Parou de bancar o governo: nada de dinheiro novo para pagar as contas dele. A hiperinflação acabou em 1923.",
           "fatos": [
             "din-bundesbank-1923-parou"
           ],
