@@ -2268,6 +2268,104 @@
       },
       "obs": "Guia em letra grande da sala 68, a Money Gallery (galeria do dinheiro), do British Museum, de Londres, edição de 2020. O primeiro nome desse papel foi \"moedas voadoras\": era mais prático que carregar moedas pesadas de pouco valor.",
       "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-dhm-1923-gastar-logo",
+      "frase": "Na hiperinflação alemã de 1923, era comum o salário ser pago todos os dias, e todo mundo tentava trocar o dinheiro por mercadorias o mais rápido possível.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1923",
+      "fonte": {
+        "nome": "Museu Histórico Alemão (DHM), LeMO: Die Inflation 1923",
+        "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/inflation-1923.html",
+        "lido_em": "2026-12-29"
+      },
+      "obs": "Texto de Michael Kunzel para o Deutsches Historisches Museum, em Berlim, com data de 14 de setembro de 2014. Em português: muitas vezes, os salários eram pagos todos os dias; todos tentavam trocar o dinheiro vivo por bens o mais rápido possível.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bundestag-1923-metade-a-tarde",
+      "frase": "Em 1923, parte dos trabalhadores alemães levava o salário direto para as lojas mais próximas, antes que o dinheiro perdesse, à tarde, de novo a metade do valor.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1923",
+      "fonte": {
+        "nome": "Parlamento alemão (Bundestag), Hyperinflation in Deutschland 1923",
+        "url": "https://www.bundestag.de/parlament/geschichte/100-jahre-weimar/hyperinflation-970722",
+        "lido_em": "2026-12-29"
+      },
+      "obs": "Texto dos serviços científicos do Bundestag (WD 1), de 12 de outubro de 2023, na série 100 Jahre Weimar. Em português: antes que o dinheiro perdesse, à tarde, mais uma vez a metade do valor. A página fala de parte dos trabalhadores, que buscava o pagamento com carrinhos.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bcb-pix-debita-e-credita",
+      "frase": "No Pix, a conta de quem paga é debitada (o valor sai) e a conta de quem recebe é creditada (o valor entra).",
+      "valor": null,
+      "unidade": null,
+      "ano": "2020",
+      "fonte": {
+        "nome": "Banco Central, Regulamento do Pix (Voto 217/2020)",
+        "url": "https://normativos.bcb.gov.br/Votos/BCB/2020217/Voto_do_BC_217_2020.pdf",
+        "lido_em": "2026-12-29"
+      },
+      "obs": "Definições de usuário pagador e de usuário recebedor (art. 3º, incisos XXI e XXII) no texto do regulamento anexo à Resolução BCB nº 1, de 12 de agosto de 2020, levado à diretoria pelo Voto 217/2020. Conta transacional é a conta de depósito, de poupança ou de pagamento.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bcb-pix-segundos",
+      "frase": "No Pix, o dinheiro é creditado na conta de quem recebe em até 10 segundos em 99% das transações.",
+      "valor": 10,
+      "unidade": "segundos, em 99% das transações",
+      "ano": "2020",
+      "fonte": {
+        "nome": "Banco Central, Relatório de Economia Bancária, boxe sobre o Pix",
+        "url": "https://www.bcb.gov.br/content/publicacoes/Documents/reb/boxesreb2018/boxe_19_pix.pdf",
+        "lido_em": "2026-12-29"
+      },
+      "obs": "O boxe descreve o desenho do Pix, na época do lançamento.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bcb-sal-e-pereciveis",
+      "frase": "O sal já foi usado como dinheiro: era difícil de obter, sobretudo no interior dos continentes. Com o tempo, as mercadorias que estragam ou não se dividem deixaram de servir bem para isso, porque não dá para guardá-las.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2026",
+      "fonte": {
+        "nome": "Banco Central, Museu de Valores: Origin and Evolution of Money",
+        "url": "https://www.bcb.gov.br/ingles/origevoli.asp?frame=1",
+        "lido_em": "2026-12-29"
+      },
+      "obs": "Página em inglês do Banco Central do Brasil, sem data de publicação: o ano mostrado é o da leitura. O segundo pedaço do trecho fala das mercadorias em geral, não do sal nem do peixe. Que peixe fresco estraga, que o sal não estraga e que areia sobra é do senso comum, não vem da fonte.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-bocm-sal-etiopia",
+      "frase": "Na Etiópia, barras de sal foram usadas como dinheiro até os anos 1930. O sal era raro e valioso.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2021",
+      "fonte": {
+        "nome": "Museu do Banco do Canadá, Money: Past, Present and Future",
+        "url": "https://www.bankofcanadamuseum.ca/2021/02/money-past-present-and-future/",
+        "lido_em": "2026-12-29"
+      },
+      "obs": "Plano de aula do museu do banco central do Canadá, de 11 de fevereiro de 2021. A página diz também que, por ser raro e valioso, o sal foi usado como dinheiro por muitas culturas. A barra (amoli) está no acervo do museu.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
+    },
+    {
+      "id": "din-lei-real-1994",
+      "frase": "O real passou a ser a moeda do Brasil em 1º de julho de 1994.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1994",
+      "fonte": {
+        "nome": "Lei nº 9.069, de 29 de junho de 1995 (Plano Real), arts. 1º e 25",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9069.htm",
+        "lido_em": "2026-12-29"
+      },
+      "obs": "A lei confirmou o que as medidas provisórias já tinham posto em vigor. Pelo art. 25, § 1º, os valores em cruzeiros reais viraram real “pela paridade fixada para aquela data”; os artigos 14 e 19 mandam fazer o mesmo com as obrigações. A lei não traz o número da paridade: os 2.750 por 1 estão na cartilha do Banco Central.",
+      "origem": "atlas/lab/unidade/fatos-lab.json"
     }
   ]
 }
