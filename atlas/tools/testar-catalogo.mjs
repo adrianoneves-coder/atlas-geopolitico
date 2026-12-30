@@ -68,7 +68,7 @@ for (const [n, i] of itens.entries()) {
   else if (!ehTexto(i.frase) || !ehData(i.data)) erro(`"${i.situacao}" precisa da frase do dono ("frase") e do dia ("data", AAAA-MM-DD)`);
   if (i.novo && (!ehData(i.novo.data) || !ehTexto(i.novo.mudou))) erro('"novo" precisa de "data" e "mudou"');
   if (!ehTexto(i.endereco)) erro('sem "endereco"'); else if (!enderecoExiste(i.endereco)) erro(`endereço que não existe: ${i.endereco}`);
-  if (i.tipo === 'unidade' && i.id !== new URLSearchParams(i.endereco.split('?')[1]).get('u')) erro('o "id" da unidade é o do endereço');
+  if (i.tipo === 'unidade' && i.id !== new URLSearchParams(String(i.endereco).split('?')[1]).get('u')) erro('o "id" da unidade é o do endereço');
   if (i.tipo === 'parte' && (!partes.has(i.id) || !i.endereco.endsWith(`?u=${i.id.replace('/', '&parte=')}`))) erro('o "id" da parte é "unidade/parte", como no endereço');
   if (i.tipo === 'cena' && i.endereco !== `#${i.id}`) erro('o endereço da cena é "#" e o "id"');
   if (['unidade', 'tela', 'imagem', 'desenho'].includes(i.tipo) && !ehTexto(i.grupo)) erro('sem "grupo"');

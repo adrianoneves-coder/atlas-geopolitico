@@ -158,7 +158,7 @@ details.bloco.antigo > summary { background: transparent; box-shadow: inset 0 0 
 .barra :focus-visible { outline-color: var(--papel); box-shadow: none; }
 
 @media (min-width: 700px) {
-  .resumo { grid-template-columns: repeat(4, 1fr); }
+  .resumo { grid-template-columns: repeat(3, 1fr); }
   .grade:not(.imagens) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grade.imagens { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
   .imagens .cartao:has(.avaliar:not([hidden])), .imagens .cartao.desenho { grid-column: span 2; }

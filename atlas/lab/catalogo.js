@@ -43,6 +43,7 @@
     aposentado: { nome: 'Aposentado', sinal: '✕', o_que: 'não vai mais ser usado, mas ainda abre' },
   };
   const ORDEM = Object.keys(SITUACOES);
+  const JA_COPIOU = 'Você já copiou este retorno.';
   const MARCAS = { aprovo: 'Aprovo', 'nao-serve': 'Não serve', 'ver-depois': 'Ver depois' };
 
   const el = (tag, classe, conteudo) => {
@@ -144,6 +145,7 @@
           await navigator.clipboard.writeText(texto);
           for (const m of Object.values(marcas)) m.copiado = true;
           gravar();
+          for (const f of document.querySelectorAll('.avaliar .feito')) if (f.textContent) f.textContent = JA_COPIOU;
           conta.textContent = 'Copiado. Agora é só colar no chat.';
         } catch {
           area.value = texto;
@@ -218,7 +220,7 @@
       const marca = escolhida(), tem = !!marcas[item.id];
       tirar.hidden = !tem;
       abrir.textContent = marca ? `Marcado: ${MARCAS[marca]}` : tem ? 'Com nota sua' : 'Avaliar';
-      feito.textContent = tem ? (guarda ? 'Guardado neste aparelho. Falta copiar o retorno.' : 'Marcado. Falta copiar o retorno.') : '';
+      feito.textContent = tem && marcas[item.id].copiado ? JA_COPIOU : tem ? (guarda ? 'Guardado neste aparelho. Falta copiar o retorno.' : 'Marcado. Falta copiar o retorno.') : '';
     };
     const mudou = () => { marcar(item, escolhida(), nota.value); dizer(); };
     radios.forEach(r => r.addEventListener('change', mudou));
@@ -231,7 +233,6 @@
     });
     abrir.addEventListener('click', () => mostrar(form.hidden));
     dizer();
-    if (m && m.copiado) feito.textContent = 'Você já copiou este retorno.';
     mostrar(!!aberto);
     return { abrir, form };
   }
@@ -514,8 +515,10 @@
     const novos = itens.filter(i => i.novo && !['aprovo', 'nao-serve'].includes(marcaDe(i))).length;
     for (const [classe, href, n, nome, oque] of [
       ['novo', '#avaliar', novos, 'Novo', 'espera você'],
+      ['', '#em-avaliacao', quantos('em avaliação'), 'Em avaliação', 'você já comentou'],
       ['', '#aprovado', quantos('aprovado'), 'Aprovado', 'está valendo'],
       ['', '#refazer', quantos('refazer'), 'Refazer', 'você não gostou'],
+      ['', '#sem-avaliacao', quantos('sem avaliação'), 'Sem avaliação', 'você não falou'],
       ['', '#aposentado', quantos('aposentado'), 'Aposentado', 'não usar mais'],
     ]) {
       const li = el('li'), a = link(href, null, classe), t = el('div');
@@ -666,18 +669,21 @@
   }
 
   /* ============================================================ endereço */
+  const SITUACAO_DO_ENDERECO = { aprovado: 'aprovado', refazer: 'refazer', aposentado: 'aposentado', 'em-avaliacao': 'em avaliação', 'sem-avaliacao': 'sem avaliação' };
   let pedido = 0;
   async function abrirVista(foco) {
-    const alvo = decodeURIComponent(location.hash.slice(1)), minha = ++pedido;
+    let alvo = '';
+    try { alvo = decodeURIComponent(location.hash.slice(1)); } catch { /* endereço malformado: abre no começo */ }
+    const minha = ++pedido;
     const cena = alvo.startsWith('cena/') && porId.has(alvo) ? alvo : null;
-    const situacao = ['aprovado', 'refazer', 'aposentado'].includes(alvo) ? alvo : null;
+    const situacao = SITUACAO_DO_ENDERECO[alvo] || null;
     const aba = cena ? 'animacoes' : situacao || (AREAS.some(a => a.id === alvo) ? alvo : 'avaliar');
     for (const a of document.querySelectorAll('.abas a')) {
       if (a.dataset.aba === aba) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
     aoMudar = null;
-    // as galerias (e a situação, que pode ter cena) precisam das unidades e dos módulos do tocador
-    if (aba === 'animacoes' || aba === 'imagens' || situacao) {
+    // as galerias (e a situação ou a novidade, quando há cena ou imagem) precisam das unidades e dos módulos do tocador
+    if (aba === 'animacoes' || aba === 'imagens' || situacao || (aba === 'avaliar' && itens.some(i => i.novo && ['cena', 'imagem'].includes(i.tipo)))) {
       if (!indice) vista.replaceChildren(el('p', 'aviso', 'Carregando…'));
       try { await carregarUnidades(); }
       catch (e) {
@@ -724,7 +730,16 @@
     await abrirVista(false);
     addEventListener('hashchange', () => abrirVista(true));
     // página que volta guardada pelo "voltar" do navegador, e marcação feita noutra aba
-    const reler = () => { lerMarcas(); desenharBarra(); abrirVista(false); };
+    // (as seções que estavam abertas e a rolagem ficam como estavam)
+    const nomeDaSecao = d => d.querySelector('summary').textContent;
+    const reler = async () => {
+      const abertas = new Set([...vista.querySelectorAll('details[open]')].map(nomeDaSecao)), y = scrollY;
+      lerMarcas();
+      desenharBarra();
+      await abrirVista(false);
+      for (const d of vista.querySelectorAll('details')) if (abertas.has(nomeDaSecao(d))) d.abrirJa();
+      scrollTo(0, y);
+    };
     addEventListener('pageshow', ev => { if (ev.persisted) reler(); });
     addEventListener('storage', ev => { if (ev.key === null || ev.key === CHAVE) reler(); });
   })();
