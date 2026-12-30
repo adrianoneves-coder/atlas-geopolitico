@@ -1,10 +1,35 @@
 {
-  "id": "petroleo",
-  "titulo": "Petróleo",
-  "unidades": [
-    { "id": "petroleo-u1-fable", "titulo": "Petróleo bruto e derivado", "pronta": true },
-    { "id": "petroleo-u2-fable", "titulo": "Sobra e falta", "pronta": true },
-    { "id": "petroleo-u3-fable", "titulo": "Quem tem e quem precisa", "pronta": true },
-    { "id": "ormuz-brasil", "titulo": "O estreito de Ormuz", "pronta": false }
+  "jornadas": [
+    {
+      "id": "dinheiro",
+      "titulo": "Dinheiro",
+      "do": "do dinheiro",
+      "icone": "moeda",
+      "unidades": [
+        { "id": "dinheiro-u1", "titulo": "O que é dinheiro?", "icone": "moeda", "pronta": true,
+          "fim": { "titulo": "Você sabe o que é dinheiro!", "resposta": "Porque todo mundo aceita e confia nele." } },
+        { "id": "dinheiro-u2", "titulo": "Quem decide o preço?", "icone": "etiqueta", "pronta": false },
+        { "id": "dinheiro-u3", "titulo": "Por que tudo sobe?", "icone": "barras", "pronta": false },
+        { "id": "dinheiro-u4", "titulo": "De onde vem o dinheiro do banco?", "icone": "banco", "pronta": false },
+        { "id": "dinheiro-u5", "titulo": "O que é a bolsa?", "icone": "barco", "pronta": false },
+        { "id": "dinheiro-u6", "titulo": "Como o mundo quebra?", "icone": "queda", "pronta": false },
+        { "id": "dinheiro-u7", "titulo": "Por que o dólar manda?", "icone": "dolar", "pronta": false }
+      ]
+    },
+    {
+      "id": "petroleo",
+      "titulo": "Petróleo",
+      "do": "do petróleo",
+      "icone": "barril",
+      "unidades": [
+        { "id": "petroleo-u1-fable", "titulo": "Petróleo bruto e derivado", "icone": "barril", "pronta": true,
+          "fim": { "resposta": "Não. No tanque vai um derivado, feito de petróleo bruto na refinaria." } },
+        { "id": "petroleo-u2-fable", "titulo": "Sobra e falta", "icone": "barril", "pronta": true,
+          "fim": { "resposta": "Porque quem usa e quem produz demora a mudar. Basta sobrar ou faltar um pouco." } },
+        { "id": "petroleo-u3-fable", "titulo": "Quem tem e quem precisa", "icone": "barril", "pronta": true,
+          "fim": { "resposta": "Porque ele está em poucos países, e muitos dos que mais usam ficam longe." } },
+        { "id": "ormuz-brasil", "titulo": "O estreito de Ormuz", "icone": "barril", "pronta": false }
+      ]
+    }
   ]
 }

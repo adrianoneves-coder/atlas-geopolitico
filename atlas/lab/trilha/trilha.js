@@ -1,42 +1,62 @@
 /*
- * Laboratório · Trilha: a tela inicial do jogo.
+ * Laboratório · Aplicativo: as telas do jogo fora da lição (Entrada, Aprender, Progresso e o fim da unidade).
  *
- * Lê trilha.json (a ordem das unidades), o arquivo de cada unidade pronta (../unidade/unidades/<id>.json) e o progresso
- * do aparelho (progresso.js), e mostra o caminho de cima para baixo. As paradas de cada unidade vêm de
- * LabNucleo.partesDaTrilha, a mesma regra que o tocador usa para saber qual é a próxima. Cada parada abre o tocador com
- * &de=trilha no endereço, que faz o tocador voltar para cá. Formato e regras em LEIAME.md.
+ * Lê trilha.json (as jornadas e a ordem das unidades), o arquivo de cada unidade pronta (../unidade/unidades/<id>.json)
+ * e o progresso do aparelho (progresso.js). As contas são de regras.js; os ícones e o globo, de desenho.js; os
+ * personagens, de ../unidade/turma.js. A tela aberta fica no endereço (#aprender/dinheiro, #progresso/petroleo): o
+ * "voltar" do navegador funciona, e a lição volta para a jornada de onde saiu. Formato e regras em LEIAME.md.
  *
- * O modo de revisão (../unidade/revisao.js) põe o botão "Anotar" no topo e o bloco dele no fim da página.
- *
- * O traço do caminho e os botões redondos são canvas: o Samsung Internet com tema escuro repinta SVG.
- * No pé, a Bia (../unidade/turma.js) está em pé na frente do globo, em cima do botão "Continuar"; em tela baixa ela vai para
- * o cabeçalho. O globo também é canvas, com o contorno de atlas/vendor/; sem o contorno, fica só a bola roxa.
- *
- * Visual claro: fundo lilás; a parada da vez é um círculo laranja com anel branco; a parada feita, verde com a marca;
- * a que ainda não foi feita, lilás escuro com o número dela em tinta. As cores vêm de trilha.css e de unidade.css.
+ * Cada parte abre o tocador com &de=trilha. Ao terminar, ele deixa um recado (sessionStorage) e volta para cá: a tela
+ * Aprender mostra a parte feita e a seguinte em destaque ou, se a unidade acabou, abre o fim da unidade.
  */
 (function () {
   'use strict';
 
   const N = window.LabNucleo, P = window.LabProgresso, R = window.LabRevisao, T = window.LabTurma;
+  const G = window.LabTrilhaRegras, D = window.LabDesenho;
+  const CHAVE = 'atlas-lab-app', VOLTA = 'atlas-lab-volta';
   const $ = id => document.getElementById(id);
   // a versão vem do endereço deste script: os JSON levam a mesma, para o celular não segurar conteúdo velho
   const V = new URL(document.currentScript.src).searchParams.get('v') || '';
   const comVersao = u => (V ? `${u}?v=${encodeURIComponent(V)}` : u);
-  const DESVIO = [0, 34, 52, 34];   // quanto cada parada se afasta da esquerda (px): o caminho serpenteia
 
-  const el = (tag, classe, texto) => {
+  const el = (tag, classe, ...filhos) => {
     const e = document.createElement(tag);
     if (classe) e.className = classe;
-    if (texto != null) e.textContent = texto;
+    e.append(...filhos.filter(f => f != null && f !== false));
     return e;
   };
-  const botao = (classe, texto) => { const b = el('button', classe, texto); b.type = 'button'; return b; };
+  const botao = (classe, ...filhos) => { const b = el('button', classe, ...filhos); b.type = 'button'; return b; };
+  const link = (classe, href, ...filhos) => { const a = el('a', classe, ...filhos); a.href = href; return a; };
+  const soLeitor = t => el('span', 'so-leitor', t);
   const estilo = getComputedStyle(document.documentElement);
   const cor = nome => estilo.getPropertyValue(nome).trim();
+  const TINTA = cor('--tinta'), PAPEL = cor('--papel'), APOIO = cor('--apoio');
 
-  let trilha = null;
-  let unidades = [];        // { id, titulo, situacao: 'pronta' | 'em-breve' | 'falhou', pergunta, partes }
+  let jornadas = [];       // o trilha.json, com as unidades já carregadas
+  let onde = null;         // a tela aberta: { tela, jornada, unidade }
+  const topo = $('topo'), painel = $('painel');
+
+  /* ============================================================ o que o aplicativo guarda (fora o progresso) */
+  // { versao: 1, entrou: true, jornada: "dinheiro" }: se a entrada já passou e a última jornada aberta
+  function lerGuardado() {
+    try {
+      const d = JSON.parse(window.localStorage.getItem(CHAVE));
+      if (d && d.versao === 1) return { entrou: d.entrou === true, jornada: typeof d.jornada === 'string' ? d.jornada : '' };
+    } catch { /* sem armazenamento, ou estragado: vale como primeira visita */ }
+    return { entrou: false, jornada: '' };
+  }
+  function guardar(mudanca) {
+    try { window.localStorage.setItem(CHAVE, JSON.stringify({ versao: 1, ...lerGuardado(), ...mudanca })); } catch { /* segue sem guardar */ }
+  }
+  // o recado do tocador, lido uma vez só: { unidade, parte, nova }
+  function lerVolta() {
+    try {
+      const d = JSON.parse(window.sessionStorage.getItem(VOLTA));
+      window.sessionStorage.removeItem(VOLTA);
+      return d && typeof d.unidade === 'string' ? d : null;
+    } catch { return null; }
+  }
 
   /* ============================================================ carga */
   async function pedir(u) {
@@ -45,11 +65,11 @@
     return r.json();
   }
   async function carregarUnidade(item) {
-    const base = { id: item.id, titulo: item.titulo, situacao: 'em-breve', pergunta: '', partes: [] };
+    const base = { ...item, situacao: 'em-breve', pergunta: '', partes: [] };
     if (item.pronta !== true) return base;
     try {
       const u = await pedir(`../unidade/unidades/${item.id}.json`);
-      const partes = N.partesDaTrilha(u);
+      const partes = N.partesDaTrilha(u).map(p => ({ id: p.id, tipo: p.tipo, titulo: p.titulo, vale: p.telas.filter(N.valePonto).length }));
       if (!partes.length) return base;
       return { ...base, situacao: 'pronta', pergunta: u.unidade && typeof u.unidade.pergunta === 'string' ? u.unidade.pergunta : '', partes };
     } catch (e) {
@@ -59,23 +79,22 @@
   }
   async function iniciar() {
     try {
-      trilha = await pedir('trilha.json');
-      const itens = trilha.unidades.filter(u => u && /^[a-z0-9-]+$/.test(u.id));
-      unidades = await Promise.all(itens.map(carregarUnidade));
+      const d = await pedir('trilha.json');
+      jornadas = await Promise.all(d.jornadas.map(async j => ({ ...j, unidades: await Promise.all(j.unidades.filter(u => u && /^[a-z0-9-]+$/.test(u.id)).map(carregarUnidade)) })));
     } catch {
-      $('conteudo').replaceChildren(el('h1', 'titulo-erro', 'Não deu para abrir a trilha'), el('p', null, 'Confira a internet e tente de novo.'), tentarDeNovo());
-      $('painel').removeAttribute('aria-busy');
+      painel.replaceChildren(el('div', 'aviso-tela', el('h1', 'titulo-erro', 'Não deu para abrir'), el('p', null, 'Confira a internet e tente de novo.'), tentarDeNovo()));
+      painel.removeAttribute('aria-busy');
       return;
     }
-    prepararRecomecar();
-    desenhar();
-    if (R) R.contexto({ lugar: 'trilha' });
-    irParaAtual();
+    prepararFolhas();
+    chegar();
     buscarPaises();
-    // de volta pelo "voltar" do navegador, a página pode vir guardada como estava: o progresso é lido de novo
-    addEventListener('pageshow', ev => { if (ev.persisted) { desenhar(); irParaAtual(); } });
+    addEventListener('hashchange', () => { abrir(); focarTitulo(); });
+    // de volta da lição, a página pode vir guardada como estava: o recado e o progresso são lidos de novo
+    addEventListener('pageshow', ev => { if (ev.persisted) chegar(); });
     // e progresso que mudou noutra aba
     addEventListener('storage', ev => { if (ev.key === null || ev.key === P.CHAVE) desenhar(); });
+    addEventListener('resize', pintarGlobos);
   }
   function tentarDeNovo() {
     const b = botao('secundario tentar', 'Tentar de novo');
@@ -83,272 +102,286 @@
     return b;
   }
 
-  /* ============================================================ estado das paradas */
-  // a cena conta por qualquer abertura: quem jogou a B pelo endereço direto já fez a cena que a trilha mostra
-  function resultadoDe(progresso, p) {
-    const ids = p.tipo === 'cena' ? [p.id, ...Object.keys(progresso).filter(id => /^cena(-|$)/.test(id))] : [p.id];
-    const id = ids.find(x => Object.prototype.hasOwnProperty.call(progresso, x));
-    return id ? progresso[id] : null;
+  /* ============================================================ rotas */
+  const contaDe = j => G.calcular(j.unidades, P.ler, P.disponivel);
+  const trocarEndereco = (tela, alvo) => history.replaceState(null, '', G.endereco(tela, alvo));
+  // a chegada de fora: com o recado do tocador, decide entre o fim da unidade e a parte seguinte
+  function chegar() {
+    for (const d of document.querySelectorAll('dialog[open]')) d.close();
+    const volta = lerVolta(), achado = volta && G.achar(jornadas, volta.unidade);
+    if (achado && achado.unidade) {
+      const bloco = contaDe(achado.jornada).blocos.find(b => b.u.id === volta.unidade);
+      if (G.mostrarFim(bloco, volta)) trocarEndereco('fim', volta.unidade); else trocarEndereco('aprender', achado.jornada.id);
+    }
+    abrir();
   }
-  // Fila única com todas as partes: a primeira começa liberada e cada feita libera a seguinte, também de uma unidade
-  // para outra. "atual" é a primeira liberada por fazer (a do botão "Continuar"). Sem armazenamento, tudo liberado.
-  function calcular() {
-    let anteriorFeita = true, atual = null, feitas = 0, total = 0;
-    const blocos = unidades.map(u => {
-      const progresso = P.ler(u.id);
-      const paradas = u.partes.map(p => {
-        const r = resultadoDe(progresso, p);
-        const parada = { unidade: u, parte: p, resultado: r, estado: r ? 'feita' : anteriorFeita || !P.disponivel ? 'liberada' : 'fechada', atual: false };
-        if (parada.estado === 'liberada' && !atual) { atual = parada; parada.atual = true; }
-        anteriorFeita = !!r;
-        total++;
-        if (r) feitas++;
-        return parada;
-      });
-      // sem o arquivo da unidade não dá para saber se ela foi terminada: a seguinte espera
-      if (u.situacao === 'falhou') anteriorFeita = false;
-      return { u, paradas };
+  function abrir() {
+    onde = G.rota(location.hash, lerGuardado(), jornadas);
+    // endereço do fim de uma unidade que ainda não foi terminada: a trilha
+    if (onde.tela === 'fim' && !G.completo(contaDe(onde.jornada).blocos.find(b => b.u === onde.unidade))) {
+      trocarEndereco('aprender', onde.jornada.id);
+      onde = { tela: 'aprender', jornada: onde.jornada, unidade: null };
+    }
+    if (onde.tela !== 'entrada') guardar({ entrou: true, jornada: onde.jornada.id });
+    desenhar();
+    painel.scrollTop = 0;
+    if (R) R.contexto({ lugar: { aprender: 'trilha', fim: 'fim-da-unidade' }[onde.tela] || onde.tela, unidade: onde.unidade ? onde.unidade.id : '' });
+  }
+  function irPara(tela, alvo) {
+    trocarEndereco(tela, alvo);
+    abrir();
+    focarTitulo();
+  }
+  function focarTitulo() {
+    const h = painel.querySelector('h1');
+    if (h) h.focus({ preventScroll: true });
+  }
+  // o endereço de uma parte no tocador. A saída fica marcada na tela Aprender: é para lá que a lição volta, mesmo
+  // aberta pelo Progresso ou pelo fim da unidade
+  function linkDaParte(classe, p, ...filhos) {
+    const a = link(classe, `../unidade/?${new URLSearchParams({ u: p.unidade.id, parte: p.parte.id, de: 'trilha' })}`, ...filhos);
+    a.addEventListener('click', ev => {
+      if (ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+      trocarEndereco('aprender', p.unidade.id);
     });
-    return { blocos, atual, feitas, total };
+    return a;
   }
-  const endereco = p => `../unidade/?${new URLSearchParams({ u: p.unidade.id, parte: p.parte.id, de: 'trilha' })}`;
 
   /* ============================================================ tela */
   function desenhar() {
-    const { blocos, atual, feitas, total } = calcular();
-    const c = $('conteudo');
+    const conta = contaDe(onde.jornada);
     // redesenhar troca os elementos: o foco do teclado volta para o mesmo controle
-    const focado = $('painel').contains(document.activeElement) ? document.activeElement : null;
-    const noContinuar = !!focado && focado.classList.contains('continuar');
-    const alvoFocado = focado ? focado.getAttribute('href') : null;
-    c.replaceChildren(cabecalho(atual, feitas, total));
-    let passo = 0;
-    blocos.forEach(({ u, paradas }, i) => {
-      const s = el('section', `unidade ${u.situacao}`);
-      s.setAttribute('aria-labelledby', `unidade-${i + 1}`);
-      const cab = el('div', 'unidade-cabeca');
-      const linha = el('p', 'unidade-linha');
-      linha.append(el('span', null, `Unidade ${i + 1}`));
-      const n = paradas.filter(p => p.estado === 'feita').length;
-      if (u.situacao === 'em-breve') linha.append(el('span', 'unidade-selo', 'Em breve'));
-      else if (paradas.length) linha.append(el('span', n === paradas.length ? 'unidade-conta completa' : 'unidade-conta', `${n} de ${paradas.length} feitas`));
-      const h = el('h2', 'unidade-titulo', u.titulo);
-      h.id = `unidade-${i + 1}`;
-      cab.append(linha, h);
-      if (u.pergunta) cab.append(el('p', 'unidade-pergunta', u.pergunta));
-      if (u.situacao === 'falhou') cab.append(el('p', 'unidade-pergunta', 'Não consegui carregar esta unidade. Confira a internet.'), tentarDeNovo());
-      s.append(cab);
-      if (paradas.length) {
-        const caminho = el('div', 'caminho');
-        const traco = el('canvas', 'traco');
-        traco.setAttribute('aria-hidden', 'true');
-        const ol = el('ol', 'paradas');
-        paradas.forEach((p, k) => ol.append(desenharParada(p, DESVIO[passo++ % DESVIO.length], feitas > 0, k + 1)));
-        caminho.append(traco, ol);
-        s.append(caminho);
-      }
-      c.append(s);
-    });
-    if (!P.disponivel) c.append(el('p', 'aviso', 'Este navegador não deixa guardar o progresso. Todas as partes estão abertas.'));
-    if (feitas) {
-      const b = botao('recomecar', 'Recomeçar do zero');
-      b.addEventListener('click', () => $('recomecar').showModal());
-      c.append(b);
-    }
-    if (R) c.append(R.blocoDaTrilha());
-
-    const base = $('base');
-    base.replaceChildren(cenaDaBia(atual, feitas, total));
-    base.hidden = false;
-    base.classList.toggle('sem-botao', !atual);
-    if (atual) {
-      const rodape = el('div', 'rodape');
-      const a = el('a', 'primario continuar');
-      a.href = endereco(atual);
-      a.append(el('span', null, 'Continuar'), el('span', 'so-leitor', ': '), el('span', 'continuar-nome', atual.parte.titulo));
-      rodape.append(a);
-      base.append(rodape);
-    }
-    $('painel').removeAttribute('aria-busy');
-    tracarTudo();
-    pintarGlobo();
-    if (focado) {
-      // o bloco do modo de revisão é sempre o mesmo elemento: quem estava nele continua lá
-      const de = focado.isConnected ? focado : noContinuar ? document.querySelector('.continuar') : [...document.querySelectorAll('a.parada-alvo')].find(a => a.getAttribute('href') === alvoFocado);
+    const focado = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+    const chave = focado && focado.dataset.foco;
+    document.body.dataset.tela = onde.tela;
+    document.body.dataset.momento = { entrada: 'mapa', aprender: 'trilha', progresso: 'fim', fim: 'fim' }[onde.tela];
+    document.title = { entrada: 'Atlas', aprender: `${onde.jornada.titulo} · Atlas`, progresso: 'Progresso · Atlas', fim: 'Unidade completa · Atlas' }[onde.tela];
+    $('topo-itens').replaceChildren();
+    painel.replaceChildren(...TELAS[onde.tela](conta));
+    painel.querySelectorAll('h1').forEach(h => { h.tabIndex = -1; });
+    painel.removeAttribute('aria-busy');
+    desenharBarra();
+    pintarGlobos();
+    if (focado && !focado.isConnected && chave) {
+      const de = [...document.querySelectorAll('[data-foco]')].find(e => e.dataset.foco === chave);
       if (de) de.focus({ preventScroll: true });
     }
   }
+  const comFoco = (e, chave) => { e.dataset.foco = chave; return e; };
 
-  function cabecalho(atual, feitas, total) {
-    const d = el('div', 'trilha-cabeca');
-    const { bia, balao } = falaDaBia(atual, feitas, total);
-    const txt = el('div', 'trilha-texto');
-    txt.append(el('p', 'rotulo', 'Trilha'), el('h1', 'trilha-titulo', trilha.titulo), balao);
-    if (bia) d.append(bia);
-    d.append(txt);
+  function desenharBarra() {
+    const b = $('barra'), j = onde.jornada.id;
+    b.hidden = onde.tela === 'entrada' || onde.tela === 'fim';
+    const itens = [['aprender', 'Aprender', G.endereco('aprender', j)], ['progresso', 'Progresso', G.endereco('progresso', j)], ['globo', 'Globo', '../../']];
+    const marca = el('p', 'barra-marca', 'Atlas');
+    marca.setAttribute('aria-hidden', 'true');
+    b.replaceChildren(marca, ...itens.map(([id, nome, href]) => {
+      const atual = id === onde.tela;
+      const a = comFoco(link(`barra-item${atual ? ' atual' : ''}`, href, el('span', 'barra-icone', D.icone(id, 24, atual ? PAPEL : TINTA)), el('span', 'barra-nome', nome)), `barra-${id}`);
+      if (atual) a.setAttribute('aria-current', 'page');
+      return a;
+    }));
+  }
+
+  /* ------------------------------------------------------------ personagens e globo */
+  function boneco(quem, pose, classe) { return T ? T.boneco(quem, { pose, classe }) : null; }
+  // a turma toda; onde fica cada um é do CSS (.turma)
+  function turma(pose, classe) {
+    const d = el('div', `turma${classe ? ` ${classe}` : ''}`, ...['tuca', 'uni', 'bia', 'cara', 'piter'].map(q => boneco(q, pose, q)));
+    d.setAttribute('aria-hidden', 'true');
     return d;
   }
-  // A Bia e o que ela diz. São dois lugares, e só um aparece de cada vez (trilha.css, pela altura da tela): na frente
-  // do globo, em cima do botão, ou, em tela baixa, no cabeçalho
-  function falaDaBia(atual, feitas, total) {
-    const faltou = unidades.some(u => u.situacao === 'falhou');
-    const acabou = total > 0 && feitas === total && !faltou;
-    const fala = acabou ? 'Você terminou tudo o que já está no ar!' : faltou && !atual ? 'Uma unidade não carregou.' : feitas ? 'Boa! Vamos para a próxima?' : 'Oi! Eu sou a Bia. Bora?';
-    const balao = el('p', 'balao trilha-fala');
-    balao.append(el('span', 'so-leitor', 'Bia: '), fala);
-    return { bia: T ? T.boneco('bia', { pose: acabou ? 'comemora' : 'neutro' }) : null, balao };
-  }
-  function cenaDaBia(atual, feitas, total) {
-    const d = el('div', 'trilha-cena');
-    const globo = el('canvas', 'trilha-globo');
-    globo.setAttribute('aria-hidden', 'true');
-    const { bia, balao } = falaDaBia(atual, feitas, total);
-    d.append(globo);
-    if (bia) d.append(bia);
-    d.append(balao);
-    return d;
-  }
-
-  function desenharParada(p, desvio, jaComecou, numero) {
-    const li = el('li', `parada ${p.estado}${p.atual ? ' atual' : ''}`);
-    li.style.setProperty('--desvio', `${desvio}px`);
-    const aberta = p.estado !== 'fechada';
-    const alvo = el(aberta ? 'a' : 'div', 'parada-alvo');
-    if (aberta) alvo.href = endereco(p);
-    if (p.atual) alvo.setAttribute('aria-current', 'step');
-    const no = el('span', 'no');
-    no.setAttribute('aria-hidden', 'true');
-    no.append(desenharNo(p, numero));
-    const txt = el('span', 'parada-texto');
-    txt.append(el('span', 'parada-sub', p.parte.subtitulo), el('span', 'so-leitor', '. '), el('span', 'parada-titulo', p.parte.titulo));
-    const r = p.resultado;
-    if (r) txt.append(el('span', 'so-leitor', '. Feita. '), el('span', 'parada-placar', r.total ? `${r.acertos} de ${r.total} de primeira` : 'Feita'));
-    else if (p.atual) txt.append(el('span', 'so-leitor', '. '), el('span', 'parada-agora', jaComecou ? 'A próxima' : 'Comece aqui'));
-    else if (!aberta) txt.append(el('span', 'so-leitor', '. Fechada: termine a parte anterior.'));
-    alvo.append(no, txt);
-    li.append(alvo);
-    return li;
-  }
-
-  /* ============================================================ desenho (canvas) */
-  const NO = 88;   // lado do canvas do botão redondo, em px de tela: um círculo de 72 px e a folga do anel da parada da vez
-  const densidade = () => Math.min(3, Math.max(1, window.devicePixelRatio || 1));
-  function preparar(cv, w, h) {
-    const d = densidade();
-    cv.width = Math.round(w * d); cv.height = Math.round(h * d);
-    const g = cv.getContext('2d');
-    g.scale(d, d);
-    return g;
-  }
-  // Três desenhos, que não dependem só da cor: a parada da vez é laranja, com anel branco e o triângulo de tocar; a
-  // feita é verde, com a marca; a que ainda não foi feita (aberta ou fechada) é lilás escuro, com o número em tinta
-  function desenharNo(p, numero) {
-    const cv = el('canvas');
-    const g = preparar(cv, NO, NO);
-    const feita = p.estado === 'feita';
-    const r = 36, cx = NO / 2, cy = NO / 2;
-    const disco = (raio, c) => { g.beginPath(); g.arc(cx, cy, raio, 0, 2 * Math.PI); g.fillStyle = c; g.fill(); };
-    if (p.atual) disco(r + 7, cor('--papel'));
-    disco(r, p.atual ? cor('--cena') : feita ? cor('--ui-certo') : cor('--trilha-espera'));
-    g.strokeStyle = cor('--papel'); g.fillStyle = cor('--papel');
-    g.lineCap = 'round'; g.lineJoin = 'round';
-    g.beginPath();
-    if (p.atual) {          // tocar
-      g.lineWidth = 4;
-      g.moveTo(cx - 8, cy - 13); g.lineTo(cx + 14, cy); g.lineTo(cx - 8, cy + 13); g.closePath(); g.fill(); g.stroke();
-    } else if (feita) {     // marca de feito
-      g.lineWidth = 6;
-      g.moveTo(cx - 14, cy + 1); g.lineTo(cx - 4, cy + 11); g.lineTo(cx + 15, cy - 10); g.stroke();
-    } else {                // o número da parada
-      g.fillStyle = cor('--tinta');
-      g.font = '900 30px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-      g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(String(numero), cx, cy + 2);
-    }
+  const balao = texto => el('p', 'balao', soLeitor('Bia: '), texto);
+  function globo(qual) {
+    const cv = el('canvas', 'globo');
+    cv.setAttribute('aria-hidden', 'true');
+    cv.dataset.globo = qual;
     return cv;
   }
-  // o traço pontilhado entre as paradas de uma unidade: verde até onde a pessoa chegou, branco daí em diante
-  function tracar(caminho) {
-    const cv = caminho.querySelector('.traco');
-    const q = caminho.getBoundingClientRect();
-    if (!q.width || !q.height) return;
-    const g = preparar(cv, q.width, q.height);
-    const lis = [...caminho.querySelectorAll('.parada')];
-    const pontos = lis.map(li => { const r = li.querySelector('.no').getBoundingClientRect(); return { x: r.left - q.left + NO / 2, y: r.top - q.top + NO / 2 }; });
-    g.lineWidth = 9; g.lineCap = 'round'; g.setLineDash([0.1, 17]);
-    for (let i = 1; i < pontos.length; i++) {
-      const a = pontos[i - 1], b = pontos[i], meio = (a.y + b.y) / 2;
-      g.strokeStyle = lis[i - 1].classList.contains('feita') ? cor('--ui-certo') : cor('--papel');
-      g.beginPath();
-      g.moveTo(a.x, a.y);
-      g.bezierCurveTo(a.x, meio, b.x, meio, b.x, b.y);
-      g.stroke();
-    }
-  }
-  function tracarTudo() { document.querySelectorAll('.caminho').forEach(tracar); }
-  addEventListener('resize', () => { tracarTudo(); pintarGlobo(); });
-
-  // O globo atrás da Bia: o alto de uma esfera, com o Brasil à vista. O contorno chega depois da lista e, se não
-  // chegar, fica a bola sem países (é enfeite: nada depende dele)
+  // o contorno chega depois da tela
   let paises = null;
   async function buscarPaises() {
     try {
-      const r = await fetch('../../vendor/countries-110m.json');
-      const topo = await r.json();
-      paises = window.topojson.feature(topo, topo.objects.countries).features;
-      pintarGlobo();
+      const topojson = await fetch('../../vendor/countries-110m.json').then(r => r.json());
+      paises = window.topojson.feature(topojson, topojson.objects.countries).features;
+      pintarGlobos();
     } catch { /* fica a bola */ }
   }
-  function pintarGlobo() {
-    const cv = document.querySelector('.trilha-globo');
-    const w = cv ? cv.clientWidth : 0, h = cv ? cv.clientHeight : 0;
-    if (!w || !h) return;   // em tela baixa a cena não aparece
-    const g = preparar(cv, w, h), mar = cor('--globo-mar'), terra = cor('--globo-terra'), brasil = cor('--cena');
-    const r = h * 1.17, cx = w / 2, cy = r + 6, GRAU = Math.PI / 180, LON = -52, LAT = -42 * GRAU;
-    g.beginPath(); g.arc(cx, cy, r, 0, 2 * Math.PI); g.fillStyle = mar; g.fill();
-    if (!paises) return;
-    g.strokeStyle = mar; g.lineWidth = 1; g.lineJoin = 'round';
-    for (const f of paises) {
-      if (!f.geometry) continue;
-      const poligonos = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
-      g.beginPath();
-      for (const anel of poligonos.flat()) {
-        // projeção ortográfica; ponto do lado de lá da esfera fica na borda, e anel todo do lado de lá não entra
-        let frente = false;
-        const pontos = anel.map(([lon, lat]) => {
-          const l = (lon - LON) * GRAU, a = lat * GRAU;
-          let x = Math.cos(a) * Math.sin(l), y = Math.cos(LAT) * Math.sin(a) - Math.sin(LAT) * Math.cos(a) * Math.cos(l);
-          if (Math.sin(LAT) * Math.sin(a) + Math.cos(LAT) * Math.cos(a) * Math.cos(l) > 0) frente = true;
-          else { const m = Math.hypot(x, y) || 1; x /= m; y /= m; }
-          return [cx + x * r, cy - y * r];
-        });
-        if (!frente) continue;
-        pontos.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-        g.closePath();
+  const largo = () => window.matchMedia('(min-width: 1100px)').matches;
+  function pintarGlobos() {
+    const roxo = { lon: -52, lat: -42, mar: cor('--globo-mar'), terra: cor('--globo-terra') };
+    const azul = { lon: -40, lat: -35, mar: cor('--oceano'), terra: cor('--cor-terra') };
+    for (const cv of painel.querySelectorAll('.globo')) {
+      const w = cv.clientWidth, h = cv.clientHeight, coluna = Math.min(w, 520);
+      if (cv.dataset.globo === 'aprender') {
+        const r = largo() ? 333 : coluna * 0.605;
+        D.globo(cv, { ...roxo, r, cx: largo() ? 260 : w / 2, cy: r + (largo() ? 2 : Math.min(h * 0.34, h - 90)) }, paises);
+      } else if (largo()) {
+        const k = Math.min(1, h / 800);
+        D.globo(cv, { ...azul, lon: -30, lat: -30, r: 496 * k, cx: w / 2 + 300, cy: h + 130 * k }, paises);
+      } else {
+        const r = Math.max(308, coluna * 0.82);
+        D.globo(cv, { ...azul, r, cx: w / 2, cy: h * 0.57 - 24 + r }, paises);
       }
-      g.fillStyle = f.properties.name === 'Brazil' ? brasil : terra;
-      g.fill(); g.stroke();
     }
   }
 
-  // com a trilha já andada, a parada da vez aparece no meio da tela; no começo, a tela abre no topo
-  function irParaAtual() {
-    const li = document.querySelector('.parada.atual');
-    if (li && document.querySelector('.parada.feita')) li.scrollIntoView({ block: 'center' });
+  /* ------------------------------------------------------------ entrada */
+  function telaEntrada() {
+    const b = comFoco(botao('primario comecar', 'Começar'), 'comecar');
+    b.addEventListener('click', () => irPara('aprender', onde.jornada.id));
+    return [el('section', 'entrada',
+      el('div', 'entrada-texto', el('h1', 'entrada-nome', 'Atlas'), el('p', 'entrada-frase', 'Entenda o mundo em lições curtas. Comece pelo dinheiro.'),
+        el('p', 'entrada-aviso', P.disponivel ? 'Sem conta. O progresso fica neste aparelho.' : 'Sem conta. Este navegador não deixa guardar o progresso.')),
+      el('div', 'entrada-cena', globo('entrada'), turma('neutro')), b), topo];
   }
 
-  /* ============================================================ recomeçar */
-  function prepararRecomecar() {
-    const d = $('recomecar');
+  /* ------------------------------------------------------------ aprender */
+  function telaAprender(conta) {
+    const j = onde.jornada, bloco = G.blocoEmVista(conta, onde.unidade), { u, numero, paradas } = bloco;
+    const trocar = comFoco(botao('ficha', D.icone(j.icone, 26), el('span', null, soLeitor('Jornada: '), j.titulo, soLeitor('. Trocar de jornada')), D.icone('abaixo', 24, TINTA)), 'jornada');
+    trocar.setAttribute('aria-haspopup', 'dialog');
+    trocar.addEventListener('click', () => { listarJornadas(); $('jornadas').showModal(); });
+    $('topo-itens').append(trocar);
+    if (paradas.length) $('topo-itens').append(el('p', 'ficha conta', `${bloco.feitas} de ${paradas.length}`, el('span', 'conta-nome', ' partes')));
+
+    const total = conta.blocos.length;
+    const verTodas = comFoco(botao('ver-todas', `Ver as ${total} unidades`), 'ver-todas');
+    const cabeca = el('div', 'unidade-cabeca', el('div', 'unidade-linha', el('p', null, `Unidade ${numero} de ${total}`), total > 1 && verTodas), el('h1', 'unidade-titulo', u.titulo));
+    const agora = el('section', 'agora', cabeca);
+    if (u.situacao === 'falhou') agora.append(el('p', 'aviso', 'Não consegui carregar esta unidade. Confira a internet.'), tentarDeNovo());
+    if (paradas.length) agora.append(el('ol', 'paradas', ...paradas.map((p, i) => desenharParada(p, i, bloco, conta))));
+    if (!P.disponivel) agora.append(el('p', 'aviso', 'Este navegador não deixa guardar o progresso. Todas as partes estão abertas.'));
+    const cena = el('div', 'cena', globo('aprender'), boneco('bia', G.completo(bloco) ? 'comemora' : 'neutro'), balao(G.fala(conta, bloco)), botaoDeSeguir(conta, bloco));
+    agora.append(cena);
+
+    // a lista: a unidade à vista, encolhida (no computador ela já está ao lado), e as outras
+    const encolhida = comFoco(botao('unidade encolhida', el('span', 'unidade-icone', D.icone(u.icone, 34)),
+      el('span', 'unidade-texto', el('small', null, `Unidade ${numero}`), soLeitor(': '), u.titulo), paradas.length > 0 && el('span', 'unidade-conta', `${bloco.feitas} de ${paradas.length}`)), 'encolhida');
+    const suave = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+    encolhida.addEventListener('click', () => { painel.scrollTo({ top: 0, behavior: suave() }); focarTitulo(); });
+    const antes = conta.blocos.filter(b => b.numero < numero), depois = conta.blocos.filter(b => b.numero > numero);
+    const lista = el('section', 'lista');
+    lista.setAttribute('aria-label', 'Unidades da jornada');
+    const grupo = (titulo, blocos) => { if (blocos.length) lista.append(el('h2', 'lista-titulo', titulo), el('ul', 'unidades', ...blocos.map(b => el('li', null, desenharUnidade(b, conta))))); };
+    grupo('Antes desta', antes);
+    lista.append(encolhida);
+    grupo('Depois desta', depois);
+    const pe = el('div', 'lista-pe', R && R.blocoDaTrilha(), el('p', 'versao', link('link', '../', 'Laboratório'), V && ` · versão ${V}`));
+    lista.append(pe);
+    // o topo fica preso no alto: a lista para logo abaixo dele (scroll-margin-top, em trilha.css)
+    verTodas.addEventListener('click', () => { lista.scrollIntoView({ block: 'start', behavior: suave() }); encolhida.focus({ preventScroll: true }); });
+    return [el('div', 'aprender', topo, agora, lista)];
+  }
+
+  function desenharParada(p, i, bloco, conta) {
+    const r = p.resultado;
+    const antes = i > 0 ? `Abre depois da ${i}ª parte` : `Abre depois da unidade ${bloco.numero - 1}`;
+    const estado = r ? (r.total ? `${r.acertos} de ${r.total} de primeira` : 'Feita') : p.atual ? (conta.feitas ? 'Continue aqui' : 'Comece aqui') : p.estado === 'liberada' ? 'Já pode jogar' : antes;
+    const no = el('span', 'no', r ? D.icone('feito', 26, PAPEL) : p.atual ? D.icone('tocar', 26) : String(p.numero));
+    no.setAttribute('aria-hidden', 'true');
+    const dentro = [no, el('span', 'parada-texto', p.parte.titulo, soLeitor(r ? '. Feita. ' : '. '), el('small', null, estado))];
+    const aberta = p.estado !== 'fechada';
+    const alvo = aberta ? comFoco(linkDaParte('parada-alvo', p, ...dentro), `${p.unidade.id}/${p.parte.id}`) : el('div', 'parada-alvo', ...dentro);
+    if (p.atual) alvo.setAttribute('aria-current', 'step');
+    return el('li', `parada ${p.estado}${p.atual ? ' atual' : ''}`, alvo);
+  }
+  // unidade em breve ou ainda fechada não é botão; a que já abriu troca a trilha para ela
+  function desenharUnidade(b, conta) {
+    const { u, numero } = b, abre = G.aberto(b);
+    const estado = u.situacao === 'em-breve' ? 'em breve' : u.situacao === 'falhou' ? 'não carregou' : !abre ? `abre depois da unidade ${numero - 1}` : G.completo(b) ? 'completa' : conta.atual && conta.atual.unidade === u ? 'continue aqui' : 'aberta';
+    const dentro = [el('span', 'unidade-icone', D.icone(u.icone, 32)), el('span', 'unidade-texto', el('small', null, `Unidade ${numero} · ${estado}`), soLeitor(': '), u.titulo)];
+    if (!abre) return el('div', 'unidade fechada', ...dentro, el('span', 'unidade-cadeado', D.icone('cadeado', 24, APOIO)));
+    return comFoco(link('unidade', G.endereco('aprender', u.id), ...dentro, el('span', 'unidade-conta', `${b.feitas} de ${b.paradas.length}`)), `unidade-${u.id}`);
+  }
+  function botaoDeSeguir(conta, bloco) {
+    const p = conta.atual;
+    if (p && p.unidade === bloco.u) return comFoco(linkDaParte('primario seguir', p, conta.feitas ? 'Continuar' : 'Começar', soLeitor(`: ${p.parte.titulo}`)), 'seguir');
+    if (p) return comFoco(link('primario seguir', G.endereco('aprender', p.unidade.id), `Ir para a unidade ${conta.blocos.find(b => b.u === p.unidade).numero}`), 'seguir');
+    if (bloco.u.situacao === 'falhou') return null;
+    const b = comFoco(botao('primario seguir', 'Escolher outra jornada'), 'seguir');
+    b.addEventListener('click', () => { listarJornadas(); $('jornadas').showModal(); });
+    return b;
+  }
+
+  /* ------------------------------------------------------------ progresso */
+  function telaProgresso(conta) {
+    const prontas = conta.blocos.filter(b => b.paradas.length), { acertos, total } = G.acertos(prontas);
+    // outra jornada com progresso não some: uma linha leva até ela
+    const outras = jornadas.filter(j => j !== onde.jornada).map(j => ({ j, c: contaDe(j) })).filter(x => x.c.feitas)
+      .map(({ j, c }) => comFoco(link('unidade outra', G.endereco('progresso', j.id), el('span', 'unidade-icone', D.icone(j.icone, 32)),
+        el('span', 'unidade-texto', el('small', null, 'Outra jornada'), soLeitor(': '), j.titulo), el('span', 'unidade-conta', `${c.feitas} de ${c.total}`, soLeitor(' partes feitas'))), `outra-${j.id}`));
+    if (!conta.feitas) {
+      const seguir = conta.atual ? comFoco(linkDaParte('primario', conta.atual, 'Ir para a primeira parte'), 'seguir') : link('primario', G.endereco('aprender', onde.jornada.id), 'Ir para a trilha');
+      const texto = P.disponivel ? 'Nada por aqui ainda. Faça a primeira parte e volte para ver.' : 'Este navegador não deixa guardar o progresso.';
+      return [el('div', 'progresso-tela vazio', topo, el('h1', null, 'Seu progresso'),
+        el('div', 'vazio-cena', el('span', 'morro'), el('span', 'muro'), boneco('piter', 'neutro'), el('p', 'balao', soLeitor('Piter: '), texto)), el('div', 'vazio-pe', ...outras, seguir))];
+    }
+    const partes = el('div', 'segmentos', ...prontas.flatMap(b => b.paradas).map(p => el('span', p.resultado ? 'cheio' : '')));
+    partes.setAttribute('aria-hidden', 'true');
+    const numero = (n, t) => el('p', 'numero', el('strong', null, n), ` ${t}`);
+    const cartoes = prontas.map(b => {
+      const h = el('h2', null, `Unidade ${b.numero}: ${b.u.titulo}`);
+      return el('section', 'cartao', h, el('ol', 'linhas', ...b.paradas.map(p => el('li', p.resultado ? 'feita' : '',
+        el('span', 'marca', p.resultado ? D.icone('feito', 18, PAPEL) : String(p.numero)), el('span', 'linha-nome', p.parte.titulo),
+        el('span', 'linha-placar', p.resultado ? (p.resultado.total ? `${p.resultado.acertos} de ${p.resultado.total}` : 'Feita') : '', soLeitor(!p.resultado ? 'ainda não feita' : p.resultado.total ? ' acertos de primeira' : ''))))));
+    });
+    const breve = conta.blocos.filter(b => b.u.situacao === 'em-breve').map(b => b.numero);
+    const recomecar = comFoco(botao('recomecar', 'Recomeçar do zero'), 'recomecar');
+    recomecar.addEventListener('click', () => {
+      $('recomecar-texto').textContent = `O progresso da jornada ${onde.jornada.do} será apagado deste aparelho. Não dá para desfazer.`;
+      $('recomecar').showModal();
+    });
+    return [el('div', 'progresso-tela', topo,
+      el('div', 'progresso-cabeca', el('h1', null, 'Seu ', el('span', null, 'progresso')), el('span', 'sol'), boneco('uni', 'comemora')),
+      el('div', 'progresso-numeros', el('div', 'cartao', numero(`${conta.feitas} de ${conta.total}`, 'partes feitas'), partes),
+        total > 0 && el('div', 'cartao destaque', numero(`${acertos} de ${total}`, 'acertos de primeira'))),
+      el('div', 'progresso-lista', ...cartoes,
+        breve.length > 0 && el('p', 'cartao breve', D.icone('cadeado', 24, APOIO), breve.length > 1 ? `Unidades ${breve[0]} a ${breve[breve.length - 1]} · em breve` : `Unidade ${breve[0]} · em breve`),
+        ...outras, el('p', 'progresso-pe', 'Guardado só neste aparelho. ', recomecar)),
+      el('div', 'progresso-festa', boneco('bia', 'comemora'), boneco('uni', 'comemora')))];
+  }
+
+  /* ------------------------------------------------------------ fim da unidade */
+  function telaFim(conta) {
+    const i = conta.blocos.findIndex(b => b.u === onde.unidade), bloco = conta.blocos[i];
+    const { u, numero } = bloco, fim = u.fim || {}, placar = G.placarDoFim(bloco), proxima = conta.blocos[i + 1];
+    const cor5 = ['#6b3fd4', '#43b0f1', '#ffffff', '#ef6a3a', '#eb539b'];
+    const confete = el('div', 'confete', ...cor5.concat(cor5.slice(0, 2)).map((c, k) => { const s = el('span'); s.style.background = c; s.style.setProperty('--giro', `${k * 37}deg`); return s; }));
+    confete.setAttribute('aria-hidden', 'true');
+    const cartao = (n, t) => el('p', 'cartao', el('strong', null, n), el('span', null, t));
+    const abre = proxima && G.aberto(proxima) ? proxima.paradas.find(p => !p.resultado) : null;
+    const voltar = comFoco(link(abre ? 'secundario' : 'primario', G.endereco('aprender', onde.jornada.id), 'Voltar para a trilha'), 'voltar');
+    voltar.addEventListener('click', ev => { ev.preventDefault(); irPara('aprender', onde.jornada.id); });
+    return [el('section', 'fim',
+      el('div', 'fim-topo', el('p', 'fim-olho', `Unidade ${numero} completa`), el('h1', null, fim.titulo || `Você terminou “${u.titulo}”!`)),
+      el('div', 'fim-cena', el('span', 'morro'), turma('comemora', 'festa')),
+      el('div', 'fim-pe', (u.pergunta || fim.resposta) && el('div', 'cartao resposta', el('p', 'resposta-pergunta', u.pergunta), fim.resposta && el('p', 'resposta-texto', fim.resposta)),
+        el('div', 'fim-placar-app', cartao(`${placar.feitas} de ${placar.partes}`, 'partes feitas'), placar.total > 0 && cartao(`${placar.acertos} de ${placar.total}`, 'de primeira')),
+        abre && linkDaParte('primario', abre, `Começar a unidade ${proxima.numero}`), voltar), confete), topo];
+  }
+  const TELAS = { entrada: telaEntrada, aprender: telaAprender, progresso: telaProgresso, fim: telaFim };
+
+  /* ============================================================ folhas */
+  function listarJornadas() {
+    $('jornadas-lista').replaceChildren(...jornadas.map(j => {
+      const atual = j === onde.jornada;
+      const b = botao(`jornada${atual ? ' atual' : ''}`, D.icone(j.icone, 58), el('span', 'jornada-texto', el('strong', null, j.titulo), soLeitor('. '), el('span', null, G.resumo(contaDe(j)))), atual && el('span', 'jornada-marca', D.icone('feito', 18, PAPEL)));
+      if (atual) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', () => { $('jornadas').close(); irPara('aprender', j.id); });
+      return b;
+    }));
+  }
+  function prepararFolhas() {
+    const js = $('jornadas'), d = $('recomecar');
+    $('jornadas-fechar').append(D.icone('fechar', 24, TINTA));
+    $('jornadas-fechar').addEventListener('click', () => js.close());
+    for (const f of [js, d]) f.addEventListener('click', ev => { if (ev.target === f) f.close(); });   // toque fora da folha
     $('recomecar-nao').addEventListener('click', () => d.close());
-    d.addEventListener('click', ev => { if (ev.target === d) d.close(); });   // toque fora da folha
     $('recomecar-sim').addEventListener('click', () => {
-      P.apagar(unidades.map(u => u.id));
+      P.apagar(onde.jornada.unidades.map(u => u.id));
       d.close();
-      desenhar();
-      $('painel').scrollTop = 0;
-      const primeira = document.querySelector('.parada.atual a');
-      if (primeira) primeira.focus({ preventScroll: true });
+      irPara('aprender', onde.jornada.id);
     });
   }
 
