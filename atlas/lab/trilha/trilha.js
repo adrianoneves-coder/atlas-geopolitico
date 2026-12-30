@@ -191,7 +191,8 @@
     d.setAttribute('aria-hidden', 'true');
     return d;
   }
-  const balao = texto => el('p', 'balao', soLeitor('Bia: '), texto);
+  // cada frase é um bloco: o balão quebra entre uma e outra, e não no meio
+  const balao = texto => el('p', 'balao', soLeitor('Bia: '), ...texto.split(/(?<=[.!?]) /).flatMap((f, i) => (i ? [' ', el('span', 'frase', f)] : [el('span', 'frase', f)])));
   function globo(qual) {
     const cv = el('canvas', 'globo');
     cv.setAttribute('aria-hidden', 'true');
@@ -215,7 +216,7 @@
       const w = cv.clientWidth, h = cv.clientHeight, coluna = Math.min(w, 520);
       if (cv.dataset.globo === 'aprender') {
         const r = largo() ? 333 : coluna * 0.605;
-        D.globo(cv, { ...roxo, r, cx: largo() ? 260 : w / 2, cy: r + (largo() ? 2 : Math.min(h * 0.34, h - 90)) }, paises);
+        D.globo(cv, { ...roxo, r, cx: largo() ? 260 : w / 2, cy: largo() ? r + Math.max(2, h - 233) : r + Math.min(h * 0.32, h - 110) }, paises);
       } else if (largo()) {
         const k = Math.min(1, h / 800);
         D.globo(cv, { ...azul, lon: -30, lat: -30, r: 496 * k, cx: w / 2 + 300, cy: h + 130 * k }, paises);
@@ -243,7 +244,7 @@
     trocar.setAttribute('aria-haspopup', 'dialog');
     trocar.addEventListener('click', () => { listarJornadas(); $('jornadas').showModal(); });
     $('topo-itens').append(trocar);
-    if (paradas.length) $('topo-itens').append(el('p', 'ficha conta', `${bloco.feitas} de ${paradas.length}`, el('span', 'conta-nome', ' partes')));
+    if (paradas.length) $('topo-itens').append(el('p', 'ficha conta', el('span', null, `${bloco.feitas} de ${paradas.length}`, el('span', 'conta-nome', ' partes'))));
 
     const total = conta.blocos.length;
     const verTodas = comFoco(botao('ver-todas', `Ver as ${total} unidades`), 'ver-todas');
@@ -289,7 +290,7 @@
   // unidade em breve ou ainda fechada não é botão; a que já abriu troca a trilha para ela
   function desenharUnidade(b, conta) {
     const { u, numero } = b, abre = G.aberto(b);
-    const estado = u.situacao === 'em-breve' ? 'em breve' : u.situacao === 'falhou' ? 'não carregou' : !abre ? `abre depois da unidade ${numero - 1}` : G.completo(b) ? 'completa' : conta.atual && conta.atual.unidade === u ? 'continue aqui' : 'aberta';
+    const estado = u.situacao === 'em-breve' ? 'em breve' : u.situacao === 'falhou' ? 'não carregou' : !abre ? `abre depois da ${numero - 1}` : G.completo(b) ? 'completa' : conta.atual && conta.atual.unidade === u ? 'continue aqui' : 'aberta';
     const dentro = [el('span', 'unidade-icone', D.icone(u.icone, 32)), el('span', 'unidade-texto', el('small', null, `Unidade ${numero} · ${estado}`), soLeitor(': '), u.titulo)];
     if (!abre) return el('div', 'unidade fechada', ...dentro, el('span', 'unidade-cadeado', D.icone('cadeado', 24, APOIO)));
     return comFoco(link('unidade', G.endereco('aprender', u.id), ...dentro, el('span', 'unidade-conta', `${b.feitas} de ${b.paradas.length}`)), `unidade-${u.id}`);
@@ -319,7 +320,7 @@
     }
     const partes = el('div', 'segmentos', ...prontas.flatMap(b => b.paradas).map(p => el('span', p.resultado ? 'cheio' : '')));
     partes.setAttribute('aria-hidden', 'true');
-    const numero = (n, t) => el('p', 'numero', el('strong', null, n), ` ${t}`);
+    const numero = (n, t) => el('p', 'numero', el('strong', null, n), ' ', el('span', null, t));
     const cartoes = prontas.map(b => {
       const h = el('h2', null, `Unidade ${b.numero}: ${b.u.titulo}`);
       return el('section', 'cartao', h, el('ol', 'linhas', ...b.paradas.map(p => el('li', p.resultado ? 'feita' : '',
@@ -353,12 +354,12 @@
     const abre = proxima && G.aberto(proxima) ? proxima.paradas.find(p => !p.resultado) : null;
     const voltar = comFoco(link(abre ? 'secundario' : 'primario', G.endereco('aprender', onde.jornada.id), 'Voltar para a trilha'), 'voltar');
     voltar.addEventListener('click', ev => { ev.preventDefault(); irPara('aprender', onde.jornada.id); });
-    return [el('section', 'fim',
-      el('div', 'fim-topo', el('p', 'fim-olho', `Unidade ${numero} completa`), el('h1', null, fim.titulo || `Você terminou “${u.titulo}”!`)),
-      el('div', 'fim-cena', el('span', 'morro'), turma('comemora', 'festa')),
+    return [el('section', `fim${abre ? ' dois-botoes' : ''}`,
+      el('div', 'fim-topo', el('p', 'fim-olho', `Unidade ${numero} completa`), el('h1', null, fim.titulo || 'Parabéns!')),
+      el('div', 'fim-cena', el('span', 'morro'), confete, turma('comemora', 'festa')),
       el('div', 'fim-pe', (u.pergunta || fim.resposta) && el('div', 'cartao resposta', el('p', 'resposta-pergunta', u.pergunta), fim.resposta && el('p', 'resposta-texto', fim.resposta)),
         el('div', 'fim-placar-app', cartao(`${placar.feitas} de ${placar.partes}`, 'partes feitas'), placar.total > 0 && cartao(`${placar.acertos} de ${placar.total}`, 'de primeira')),
-        abre && linkDaParte('primario', abre, `Começar a unidade ${proxima.numero}`), voltar), confete), topo];
+        abre && linkDaParte('primario', abre, `Começar a unidade ${proxima.numero}`), voltar)), topo];
   }
   const TELAS = { entrada: telaEntrada, aprender: telaAprender, progresso: telaProgresso, fim: telaFim };
 
