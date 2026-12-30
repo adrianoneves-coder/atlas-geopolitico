@@ -1,5 +1,5 @@
 {
-  "_nota": "Fatos que o laboratório usa e que ainda não estão nos arquivos que gerar-dados.mjs lê (C-34 e C-41). gerar-dados.mjs lê este arquivo por último. Os cinco primeiros foram levantados pelo Codex na C-49 e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Os de 2026-12-22 entraram na A-109 (unidade 1 completa), cada um com a fonte aberta no navegador: seis da C-49 (luz-drake, oleo-e-processo, projeto-refinaria, br-origem, ben-diesel-producao e ben-gasolina-producao), dois da C-43 (brasil-exporta-bruto e brasil-importa-bruto) e dois levantados na própria A-109 (querosene-pandemia-2020, no lugar de voos-pandemia, da IEA, cuja página não abriu no navegador, e refino-br-2025, da mesma página de bruto-br-2025), reconferidos na fonte pelo Codex em 2026-12-23, conforme informado pela orquestradora. O de 2026-12-23 (refinarias-ajuste-2020) entrou na A-112: a página foi aberta no navegador pela orquestradora, que passou o resumo e o trecho; quem escreveu o registro não abriu a página. Na frase de luz-drake saiu, a pedido da revisão da A-112, o ano de invenção do automóvel que a página da EIA dá. Quando um arquivo do Codex com o mesmo fato entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro. Os da A-110 (unidade 2, em 2026-12-23) ficam juntos no fim do arquivo: dez com o identificador da C-50 (brent-anual, reacao-lenta, guardar-oleo, texas-1933, preco-1986, sobra-2015, royalties-base, pagamentos-br, dolar-br e producao-br), com a frase reescrita para a folha da fonte, e 24 levantados na própria A-110 (preco-faz-o-ajuste e os que vão de brent-referencia a brent-fim-2011). O campo como_li de cada um diz se a página foi aberta na A-110 (com a ferramenta de leitura de páginas, sem navegador), se é PDF que espera a conferência da orquestradora e, nesse caso, qual é a segunda fonte em página comum. Na segunda volta, a ficha reacao-lenta trocou a EIA pelo Federal Reserve (o texto da EIA virou a ficha preco-faz-o-ajuste), a ficha reacao-1986, que dependia de PDF, saiu e deu lugar a duas-quedas-bm, e a ficha barril-negativo-2020 foi reescrita depois da releitura da página. Na terceira volta entrou brent-fim-2011 e saiu queda-2014-fmi, do blog do FMI: a página que o site entrega à leitura automática é um resumo, não o texto dos autores. As fichas da C-50 que dependem só da IEA (procura-2020, base-2019, procura-abril e folga-novembro) não entraram: a página não abriu (erro 403). Na mesma passada, a nota de origem das fichas brasil-exporta-bruto e brasil-importa-bruto saiu da observação, que o jogador lê, e foi para o como_li. Os de 2026-12-23 marcados com como_li \"ferramenta de leitura de páginas (WebFetch)\" entraram na A-111 (unidade 3): nove com o identificador da C-51 (reserva-viavel, reservas-dez, lider-producao, china-compra, eua-extracao, eua-compras, xisto-eua, sob-o-sal e br-pre-sal), com a frase reescrita e a fonte lida de novo, e os outros levantados na própria A-111. Nas observações de projeto-refinaria e de luz-drake, fatos da unidade 1, a menção ao extrato virou \"Ver também\", porque a observação aparece na folha \"Fonte\". Foram lidos sem navegador; o campo nota_interna, que o gerador não copia, diz o que ficou por conferir. Os fatos com identificador começando por \"din-\" entraram na A-124 (unidade \"dinheiro-u1\", O que é dinheiro?), todos lidos em 2026-12-27, sem navegador: páginas com a ferramenta de leitura (WebFetch) e arquivos PDF baixados e convertidos em texto; os dois da pesquisa do Banco Central de 2024 foram lidos na imagem da página, porque os números estão no desenho dos gráficos. O roteiro da unidade parte de notas de leitura do livro Crash: uma breve história da economia (Alexandre Versignassi, 2019), mas nenhum fato entra só pelo livro: cada um foi conferido numa fonte pública aberta nesta data, e o que não se confirmou ficou de fora (o campo nota_interna diz onde o livro e a fonte divergem). Na segunda rodada da A-124 (mesmo dia), as fontes de Plutarco, FMI, Banco Central Europeu e Banco da Inglaterra foram reabertas para completar os trechos, e a consulta ao Banco Central foi refeita com três casas.",
+  "_nota": "Fatos que o laboratório usa e que ainda não estão nos arquivos que gerar-dados.mjs lê (C-34 e C-41). gerar-dados.mjs lê este arquivo por último. Os cinco primeiros foram levantados pelo Codex na C-49 e conferidos de novo, com a página aberta no navegador, em 2026-12-20. Os de 2026-12-22 entraram na A-109 (unidade 1 completa), cada um com a fonte aberta no navegador: seis da C-49 (luz-drake, oleo-e-processo, projeto-refinaria, br-origem, ben-diesel-producao e ben-gasolina-producao), dois da C-43 (brasil-exporta-bruto e brasil-importa-bruto) e dois levantados na própria A-109 (querosene-pandemia-2020, no lugar de voos-pandemia, da IEA, cuja página não abriu no navegador, e refino-br-2025, da mesma página de bruto-br-2025), reconferidos na fonte pelo Codex em 2026-12-23, conforme informado pela orquestradora. O de 2026-12-23 (refinarias-ajuste-2020) entrou na A-112: a página foi aberta no navegador pela orquestradora, que passou o resumo e o trecho; quem escreveu o registro não abriu a página. Na frase de luz-drake saiu, a pedido da revisão da A-112, o ano de invenção do automóvel que a página da EIA dá. Quando um arquivo do Codex com o mesmo fato entrar em gerar-dados.mjs, tirar daqui os que se repetirem: id repetido entre os arquivos faz o gerador parar com erro. Os da A-110 (unidade 2, em 2026-12-23) ficam juntos no fim do arquivo: dez com o identificador da C-50 (brent-anual, reacao-lenta, guardar-oleo, texas-1933, preco-1986, sobra-2015, royalties-base, pagamentos-br, dolar-br e producao-br), com a frase reescrita para a folha da fonte, e 24 levantados na própria A-110 (preco-faz-o-ajuste e os que vão de brent-referencia a brent-fim-2011). O campo como_li de cada um diz se a página foi aberta na A-110 (com a ferramenta de leitura de páginas, sem navegador), se é PDF que espera a conferência da orquestradora e, nesse caso, qual é a segunda fonte em página comum. Na segunda volta, a ficha reacao-lenta trocou a EIA pelo Federal Reserve (o texto da EIA virou a ficha preco-faz-o-ajuste), a ficha reacao-1986, que dependia de PDF, saiu e deu lugar a duas-quedas-bm, e a ficha barril-negativo-2020 foi reescrita depois da releitura da página. Na terceira volta entrou brent-fim-2011 e saiu queda-2014-fmi, do blog do FMI: a página que o site entrega à leitura automática é um resumo, não o texto dos autores. As fichas da C-50 que dependem só da IEA (procura-2020, base-2019, procura-abril e folga-novembro) não entraram: a página não abriu (erro 403). Na mesma passada, a nota de origem das fichas brasil-exporta-bruto e brasil-importa-bruto saiu da observação, que o jogador lê, e foi para o como_li. Os de 2026-12-23 marcados com como_li \"ferramenta de leitura de páginas (WebFetch)\" entraram na A-111 (unidade 3): nove com o identificador da C-51 (reserva-viavel, reservas-dez, lider-producao, china-compra, eua-extracao, eua-compras, xisto-eua, sob-o-sal e br-pre-sal), com a frase reescrita e a fonte lida de novo, e os outros levantados na própria A-111. Nas observações de projeto-refinaria e de luz-drake, fatos da unidade 1, a menção ao extrato virou \"Ver também\", porque a observação aparece na folha \"Fonte\". Foram lidos sem navegador; o campo nota_interna, que o gerador não copia, diz o que ficou por conferir. Os fatos com identificador começando por \"din-\" entraram na A-124 (unidade \"dinheiro-u1\", O que é dinheiro?), todos lidos em 2026-12-27, sem navegador: páginas com a ferramenta de leitura (WebFetch) e arquivos PDF baixados e convertidos em texto; os dois da pesquisa do Banco Central de 2024 foram lidos na imagem da página, porque os números estão no desenho dos gráficos. O roteiro da unidade parte de notas de leitura do livro Crash: uma breve história da economia (Alexandre Versignassi, 2019), mas nenhum fato entra só pelo livro: cada um foi conferido numa fonte pública aberta nesta data, e o que não se confirmou ficou de fora (o campo nota_interna diz onde o livro e a fonte divergem). Na segunda rodada da A-124 (mesmo dia), as fontes de Plutarco, FMI, Banco Central Europeu e Banco da Inglaterra foram reabertas para completar os trechos, e a consulta ao Banco Central foi refeita com três casas. Os sete de 2026-12-29 (gastar o salário logo, na Alemanha de 1923, em duas fontes; o que muda nas contas no Pix, em duas; o sal, em duas; a data do real) entraram na A-132, que refez a lição 3 e a parte \"E no Brasil?\".",
   "fatos": [
     {
       "id": "barril-litros",
@@ -1802,6 +1802,118 @@
       },
       "obs": "Guia em letra grande da sala 68, a Money Gallery (galeria do dinheiro), do British Museum, de Londres, edição de 2020. O primeiro nome desse papel foi \"moedas voadoras\": era mais prático que carregar moedas pesadas de pouco valor.",
       "nota_interna": "No texto extraído do PDF, \"first\" sai como \"frst\" (ligadura da fonte); o trecho está corrigido."
+    },
+    {
+      "id": "din-dhm-1923-gastar-logo",
+      "frase": "Na hiperinflação alemã de 1923, o salário era pago muitas vezes por dia, e todo mundo tentava trocar o dinheiro por mercadorias o mais rápido possível.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1923",
+      "fonte": {
+        "nome": "Museu Histórico Alemão (DHM), LeMO: Die Inflation 1923",
+        "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/inflation-1923.html",
+        "tipo": "museu",
+        "como_li": "página lida em 2026-12-29 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "Jedermann versuchte, Bargeld schnellstmöglich in Sachwerte einzutauschen.",
+        "lido_em": "2026-12-29"
+      },
+      "obs": "Texto de Michael Kunzel para o Deutsches Historisches Museum, em Berlim, com data de 14 de setembro de 2014. Em português: todos tentavam trocar o dinheiro vivo por bens o mais rápido possível. A frase anterior da página diz que o pagamento dos salários era muitas vezes diário."
+    },
+    {
+      "id": "din-bundestag-1923-metade-a-tarde",
+      "frase": "Em 1923, parte dos trabalhadores alemães levava o salário direto para as lojas mais próximas, antes que o dinheiro perdesse, à tarde, de novo a metade do valor.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1923",
+      "fonte": {
+        "nome": "Parlamento alemão (Bundestag), Hyperinflation in Deutschland 1923",
+        "url": "https://www.bundestag.de/parlament/geschichte/100-jahre-weimar/hyperinflation-970722",
+        "tipo": "oficial",
+        "como_li": "página lida em 2026-12-29 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "bevor das Geld am Nachmittag erneut die Hälfte seines Werts verloren hatte",
+        "lido_em": "2026-12-29"
+      },
+      "obs": "Texto dos serviços científicos do Bundestag (WD 1), de 12 de outubro de 2023, na série 100 Jahre Weimar. Em português: antes que o dinheiro perdesse, à tarde, mais uma vez a metade do valor. A página fala de parte dos trabalhadores, que buscava o pagamento com carrinhos."
+    },
+    {
+      "id": "din-bcb-pix-debita-e-credita",
+      "frase": "No Pix, a conta de quem paga é debitada (o valor sai) e a conta de quem recebe é creditada (o valor entra).",
+      "valor": null,
+      "unidade": null,
+      "ano": "2020",
+      "fonte": {
+        "nome": "Banco Central, Regulamento do Pix (Voto 217/2020)",
+        "url": "https://normativos.bcb.gov.br/Votos/BCB/2020217/Voto_do_BC_217_2020.pdf",
+        "tipo": "oficial",
+        "como_li": "PDF aberto em 2026-12-29 e convertido em texto (pdftotext); o trecho é do texto extraído",
+        "trecho": "tem a sua conta transacional debitada; [...] tem a sua conta transacional creditada",
+        "lido_em": "2026-12-29"
+      },
+      "obs": "Definições de usuário pagador e de usuário recebedor (art. 3º, incisos XXI e XXII) no texto do regulamento anexo à Resolução BCB nº 1, de 12 de agosto de 2020, levado à diretoria pelo Voto 217/2020. Conta transacional é a conta de depósito, de poupança ou de pagamento."
+    },
+    {
+      "id": "din-bcb-pix-segundos",
+      "frase": "No Pix, o dinheiro é creditado na conta de quem recebe em até 10 segundos em 99% das transações.",
+      "valor": 10,
+      "unidade": "segundos, em 99% das transações",
+      "ano": "2020",
+      "fonte": {
+        "nome": "Banco Central, Relatório de Economia Bancária, boxe sobre o Pix",
+        "url": "https://www.bcb.gov.br/content/publicacoes/Documents/reb/boxesreb2018/boxe_19_pix.pdf",
+        "tipo": "oficial",
+        "como_li": "PDF aberto em 2026-12-29 e convertido em texto (pdftotext); o trecho é do texto extraído",
+        "trecho": "os recursos são creditados em até 10 segundos em 99% das transações",
+        "lido_em": "2026-12-29"
+      },
+      "obs": "O boxe descreve o desenho do Pix, na época do lançamento."
+    },
+    {
+      "id": "din-bcb-sal-e-pereciveis",
+      "frase": "O sal já foi usado como dinheiro: era difícil de obter, sobretudo no interior dos continentes. Com o tempo, as mercadorias que estragam ou não se dividem deixaram de servir bem para isso, porque não dá para guardá-las.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2026",
+      "fonte": {
+        "nome": "Banco Central, Museu de Valores: Origin and Evolution of Money",
+        "url": "https://www.bcb.gov.br/ingles/origevoli.asp?frame=1",
+        "tipo": "oficial",
+        "como_li": "página aberta em 2026-12-29 e convertida em texto; o trecho é do texto da página",
+        "trecho": "Salt was another commodity money, difficult to obtain, [...] easily perishable, therefore checking the accumulation of wealth",
+        "lido_em": "2026-12-29"
+      },
+      "obs": "Página em inglês do Banco Central do Brasil, sem data de publicação: o ano mostrado é o da leitura. O segundo pedaço do trecho fala das mercadorias em geral, não do sal nem do peixe. Que peixe fresco estraga e que areia sobra é do senso comum, não vem da fonte."
+    },
+    {
+      "id": "din-bocm-sal-etiopia",
+      "frase": "Na Etiópia, barras de sal foram usadas como dinheiro até os anos 1930. O sal era raro e valioso.",
+      "valor": null,
+      "unidade": null,
+      "ano": "2021",
+      "fonte": {
+        "nome": "Museu do Banco do Canadá, Money: Past, Present and Future",
+        "url": "https://www.bankofcanadamuseum.ca/2021/02/money-past-present-and-future/",
+        "tipo": "museu",
+        "como_li": "página lida em 2026-12-29 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "This salt brick is from Ethiopia and they were used there until the 1930s.",
+        "lido_em": "2026-12-29"
+      },
+      "obs": "Plano de aula do museu do banco central do Canadá, de 11 de fevereiro de 2021. A página diz também que, por ser raro e valioso, o sal foi usado como dinheiro por muitas culturas. A barra (amoli) está no acervo do museu."
+    },
+    {
+      "id": "din-lei-real-1994",
+      "frase": "O real passou a ser a moeda do Brasil em 1º de julho de 1994.",
+      "valor": null,
+      "unidade": null,
+      "ano": "1994",
+      "fonte": {
+        "nome": "Lei nº 9.069, de 29 de junho de 1995 (Plano Real), art. 1º",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9069.htm",
+        "tipo": "oficial",
+        "como_li": "página lida em 2026-12-29 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
+        "trecho": "A partir de 1º de julho de 1994, a unidade do Sistema Monetário Nacional passa a ser o REAL",
+        "lido_em": "2026-12-29"
+      },
+      "obs": "A lei confirmou o que as medidas provisórias já tinham posto em vigor. Nos artigos 14 e 19, ela manda converter para o real, pela paridade daquele dia, as obrigações que estavam em cruzeiros reais. A paridade (2.750 por 1) está na cartilha do Banco Central."
     }
   ]
 }

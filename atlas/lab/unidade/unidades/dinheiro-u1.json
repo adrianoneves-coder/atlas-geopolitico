@@ -3,7 +3,10 @@
     "id": "dinheiro-u1",
     "pergunta": "Por que um pedaço de papel vale alguma coisa?",
     "resposta_esperada": "Porque todo mundo aceita. Dinheiro é o que as pessoas aceitam em troca e em que elas confiam, desde que não sobre à vontade. Já foi grão, metal pesado na balança e moeda com selo. Hoje, quase todo ele é número na tela.",
-    "turma": { "guia": "bia", "fim": "uni" },
+    "turma": {
+      "guia": "bia",
+      "fim": "uni"
+    },
     "abertura": {
       "fala": "Uma nota de R$ 100 é papel pintado. Por que alguém entrega um carrinho cheio de compras em troca dela?"
     }
@@ -42,23 +45,27 @@
     },
     {
       "n": 4,
-      "elo": "Em Atenas, a dívida podia custar a liberdade, e alguns autores contam que a moeda passou a valer menos. No Rio de Janeiro de 1808 faltou moeda. Na Alemanha de 1923, o governo cobriu as contas com dinheiro novo e os preços dispararam: dinheiro demais pode desgastar a confiança.",
+      "elo": "Na Alemanha, mandar um cartão-postal foi de 5 centavos de marco, em 1920, a 10 bilhões de marcos, em 1923. O governo cobria as contas com dinheiro novo do banco central, e cada marco comprava menos. A disparada parou quando o banco central deixou de bancar o governo.",
       "fatos": [
-        "din-plutarco-divida-liberdade",
-        "din-plutarco-androtion",
-        "din-bcb-1808-falta-moeda",
         "din-bundesbank-postal-1923",
         "din-bundesbank-1923-deficit",
-        "din-fmi-demais-desgasta"
+        "din-fmi-demais-desgasta",
+        "din-dhm-1923-gastar-logo",
+        "din-bundestag-1923-metade-a-tarde",
+        "din-bundesbank-1923-parou"
       ],
       "simulacao": null
     },
     {
       "n": 5,
-      "elo": "No Brasil, as notas e moedas em circulação foram de R$ 10 bilhões, no fim de 1994, a R$ 369 bilhões, no fim de 2025, mesmo com o Pix.",
+      "elo": "No Brasil, o dinheiro já foi pano, açúcar e fumo; depois, moeda de metal e bilhete de papel. De 1986 a 1994, a moeda mudou cinco vezes, e 2.750 cruzeiros reais viraram 1 real. No Pix, nada viaja: muda o número nas duas contas.",
       "fatos": [
-        "din-bcb-meio-circulante-2025",
-        "din-bcb-pix-mais-frequente-2024"
+        "din-bcb-colonia-mercadorias",
+        "din-bcb-1808-falta-moeda",
+        "din-bcb-cinco-padroes",
+        "din-lei-real-1994",
+        "din-bcb-pix-debita-e-credita",
+        "din-bce-registro-no-computador"
       ],
       "simulacao": null
     }
@@ -83,7 +90,9 @@
         {
           "tipo": "palpite",
           "quem": null,
-          "turma": { "cena": "cara" },
+          "turma": {
+            "cena": "cara"
+          },
           "fala": "Antes de tudo, uma pergunta sobre você. Como você pagou a sua última compra?",
           "acao": "Toque na sua. Vale qualquer uma.",
           "vinheta": {
@@ -111,7 +120,9 @@
         {
           "tipo": "escolha",
           "quem": null,
-          "turma": { "cena": "tuca" },
+          "turma": {
+            "cena": "tuca"
+          },
           "fala": "O tucano Tuca chuta: “dinheiro sempre foi moeda e nota”. A capivara Bia explica: já foi coisa bem estranha. Qual destas já foi dinheiro?",
           "acao": "Escolha uma.",
           "vinheta": {
@@ -139,7 +150,9 @@
         {
           "tipo": "palpite",
           "quem": null,
-          "turma": { "cena": "piter" },
+          "turma": {
+            "cena": "piter"
+          },
           "fala": "Concha, cevada, pimenta, tabaco: tudo isso já foi dinheiro em algum lugar. O que fazia essas coisas valerem como dinheiro?",
           "acao": "Dê um palpite.",
           "vinheta": {
@@ -165,7 +178,9 @@
         {
           "tipo": "escolha",
           "quem": null,
-          "turma": { "cena": "bia" },
+          "turma": {
+            "cena": "bia"
+          },
           "fala": "Agora o contrário. Se amanhã ninguém mais aceitar a sua nota de R$ 100, quanto ela passa a valer?",
           "acao": "Escolha uma.",
           "vinheta": {
@@ -191,7 +206,10 @@
         {
           "tipo": "tocar-no-mapa",
           "quem": null,
-          "turma": { "folha": "cara", "roupa": "lidia" },
+          "turma": {
+            "folha": "cara",
+            "roupa": "lidia"
+          },
           "fala": "As primeiras moedas saíram, provavelmente, de um reino chamado Lídia, por volta de 650 antes de Cristo. Onde ele ficava?",
           "acao": "Toque num dos pontos do mapa.",
           "mapa": {
@@ -243,39 +261,33 @@
           "simulacao": null
         },
         {
-          "tipo": "ordenar",
+          "tipo": "escolha",
           "quem": null,
-          "fala": "O dinheiro já mudou muito de forma. Ponha estas quatro na ordem, da mais antiga para a mais nova.",
-          "acao": "Toque nas quatro, da mais antiga à mais nova.",
+          "turma": {
+            "cena": "cara"
+          },
+          "fala": "Agora escolha você. Num lugar sem moeda nem nota, qual destas três coisas serviria melhor de dinheiro?",
+          "acao": "Escolha uma.",
           "vinheta": {
-            "nome": "caminho",
-            "paradas": [
-              "moeda",
-              "tela",
-              "grao",
-              "nota"
+            "nome": "peixe-sal-areia",
+            "rotulos": [
+              "peixe fresco",
+              "sal",
+              "areia"
             ],
-            "sem_gota": true
+            "depois": "não estraga nem sobra"
           },
           "opcoes": [
-            "Moeda",
-            "Pix",
-            "Grão",
-            "Nota"
+            "Peixe fresco",
+            "Sal",
+            "Areia"
           ],
-          "certa": [
-            2,
-            0,
-            3,
-            1
-          ],
-          "se_errar": "Comece pelo que se planta e termine pelo que precisa de celular. No meio: o metal veio antes do papel.",
-          "descoberta": "Cevada pagava compras há mais de 4 mil anos. A moeda veio por volta de 650 antes de Cristo; a nota de papel, na China, depois do ano 600; o Pix, em 2020.",
+          "certa": 1,
+          "se_errar": "Dinheiro bom dá para guardar para amanhã e não se acha em qualquer canto. Qual das três passa nos dois testes?",
+          "descoberta": "Sal. Não estraga e era difícil de achar: na Etiópia, barras de sal foram dinheiro até os anos 1930. Peixe fresco estraga, e areia sobra.",
           "fatos": [
-            "din-bm-tablete-cevada",
-            "din-bm-lidia-primeiras-moedas",
-            "din-bm-papel-china",
-            "din-bcb-pix-inicio-2020"
+            "din-bcb-sal-e-pereciveis",
+            "din-bocm-sal-etiopia"
           ],
           "resumo": true,
           "simulacao": null
@@ -299,7 +311,11 @@
         {
           "tipo": "palpite",
           "quem": null,
-          "turma": { "cena": "bia", "folha": "cara", "roupa": "mesopotamia" },
+          "turma": {
+            "cena": "bia",
+            "folha": "cara",
+            "roupa": "mesopotamia"
+          },
           "fala": "Mesopotâmia, onde hoje é o Iraque, mais de 4 mil anos atrás. Um homem compra um terreno. Com o que ele paga?",
           "acao": "Dê um palpite.",
           "mapa": {
@@ -359,7 +375,10 @@
         {
           "tipo": "escolha",
           "quem": null,
-          "turma": { "cena": "tuca", "roupa": "mesopotamia" },
+          "turma": {
+            "cena": "tuca",
+            "roupa": "mesopotamia"
+          },
           "fala": "Da compra ficou um tablete de argila cheio de marcas. O tucano Tuca chuta: “é enfeite”. A capivara Bia explica que não. Para que servia?",
           "acao": "Escolha uma.",
           "vinheta": {
@@ -384,7 +403,10 @@
         {
           "tipo": "palpite",
           "quem": null,
-          "turma": { "cena": "bia", "roupa": "mesopotamia" },
+          "turma": {
+            "cena": "bia",
+            "roupa": "mesopotamia"
+          },
           "fala": "Metal precioso também pagava, em geral pelo peso. Para pesar, havia pesos oficiais. O que vinha gravado em alguns desses pesos?",
           "acao": "Dê um palpite.",
           "vinheta": {
@@ -411,7 +433,10 @@
         {
           "tipo": "aconteceu",
           "quem": null,
-          "turma": { "cena": "bia", "roupa": "lidia" },
+          "turma": {
+            "cena": "bia",
+            "roupa": "lidia"
+          },
           "quando": "Lídia, por volta de 650 a.C.",
           "manchete": "Metal com peso certo e um selo: são das primeiras moedas do mundo",
           "fala": "O que o selo mudou na hora de pagar?",
@@ -438,7 +463,9 @@
         {
           "tipo": "palpite",
           "quem": null,
-          "turma": { "cena": "piter" },
+          "turma": {
+            "cena": "piter"
+          },
           "fala": "O Banco da Inglaterra cuida do dinheiro do Reino Unido. Na página dele, consultada em 2026: de cada 100 libras, quantas são nota ou moeda?",
           "acao": "Dê um palpite.",
           "vinheta": {
@@ -464,7 +491,9 @@
         {
           "tipo": "escolha",
           "quem": null,
-          "turma": { "cena": "tuca" },
+          "turma": {
+            "cena": "tuca"
+          },
           "fala": "Tuca garante: “por trás do meu saldo tem ouro guardado num cofre”. Bia: não tem. Então o que segura o valor dele?",
           "acao": "Escolha uma.",
           "vinheta": {
@@ -489,11 +518,11 @@
     },
     {
       "id": "l3",
-      "titulo": "Dinheiro de menos, dinheiro de mais",
-      "objetivo": "Dívida em Atenas, falta de moeda no Rio de 1808 e dinheiro demais na Alemanha de 1923.",
+      "titulo": "O preço de um cartão-postal",
+      "objetivo": "O que aconteceu com o dinheiro da Alemanha entre 1920 e 1923.",
       "abertura": {
         "vinheta": {
-          "nome": "prensa-de-notas"
+          "nome": "correio-antigo"
         }
       },
       "elos": [
@@ -504,153 +533,20 @@
         {
           "tipo": "palpite",
           "quem": null,
-          "turma": { "cena": "bia", "folha": "cara", "roupa": "atenas" },
-          "fala": "Atenas, Grécia antiga. O povo devia aos ricos: uns entregavam parte da colheita, outros davam a si mesmos como garantia. E se não pagassem?",
-          "acao": "Dê um palpite.",
-          "mapa": {
-            "lugar": "GR",
-            "mostra": "A Grécia acesa, com o mar Egeu ao lado.",
-            "foco": [
-              "GR",
-              "IT",
-              "TR"
-            ],
-            "acender": [
-              "GR"
-            ],
-            "nomes": [
-              {
-                "texto": "mar Egeu",
-                "em": [
-                  25.2,
-                  38.6
-                ],
-                "tipo": "mar"
-              },
-              {
-                "texto": "mar Mediterrâneo",
-                "em": [
-                  19,
-                  34.5
-                ],
-                "tipo": "mar"
-              }
-            ],
-            "descricao": "Mapa do Mediterrâneo, com a Grécia em destaque."
+          "turma": {
+            "cena": "tuca",
+            "roupa": "alemanha-1923"
           },
-          "opcoes": [
-            "Pagavam o dobro",
-            "Podiam virar escravos",
-            "Iam para o exército"
-          ],
-          "certa": 1,
-          "se_errar": null,
-          "descoberta": "Podiam virar escravos de quem emprestou, ali mesmo, ou ser vendidos para fora. É o que conta Plutarco, autor grego da Antiguidade.",
-          "fatos": [
-            "din-plutarco-divida-liberdade"
-          ],
-          "simulacao": null
-        },
-        {
-          "tipo": "escolha",
-          "quem": null,
-          "turma": { "cena": "tuca", "roupa": "atenas" },
-          "fala": "Coube a Sólon fazer leis novas em Atenas. O tucano Tuca chuta: “prendeu quem devia”. A capivara Bia explica: foi o contrário. O que ele fez?",
-          "acao": "Escolha uma.",
-          "vinheta": {
-            "nome": "algema-da-divida",
-            "depois": "dívida cancelada"
-          },
-          "opcoes": [
-            "Cancelou as dívidas",
-            "Cobrou só a metade",
-            "Passou para os filhos"
-          ],
-          "certa": 0,
-          "se_errar": "Sólon ficou do lado de quem devia. O que deixaria essa gente livre de uma vez?",
-          "descoberta": "Sólon cancelou as dívidas. E a lei passou a proibir empréstimo com a própria pessoa como garantia.",
-          "fatos": [
-            "din-plutarco-solon-remedio",
-            "din-plutarco-solon-escolhido"
-          ],
-          "resumo": true,
-          "simulacao": null
-        },
-        {
-          "tipo": "palpite",
-          "quem": null,
-          "turma": { "cena": "bia", "roupa": "atenas" },
-          "fala": "Alguns autores antigos contam outra versão: em vez de cancelar as dívidas, Sólon fez a moeda valer menos. Quem saiu ganhando?",
-          "acao": "Dê um palpite.",
-          "vinheta": {
-            "nome": "moedas-na-mesa",
-            "depois": "moeda que vale menos"
-          },
-          "opcoes": [
-            "Quem devia",
-            "Quem emprestou",
-            "Ninguém"
-          ],
-          "certa": 0,
-          "se_errar": null,
-          "descoberta": "Quem devia: pagou a mesma quantia, mas em moeda que valia menos. É a versão de alguns autores; a maioria fala em cancelamento das dívidas.",
-          "fatos": [
-            "din-plutarco-androtion"
-          ],
-          "simulacao": null
-        },
-        {
-          "tipo": "aconteceu",
-          "quem": null,
-          "turma": { "cena": "bia", "folha": "cara", "roupa": "rio-1808" },
-          "quando": "Rio de Janeiro, 1808",
-          "manchete": "A produção de ouro cai, os gastos crescem e falta moeda em circulação",
-          "fala": "Faltava moeda de metal para tanto pagamento. Qual foi a saída?",
-          "acao": "Escolha uma.",
-          "mapa": {
-            "lugar": "BR",
-            "mostra": "O Brasil aceso.",
-            "foco": [
-              "BR"
-            ],
-            "acender": [
-              "BR"
-            ],
-            "nomes": [
-              {
-                "texto": "oceano Atlântico",
-                "em": [
-                  -28,
-                  -18
-                ],
-                "tipo": "mar"
-              }
-            ],
-            "descricao": "Mapa da América do Sul, com o Brasil em destaque."
-          },
-          "opcoes": [
-            "Emitir bilhetes de papel",
-            "Pagar tudo com açúcar",
-            "Fechar o comércio"
-          ],
-          "certa": 0,
-          "se_errar": "Faltava metal. A saída foi pôr outra coisa para circular no lugar dele.",
-          "descoberta": "Em 1808 nasceu o Banco do Brasil, que em 1810 emitiu os primeiros bilhetes: papel circulando no lugar da moeda que faltava.",
-          "fatos": [
-            "din-bcb-1808-falta-moeda"
-          ],
-          "simulacao": null
-        },
-        {
-          "tipo": "palpite",
-          "quem": null,
-          "turma": { "cena": "bia", "roupa": "alemanha-1923" },
-          "fala": "Alemanha, 1920: mandar um cartão-postal custa 5 centavos de marco. Depois, o governo cobre as contas com dinheiro novo. E em 1923?",
+          "fala": "Alemanha, 1920. Mandar um cartão-postal custa 5 centavos de marco, a moeda de lá. E em 1923, quanto custa?",
           "acao": "Dê um palpite.",
           "vinheta": {
             "nome": "selo-postal",
             "rotulo": "1920: 5 centavos",
-            "depois": "1923: 10 bilhões de marcos"
+            "depois": "1923: 10 bilhões de marcos",
+            "cifras": [
+              "0,05",
+              "10.000.000.000"
+            ]
           },
           "opcoes": [
             "50 centavos",
@@ -659,10 +555,69 @@
           ],
           "certa": 2,
           "se_errar": null,
-          "descoberta": "10 bilhões de marcos. O cartão era o mesmo: com dinheiro novo saindo sem parar, cada marco comprava menos.",
+          "descoberta": "10 bilhões de marcos. Em 1920, eram 5 centavos. Três anos depois, um número com dez zeros para mandar um cartão.",
+          "fatos": [
+            "din-bundesbank-postal-1923"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "escolha",
+          "quem": null,
+          "turma": {
+            "cena": "piter",
+            "roupa": "alemanha-1923"
+          },
+          "fala": "O cartão-postal de 1923 faz a mesma coisa que o de 1920: leva um recado. Então, o que mudou tanto?",
+          "acao": "Escolha uma.",
+          "vinheta": {
+            "nome": "mesmo-cartao",
+            "rotulos": [
+              "1920",
+              "1923"
+            ],
+            "depois": "cada marco vale menos"
+          },
+          "opcoes": [
+            "O cartão ficou melhor",
+            "O dinheiro vale menos",
+            "O correio ficou longe"
+          ],
+          "certa": 1,
+          "se_errar": "De um lado da troca está o cartão, que é o mesmo. O que está do outro lado?",
+          "descoberta": "O dinheiro passou a valer menos. Para a mesma coisa, eram precisos cada vez mais marcos. Quando os preços sobem assim, sem controle, o nome é hiperinflação.",
           "fatos": [
             "din-bundesbank-postal-1923",
-            "din-bundesbank-1923-deficit"
+            "din-fmi-demais-desgasta"
+          ],
+          "resumo": true,
+          "simulacao": null
+        },
+        {
+          "tipo": "palpite",
+          "quem": null,
+          "turma": {
+            "cena": "bia",
+            "roupa": "alemanha-1923"
+          },
+          "fala": "E por que ele perdeu valor? Em 1923, o governo assume os salários de trabalhadores em greve. Falta dinheiro. De onde ele tira?",
+          "acao": "Dê um palpite.",
+          "vinheta": {
+            "nome": "cofre-do-governo",
+            "rotulo": "salários",
+            "depois": "dinheiro novo"
+          },
+          "opcoes": [
+            "Do banco central, que cria mais",
+            "De um cofre cheio de ouro",
+            "Do bolso dos trabalhadores"
+          ],
+          "certa": 0,
+          "se_errar": null,
+          "descoberta": "Do banco central, o banco que cuida do dinheiro do país. Ele cobriu o rombo com dinheiro novo. E dinheiro demais perde a confiança: cada marco passa a valer menos.",
+          "fatos": [
+            "din-bundesbank-1923-deficit",
+            "din-fmi-demais-desgasta"
           ],
           "resumo": true,
           "simulacao": null
@@ -670,24 +625,54 @@
         {
           "tipo": "escolha",
           "quem": null,
-          "turma": { "cena": "tuca", "roupa": "alemanha-1923" },
-          "fala": "No fim de 1923, a Alemanha parou a escalada dos preços. O que fez o banco central, o banco que cuida do dinheiro do país?",
+          "turma": {
+            "cena": "tuca",
+            "roupa": "alemanha-1923"
+          },
+          "fala": "Agora é com você. Alemanha, 1923: os preços sobem todo dia, e o seu salário sai de manhã. O que você faz com ele?",
+          "acao": "Escolha uma.",
+          "vinheta": {
+            "nome": "salario-que-derrete",
+            "rotulo": "salário",
+            "depois": "à tarde, vale menos"
+          },
+          "opcoes": [
+            "Guardo para depois",
+            "Gasto logo",
+            "Guardo só a metade"
+          ],
+          "certa": 1,
+          "se_errar": "Os preços de amanhã vão ser maiores que os de hoje. O que acontece com o dinheiro que fica parado?",
+          "descoberta": "Gasta logo. Muita gente recebia por dia e corria para trocar o dinheiro por coisas: à tarde, ele podia já ter perdido metade do valor.",
+          "fatos": [
+            "din-dhm-1923-gastar-logo",
+            "din-bundestag-1923-metade-a-tarde"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "escolha",
+          "quem": null,
+          "turma": {
+            "cena": "piter",
+            "roupa": "alemanha-1923"
+          },
+          "fala": "No fim de 1923, os preços enfim param de disparar. O que o banco central fez para isso?",
           "acao": "Escolha uma.",
           "vinheta": {
             "nome": "prensa-de-notas",
             "depois": "a máquina parou"
           },
           "opcoes": [
-            "Parou de bancar o governo",
             "Imprimiu notas maiores",
-            "Proibiu subir os preços"
+            "Proibiu subir os preços",
+            "Parou de bancar o governo"
           ],
-          "certa": 0,
-          "se_errar": "A escalada vinha do dinheiro novo, criado para cobrir as contas do governo. O que cortaria isso pela raiz?",
-          "descoberta": "Parou de criar dinheiro para cobrir as contas do governo, e a escalada dos preços acabou naquele ano. Dinheiro demais pode desgastar a confiança.",
+          "certa": 2,
+          "se_errar": "Volte ao começo da história: de onde vinha o dinheiro novo que pagava as contas do governo?",
+          "descoberta": "Parou de bancar o governo: não criou mais dinheiro para pagar as contas dele. A hiperinflação acabou ainda em 1923.",
           "fatos": [
-            "din-bundesbank-1923-parou",
-            "din-fmi-demais-desgasta"
+            "din-bundesbank-1923-parou"
           ],
           "resumo": true,
           "simulacao": null
@@ -697,301 +682,44 @@
     {
       "id": "brasil",
       "titulo": "E no Brasil?",
-      "objetivo": "Quanto dinheiro vivo circula no Brasil, e o que mudou com o Pix.",
+      "objetivo": "O que já foi dinheiro no Brasil, da colônia até o seu celular.",
       "abertura": {
         "vinheta": {
-          "nome": "caixa-eletronico"
+          "nome": "do-pano-ao-celular"
         }
       },
       "elos": [
         5
       ],
-      "disciplina": "economia",
+      "disciplina": "história",
       "telas": [
         {
           "tipo": "palpite",
           "quem": null,
-          "turma": { "cena": "bia" },
-          "fala": "Brasil colônia: pano de algodão, açúcar e fumo valiam como dinheiro. Quando as moedas de metal chegaram, o que foi feito deles?",
+          "turma": {
+            "cena": "cara"
+          },
+          "fala": "Brasil colônia: pano de algodão, açúcar e fumo valem como dinheiro. Aí chegam as moedas de metal. O que acontece com eles?",
           "acao": "Dê um palpite.",
           "vinheta": {
             "nome": "mercadorias-da-colonia",
             "rotulos": [
-              "pano de algodão",
+              "pano",
               "açúcar",
               "fumo"
             ],
             "depois": "continuaram valendo"
           },
           "opcoes": [
-            "Sumiram na hora",
-            "Continuaram valendo",
-            "Foram proibidos"
+            "Somem na hora",
+            "Continuam valendo",
+            "São proibidos"
           ],
           "certa": 1,
           "se_errar": null,
-          "descoberta": "Continuaram valendo como dinheiro, mesmo com moeda de metal circulando. O que as pessoas aceitam não muda de um dia para o outro.",
+          "descoberta": "Continuam valendo como dinheiro, ao lado da moeda. O que as pessoas aceitam não muda de um dia para o outro.",
           "fatos": [
             "din-bcb-colonia-mercadorias"
-          ],
-          "simulacao": null
-        },
-        {
-          "tipo": "tocar-no-mapa",
-          "quem": null,
-          "turma": { "folha": "cara" },
-          "fala": "A linha mostra as notas e moedas em circulação no Brasil: R$ 368,6 bilhões no fim de 2025. Em que ano esse dinheiro vivo deu o maior salto?",
-          "acao": "Toque num dos três pontos da linha.",
-          "grafico": {
-            "tipo": "linha",
-            "quando": "antes",
-            "titulo": "Notas e moedas em circulação no Brasil",
-            "unidade": "bilhões de reais, no fim de cada ano",
-            "nota": "Soma de todas as cédulas e moedas no último dia do ano. Sem correção pela inflação.",
-            "serie": [
-              {
-                "ano": 1994,
-                "valor": 10
-              },
-              {
-                "ano": 1995,
-                "valor": 13.8
-              },
-              {
-                "ano": 1996,
-                "valor": 17.2
-              },
-              {
-                "ano": 1997,
-                "valor": 20.3
-              },
-              {
-                "ano": 1998,
-                "valor": 24.2
-              },
-              {
-                "ano": 1999,
-                "valor": 29.8
-              },
-              {
-                "ano": 2000,
-                "valor": 32.6
-              },
-              {
-                "ano": 2001,
-                "valor": 37.7
-              },
-              {
-                "ano": 2002,
-                "valor": 49.9
-              },
-              {
-                "ano": 2003,
-                "valor": 51.4
-              },
-              {
-                "ano": 2004,
-                "valor": 61.9
-              },
-              {
-                "ano": 2005,
-                "valor": 70
-              },
-              {
-                "ano": 2006,
-                "valor": 85.8
-              },
-              {
-                "ano": 2007,
-                "valor": 102.9
-              },
-              {
-                "ano": 2008,
-                "valor": 115.6
-              },
-              {
-                "ano": 2009,
-                "valor": 131.9
-              },
-              {
-                "ano": 2010,
-                "valor": 151.1
-              },
-              {
-                "ano": 2011,
-                "valor": 162.8
-              },
-              {
-                "ano": 2012,
-                "valor": 187.4
-              },
-              {
-                "ano": 2013,
-                "valor": 204.1
-              },
-              {
-                "ano": 2014,
-                "valor": 220.9
-              },
-              {
-                "ano": 2015,
-                "valor": 225.5
-              },
-              {
-                "ano": 2016,
-                "valor": 232.1
-              },
-              {
-                "ano": 2017,
-                "valor": 250.4
-              },
-              {
-                "ano": 2018,
-                "valor": 265
-              },
-              {
-                "ano": 2019,
-                "valor": 280.7
-              },
-              {
-                "ano": 2020,
-                "valor": 370.4
-              },
-              {
-                "ano": 2021,
-                "valor": 339
-              },
-              {
-                "ano": 2022,
-                "valor": 342.3
-              },
-              {
-                "ano": 2023,
-                "valor": 341.6
-              },
-              {
-                "ano": 2024,
-                "valor": 355.9
-              },
-              {
-                "ano": 2025,
-                "valor": 368.6
-              }
-            ],
-            "destaques": [
-              {
-                "ano": 2020,
-                "rotulo": "ano da pandemia"
-              }
-            ],
-            "alvo": 2020,
-            "candidatos": [
-              2006,
-              2013,
-              2020
-            ],
-            "fonte": {
-              "nome": "Banco Central do Brasil",
-              "detalhe": "dados abertos, Dinheiro em circulação: soma de cédulas e moedas no último dia de cada ano",
-              "ano": "1994 a 2025",
-              "url": "https://dadosabertos.bcb.gov.br/dataset/dinheiro-em-circulacao",
-              "lido_em": "2026-12-27"
-            }
-          },
-          "se_errar": "Procure o degrau mais alto da linha: o ano em que ela mais sobe de uma vez.",
-          "descoberta": "Em 2020, ano da pandemia. O Banco Central, que cuida do dinheiro do país, aponta causas possíveis: saques para guardar de reserva e auxílios em dinheiro vivo que demoraram a voltar aos bancos.",
-          "fatos": [
-            "din-bcb-entesouramento-2020",
-            "din-bcb-meio-circulante-2025"
-          ],
-          "resumo": true,
-          "simulacao": null
-        },
-        {
-          "tipo": "aconteceu",
-          "quem": null,
-          "turma": { "cena": "cara" },
-          "quando": "Julho de 2020",
-          "manchete": "Banco Central anuncia que vai lançar a cédula de R$ 200",
-          "fala": "Por que uma nota maior justo nessa hora?",
-          "acao": "Escolha uma.",
-          "vinheta": {
-            "nome": "caixa-eletronico",
-            "valor": "200",
-            "depois": "mesmo valor, menos notas"
-          },
-          "opcoes": [
-            "A procura por notas subiu",
-            "O real ia mudar de nome",
-            "A nota de R$ 100 acabou"
-          ],
-          "certa": 0,
-          "se_errar": "Pense no que a linha mostrou: em 2020, o dinheiro vivo em circulação deu um salto.",
-          "descoberta": "A procura por dinheiro vivo tinha subido e podia subir mais. Com uma nota maior, o mesmo valor viaja em menos papel e custa menos para distribuir.",
-          "fatos": [
-            "din-bcb-nota-200",
-            "din-bcb-entesouramento-2020"
-          ],
-          "simulacao": null
-        },
-        {
-          "tipo": "palpite",
-          "quem": null,
-          "turma": { "cena": "tuca" },
-          "fala": "O Pix é de novembro de 2020. Numa pesquisa do Banco Central em 2024, de cada 100 pessoas, quantas usavam mais o Pix que outro meio?",
-          "acao": "Dê um palpite.",
-          "vinheta": {
-            "nome": "barraca-com-placa",
-            "depois": "46 de cada 100"
-          },
-          "grafico": {
-            "tipo": "partes",
-            "quando": "depois",
-            "titulo": "O meio de pagamento que cada um mais usa",
-            "unidade": "de cada 100 entrevistados, em 2024",
-            "nota": "Pesquisa com 1.000 pessoas, em 2024. Outros: o que falta até 100.",
-            "total": 100,
-            "partes": [
-              {
-                "nome": "Pix",
-                "valor": 46.1
-              },
-              {
-                "nome": "dinheiro vivo",
-                "valor": 22
-              },
-              {
-                "nome": "cartão de débito",
-                "valor": 17.4
-              },
-              {
-                "nome": "cartão de crédito",
-                "valor": 11.5
-              },
-              {
-                "nome": "outros",
-                "diferenca": true
-              }
-            ],
-            "fonte": {
-              "nome": "Banco Central do Brasil",
-              "detalhe": "pesquisa O brasileiro e sua relação com o dinheiro, 2024, página 10",
-              "ano": 2024,
-              "url": "https://www.bcb.gov.br/content/cedulasemoedas/pesquisabrasileirodinheiro/Apresentacao_brasileiro_relacao_dinheiro_2024.pdf",
-              "lido_em": "2026-12-27"
-            }
-          },
-          "opcoes": [
-            "17",
-            "46",
-            "90"
-          ],
-          "certa": 1,
-          "se_errar": null,
-          "descoberta": "46 de cada 100. Em 2021 eram 17. No mesmo tempo, quem mais usava dinheiro vivo caiu de 42 para 22.",
-          "fatos": [
-            "din-bcb-pix-mais-frequente-2024",
-            "din-bcb-pix-inicio-2020"
           ],
           "resumo": true,
           "simulacao": null
@@ -999,23 +727,125 @@
         {
           "tipo": "escolha",
           "quem": null,
-          "turma": { "cena": "piter" },
-          "fala": "De 1986 a 1994 o Brasil trocou de moeda cinco vezes, e em três delas cortou três zeros. O que isso conta sobre o dinheiro da época?",
+          "turma": {
+            "cena": "bia",
+            "roupa": "rio-1808"
+          },
+          "fala": "Rio de Janeiro, 1808. Agora se usa moeda de metal, mas o ouro diminui, os gastos crescem e falta moeda. O que entra no lugar dela?",
           "acao": "Escolha uma.",
+          "vinheta": {
+            "nome": "falta-de-moeda",
+            "depois": "papel no lugar da moeda"
+          },
+          "opcoes": [
+            "Joias da corte",
+            "Sacos de café",
+            "Bilhetes de papel"
+          ],
+          "certa": 2,
+          "se_errar": "Faltava metal. Pense em algo que um banco possa fazer e assinar, prometendo que vale.",
+          "descoberta": "Bilhetes de papel. O Banco do Brasil nasceu em 1808 e lançou os primeiros em 1810. São os avós das notas de hoje.",
+          "fatos": [
+            "din-bcb-1808-falta-moeda"
+          ],
+          "resumo": true,
+          "simulacao": null
+        },
+        {
+          "tipo": "palpite",
+          "quem": null,
+          "turma": {
+            "cena": "piter"
+          },
+          "fala": "De papel, dá para fazer demais. De 1986 a 1994, o dinheiro perde valor e os preços se enchem de zeros. O que o governo faz?",
+          "acao": "Dê um palpite.",
           "vinheta": {
             "nome": "corte-de-zeros",
             "depois": "mil viraram um"
           },
           "opcoes": [
-            "Ele perdia valor depressa",
-            "Ele valia cada vez mais",
-            "Faltava papel para notas"
+            "Corta zeros e troca a moeda",
+            "Proíbe preço com zero",
+            "Volta a pagar com açúcar"
           ],
           "certa": 0,
-          "se_errar": "Só se corta zero de preço que cresceu demais. Por que os preços ganhavam tantos zeros?",
-          "descoberta": "O dinheiro perdia valor tão depressa que os preços se enchiam de zeros. Isso tem nome: inflação. Ela volta mais adiante nesta jornada.",
+          "se_errar": null,
+          "descoberta": "Corta zeros e troca a moeda. Foram cinco trocas em oito anos; em três delas, mil da moeda velha viraram um da nova.",
           "fatos": [
             "din-bcb-cinco-padroes"
+          ],
+          "simulacao": null
+        },
+        {
+          "tipo": "escolha",
+          "quem": null,
+          "turma": {
+            "cena": "tuca"
+          },
+          "fala": "1º de julho de 1994: nasce o real. Quem tem 2.750 cruzeiros reais, a moeda velha, fica com 1 real. Ficou mais pobre?",
+          "acao": "Escolha uma.",
+          "vinheta": {
+            "nome": "troca-pelo-real",
+            "rotulos": [
+              "cruzeiros reais",
+              "real"
+            ],
+            "valor": "2.750",
+            "depois": "compra a mesma coisa"
+          },
+          "opcoes": [
+            "Sim, perdeu quase tudo",
+            "Não, compra o mesmo",
+            "Sim, perdeu a metade"
+          ],
+          "certa": 1,
+          "se_errar": "Os preços passaram pela mesma conta. Quanto custa agora o que custava 2.750?",
+          "descoberta": "Não. O que custava 2.750 cruzeiros reais passou a custar 1 real. O número encolheu; o que ele compra, não.",
+          "fatos": [
+            "din-bcb-cinco-padroes",
+            "din-lei-real-1994"
+          ],
+          "resumo": true,
+          "simulacao": null
+        },
+        {
+          "tipo": "escolha",
+          "quem": null,
+          "turma": {
+            "cena": "cara"
+          },
+          "fala": "Hoje, você faz um Pix de 10 reais para um amigo. O que viaja do seu banco até o dele?",
+          "acao": "Escolha uma.",
+          "vinheta": {
+            "nome": "pix-entre-celulares",
+            "rotulos": [
+              "sua conta",
+              "conta do amigo"
+            ],
+            "antes": [
+              "100",
+              "20"
+            ],
+            "agora": [
+              "90",
+              "30"
+            ],
+            "valor": "10",
+            "depois": "só o número muda"
+          },
+          "opcoes": [
+            "Uma nota, num carro-forte",
+            "Dez moedas de 1 real",
+            "Nada: mudam os números"
+          ],
+          "certa": 2,
+          "se_errar": "Lembre da lição 2: o seu saldo é um número guardado num computador.",
+          "descoberta": "Nada. Em segundos, a sua conta diminui 10 e a dele aumenta 10. Pano, moeda, papel ou número: vale porque todo mundo aceita.",
+          "fatos": [
+            "din-bcb-pix-debita-e-credita",
+            "din-bcb-pix-segundos",
+            "din-bce-registro-no-computador",
+            "din-fmi-vale-porque-aceitam"
           ],
           "resumo": true,
           "simulacao": null

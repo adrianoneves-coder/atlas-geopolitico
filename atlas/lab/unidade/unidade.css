@@ -510,6 +510,31 @@ body[data-momento="pergunta"] .app.justa .palco-mapa { --m-topo: 10px; --m-pe: 8
 @keyframes vin-some { 0%, 86% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes vin-surge { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
 @keyframes vin-acende { from { opacity: 0; } to { opacity: 1; } }
+/* os movimentos das cenas do visual novo (A-132). "vin-cai": entra caindo do alto e assenta; "vin-sobe": sai de dentro
+   de alguma coisa, de baixo para cima; "vin-encolhe": chega do tamanho --k ao de base; "vin-escorre" e "vin-murcha": o
+   que derrete; "vin-corta": a tesoura fecha; "vin-freia": a roda que para; "vin-rola": a moeda que rola e volta */
+.vin-cai { animation: vin-cai 640ms var(--d, 0ms) cubic-bezier(.35, 0, .6, 1) both; }
+.vin-sobe { animation: vin-sobe 560ms var(--d, 0ms) cubic-bezier(.2, 1.25, .4, 1) both; }
+.vin-encolhe { animation: vin-encolhe 1000ms var(--d, 0ms) cubic-bezier(.6, 0, .3, 1) both; }
+.vin-escorre { transform-origin: 50% 0; animation: vin-escorre 1200ms var(--d, 0ms) cubic-bezier(.4, 0, .5, 1) both; }
+.vin-murcha { animation: vin-murcha 900ms var(--d, 0ms) ease-in-out both; }
+.vin-corta { transform: rotate(var(--a, 10deg)); animation: vin-corta 700ms var(--d, 0ms) ease-in-out both; }
+.vin-freia { animation: vin-gira-e-para 1100ms cubic-bezier(.1, .6, .3, 1) both; }
+.vin-rola { animation: vin-rola var(--t, 2.8s) var(--d, 0s) ease-in-out infinite alternate; }
+@keyframes vin-cai {
+  0% { opacity: 0; transform: translateY(-190%) rotate(-9deg); }
+  25% { opacity: 1; }
+  62% { transform: none; }
+  78% { transform: translateY(-9%) rotate(1.5deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes vin-sobe { from { opacity: 0; transform: translateY(150%) scale(0.7); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes vin-encolhe { 0%, 18% { transform: scale(var(--k, 2)); } 100% { transform: none; } }
+@keyframes vin-escorre { from { opacity: 0; transform: scaleY(0.08); } 20% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes vin-murcha { from { transform: scale(0.9, 1.5); } to { transform: none; } }
+@keyframes vin-corta { 0% { opacity: 0; transform: translateX(30%) rotate(calc(var(--a, 10deg) * 2)); } 35% { opacity: 1; transform: rotate(calc(var(--a, 10deg) * 2)); } 55% { transform: rotate(0deg); } 100% { transform: rotate(var(--a, 10deg)); } }
+@keyframes vin-gira-e-para { from { transform: rotate(-200deg); } to { transform: none; } }
+@keyframes vin-rola { from { transform: translateX(-26%) rotate(-50deg); } to { transform: translateX(26%) rotate(50deg); } }
 .vin-treme { animation: palco-treme 180ms linear infinite; }
 
 /* cena de ordenar (vinheta "caminho", vinhetas.js): as paradas são medalhões que se tocam; o fio do caminho se desenha
