@@ -33,6 +33,8 @@
    parada do catálogo por opção, sem repetir, nomes que cabem no desenho e
    não se repetem, "vira" junto com "carga" e "vira_em", e sem foto "antes"). "abertura" da lição e da cena (uma
    "vinheta" ou, só na cena, um "palco", com essas mesmas regras).
+   "turma" (da unidade: guia e fim; da tela: cena, folha e roupa, com quem e
+   o que existe em turma.js; não vale com "sem_guia" nem com "quem").
    Termina com "OK: nenhum erro" ou lista os erros e sai com código 1.
    Avisos não derrubam. Sem dependências: só Node 18+.
    ========================================================================== */
@@ -52,6 +54,7 @@ const N = caixa.LabNucleo;
 vm.runInNewContext(await fs.readFile(path.join(AQUI, 'pecas.js'), 'utf8'), caixa, { filename: 'pecas.js' });
 const DESENHOS = caixa.LabPecas.desenhos;
 vm.runInNewContext(await fs.readFile(path.join(AQUI, 'vinhetas.js'), 'utf8'), caixa, { filename: 'vinhetas.js' });
+vm.runInNewContext(await fs.readFile(path.join(AQUI, 'turma.js'), 'utf8'), caixa, { filename: 'turma.js' });
 
 let unidade;
 try { unidade = await lerJson(arquivo); }
@@ -101,7 +104,15 @@ const dados = {
   imagens,
   palco,
   vinhetas: caixa.LabVinhetas.catalogo,
+  turma: caixa.LabTurma.catalogo,
 };
+
+// a arte da turma: sem o arquivo, o tocador cai para outro rosto (ou some o personagem)
+for (const [quem, p] of Object.entries(dados.turma)) {
+  for (const a of [...p.expressoes.map(e => `turma/${quem}-${e}.png`), ...p.roupas.map(r => `epoca/${quem}-${r}-360.png`)]) {
+    try { await fs.access(path.join(PASTA_ARTE, a)); } catch { console.log(`AVISO turma.js: falta o arquivo arte/${a}`); }
+  }
+}
 
 const { erros, avisos } = N.validarUnidade(unidade, dados);
 for (const a of avisos) console.log(`AVISO ${a}`);

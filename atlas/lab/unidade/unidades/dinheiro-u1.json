@@ -3,7 +3,7 @@
     "id": "dinheiro-u1",
     "pergunta": "Por que um pedaço de papel vale alguma coisa?",
     "resposta_esperada": "Porque todo mundo aceita. Dinheiro é o que as pessoas aceitam em troca e em que elas confiam, desde que não sobre à vontade. Já foi grão, metal pesado na balança e moeda com selo. Hoje, quase todo ele é número na tela.",
-    "sem_guia": true,
+    "turma": { "guia": "bia", "fim": "uni" },
     "abertura": {
       "fala": "Uma nota de R$ 100 é papel pintado. Por que alguém entrega um carrinho cheio de compras em troca dela?"
     }
@@ -83,6 +83,7 @@
         {
           "tipo": "palpite",
           "quem": null,
+          "turma": { "cena": "cara" },
           "fala": "Antes de tudo, uma pergunta sobre você. Como você pagou a sua última compra?",
           "acao": "Toque na sua. Vale qualquer uma.",
           "vinheta": {
@@ -110,6 +111,7 @@
         {
           "tipo": "escolha",
           "quem": null,
+          "turma": { "cena": "tuca" },
           "fala": "O tucano Tuca chuta: “dinheiro sempre foi moeda e nota”. A capivara Bia explica: já foi coisa bem estranha. Qual destas já foi dinheiro?",
           "acao": "Escolha uma.",
           "vinheta": {
@@ -137,6 +139,7 @@
         {
           "tipo": "palpite",
           "quem": null,
+          "turma": { "cena": "piter" },
           "fala": "Concha, cevada, pimenta, tabaco: tudo isso já foi dinheiro em algum lugar. O que fazia essas coisas valerem como dinheiro?",
           "acao": "Dê um palpite.",
           "vinheta": {
@@ -162,6 +165,7 @@
         {
           "tipo": "escolha",
           "quem": null,
+          "turma": { "cena": "bia" },
           "fala": "Agora o contrário. Se amanhã ninguém mais aceitar a sua nota de R$ 100, quanto ela passa a valer?",
           "acao": "Escolha uma.",
           "vinheta": {
@@ -187,6 +191,7 @@
         {
           "tipo": "tocar-no-mapa",
           "quem": null,
+          "turma": { "folha": "cara", "roupa": "lidia" },
           "fala": "As primeiras moedas saíram, provavelmente, de um reino chamado Lídia, por volta de 650 antes de Cristo. Onde ele ficava?",
           "acao": "Toque num dos pontos do mapa.",
           "mapa": {
@@ -294,6 +299,7 @@
         {
           "tipo": "palpite",
           "quem": null,
+          "turma": { "cena": "bia", "folha": "cara", "roupa": "mesopotamia" },
           "fala": "Mesopotâmia, onde hoje é o Iraque, mais de 4 mil anos atrás. Um homem compra um terreno. Com o que ele paga?",
           "acao": "Dê um palpite.",
           "mapa": {
@@ -353,6 +359,7 @@
         {
           "tipo": "escolha",
           "quem": null,
+          "turma": { "cena": "tuca", "roupa": "mesopotamia" },
           "fala": "Da compra ficou um tablete de argila cheio de marcas. O tucano Tuca chuta: “é enfeite”. A capivara Bia explica que não. Para que servia?",
           "acao": "Escolha uma.",
           "vinheta": {
@@ -377,6 +384,7 @@
         {
           "tipo": "palpite",
           "quem": null,
+          "turma": { "cena": "bia", "roupa": "mesopotamia" },
           "fala": "Metal precioso também pagava, em geral pelo peso. Para pesar, havia pesos oficiais. O que vinha gravado em alguns desses pesos?",
           "acao": "Dê um palpite.",
           "vinheta": {
@@ -403,6 +411,7 @@
         {
           "tipo": "aconteceu",
           "quem": null,
+          "turma": { "cena": "bia", "roupa": "lidia" },
           "quando": "Lídia, por volta de 650 a.C.",
           "manchete": "Metal com peso certo e um selo: são das primeiras moedas do mundo",
           "fala": "O que o selo mudou na hora de pagar?",
@@ -429,6 +438,7 @@
         {
           "tipo": "palpite",
           "quem": null,
+          "turma": { "cena": "piter" },
           "fala": "O Banco da Inglaterra cuida do dinheiro do Reino Unido. Na página dele, consultada em 2026: de cada 100 libras, quantas são nota ou moeda?",
           "acao": "Dê um palpite.",
           "vinheta": {
@@ -454,6 +464,7 @@
         {
           "tipo": "escolha",
           "quem": null,
+          "turma": { "cena": "tuca" },
           "fala": "Tuca garante: “por trás do meu saldo tem ouro guardado num cofre”. Bia: não tem. Então o que segura o valor dele?",
           "acao": "Escolha uma.",
           "vinheta": {
@@ -493,6 +504,7 @@
         {
           "tipo": "palpite",
           "quem": null,
+          "turma": { "cena": "bia", "folha": "cara", "roupa": "atenas" },
           "fala": "Atenas, Grécia antiga. O povo devia aos ricos: uns entregavam parte da colheita, outros davam a si mesmos como garantia. E se não pagassem?",
           "acao": "Dê um palpite.",
           "mapa": {
@@ -542,6 +554,7 @@
         {
           "tipo": "escolha",
           "quem": null,
+          "turma": { "cena": "tuca", "roupa": "atenas" },
           "fala": "Coube a Sólon fazer leis novas em Atenas. O tucano Tuca chuta: “prendeu quem devia”. A capivara Bia explica: foi o contrário. O que ele fez?",
           "acao": "Escolha uma.",
           "vinheta": {
@@ -566,6 +579,7 @@
         {
           "tipo": "palpite",
           "quem": null,
+          "turma": { "cena": "bia", "roupa": "atenas" },
           "fala": "Alguns autores antigos contam outra versão: em vez de cancelar as dívidas, Sólon fez a moeda valer menos. Quem saiu ganhando?",
           "acao": "Dê um palpite.",
           "vinheta": {
@@ -588,6 +602,7 @@
         {
           "tipo": "aconteceu",
           "quem": null,
+          "turma": { "cena": "bia", "folha": "cara", "roupa": "rio-1808" },
           "quando": "Rio de Janeiro, 1808",
           "manchete": "A produção de ouro cai, os gastos crescem e falta moeda em circulação",
           "fala": "Faltava moeda de metal para tanto pagamento. Qual foi a saída?",
@@ -629,6 +644,7 @@
         {
           "tipo": "palpite",
           "quem": null,
+          "turma": { "cena": "bia", "roupa": "alemanha-1923" },
           "fala": "Alemanha, 1920: mandar um cartão-postal custa 5 centavos de marco. Depois, o governo cobre as contas com dinheiro novo. E em 1923?",
           "acao": "Dê um palpite.",
           "vinheta": {
@@ -654,6 +670,7 @@
         {
           "tipo": "escolha",
           "quem": null,
+          "turma": { "cena": "tuca", "roupa": "alemanha-1923" },
           "fala": "No fim de 1923, a Alemanha parou a escalada dos preços. O que fez o banco central, o banco que cuida do dinheiro do país?",
           "acao": "Escolha uma.",
           "vinheta": {
@@ -694,6 +711,7 @@
         {
           "tipo": "palpite",
           "quem": null,
+          "turma": { "cena": "bia" },
           "fala": "Brasil colônia: pano de algodão, açúcar e fumo valiam como dinheiro. Quando as moedas de metal chegaram, o que foi feito deles?",
           "acao": "Dê um palpite.",
           "vinheta": {
@@ -721,6 +739,7 @@
         {
           "tipo": "tocar-no-mapa",
           "quem": null,
+          "turma": { "folha": "cara" },
           "fala": "A linha mostra as notas e moedas em circulação no Brasil: R$ 368,6 bilhões no fim de 2025. Em que ano esse dinheiro vivo deu o maior salto?",
           "acao": "Toque num dos três pontos da linha.",
           "grafico": {
@@ -891,6 +910,7 @@
         {
           "tipo": "aconteceu",
           "quem": null,
+          "turma": { "cena": "cara" },
           "quando": "Julho de 2020",
           "manchete": "Banco Central anuncia que vai lançar a cédula de R$ 200",
           "fala": "Por que uma nota maior justo nessa hora?",
@@ -917,6 +937,7 @@
         {
           "tipo": "palpite",
           "quem": null,
+          "turma": { "cena": "tuca" },
           "fala": "O Pix é de novembro de 2020. Numa pesquisa do Banco Central em 2024, de cada 100 pessoas, quantas usavam mais o Pix que outro meio?",
           "acao": "Dê um palpite.",
           "vinheta": {
@@ -978,6 +999,7 @@
         {
           "tipo": "escolha",
           "quem": null,
+          "turma": { "cena": "piter" },
           "fala": "De 1986 a 1994 o Brasil trocou de moeda cinco vezes, e em três delas cortou três zeros. O que isso conta sobre o dinheiro da época?",
           "acao": "Escolha uma.",
           "vinheta": {

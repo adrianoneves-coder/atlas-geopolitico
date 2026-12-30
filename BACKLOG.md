@@ -71,23 +71,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-126 · Tocador: os cinco personagens novos nas telas do jogo
-- **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
-- **Depende de:** A-127 (mexe nos mesmos arquivos do tocador).
-- Estava bloqueada pelo PR 164. Em 2026-12-28 a sessão de design relatou que o dono escreveu no chat dela "aprova o 164 e desenha as primeiras telas do app"; o PR aparece no GitHub mesclado pela conta dele (commit `31e6614`), só com `personagens/` e `design/visual-novo/`. Os nomes já estavam fechados: Bia (capivara), Cara (cachorra), Tuca (tucano), Piter (gato) e Uni (unicórnio).
-- O lugar de cada um segue `design/visual-novo/LEIAME.md`: Bia na trilha e na folha de retorno, Tuca na cena da pergunta, Cara nas telas de mapa, Uni no fim da parte, Piter na dica.
-- [ ] A arte vem de `personagens/` sem ser redesenhada: uma imagem leve de cada personagem de frente, copiada para dentro de `atlas/lab/`, em PNG e não em SVG (no Samsung Internet do dono o SVG sai com a cor errada). O tamanho de cada arquivo fica listado no relato. `personagens/` e `design/` não mudam.
-- [ ] Na unidade 1 do dinheiro, as quatro partes mostram os personagens nos lugares do desenho, e a unidade deixa de ser "sem guia". Quem fala numa tela é quem aparece nela.
-- [ ] Na trilha, a Bia aparece como na tela 1 do desenho.
-- [ ] Em tela baixa (360 × 640), o personagem da cena sai para o texto caber, como o desenho prevê.
-- [ ] Piter só entra se o tocador já tiver a dica; se não tiver, fica listado como "não feito", sem criar função nova.
-- [ ] Expressões (neutro, acertou, errou, pensando): usar as de `personagens/expressoes/`, na `main` desde 2026-12-28 (PR 169). Nada de expressão desenhada por conta própria.
-- [ ] **Roupa de época:** na tela que conta um episódio da Mesopotâmia, da Lídia, de Atenas, do Rio de 1808 ou da Alemanha de 1923, o personagem aparece com a roupa de lá (`atlas/lab/unidade/arte/epoca/`, C-55, PR 171), se ela existir para ele; nas outras telas, a roupa de sempre. Nenhum texto trata a roupa como a do dia a dia da época. Para o Piter de perto, usar a arte de `personagens/expressoes/`.
-- [ ] As unidades do petróleo continuam abrindo sem erro. O que fazer com o Rumo e a Lia nelas (o desenho e o nome nos textos) fica listado para o dono, sem mudar texto de lição.
-- [ ] Cada imagem tem texto alternativo ou fica marcada como decorativa; nada de informação só no desenho.
-- [ ] Sem rolagem em 375 × 812 e em 1280 × 800 na unidade do dinheiro inteira; console sem erros; `validar-unidade.mjs` e `check-data` passam; versão do laboratório trocada.
-- Só mexe em `atlas/lab/`.
-
 ### A-128 · Jogo em formato de aplicativo: primeiras telas
 - **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
 - **Depende de:** A-126 (os personagens).
@@ -123,13 +106,35 @@ _(máximo de 3 itens)_
 - [ ] 375 px e 1280 px sem rolagem horizontal; console sem erros; versão do laboratório trocada.
 - Só mexe em `atlas/lab/`.
 
+### A-132 · Jornada do dinheiro, unidade 1: refazer a lição 3 e "E no Brasil?"
+- **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
+- **Depende de:** A-126 (as duas mexem em `dinheiro-u1.json`).
+- Retorno do dono em 2026-12-29, jogando a versão `2026-12-28d`:
+  - Lição 3, fim: "achei essa lição ruim, ficou muito desconexo os temas com os fatos históricos, n gostei.... vamos precisar rever".
+  - Lição 3, tela 1: "texto ficou escuro" (letra escura sobre o azul das telas de mapa).
+  - "E no Brasil?", abertura: "imagem ruim, podemos fazer algo melhor, mais sofisticado e bonito, mas mantendo nossa identidade visual".
+  - "E no Brasil?", tela 4 (de cada 100 pessoas, quantas usam mais o Pix): marcada "Pergunta ruim". Fim: "ruim kkk, ruim".
+  - Lição 1, tela 6 (pôr na ordem): marcada "Pergunta ruim".
+- **Leitura da orquestradora:** a lição 3 junta três países, três épocas e três assuntos (dívida, falta de moeda, dinheiro demais) sem uma história que os ligue; a do Brasil repete o defeito e ainda pede para chutar número.
+- [ ] A lição 3 conta uma história só, do começo ao fim, em que cada tela puxa a seguinte.
+- [ ] "E no Brasil?" também conta uma história só, sem pergunta de chutar porcentagem.
+- [ ] A tela 6 da lição 1 deixa de ser uma lista para ordenar datas.
+- [ ] A abertura de "E no Brasil?" ganha cena nova, no desenho do jogo.
+- [ ] O texto sobre o azul das telas de mapa fica mais leve de ler, com contraste de 4,5 ou mais.
+- [x] O roteiro novo passa pelo dono antes de virar tela. À pergunta "Monto a lição 3 e a do Brasil com esse roteiro novo?", ele respondeu em 2026-12-29: "Monta assim".
+- **Roteiro aprovado. Lição 3, só a Alemanha de 1920 a 1923, pelo preço do cartão-postal:** (1) em 1920 o cartão custa 5 centavos; e em 1923? (2) o cartão é o mesmo: o que mudou? O dinheiro passou a valer menos; (3) o governo assume salários de grevistas e falta dinheiro: de onde ele tira? Dinheiro novo do banco central; (4) você recebe o salário de manhã: guarda ou gasta logo? (5) como parou? O banco central deixou de bancar o governo.
+- **"E no Brasil?", do pano ao Pix, em ordem:** (1) colônia, pano e açúcar valem como dinheiro; (2) 1808, falta moeda, com a cena do baú (`falta-de-moeda`, que sai da A-129 e vem para cá); (3) 1986 a 1994, os preços se enchem de zeros: o governo corta zeros e troca a moeda; (4) 1994, 2.750 cruzeiros reais viram 1 real: você ficou mais pobre? Não; (5) quando você faz um Pix, o que viaja? Nada: muda o número nas duas contas.
+- **Lição 1, tela 6:** qual serviria melhor de dinheiro: peixe fresco, sal ou areia?
+- **A confirmar em fonte pública antes de entrar:** a tela 4 da lição 3, a do Pix e a do sal. O que não se confirmar é trocado e contado ao dono.
+- Fatos conferidos em fonte pública, com o ano. Só mexe em `atlas/lab/`.
+
 ### A-129 · Animações mais ricas no design novo: lição 1 do dinheiro, acerto, erro e fim de parte
 - **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
 - **Depende de:** A-127 (o visual novo).
 - Pedido do dono em 2026-12-28, no chat: "ja vai organizando em formato de app, montar as primeira telas, bota pra F ai... roda em loop, vai gerando telas, animacoes... quero animacoes que estejam com nosso desgin, mas que sejam mais sofisticadas, podemos passar dps tarefas para o codex gerar os personagens com roupinhas tematicas, quando realizamos referencias historicas".
 - As cenas de hoje foram desenhadas para o fundo escuro e têm movimento simples. Esta tarefa refaz o movimento da lição 1 do dinheiro na paleta nova, em código (canvas e CSS), e serve de modelo para as outras lições.
 - **Desenho de referência:** `design/cenas/` (PR 173, da sessão de design, mesclado em 2026-12-29 depois de o dono dizer no chat "Aprova o 173"): as 19 cenas da unidade 1, antes e depois da resposta, com o personagem dentro da cena, peças com nome e uma ideia de movimento para cada uma. As cenas da lição 1 seguem esse desenho; as das outras partes entram em seguida, no mesmo molde.
-- [ ] **Cena do baú na lição 3, decidida pelo dono em 2026-12-29.** À pergunta "Troco o mapa do Rio de 1808 pela cena do baú?", ele respondeu no chat "Troca pela cena". A vinheta nova `falta-de-moeda` entra na tela 4 da lição 3 (Rio de Janeiro, 1808) no lugar do mapa e passa a constar no catálogo de `vinhetas.js`. Antes da resposta: o baú com uma moeda só. Depois: os bilhetes enchem o baú e aparece "papel no lugar da moeda". Fala, opções, descoberta e fatos não mudam; o texto alternativo de antes não cita papel nem bilhete.
+- **Cena do baú (`falta-de-moeda`):** passou para a A-132 em 2026-12-29. No roteiro novo aprovado pelo dono, o Rio de 1808 sai da lição 3 e entra em "E no Brasil?".
 - [ ] As seis cenas da lição 1 e a abertura refeitas na paleta nova, com formas chapadas e arredondadas e sem contorno preto, cada uma com três tempos: entrada, espera viva (movimento pequeno e contínuo) e reação à resposta.
 - [ ] Movimento com aceleração e freio, em camadas, com as partes entrando em sequência, e não tudo de uma vez.
 - [ ] **Acerto e erro** ganham resposta animada própria na tela (sem depender só da cor) e o **fim de parte** ganha uma comemoração no rosa da paleta.

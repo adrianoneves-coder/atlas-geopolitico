@@ -43,10 +43,13 @@
  * Botões do palco: depois da resposta, no alto do mapa, "Rever a rota" (o movimento do mapa toca de novo) e a troca
  * entre o mapa e a foto ou o gráfico (ver "botões do palco", abaixo, e LEIAME.md).
  *
+ * Turma: unidade com "turma" (Bia, Tuca, Cara, Piter e Uni; turma.js e LEIAME.md) usa os personagens novos no lugar do
+ * Rumo e da Lia. O arquivo da unidade diz quem fica na cena, quem fica na folha do retorno e com que roupa.
+ *
  * Modo de revisão: a cada mudança de tela, o tocador diz a revisao.js que tela está aberta (naRevisao); o botão "Anotar"
  * e as anotações são de lá. Com o modo desligado, nada muda aqui.
  *
- * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), grafico.js (LabGrafico), palco.js (LabPalco), vinhetas.js (LabVinhetas), som.js (LabSom) e topojson-client (window.topojson). Sem o
+ * Depende de nucleo.js (LabNucleo), mapa.js (LabMapa), grafico.js (LabGrafico), palco.js (LabPalco), vinhetas.js (LabVinhetas), turma.js (LabTurma), som.js (LabSom) e topojson-client (window.topojson). Sem o
  * mapa (contorno que não carrega, script que falha), o tocador segue sem países, com um aviso discreto.
  */
 (function () {
@@ -64,6 +67,7 @@
   const LIA = e => `arte/lia-${e}-128.png`;
   const EXPRESSAO_LIA = { neutro: 'neutra', pensando: 'investigando', certo: 'satisfeita', errado: 'preocupada', comemora: 'satisfeita' };
   const expressaoLia = pose => EXPRESSAO_LIA[pose] || 'neutra';
+  const T = window.LabTurma || null;   // a turma nova; sem o script dela, a unidade que a usa toca sem personagem
   const PERGUNTAM = ['tocar-no-mapa', 'escolha', 'aconteceu', 'ordenar', 'conclusao', 'palpite'];
   const MAPA_BAIXO = ['escolha', 'aconteceu', 'palpite', 'ordenar', 'conclusao'];
   const MUNDO = [-170, -56, 180, 78];
@@ -374,14 +378,19 @@
   // palco só mostrar o mapa-múndi (enfeite, sem informação), o mapa sai e fica só a faixa do chão ("fim-curto").
   function encaixarFim(minimo, doZero) {
     const bloco = document.querySelector('#enunciado .fim-bloco'), app = document.querySelector('.app');
-    if (doZero) app.classList.remove('fim-curto');
+    if (doZero) app.classList.remove('fim-curto', 'festa-ao-lado');
     if (bloco && doZero) bloco.classList.remove('apertado');
     if (encaixar(false, minimo) > 0 && bloco && !bloco.classList.contains('apertado')) {
       bloco.classList.add('apertado');
       encaixar(false, minimo);
     }
     if (app.dataset.mapa === 'mundo' && !app.classList.contains('fim-curto')) {
-      const falta = encaixar(false, minimo);
+      let falta = encaixar(false, minimo);
+      // quem festeja no palco não encolhe com ele: passa para o lado do título, e o palco volta a ser só enfeite
+      if (falta > 0 && document.querySelector('.palco-mapa').classList.contains('em-festa')) {
+        app.classList.add('festa-ao-lado');
+        falta = encaixar(false, minimo);
+      }
       // falta pouco: o mapa-múndi fica mais baixo; falta muito: ele sai
       if (falta > 0 && minimo - falta >= MUNDO_MINIMO) encaixar(false, minimo - falta);
       else if (falta > 0) { app.classList.add('fim-curto'); encaixar(false, minimo); }
@@ -390,10 +399,13 @@
   // Depois da resposta, com a folha do retorno aberta, a tela cede um passo por vez, só enquanto faltar altura:
   //   1. o palco vai ao mínimo de depois da resposta (mapa, cena e foto que saiu: 120 px; vinheta: 150 px). O
   //      gráfico que está no palco não cede: fica com a altura em que aparece inteiro (alturaDaCobertura);
-  //   2. o cartão "Aconteceu" recolhe e fica só a manchete;
-  //   3. as folgas apertam (classe "justa": menos laranja em cima e embaixo do desenho, menos espaço entre o
+  //   2. do personagem da folha (unidade com "turma") fica só o rosto, e o texto ganha largura (classe "folha-justa"; em
+  //      tela baixa, sempre);
+  //   3. o cartão "Aconteceu" recolhe e fica só a manchete;
+  //   4. as folgas apertam (classe "justa": menos laranja em cima e embaixo do desenho, menos espaço entre o
   //      enunciado, o palco e as opções, opções de 50 px);
-  //   4. a letra do enunciado desce um degrau (até os 20 px).
+  //   5. a letra do enunciado desce um degrau (até os 20 px).
+  //   6. o personagem da folha sai: ele não faz a tela rolar.
   // Se ainda assim a área rolar, ela desce até o fim, onde estão a opção escolhida e a certa, logo acima da folha.
   // Em tela muito baixa (a página rola inteira), é a folha que vem para a vista. O que saiu da vista volta rolando:
   // nada fica sem alcance
@@ -401,6 +413,7 @@
     const painel = $('painel');
     const medir = () => Math.max(0, painel.scrollHeight - painel.clientHeight);
     let falta = encaixar(true);
+    if ((falta > 0 || window.innerHeight <= 700) && $('retorno').classList.contains('com-boneco')) { document.querySelector('.app').classList.add('folha-justa'); falta = medir(); }
     const cartao = document.querySelector('#enunciado .aconteceu');
     if (falta > 0 && cartao) { cartao.classList.add('recolhido'); falta = medir(); }
     if (falta > 0) { document.querySelector('.app').classList.add('justa'); falta = medir(); }
@@ -409,6 +422,7 @@
       fala.dataset.letra = fala.dataset.letra === 'g' ? 'm' : 'p';
       falta = medir();
     }
+    if (falta > 0) { document.querySelector('.app').classList.add('folha-sem-boneco'); falta = medir(); }
     if (paginaRola()) {
       const r = document.querySelector('.base').getBoundingClientRect();
       window.scrollBy(0, r.height <= window.innerHeight ? r.bottom - window.innerHeight : r.top);
@@ -418,8 +432,16 @@
   window.addEventListener('resize', () => {
     clearTimeout(encaixePendente);
     encaixePendente = setTimeout(() => {
+      medirColuna();
       if (ui && !ui.respondida) encaixar();
-      else if (ui) { ui.alturaAberta = 0; encaixar(true); }   // a largura mudou: o gráfico mede de novo a altura dele
+      else if (ui) {
+        ui.alturaAberta = 0;   // a largura mudou: o gráfico mede de novo a altura dele
+        const app = document.querySelector('.app');
+        app.classList.remove('folha-justa', 'folha-sem-boneco');
+        let falta = encaixar(true);
+        if ((falta > 0 || window.innerHeight <= 700) && $('retorno').classList.contains('com-boneco')) { app.classList.add('folha-justa'); falta = encaixar(true); }
+        if (falta > 0) { app.classList.add('folha-sem-boneco'); encaixar(true); }
+      }
       else if (noFim) noFim.encaixar();
     }, 150);
   });
@@ -472,7 +494,8 @@
     mapaNeutro(true);
     const c = $('conteudo');
     const cab = el('div', 'inicio-cabeca');
-    if (!semGuia()) cab.append(personagem('rumo', 'neutro'));
+    const g = guia('neutro');
+    if (g) cab.append(g);
     const txt = el('div', 'inicio-texto');
     txt.append(el('p', 'rotulo', 'A pergunta desta unidade'));
     const h1 = el('h1', 'pergunta', typeof unidade.unidade.pergunta === 'string' ? unidade.unidade.pergunta : 'Unidade sem pergunta');
@@ -506,9 +529,10 @@
     // as fotos da parte começam a carregar já, para estarem prontas quando a tela delas chegar
     for (const t of p.telas) { const im = N.imagemDaTela(t); if (im && creditos[im.id]) carregarFoto(im.id); }
     // e as expressões da Lia, se ela fala na parte: a troca de pose na resposta não pisca
-    // e a arte do palco
+    // e a arte do palco, e a turma nova
     for (const t of p.telas) { const pc = palcoDaTela(t); if (pc) camadaPalco.carregar(pc); }
     if (p.telas.some(t => ehObjeto(t) && t.quem === 'lia')) for (const e of new Set(Object.values(EXPRESSAO_LIA))) carregarLia(e);
+    prepararTurma(p);
     aberturaDaParte();
   }
 
@@ -557,10 +581,11 @@
     if (fala) {
       const bloco = el('div', 'fala-bloco abertura-fala');
       // unidade "sem_guia": o balão fica sozinho, na largura toda (ele já estica), e o leitor de tela não diz "Rumo:"
-      if (!semGuia()) { ui.personagem = personagem('rumo', 'neutro'); bloco.append(ui.personagem); }
+      ui.personagem = guia('neutro');
+      if (ui.personagem) bloco.append(ui.personagem);
       const balao = el('div', 'balao');
       const p = el('p', 'fala');
-      if (!semGuia()) p.append(soLeitor('Rumo: '));
+      if (nomeDoGuia()) p.append(soLeitor(`${nomeDoGuia()}: `));
       if (objetivo) p.append(el('span', 'abertura-rotulo', 'O que vamos investigar'), soLeitor(': '));
       p.append(fala);
       balao.append(p);
@@ -572,11 +597,17 @@
     encaixar();
     h1.focus({ preventScroll: true });
   }
+  /* Quem guia a unidade (tela inicial, abertura das partes, aviso de revisão): o personagem de "unidade.turma.guia", o
+   * Rumo ou, com "sem_guia": true, ninguém (LEIAME.md). O leitor de tela anuncia o nome antes da fala de abertura. */
+  const turma = () => (T && ehObjeto(unidade.unidade.turma) && T.tem(unidade.unidade.turma.guia) ? unidade.unidade.turma : null);
+  const semGuia = () => unidade.unidade.sem_guia === true || (unidade.unidade.turma != null && !turma());
+  function guia(pose) {
+    if (semGuia()) return null;
+    return turma() ? T.boneco(turma().guia, { pose, classe: 'no-texto' }) : personagem('rumo', pose);
+  }
+  const nomeDoGuia = () => (semGuia() ? '' : turma() ? T.catalogo[turma().guia].nome : 'Rumo');
   // uma fala só: a primeira parte abre a unidade com a fala dela; as outras dizem o que a parte investiga. O que faltar
   // cede o lugar ao outro
-  // unidade com "sem_guia": true (LEIAME.md): o Rumo não aparece na tela inicial, na abertura das partes, no aviso de
-  // revisão nem no fim, e o leitor de tela não anuncia o nome dele
-  const semGuia = () => !!unidade && ehObjeto(unidade.unidade) && unidade.unidade.sem_guia === true;
   function falaDaAbertura() {
     const ab = unidade.unidade.abertura;
     const daUnidade = ehObjeto(ab) && typeof ab.fala === 'string' ? ab.fala.trim() : '';
@@ -590,6 +621,7 @@
 
   function limparPainel() {
     noFim = null;
+    tirarDaCena();
     if (camadaPalco) camadaPalco.cobrir(false);   // a cena de arte que um cartão do fim cobriu não fica escondida
     $('enunciado').replaceChildren();
     $('conteudo').replaceChildren();
@@ -598,7 +630,7 @@
     r.className = 'retorno';
     r.replaceChildren();
     document.querySelector('.base').classList.remove('com-retorno');
-    document.querySelector('.app').classList.remove('com-retorno', 'respondida', 'justa');
+    document.querySelector('.app').classList.remove('com-retorno', 'respondida', 'justa', 'folha-justa', 'folha-sem-boneco');
     $('painel').scrollTop = 0;
     if (paginaRola()) window.scrollTo(0, 0);
   }
@@ -635,6 +667,7 @@
     if (ui.vinheta) mostrarVinheta();
     // o fundo da página: o do mapa, a não ser que a cena, a vinheta, a foto ou o gráfico cubram o mapa desde o começo
     momentoDoPalco(!!ui.palco || !!ui.vinheta || fotoAntes || (!!graficoInfo && graficoInfo.quando === 'antes'));
+    porNaCena(turmaDaTela(tela).cena, turmaDaTela(tela).roupa, pose);
     ui.personagem = personagem(tela.quem, pose);
     if (ui.personagem) bloco.append(ui.personagem);
     const balao = el('div', 'balao');
@@ -685,7 +718,8 @@
     ui = null;
     if (seguirNoPalco('rumo', 'pensando')) { alturaDoMapa('alto'); momento('pergunta'); } else { alturaDoMapa('mundo'); momento('mapa'); mapaNeutro(true); }
     const bloco = el('div', 'fala-bloco');
-    if (!semGuia()) bloco.append(personagem('rumo', 'pensando'));
+    const g = guia('pensando');
+    if (g) bloco.append(g);
     const balao = el('div', 'balao');
     const p = el('p', 'fala', 'Vamos rever o que escapou.');
     p.tabIndex = -1;
@@ -720,7 +754,11 @@
     if (window.LabProgresso) window.LabProgresso.gravar(uId, parte.id, { acertos: sessao.acertosDePrimeira, total: sessao.totalValendo });
     const c = $('conteudo');
     const bloco = el('div', 'fim-bloco');
-    if (!semGuia()) {
+    // quem dá os parabéns: a turma nova fica no palco (em tela baixa, pequena, ao lado do título: unidade.css)
+    const quemFesteja = turma() ? turma().fim || turma().guia : null;
+    if (quemFesteja) {
+      porNaCena(quemFesteja, null, 'comemora');
+    } else if (!semGuia() && !turma()) {
       const rumo = personagem('rumo', 'comemora');
       rumo.classList.add('grande', 'festa');
       bloco.append(rumo);
@@ -735,6 +773,7 @@
       txt.append(placar);
     }
     bloco.append(txt);
+    if (quemFesteja) bloco.append(T.boneco(quemFesteja, { pose: 'comemora', classe: 'no-titulo' }));
     $('enunciado').append(bloco);
     const resumo = resumoDaParte(parte.telas);
     if (resumo.length) recapitular(resumo); else fecharFim(resumo, false);
@@ -916,6 +955,7 @@
     // com o mundo no palco (parte sem cena de arte), o palco fica só da altura do mapa-múndi: o resto é da lista
     alturaDoMapa(camadaPalco && camadaPalco.visivel() ? 'alto' : 'mundo');
     lerFundo(true);
+    if (naCena && soMundo) festaNoPalco();
     let titulo = null;
     if (resumo.length) {
       titulo = el('h2', 'rotulo', 'O que você descobriu');
@@ -978,8 +1018,65 @@
     }
     return null;
   }
+  /* ---- a turma nova (turma.js): um personagem no lado esquerdo do palco, um na folha do retorno */
+  // o que a tela diz: { cena, folha, roupa }. Sem dizer, ninguém na cena e o guia da unidade na folha
+  function turmaDaTela(tela) {
+    const t = turma(), da = t && ehObjeto(tela.turma) ? tela.turma : {};
+    if (!t) return { cena: null, folha: null, roupa: null };
+    return { cena: T.tem(da.cena) ? da.cena : null, folha: T.tem(da.folha) ? da.folha : t.guia, roupa: da.roupa || null };
+  }
+  function prepararTurma(p) {
+    if (!turma()) return;
+    for (const t of p.telas) { const x = turmaDaTela(ehObjeto(t) ? t : {}); for (const q of [x.cena, x.folha]) if (q) T.preparar(q, x.roupa); }
+    T.preparar(turma().fim || turma().guia);
+  }
+  // O personagem da cena fica numa coluna só dele, à esquerda: o que estiver no palco (desenho, mapa) usa o resto da
+  // largura e nada é coberto. Em tela baixa ele sai (unidade.css)
+  let naCena = null;
+  function porNaCena(quem, roupa, pose) {
+    tirarDaCena();
+    if (!quem) return;
+    const palco = document.querySelector('.palco-mapa');
+    naCena = T.boneco(quem, { pose, roupa, classe: 'na-cena', aoFalhar: tirarDaCena });
+    if (!naCena || naCena.hidden) { naCena = null; return; }
+    palco.insertBefore(naCena, $('mapa-controles'));
+    palco.classList.add('com-boneco');
+    medirColuna();
+  }
+  // a coluna tem a largura de cada um (unidade.css), que muda com a janela; em tela baixa ele está fora, e não há coluna
+  function medirColuna() {
+    const largura = naCena ? naCena.offsetWidth : 0, palco = document.querySelector('.palco-mapa');
+    if (largura > 0) palco.style.setProperty('--coluna-boneco', `${largura}px`);
+    else palco.style.removeProperty('--coluna-boneco');
+  }
+  function tirarDaCena() {
+    if (naCena) naCena.remove();
+    naCena = null;
+    document.querySelector('.palco-mapa').classList.remove('com-boneco', 'em-festa');
+  }
+  // no fim da parte, quem festeja vai para o meio do palco, no lugar do mapa-múndi de enfeite
+  function festaNoPalco() {
+    const palco = document.querySelector('.palco-mapa');
+    palco.classList.add('em-festa');
+    palco.setAttribute('aria-label', 'Cena');
+    T.trocar(naCena, 'comemora', 'vibra');
+  }
+  // na folha do retorno: quem explica. Se é a mesma pessoa que estava na cena, ela sai de lá: não aparece duas vezes
+  function porNaFolha(r, tela) {
+    const { folha, roupa } = turmaDaTela(tela);
+    if (!folha) return;
+    if (naCena && naCena.dataset.quem === folha) tirarDaCena();
+    const b = T.boneco(folha, { pose: ui.pose || 'neutro', roupa, classe: 'na-folha', aoFalhar: () => r.classList.remove('com-boneco') });
+    if (b.hidden) return;
+    r.classList.add('com-boneco');
+    r.prepend(b);
+    if (ui.movimento) b.classList.add(ui.movimento);
+  }
+
   // troca de pose com um movimento curto: pulo no acerto, balanço no erro (o CSS tira com redução de movimento)
   function trocarPose(pose, movimento) {
+    if (ui) Object.assign(ui, { pose, movimento });   // a folha do retorno, que vem depois, usa a mesma pose
+    if (naCena) T.trocar(naCena, pose, movimento);
     if (ui && ui.palco) camadaPalco.reagir(pose);   // no palco, quem falou reage junto com o busto do balão
     const p = ui && ui.personagem;
     if (!p) return;
@@ -1125,6 +1222,7 @@
       link.addEventListener('click', () => abrirFolha(tela, link));
       r.append(link);
     }
+    if (tela) porNaFolha(r, tela);
     document.querySelector('.base').classList.add('com-retorno');
     document.querySelector('.app').classList.toggle('com-retorno', !!daFonte && !!tela);
     document.querySelector('.app').classList.add('respondida');   // a dica de como responder sai da vista (CSS)
@@ -1899,6 +1997,8 @@
     ler($('mapa'), aVista && !noPalco && !naVinheta);
     if (camadaPalco) ler(camadaPalco.el, aVista);
     if (camadaVinheta) ler(camadaVinheta.el, aVista);   // fora da vista, a vinheta também para de se mexer (unidade.css)
+    // com a foto ou o gráfico por cima, o personagem da cena sai e a cobertura usa a largura toda (unidade.css)
+    document.querySelector('.palco-mapa').classList.toggle('coberto', !aVista);
     document.querySelector('.palco-mapa').setAttribute('aria-label', noPalco ? 'Cena' : naVinheta ? 'Desenho' : 'Mapa');
   }
   // "semArte": o que fazer se nem o cenário nem o de reserva abrirem (sem ela, a tela segue com o mapa)

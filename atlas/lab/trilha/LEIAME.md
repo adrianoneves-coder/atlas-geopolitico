@@ -5,7 +5,7 @@
 | Arquivo | O que é |
 |---|---|
 | `trilha.json` | A ordem das unidades. É o único arquivo a mexer para pôr uma unidade no ar. |
-| `trilha.js`, `trilha.css`, `index.html` | A tela. As cores, os botões e as fontes vêm de `../unidade/unidade.css`. |
+| `trilha.js`, `trilha.css`, `index.html` | A tela. As cores, os botões e as fontes vêm de `../unidade/unidade.css`; a Bia, de `../unidade/turma.js`. |
 | `progresso.js` | Lê e grava o progresso no aparelho. O tocador também o carrega. |
 
 ## Pôr uma unidade no ar
@@ -69,6 +69,12 @@ Sem `de=trilha`, o tocador funciona como antes, com a tela inicial da unidade.
 No fim da página, "Ligar o modo de revisão" (o mesmo que abrir com `?rev=1`; `?rev=0` desliga). Ligado, a trilha e o tocador ganham o botão "Anotar" no topo, e o fim da trilha mostra as anotações guardadas, com "Apagar" em cada uma (e "Editar" nas gerais), "Anotar algo geral", "Copiar retorno", "Apagar todas" (com confirmação) e "Desligar o modo de revisão".
 
 O bloco e as anotações são de `../unidade/revisao.js`: a trilha só informa a tela (`contexto({ lugar: 'trilha' })`) e põe o bloco (`blocoDaTrilha()`) no fim da página. Ficam na chave `atlas-lab-revisao`, separada do progresso: "Recomeçar do zero" não apaga anotação. O formato está no [LEIAME do tocador](../unidade/LEIAME.md#modo-de-revisão).
+
+## A Bia
+
+A Bia recebe a pessoa, com um balão que muda conforme o progresso: no começo, no meio e quando está tudo feito (aí ela comemora). No pé da tela, ela fica em pé na frente do globo, em cima do botão "Continuar", como na tela 1 de `design/visual-novo`. Em tela de até 700 px de altura, essa cena sai para a lista caber, e a Bia e o balão vão para o cabeçalho, ao lado do título. O globo é enfeite: canvas com o contorno de `atlas/vendor/`, que chega depois da lista; sem o contorno, fica a bola roxa, e sem a imagem da Bia, só o balão.
+
+A trilha mostra a Bia, mas as unidades do petróleo que ela abre ainda têm o Rumo e a Lia.
 
 ## Desenho
 
