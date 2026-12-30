@@ -123,6 +123,24 @@ _(máximo de 3 itens)_
 - [ ] 375 px e 1280 px sem rolagem horizontal; console sem erros; versão do laboratório trocada.
 - Só mexe em `atlas/lab/`.
 
+### A-132 · Jornada do dinheiro, unidade 1: refazer a lição 3 e "E no Brasil?"
+- **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
+- **Depende de:** A-126 (as duas mexem em `dinheiro-u1.json`).
+- Retorno do dono em 2026-12-29, jogando a versão `2026-12-28d`:
+  - Lição 3, fim: "achei essa lição ruim, ficou muito desconexo os temas com os fatos históricos, n gostei.... vamos precisar rever".
+  - Lição 3, tela 1: "texto ficou escuro" (letra escura sobre o azul das telas de mapa).
+  - "E no Brasil?", abertura: "imagem ruim, podemos fazer algo melhor, mais sofisticado e bonito, mas mantendo nossa identidade visual".
+  - "E no Brasil?", tela 4 (de cada 100 pessoas, quantas usam mais o Pix): marcada "Pergunta ruim". Fim: "ruim kkk, ruim".
+  - Lição 1, tela 6 (pôr na ordem): marcada "Pergunta ruim".
+- **Leitura da orquestradora:** a lição 3 junta três países, três épocas e três assuntos (dívida, falta de moeda, dinheiro demais) sem uma história que os ligue; a do Brasil repete o defeito e ainda pede para chutar número.
+- [ ] A lição 3 conta uma história só, do começo ao fim, em que cada tela puxa a seguinte.
+- [ ] "E no Brasil?" também conta uma história só, sem pergunta de chutar porcentagem.
+- [ ] A tela 6 da lição 1 deixa de ser uma lista para ordenar datas.
+- [ ] A abertura de "E no Brasil?" ganha cena nova, no desenho do jogo.
+- [ ] O texto sobre o azul das telas de mapa fica mais leve de ler, com contraste de 4,5 ou mais.
+- [ ] O roteiro novo passa pelo dono antes de virar tela.
+- Fatos conferidos em fonte pública, com o ano. Só mexe em `atlas/lab/`.
+
 ### A-129 · Animações mais ricas no design novo: lição 1 do dinheiro, acerto, erro e fim de parte
 - **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
 - **Depende de:** A-127 (o visual novo).
