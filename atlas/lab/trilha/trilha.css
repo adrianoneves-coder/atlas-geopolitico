@@ -28,6 +28,8 @@ body:is([data-tela="entrada"], [data-tela="fim"]) { --sob: 0px; }
 .aviso-tela { padding: 40px 24px; }
 .aviso { margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--sobre-2); }
 .tentar { margin-top: 12px; max-width: 320px; }
+.agora > .aviso { padding: 0 22px; }
+.agora > .tentar { width: calc(100% - 40px); max-width: 480px; }
 
 /* ------------------------------------------------------------ topo e barra */
 /* o topo é da tela Aprender; nas outras só aparece com o "Anotar" do modo de revisão, solto no canto */
@@ -118,7 +120,7 @@ a.parada-alvo:active .no { transform: translateY(2px); }
 .cena .boneco { position: absolute; left: max(24px, calc(50% - 236px)); bottom: calc(62px + var(--sob)); height: min(156px, calc(100% - 66px - var(--sob))); width: 88px; transform-origin: 50% 100%; animation: bia-chega 420ms cubic-bezier(.2, .9, .3, 1); }
 .cena .boneco img { object-position: 50% 100%; }
 @keyframes bia-chega { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
-.cena .balao { position: absolute; left: calc(max(24px, calc(50% - 236px)) + 126px); max-width: 190px; bottom: min(calc(128px + var(--sob)), calc(100% - 78px)); }
+.cena .balao { position: absolute; left: calc(max(24px, calc(50% - 236px)) + 126px); max-width: 172px; bottom: min(calc(128px + var(--sob)), calc(100% - 78px)); }
 .painel .seguir { position: absolute; left: 50%; width: min(calc(100% - 40px), 480px); margin-left: max(calc(-50% + 20px), -240px); bottom: calc(16px + var(--sob)); }
 
 /* a lista das unidades */
@@ -297,7 +299,7 @@ a.unidade:hover { background: var(--papel-2); }
   .ver-todas, .encolhida { display: none; }
   .painel .unidade-titulo { margin-top: 4px; font-size: 42px; }
   .paradas { padding: 0 40px 0 60px; }
-  .agora > .aviso, .agora > .tentar { margin-left: 60px; width: auto; max-width: 440px; }
+  .agora > .aviso, .agora > .tentar { margin-left: 60px; padding-inline: 0; width: auto; max-width: 440px; }
   .cena { flex-basis: 236px; margin-top: 16px; }
   .cena .boneco { left: 70px; bottom: 20px; width: 113px; height: min(210px, calc(100% - 20px)); }
   .cena .balao { left: 240px; max-width: 320px; bottom: 150px; }
