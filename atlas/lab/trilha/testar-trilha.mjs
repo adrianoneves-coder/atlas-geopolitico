@@ -1,12 +1,12 @@
 // Teste do aplicativo do laboratório (atlas/lab/trilha/): o trilha.json contra os arquivos das unidades, e as regras das
-// telas (regras.js): rota, parte da vez, placar e fim da unidade. Roda com: node atlas/tools/testar-lab-trilha.mjs
+// telas (regras.js): rota, parte da vez, placar e fim da unidade. Roda com: node atlas/lab/trilha/testar-trilha.mjs
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import '../lab/unidade/nucleo.js';
-import '../lab/trilha/regras.js';
+import '../unidade/nucleo.js';
+import './regras.js';
 
 const N = globalThis.LabNucleo, G = globalThis.LabTrilhaRegras;
-const aqui = c => new URL(`../lab/${c}`, import.meta.url);
+const aqui = c => new URL(`../${c}`, import.meta.url);
 const ler = c => JSON.parse(readFileSync(aqui(c), 'utf8'));
 const { jornadas } = ler('trilha/trilha.json');
 

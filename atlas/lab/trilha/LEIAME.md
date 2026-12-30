@@ -5,7 +5,7 @@
 | Arquivo | O que é |
 |---|---|
 | `trilha.json` | As jornadas e a ordem das unidades. É o único arquivo a mexer para pôr uma unidade no ar. |
-| `regras.js` | As contas, sem tela: qual é a parte da vez, o placar, quando aparece o fim da unidade, o que a Bia diz. Testado por `atlas/tools/testar-lab-trilha.mjs`. |
+| `regras.js` | As contas, sem tela: qual é a parte da vez, o placar, quando aparece o fim da unidade, o que a Bia diz. Testado por `atlas/lab/trilha/testar-trilha.mjs`. |
 | `trilha.js`, `trilha.css`, `index.html` | As telas. As cores de base, os botões e as fontes vêm de `../unidade/unidade.css`; os personagens, de `../unidade/turma.js`. |
 | `desenho.js` | Os ícones e o globo, em canvas. |
 | `progresso.js` | Lê e grava o progresso no aparelho. O tocador também o carrega. |

@@ -89,7 +89,8 @@
     prepararFolhas();
     chegar();
     buscarPaises();
-    addEventListener('hashchange', () => { abrir(); focarTitulo(); });
+    // uma folha aberta fala da tela em que nasceu: trocar de tela fecha a folha
+    addEventListener('hashchange', () => { fecharFolhas(); abrir(); focarTitulo(); });
     // de volta da lição, a página pode vir guardada como estava: o recado e o progresso são lidos de novo
     addEventListener('pageshow', ev => { if (ev.persisted) chegar(); });
     // e progresso que mudou noutra aba
@@ -106,8 +107,9 @@
   const contaDe = j => G.calcular(j.unidades, P.ler, P.disponivel);
   const trocarEndereco = (tela, alvo) => history.replaceState(null, '', G.endereco(tela, alvo));
   // a chegada de fora: com o recado do tocador, decide entre o fim da unidade e a parte seguinte
+  function fecharFolhas() { for (const d of document.querySelectorAll('dialog[open]')) d.close(); }
   function chegar() {
-    for (const d of document.querySelectorAll('dialog[open]')) d.close();
+    fecharFolhas();
     const volta = lerVolta(), achado = volta && G.achar(jornadas, volta.unidade);
     if (achado && achado.unidade) {
       const bloco = contaDe(achado.jornada).blocos.find(b => b.u.id === volta.unidade);
@@ -178,7 +180,15 @@
     b.replaceChildren(marca, ...itens.map(([id, nome, href]) => {
       const atual = id === onde.tela;
       const a = comFoco(link(`barra-item${atual ? ' atual' : ''}`, href, el('span', 'barra-icone', D.icone(id, 24, atual ? PAPEL : TINTA)), el('span', 'barra-nome', nome)), `barra-${id}`);
-      if (atual) a.setAttribute('aria-current', 'page');
+      if (atual) {
+        a.setAttribute('aria-current', 'page');
+        // tocar na aba em que já se está não empilha a mesma tela no "voltar"
+        a.addEventListener('click', ev => {
+          if (ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+          ev.preventDefault();
+          irPara(id, j);
+        });
+      }
       return a;
     }));
   }
@@ -312,6 +322,10 @@
     const outras = jornadas.filter(j => j !== onde.jornada).map(j => ({ j, c: contaDe(j) })).filter(x => x.c.feitas)
       .map(({ j, c }) => comFoco(link('unidade outra', G.endereco('progresso', j.id), el('span', 'unidade-icone', D.icone(j.icone, 32)),
         el('span', 'unidade-texto', el('small', null, 'Outra jornada'), soLeitor(': '), j.titulo), el('span', 'unidade-conta', `${c.feitas} de ${c.total}`, soLeitor(' partes feitas'))), `outra-${j.id}`));
+    // unidade que não carregou se diz na tela: sem isso, parece que o progresso sumiu
+    const falhas = conta.blocos.filter(b => b.u.situacao === 'falhou').map(b => b.numero);
+    const aviso = falhas.length > 0 && el('div', 'cartao falha', el('p', null, `${falhas.length > 1 ? `As unidades ${falhas.join(', ')} não carregaram` : `A unidade ${falhas[0]} não carregou`}. O que você já fez continua guardado neste aparelho.`), tentarDeNovo());
+    if (!conta.feitas && aviso) return [el('div', 'progresso-tela', topo, el('div', 'progresso-cabeca', el('h1', null, 'Seu progresso')), el('div', 'progresso-lista', aviso, ...outras))];
     if (!conta.feitas) {
       const seguir = conta.atual ? comFoco(linkDaParte('primario', conta.atual, 'Ir para a primeira parte'), 'seguir') : link('primario', G.endereco('aprender', onde.jornada.id), 'Ir para a trilha');
       const texto = P.disponivel ? 'Nada por aqui ainda. Faça a primeira parte e volte para ver.' : 'Este navegador não deixa guardar o progresso.';
@@ -330,6 +344,7 @@
     const breve = conta.blocos.filter(b => b.u.situacao === 'em-breve').map(b => b.numero);
     const recomecar = comFoco(botao('recomecar', 'Recomeçar do zero'), 'recomecar');
     recomecar.addEventListener('click', () => {
+      aApagar = onde.jornada;
       $('recomecar-texto').textContent = `O progresso da jornada ${onde.jornada.do} será apagado deste aparelho. Não dá para desfazer.`;
       $('recomecar').showModal();
     });
@@ -337,7 +352,7 @@
       el('div', 'progresso-cabeca', el('h1', null, 'Seu ', el('span', null, 'progresso')), el('span', 'sol'), boneco('uni', 'comemora')),
       el('div', 'progresso-numeros', el('div', 'cartao', numero(`${conta.feitas} de ${conta.total}`, 'partes feitas'), partes),
         total > 0 && el('div', 'cartao destaque', numero(`${acertos} de ${total}`, 'acertos de primeira'))),
-      el('div', 'progresso-lista', ...cartoes,
+      el('div', 'progresso-lista', aviso, ...cartoes,
         breve.length > 0 && el('p', 'cartao breve', D.icone('cadeado', 24, APOIO), breve.length > 1 ? `Unidades ${breve[0]} a ${breve[breve.length - 1]} · em breve` : `Unidade ${breve[0]} · em breve`),
         ...outras, el('p', 'progresso-pe', 'Guardado só neste aparelho. ', recomecar)),
       el('div', 'progresso-festa', boneco('bia', 'comemora'), boneco('uni', 'comemora')))];
@@ -373,6 +388,7 @@
       return b;
     }));
   }
+  let aApagar = null;   // a jornada escrita no texto da folha, e não a que estiver na tela na hora do toque
   function prepararFolhas() {
     const js = $('jornadas'), d = $('recomecar');
     $('jornadas-fechar').append(D.icone('fechar', 24, TINTA));
@@ -380,9 +396,11 @@
     for (const f of [js, d]) f.addEventListener('click', ev => { if (ev.target === f) f.close(); });   // toque fora da folha
     $('recomecar-nao').addEventListener('click', () => d.close());
     $('recomecar-sim').addEventListener('click', () => {
-      P.apagar(onde.jornada.unidades.map(u => u.id));
+      const j = aApagar;
       d.close();
-      irPara('aprender', onde.jornada.id);
+      if (!j) return;
+      P.apagar(j.unidades.map(u => u.id));
+      irPara('aprender', j.id);
     });
   }
 

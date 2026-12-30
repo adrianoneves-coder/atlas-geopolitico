@@ -1,5 +1,5 @@
 /*
- * Laboratório · Aplicativo: as regras das telas, sem DOM (testadas por atlas/tools/testar-lab-trilha.mjs).
+ * Laboratório · Aplicativo: as regras das telas, sem DOM (testadas por atlas/lab/trilha/testar-trilha.mjs).
  *
  * Uma jornada é { id, titulo, do, icone, unidades }; uma unidade carregada (trilha.js) é
  *   { id, titulo, icone, fim, situacao: 'pronta' | 'em-breve' | 'falhou', pergunta, partes: [{ id, tipo, titulo, vale }] }
