@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* Confere atlas/lab/catalogo.json (formato em atlas/lab/LEIAME.md): cada linha bem formada, todo endereço existente, e
    nada do laboratório de fora: unidades, partes, cenas de vinhetas.js, protótipos e imagens de arte/ e img/.
-   Uso:  node atlas/tools/testar-catalogo.mjs            confere
-         node atlas/tools/testar-catalogo.mjs --faltam   escreve as linhas que faltam, prontas para revisar e colar */
+   Uso:  node atlas/lab/testar-catalogo.mjs            confere
+         node atlas/lab/testar-catalogo.mjs --faltam   escreve as linhas que faltam, prontas para revisar e colar */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -113,7 +113,7 @@ if (process.argv.includes('--faltam')) {
   console.error(faltam.length ? `${faltam.length} linha(s) para revisar (nome, grupo, onde) e colar em "itens".` : 'Não falta nada.');
 } else {
   for (const f of faltam) erros.push(`falta no catálogo: ${f.tipo} ${f.id} (${f.endereco})`);
-  if (faltam.length) erros.push('as linhas que faltam, prontas para colar: node atlas/tools/testar-catalogo.mjs --faltam');
+  if (faltam.length) erros.push('as linhas que faltam, prontas para colar: node atlas/lab/testar-catalogo.mjs --faltam');
   assert.equal(erros.length, 0, `\n${erros.join('\n')}\n`);
   const conta = SITUACOES.map(s => `${itens.filter(i => i.situacao === s).length} ${s}`).join(', ');
   console.log(`Catálogo do laboratório: ${itens.length} linhas (${conta}). OK.`);

@@ -1,12 +1,12 @@
 # Laboratório: o catálogo
 
-A página do laboratório (`index.html`, `catalogo.css`, `catalogo.js`) mostra o que está em `catalogo.json`: cada unidade, parte, tela, cena animada, protótipo e imagem, com a situação e a frase do dono que a definiu. **Quem cria unidade, cena, tela ou imagem no laboratório põe a linha dela aqui, no mesmo PR.** O teste `atlas/tools/testar-catalogo.mjs` reprova o PR que esquecer.
+A página do laboratório (`index.html`, `catalogo.css`, `catalogo.js`) mostra o que está em `catalogo.json`: cada unidade, parte, tela, cena animada, protótipo e imagem, com a situação e a frase do dono que a definiu. **Quem cria unidade, cena, tela ou imagem no laboratório põe a linha dela aqui, no mesmo PR.** O teste `atlas/lab/testar-catalogo.mjs` acusa o que faltar: rode antes de abrir o PR.
 
 O formato das lições está em `unidade/LEIAME.md`.
 
 ## Registrar uma coisa nova
 
-1. `node atlas/tools/testar-catalogo.mjs --faltam` escreve as linhas que faltam, com endereço e peso já preenchidos.
+1. `node atlas/lab/testar-catalogo.mjs --faltam` escreve as linhas que faltam, com endereço e peso já preenchidos.
 2. Revise o nome, o `grupo` e, na imagem, o `onde`. Cole em `itens`, junto das irmãs: a ordem do arquivo é a ordem da página.
 3. Se for entrega para o dono ver, acrescente `"novo": { "data": "AAAA-MM-DD", "mudou": "uma linha" }`. Com isso ela aparece no alto, em "Para você avaliar".
 4. Rode o teste sem `--faltam` e troque a versão (abaixo).
