@@ -5,6 +5,27 @@ O formato é o do backlog, porque `tools/painel.mjs` lê os dois.
 
 ## Feito
 
+### A-126 · Tocador: os cinco personagens novos nas telas do jogo
+- **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
+- **Feito por:** Opus 5.6 (`dev-m`, interrompido três vezes por quedas do aplicativo); revisão Sonnet, com três defeitos a corrigir e cinco detalhes, corrigidos pela orquestradora na mesma branch. PR 175 mesclado em 2026-12-29 pela exceção do laboratório.
+- **Depende de:** A-127 (mexe nos mesmos arquivos do tocador).
+- Estava bloqueada pelo PR 164. Em 2026-12-28 a sessão de design relatou que o dono escreveu no chat dela "aprova o 164 e desenha as primeiras telas do app"; o PR aparece no GitHub mesclado pela conta dele (commit `31e6614`), só com `personagens/` e `design/visual-novo/`. Os nomes já estavam fechados: Bia (capivara), Cara (cachorra), Tuca (tucano), Piter (gato) e Uni (unicórnio).
+- O lugar de cada um segue `design/visual-novo/LEIAME.md`: Bia na trilha e na folha de retorno, Tuca na cena da pergunta, Cara nas telas de mapa, Uni no fim da parte, Piter na dica.
+- [x] A arte vem de `personagens/` sem ser redesenhada: uma imagem leve de cada personagem de frente, copiada para dentro de `atlas/lab/`, em PNG e não em SVG (no Samsung Internet do dono o SVG sai com a cor errada). O tamanho de cada arquivo fica listado no relato. `personagens/` e `design/` não mudam.
+- [x] Na unidade 1 do dinheiro, as quatro partes mostram os personagens nos lugares do desenho, e a unidade deixa de ser "sem guia". Quem fala numa tela é quem aparece nela.
+- [x] Na trilha, a Bia aparece como na tela 1 do desenho.
+- [x] Em tela baixa (360 × 640), o personagem da cena sai para o texto caber, como o desenho prevê.
+- [x] Piter só entra se o tocador já tiver a dica; se não tiver, fica listado como "não feito", sem criar função nova.
+- [x] Expressões (neutro, acertou, errou, pensando): usar as de `personagens/expressoes/`, na `main` desde 2026-12-28 (PR 169). Nada de expressão desenhada por conta própria.
+- [x] **Roupa de época:** na tela que conta um episódio da Mesopotâmia, da Lídia, de Atenas, do Rio de 1808 ou da Alemanha de 1923, o personagem aparece com a roupa de lá (`atlas/lab/unidade/arte/epoca/`, C-55, PR 171), se ela existir para ele; nas outras telas, a roupa de sempre. Nenhum texto trata a roupa como a do dia a dia da época. Para o Piter de perto, usar a arte de `personagens/expressoes/`.
+- [x] As unidades do petróleo continuam abrindo sem erro. O que fazer com o Rumo e a Lia nelas (o desenho e o nome nos textos) fica listado para o dono, sem mudar texto de lição.
+- [x] Cada imagem tem texto alternativo ou fica marcada como decorativa; nada de informação só no desenho.
+- [x] Sem rolagem em 375 × 812 e em 1280 × 800 na unidade do dinheiro inteira; console sem erros; `validar-unidade.mjs` e `check-data` passam; versão do laboratório trocada.
+- Só mexe em `atlas/lab/`.
+- **Como ficou:** 17 imagens de 7 a 14 kB; versão `2026-12-29a`. Piter entrou em três cenas (lição 1, tela 3; lição 2, tela 5; Brasil, tela 5) porque os desenhos do PR 173, aprovados pelo dono em 2026-12-29, o mostram lá, embora o tocador ainda não tenha a dica.
+- **Não testado:** celular de verdade, Samsung Internet, leitor de tela e celular deitado.
+- **Fica para depois:** o petróleo continua com o Rumo e a Lia.
+
 ### A-127 · Visual novo no tocador e na trilha: fundo claro e cor cheia por momento
 - **Porte:** G · **Modelo:** Fable 5.2; revisão Opus e Sonnet · **Meta:** Jogo 2
 - **Feito por:** Fable 5.2 (`dev-m` com o modelo trocado); revisão Opus e Sonnet na primeira rodada (três defeitos altos: erro quando a arte não carregava, tela deitada sem como responder, opção certa atrás da folha) e Opus na segunda (um alto: o gráfico sumia em "Ver o gráfico"); tudo corrigido na mesma branch. A correção final dos gráficos foi conferida no navegador pela orquestradora (Opus 5.6). PR 174 mesclado em 2026-12-29 pela exceção do laboratório.
