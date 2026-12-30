@@ -4,7 +4,7 @@ O tocador (`atlas/lab/unidade/`) lê uma unidade de `unidades/<id>.json` e toca 
 
 Conferir antes de entregar: `node atlas/lab/unidade/validar-unidade.mjs atlas/lab/unidade/unidades/<id>.json` (termina com "OK: nenhum erro").
 
-Unidades de hoje: `ormuz-amostra` (a amostra antiga), `ormuz-fotos` (sete telas soltas com fotos), `amostra-graficos` (cinco telas com o gráfico de linha e o de partes, com números da EIA) e `ormuz-brasil`, a unidade do roteiro aprovado (`codex/entregas/C-41-quadros.json`). Por ora, `ormuz-brasil` tem só a lição 1 ("A saída do Golfo"), com as 8 telas na ordem do roteiro e sem mudança de texto, mais a `imagem` nas telas 1, 3 e 6; a cena está vazia (só o `objetivo`) e não aparece na lista. `petroleo-u1-fable` é a unidade 1 da trilha do petróleo, completa (A-109): lições `l1`, `l2` e `l3`, a parte `brasil` ("E no Brasil?") e a cena com a abertura A (`cena-A`). `petroleo-u2-fable` é a unidade 2 ("Sobra e falta", A-110), com as mesmas cinco partes e a cena no palco de arte. `petroleo-u3-fable` é a unidade 3 da mesma trilha, "Quem tem e quem precisa" (A-111), com as mesmas cinco partes e a cena no palco de arte. Uma amostra de roteiro (A-107): `perguntas-refeitas` (parte `refeitas`: as telas 4, 5 e 6 de `ormuz-fotos` com as mesmas fotos e fatos e perguntas novas; `ormuz-fotos` fica como estava, para comparar). `dinheiro-u1` é a unidade 1 da jornada do dinheiro, "O que é dinheiro?" (A-124): lições `l1`, `l2` e `l3` e a parte `brasil` ("E no Brasil?"), com 23 telas, 18 delas com cenas desenhadas (abaixo, as linhas do catálogo a partir de `jeitos-de-pagar`), quatro com mapa e dois gráficos. Não tem cena com personagens (`cena` só com o `objetivo`) e não mostra o Rumo nem a Lia em lugar nenhum: `quem` é sempre `null` nas telas, e `"sem_guia": true` (abaixo) tira o Rumo da tela inicial, da abertura das partes, do aviso de revisão e do fim. Os dois personagens novos, Tuca (o tucano que chuta) e Bia (a capivara que explica), ainda não têm desenho: aparecem só pelo nome, dentro da fala, apresentados na primeira vez em cada parte.
+Unidades de hoje: `ormuz-amostra` (a amostra antiga), `ormuz-fotos` (sete telas soltas com fotos), `amostra-graficos` (cinco telas com o gráfico de linha e o de partes, com números da EIA) e `ormuz-brasil`, a unidade do roteiro aprovado (`codex/entregas/C-41-quadros.json`). Por ora, `ormuz-brasil` tem só a lição 1 ("A saída do Golfo"), com as 8 telas na ordem do roteiro e sem mudança de texto, mais a `imagem` nas telas 1, 3 e 6; a cena está vazia (só o `objetivo`) e não aparece na lista. `petroleo-u1-fable` é a unidade 1 da trilha do petróleo, completa (A-109): lições `l1`, `l2` e `l3`, a parte `brasil` ("E no Brasil?") e a cena com a abertura A (`cena-A`). `petroleo-u2-fable` é a unidade 2 ("Sobra e falta", A-110), com as mesmas cinco partes e a cena no palco de arte. `petroleo-u3-fable` é a unidade 3 da mesma trilha, "Quem tem e quem precisa" (A-111), com as mesmas cinco partes e a cena no palco de arte. Uma amostra de roteiro (A-107): `perguntas-refeitas` (parte `refeitas`: as telas 4, 5 e 6 de `ormuz-fotos` com as mesmas fotos e fatos e perguntas novas; `ormuz-fotos` fica como estava, para comparar). `dinheiro-u1` é a unidade 1 da jornada do dinheiro, "O que é dinheiro?" (A-124): lições `l1`, `l2` e `l3` e a parte `brasil` ("E no Brasil?"), com 23 telas, 18 delas com cenas desenhadas (abaixo, as linhas do catálogo a partir de `jeitos-de-pagar`), quatro com mapa e dois gráficos. Não tem parte de cena (`cena` só com o `objetivo`) nem o Rumo e a Lia: `quem` é sempre `null` nas telas, e quem aparece são os cinco personagens novos, pelo campo `turma` (abaixo, "A turma").
 
 ## Estrutura
 
@@ -21,7 +21,36 @@ Unidades de hoje: `ormuz-amostra` (a amostra antiga), `ormuz-fotos` (sete telas 
 - A cena toca como "abertura A + `cena.telas`" e "abertura B + `cena.telas`". Abertura vazia não aparece na lista.
 - `objetivo` (opcional, na lição e na cena, até 90 caracteres): o que a parte investiga, em uma frase. É a fala da tela de abertura, menos na primeira parte da unidade (abaixo).
 - `abertura` (opcional, na lição e na cena; na cena vale para todas as aberturas, A e B): a ilustração da tela de abertura da parte (abaixo). Não confundir com `unidade.abertura` (a fala e o mapa da unidade) nem com `cena.aberturas` (as telas).
-- `unidade.sem_guia` (opcional, só `true`): a unidade não mostra o Rumo. Somem a figura dele na tela inicial da unidade, na tela de abertura de cada parte, no aviso "Vamos rever o que escapou" e na tela do fim, e o leitor de tela deixa de dizer "Rumo:" antes da fala de abertura; o texto ocupa a largura toda, sem o espaço da figura. Com o campo, nenhuma tela pode ter `quem` nem palco com `personagens` (erro no validador): é para unidade que não usa o Rumo nem a Lia. Sem o campo, nada muda. Hoje só `dinheiro-u1` usa.
+- `unidade.sem_guia` (opcional, só `true`): a unidade não mostra o Rumo. Somem a figura dele na tela inicial da unidade, na tela de abertura de cada parte, no aviso "Vamos rever o que escapou" e na tela do fim, e o leitor de tela deixa de dizer "Rumo:" antes da fala de abertura; o texto ocupa a largura toda, sem o espaço da figura. Com o campo, nenhuma tela pode ter `quem` nem palco com `personagens` (erro no validador): é para unidade que não usa o Rumo nem a Lia. Sem o campo, nada muda. Hoje nenhuma unidade usa.
+- `unidade.turma` (opcional): a unidade usa os personagens novos no lugar do Rumo e da Lia (abaixo, "A turma"). Não vale junto com `sem_guia`.
+
+## A turma
+
+Bia (a capivara que explica), Tuca (o tucano que chuta), Cara (a cachorra), Piter (o gato) e Uni (a unicórnio da festa). Quem aparece, onde e com que roupa é dado da unidade; o que existe de cada um (nome, rostos e roupas) está no catálogo de `turma.js`.
+
+```json
+"unidade": { "id": "dinheiro-u1", "turma": { "guia": "bia", "fim": "uni" } }
+"telas": [ { "tipo": "escolha", "quem": null, "turma": { "cena": "tuca", "roupa": "mesopotamia" } } ]
+```
+
+| Campo | O que faz |
+|---|---|
+| `unidade.turma.guia` | obrigatório: quem aparece na tela inicial da unidade, na abertura das partes, no aviso de revisão e na folha do retorno |
+| `unidade.turma.fim` | opcional: quem festeja na tela do fim (sem o campo, quem guia) |
+| `turma.cena` (da tela) | opcional: quem fica no palco, numa coluna só dele à esquerda do desenho ou do mapa. Sem o campo, ninguém: é o caso da tela que precisa da largura toda (caminho de ordenar, gráfico, mapa de tocar) |
+| `turma.folha` (da tela) | opcional: quem fica na folha do retorno (sem o campo, quem guia) |
+| `turma.roupa` (da tela) | opcional: `mesopotamia`, `lidia`, `atenas`, `rio-1808` ou `alemanha-1923`, para a tela que conta aquele episódio. Vale para quem está na cena e na folha; quem não tem a roupa aparece com a de sempre |
+
+**Regras.**
+
+- Quem fala é quem aparece: o palpite errado é do Tuca, a explicação é da Bia. O nome de quem fala está no texto; a figura é decorativa (`aria-hidden`) e nenhuma informação fica só nela.
+- A roupa de época é ilustração: não prova o que se vestia no dia a dia, e nenhum texto deve dizer isso.
+- **O personagem não cobre nada.** O desenho, o mapa e os botões do palco começam depois da coluna dele. Com foto ou gráfico por cima do palco, ele sai. Se quem está na cena é o mesmo da folha, ele passa para a folha e o desenho volta à largura toda.
+- **Rosto.** `neutro` na abertura e no palpite, `pensando` na pergunta, `acertou` e `errou` na resposta. Uni só tem o da festa. Com roupa de época há um rosto só, e a reação é o movimento. Os movimentos somem com "reduzir movimento".
+- **Quando falta altura,** o personagem cede antes do texto: na folha fica só o rosto, num círculo ao lado do título (`folha-justa`), e sai se a tela ainda rolar (`folha-sem-boneco`). Em tela de até 700 px de altura, a coluna da cena não aparece, a folha já vem com o rosto e a Uni passa para o lado do título do fim.
+- Arquivo que não carrega: a roupa cai para o rosto comum, o rosto cai para o neutro e, sem ele, a figura some, sem ícone quebrado e sem buraco.
+
+As imagens são PNG: `arte/turma/<quem>-<rosto>.png` e `arte/epoca/<quem>-<roupa>-360.png` (ver `arte/LEIAME.md`). Personagem, rosto ou roupa nova: pôr o arquivo e acrescentar em `catalogo`. O validador recusa quem não existe e avisa se faltar o arquivo ou se ninguém da tela tiver a roupa.
 
 ## O visual
 
@@ -521,6 +550,6 @@ O tocador informa a tela aberta com `LabRevisao.contexto({...})`, no formato de 
 
 ## Versão dos arquivos
 
-Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) e a trilha (`trilha/index.html`) estão em `?v=2026-12-28d`, sempre a mesma nas duas, e as páginas de `animacoes/` em `?v=2026-12-18b`.
+Ao mudar CSS ou JavaScript do laboratório (tocador e `animacoes/`), trocar o valor de `v` nos endereços desses arquivos nas páginas que os usam (e no texto "versão ..." da página), porque o site guarda os arquivos por dez minutos e o celular pode guardar por mais. Cada página leva a versão dos seus próprios arquivos: hoje o tocador (`unidade/index.html`) e a trilha (`trilha/index.html`) estão em `?v=2026-12-29a`, sempre a mesma nas duas, e as páginas de `animacoes/` em `?v=2026-12-18b`.
 
-O valor é a data do dia com uma letra (`2026-12-28d`). O tocador e a trilha leem o `v` do endereço do próprio script e o repetem ao buscar os arquivos de dados (`unidades/<id>.json`, `fatos.json`, `lugares.json`, `img/creditos.json`, `arte/palco.json` e `trilha.json`). Por isso **mudança só de conteúdo também pede versão nova**: sem ela, o celular pode mostrar o texto velho. Basta trocar nas duas páginas; não há versão escrita dentro do JavaScript.
+O valor é a data do dia com uma letra (`2026-12-29a`). O tocador e a trilha leem o `v` do endereço do próprio script e o repetem ao buscar os arquivos de dados (`unidades/<id>.json`, `fatos.json`, `lugares.json`, `img/creditos.json`, `arte/palco.json` e `trilha.json`). Por isso **mudança só de conteúdo também pede versão nova**: sem ela, o celular pode mostrar o texto velho. Basta trocar nas duas páginas; não há versão escrita dentro do JavaScript.

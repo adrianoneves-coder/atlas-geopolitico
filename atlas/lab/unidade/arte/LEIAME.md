@@ -12,6 +12,12 @@ A [prancha](../../../../codex/entregas/C-48-prancha.md) mostra a escala proposta
 
 Os dois navios e o caminhão das cenas não têm arquivo aqui: são desenhados por código em `../pecas.js`, e o catálogo `palco.json` os marca com `desenho` em vez de `arquivo`. Para usar uma imagem no lugar de um deles, ver "Peça desenhada por código" no [LEIAME do tocador](../LEIAME.md).
 
+## A turma (A-126)
+
+- `turma/<quem>-<rosto>.png`: Bia, Tuca, Cara e Piter com os rostos `neutro`, `pensando`, `acertou` e `errou`, e Uni com `acertou`. São reduções dos originais de `personagens/expressoes/` (600 px de altura, 128 cores, transparência), sem mudança no desenho: 7 a 14 KB cada. Mudou o original, refazer a redução.
+- `epoca/<quem>-<roupa>-360.png`: as roupas de época que o tocador usa. As roupas são ilustração, não prova do que se vestia no dia a dia.
+- Quem usa: `../turma.js` (ver "A turma" no [LEIAME do tocador](../LEIAME.md)).
+
 ## C-52 · Fundos e peças
 
 - `cais-vazio.webp`, `refinaria.webp` e `patio-caminhoes.webp` têm 1280 × 960. Os respectivos `-celular.webp` são recortes centrais de 750 × 680. Linha dos pés proposta a 78% nos três. No cais, mar livre entre 39% e 52%. Chão livre a partir de 55% no cais, 58% na refinaria e 54% no pátio.

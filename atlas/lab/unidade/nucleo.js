@@ -687,6 +687,24 @@
     const fatos = (dados && dados.fatos) || {};
     const paises = (dados && dados.paises) || {};
 
+    const daTurma = (dados && dados.turma) || {};
+    function conferirQuem(q, onde) {
+      if (!tem(daTurma, q)) erro(onde, `personagem que não existe em turma.js: ${JSON.stringify(q)} (há ${Object.keys(daTurma).join(', ')})`);
+    }
+    // "turma" da tela: { "cena"?, "folha"?, "roupa"? }
+    function conferirTurma(t, onde) {
+      if (t.turma == null) return;
+      const o = `${onde}.turma`, x = t.turma;
+      if (!ehObjeto(u.unidade) || !ehObjeto(u.unidade.turma)) { erro(o, 'só vale em unidade com "unidade.turma"'); return; }
+      if (!ehObjeto(x)) { erro(o, 'tem de ser { "cena", "folha", "roupa" }'); return; }
+      const sobram = Object.keys(x).filter(k => !['cena', 'folha', 'roupa'].includes(k));
+      if (sobram.length) erro(o, `campo que não existe: ${sobram.join(', ')} (use "cena", "folha" e "roupa")`);
+      for (const k of ['cena', 'folha']) if (x[k] != null) conferirQuem(x[k], `${o}.${k}`);
+      if (x.roupa == null) return;
+      if (!Object.values(daTurma).some(p => p.roupas.includes(x.roupa))) erro(`${o}.roupa`, `roupa que não existe em turma.js: ${JSON.stringify(x.roupa)}`);
+      else if (![x.cena, x.folha || u.unidade.turma.guia].some(q => tem(daTurma, q) && daTurma[q].roupas.includes(x.roupa))) aviso(`${o}.roupa`, `ninguém desta tela tem a roupa "${x.roupa}": aparecem com a de sempre`);
+    }
+
     if (!ehObjeto(u)) { erro('arquivo', 'não é um objeto JSON'); return { erros, avisos }; }
     if (!ehObjeto(u.unidade)) erro('unidade', 'falta o bloco "unidade"');
     else {
@@ -704,6 +722,18 @@
         // nem palco com personagem, em tela nenhuma nem nas aberturas: o palco desenharia o Rumo ou a Lia
         const temPersonagem = v => ehLista(v) ? v.some(temPersonagem) : ehObjeto(v) && Object.entries(v).some(([k, x]) => (k === 'personagens' && ehLista(x) && x.length > 0) || temPersonagem(x));
         if (temPersonagem(u)) erro('unidade.sem_guia', 'com "sem_guia", nenhum palco pode ter "personagens"');
+        if (u.unidade.turma != null) erro('unidade.sem_guia', 'não vale junto com "turma": a unidade com a turma tem guia');
+      }
+      // "turma": a unidade usa os personagens novos (turma.js) no lugar do Rumo e da Lia
+      if (u.unidade.turma != null) {
+        const t = u.unidade.turma, o = 'unidade.turma';
+        if (!ehObjeto(t)) erro(o, 'tem de ser { "guia": "bia", "fim": "uni" }');
+        else {
+          const sobram = Object.keys(t).filter(k => !['guia', 'fim'].includes(k));
+          if (sobram.length) erro(o, `campo que não existe: ${sobram.join(', ')} (use "guia" e "fim")`);
+          conferirQuem(t.guia, `${o}.guia`);
+          if (t.fim != null) conferirQuem(t.fim, `${o}.fim`);
+        }
       }
     }
 
@@ -810,6 +840,8 @@
       if (!TIPOS.includes(t.tipo)) erro(onde, `tipo desconhecido: ${JSON.stringify(t.tipo)} (o tocador mostra uma caixa cinza)`);
       if (t.tipo === 'fala' && contexto !== 'cena') erro(onde, 'tela "fala" só vale na cena');
       if (t.quem != null && !QUEM.includes(t.quem)) erro(onde, `"quem" é "rumo", "lia" ou null (veio ${JSON.stringify(t.quem)})`);
+      if (t.quem != null && ehObjeto(u.unidade) && u.unidade.turma != null) erro(onde, 'em unidade com "turma", "quem" (Rumo e Lia) é null: use "turma" da tela');
+      conferirTurma(t, onde);
       if (t.fala != null && typeof t.fala !== 'string') erro(onde, '"fala" tem de ser texto');
       if (typeof t.fala === 'string' && t.fala.length > MAX_FALA) erro(onde, `fala com ${t.fala.length} caracteres (máximo ${MAX_FALA})`);
       if (!ehTexto(t.fala)) aviso(onde, 'tela sem fala');
