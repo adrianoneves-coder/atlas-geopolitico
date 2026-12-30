@@ -1814,10 +1814,10 @@
         "url": "https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/inflation-1923.html",
         "tipo": "museu",
         "como_li": "página lida em 2026-12-29 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
-        "trecho": "Jedermann versuchte, Bargeld schnellstmöglich in Sachwerte einzutauschen.",
+        "trecho": "Oft erfolgten die Lohnzahlungen täglich. [...] Jedermann versuchte, Bargeld schnellstmöglich in Sachwerte einzutauschen.",
         "lido_em": "2026-12-29"
       },
-      "obs": "Texto de Michael Kunzel para o Deutsches Historisches Museum, em Berlim, com data de 14 de setembro de 2014. Em português: todos tentavam trocar o dinheiro vivo por bens o mais rápido possível. A frase anterior da página diz que o pagamento dos salários era muitas vezes diário."
+      "obs": "Texto de Michael Kunzel para o Deutsches Historisches Museum, em Berlim, com data de 14 de setembro de 2014. Em português: muitas vezes, os salários eram pagos todos os dias; todos tentavam trocar o dinheiro vivo por bens o mais rápido possível."
     },
     {
       "id": "din-bundestag-1923-metade-a-tarde",
@@ -1881,7 +1881,7 @@
         "trecho": "Salt was another commodity money, difficult to obtain, [...] easily perishable, therefore checking the accumulation of wealth",
         "lido_em": "2026-12-29"
       },
-      "obs": "Página em inglês do Banco Central do Brasil, sem data de publicação: o ano mostrado é o da leitura. O segundo pedaço do trecho fala das mercadorias em geral, não do sal nem do peixe. Que peixe fresco estraga e que areia sobra é do senso comum, não vem da fonte."
+      "obs": "Página em inglês do Banco Central do Brasil, sem data de publicação: o ano mostrado é o da leitura. O segundo pedaço do trecho fala das mercadorias em geral, não do sal nem do peixe. Que peixe fresco estraga, que o sal não estraga e que areia sobra é do senso comum, não vem da fonte."
     },
     {
       "id": "din-bocm-sal-etiopia",
@@ -1906,14 +1906,14 @@
       "unidade": null,
       "ano": "1994",
       "fonte": {
-        "nome": "Lei nº 9.069, de 29 de junho de 1995 (Plano Real), art. 1º",
+        "nome": "Lei nº 9.069, de 29 de junho de 1995 (Plano Real), arts. 1º e 25",
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l9069.htm",
         "tipo": "oficial",
         "como_li": "página lida em 2026-12-29 com a ferramenta de leitura de páginas (WebFetch), sem navegador; o trecho é o que a ferramenta devolveu",
-        "trecho": "A partir de 1º de julho de 1994, a unidade do Sistema Monetário Nacional passa a ser o REAL",
+        "trecho": "A partir de 1º de julho de 1994, a unidade do Sistema Monetário Nacional passa a ser o REAL [...] todos os valores expressos em Cruzeiros Reais em 30 de junho de 1994 [...] pela paridade fixada para aquela data",
         "lido_em": "2026-12-29"
       },
-      "obs": "A lei confirmou o que as medidas provisórias já tinham posto em vigor. Nos artigos 14 e 19, ela manda converter para o real, pela paridade daquele dia, as obrigações que estavam em cruzeiros reais. A paridade (2.750 por 1) está na cartilha do Banco Central."
+      "obs": "A lei confirmou o que as medidas provisórias já tinham posto em vigor. Pelo art. 25, § 1º, os valores em cruzeiros reais viraram real “pela paridade fixada para aquela data”; os artigos 14 e 19 mandam fazer o mesmo com as obrigações. A lei não traz o número da paridade: os 2.750 por 1 estão na cartilha do Banco Central."
     }
   ]
 }

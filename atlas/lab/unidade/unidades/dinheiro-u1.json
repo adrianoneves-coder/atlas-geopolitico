@@ -58,7 +58,7 @@
     },
     {
       "n": 5,
-      "elo": "No Brasil, o dinheiro já foi pano, açúcar e fumo; depois, moeda de metal e bilhete de papel. De 1986 a 1994, a moeda mudou cinco vezes, e 2.750 cruzeiros reais viraram 1 real. No Pix, nada viaja: muda o número nas duas contas.",
+      "elo": "No Brasil, o dinheiro já foi pano, açúcar e fumo; depois, moeda de metal e bilhete de papel. De 1986 a 1994, a moeda mudou cinco vezes, e 2.750 cruzeiros reais viraram 1 real. No Pix, nenhuma nota viaja: muda o número nas duas contas.",
       "fatos": [
         "din-bcb-colonia-mercadorias",
         "din-bcb-1808-falta-moeda",
@@ -600,7 +600,7 @@
             "cena": "bia",
             "roupa": "alemanha-1923"
           },
-          "fala": "Por quê? Em 1923, o governo alemão assume os salários de grevistas no Ruhr, região do país. Falta dinheiro. De onde ele tira?",
+          "fala": "Por quê? Em 1923, há greve no Ruhr, região da Alemanha, e o governo paga quem parou. Falta dinheiro. De onde ele tira?",
           "acao": "Dê um palpite.",
           "vinheta": {
             "nome": "cofre-do-governo",
@@ -614,7 +614,7 @@
           ],
           "certa": 0,
           "se_errar": null,
-          "descoberta": "Do banco central, que cuida do dinheiro do país. Ele cobriu a falta com dinheiro novo. Com dinheiro demais, a confiança cai, e cada marco compra menos.",
+          "descoberta": "Do banco central, que cuida do dinheiro do país. Ele cobriu as contas do governo com dinheiro novo. Com dinheiro demais, cada marco compra menos.",
           "fatos": [
             "din-bundesbank-1923-deficit",
             "din-fmi-demais-desgasta"
@@ -717,7 +717,7 @@
           ],
           "certa": 1,
           "se_errar": null,
-          "descoberta": "Continuam valendo como dinheiro, ao lado da moeda. O que as pessoas aceitam não muda de um dia para o outro.",
+          "descoberta": "Continuam valendo, ao lado da moeda de metal. Pano, açúcar e fumo ainda eram aceitos como dinheiro.",
           "fatos": [
             "din-bcb-colonia-mercadorias"
           ],
@@ -730,11 +730,11 @@
             "cena": "bia",
             "roupa": "rio-1808"
           },
-          "fala": "Rio de Janeiro, 1808. Agora se usa moeda de metal, mas o ouro diminui, os gastos crescem e falta moeda. O que entra no lugar dela?",
+          "fala": "Rio de Janeiro, 1808. Sai menos ouro das minas, os gastos crescem e falta moeda de metal. O que aparece para ajudar?",
           "acao": "Escolha uma.",
           "vinheta": {
             "nome": "falta-de-moeda",
-            "depois": "papel no lugar da moeda"
+            "depois": "o dinheiro de papel"
           },
           "opcoes": [
             "Joias da corte",
@@ -743,7 +743,7 @@
           ],
           "certa": 2,
           "se_errar": "Faltava metal. Pense em algo que um banco possa fazer e assinar, prometendo que vale.",
-          "descoberta": "Bilhetes de papel. O Banco do Brasil nasceu em 1808 e lançou os primeiros em 1810. São os avós das notas de hoje.",
+          "descoberta": "Bilhetes de papel. O Banco do Brasil nasceu em 1808 e lançou os seus primeiros em 1810. São os avós das notas de hoje.",
           "fatos": [
             "din-bcb-1808-falta-moeda"
           ],
@@ -756,20 +756,20 @@
           "turma": {
             "cena": "piter"
           },
-          "fala": "Muito depois, de 1986 a 1994, o dinheiro perde valor e os preços se enchem de zeros. O que o governo faz?",
+          "fala": "Muito depois, de 1986 a 1994, o dinheiro perde valor e os preços ficam enormes. O que o governo faz com o dinheiro?",
           "acao": "Dê um palpite.",
           "vinheta": {
             "nome": "corte-de-zeros",
             "depois": "mil viraram um"
           },
           "opcoes": [
-            "Corta zeros e troca a moeda",
-            "Proíbe preço com zero",
-            "Volta a pagar com açúcar"
+            "Troca a moeda por outra",
+            "Passa a usar o dólar",
+            "Volta à moeda de ouro"
           ],
           "certa": 0,
           "se_errar": null,
-          "descoberta": "Corta zeros e troca a moeda. Foram cinco trocas em oito anos; em três delas, mil da moeda velha viraram um da nova.",
+          "descoberta": "Troca a moeda por outra. Foram cinco trocas em oito anos. Em três delas, cortou zeros: mil da moeda velha viraram um da nova.",
           "fatos": [
             "din-bcb-cinco-padroes"
           ],
@@ -799,7 +799,7 @@
           ],
           "certa": 1,
           "se_errar": "Os preços passaram pela mesma conta. Quanto custa agora o que custava 2.750?",
-          "descoberta": "Não. O que custava 2.750 cruzeiros reais passou a custar 1 real. O número encolheu; o que ele compra, não.",
+          "descoberta": "Não ficou mais pobre. Na troca para o real, o que custava 2.750 cruzeiros reais passou a custar 1. O número encolheu; o que ele compra, não.",
           "fatos": [
             "din-bcb-cinco-padroes",
             "din-lei-real-1994"
@@ -813,7 +813,7 @@
           "turma": {
             "cena": "cara"
           },
-          "fala": "Hoje, você faz um Pix de 10 reais para um amigo. O que viaja do seu banco até o dele?",
+          "fala": "Hoje, você faz um Pix de 10 reais para um amigo. O que vai do seu banco até o dele?",
           "acao": "Escolha uma.",
           "vinheta": {
             "nome": "pix-entre-celulares",
@@ -833,13 +833,13 @@
             "depois": "só o número muda"
           },
           "opcoes": [
-            "Uma nota, num carro-forte",
+            "Uma nota de 10 reais",
             "Dez moedas de 1 real",
-            "Nada: mudam os números"
+            "Só números"
           ],
           "certa": 2,
           "se_errar": "Lembre da lição 2: o seu saldo é um número guardado num computador.",
-          "descoberta": "Nada. Em segundos, a sua conta diminui 10 e a dele aumenta 10. Pano, moeda, papel ou número: vale porque todo mundo aceita.",
+          "descoberta": "Só números. No Pix, em segundos, a sua conta diminui 10 e a do amigo aumenta 10. Pano, moeda, papel ou número: vale porque todo mundo aceita.",
           "fatos": [
             "din-bcb-pix-debita-e-credita",
             "din-bcb-pix-segundos",
