@@ -71,28 +71,6 @@ _(máximo de 3 itens)_
 
 ## Prontas
 
-### A-132 · Jornada do dinheiro, unidade 1: refazer a lição 3 e "E no Brasil?"
-- **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
-- **Depende de:** A-126 (as duas mexem em `dinheiro-u1.json`).
-- Retorno do dono em 2026-12-29, jogando a versão `2026-12-28d`:
-  - Lição 3, fim: "achei essa lição ruim, ficou muito desconexo os temas com os fatos históricos, n gostei.... vamos precisar rever".
-  - Lição 3, tela 1: "texto ficou escuro" (letra escura sobre o azul das telas de mapa).
-  - "E no Brasil?", abertura: "imagem ruim, podemos fazer algo melhor, mais sofisticado e bonito, mas mantendo nossa identidade visual".
-  - "E no Brasil?", tela 4 (de cada 100 pessoas, quantas usam mais o Pix): marcada "Pergunta ruim". Fim: "ruim kkk, ruim".
-  - Lição 1, tela 6 (pôr na ordem): marcada "Pergunta ruim".
-- **Leitura da orquestradora:** a lição 3 junta três países, três épocas e três assuntos (dívida, falta de moeda, dinheiro demais) sem uma história que os ligue; a do Brasil repete o defeito e ainda pede para chutar número.
-- [ ] A lição 3 conta uma história só, do começo ao fim, em que cada tela puxa a seguinte.
-- [ ] "E no Brasil?" também conta uma história só, sem pergunta de chutar porcentagem.
-- [ ] A tela 6 da lição 1 deixa de ser uma lista para ordenar datas.
-- [ ] A abertura de "E no Brasil?" ganha cena nova, no desenho do jogo.
-- [ ] O texto sobre o azul das telas de mapa fica mais leve de ler, com contraste de 4,5 ou mais.
-- [x] O roteiro novo passa pelo dono antes de virar tela. À pergunta "Monto a lição 3 e a do Brasil com esse roteiro novo?", ele respondeu em 2026-12-29: "Monta assim".
-- **Roteiro aprovado. Lição 3, só a Alemanha de 1920 a 1923, pelo preço do cartão-postal:** (1) em 1920 o cartão custa 5 centavos; e em 1923? (2) o cartão é o mesmo: o que mudou? O dinheiro passou a valer menos; (3) o governo assume salários de grevistas e falta dinheiro: de onde ele tira? Dinheiro novo do banco central; (4) você recebe o salário de manhã: guarda ou gasta logo? (5) como parou? O banco central deixou de bancar o governo.
-- **"E no Brasil?", do pano ao Pix, em ordem:** (1) colônia, pano e açúcar valem como dinheiro; (2) 1808, falta moeda, com a cena do baú (`falta-de-moeda`, que sai da A-129 e vem para cá); (3) 1986 a 1994, os preços se enchem de zeros: o governo corta zeros e troca a moeda; (4) 1994, 2.750 cruzeiros reais viram 1 real: você ficou mais pobre? Não; (5) quando você faz um Pix, o que viaja? Nada: muda o número nas duas contas.
-- **Lição 1, tela 6:** qual serviria melhor de dinheiro: peixe fresco, sal ou areia?
-- **A confirmar em fonte pública antes de entrar:** a tela 4 da lição 3, a do Pix e a do sal. O que não se confirmar é trocado e contado ao dono.
-- Fatos conferidos em fonte pública, com o ano. Só mexe em `atlas/lab/`.
-
 ### A-129 · Animações mais ricas no design novo: lição 1 do dinheiro, acerto, erro e fim de parte
 - **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
 - **Depende de:** A-127 (o visual novo).
@@ -185,6 +163,7 @@ Exceção decidida pelo dono em 2026-12-02: A-14 e A-15 (porte G) passaram ao Co
 
 ## Ideias
 
+- **Jogo: cena vazia em celular muito pequeno** (achado da revisão da A-132, 2026-12-29). Em 320 × 568, o desenho pode sumir e ficar só o fundo: `medir()` guarda a altura antiga quando o palco novo tem a mesma altura do anterior. Já existia antes da A-132.
 - **Petróleo: leitor de jornal solto no asfalto em tela larga** (relato da sessão de design, 2026-12-29, com captura do dono: "ficou bugado esse personagem"). Em `atlas/lab/unidade/vinhetas.js`, função `leitor`: o corpo é uma coluna de 88 × 250 até o pé do palco. Fica para quando a trilha do petróleo voltar à fila, junto com a troca do Rumo e da Lia.
 - **Tocador: folha "Fonte" para página sem data** (2026-12-27, da A-124). O rótulo fixo "ano do dado" fica estranho com "consultado em 2026" e "obra do séc. II d.C."; pensar num rótulo próprio para data de consulta.
 - **Jornada do dinheiro: unidade 1 com o visual e os personagens novos** (2026-12-27). Depois de o dono avaliar o conteúdo (A-124), escolher a paleta (sessão de design) e de os personagens entrarem no tocador (A-126): cena final com a Bia e a Tuca, Uni no fim do módulo, telas no visual claro.

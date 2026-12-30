@@ -5,6 +5,31 @@ O formato é o do backlog, porque `tools/painel.mjs` lê os dois.
 
 ## Feito
 
+### A-132 · Jornada do dinheiro, unidade 1: refazer a lição 3 e "E no Brasil?"
+- **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
+- **Feito por:** Opus 5.6 (`dev-m`); revisão Sonnet (seis pontos a corrigir e alguns detalhes), corrigida pela orquestradora. PR 178 mesclado em 2026-12-29 pela exceção do laboratório.
+- **Depende de:** A-126 (as duas mexem em `dinheiro-u1.json`).
+- Retorno do dono em 2026-12-29, jogando a versão `2026-12-28d`:
+  - Lição 3, fim: "achei essa lição ruim, ficou muito desconexo os temas com os fatos históricos, n gostei.... vamos precisar rever".
+  - Lição 3, tela 1: "texto ficou escuro" (letra escura sobre o azul das telas de mapa).
+  - "E no Brasil?", abertura: "imagem ruim, podemos fazer algo melhor, mais sofisticado e bonito, mas mantendo nossa identidade visual".
+  - "E no Brasil?", tela 4 (de cada 100 pessoas, quantas usam mais o Pix): marcada "Pergunta ruim". Fim: "ruim kkk, ruim".
+  - Lição 1, tela 6 (pôr na ordem): marcada "Pergunta ruim".
+- **Leitura da orquestradora:** a lição 3 junta três países, três épocas e três assuntos (dívida, falta de moeda, dinheiro demais) sem uma história que os ligue; a do Brasil repete o defeito e ainda pede para chutar número.
+- [x] A lição 3 conta uma história só, do começo ao fim, em que cada tela puxa a seguinte.
+- [x] "E no Brasil?" também conta uma história só, sem pergunta de chutar porcentagem.
+- [x] A tela 6 da lição 1 deixa de ser uma lista para ordenar datas.
+- [x] A abertura de "E no Brasil?" ganha cena nova, no desenho do jogo.
+- [x] O texto sobre o azul das telas de mapa fica mais leve de ler, com contraste de 4,5 ou mais.
+- [x] O roteiro novo passa pelo dono antes de virar tela. À pergunta "Monto a lição 3 e a do Brasil com esse roteiro novo?", ele respondeu em 2026-12-29: "Monta assim".
+- **Roteiro aprovado. Lição 3, só a Alemanha de 1920 a 1923, pelo preço do cartão-postal:** (1) em 1920 o cartão custa 5 centavos; e em 1923? (2) o cartão é o mesmo: o que mudou? O dinheiro passou a valer menos; (3) o governo assume salários de grevistas e falta dinheiro: de onde ele tira? Dinheiro novo do banco central; (4) você recebe o salário de manhã: guarda ou gasta logo? (5) como parou? O banco central deixou de bancar o governo.
+- **"E no Brasil?", do pano ao Pix, em ordem:** (1) colônia, pano e açúcar valem como dinheiro; (2) 1808, falta moeda, com a cena do baú (`falta-de-moeda`, que sai da A-129 e vem para cá); (3) 1986 a 1994, os preços se enchem de zeros: o governo corta zeros e troca a moeda; (4) 1994, 2.750 cruzeiros reais viram 1 real: você ficou mais pobre? Não; (5) quando você faz um Pix, o que viaja? Nada: muda o número nas duas contas.
+- **Lição 1, tela 6:** qual serviria melhor de dinheiro: peixe fresco, sal ou areia?
+- **A confirmar em fonte pública antes de entrar:** a tela 4 da lição 3, a do Pix e a do sal. O que não se confirmar é trocado e contado ao dono.
+- Fatos conferidos em fonte pública, com o ano. Só mexe em `atlas/lab/`.
+- **Como ficou:** versão `2026-12-29d`; nove cenas novas e quatro redesenhadas; sete fatos novos. Mudou em relação ao roteiro aprovado, por causa da revisão: no Pix, a resposta é "só números", e não "nada viaja" (nenhuma fonte diz que nada vai de um banco ao outro); na tela dos zeros, as opções são trocar a moeda, usar o dólar ou voltar à moeda de ouro (a antiga entregava a resposta); no Rio de 1808, os bilhetes "ajudam" quando falta moeda, em vez de entrar no lugar dela.
+- **Não testado:** celular de verdade, Samsung Internet, Safari, Firefox e leitor de tela.
+
 ### A-128 · Jogo em formato de aplicativo: primeiras telas
 - **Porte:** G · **Modelo:** Opus 5.6; revisão Sonnet · **Meta:** Jogo 2
 - **Feito por:** Opus 5.6 (`dev-m`); revisão Sonnet (dois defeitos e três detalhes), corrigida pela orquestradora. PR 177 mesclado em 2026-12-29 pela exceção do laboratório.
