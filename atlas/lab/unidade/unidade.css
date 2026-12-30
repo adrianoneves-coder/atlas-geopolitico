@@ -203,12 +203,12 @@ body[data-momento="pergunta"] .app.justa .palco-mapa { --m-topo: 10px; --m-pe: 8
 .app[data-mapa="mundo"] .palco-mapa { flex: 0 1000000 auto; height: calc(min(100vw, var(--coluna)) * 0.5 + var(--m-topo) + var(--m-pe)); }
 #mapa, .mapa-foto, .palco-cena, .vinheta, .mapa-grafico {
   position: absolute;
-  inset: var(--m-topo) var(--m-lado) var(--m-pe);
+  inset: var(--m-topo) var(--m-lado) var(--m-pe) var(--m-esq, var(--m-lado));
   border-radius: var(--raio);
   overflow: hidden;
 }
 /* o mapa fica 1 px para dentro das outras camadas: a borda dele não aparece por baixo da cena que o cobre */
-#mapa { inset: calc(var(--m-topo) + 1px) calc(var(--m-lado) + 1px) calc(var(--m-pe) + 1px); background: var(--oceano); isolation: isolate; }
+#mapa { inset: calc(var(--m-topo) + 1px) calc(var(--m-lado) + 1px) calc(var(--m-pe) + 1px) calc(var(--m-esq, var(--m-lado)) + 1px); background: var(--oceano); isolation: isolate; }
 .mapa-indisponivel { position: absolute; left: 8px; top: 8px; margin: 0; padding: 2px 10px; border-radius: 10px; background: var(--papel); font-size: 14px; color: var(--tinta); }
 /* fichas no canto de baixo do mapa: selo de simulação e "Fonte" */
 .mapa-fichas { position: absolute; right: calc(var(--m-lado) + 8px); bottom: calc(var(--m-pe) + 6px); display: flex; align-items: center; gap: 6px; }
@@ -216,7 +216,7 @@ body[data-momento="pergunta"] .app.justa .palco-mapa { --m-topo: 10px; --m-pe: 8
 .app.com-retorno .mapa-fichas .fonte { display: none; }
 .mapa-fichas:empty { display: none; }
 /* controles no alto do mapa (o seletor do "comparar") */
-.mapa-controles { position: absolute; left: calc(var(--m-lado) + 8px); right: calc(var(--m-lado) + 8px); top: calc(var(--m-topo) + 8px); }
+.mapa-controles { position: absolute; left: calc(var(--m-esq, var(--m-lado)) + 8px); right: calc(var(--m-lado) + 8px); top: calc(var(--m-topo) + 8px); }
 .mapa-controles:empty { display: none; }
 /* o desenho do mapa é canvas (mapa.js): as cores vêm das variáveis do :root, lidas uma vez. Cor de dado só em canvas
    (o Samsung Internet repinta SVG por conta própria, ver mapa.js); por cima, só HTML: fichas brancas com letra de tinta */
@@ -289,7 +289,7 @@ body[data-momento="pergunta"] .app.justa .palco-mapa { --m-topo: 10px; --m-pe: 8
 }
 .mapa-rascunho {
   position: absolute;
-  left: calc(var(--m-lado) + 8px);
+  left: calc(var(--m-esq, var(--m-lado)) + 8px);
   right: calc(var(--m-lado) + 8px);
   top: calc(var(--m-topo) + 8px);
   max-height: 45%;
@@ -891,6 +891,83 @@ body[data-momento="pergunta"] .app.justa .palco-mapa { --m-topo: 10px; --m-pe: 8
 .instrucao { margin: 0 2px 8px; font-size: 14px; font-weight: 700; color: var(--sobre-2); }
 .escolhido { margin-top: 6px; font-size: 16px; font-weight: 700; min-height: 1.5em; }
 
+/* ------------------------------------------------------------ a turma (turma.js) */
+/* Os cinco personagens novos, de corpo inteiro, em PNG. A caixa tem a largura e a altura de cada um (--largo, --alto:
+   a proporção do desenho) e a figura fica em pé no chão dela. A roupa de época vem num quadro quadrado com folga em volta: "cover" corta os lados
+   vazios, e a imagem passa 5,5% da caixa em cima e embaixo, para os pés ficarem no mesmo chão do rosto comum.
+   --k é o tamanho em cada lugar (1 = a coluna da cena no celular) */
+.boneco { --k: 1; --largo: 94px; --alto: 172px; flex: 0 0 auto; position: relative; width: calc(var(--largo) * var(--k)); height: calc(var(--alto) * var(--k)); pointer-events: none; }
+.boneco[data-quem="tuca"] { --largo: 86px; --alto: 206px; }
+.boneco[data-quem="cara"] { --largo: 70px; --alto: 163px; }
+.boneco[data-quem="piter"] { --largo: 88px; --alto: 170px; }
+.boneco[data-quem="uni"] { --largo: 94px; --alto: 188px; }
+.boneco img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; display: block; object-fit: contain; object-position: 50% 100%; }
+.boneco.de-epoca img { height: 111%; bottom: -5.5%; object-fit: cover; object-position: 50% 50%; }
+.boneco.pula { animation: pula 420ms ease-out; }
+.boneco.balanca { animation: balanca 420ms ease-in-out; transform-origin: 50% 100%; }
+.boneco.vibra { animation: vibra 900ms ease-out; }
+/* na cena: uma coluna só dele à esquerda do palco, com os pés na linha de baixo do desenho. O desenho, o mapa e os
+   botões começam depois dela (--m-esq): o personagem não cobre nada. Respira como os do palco de arte */
+@media (min-height: 701px) {
+  .palco-mapa.com-boneco:not(.coberto) { --m-lado: 12px; --m-esq: calc(var(--coluna-boneco, 94px) + 12px); }
+}
+.boneco.na-cena {
+  position: absolute;
+  left: 5px;
+  bottom: var(--m-pe);
+  height: min(calc(var(--alto) * var(--k)), calc(100% - var(--m-topo) - var(--m-pe)));
+  animation: boneco-entra 360ms cubic-bezier(.2, .9, .3, 1);
+}
+.boneco.na-cena.pula { animation: pula 420ms ease-out; }
+.boneco.na-cena.balanca { animation: balanca 420ms ease-in-out; }
+.boneco.na-cena.vibra { animation: vibra 900ms ease-out; }
+.boneco.na-cena img { transform-origin: 50% 100%; animation: palco-respira 3.6s ease-in-out infinite; }
+/* a cena fica mais estreita ao lado dele: fichas mais justas, para os nomes continuarem embaixo de cada desenho */
+@media (max-width: 559px) {
+  .palco-mapa.com-boneco .vin-rotulo { padding-inline: 6px; }
+}
+@keyframes boneco-entra { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+.palco-mapa.coberto .boneco.na-cena { display: none; }
+/* no computador sobra largura: a coluna e o personagem crescem */
+@media (min-width: 560px) and (min-height: 701px) {
+  .boneco.na-cena { --k: 1.36; }
+}
+/* no fim da parte, quem festeja fica no meio do palco, no lugar do mapa-múndi de enfeite */
+.palco-mapa.em-festa .boneco.na-cena { left: 0; right: 0; margin: 0 auto; }
+@media (min-height: 701px) {
+  .palco-mapa.em-festa #mapa { visibility: hidden; }
+}
+/* ao lado do texto (tela inicial, abertura, aviso de revisão) e na folha do retorno */
+.boneco.no-texto { --k: 0.76; margin-left: -6px; }
+.retorno.com-boneco { position: relative; padding-left: 82px; min-height: 134px; }
+.retorno.com-boneco p { text-wrap: pretty; }
+.boneco.na-folha { --k: 0.76; position: absolute; left: -6px; top: 2px; }
+/* sem altura de sobra (classe "folha-justa" e tela baixa), só o rosto, num círculo ao lado do título, e o texto fica
+   na largura toda, embaixo; se ainda faltar altura, ele sai ("folha-sem-boneco") */
+.app.folha-justa .retorno.com-boneco { padding-left: 0; min-height: 0; }
+.app.folha-justa .retorno.com-boneco .retorno-cabeca { min-height: 44px; gap: 8px; }
+.app.folha-justa .retorno.com-boneco .retorno-titulo { font-size: 20px; line-height: 1.15; }
+.app.folha-justa .boneco.na-folha { left: -2px; top: 0; width: 54px; height: 54px; float: left; position: relative; margin: -10px 10px 0 0; border-radius: 50%; overflow: hidden; background: var(--destaque); }
+.app.folha-justa .boneco.na-folha img { inset: 4px auto auto 50%; width: auto; max-width: none; height: 120px; transform: translateX(-50%); }
+.app.folha-justa .boneco.na-folha.de-epoca img { top: -2px; height: 133px; }
+.app.folha-justa.folha-sem-boneco .boneco.na-folha { display: none; }
+.app.folha-justa.folha-sem-boneco .retorno.com-boneco .retorno-cabeca { min-height: 0; }
+/* em tela baixa o personagem da cena sai, para o texto caber; quem festeja no fim passa para o lado do título */
+.boneco.no-titulo { --k: 0.5; display: none; order: -1; }
+.app.festa-ao-lado .boneco.no-titulo { display: block; }
+.app.festa-ao-lado .boneco.na-cena { display: none; }
+.app.festa-ao-lado .palco-mapa.em-festa:not(.coberto) { --m-esq: var(--m-lado); }
+.app.festa-ao-lado .palco-mapa.em-festa #mapa { visibility: visible; }
+.app.festa-ao-lado .fim-texto:first-child { text-align: left; }
+.app.festa-ao-lado .fim-texto:first-child .fim-placar { justify-content: flex-start; }
+@media (max-height: 700px) {
+  .boneco.na-cena { display: none; }
+  .boneco.no-texto { --k: 0.56; }
+  .boneco.no-titulo { display: block; }
+  .fim-texto:first-child:not(:last-child) { text-align: left; }
+  .fim-texto:first-child:not(:last-child) .fim-placar { justify-content: flex-start; }
+}
+
 /* ------------------------------------------------------------ opções */
 .opcoes { display: grid; gap: 10px; margin-top: 10px; }
 .opcoes-curtas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -1205,6 +1282,7 @@ h2.rotulo { margin: 14px 0 8px; }
    fica numa linha só */
 .fim-bloco.apertado .personagem.grande { width: 64px; }
 .fim-bloco.apertado .personagem.grande img { width: 64px; height: 64px; }
+.fim-bloco.apertado .boneco.no-titulo { --k: 0.4; }
 .fim-bloco.apertado .fim-placar { margin-top: 2px; }
 .fim-bloco.apertado .fim-titulo { font-size: 26px; }
 /* em tela baixa (celular pequeno, ou com a barra do navegador à vista), as medidas descem um degrau para a tela

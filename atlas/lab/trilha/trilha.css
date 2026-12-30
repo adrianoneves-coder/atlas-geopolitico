@@ -3,6 +3,8 @@
    Os círculos das paradas e o pontilhado do caminho são canvas (trilha.js): o Samsung Internet repinta SVG. */
 :root {
   --trilha-espera: #b9a9ec;     /* parada que ainda não foi feita: o número vai em tinta (7,6:1) */
+  --globo-mar: #6b3fd4;         /* o globo atrás da Bia (design/visual-novo, tela 1); o Brasil vai em --cena */
+  --globo-terra: #c9f26b;
   --chamada: #9c3412;           /* texto de chamada ("Comece aqui"): 5,6:1 sobre o lilás */
 }
 .versao { flex: 0 0 auto; color: var(--sobre-2); font-size: 12px; font-weight: 700; white-space: nowrap; padding-right: 8px; }
@@ -26,7 +28,24 @@
   letter-spacing: 0;
 }
 .trilha-titulo { margin-top: 6px; font-size: 34px; line-height: 1.06; font-weight: 900; letter-spacing: -0.01em; }
-.trilha-fala { margin-top: 10px; font-size: 16px; line-height: 1.35; font-weight: 700; }
+.trilha-fala { font-size: 16px; line-height: 1.35; font-weight: 700; }
+
+/* ------------------------------------------------------------ a Bia e o globo */
+/* No pé, em cima do botão: o globo vai de borda a borda, a Bia fica em pé na frente dele, com os pés atrás do botão, e o
+   balão ao lado. A lista rola acima, sem passar por baixo. Em tela baixa a cena sai e a Bia vai para o cabeçalho */
+.trilha-cena { position: relative; height: clamp(150px, 23vh, 230px); margin: 0 calc(-1 * var(--margem)); overflow: hidden; display: flex; align-items: center; gap: 10px; padding: 0 var(--margem) 0 24px; }
+.trilha-globo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.trilha-cena .boneco { align-self: flex-end; --k: 1.02; margin-bottom: -4px; transform-origin: 50% 100%; animation: boneco-entra 360ms cubic-bezier(.2, .9, .3, 1); }
+.trilha-cena .trilha-fala { position: relative; flex: 0 1 auto; margin-bottom: 34px; font-size: 17px; }
+.trilha-cena + .rodape { padding-top: 0; margin-top: -8px; position: relative; }
+.base.sem-botao { padding-bottom: 0; }
+.trilha-cabeca .boneco, .trilha-cabeca .trilha-fala { display: none; }
+@media (max-height: 700px) {
+  .trilha-cena { display: none; }
+  .trilha-cena + .rodape { padding-top: 10px; margin-top: 0; }
+  .trilha-cabeca .boneco { display: block; --k: 0.72; }
+  .trilha-cabeca .trilha-fala { display: block; margin-top: 10px; }
+}
 
 /* ------------------------------------------------------------ unidade */
 .unidade { margin-top: 20px; }
